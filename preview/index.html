@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Design System — Preview</title>
+        <link rel="stylesheet" href="../src/index.css" />
+        <link rel="stylesheet" href="./preview.css" />
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="site-header__inner">
+                <div class="brand">
+                    <span class="brand__mark">u</span>
+                    <span>Design System</span>
+                </div>
+                <nav class="site-nav" aria-label="Components">
+                    <a href="#typography">Typography</a>
+                    <a href="#button">Button</a>
+                    <a href="#badge">Badge</a>
+                    <a href="#spinner">Spinner</a>
+                    <a href="#label">Label</a>
+                    <a href="#input">Input</a>
+                    <a href="#field">Field</a>
+                    <a href="#checkbox">Checkbox</a>
+                    <a href="#select">Select</a>
+                    <a href="#native-select">Native Select</a>
+                    <a href="#switch">Switch</a>
+                    <a href="#textarea">Textarea</a>
+                    <a href="#radio">Radio</a>
+                    <a href="#slider">Slider</a>
+                    <a href="#separator">Separator</a>
+                    <a href="#kbd">Kbd</a>
+                    <a href="#skeleton">Skeleton</a>
+                    <a href="#progress">Progress</a>
+                    <a href="#avatar">Avatar</a>
+                    <a href="#card">Card</a>
+                    <a href="#alert">Alert</a>
+                    <a href="#empty">Empty</a>
+                    <a href="#item">Item</a>
+                    <a href="#breadcrumb">Breadcrumb</a>
+                </nav>
+                <div class="bg-toggle" role="group" aria-label="Preview background">
+                    <input type="radio" name="preview-bg" id="bg-1" checked />
+                    <label for="bg-1">bg1</label>
+                    <input type="radio" name="preview-bg" id="bg-2" />
+                    <label for="bg-2">bg2</label>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Typography -->
+            <section class="section" id="typography">
+                <div class="section__head">
+                    <h1 class="section__title">Typography</h1>
+                    <p class="section__desc">Inter variable, self-hosted. Tabular numerals and a tuned set of glyph features.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h2 class="group__title">Weights</h2>
+                        <div class="type-list">
+                            <div class="type-line">
+                                <span class="type-line__label">400 Regular</span>
+                                <p class="type-line__sample weight-400">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="type-line">
+                                <span class="type-line__label">500 Medium</span>
+                                <p class="type-line__sample weight-500">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="type-line">
+                                <span class="type-line__label">600 SemiBold</span>
+                                <p class="type-line__sample weight-600">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="type-line">
+                                <span class="type-line__label">700 Bold</span>
+                                <p class="type-line__sample weight-700">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                            <div class="type-line">
+                                <span class="type-line__label">800 ExtraBold</span>
+                                <p class="type-line__sample weight-800">The quick brown fox jumps over the lazy dog.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h2 class="group__title">Italic</h2>
+                        <p class="italic">The quick brown fox jumps over the lazy dog.</p>
+                    </div>
+                    <div class="group">
+                        <h2 class="group__title">Character testing</h2>
+                        <div class="char-grid">
+                            <span>0123456789</span>
+                            <span>2,50</span>
+                            <span>20.50</span>
+                            <span>600900</span>
+                            <span>ÁÉÍÓÚ áéíóú ñ Ñ ¿? ¡!</span>
+                            <span>AVATAR WA To Fi fl ffi</span>
+                            <span>Gau</span>
+                            <span>after</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Button -->
+            <section class="section" id="button">
+                <div class="section__head">
+                    <h2 class="section__title">Button</h2>
+                    <p class="section__desc">Actions with variants, sizes, icon slots and layout modifiers.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <button class="btn btn-default">Default</button>
+                            <button class="btn btn-secondary">Secondary</button>
+                            <button class="btn btn-outline">Outline</button>
+                            <button class="btn btn-ghost">Ghost</button>
+                            <button class="btn btn-destructive">Destructive</button>
+                            <button class="btn btn-link">Link</button>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Sizes</h3>
+                        <div class="preview-row">
+                            <button class="btn btn-default btn-sm">Small</button>
+                            <button class="btn btn-default">Default</button>
+                            <button class="btn btn-default btn-lg">Large</button>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Icon sizes</h3>
+                        <div class="preview-row">
+                            <button class="btn btn-default btn-icon-sm" aria-label="Search">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                            </button>
+                            <button class="btn btn-default btn-icon" aria-label="Search">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                            </button>
+                            <button class="btn btn-default btn-icon-lg" aria-label="Search">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">States</h3>
+                        <div class="preview-row">
+                            <button class="btn btn-default">Default</button>
+                            <button class="btn btn-default" disabled>Disabled</button>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Modifiers</h3>
+                        <div class="preview-row">
+                            <button class="btn btn-default btn-rounded">Rounded</button>
+                            <button class="btn btn-default btn-between"><span>Between</span><span>→</span></button>
+                            <button class="btn btn-default btn-start"><span>Start</span></button>
+                            <button class="btn btn-default btn-start">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                <span>With icon</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Badge -->
+            <section class="section" id="badge">
+                <div class="section__head">
+                    <h2 class="section__title">Badge</h2>
+                    <p class="section__desc">Compact status labels. Single size, with variants, icon slots and a pill modifier.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <span class="badge badge-default">Default</span>
+                            <span class="badge badge-secondary">Secondary</span>
+                            <span class="badge badge-outline">Outline</span>
+                            <span class="badge badge-ghost">Ghost</span>
+                            <span class="badge badge-destructive">Destructive</span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">As a link</h3>
+                        <div class="preview-row">
+                            <a class="badge badge-ghost" href="#typography">Ghost link</a>
+                            <a class="badge badge-ghost badge-rounded" href="#typography">Rounded link</a>
+                            <a class="badge badge-ghost" href="#typography">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                With icon
+                            </a>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Custom colors</h3>
+                        <div class="preview-row">
+                            <span class="badge badge-custom" style="--badge-color: var(--cyan)">Cyan</span>
+                            <span class="badge badge-custom" style="--badge-color: var(--green)">Green</span>
+                            <span class="badge badge-custom" style="--badge-color: var(--yellow)">Yellow</span>
+                            <span class="badge badge-custom" style="--badge-color: var(--blue)">Blue</span>
+                            <span class="badge badge-custom badge-rounded" style="--badge-color: var(--cyan)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                                Rounded + icon
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Icon placement</h3>
+                        <div class="preview-row">
+                            <span class="badge badge-secondary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                                Icon start
+                            </span>
+                            <span class="badge badge-secondary badge-icon-end">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                Icon end
+                            </span>
+                            <span class="badge badge-default badge-icon" role="img" aria-label="Done">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                            </span>
+                            <span class="badge badge-outline badge-icon badge-rounded" role="img" aria-label="Starred">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                            </span>
+                            <span class="badge badge-destructive badge-icon" role="img" aria-label="Failed">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With icons</h3>
+                        <div class="preview-row">
+                            <span class="badge badge-default">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                                Verified
+                            </span>
+                            <span class="badge badge-secondary">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                                Featured
+                            </span>
+                            <span class="badge badge-outline">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                                Pending
+                            </span>
+                            <span class="badge badge-destructive">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                                Failed
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With spinner</h3>
+                        <div class="preview-row">
+                            <span class="badge badge-secondary">
+                                <span class="spinner spinner-sm"></span>
+                                Loading
+                            </span>
+                            <span class="badge badge-outline">
+                                <span class="spinner spinner-sm"></span>
+                                Syncing
+                            </span>
+                            <span class="badge badge-secondary badge-icon" role="status" aria-label="Loading">
+                                <span class="spinner spinner-sm"></span>
+                            </span>
+                            <span class="badge badge-destructive">
+                                <span class="spinner spinner-sm spinner-custom" style="--spinner-color: var(--red)"></span>
+                                Retrying
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Modifier</h3>
+                        <div class="preview-row">
+                            <span class="badge badge-default badge-rounded">Rounded</span>
+                            <span class="badge badge-secondary badge-rounded">Rounded</span>
+                            <span class="badge badge-outline badge-rounded">Rounded</span>
+                            <span class="badge badge-destructive badge-rounded">Rounded</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Spinner -->
+            <section class="section" id="spinner">
+                <div class="section__head">
+                    <h2 class="section__title">Spinner</h2>
+                    <p class="section__desc">Loading indicator with color variants, three sizes and a custom color option.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <span class="spinner spinner-default" role="status" aria-label="Loading"></span>
+                            <span class="spinner spinner-secondary" role="status" aria-label="Loading"></span>
+                            <span class="spinner spinner-destructive" role="status" aria-label="Loading"></span>
+                            <span class="spinner spinner-custom" style="--spinner-color: var(--cyan)" role="status" aria-label="Loading"></span>
+                            <span class="spinner spinner-custom" style="--spinner-color: var(--green)" role="status" aria-label="Loading"></span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Sizes</h3>
+                        <div class="preview-row">
+                            <span class="spinner spinner-sm" role="status" aria-label="Loading"></span>
+                            <span class="spinner" role="status" aria-label="Loading"></span>
+                            <span class="spinner spinner-lg" role="status" aria-label="Loading"></span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">In context</h3>
+                        <div class="preview-row">
+                            <button class="btn btn-default" disabled>
+                                <span class="spinner spinner-custom" style="--spinner-color: var(--bg1)"></span>
+                                Loading
+                            </button>
+                            <button class="btn btn-secondary" disabled>
+                                <span class="spinner spinner-sm"></span>
+                                Loading
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Label -->
+            <section class="section" id="label">
+                <div class="section__head">
+                    <h2 class="section__title">Label</h2>
+                    <p class="section__desc">Field label with a required marker and disabled states.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-row">
+                            <label class="label">Email</label>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Required</h3>
+                        <div class="preview-row">
+                            <label class="label label-required">Email</label>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Disabled</h3>
+                        <div class="preview-row">
+                            <label class="label" for="label-email-1">Email</label>
+                            <input id="label-email-1" type="email" placeholder="you@example.com" disabled />
+                        </div>
+                        <div class="preview-row">
+                            <input id="label-check-1" type="checkbox" disabled />
+                            <label class="label" for="label-check-1">Accept terms</label>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Input -->
+            <section class="section" id="input">
+                <div class="section__head">
+                    <h2 class="section__title">Input</h2>
+                    <p class="section__desc">Two variants and the states: normal, disabled, invalid and file.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <input class="input input-outline" type="text" placeholder="Outline" />
+                            </div>
+                            <div class="preview-field">
+                                <input class="input input-secondary" type="text" placeholder="Secondary" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Normal</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <input class="input" type="text" placeholder="you@example.com" />
+                            </div>
+                            <div class="preview-field">
+                                <input class="input" type="text" value="Nahuel Navales" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Disabled</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <input class="input" type="text" value="Unavailable" disabled />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Invalid</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <input class="input input-invalid" type="text" value="not-an-email" aria-invalid="true" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">File</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <input class="input" type="file" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With label</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <label class="label" for="input-email-1">Email</label>
+                                <input id="input-email-1" class="input" type="email" placeholder="you@example.com" />
+                            </div>
+                            <div class="preview-field">
+                                <label class="label label-required" for="input-name-1">Full name</label>
+                                <input id="input-name-1" class="input" type="text" placeholder="Your name" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Field -->
+            <section class="section" id="field">
+                <div class="section__head">
+                    <h2 class="section__title">Field</h2>
+                    <p class="section__desc">Formulario completo compuesto con Field, FieldSet y los controles del sistema.</p>
+                </div>
+
+                <div class="panel" style="max-width: 560px">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+
+                    <form class="field-group" onsubmit="return false">
+                        <fieldset class="field-set">
+                            <legend class="field-legend">Payment Method <span class="badge badge-secondary">Secure</span></legend>
+                            <p class="field-description">All transactions are secure and encrypted</p>
+
+                            <div class="field-group">
+                                <div class="field">
+                                    <label class="label" for="pay-name">Name on Card</label>
+                                    <input class="input" id="pay-name" type="text" placeholder="Evil Rabbit" autocomplete="off" />
+                                </div>
+
+                                <div class="field">
+                                    <label class="label" for="pay-card">Card Number</label>
+                                    <input class="input" id="pay-card" type="text" value="1234 5678 9012 3456" />
+                                    <p class="field-description">Enter your 16-digit card number</p>
+                                </div>
+
+                                <div class="field-group" style="flex-direction: row">
+                                    <div class="field" style="flex: 1">
+                                        <label class="label" for="pay-month">Month</label>
+                                        <div class="native-select-wrapper">
+                                            <select class="native-select" id="pay-month">
+                                                <option>MM</option>
+                                                <option>01</option>
+                                                <option>02</option>
+                                                <option>03</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="field" style="flex: 1">
+                                        <label class="label" for="pay-year">Year</label>
+                                        <div class="native-select-wrapper">
+                                            <select class="native-select" id="pay-year">
+                                                <option>YYYY</option>
+                                                <option>2026</option>
+                                                <option>2027</option>
+                                                <option>2028</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="field" style="flex: 1">
+                                        <label class="label" for="pay-cvv">CVV</label>
+                                        <input class="input" id="pay-cvv" type="text" placeholder="123" />
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="separator"></div>
+
+                        <fieldset class="field-set">
+                            <legend class="field-legend">Billing Address</legend>
+                            <p class="field-description">The billing address associated with your payment method</p>
+
+                            <div class="field-group">
+                                <div class="field field-horizontal">
+                                    <input class="checkbox" type="checkbox" id="pay-shipping" checked />
+                                    <label class="label" for="pay-shipping">Same as shipping address</label>
+                                </div>
+
+                                <div class="field">
+                                    <span class="label">Payment method</span>
+                                    <p class="field-description">Only one option can be selected.</p>
+                                    <div class="field field-horizontal">
+                                        <input class="radio" type="radio" name="pay-method" id="pay-method-card" checked />
+                                        <label class="label" for="pay-method-card">Credit card</label>
+                                    </div>
+                                    <div class="field field-horizontal">
+                                        <input class="radio" type="radio" name="pay-method" id="pay-method-paypal" />
+                                        <label class="label" for="pay-method-paypal">PayPal</label>
+                                    </div>
+                                    <div class="field field-horizontal">
+                                        <input class="radio" type="radio" name="pay-method" id="pay-method-bank" />
+                                        <label class="label" for="pay-method-bank">Bank transfer</label>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <span class="label">Notifications</span>
+                                    <div class="field field-horizontal">
+                                        <input class="checkbox" type="checkbox" id="pay-notify-email" checked />
+                                        <label class="label" for="pay-notify-email">Email receipt</label>
+                                    </div>
+                                    <div class="field field-horizontal">
+                                        <input class="checkbox" type="checkbox" id="pay-notify-sms" />
+                                        <label class="label" for="pay-notify-sms">SMS updates</label>
+                                    </div>
+                                    <div class="field field-horizontal">
+                                        <input class="checkbox" type="checkbox" id="pay-notify-push" />
+                                        <label class="label" for="pay-notify-push">Push notifications</label>
+                                    </div>
+                                </div>
+
+                                <div class="field">
+                                    <span class="label">Shipping speed</span>
+                                    <div class="field field-horizontal">
+                                        <input class="radio" type="radio" name="pay-shipping-speed" id="ship-standard" checked />
+                                        <div class="field-content">
+                                            <span class="field-title">Standard</span>
+                                            <p class="field-description">3-5 business days</p>
+                                        </div>
+                                    </div>
+                                    <div class="field field-horizontal">
+                                        <input class="radio" type="radio" name="pay-shipping-speed" id="ship-express" />
+                                        <div class="field-content">
+                                            <span class="field-title">Express</span>
+                                            <p class="field-description">1-2 business days</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <fieldset class="field-set">
+                                    <legend class="field-legend field-legend-label">Shipping preferences</legend>
+                                    <div class="field field-horizontal">
+                                        <input class="checkbox" type="checkbox" id="ship-insurance" />
+                                        <label class="label" for="ship-insurance">Add shipping insurance</label>
+                                    </div>
+                                </fieldset>
+
+                                <div class="field">
+                                    <span class="label">Monthly limit</span>
+                                    <div class="slider" data-min="0" data-max="1000" data-values="250"></div>
+                                    <p class="field-description">Set a monthly spending limit.</p>
+                                </div>
+
+                                <div class="field">
+                                    <label class="label" for="pay-comments">Comments</label>
+                                    <div class="textarea-wrapper">
+                                        <textarea class="textarea" id="pay-comments" placeholder="Add any additional comments"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="field-group" style="flex-direction: row">
+                            <button class="btn btn-default" type="submit">Submit</button>
+                            <button class="btn btn-secondary" type="button">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Checkbox -->
+            <section class="section" id="checkbox">
+                <div class="section__head">
+                    <h2 class="section__title">Checkbox</h2>
+                    <p class="section__desc">Control de selección con dos variantes y estados checked, focus, disabled e invalid. Se arma con Field en orientación horizontal.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <input class="checkbox" type="checkbox" id="checkbox-outline-1" />
+                            <input class="checkbox" type="checkbox" id="checkbox-outline-2" checked />
+                            <input class="checkbox checkbox-secondary" type="checkbox" id="checkbox-secondary-1" />
+                            <input class="checkbox checkbox-secondary" type="checkbox" id="checkbox-secondary-2" checked />
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-row">
+                            <input class="checkbox" type="checkbox" id="checkbox-1" />
+                            <input class="checkbox" type="checkbox" id="checkbox-2" checked />
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With label</h3>
+                        <div class="field-group">
+                            <div class="field field-horizontal">
+                                <input class="checkbox" type="checkbox" id="checkbox-3" />
+                                <label class="label" for="checkbox-3">Recibir novedades</label>
+                            </div>
+                            <div class="field field-horizontal">
+                                <input class="checkbox" type="checkbox" id="checkbox-4" checked />
+                                <div class="field-content">
+                                    <label class="label" for="checkbox-4">Plan mensual</label>
+                                    <p class="field-description">$9 por mes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">States</h3>
+                        <div class="field-group">
+                            <div class="field field-horizontal">
+                                <input class="checkbox" type="checkbox" id="checkbox-5" disabled />
+                                <label class="label" for="checkbox-5">Disabled</label>
+                            </div>
+                            <div class="field field-horizontal" data-invalid>
+                                <input class="checkbox" type="checkbox" id="checkbox-6" aria-invalid="true" />
+                                <div class="field-content">
+                                    <label class="label" for="checkbox-6">Invalid</label>
+                                    <p class="field-error" role="alert">Tenés que aceptar esto.</p>
+                                </div>
+                            </div>
+                            <div class="field field-horizontal">
+                                <input class="checkbox" type="checkbox" id="checkbox-7" checked />
+                                <label class="label" for="checkbox-7">Checked</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Select -->
+            <section class="section" id="select">
+                <div class="section__head">
+                    <h2 class="section__title">Select</h2>
+                    <p class="section__desc">Lista de opciones disparada por un trigger. El popup se abre al hacer click y se cierra con Escape o al hacer click fuera.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="select">
+                                    <button class="select-trigger" type="button">
+                                        <span class="select-value">Outline</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item" data-selected>Outline</div>
+                                            <div class="select-item">Secondary</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-field">
+                                <div class="select">
+                                    <button class="select-trigger select-trigger-secondary" type="button">
+                                        <span class="select-value">Secondary</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item">Outline</div>
+                                            <div class="select-item" data-selected>Secondary</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="select">
+                                    <button class="select-trigger" type="button">
+                                        <span class="select-value" data-placeholder>Theme</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item">Light</div>
+                                            <div class="select-item">Dark</div>
+                                            <div class="select-item">System</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-field">
+                                <div class="select">
+                                    <button class="select-trigger" type="button">
+                                        <span class="select-value">Dark</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item">Light</div>
+                                            <div class="select-item" data-selected>Dark</div>
+                                            <div class="select-item">System</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Content</h3>
+                        <div class="preview-field">
+                            <div class="select">
+                                <button class="select-trigger" type="button">
+                                    <span class="select-value">Light</span>
+                                </button>
+                                <div class="select-content">
+                                    <div class="select-group">
+                                        <div class="select-label">Appearance</div>
+                                        <div class="select-item" data-selected>Light</div>
+                                        <div class="select-item">Dark</div>
+                                        <div class="select-item">System</div>
+                                    </div>
+                                    <div class="select-separator"></div>
+                                    <div class="select-group">
+                                        <div class="select-label">Accent</div>
+                                        <div class="select-item">Blue</div>
+                                        <div class="select-item">Green</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Scrollable</h3>
+                        <div class="preview-field">
+                            <div class="select">
+                                <button class="select-trigger" type="button">
+                                    <span class="select-value">January</span>
+                                </button>
+                                <div class="select-content">
+                                    <div class="select-group">
+                                        <div class="select-label">Months</div>
+                                        <div class="select-item" data-selected>January</div>
+                                        <div class="select-item">February</div>
+                                        <div class="select-item">March</div>
+                                        <div class="select-item">April</div>
+                                        <div class="select-item">May</div>
+                                        <div class="select-item">June</div>
+                                        <div class="select-item">July</div>
+                                        <div class="select-item">August</div>
+                                        <div class="select-item">September</div>
+                                        <div class="select-item">October</div>
+                                        <div class="select-item">November</div>
+                                        <div class="select-item">December</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Disabled</h3>
+                        <div class="preview-field">
+                            <div class="select">
+                                <button class="select-trigger" type="button" disabled>
+                                    <span class="select-value">Unavailable</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Invalid</h3>
+                        <div class="preview-field">
+                            <div class="field" data-invalid>
+                                <label class="label" for="select-fruit">Fruit</label>
+                                <div class="select">
+                                    <button class="select-trigger" id="select-fruit" type="button" aria-invalid="true">
+                                        <span class="select-value" data-placeholder>Select a fruit</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item">Apple</div>
+                                            <div class="select-item">Banana</div>
+                                            <div class="select-item">Cherry</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="field-error" role="alert">Elegí una fruta.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Native Select -->
+            <section class="section" id="native-select">
+                <div class="section__head">
+                    <h2 class="section__title">Native Select</h2>
+                    <p class="section__desc">El elemento &lt;select&gt; del navegador con el estilo del sistema: dos variantes y estados disabled e invalid.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="native-select-wrapper">
+                                    <select class="native-select">
+                                        <option>Outline</option>
+                                        <option>Secondary</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="preview-field">
+                                <div class="native-select-wrapper">
+                                    <select class="native-select native-select-secondary">
+                                        <option>Outline</option>
+                                        <option>Secondary</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="native-select-wrapper">
+                                    <select class="native-select" aria-label="Theme">
+                                        <option>Light</option>
+                                        <option selected>Dark</option>
+                                        <option>System</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Groups</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="native-select-wrapper">
+                                    <select class="native-select" aria-label="Theme with groups">
+                                        <optgroup label="Appearance">
+                                            <option selected>Light</option>
+                                            <option>Dark</option>
+                                            <option>System</option>
+                                        </optgroup>
+                                        <optgroup label="Accent">
+                                            <option>Blue</option>
+                                            <option>Green</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Disabled</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="native-select-wrapper">
+                                    <select class="native-select" disabled>
+                                        <option>Unavailable</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Invalid</h3>
+                        <div class="preview-field">
+                            <div class="field" data-invalid>
+                                <label class="label" for="native-select-fruit">Fruit</label>
+                                <div class="native-select-wrapper">
+                                    <select class="native-select" id="native-select-fruit" aria-invalid="true">
+                                        <option>Apple</option>
+                                        <option>Banana</option>
+                                        <option>Cherry</option>
+                                    </select>
+                                </div>
+                                <p class="field-error" role="alert">Elegí una fruta.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Switch -->
+            <section class="section" id="switch">
+                <div class="section__head">
+                    <h2 class="section__title">Switch</h2>
+                    <p class="section__desc">Interruptor con dos tamaños y estados normal, disabled e invalid. Se arma con Field en orientación horizontal.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <input class="switch" type="checkbox" role="switch" id="switch-outline-1" />
+                            <input class="switch" type="checkbox" role="switch" id="switch-outline-2" checked />
+                            <input class="switch switch-secondary" type="checkbox" role="switch" id="switch-secondary-1" />
+                            <input class="switch switch-secondary" type="checkbox" role="switch" id="switch-secondary-2" checked />
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Sizes</h3>
+                        <div class="preview-row">
+                            <input class="switch" type="checkbox" role="switch" id="switch-1" />
+                            <input class="switch" type="checkbox" role="switch" id="switch-2" checked />
+                            <input class="switch switch-sm" type="checkbox" role="switch" id="switch-3" />
+                            <input class="switch switch-sm" type="checkbox" role="switch" id="switch-4" checked />
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With label</h3>
+                        <div class="field-group">
+                            <div class="field field-horizontal">
+                                <input class="switch" type="checkbox" role="switch" id="switch-5" />
+                                <div class="field-content">
+                                    <label class="label" for="switch-5">Modo oscuro</label>
+                                    <p class="field-description">Cambia la apariencia de la interfaz.</p>
+                                </div>
+                            </div>
+                            <div class="field field-horizontal">
+                                <input class="switch switch-sm" type="checkbox" role="switch" id="switch-6" checked />
+                                <div class="field-content">
+                                    <label class="label" for="switch-6">Notificaciones</label>
+                                    <p class="field-description">Recibí avisos por email.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">States</h3>
+                        <div class="field-group">
+                            <div class="field field-horizontal">
+                                <input class="switch" type="checkbox" role="switch" id="switch-7" />
+                                <label class="label" for="switch-7">Normal</label>
+                            </div>
+                            <div class="field field-horizontal">
+                                <input class="switch" type="checkbox" role="switch" id="switch-8" disabled />
+                                <label class="label" for="switch-8">Disabled</label>
+                            </div>
+                            <div class="field field-horizontal" data-invalid>
+                                <input class="switch" type="checkbox" role="switch" id="switch-9" aria-invalid="true" />
+                                <label class="label" for="switch-9">Invalid</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Textarea -->
+            <section class="section" id="textarea">
+                <div class="section__head">
+                    <h2 class="section__title">Textarea</h2>
+                    <p class="section__desc">Campo multilínea con las mismas variantes y estados que Input.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="textarea-wrapper">
+                                    <textarea class="textarea" placeholder="Outline">Texto de ejemplo.</textarea>
+                                </div>
+                            </div>
+                            <div class="preview-field">
+                                <div class="textarea-wrapper">
+                                    <textarea class="textarea textarea-secondary" placeholder="Secondary">Texto de ejemplo.</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="textarea-wrapper">
+                                    <textarea class="textarea" placeholder="Escribí algo..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Disabled</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="textarea-wrapper">
+                                    <textarea class="textarea" disabled>Contenido bloqueado.</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Invalid</h3>
+                        <div class="preview-field">
+                            <div class="field" data-invalid>
+                                <label class="label" for="textarea-bio">Biografía</label>
+                                <div class="textarea-wrapper">
+                                    <textarea class="textarea" id="textarea-bio" aria-invalid="true" aria-describedby="textarea-bio-error"></textarea>
+                                </div>
+                                <p class="field-error" id="textarea-bio-error" role="alert">La biografía no puede estar vacía.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Radio -->
+            <section class="section" id="radio">
+                <div class="section__head">
+                    <h2 class="section__title">Radio</h2>
+                    <p class="section__desc">Selección única con dos variantes y estados checked, focus, disabled e invalid. Se arma con Field en orientación horizontal.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <input class="radio" type="radio" name="radio-variant-1" id="radio-variant-1" />
+                            <input class="radio" type="radio" name="radio-variant-1" id="radio-variant-2" checked />
+                            <input class="radio radio-secondary" type="radio" name="radio-variant-2" id="radio-variant-3" />
+                            <input class="radio radio-secondary" type="radio" name="radio-variant-2" id="radio-variant-4" checked />
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With label</h3>
+                        <fieldset class="field-set">
+                            <legend class="field-legend">Notificaciones</legend>
+                            <div class="field-group">
+                                <div class="field field-horizontal">
+                                    <input class="radio" type="radio" name="radio-notif" id="radio-notif-1" checked />
+                                    <label class="label" for="radio-notif-1">Email</label>
+                                </div>
+                                <div class="field field-horizontal">
+                                    <input class="radio" type="radio" name="radio-notif" id="radio-notif-2" />
+                                    <label class="label" for="radio-notif-2">Push</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">States</h3>
+                        <div class="field-group">
+                            <div class="field field-horizontal">
+                                <input class="radio" type="radio" name="radio-states" id="radio-state-1" />
+                                <label class="label" for="radio-state-1">Normal</label>
+                            </div>
+                            <div class="field field-horizontal">
+                                <input class="radio" type="radio" name="radio-states" id="radio-state-2" disabled />
+                                <label class="label" for="radio-state-2">Disabled</label>
+                            </div>
+                            <div class="field field-horizontal" data-invalid>
+                                <input class="radio" type="radio" name="radio-invalid" id="radio-state-3" aria-invalid="true" />
+                                <label class="label" for="radio-state-3">Invalid</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slider -->
+            <section class="section" id="slider">
+                <div class="section__head">
+                    <h2 class="section__title">Slider</h2>
+                    <p class="section__desc">Rango, múltiples thumbs, orientación vertical, control externo y disabled.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Range</h3>
+                        <div class="preview-field">
+                            <div class="field">
+                                <label class="label" for="slider-range">Volumen</label>
+                                <div class="slider" id="slider-range" data-min="0" data-max="100" data-values="30"></div>
+                                <p class="field-description">Arrastrá el thumb para ajustar el valor.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Multiple thumbs</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="slider" data-min="0" data-max="100" data-values="20,80"></div>
+                            </div>
+                            <div class="preview-field">
+                                <div class="slider" data-min="0" data-max="100" data-values="10,45,90"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Vertical</h3>
+                        <div class="preview-row">
+                            <div class="slider" data-orientation="vertical" data-min="0" data-max="100" data-values="25,70" style="height: 120px"></div>
+                            <div class="slider" data-orientation="vertical" data-min="0" data-max="100" data-values="60" style="height: 120px"></div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Controlled</h3>
+                        <div class="preview-field">
+                            <div class="field">
+                                <label class="label" for="slider-controlled">Valor controlado</label>
+                                <div class="slider" id="slider-controlled" data-controlled data-min="0" data-max="100" data-values="50"></div>
+                                <p class="field-description">Valor: <span id="slider-controlled-value">50</span></p>
+                                <button class="btn btn-secondary" type="button" id="slider-controlled-set">Setear 80</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Disabled</h3>
+                        <div class="preview-field">
+                            <div class="slider" data-disabled data-min="0" data-max="100" data-values="40"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Separator -->
+            <section class="section" id="separator">
+                <div class="section__head">
+                    <h2 class="section__title">Separator</h2>
+                    <p class="section__desc">Divisor horizontal o vertical, con texto opcional. Se usa dentro de Field para separar secciones.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Horizontal</h3>
+                        <div class="separator"></div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With text</h3>
+                        <div class="separator">Or continue with</div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Vertical</h3>
+                        <div class="preview-row" style="height: 24px">
+                            <span class="label">Left</span>
+                            <div class="separator separator-vertical"></div>
+                            <span class="label">Right</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kbd -->
+            <section class="section" id="kbd">
+                <div class="section__head">
+                    <h2 class="section__title">Kbd</h2>
+                    <p class="section__desc">Tecla individual o combinación, para atajos de teclado.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-row">
+                            <kbd class="kbd">A</kbd>
+                            <kbd class="kbd">Esc</kbd>
+                            <kbd class="kbd">⌘</kbd>
+                            <kbd class="kbd">Enter</kbd>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Combinations</h3>
+                        <div class="preview-row">
+                            <span class="preview-row">
+                                <kbd class="kbd">Ctrl</kbd>
+                                <kbd class="kbd">K</kbd>
+                            </span>
+                            <span class="preview-row">
+                                <kbd class="kbd">⌘</kbd>
+                                <kbd class="kbd">Shift</kbd>
+                                <kbd class="kbd">P</kbd>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">In context</h3>
+                        <p class="field-description">Presioná <kbd class="kbd">⌘</kbd> + <kbd class="kbd">K</kbd> para buscar.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skeleton -->
+            <section class="section" id="skeleton">
+                <div class="section__head">
+                    <h2 class="section__title">Skeleton</h2>
+                    <p class="section__desc">Placeholder con pulse para contenido en carga, con variante circular.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-field">
+                            <div class="skeleton" style="height: 20px"></div>
+                            <div class="skeleton" style="height: 12px; width: 75%"></div>
+                            <div class="skeleton" style="height: 12px; width: 50%"></div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Circle</h3>
+                        <div class="preview-row">
+                            <div class="skeleton" style="width: 32px; aspect-ratio: 1; border-radius: var(--radius-full)"></div>
+                            <div class="skeleton" style="width: 48px; aspect-ratio: 1; border-radius: var(--radius-full)"></div>
+                            <div class="skeleton" style="width: 64px; aspect-ratio: 1; border-radius: var(--radius-full)"></div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Card</h3>
+                        <div class="preview-field">
+                            <div class="skeleton" style="width: 40px; aspect-ratio: 1; border-radius: var(--radius-full)"></div>
+                            <div class="skeleton" style="height: 16px; width: 60%"></div>
+                            <div class="skeleton" style="height: 12px"></div>
+                            <div class="skeleton" style="height: 12px; width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress -->
+            <section class="section" id="progress">
+                <div class="section__head">
+                    <h2 class="section__title">Progress</h2>
+                    <p class="section__desc">Barra de progreso nativa. El valor sale del atributo value/max, sin JS.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-field">
+                            <progress class="progress" value="0" max="100"></progress>
+                            <progress class="progress" value="25" max="100"></progress>
+                            <progress class="progress" value="60" max="100"></progress>
+                            <progress class="progress" value="100" max="100"></progress>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With label and value</h3>
+                        <div class="preview-field">
+                            <div class="progress-wrapper" id="progress-demo">
+                                <div class="progress-header">
+                                    <span class="progress-label">Uploading</span>
+                                    <span class="progress-value"></span>
+                                </div>
+                                <progress class="progress" value="40" max="100"></progress>
+                            </div>
+                        </div>
+                        <div class="preview-row">
+                            <button class="btn btn-secondary" type="button" id="progress-demo-button">Subir 20%</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Avatar -->
+            <section class="section" id="avatar">
+                <div class="section__head">
+                    <h2 class="section__title">Avatar</h2>
+                    <p class="section__desc">Imagen, indicador de estado y grupo con contador de desborde.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-row">
+                            <span class="avatar">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2339556b'/%3E%3Ccircle cx='16' cy='12' r='6' fill='%23d3d9da'/%3E%3Cpath d='M4 32c0-7 5-11 12-11s12 4 12 11' fill='%23d3d9da'/%3E%3C/svg%3E" alt="Avatar" />
+                            </span>
+                            <span class="avatar">NN</span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With status</h3>
+                        <div class="preview-row">
+                            <span class="avatar">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233c5a4a'/%3E%3Ccircle cx='16' cy='12' r='6' fill='%23d3d9da'/%3E%3Cpath d='M4 32c0-7 5-11 12-11s12 4 12 11' fill='%23d3d9da'/%3E%3C/svg%3E" alt="Usuario online" />
+                                <span class="avatar-status"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Group</h3>
+                        <div class="avatar-group">
+                            <span class="avatar">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2339556b'/%3E%3Ccircle cx='16' cy='12' r='6' fill='%23d3d9da'/%3E%3Cpath d='M4 32c0-7 5-11 12-11s12 4 12 11' fill='%23d3d9da'/%3E%3C/svg%3E" alt="Integrante" />
+                            </span>
+                            <span class="avatar">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b3c55'/%3E%3Ccircle cx='16' cy='12' r='6' fill='%23d3d9da'/%3E%3Cpath d='M4 32c0-7 5-11 12-11s12 4 12 11' fill='%23d3d9da'/%3E%3C/svg%3E" alt="Integrante" />
+                            </span>
+                            <span class="avatar">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233c5a4a'/%3E%3Ccircle cx='16' cy='12' r='6' fill='%23d3d9da'/%3E%3Cpath d='M4 32c0-7 5-11 12-11s12 4 12 11' fill='%23d3d9da'/%3E%3C/svg%3E" alt="Integrante" />
+                            </span>
+                            <span class="avatar-more">+3</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Card -->
+            <section class="section" id="card">
+                <div class="section__head">
+                    <h2 class="section__title">Card</h2>
+                    <p class="section__desc">Tamaños, imagen, action, listas y footer — tres composiciones reales.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+
+                    <div class="preview-row" style="align-items: flex-start">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Login to your account</h3>
+                                    <p class="card-description">Enter your email below to login to your account</p>
+                                </div>
+                                <div class="card-action">
+                                    <button class="btn btn-link" type="button">Sign Up</button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="field-group">
+                                    <div class="field">
+                                        <label class="label" for="login-email">Email</label>
+                                        <input class="input" id="login-email" type="email" placeholder="m@example.com" />
+                                    </div>
+                                    <div class="field">
+                                        <div class="card-row">
+                                            <label class="label" for="login-password">Password</label>
+                                            <button class="btn btn-link" type="button">Forgot your password?</button>
+                                        </div>
+                                        <input class="input" id="login-password" type="password" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer" style="flex-direction: column">
+                                <button class="btn btn-default btn-block" type="button">Login</button>
+                                <button class="btn btn-secondary btn-block" type="button">Login with Google</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <img class="card-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%232a2f32'/%3E%3C/svg%3E" alt="" />
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Design systems meetup</h3>
+                                    <p class="card-description">A practical talk on component APIs, accessibility, and shipping faster.</p>
+                                </div>
+                                <div class="card-action">
+                                    <span class="badge badge-secondary">Featured</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-default btn-block" type="button">View Event</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Scheduled reports</h3>
+                                    <p class="card-description">Weekly snapshots. No more manual exports.</p>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-list">
+                                    <button class="card-list-item" type="button">
+                                        Choose a schedule (daily, or weekly)
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                    </button>
+                                    <button class="card-list-item" type="button">
+                                        Send to channels or specific teammates
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                    </button>
+                                    <button class="card-list-item" type="button">
+                                        Include charts, tables, and key metrics
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-footer" style="flex-direction: column">
+                                <button class="btn btn-default btn-block" type="button">Set up scheduled reports</button>
+                                <button class="btn btn-secondary btn-block" type="button">See what's new</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group" style="margin-block-start: var(--spacing-8)">
+                        <h3 class="group__title">Everything</h3>
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Account settings</h3>
+                                    <p class="card-description">Every component living inside a card.</p>
+                                </div>
+                                <div class="card-action">
+                                    <span class="badge badge-secondary">Beta</span>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="field-group">
+                                    <div class="field-group" style="flex-direction: row">
+                                        <div class="field" style="flex: 1">
+                                            <label class="label" for="mix-first">First name</label>
+                                            <input class="input" id="mix-first" type="text" placeholder="Ada" />
+                                        </div>
+                                        <div class="field" style="flex: 1">
+                                            <label class="label" for="mix-last">Last name</label>
+                                            <input class="input" id="mix-last" type="text" placeholder="Lovelace" />
+                                        </div>
+                                    </div>
+
+                                    <div class="separator">Preferences</div>
+
+                                    <div class="field">
+                                        <span class="label">Plan</span>
+                                        <div class="field-description">Choose how you want to be billed.</div>
+                                        <div class="field field-horizontal">
+                                            <input class="radio" type="radio" name="mix-plan" id="mix-plan-monthly" checked />
+                                            <div class="field-content">
+                                                <span class="field-title">Monthly</span>
+                                                <p class="field-description">$9 per month</p>
+                                            </div>
+                                        </div>
+                                        <div class="field field-horizontal">
+                                            <input class="radio" type="radio" name="mix-plan" id="mix-plan-yearly" />
+                                            <div class="field-content">
+                                                <span class="field-title">Yearly</span>
+                                                <p class="field-description">$90 per year</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="field">
+                                        <span class="label">Extras</span>
+                                        <div class="field field-horizontal">
+                                            <input class="checkbox" type="checkbox" id="mix-extra-1" checked />
+                                            <label class="label" for="mix-extra-1">Priority support</label>
+                                        </div>
+                                        <div class="field field-horizontal">
+                                            <input class="checkbox" type="checkbox" id="mix-extra-2" />
+                                            <label class="label" for="mix-extra-2">Custom domain</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="field field-horizontal">
+                                        <input class="switch" type="checkbox" role="switch" id="mix-digest" checked />
+                                        <div class="field-content">
+                                            <label class="label" for="mix-digest">Weekly digest</label>
+                                            <p class="field-description">A summary every Monday.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="field">
+                                        <span class="label">Volume</span>
+                                        <div class="slider" data-min="0" data-max="100" data-values="60"></div>
+                                        <p class="field-description">Drag to adjust.</p>
+                                    </div>
+
+                                    <div class="progress-wrapper">
+                                        <div class="progress-header">
+                                            <span class="progress-label">Storage</span>
+                                            <span class="progress-value"></span>
+                                        </div>
+                                        <progress class="progress" value="70" max="100"></progress>
+                                    </div>
+
+                                    <div class="preview-row">
+                                        <div class="avatar-group">
+                                            <span class="avatar">AL</span>
+                                            <span class="avatar-more">+2</span>
+                                        </div>
+                                        <span class="badge badge-outline">Team plan</span>
+                                        <span class="kbd">⌘</span>
+                                        <span class="kbd">K</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-default" type="button">Save changes</button>
+                                <button class="btn btn-secondary" type="button">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alert -->
+            <section class="section" id="alert">
+                <div class="section__head">
+                    <h2 class="section__title">Alert</h2>
+                    <p class="section__desc">Mensaje de atención con icono, título y descripción. Variante destructive para errores.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="alert">
+                            <span class="alert-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                            </span>
+                            <div class="alert-content">
+                                <p class="alert-title">Heads up!</p>
+                                <p class="alert-description">You can add components to your app using the cli.</p>
+                            </div>
+                            <div class="alert-action">
+                                <button class="btn btn-icon" type="button" aria-label="Dismiss">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Destructive</h3>
+                        <div class="alert alert-destructive" role="alert">
+                            <span class="alert-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                            </span>
+                            <div class="alert-content">
+                                <p class="alert-title">Something went wrong</p>
+                                <p class="alert-description">Your session expired. Please sign in again.</p>
+                            </div>
+                            <div class="alert-action">
+                                <button class="btn" type="button">Retry</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Empty -->
+            <section class="section" id="empty">
+                <div class="section__head">
+                    <h2 class="section__title">Empty</h2>
+                    <p class="section__desc">Estado vacío con media, título, descripción y contenido de acción.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="empty">
+                            <div class="empty-header">
+                                <span class="empty-media">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                                </span>
+                                <h3 class="empty-title">No activity yet</h3>
+                                <p class="empty-description">When you take action, it will appear here. Start by creating something new.</p>
+                            </div>
+                            <div class="empty-content">
+                                <button class="btn btn-default" type="button">Create project</button>
+                                <button class="btn btn-secondary" type="button">Learn more</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Without media</h3>
+                        <div class="empty">
+                            <div class="empty-header">
+                                <h3 class="empty-title">No results found</h3>
+                                <p class="empty-description">Try adjusting your search or filters.</p>
+                            </div>
+                            <div class="empty-content">
+                                <button class="btn btn-secondary" type="button">Clear filters</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Item -->
+            <section class="section" id="item">
+                <div class="section__head">
+                    <h2 class="section__title">Item</h2>
+                    <p class="section__desc">Contenedor flexible con media, título, descripción y acciones. Se agrupa con ItemGroup.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="item-group">
+                            <div class="item">
+                                <div class="item-content">
+                                    <p class="item-title">Default</p>
+                                    <p class="item-description">Sin borde ni fondo.</p>
+                                </div>
+                            </div>
+                            <div class="item item-outline">
+                                <div class="item-content">
+                                    <p class="item-title">Outline</p>
+                                    <p class="item-description">Con borde --border.</p>
+                                </div>
+                            </div>
+                            <div class="item item-muted">
+                                <div class="item-content">
+                                    <p class="item-title">Muted</p>
+                                    <p class="item-description">Con fondo --bg3.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Media</h3>
+                        <div class="item-group">
+                            <div class="item item-outline">
+                                <span class="item-media item-media-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                                </span>
+                                <div class="item-content">
+                                    <p class="item-title">With icon</p>
+                                    <p class="item-description">Media de 32px con fondo bg3.</p>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="btn btn-sm" type="button">Action</button>
+                                </div>
+                            </div>
+                            <div class="item item-outline">
+                                <span class="item-media">
+                                    <span class="avatar">NN</span>
+                                </span>
+                                <div class="item-content">
+                                    <p class="item-title">With avatar</p>
+                                    <p class="item-description">Cualquier componente sirve como media.</p>
+                                </div>
+                            </div>
+                            <div class="item item-outline">
+                                <span class="item-media item-media-image">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2339556b'/%3E%3C/svg%3E" alt="" />
+                                </span>
+                                <div class="item-content">
+                                    <p class="item-title">With image</p>
+                                    <p class="item-description">Media de 40px con object-fit cover.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Empty</h3>
+                        <div class="item item-outline"></div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Link</h3>
+                        <div class="item-group">
+                            <a class="item item-outline item-link" href="#item">
+                                <span class="item-media item-media-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </span>
+                                <div class="item-content">
+                                    <p class="item-title">Dashboard</p>
+                                    <p class="item-description">Overview of your account and activity.</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Banner</h3>
+                        <a class="item item-outline item-link" href="#item">
+                            <span class="item-media item-media-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                            </span>
+                            <div class="item-content">
+                                <p class="item-title">Your profile has been verified.</p>
+                            </div>
+                            <span class="item-actions">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Group, header y footer</h3>
+                        <div class="item-group">
+                            <div class="item item-outline">
+                                <span class="item-header">Today</span>
+                                <div class="item-content">
+                                    <p class="item-title">Team sync</p>
+                                    <p class="item-description">10:00 — 11:00</p>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="btn btn-icon-sm" type="button" aria-label="More">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                    </button>
+                                </div>
+                                <span class="item-footer">3 attendees</span>
+                            </div>
+                            <div class="item-separator"></div>
+                            <div class="item item-outline">
+                                <span class="item-header">Tomorrow</span>
+                                <div class="item-content">
+                                    <p class="item-title">Design review</p>
+                                    <p class="item-description">15:00 — 16:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Breadcrumb -->
+            <section class="section" id="breadcrumb">
+                <div class="section__head">
+                    <h2 class="section__title">Breadcrumb</h2>
+                    <p class="section__desc">Ruta de navegación con links, separadores, página actual y elipsis.</p>
+                </div>
+
+                <div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+                            <ol class="breadcrumb-list">
+                                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#breadcrumb">Home</a></li>
+                                <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></li>
+                                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#breadcrumb">Components</a></li>
+                                <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></li>
+                                <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Breadcrumb</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With ellipsis</h3>
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+                            <ol class="breadcrumb-list">
+                                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#breadcrumb">Home</a></li>
+                                <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></li>
+                                <li class="breadcrumb-item"><span class="breadcrumb-ellipsis" aria-hidden="true">...</span></li>
+                                <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></li>
+                                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#breadcrumb">Components</a></li>
+                                <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></li>
+                                <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Breadcrumb</span></li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        <script src="../src/components/select/select.js"></script>
+        <script src="../src/components/textarea/textarea.js"></script>
+        <script src="../src/components/slider/slider.js"></script>
+        <script src="../src/components/progress/progress.js"></script>
+        <script>
+            const controlledSlider = document.querySelector("#slider-controlled");
+            const controlledValue = document.querySelector("#slider-controlled-value");
+
+            controlledSlider.addEventListener("sliderchange", (event) => {
+                controlledSlider.setValues(event.detail.values);
+                controlledValue.textContent = event.detail.values.join(", ");
+            });
+
+            document.querySelector("#slider-controlled-set").addEventListener("click", () => {
+                controlledSlider.setValues([80]);
+            });
+
+            const progressDemo = document.querySelector("#progress-demo");
+            document.querySelector("#progress-demo-button").addEventListener("click", () => {
+                progressDemo.setValue(progressDemo.getValue() + 20);
+            });
+        </script>
+    </body>
+</html>

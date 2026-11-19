@@ -2,38 +2,84 @@
     display: flex;
     align-items: center;
     width: 100%;
+    height: 28px;
+    padding: 0 var(--spacing-2);
     font-family: var(--font-family);
     font-size: var(--text-sm);
+    font-weight: var(--font-normal);
+    line-height: 1;
     color: var(--fg1);
-    background: var(--bg2);
-    border: 1px solid var(--border);
+    background-clip: padding-box;
+    border: 1px solid transparent;
     border-radius: var(--radius);
-    padding: var(--spacing-2) var(--spacing-3);
+    outline: none;
     transition:
-        border-color var(--duration-fast) var(--ease-default),
-        box-shadow var(--duration-fast) var(--ease-default),
-        background-color var(--duration-fast) var(--ease-default);
+        border-color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out);
 }
+
+/* Variants */
+
+.input,
+.input-outline {
+    background: var(--bg2);
+    border-color: var(--border);
+}
+
+.input-secondary {
+    background: var(--bg3);
+    border-color: transparent;
+}
+
+/* States */
 
 .input::placeholder {
     color: var(--fg2);
 }
 
-.input:focus {
-    outline: none;
+.input-secondary:hover {
+    background: color-mix(in srgb, var(--bg3), var(--fg1) 5%);
+}
+
+.input:focus-visible {
     border-color: var(--blue);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--blue) 25%, transparent);
 }
 
 .input:disabled {
-    pointer-events: none;
     opacity: 0.5;
+    cursor: not-allowed;
 }
 
-.input--error {
+.input.input-invalid,
+.input[aria-invalid="true"],
+.input:user-invalid {
+    border-color: color-mix(in srgb, var(--red) 40%, transparent);
+}
+
+.input.input-invalid:focus-visible,
+.input[aria-invalid="true"]:focus-visible,
+.input:user-invalid:focus-visible {
     border-color: var(--red);
 }
 
-.input--error:focus {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 25%, transparent);
+/* File */
+
+.input[type="file"] {
+    display: block;
+    line-height: 26px;
+}
+
+.input[type="file"]::file-selector-button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0 var(--spacing-2) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .input {
+        transition: none;
+    }
 }

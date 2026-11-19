@@ -1,0 +1,66 @@
+.checkbox {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 4px);
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.checkbox-secondary {
+    background: var(--bg3);
+    border-color: transparent;
+}
+
+.checkbox::before {
+    --check-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M0 0h16v16H0z M3.5 8.5 L6 11 L12.5 4.5 L13.6 5.6 L6 13.2 L2.4 9.6 Z'/%3E%3C/svg%3E");
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: calc(var(--radius) - 5px);
+    background: var(--fg1);
+    -webkit-mask: var(--check-mask) center / 100% 100% no-repeat;
+    mask: var(--check-mask) center / 100% 100% no-repeat;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.checkbox:checked::before {
+    opacity: 1;
+}
+
+.checkbox:focus-visible {
+    border-color: var(--blue);
+}
+
+.checkbox:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.checkbox:disabled::before {
+    opacity: 0;
+}
+
+.checkbox[aria-invalid="true"] {
+    border-color: color-mix(in srgb, var(--red) 40%, transparent);
+}
+
+.checkbox[aria-invalid="true"]:focus-visible {
+    border-color: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .checkbox,
+    .checkbox::before {
+        transition: none;
+    }
+}
