@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <title>Metric Card — Quant UI</title>
+        <link rel="stylesheet" href="../../src/index.css" />
+        <link rel="stylesheet" href="../showcase.css" />
+        <link rel="stylesheet" href="../pages.css" />
+        <script>
+            window.DocsLink = (id, isPage) =>
+                isPage ? "../showcase.html#" + id : id + ".html";
+        </script>
+        <script src="../showcase.js"></script>
+    </head>
+    <body class="bg-1">
+        <div class="dialog command-dialog" id="docs-command" data-modal role="dialog" aria-modal="true" aria-label="Buscar componentes" style="--dialog-width: 560px">
+            <div class="command">
+                <div class="command-search">
+                    <span class="command-search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    </span>
+                    <input class="input command-input" type="text" placeholder="Buscar componentes o secciones..." aria-label="Buscar componentes" />
+                </div>
+                <div class="command-list" id="docs-command-list"><div class="command-empty">Sin resultados.</div></div>
+            </div>
+        </div>
+        <script>Docs.buildCommand();</script>
+
+        <header class="docs-header">
+            <div class="docs-header__inner">
+                <a class="docs-brand" href="../showcase.html#inicio" aria-label="Quant UI, inicio">
+                    <span class="avatar" aria-hidden="true">q</span>
+                    <span>Quant UI</span>
+                    <span class="badge badge-outline">v1.0</span>
+                </a>
+                <button class="btn btn-secondary docs-search" type="button" data-modal-open="docs-command" aria-label="Buscar componentes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    <span class="docs-search__label">Buscar componentes...</span>
+                    <span class="kbd">⌘</span><span class="kbd">K</span>
+                </button>
+                <div class="docs-header__actions">
+                    <div class="btn-group" role="group" aria-label="Fondo de preview">
+                        <button class="btn btn-secondary btn-sm" type="button" data-bg="bg1" aria-pressed="true">bg1</button>
+                        <button class="btn btn-secondary btn-sm" type="button" data-bg="bg2" aria-pressed="false">bg2</button>
+                    </div>
+                    <a class="btn btn-ghost btn-icon" href="../showcase.html" aria-label="Volver al inicio" title="Volver al inicio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="docs-shell">
+            <aside class="docs-sidebar">
+                <p class="docs-sidebar__label">En esta página</p>
+                <nav id="docs-nav" aria-label="Secciones"></nav>
+                <div class="docs-sidebar__foot">
+                    <a class="btn btn-ghost btn-sm btn-block" href="./index.html">Índice de componentes →</a>
+                </div>
+            </aside>
+            <script>Docs.buildNav();</script>
+
+            <main class="docs-main component-page">
+                <nav class="breadcrumb" aria-label="Ruta">
+                        <ol class="breadcrumb-list">
+                            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../showcase.html#inicio">Inicio</a></li>
+                            <li class="breadcrumb-item"><a class="breadcrumb-link" href="./index.html">Componentes</a></li>
+                            <li class="breadcrumb-item"><span class="breadcrumb-current">Metric Card</span></li>
+                        </ol>
+                    </nav>
+                    <div class="component-hero">
+                        <p class="docs-eyebrow">Datos · #metric-card</p>
+                        <h1>Metric Card</h1>
+                        <p>Estructura fija en todas: header → valor → cambio → footer. Opciones ortogonales, sin variantes ni botones preset, en ambos tamaños.</p>
+                        <div class="demo-row">
+                            <span class="badge badge-secondary">Componente</span>
+                            <span class="badge badge-outline">Datos</span>
+                            <a class="btn btn-ghost btn-sm" href="../showcase.html#muestra">Ver en una pantalla real →</a>
+                        </div>
+                    </div>
+                <section class="section" id="metric-card"><div class="panel">
+                    <span class="panel__label"><span class="panel__label-bg1">bg1</span><span class="panel__label-bg2">bg2</span></span>
+                    <div style="display: flex; flex-direction: column; gap: var(--spacing-6); max-width: 1000px">
+                    <div>
+                        <p style="margin: 0 0 var(--spacing-3); font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--fg1)">Default · 220px min / valor 25px</p>
+                        <div>
+                            <p style="margin: 0 0 var(--spacing-2); font-size: var(--text-xs); font-weight: var(--font-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg2)">KPI · formatos, icono, acciones, tooltip, inverse y clickable</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); gap: var(--spacing-4); justify-content: start">
+                                <div class="card metric-card" data-size="default" data-accent="cyan">
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Ingresos totales</span><span class="metric-card-actions"><span class="tooltip"><button class="tooltip-trigger btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="info" aria-label="Ingresos acumulados del período">i</button><span class="tooltip-content" role="tooltip">Ingresos acumulados del período</span></span></span></div>
+                                    <span class="metric-card-value" aria-live="polite">$15.480,50</span>
+                                    <div class="metric-card-change" data-trend="up"><span>▲ 27,9%</span><span>vs período anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="default" data-accent="red" data-inverse>
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Egresos totales</span></div>
+                                    <span class="metric-card-value" aria-live="polite">$9.800,00</span>
+                                    <div class="metric-card-change" data-trend="down"><span>▼ 6,7%</span><span>vs mes anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="default">
+                                    <div class="metric-card-header"><span class="metric-card-title">Tasa crecimiento</span><span class="metric-card-actions"><span class="tooltip"><button class="tooltip-trigger btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="info" aria-label="Variación interanual">i</button><span class="tooltip-content" role="tooltip">Variación interanual</span></span></span></div>
+                                    <span class="metric-card-value" aria-live="polite">0,3%</span>
+                                </div>
+                                <div class="card metric-card" data-size="default" data-accent="green">
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Ventas</span></div>
+                                    <span class="metric-card-value" aria-live="polite">1.250 u.</span>
+                                    <div class="metric-card-change" data-trend="up"><span>▲ 13,7%</span><span>vs período anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="default" data-accent="blue" data-clickable>
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Suscripciones</span></div>
+                                    <span class="metric-card-value" aria-live="polite">$4.100,00</span>
+                                    <div class="metric-card-change" data-trend="up"><span>▲ 7,9%</span><span>vs período anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="default">
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"></path></svg></span><span class="metric-card-title">Personalizable</span><span class="metric-card-actions"><button class="btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="edit" aria-label="Editar" title="Editar">✎</button><button class="btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="more" aria-label="⋮" title="Más opciones">⋮</button></span></div>
+                                    <span class="metric-card-value" aria-live="polite">$940,50</span>
+                                </div>
+                                <div class="card metric-card" data-size="default" data-accent="red" data-accent-bar>
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Egresos del mes</span></div>
+                                    <span class="metric-card-value" aria-live="polite">$9.800,00</span>
+                                    <div class="metric-card-change" data-trend="down"><span>▼ 6,7%</span><span>vs mes anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="default">
+                                    <div class="metric-card-header"><span class="metric-card-title">Sin valor</span><span class="metric-card-actions"><span class="tooltip"><button class="tooltip-trigger btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="info" aria-label="Dato no disponible">i</button><span class="tooltip-content" role="tooltip">Dato no disponible</span></span></span></div>
+                                    <span class="metric-card-value" data-empty aria-live="polite">—</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="margin: 0 0 var(--spacing-2); font-size: var(--text-xs); font-weight: var(--font-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg2)">Footer y acciones · cambio explícito</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); gap: var(--spacing-4); justify-content: start">
+                                <div class="card metric-card" data-size="default" data-accent="cyan">
+                                    <div class="metric-card-header"><span class="metric-card-title">Dólar oficial (BNA)</span><span class="metric-card-actions"><button class="btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="refresh" aria-label="Actualizar">⟳</button></span></div>
+                                    <span class="metric-card-value" aria-live="polite">1.585</span>
+                                    <div class="metric-card-change" data-trend="up"><span>+0,32%</span><span>vs período anterior</span></div>
+                                    <div class="metric-card-footer">Fecha: 19/11/2026</div>
+                                </div>
+                                <div class="card metric-card" data-size="default" data-accent="yellow">
+                                    <div class="metric-card-header"><span class="metric-card-title">Bitcoin (BTC/USDT)</span></div>
+                                    <span class="metric-card-value" aria-live="polite">62.022</span>
+                                    <div class="metric-card-change" data-trend="down"><span>-1,66%</span><span>vs período anterior</span></div>
+                                    <div class="metric-card-footer">Fecha: 19/11/2026</div>
+                                </div>
+                                <div class="card metric-card" data-size="default" data-accent="green" data-inverse>
+                                    <div class="metric-card-header"><span class="metric-card-title">Bonos</span></div>
+                                    <span class="metric-card-value" aria-live="polite">87</span>
+                                    <div class="metric-card-change" data-trend="down"><span>-0,50%</span><span>vs período anterior</span></div>
+                                    <div class="metric-card-footer">Fecha: 19/11/2026</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="margin: 0 0 var(--spacing-2); font-size: var(--text-xs); font-weight: var(--font-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg2)">Estados · loading y error</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); gap: var(--spacing-4); justify-content: start">
+                                <div class="card metric-card" data-size="default">
+                                    <div class="metric-card-header"><span class="metric-card-title">Cargando dato</span></div>
+                                    <span class="skeleton"></span>
+                                    <span class="skeleton"></span>
+                                </div>
+                                <div class="card metric-card" data-size="default">
+                                    <div class="metric-card-header"><span class="metric-card-title">Sin conexión</span></div>
+                                    <p class="metric-card-error" role="alert">No se pudo cargar el valor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="margin: 0 0 var(--spacing-3); font-size: var(--text-base); font-weight: var(--font-semibold); color: var(--fg1)">Small · 180px min / valor 18px</p>
+                        <div>
+                            <p style="margin: 0 0 var(--spacing-2); font-size: var(--text-xs); font-weight: var(--font-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg2)">KPI · formatos, icono, acciones, tooltip, inverse y clickable</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); gap: var(--spacing-4); justify-content: start">
+                                <div class="card metric-card" data-size="small" data-accent="cyan">
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Ingresos totales</span><span class="metric-card-actions"><span class="tooltip"><button class="tooltip-trigger btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="info" aria-label="Ingresos acumulados del período">i</button><span class="tooltip-content" role="tooltip">Ingresos acumulados del período</span></span></span></div>
+                                    <span class="metric-card-value" aria-live="polite">$15.480,50</span>
+                                    <div class="metric-card-change" data-trend="up"><span>▲ 27,9%</span><span>vs período anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="small" data-accent="red" data-inverse>
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Egresos totales</span></div>
+                                    <span class="metric-card-value" aria-live="polite">$9.800,00</span>
+                                    <div class="metric-card-change" data-trend="down"><span>▼ 6,7%</span><span>vs mes anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="small">
+                                    <div class="metric-card-header"><span class="metric-card-title">Tasa crecimiento</span><span class="metric-card-actions"><span class="tooltip"><button class="tooltip-trigger btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="info" aria-label="Variación interanual">i</button><span class="tooltip-content" role="tooltip">Variación interanual</span></span></span></div>
+                                    <span class="metric-card-value" aria-live="polite">0,3%</span>
+                                </div>
+                                <div class="card metric-card" data-size="small" data-accent="green">
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Ventas</span></div>
+                                    <span class="metric-card-value" aria-live="polite">1.250 u.</span>
+                                    <div class="metric-card-change" data-trend="up"><span>▲ 13,7%</span><span>vs período anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="small" data-accent="blue" data-clickable>
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Suscripciones</span></div>
+                                    <span class="metric-card-value" aria-live="polite">$4.100,00</span>
+                                    <div class="metric-card-change" data-trend="up"><span>▲ 7,9%</span><span>vs período anterior</span></div>
+                                </div>
+                                <div class="card metric-card" data-size="small">
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Personalizable</span><span class="metric-card-actions"><button class="btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="edit" aria-label="Editar" title="Editar">✎</button></span></div>
+                                    <span class="metric-card-value" aria-live="polite">$940,50</span>
+                                </div>
+                                <div class="card metric-card" data-size="small" data-accent="red" data-accent-bar>
+                                    <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Egresos del mes</span></div>
+                                    <span class="metric-card-value" aria-live="polite">$9.800,00</span>
+                                    <div class="metric-card-change" data-trend="down"><span>▼ 6,7%</span><span>vs mes anterior</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="margin: 0 0 var(--spacing-2); font-size: var(--text-xs); font-weight: var(--font-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg2)">Footer y acciones · cambio explícito</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); gap: var(--spacing-4); justify-content: start">
+                                <div class="card metric-card" data-size="small" data-accent="cyan">
+                                    <div class="metric-card-header"><span class="metric-card-title">Dólar oficial (BNA)</span><span class="metric-card-actions"><button class="btn btn-ghost btn-icon-sm metric-card-action" type="button" data-action="refresh" aria-label="Actualizar">⟳</button></span></div>
+                                    <span class="metric-card-value" aria-live="polite">1.585</span>
+                                    <div class="metric-card-change" data-trend="up"><span>+0,32%</span><span>vs período anterior</span></div>
+                                    <div class="metric-card-footer">Fecha: 19/11/2026</div>
+                                </div>
+                                <div class="card metric-card" data-size="small" data-accent="yellow">
+                                    <div class="metric-card-header"><span class="metric-card-title">Bitcoin (BTC/USDT)</span></div>
+                                    <span class="metric-card-value" aria-live="polite">62.022</span>
+                                    <div class="metric-card-change" data-trend="down"><span>-1,66%</span><span>vs período anterior</span></div>
+                                    <div class="metric-card-footer">Fecha: 19/11/2026</div>
+                                </div>
+                                <div class="card metric-card" data-size="small" data-accent="green" data-inverse>
+                                    <div class="metric-card-header"><span class="metric-card-title">Bonos</span></div>
+                                    <span class="metric-card-value" aria-live="polite">87</span>
+                                    <div class="metric-card-change" data-trend="down"><span>-0,50%</span><span>vs período anterior</span></div>
+                                    <div class="metric-card-footer">Fecha: 19/11/2026</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="margin: 0 0 var(--spacing-2); font-size: var(--text-xs); font-weight: var(--font-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg2)">Estados · loading y error</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); gap: var(--spacing-4); justify-content: start">
+                                <div class="card metric-card" data-size="small">
+                                    <div class="metric-card-header"><span class="metric-card-title">Cargando dato</span></div>
+                                    <span class="skeleton"></span>
+                                    <span class="skeleton"></span>
+                                </div>
+                                <div class="card metric-card" data-size="small">
+                                    <div class="metric-card-header"><span class="metric-card-title">Sin conexión</span></div>
+                                    <p class="metric-card-error" role="alert">No se pudo cargar el valor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chart Gallery --></section><div class="component-nav">
+                        <a class="btn btn-secondary" href="./heatmap.html">← Heatmap</a>
+                        <a class="btn btn-secondary" href="./chart-gallery.html">Chart Gallery →</a>
+                    </div>
+            </main>
+        </div>
+
+        <button class="btn btn-icon btn-secondary docs-top" type="button" id="docs-top" aria-label="Volver arriba" title="Volver arriba">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </button>
+
+        <script src="../../src/components/calendar/calendar.js"></script>
+        <script src="../../src/components/carousel/carousel.js"></script>
+        <script src="../../src/components/select/select.js"></script>
+        <script src="../../src/components/popover/popover.js"></script>
+        <script src="../../src/components/date-picker/date-picker.js"></script>
+        <script src="../../src/components/textarea/textarea.js"></script>
+        <script src="../../src/components/slider/slider.js"></script>
+        <script src="../../src/components/progress/progress.js"></script>
+        <script src="../../src/components/scroll-area/scroll-area.js"></script>
+        <script src="../../src/components/button-group/button-group.js"></script>
+        <script src="../../src/components/collapsible/collapsible.js"></script>
+        <script src="../../src/components/accordion/accordion.js"></script>
+        <script src="../../src/components/tabs/tabs.js"></script>
+        <script src="../../src/components/modal/modal.js"></script>
+        <script src="../../src/components/toast/toast.js"></script>
+        <script src="../../src/components/combobox/combobox.js"></script>
+        <script src="../../src/components/context-menu/context-menu.js"></script>
+        <script src="../../src/components/dropdown-menu/dropdown-menu.js"></script>
+        <script src="../../src/components/menubar/menubar.js"></script>
+        <script src="../../src/components/navigation-menu/navigation-menu.js"></script>
+        <script src="../../src/components/command/command.js"></script>
+        <script src="../../src/components/resizable/resizable.js"></script>
+        <script src="../../src/components/code-block/code-block.js"></script>
+        <script src="../../src/components/heatmap/heatmap.js"></script>
+        <script src="../../src/components/card/card.js"></script>
+        <script src="../../src/components/metric-card/metric-card.js"></script>
+        <script src="../../src/components/sparkline/sparkline.js"></script>
+
+        <script>Docs.init();</script>
+        <script>
+
+const slider = document.querySelector("#slider-controlled");
+if (slider) {
+    const value = document.querySelector("#slider-controlled-value");
+    slider.addEventListener("sliderchange", (event) => {
+        slider.setValues(event.detail.values);
+        if (value) value.textContent = event.detail.values.join(", ");
+    });
+    const set = document.querySelector("#slider-controlled-set");
+    if (set) set.addEventListener("click", () => slider.setValues([80]));
+}
+const progressDemo = document.querySelector("#progress-demo");
+if (progressDemo) {
+    const button = document.querySelector("#progress-demo-button");
+    if (button) button.addEventListener("click", () => progressDemo.setValue(progressDemo.getValue() + 20));
+}
+
+if (document.getElementById("preview-heatmap") && window.Heatmap) {
+    Heatmap.render(document.getElementById("preview-heatmap"), {
+        year: 2026,
+        title: "Egresos por categoría 2026",
+        isIncome: false,
+        dimension: "category",
+        categories: ["Comida", "Transporte", "Vivienda", "Suscripciones"],
+        values: {
+            Comida: {
+                "2026-01": 1300, "2026-02": 2100, "2026-03": 6400,
+                "2026-04": { value: 980, composition: [
+                    { key: "Supermercado", value: 700 }, { key: "Delivery", value: 280 }
+                ] }
+            },
+            Transporte: { "2026-01": 420, "2026-03": 1750, "2026-11": 3100 },
+            Vivienda: { "2026-01": 1000000, "2026-06": 1200000, "2026-12": 1150000 },
+            Suscripciones: { "2026-02": 250, "2026-09": 390 }
+        }
+    });
+}
+        </script>
+    </body>
+</html>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <title>Select — Quant UI</title>
+        <link rel="stylesheet" href="../../src/index.css" />
+        <link rel="stylesheet" href="../showcase.css" />
+        <link rel="stylesheet" href="../pages.css" />
+        <script>
+            window.DocsLink = (id, isPage) =>
+                isPage ? "../showcase.html#" + id : id + ".html";
+        </script>
+        <script src="../showcase.js"></script>
+    </head>
+    <body class="bg-1">
+        <div class="dialog command-dialog" id="docs-command" data-modal role="dialog" aria-modal="true" aria-label="Buscar componentes" style="--dialog-width: 560px">
+            <div class="command">
+                <div class="command-search">
+                    <span class="command-search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    </span>
+                    <input class="input command-input" type="text" placeholder="Buscar componentes o secciones..." aria-label="Buscar componentes" />
+                </div>
+                <div class="command-list" id="docs-command-list"><div class="command-empty">Sin resultados.</div></div>
+            </div>
+        </div>
+        <script>Docs.buildCommand();</script>
+
+        <header class="docs-header">
+            <div class="docs-header__inner">
+                <a class="docs-brand" href="../showcase.html#inicio" aria-label="Quant UI, inicio">
+                    <span class="avatar" aria-hidden="true">q</span>
+                    <span>Quant UI</span>
+                    <span class="badge badge-outline">v1.0</span>
+                </a>
+                <button class="btn btn-secondary docs-search" type="button" data-modal-open="docs-command" aria-label="Buscar componentes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    <span class="docs-search__label">Buscar componentes...</span>
+                    <span class="kbd">⌘</span><span class="kbd">K</span>
+                </button>
+                <div class="docs-header__actions">
+                    <div class="btn-group" role="group" aria-label="Fondo de preview">
+                        <button class="btn btn-secondary btn-sm" type="button" data-bg="bg1" aria-pressed="true">bg1</button>
+                        <button class="btn btn-secondary btn-sm" type="button" data-bg="bg2" aria-pressed="false">bg2</button>
+                    </div>
+                    <a class="btn btn-ghost btn-icon" href="../showcase.html" aria-label="Volver al inicio" title="Volver al inicio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="docs-shell">
+            <aside class="docs-sidebar">
+                <p class="docs-sidebar__label">En esta página</p>
+                <nav id="docs-nav" aria-label="Secciones"></nav>
+                <div class="docs-sidebar__foot">
+                    <a class="btn btn-ghost btn-sm btn-block" href="./index.html">Índice de componentes →</a>
+                </div>
+            </aside>
+            <script>Docs.buildNav();</script>
+
+            <main class="docs-main component-page">
+                <nav class="breadcrumb" aria-label="Ruta">
+                        <ol class="breadcrumb-list">
+                            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../showcase.html#inicio">Inicio</a></li>
+                            <li class="breadcrumb-item"><a class="breadcrumb-link" href="./index.html">Componentes</a></li>
+                            <li class="breadcrumb-item"><span class="breadcrumb-current">Select</span></li>
+                        </ol>
+                    </nav>
+                    <div class="component-hero">
+                        <p class="docs-eyebrow">Formularios · #select</p>
+                        <h1>Select</h1>
+                        <p>Lista de opciones disparada por un trigger. El popup se abre al hacer click y se cierra con Escape o al hacer click fuera.</p>
+                        <div class="demo-row">
+                            <span class="badge badge-secondary">Componente</span>
+                            <span class="badge badge-outline">Formularios</span>
+                            <a class="btn btn-ghost btn-sm" href="../showcase.html#muestra">Ver en una pantalla real →</a>
+                        </div>
+                    </div>
+                <section class="section" id="select"><div class="panel">
+                    <span class="panel__label"
+                        ><span class="panel__label-bg1">bg1</span
+                        ><span class="panel__label-bg2">bg2</span></span
+                    >
+                    <div class="group">
+                        <h3 class="group__title">Variants</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="select">
+                                    <button class="select-trigger" type="button">
+                                        <span class="select-value">Outline</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item" data-selected>Outline</div>
+                                            <div class="select-item">Secondary</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-field">
+                                <div class="select">
+                                    <button
+                                        class="select-trigger select-trigger-secondary"
+                                        type="button"
+                                    >
+                                        <span class="select-value">Secondary</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item">Outline</div>
+                                            <div class="select-item" data-selected>Secondary</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Default</h3>
+                        <div class="preview-row">
+                            <div class="preview-field">
+                                <div class="select">
+                                    <button class="select-trigger" type="button">
+                                        <span class="select-value" data-placeholder>Theme</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item">Light</div>
+                                            <div class="select-item">Dark</div>
+                                            <div class="select-item">System</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="preview-field">
+                                <div class="select">
+                                    <button class="select-trigger" type="button">
+                                        <span class="select-value">Dark</span>
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item">Light</div>
+                                            <div class="select-item" data-selected>Dark</div>
+                                            <div class="select-item">System</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Content</h3>
+                        <div class="preview-field">
+                            <div class="select">
+                                <button class="select-trigger" type="button">
+                                    <span class="select-value">Light</span>
+                                </button>
+                                <div class="select-content">
+                                    <div class="select-group">
+                                        <div class="select-label">Appearance</div>
+                                        <div class="select-item" data-selected>Light</div>
+                                        <div class="select-item">Dark</div>
+                                        <div class="select-item">System</div>
+                                    </div>
+                                    <div class="select-separator"></div>
+                                    <div class="select-group">
+                                        <div class="select-label">Accent</div>
+                                        <div class="select-item">Blue</div>
+                                        <div class="select-item">Green</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">With search</h3>
+                        <div class="preview-field">
+                            <div class="select">
+                                <button class="select-trigger" type="button">
+                                    <span class="select-value" data-placeholder>Search a fruit...</span>
+                                </button>
+                                <div class="select-content">
+                                    <div class="select-search">
+                                        <span class="select-search-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                                        </span>
+                                        <input class="input" type="text" placeholder="Search..." aria-label="Search fruits" />
+                                    </div>
+                                    <div class="select-group">
+                                        <div class="select-item">Apple</div>
+                                        <div class="select-item">Banana</div>
+                                        <div class="select-item">Blueberry</div>
+                                        <div class="select-item">Cherry</div>
+                                        <div class="select-item">Grape</div>
+                                        <div class="select-item">Orange</div>
+                                        <div class="select-item">Peach</div>
+                                        <div class="select-item">Strawberry</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Groups with search</h3>
+                        <div class="preview-field">
+                            <div class="select">
+                                <button class="select-trigger" type="button">
+                                    <span class="select-value" data-placeholder>Search an option...</span>
+                                </button>
+                                <div class="select-content">
+                                    <div class="select-search">
+                                        <span class="select-search-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                                        </span>
+                                        <input class="input" type="text" placeholder="Search..." aria-label="Search options" />
+                                    </div>
+                                    <div class="select-group">
+                                        <div class="select-label">Appearance</div>
+                                        <div class="select-item">Light</div>
+                                        <div class="select-item">Dark</div>
+                                        <div class="select-item">System</div>
+                                    </div>
+                                    <div class="select-separator"></div>
+                                    <div class="select-group">
+                                        <div class="select-label">Accent</div>
+                                        <div class="select-item">Blue</div>
+                                        <div class="select-item">Green</div>
+                                        <div class="select-item">Red</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Scrollable</h3>
+                        <div class="preview-field">
+                            <div class="select">
+                                <button class="select-trigger" type="button">
+                                    <span class="select-value">January</span>
+                                </button>
+                                <div class="select-content">
+                                    <div class="select-group">
+                                        <div class="select-label">Months</div>
+                                        <div class="select-item" data-selected>January</div>
+                                        <div class="select-item">February</div>
+                                        <div class="select-item">March</div>
+                                        <div class="select-item">April</div>
+                                        <div class="select-item">May</div>
+                                        <div class="select-item">June</div>
+                                        <div class="select-item">July</div>
+                                        <div class="select-item">August</div>
+                                        <div class="select-item">September</div>
+                                        <div class="select-item">October</div>
+                                        <div class="select-item">November</div>
+                                        <div class="select-item">December</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Disabled</h3>
+                        <div class="preview-field">
+                            <div class="select">
+                                <button class="select-trigger" type="button" disabled>
+                                    <span class="select-value">Unavailable</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <h3 class="group__title">Invalid</h3>
+                        <div class="preview-field">
+                            <div class="field" data-invalid>
+                                <label class="label" for="select-fruit">Fruit</label>
+                                <div class="select">
+                                    <button
+                                        class="select-trigger"
+                                        id="select-fruit"
+                                        type="button"
+                                        aria-invalid="true"
+                                    >
+                                        <span class="select-value" data-placeholder
+                                            >Select a fruit</span
+                                        >
+                                    </button>
+                                    <div class="select-content">
+                                        <div class="select-group">
+                                            <div class="select-item">Apple</div>
+                                            <div class="select-item">Banana</div>
+                                            <div class="select-item">Cherry</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="field-error" role="alert">Elegí una fruta.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Native Select --></section><div class="component-nav">
+                        <a class="btn btn-secondary" href="./checkbox.html">← Checkbox</a>
+                        <a class="btn btn-secondary" href="./native-select.html">Native Select →</a>
+                    </div>
+            </main>
+        </div>
+
+        <button class="btn btn-icon btn-secondary docs-top" type="button" id="docs-top" aria-label="Volver arriba" title="Volver arriba">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </button>
+
+        <script src="../../src/components/calendar/calendar.js"></script>
+        <script src="../../src/components/carousel/carousel.js"></script>
+        <script src="../../src/components/select/select.js"></script>
+        <script src="../../src/components/popover/popover.js"></script>
+        <script src="../../src/components/date-picker/date-picker.js"></script>
+        <script src="../../src/components/textarea/textarea.js"></script>
+        <script src="../../src/components/slider/slider.js"></script>
+        <script src="../../src/components/progress/progress.js"></script>
+        <script src="../../src/components/scroll-area/scroll-area.js"></script>
+        <script src="../../src/components/button-group/button-group.js"></script>
+        <script src="../../src/components/collapsible/collapsible.js"></script>
+        <script src="../../src/components/accordion/accordion.js"></script>
+        <script src="../../src/components/tabs/tabs.js"></script>
+        <script src="../../src/components/modal/modal.js"></script>
+        <script src="../../src/components/toast/toast.js"></script>
+        <script src="../../src/components/combobox/combobox.js"></script>
+        <script src="../../src/components/context-menu/context-menu.js"></script>
+        <script src="../../src/components/dropdown-menu/dropdown-menu.js"></script>
+        <script src="../../src/components/menubar/menubar.js"></script>
+        <script src="../../src/components/navigation-menu/navigation-menu.js"></script>
+        <script src="../../src/components/command/command.js"></script>
+        <script src="../../src/components/resizable/resizable.js"></script>
+        <script src="../../src/components/code-block/code-block.js"></script>
+        <script src="../../src/components/heatmap/heatmap.js"></script>
+        <script src="../../src/components/card/card.js"></script>
+        <script src="../../src/components/metric-card/metric-card.js"></script>
+        <script src="../../src/components/sparkline/sparkline.js"></script>
+
+        <script>Docs.init();</script>
+        <script>
+
+const slider = document.querySelector("#slider-controlled");
+if (slider) {
+    const value = document.querySelector("#slider-controlled-value");
+    slider.addEventListener("sliderchange", (event) => {
+        slider.setValues(event.detail.values);
+        if (value) value.textContent = event.detail.values.join(", ");
+    });
+    const set = document.querySelector("#slider-controlled-set");
+    if (set) set.addEventListener("click", () => slider.setValues([80]));
+}
+const progressDemo = document.querySelector("#progress-demo");
+if (progressDemo) {
+    const button = document.querySelector("#progress-demo-button");
+    if (button) button.addEventListener("click", () => progressDemo.setValue(progressDemo.getValue() + 20));
+}
+
+if (document.getElementById("preview-heatmap") && window.Heatmap) {
+    Heatmap.render(document.getElementById("preview-heatmap"), {
+        year: 2026,
+        title: "Egresos por categoría 2026",
+        isIncome: false,
+        dimension: "category",
+        categories: ["Comida", "Transporte", "Vivienda", "Suscripciones"],
+        values: {
+            Comida: {
+                "2026-01": 1300, "2026-02": 2100, "2026-03": 6400,
+                "2026-04": { value: 980, composition: [
+                    { key: "Supermercado", value: 700 }, { key: "Delivery", value: 280 }
+                ] }
+            },
+            Transporte: { "2026-01": 420, "2026-03": 1750, "2026-11": 3100 },
+            Vivienda: { "2026-01": 1000000, "2026-06": 1200000, "2026-12": 1150000 },
+            Suscripciones: { "2026-02": 250, "2026-09": 390 }
+        }
+    });
+}
+        </script>
+    </body>
+</html>

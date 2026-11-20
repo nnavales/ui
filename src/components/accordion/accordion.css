@@ -1,0 +1,107 @@
+.accordion {
+    width: 100%;
+}
+
+.accordion-bordered {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.accordion-item {
+    width: 100%;
+    border-block-end: 1px solid var(--border);
+}
+
+.accordion-item:last-child {
+    border-block-end: 0;
+}
+
+.accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    width: 100%;
+    padding: var(--spacing-4) 0 var(--spacing-2);
+    font-family: var(--font-family);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--fg1);
+    text-align: start;
+    background: transparent;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-out);
+}
+
+.accordion-trigger:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.accordion-bordered .accordion-trigger {
+    padding-inline: var(--spacing-4);
+}
+
+.accordion-trigger::after {
+    content: "";
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+    transition: transform var(--duration-slow) var(--ease-default);
+}
+
+.accordion-trigger:focus-visible {
+    box-shadow: 0 0 0 2px var(--blue);
+}
+
+.accordion-item[data-open] .accordion-trigger {
+    color: var(--fg1);
+}
+
+.accordion-item[data-open] .accordion-trigger::after {
+    transform: rotate(225deg);
+}
+
+.accordion-content {
+    box-sizing: border-box;
+    display: block;
+    height: 0;
+    overflow: hidden;
+    padding-block-end: var(--spacing-4);
+    font-family: var(--font-family);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--fg2);
+    opacity: 0;
+    transition:
+        height var(--duration-slow) var(--ease-default),
+        opacity var(--duration-fast) var(--ease-out);
+}
+
+.accordion-bordered .accordion-content {
+    padding-inline: var(--spacing-4);
+}
+
+.accordion-item[data-open] .accordion-content {
+    opacity: 1;
+}
+
+.accordion-item[data-disabled] {
+    opacity: 0.5;
+}
+
+.accordion-item[data-disabled] .accordion-trigger {
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .accordion-trigger::after {
+        transition: none;
+    }
+}

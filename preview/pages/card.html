@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <title>Card — Quant UI</title>
+        <link rel="stylesheet" href="../../src/index.css" />
+        <link rel="stylesheet" href="../showcase.css" />
+        <link rel="stylesheet" href="../pages.css" />
+        <script>
+            window.DocsLink = (id, isPage) =>
+                isPage ? "../showcase.html#" + id : id + ".html";
+        </script>
+        <script src="../showcase.js"></script>
+    </head>
+    <body class="bg-1">
+        <div class="dialog command-dialog" id="docs-command" data-modal role="dialog" aria-modal="true" aria-label="Buscar componentes" style="--dialog-width: 560px">
+            <div class="command">
+                <div class="command-search">
+                    <span class="command-search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    </span>
+                    <input class="input command-input" type="text" placeholder="Buscar componentes o secciones..." aria-label="Buscar componentes" />
+                </div>
+                <div class="command-list" id="docs-command-list"><div class="command-empty">Sin resultados.</div></div>
+            </div>
+        </div>
+        <script>Docs.buildCommand();</script>
+
+        <header class="docs-header">
+            <div class="docs-header__inner">
+                <a class="docs-brand" href="../showcase.html#inicio" aria-label="Quant UI, inicio">
+                    <span class="avatar" aria-hidden="true">q</span>
+                    <span>Quant UI</span>
+                    <span class="badge badge-outline">v1.0</span>
+                </a>
+                <button class="btn btn-secondary docs-search" type="button" data-modal-open="docs-command" aria-label="Buscar componentes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    <span class="docs-search__label">Buscar componentes...</span>
+                    <span class="kbd">⌘</span><span class="kbd">K</span>
+                </button>
+                <div class="docs-header__actions">
+                    <div class="btn-group" role="group" aria-label="Fondo de preview">
+                        <button class="btn btn-secondary btn-sm" type="button" data-bg="bg1" aria-pressed="true">bg1</button>
+                        <button class="btn btn-secondary btn-sm" type="button" data-bg="bg2" aria-pressed="false">bg2</button>
+                    </div>
+                    <a class="btn btn-ghost btn-icon" href="../showcase.html" aria-label="Volver al inicio" title="Volver al inicio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="docs-shell">
+            <aside class="docs-sidebar">
+                <p class="docs-sidebar__label">En esta página</p>
+                <nav id="docs-nav" aria-label="Secciones"></nav>
+                <div class="docs-sidebar__foot">
+                    <a class="btn btn-ghost btn-sm btn-block" href="./index.html">Índice de componentes →</a>
+                </div>
+            </aside>
+            <script>Docs.buildNav();</script>
+
+            <main class="docs-main component-page">
+                <nav class="breadcrumb" aria-label="Ruta">
+                        <ol class="breadcrumb-list">
+                            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../showcase.html#inicio">Inicio</a></li>
+                            <li class="breadcrumb-item"><a class="breadcrumb-link" href="./index.html">Componentes</a></li>
+                            <li class="breadcrumb-item"><span class="breadcrumb-current">Card</span></li>
+                        </ol>
+                    </nav>
+                    <div class="component-hero">
+                        <p class="docs-eyebrow">Datos · #card</p>
+                        <h1>Card</h1>
+                        <p>Tamaños, imagen, action, listas y footer — tres composiciones reales.</p>
+                        <div class="demo-row">
+                            <span class="badge badge-secondary">Componente</span>
+                            <span class="badge badge-outline">Datos</span>
+                            <a class="btn btn-ghost btn-sm" href="../showcase.html#muestra">Ver en una pantalla real →</a>
+                        </div>
+                    </div>
+                <section class="section" id="card"><div class="panel">
+                    <span class="panel__label"
+                        ><span class="panel__label-bg1">bg1</span
+                        ><span class="panel__label-bg2">bg2</span></span
+                    >
+
+                    <div class="preview-row" style="align-items: flex-start">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Login to your account</h3>
+                                    <p class="card-description">
+                                        Enter your email below to login to your account
+                                    </p>
+                                </div>
+                                <div class="card-action">
+                                    <button class="btn btn-link" type="button">Sign Up</button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="field-group">
+                                    <div class="field">
+                                        <label class="label" for="login-email">Email</label>
+                                        <input
+                                            class="input"
+                                            id="login-email"
+                                            type="email"
+                                            placeholder="m@example.com"
+                                        />
+                                    </div>
+                                    <div class="field">
+                                        <div class="card-row">
+                                            <label class="label" for="login-password"
+                                                >Password</label
+                                            >
+                                            <button class="btn btn-link" type="button">
+                                                Forgot your password?
+                                            </button>
+                                        </div>
+                                        <input class="input" id="login-password" type="password" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer" style="flex-direction: column">
+                                <button class="btn btn-default btn-block" type="button">
+                                    Login
+                                </button>
+                                <button class="btn btn-secondary btn-block" type="button">
+                                    Login with Google
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <img
+                                class="card-image"
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%232a2f32'/%3E%3C/svg%3E"
+                                alt=""
+                            />
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Design systems meetup</h3>
+                                    <p class="card-description">
+                                        A practical talk on component APIs, accessibility, and
+                                        shipping faster.
+                                    </p>
+                                </div>
+                                <div class="card-action">
+                                    <span class="badge badge-secondary">Featured</span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-default btn-block" type="button">
+                                    View Event
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Scheduled reports</h3>
+                                    <p class="card-description">
+                                        Weekly snapshots. No more manual exports.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-list">
+                                    <button class="card-list-item" type="button">
+                                        Choose a schedule (daily, or weekly)
+                                        <svg
+                                            width="14"
+                                            height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </button>
+                                    <button class="card-list-item" type="button">
+                                        Send to channels or specific teammates
+                                        <svg
+                                            width="14"
+                                            height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </button>
+                                    <button class="card-list-item" type="button">
+                                        Include charts, tables, and key metrics
+                                        <svg
+                                            width="14"
+                                            height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="m9 18 6-6-6-6" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-footer" style="flex-direction: column">
+                                <button class="btn btn-default btn-block" type="button">
+                                    Set up scheduled reports
+                                </button>
+                                <button class="btn btn-secondary btn-block" type="button">
+                                    See what's new
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group" style="margin-block-start: var(--spacing-8)">
+                        <h3 class="group__title">Everything</h3>
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Account settings</h3>
+                                    <p class="card-description">
+                                        Every component living inside a card.
+                                    </p>
+                                </div>
+                                <div class="card-action">
+                                    <span class="badge badge-secondary">Beta</span>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="field-group">
+                                    <div class="field-group" style="flex-direction: row">
+                                        <div class="field" style="flex: 1">
+                                            <label class="label" for="mix-first">First name</label>
+                                            <input
+                                                class="input"
+                                                id="mix-first"
+                                                type="text"
+                                                placeholder="Ada"
+                                            />
+                                        </div>
+                                        <div class="field" style="flex: 1">
+                                            <label class="label" for="mix-last">Last name</label>
+                                            <input
+                                                class="input"
+                                                id="mix-last"
+                                                type="text"
+                                                placeholder="Lovelace"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div class="separator">Preferences</div>
+
+                                    <div class="field">
+                                        <span class="label">Plan</span>
+                                        <p class="field-description">Choose how you want to be billed.</p>
+                                        <div class="field field-horizontal">
+                                            <input
+                                                class="radio"
+                                                type="radio"
+                                                name="mix-plan"
+                                                id="mix-plan-monthly"
+                                                checked
+                                            />
+                                            <div class="field-content">
+                                                <span class="field-title">Monthly</span>
+                                                <p class="field-description">$9 per month</p>
+                                            </div>
+                                        </div>
+                                        <div class="field field-horizontal">
+                                            <input
+                                                class="radio"
+                                                type="radio"
+                                                name="mix-plan"
+                                                id="mix-plan-yearly"
+                                            />
+                                            <div class="field-content">
+                                                <span class="field-title">Yearly</span>
+                                                <p class="field-description">$90 per year</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="field">
+                                        <span class="label">Extras</span>
+                                        <div class="field field-horizontal">
+                                            <input
+                                                class="checkbox"
+                                                type="checkbox"
+                                                id="mix-extra-1"
+                                                checked
+                                            />
+                                            <label class="label" for="mix-extra-1"
+                                                >Priority support</label
+                                            >
+                                        </div>
+                                        <div class="field field-horizontal">
+                                            <input
+                                                class="checkbox"
+                                                type="checkbox"
+                                                id="mix-extra-2"
+                                            />
+                                            <label class="label" for="mix-extra-2"
+                                                >Custom domain</label
+                                            >
+                                        </div>
+                                    </div>
+
+                                    <div class="field field-horizontal">
+                                        <input
+                                            class="switch"
+                                            type="checkbox"
+                                            role="switch"
+                                            id="mix-digest"
+                                            checked
+                                        />
+                                        <div class="field-content">
+                                            <label class="label" for="mix-digest"
+                                                >Weekly digest</label
+                                            >
+                                            <p class="field-description">A summary every Monday.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="field">
+                                        <span class="label">Volume</span>
+                                        <div
+                                            class="slider"
+                                            data-min="0"
+                                            data-max="100"
+                                            data-values="60"
+                                        ></div>
+                                        <p class="field-description">Drag to adjust.</p>
+                                    </div>
+
+                                    <div class="progress-wrapper">
+                                        <div class="progress-header">
+                                            <span class="progress-label">Storage</span>
+                                            <span class="progress-value"></span>
+                                        </div>
+                                        <progress class="progress" value="70" max="100"></progress>
+                                    </div>
+
+                                    <div class="preview-row">
+                                        <div class="avatar-group">
+                                            <span class="avatar">AL</span>
+                                            <span class="avatar-more">+2</span>
+                                        </div>
+                                        <span class="badge badge-outline">Team plan</span>
+                                        <span class="kbd">⌘</span>
+                                        <span class="kbd">K</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-default" type="button">Save changes</button>
+                                <button class="btn btn-secondary" type="button">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alert --></section><div class="component-nav">
+                        <a class="btn btn-secondary" href="./avatar.html">← Avatar</a>
+                        <a class="btn btn-secondary" href="./alert.html">Alert →</a>
+                    </div>
+            </main>
+        </div>
+
+        <button class="btn btn-icon btn-secondary docs-top" type="button" id="docs-top" aria-label="Volver arriba" title="Volver arriba">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+        </button>
+
+        <script src="../../src/components/calendar/calendar.js"></script>
+        <script src="../../src/components/carousel/carousel.js"></script>
+        <script src="../../src/components/select/select.js"></script>
+        <script src="../../src/components/popover/popover.js"></script>
+        <script src="../../src/components/date-picker/date-picker.js"></script>
+        <script src="../../src/components/textarea/textarea.js"></script>
+        <script src="../../src/components/slider/slider.js"></script>
+        <script src="../../src/components/progress/progress.js"></script>
+        <script src="../../src/components/scroll-area/scroll-area.js"></script>
+        <script src="../../src/components/button-group/button-group.js"></script>
+        <script src="../../src/components/collapsible/collapsible.js"></script>
+        <script src="../../src/components/accordion/accordion.js"></script>
+        <script src="../../src/components/tabs/tabs.js"></script>
+        <script src="../../src/components/modal/modal.js"></script>
+        <script src="../../src/components/toast/toast.js"></script>
+        <script src="../../src/components/combobox/combobox.js"></script>
+        <script src="../../src/components/context-menu/context-menu.js"></script>
+        <script src="../../src/components/dropdown-menu/dropdown-menu.js"></script>
+        <script src="../../src/components/menubar/menubar.js"></script>
+        <script src="../../src/components/navigation-menu/navigation-menu.js"></script>
+        <script src="../../src/components/command/command.js"></script>
+        <script src="../../src/components/resizable/resizable.js"></script>
+        <script src="../../src/components/code-block/code-block.js"></script>
+        <script src="../../src/components/heatmap/heatmap.js"></script>
+        <script src="../../src/components/card/card.js"></script>
+        <script src="../../src/components/metric-card/metric-card.js"></script>
+        <script src="../../src/components/sparkline/sparkline.js"></script>
+
+        <script>Docs.init();</script>
+        <script>
+
+const slider = document.querySelector("#slider-controlled");
+if (slider) {
+    const value = document.querySelector("#slider-controlled-value");
+    slider.addEventListener("sliderchange", (event) => {
+        slider.setValues(event.detail.values);
+        if (value) value.textContent = event.detail.values.join(", ");
+    });
+    const set = document.querySelector("#slider-controlled-set");
+    if (set) set.addEventListener("click", () => slider.setValues([80]));
+}
+const progressDemo = document.querySelector("#progress-demo");
+if (progressDemo) {
+    const button = document.querySelector("#progress-demo-button");
+    if (button) button.addEventListener("click", () => progressDemo.setValue(progressDemo.getValue() + 20));
+}
+
+if (document.getElementById("preview-heatmap") && window.Heatmap) {
+    Heatmap.render(document.getElementById("preview-heatmap"), {
+        year: 2026,
+        title: "Egresos por categoría 2026",
+        isIncome: false,
+        dimension: "category",
+        categories: ["Comida", "Transporte", "Vivienda", "Suscripciones"],
+        values: {
+            Comida: {
+                "2026-01": 1300, "2026-02": 2100, "2026-03": 6400,
+                "2026-04": { value: 980, composition: [
+                    { key: "Supermercado", value: 700 }, { key: "Delivery", value: 280 }
+                ] }
+            },
+            Transporte: { "2026-01": 420, "2026-03": 1750, "2026-11": 3100 },
+            Vivienda: { "2026-01": 1000000, "2026-06": 1200000, "2026-12": 1150000 },
+            Suscripciones: { "2026-02": 250, "2026-09": 390 }
+        }
+    });
+}
+        </script>
+    </body>
+</html>

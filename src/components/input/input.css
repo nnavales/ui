@@ -18,7 +18,7 @@
         background-color var(--duration-fast) var(--ease-out);
 }
 
-/* Variants */
+
 
 .input,
 .input-outline {
@@ -31,7 +31,7 @@
     border-color: transparent;
 }
 
-/* States */
+
 
 .input::placeholder {
     color: var(--fg2);
@@ -62,7 +62,7 @@
     border-color: var(--red);
 }
 
-/* File */
+
 
 .input[type="file"] {
     display: block;

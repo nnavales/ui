@@ -1,11 +1,11 @@
 :root {
     /* Background */
     --bg1: #212527;
-    --bg2: #1c1f21;
-    --bg3: #252a2c;
+    --bg2: #1e2224;
+    --bg3: #2a2f32;
 
     /* Border */
-    --border: #2a2f32;
+    --border: #2e3438;
 
     /* Foreground */
     --fg1: #d3d9da;
@@ -17,4 +17,16 @@
     --red: #ff7a7a;
     --yellow: #e3b341;
     --blue: #79bcf6;
+
+    /* Chart palette */
+    --chart-rose: #f7abd1;
+    --chart-blue: #79bcf6;
+    --chart-sky: #aceafe;
+    --chart-cyan: #34daca;
+    --chart-green: #89e28d;
+    --chart-lilac: #bfbafa;
+    --chart-silver: #a8bec2;
+    --chart-yellow: #e3b341;
+    --chart-orange: #eca25c;
+    --chart-red: #ff7a7a;
 }
