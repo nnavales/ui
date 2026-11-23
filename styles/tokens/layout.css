@@ -1,0 +1,25 @@
+:root {
+    /* Page width presets. Used by .page and its modifiers. */
+    --page-width-xs: 480px;
+    --page-width-sm: 640px;
+    --page-width-md: 768px;
+    --page-width-lg: 1024px;
+    --page-width-xl: 1280px;
+    --page-width-2xl: 1536px;
+    --page-width-full: none;
+
+    /* Global page configuration. Override on :root or any scope. */
+    --page-width: var(--page-width-lg);
+    --page-padding: 24px;
+    --page-padding-block: 0px;
+
+    /* Shared dimensions used by focus outlines and borders */
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+    --border-width: 1px;
+
+    /* Common layout gaps */
+    --layout-gap: var(--spacing-6);
+    --layout-gap-sm: var(--spacing-3);
+    --layout-gap-lg: var(--spacing-8);
+}

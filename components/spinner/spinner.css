@@ -1,0 +1,46 @@
+.spinner {
+    display: inline-flex;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border);
+    border-top-color: var(--foreground);
+    border-radius: var(--radius-full);
+    /* Continuous spin: longer than the --duration-* scale, so kept as a literal. */
+    animation: spinner-spin 900ms linear infinite;
+}
+
+@keyframes spinner-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner-destructive {
+    border-color: color-mix(in srgb, var(--destructive) 20%, var(--surface));
+    border-top-color: var(--destructive);
+}
+
+.spinner-custom {
+    border-color: color-mix(in srgb, var(--spinner-color, var(--foreground)) 20%, var(--surface));
+    border-top-color: var(--spinner-color, var(--foreground));
+}
+
+.spinner-sm {
+    width: 12px;
+    height: 12px;
+    border-width: 1.5px;
+}
+
+.spinner-lg {
+    width: 24px;
+    height: 24px;
+    border-width: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none;
+    }
+}

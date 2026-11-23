@@ -1,0 +1,60 @@
+/* Opt-in theme: set data-theme="light" on <html> or any container. */
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    /* Accent palette — light theme. Darker than the dark-theme palette so
+       every value clears 4.5:1 on #ffffff and #eef1f2. Single source for
+       charts, semantics and syntax. */
+    --accent-rose: #b03a6e;
+    --accent-blue: #1d6fa5;
+    --accent-sky: #1c6b85;
+    --accent-cyan: #0f6f6a;
+    --accent-green: #1d7a35;
+    --accent-lilac: #6d3fa8;
+    --accent-yellow: #8a5a00;
+    --accent-orange: #a65a10;
+    --accent-red: #b3272e;
+
+    /* Surfaces and text: surface < bg < surface-2 */
+    --bg: #eef1f2;
+    --foreground: #1e2224;
+    --surface: #e4e9ea;
+    --surface-2: #ffffff;
+    --muted-foreground: #566266;
+
+    /* Borders and form controls */
+    --border: #d5dde0;
+    --hover: #ccd4d7;
+
+    /* Semantic surfaces */
+    --primary: var(--foreground);
+    --secondary: var(--surface-2);
+
+    /* Overlays and selection */
+    --overlay: rgb(20 24 26 / 0.45);
+    --selection: #d2dadd;
+    --selection-foreground: var(--foreground);
+
+    /* Darker accents keep text and focus rings legible on light surfaces. */
+    --accent: var(--accent-blue);
+    --destructive: var(--accent-red);
+    --success: var(--accent-green);
+    --warning: var(--accent-yellow);
+    --info: var(--accent-blue);
+    --focus-ring: var(--accent-blue);
+
+    /* Syntax highlighting for light surfaces */
+    --code-comment: var(--muted-foreground);
+    --code-punctuation: var(--muted-foreground);
+    --code-line-number: var(--muted-foreground);
+
+    --code-diff-added: color-mix(in srgb, var(--accent-green) 12%, transparent);
+    --code-diff-removed: color-mix(in srgb, var(--accent-red) 12%, transparent);
+    --code-atrule: var(--accent-lilac);
+    --code-function: var(--accent-cyan);
+    --code-selector: var(--accent-blue);
+    --code-number: var(--accent-rose);
+    --code-attribute: var(--muted-foreground);
+    --code-entity: var(--accent-lilac);
+}

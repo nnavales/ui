@@ -1,0 +1,125 @@
+.pagination {
+    font-size: var(--text-sm);
+}
+
+.pagination-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-1);
+    margin-block: 0;
+    margin-inline: 0;
+    padding-block: 0;
+    padding-inline: 0;
+    list-style: none;
+}
+
+.pagination-item {
+    display: inline-flex;
+}
+
+.pagination-link,
+.pagination-previous,
+.pagination-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-1-5);
+    min-width: 28px;
+    height: 28px;
+    padding: 0 var(--spacing-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    line-height: 1;
+    color: var(--muted-foreground);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    outline: none;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+}
+
+.pagination-link:hover,
+.pagination-previous:hover,
+.pagination-next:hover {
+    color: var(--foreground);
+    background: var(--surface-2);
+}
+
+.pagination-link:focus-visible,
+.pagination-previous:focus-visible,
+.pagination-next:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.pagination-link[aria-current="page"] {
+    color: var(--foreground);
+    background: var(--surface-2);
+    border-color: var(--border);
+}
+
+.pagination-link[aria-disabled="true"],
+.pagination-previous[aria-disabled="true"],
+.pagination-next[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.pagination-label {
+    display: inline;
+}
+
+.pagination-icons .pagination-previous,
+.pagination-icons .pagination-next {
+    width: 28px;
+    padding: 0;
+}
+
+.pagination-icons .pagination-label {
+    display: none;
+}
+
+.pagination-rows {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    width: 100%;
+}
+
+.pagination-rows-per-page {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    color: var(--muted-foreground);
+}
+
+.pagination-previous svg,
+.pagination-next svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagination-link,
+    .pagination-previous,
+    .pagination-next {
+        transition: none;
+    }
+}

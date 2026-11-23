@@ -1,0 +1,119 @@
+/* Preview chrome only. Tokens from the library, no decorative surfaces. */
+
+.doc-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background: var(--bg);
+    border-block-end: 1px solid var(--border);
+    padding-block: var(--spacing-3);
+}
+
+.doc-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-4);
+}
+
+.doc-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-tight);
+}
+
+.doc-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--spacing-3);
+    overflow-x: auto;
+    margin-block-start: var(--spacing-2);
+    padding-block-end: var(--spacing-1);
+}
+
+.doc-nav a {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.doc-nav a:hover,
+.doc-nav a.is-active {
+    color: var(--foreground);
+}
+
+.doc-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-10);
+    padding-block: var(--spacing-8) var(--spacing-10);
+}
+
+.doc-section { scroll-margin-top: 110px; }
+
+.doc-head {
+    margin-block-end: var(--spacing-4);
+    padding-block-end: var(--spacing-3);
+    border-block-end: 1px solid var(--border);
+}
+
+.doc-head h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-tight);
+}
+
+.doc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: var(--spacing-6);
+    align-items: start;
+}
+
+.specimen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    min-inline-size: 0;
+}
+
+.specimen-wide { grid-column: 1 / -1; }
+
+.doc-label,
+.doc-note {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+}
+
+.doc-note { margin-block-start: var(--spacing-3); }
+
+.swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+}
+
+.token-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    min-inline-size: 130px;
+}
+
+.swatch {
+    display: block;
+    inline-size: 100%;
+    block-size: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--swatch, var(--surface));
+}
+
+.doc-footer {
+    color: var(--muted-foreground);
+    font-size: var(--text-xs);
+    border-block-start: 1px solid var(--border);
+    padding-block: var(--spacing-4);
+}

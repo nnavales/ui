@@ -1,0 +1,11 @@
+/* Center: centers its content on both axes. */
+
+.center {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+}
+
+.center-screen {
+    min-height: 100dvh;
+}

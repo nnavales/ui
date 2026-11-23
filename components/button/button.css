@@ -1,0 +1,126 @@
+.btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-1-5);
+    height: var(--control-height);
+    padding: 0 var(--spacing-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--foreground);
+    background: var(--surface);
+    background-clip: padding-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out),
+        transform var(--duration-normal) var(--ease-out);
+}
+
+.btn:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.btn:hover,
+.btn[aria-expanded="true"] {
+    background: var(--hover);
+}
+
+.btn-secondary {
+    background: var(--surface-2);
+    color: var(--foreground);
+}
+
+.btn-secondary:hover,
+.btn-secondary[aria-expanded="true"] {
+    background: var(--hover);
+}
+
+.btn-ghost:hover,
+.btn-ghost[aria-expanded="true"] {
+    background: var(--hover);
+    color: var(--foreground);
+}
+
+.btn-destructive {
+    background: color-mix(in srgb, var(--destructive) 10%, transparent);
+    color: var(--destructive);
+}
+
+.btn-destructive:hover {
+    background: color-mix(in srgb, var(--destructive) 20%, transparent);
+}
+
+.btn-link {
+    height: auto;
+    padding: 0;
+    background: transparent;
+    color: var(--foreground);
+    text-decoration: none;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+}
+
+.btn-link:hover {
+    background: transparent;
+    text-decoration: underline;
+}
+
+.btn-sm {
+    height: var(--control-height-sm);
+    font-size: var(--text-xs);
+}
+
+.btn-lg {
+    height: var(--control-height-lg);
+    font-size: var(--text-base);
+}
+
+.btn svg {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+
+/* Icon buttons take their size from the button size class. */
+.btn-icon {
+    aspect-ratio: 1;
+    padding: 0;
+    gap: 0;
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.btn-between {
+    justify-content: space-between;
+}
+
+.btn-start {
+    justify-content: flex-start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
+}

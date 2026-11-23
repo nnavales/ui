@@ -1,0 +1,9 @@
+/* Spacer: flexible empty space in flex layouts. */
+
+.spacer {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.spacer-sm { flex-basis: var(--spacing-2); }
+.spacer-lg { flex-basis: var(--spacing-8); }

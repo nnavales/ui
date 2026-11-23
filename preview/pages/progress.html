@@ -1,201 +1,349 @@
 <!doctype html>
-<html lang="es">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="color-scheme" content="dark" />
-        <title>Progress — Quant UI</title>
-        <link rel="stylesheet" href="../../src/index.css" />
-        <link rel="stylesheet" href="../showcase.css" />
-        <link rel="stylesheet" href="../pages.css" />
-        <script>
-            window.DocsLink = (id, isPage) =>
-                isPage ? "../showcase.html#" + id : id + ".html";
-        </script>
-        <script src="../showcase.js"></script>
-    </head>
-    <body class="bg-1">
-        <div class="dialog command-dialog" id="docs-command" data-modal role="dialog" aria-modal="true" aria-label="Buscar componentes" style="--dialog-width: 560px">
-            <div class="command">
-                <div class="command-search">
-                    <span class="command-search-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-                    </span>
-                    <input class="input command-input" type="text" placeholder="Buscar componentes o secciones..." aria-label="Buscar componentes" />
-                </div>
-                <div class="command-list" id="docs-command-list"><div class="command-empty">Sin resultados.</div></div>
-            </div>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Progress — UI Library preview</title>
+  <link rel="stylesheet" href="../../index.css" />
+  <link rel="stylesheet" href="../assets/showcase.css" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body data-pv-page="progress">
+  <a class="pv-skip" href="#pv-main">Skip to content</a>
+  <div class="pv-shell">
+    <aside class="pv-sidebar" id="pv-sidebar">
+      <div class="scroll-area pv-sidebar-scroll" aria-label="Component navigation">
+        <a class="pv-brand" href="../index.html">
+          <span class="pv-brand-mark">u</span>
+          <span class="pv-brand-name">UI Library</span>
+        </a>
+        <label class="pv-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input data-pv-search type="search" placeholder="Filter components…" aria-label="Filter components" autocomplete="off" />
+          <kbd class="kbd">/</kbd>
+        </label>
+        <nav class="pv-nav" aria-label="Components">
+          <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Foundations</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="design tokens design-tokens foundations every semantic token used by the library, printed by name and shown as a swatch. spacing, radius, elevation, layering and motion tokens are listed with their real names." href="design-tokens.html">Design tokens</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="themes and token cascading themes foundations the default dark theme, a nested light theme and a custom brand scope. each surface holds the same real components so inherited tokens are easy to compare." href="themes.html">Themes and token cascading</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Layout</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="page widths page-widths layout .page caps its max-width with --page-width. the ruler below uses a documented inline override; the single-page showcase has a page width selector in its toolbar for live switching." href="page-widths.html">Page widths</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="container container layout layout-only wrapper that constrains its own width and centers itself. no surface, no slots, no internal spacing — surfaces live on .card and spacing on the composition primitives." href="container.html">Container</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="stack stack layout vertical composition with a gap owned by the wrapper. spacing comes from shared layout and spacing tokens." href="stack.html">Stack</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="cluster cluster layout a wrapping group of inline items with a consistent gap. many badges are used here to force wrapping." href="cluster.html">Cluster</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="grid grid layout intrinsic responsive columns with no breakpoints: repeat(auto-fit, minmax(min(240px, 100%), 1fr))." href="grid.html">Grid</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="center center layout centering on both axes, either inside its own box or against the viewport." href="center.html">Center</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="divider divider layout a restrained 1px rule using --border, available on the horizontal or vertical axis." href="divider.html">Divider</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="spacer spacer layout empty flex space: a flexible .spacer, or the fixed-basis .spacer-sm and .spacer-lg variants." href="spacer.html">Spacer</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Actions</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="button button actions actions and links: variants, sizes, icon buttons, shapes and every documented state." href="button.html">Button</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="button group button-group actions related buttons joined with shared borders, including toggle, vertical, separator and text variants." href="button-group.html">Button Group</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Forms</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="input input forms styled text field with both variants, placeholder/value, file input and the disabled, invalid and required states." href="input.html">Input</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="input group input-group forms addons around inputs and textareas, in every variant and state." href="input-group.html">Input Group</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="textarea textarea forms multiline field with its resize wrapper, secondary variant and the disabled/invalid states." href="textarea.html">Textarea</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="checkbox checkbox forms native binary control with secondary variant, checked/disabled/invalid states and grouped lists." href="checkbox.html">Checkbox</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="radio radio forms single-choice control with both variants, checked/disabled/invalid states and labelled fieldset groups." href="radio.html">Radio</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="switch switch forms native checkbox with role=&quot;switch&quot;: both sizes, both variants and checked/disabled/invalid states." href="switch.html">Switch</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="label &amp; field label-field forms form scaffolding: labels, titles, descriptions, errors, grouped fields, horizontal rows and disabled groups." href="label-field.html">Label &amp; Field</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="native select native-select forms styled native &lt;select&gt; with its wrapper, secondary variant, option groups and disabled/invalid states." href="native-select.html">Native Select</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="select select forms custom listbox with trigger, placeholder, search, grouped items, empty state and disabled/invalid hosts." href="select.html">Select</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="combobox combobox forms filterable autocomplete: single select, multi-select chips, groups, empty state and disabled/invalid hosts." href="combobox.html">Combobox</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="command command forms searchable command palette with groups, icons, shortcuts, disabled actions and an empty state. opens as a modal." href="command.html">Command</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="slider slider forms single and multi-thumb ranges, vertical orientation, custom bounds, controlled and disabled hosts." href="slider.html">Slider</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="calendar calendar forms empty [data-calendar] hosts auto-mounted by calendar.js on domcontentloaded through its own calendar.init() call." href="calendar.html">Calendar</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="date picker date-picker forms calendar in a popover with required trigger/content/calendar slots and optional value, presets and footer slots." href="date-picker.html">Date Picker</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Data display</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="scroll area scroll-area data display a scrollable region with a custom thin scrollbar, keyboard focus and optional horizontal orientation." href="scroll-area.html">Scroll area</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="card card data display content surface with header, content and footer slots, plus the small, row, list and image layouts." href="card.html">Card</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="metric card metric-card data display kpi surfaces showing accents, sizes, trends, empty and error states, actions, click activation and accent bars." href="metric-card.html">Metric card</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="badge badge data display compact status pills with default, secondary, destructive and custom variants, icon helpers and rounded counters." href="badge.html">Badge</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="avatar avatar data display image or initials avatars with status dots, overlapping groups and an overflow indicator." href="avatar.html">Avatar</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="attachment attachment data display file rows with media, metadata and actions, all sizes and layouts, the group wrapper and every upload state." href="attachment.html">Attachment</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="table table data display responsive data table with caption, head, scoped headers, rows, cells and a footer; the table itself scrolls horizontally." href="table.html">Table</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="item item data display generic list rows with media, content, header/footer, actions, link, outline, muted and separator variants." href="item.html">Item</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="kbd kbd data display keyboard key labels used alone and inside key combinations in text." href="kbd.html">Kbd</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="separator separator data display horizontal rules, rules with centred text, native hr usage and a vertical separator between content." href="separator.html">Separator</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="code block code-block data display syntax-highlighted code with filename, copy button, line numbers, language classes, diffs and collapsed height." href="code-block.html">Code block</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="carousel carousel data display sliding content driven by data-carousel: viewport, items, control alignment, dots and sizing options." href="carousel.html">Carousel</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="resizable resizable data display panel groups with draggable separators; sizes come from data-size on each panel." href="resizable.html">Resizable</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Feedback</h2>
+          <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="progress progress feedback determinate native progress bars with percentage output, a custom maximum and labelled wrappers." href="progress.html" aria-current="page">Progress</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="toast toast feedback transient notifications by type, shown here as static markup (the library creates toasts at runtime via the toast api)." href="toast.html">Toast</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="alert alert feedback attention messages with icon, title, description and an optional action, including the destructive variant." href="alert.html">Alert</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="skeleton skeleton feedback pulse placeholders for text, avatars, whole cards and loading metric values." href="skeleton.html">Skeleton</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="spinner spinner feedback loading indicators in three sizes and three color schemes, with a custom token override and in-button usage." href="spinner.html">Spinner</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="empty empty feedback empty states with media, title, description and an action area." href="empty.html">Empty</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html">Dialog</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tooltip tooltip overlays small hover/focus hints linked to their trigger with role=&quot;tooltip&quot; and aria-describedby." href="tooltip.html">Tooltip</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dropdown menu dropdown-menu overlays click-driven action menu with groups, labels, shortcuts, checkbox/radio items, submenus, destructive and disabled items." href="dropdown-menu.html">Dropdown Menu</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html">Pagination</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html">Tabs</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html">Chart</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="ambient background ambient-background effects hero exacto del sitio: mismo glsl, uniforms, fases de animación y cuadrícula." href="ambient-background.html">Ambient background</a>
+        </section>
+        <section class="pv-group" data-pv-group>
+          <h2 class="pv-group-title" data-pv-group-title>Reference</h2>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="component index component-index reference checklist of all 61 component directories, with a short purpose and js/css-only status taken from the presence of a &lt;name&gt;.js file." href="component-index.html">Component index</a>
+        </section>
+        </nav>
+        <section class="pv-onpage" data-pv-onpage>
+        <h2 class="pv-group-title">On this page</h2>
+        <a class="pv-onpage-link" href="#pv-label-1">Values — 0 / 25 / 60 / 100</a>
+        <a class="pv-onpage-link" href="#pv-label-2">Variants — default / .progress-secondary</a>
+        <a class="pv-onpage-link" href="#pv-label-3">Custom max — 200</a>
+        <a class="pv-onpage-link" href="#pv-label-4">With label and value — .progress-wrapper</a>
+        <a class="pv-onpage-link" href="#pv-label-5">Wrapper at 0 and 100</a>
+      </section>
+      </div>
+    </aside>
+    <button class="pv-menu-btn btn btn-secondary btn-icon" data-pv-menu type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+    </button>
+    <div class="pv-backdrop" data-pv-backdrop></div>
+    <div class="pv-main-wrap">
+      <header class="pv-header">
+        <span class="pv-header-title">Progress</span>
+        <div class="pv-header-actions">
+          <button class="btn btn-secondary btn-sm" data-pv-theme type="button">Light theme</button>
         </div>
-        <script>Docs.buildCommand();</script>
-
-        <header class="docs-header">
-            <div class="docs-header__inner">
-                <a class="docs-brand" href="../showcase.html#inicio" aria-label="Quant UI, inicio">
-                    <span class="avatar" aria-hidden="true">q</span>
-                    <span>Quant UI</span>
-                    <span class="badge badge-outline">v1.0</span>
-                </a>
-                <button class="btn btn-secondary docs-search" type="button" data-modal-open="docs-command" aria-label="Buscar componentes">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-                    <span class="docs-search__label">Buscar componentes...</span>
-                    <span class="kbd">⌘</span><span class="kbd">K</span>
-                </button>
-                <div class="docs-header__actions">
-                    <div class="btn-group" role="group" aria-label="Fondo de preview">
-                        <button class="btn btn-secondary btn-sm" type="button" data-bg="bg1" aria-pressed="true">bg1</button>
-                        <button class="btn btn-secondary btn-sm" type="button" data-bg="bg2" aria-pressed="false">bg2</button>
-                    </div>
-                    <a class="btn btn-ghost btn-icon" href="../showcase.html" aria-label="Volver al inicio" title="Volver al inicio">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg>
-                    </a>
-                </div>
-            </div>
-        </header>
-
-        <div class="docs-shell">
-            <aside class="docs-sidebar">
-                <p class="docs-sidebar__label">En esta página</p>
-                <nav id="docs-nav" aria-label="Secciones"></nav>
-                <div class="docs-sidebar__foot">
-                    <a class="btn btn-ghost btn-sm btn-block" href="./index.html">Índice de componentes →</a>
-                </div>
-            </aside>
-            <script>Docs.buildNav();</script>
-
-            <main class="docs-main component-page">
-                <nav class="breadcrumb" aria-label="Ruta">
-                        <ol class="breadcrumb-list">
-                            <li class="breadcrumb-item"><a class="breadcrumb-link" href="../showcase.html#inicio">Inicio</a></li>
-                            <li class="breadcrumb-item"><a class="breadcrumb-link" href="./index.html">Componentes</a></li>
-                            <li class="breadcrumb-item"><span class="breadcrumb-current">Progress</span></li>
-                        </ol>
-                    </nav>
-                    <div class="component-hero">
-                        <p class="docs-eyebrow">Feedback · #progress</p>
-                        <h1>Progress</h1>
-                        <p>Barra de progreso nativa. El valor sale del atributo value/max, sin JS.</p>
-                        <div class="demo-row">
-                            <span class="badge badge-secondary">Componente</span>
-                            <span class="badge badge-outline">Feedback</span>
-                            <a class="btn btn-ghost btn-sm" href="../showcase.html#muestra">Ver en una pantalla real →</a>
-                        </div>
-                    </div>
-                <section class="section" id="progress"><div class="panel">
-                    <span class="panel__label"
-                        ><span class="panel__label-bg1">bg1</span
-                        ><span class="panel__label-bg2">bg2</span></span
-                    >
-                    <div class="group">
-                        <h3 class="group__title">Default</h3>
-                        <div class="preview-field">
-                            <progress class="progress" value="0" max="100"></progress>
-                            <progress class="progress" value="25" max="100"></progress>
-                            <progress class="progress" value="60" max="100"></progress>
-                            <progress class="progress" value="100" max="100"></progress>
-                        </div>
-                    </div>
-                    <div class="group">
-                        <h3 class="group__title">With label and value</h3>
-                        <div class="preview-field">
-                            <div class="progress-wrapper" id="progress-demo">
-                                <div class="progress-header">
-                                    <span class="progress-label">Uploading</span>
-                                    <span class="progress-value"></span>
-                                </div>
-                                <progress class="progress" value="40" max="100"></progress>
-                            </div>
-                        </div>
-                        <div class="preview-row">
-                            <button
-                                class="btn btn-secondary"
-                                type="button"
-                                id="progress-demo-button"
-                            >
-                                Subir 20%
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Avatar --></section><div class="component-nav">
-                        <a class="btn btn-secondary" href="./skeleton.html">← Skeleton</a>
-                        <a class="btn btn-secondary" href="./avatar.html">Avatar →</a>
-                    </div>
-            </main>
+      </header>
+      <main class="pv-main" id="pv-main">
+        <div class="pv-hero">
+          <p class="pv-eyebrow">Feedback · progress</p>
+          <h1>Progress</h1>
+          <p class="pv-lede">Determinate native progress bars with percentage output, a custom maximum and labelled wrappers.</p>
         </div>
-
-        <button class="btn btn-icon btn-secondary docs-top" type="button" id="docs-top" aria-label="Volver arriba" title="Volver arriba">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
-        </button>
-
-        <script src="../../src/components/calendar/calendar.js"></script>
-        <script src="../../src/components/carousel/carousel.js"></script>
-        <script src="../../src/components/select/select.js"></script>
-        <script src="../../src/components/popover/popover.js"></script>
-        <script src="../../src/components/date-picker/date-picker.js"></script>
-        <script src="../../src/components/textarea/textarea.js"></script>
-        <script src="../../src/components/slider/slider.js"></script>
-        <script src="../../src/components/progress/progress.js"></script>
-        <script src="../../src/components/scroll-area/scroll-area.js"></script>
-        <script src="../../src/components/button-group/button-group.js"></script>
-        <script src="../../src/components/collapsible/collapsible.js"></script>
-        <script src="../../src/components/accordion/accordion.js"></script>
-        <script src="../../src/components/tabs/tabs.js"></script>
-        <script src="../../src/components/modal/modal.js"></script>
-        <script src="../../src/components/toast/toast.js"></script>
-        <script src="../../src/components/combobox/combobox.js"></script>
-        <script src="../../src/components/context-menu/context-menu.js"></script>
-        <script src="../../src/components/dropdown-menu/dropdown-menu.js"></script>
-        <script src="../../src/components/menubar/menubar.js"></script>
-        <script src="../../src/components/navigation-menu/navigation-menu.js"></script>
-        <script src="../../src/components/command/command.js"></script>
-        <script src="../../src/components/resizable/resizable.js"></script>
-        <script src="../../src/components/code-block/code-block.js"></script>
-        <script src="../../src/components/heatmap/heatmap.js"></script>
-        <script src="../../src/components/card/card.js"></script>
-        <script src="../../src/components/metric-card/metric-card.js"></script>
-        <script src="../../src/components/sparkline/sparkline.js"></script>
-
-        <script>Docs.init();</script>
-        <script>
-
-const slider = document.querySelector("#slider-controlled");
-if (slider) {
-    const value = document.querySelector("#slider-controlled-value");
-    slider.addEventListener("sliderchange", (event) => {
-        slider.setValues(event.detail.values);
-        if (value) value.textContent = event.detail.values.join(", ");
-    });
-    const set = document.querySelector("#slider-controlled-set");
-    if (set) set.addEventListener("click", () => slider.setValues([80]));
-}
-const progressDemo = document.querySelector("#progress-demo");
-if (progressDemo) {
-    const button = document.querySelector("#progress-demo-button");
-    if (button) button.addEventListener("click", () => progressDemo.setValue(progressDemo.getValue() + 20));
-}
-
-if (document.getElementById("preview-heatmap") && window.Heatmap) {
-    Heatmap.render(document.getElementById("preview-heatmap"), {
-        year: 2026,
-        title: "Egresos por categoría 2026",
-        isIncome: false,
-        dimension: "category",
-        categories: ["Comida", "Transporte", "Vivienda", "Suscripciones"],
-        values: {
-            Comida: {
-                "2026-01": 1300, "2026-02": 2100, "2026-03": 6400,
-                "2026-04": { value: 980, composition: [
-                    { key: "Supermercado", value: 700 }, { key: "Delivery", value: 280 }
-                ] }
-            },
-            Transporte: { "2026-01": 420, "2026-03": 1750, "2026-11": 3100 },
-            Vivienda: { "2026-01": 1000000, "2026-06": 1200000, "2026-12": 1150000 },
-            Suscripciones: { "2026-02": 250, "2026-09": 390 }
-        }
-    });
-}
-        </script>
-    </body>
+            <section class="pv-hooks" aria-labelledby="pv-hooks-title">
+        <h2 class="pv-hooks-title" id="pv-hooks-title">Class &amp; attribute hooks <span class="pv-hooks-note">components/progress/ · .progress</span></h2>
+        <div class="pv-hooks-row"><span class="pv-hooks-key">Classes</span><div class="pv-hooks-list"><code class="badge">progress</code> <code class="badge">progress-header</code> <code class="badge">progress-label</code> <code class="badge">progress-secondary</code> <code class="badge">progress-value</code> <code class="badge">progress-wrapper</code></div></div>
+      </section>
+      <article class="pv-content">
+<div class="doc-grid">
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-1">Values — 0 / 25 / 60 / 100</div>
+      <div class="field" style="max-width: min(260px, 100%)">
+        <progress class="progress" value="0" max="100" aria-label="Upload progress, 0 percent"></progress>
+        <progress class="progress" value="25" max="100" aria-label="Upload progress, 25 percent"></progress>
+        <progress class="progress" value="60" max="100" aria-label="Upload progress, 60 percent"></progress>
+        <progress class="progress" value="100" max="100" aria-label="Upload progress, 100 percent"></progress>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;field&quot; style=&quot;max-width: min(260px, 100%)&quot;&gt;
+        &lt;progress class=&quot;progress&quot; value=&quot;0&quot; max=&quot;100&quot; aria-label=&quot;Upload progress, 0 percent&quot;&gt;&lt;/progress&gt;
+        &lt;progress class=&quot;progress&quot; value=&quot;25&quot; max=&quot;100&quot; aria-label=&quot;Upload progress, 25 percent&quot;&gt;&lt;/progress&gt;
+        &lt;progress class=&quot;progress&quot; value=&quot;60&quot; max=&quot;100&quot; aria-label=&quot;Upload progress, 60 percent&quot;&gt;&lt;/progress&gt;
+        &lt;progress class=&quot;progress&quot; value=&quot;100&quot; max=&quot;100&quot; aria-label=&quot;Upload progress, 100 percent&quot;&gt;&lt;/progress&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-2">Variants — default / .progress-secondary</div>
+      <div class="field" style="max-width: min(260px, 100%)">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-label">Default</span>
+            <span class="progress-value"></span>
+          </div>
+          <progress class="progress" value="60" max="100" aria-label="Default progress"></progress>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-label">Secondary</span>
+            <span class="progress-value"></span>
+          </div>
+          <progress class="progress progress-secondary" value="60" max="100" aria-label="Secondary progress"></progress>
+        </div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;field&quot; style=&quot;max-width: min(260px, 100%)&quot;&gt;
+        &lt;div class=&quot;progress-wrapper&quot;&gt;
+          &lt;div class=&quot;progress-header&quot;&gt;
+            &lt;span class=&quot;progress-label&quot;&gt;Default&lt;/span&gt;
+            &lt;span class=&quot;progress-value&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;progress class=&quot;progress&quot; value=&quot;60&quot; max=&quot;100&quot; aria-label=&quot;Default progress&quot;&gt;&lt;/progress&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;progress-wrapper&quot;&gt;
+          &lt;div class=&quot;progress-header&quot;&gt;
+            &lt;span class=&quot;progress-label&quot;&gt;Secondary&lt;/span&gt;
+            &lt;span class=&quot;progress-value&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;progress class=&quot;progress progress-secondary&quot; value=&quot;60&quot; max=&quot;100&quot; aria-label=&quot;Secondary progress&quot;&gt;&lt;/progress&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-3">Custom max — 200</div>
+      <div class="field" style="max-width: min(260px, 100%)">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-label">Items processed</span>
+            <span class="progress-value"></span>
+          </div>
+          <progress class="progress" value="50" max="200" aria-label="Items processed"></progress>
+        </div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;field&quot; style=&quot;max-width: min(260px, 100%)&quot;&gt;
+        &lt;div class=&quot;progress-wrapper&quot;&gt;
+          &lt;div class=&quot;progress-header&quot;&gt;
+            &lt;span class=&quot;progress-label&quot;&gt;Items processed&lt;/span&gt;
+            &lt;span class=&quot;progress-value&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;progress class=&quot;progress&quot; value=&quot;50&quot; max=&quot;200&quot; aria-label=&quot;Items processed&quot;&gt;&lt;/progress&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-4">With label and value — .progress-wrapper</div>
+      <div class="field" style="max-width: min(260px, 100%)">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-label">Uploading</span>
+            <span class="progress-value"></span>
+          </div>
+          <progress class="progress" value="40" max="100" aria-label="Uploading"></progress>
+        </div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;field&quot; style=&quot;max-width: min(260px, 100%)&quot;&gt;
+        &lt;div class=&quot;progress-wrapper&quot;&gt;
+          &lt;div class=&quot;progress-header&quot;&gt;
+            &lt;span class=&quot;progress-label&quot;&gt;Uploading&lt;/span&gt;
+            &lt;span class=&quot;progress-value&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;progress class=&quot;progress&quot; value=&quot;40&quot; max=&quot;100&quot; aria-label=&quot;Uploading&quot;&gt;&lt;/progress&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-5">Wrapper at 0 and 100</div>
+      <div class="field" style="max-width: min(260px, 100%)">
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-label">Starting</span>
+            <span class="progress-value"></span>
+          </div>
+          <progress class="progress" value="0" max="100" aria-label="Starting"></progress>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-header">
+            <span class="progress-label">Complete</span>
+            <span class="progress-value"></span>
+          </div>
+          <progress class="progress" value="100" max="100" aria-label="Complete"></progress>
+        </div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;field&quot; style=&quot;max-width: min(260px, 100%)&quot;&gt;
+        &lt;div class=&quot;progress-wrapper&quot;&gt;
+          &lt;div class=&quot;progress-header&quot;&gt;
+            &lt;span class=&quot;progress-label&quot;&gt;Starting&lt;/span&gt;
+            &lt;span class=&quot;progress-value&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;progress class=&quot;progress&quot; value=&quot;0&quot; max=&quot;100&quot; aria-label=&quot;Starting&quot;&gt;&lt;/progress&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;progress-wrapper&quot;&gt;
+          &lt;div class=&quot;progress-header&quot;&gt;
+            &lt;span class=&quot;progress-label&quot;&gt;Complete&lt;/span&gt;
+            &lt;span class=&quot;progress-value&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;progress class=&quot;progress&quot; value=&quot;100&quot; max=&quot;100&quot; aria-label=&quot;Complete&quot;&gt;&lt;/progress&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <p class="doc-note">The native <code>max</code> and <code>value</code> attributes drive the bar; <code>.progress-value</code> is filled with the rounded percentage by <code>Progress.init()</code>. Calling <code>setValue(next)</code> on the wrapper clamps the value and bubbles <code>progresschange</code> with <code>detail: { value }</code>. There is no indeterminate variant in the library API.</p>
+  </div>
+      </article>
+      <nav class="pv-pager" aria-label="Component pagination">
+        <a class="pv-pager-link" href="slider.html"><span>← Previous</span><strong>Slider</strong></a>
+        <a class="pv-pager-link pv-pager-next" href="dialog.html"><span>Next →</span><strong>Dialog</strong></a>
+      </nav>
+      </main>
+    </div>
+  </div>
+  <script src="../assets/site.js"></script>
+    <script src="../../components/select/select.js"></script>
+    <script src="../../components/calendar/calendar.js"></script>
+    <script src="../../components/date-picker/date-picker.js"></script>
+    <script src="../../components/carousel/carousel.js"></script>
+    <script src="../../components/modal/modal.js"></script>
+    <script src="../../components/popover/popover.js"></script>
+    <script src="../../components/textarea/textarea.js"></script>
+    <script src="../../components/slider/slider.js"></script>
+    <script src="../../components/progress/progress.js"></script>
+    <script src="../../components/scroll-area/scroll-area.js"></script>
+    <script src="../../components/button-group/button-group.js"></script>
+    <script src="../../components/collapsible/collapsible.js"></script>
+    <script src="../../components/accordion/accordion.js"></script>
+    <script src="../../components/tabs/tabs.js"></script>
+    <script src="../../components/toast/toast.js"></script>
+    <script src="../../components/combobox/combobox.js"></script>
+    <script src="../../components/context-menu/context-menu.js"></script>
+    <script src="../../components/dropdown-menu/dropdown-menu.js"></script>
+    <script src="../../components/menubar/menubar.js"></script>
+    <script src="../../components/navigation-menu/navigation-menu.js"></script>
+    <script src="../../components/command/command.js"></script>
+    <script src="../../components/resizable/resizable.js"></script>
+    <script src="../../components/card/card.js"></script>
+    <script src="../../components/metric-card/metric-card.js"></script>
+    <script src="../../components/ambient-background/ambient-background.js"></script>
+</body>
 </html>

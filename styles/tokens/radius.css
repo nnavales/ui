@@ -1,0 +1,5 @@
+:root {
+    /* The library's single corner radius. */
+    --radius: 8px;
+    --radius-full: 999px;
+}

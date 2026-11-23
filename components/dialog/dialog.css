@@ -1,0 +1,95 @@
+.dialog {
+    position: fixed;
+    z-index: var(--z-dialog);
+    inset: 0;
+    width: min(var(--dialog-width, 448px), calc(100vw - var(--spacing-8)));
+    height: max-content;
+    max-height: var(--dialog-max-height, calc(100dvh - var(--spacing-8)));
+    margin: auto;
+    padding: var(--spacing-6);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+}
+
+.dialog-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    margin-block-end: var(--spacing-4);
+}
+
+.dialog-title,
+.dialog-description {
+    margin-block: 0;
+}
+
+.dialog-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+    color: var(--foreground);
+}
+
+.dialog-description {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+}
+
+.dialog-content {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--foreground);
+}
+
+.dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--spacing-2);
+    margin-block-start: var(--spacing-6);
+}
+
+
+
+.dialog-centered .dialog-header {
+    align-items: center;
+    text-align: center;
+}
+
+.dialog-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-block-end: var(--spacing-3);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--foreground);
+}
+
+.dialog-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.dialog-centered .dialog-footer {
+    margin-inline: calc(-1 * var(--spacing-6));
+    margin-block-end: calc(-1 * var(--spacing-6));
+    padding: var(--spacing-4) var(--spacing-6);
+    border-block-start: 1px solid var(--border);
+}
+
+.dialog-centered .dialog-footer .btn {
+    flex: 1;
+}
+
+.dialog-destructive .dialog-icon {
+    background: color-mix(in srgb, var(--destructive) 15%, transparent);
+    color: var(--destructive);
+}
+
+

@@ -1,0 +1,46 @@
+/* Copiado literal del hero provisto. La única omisión es el reset global
+   `html, body { ... background: #fafafa }`: en la librería sobrescribiría los
+   temas claro/oscuro de todo el sitio. Todo lo demás está igual. */
+
+.hero {
+  position: relative; overflow: hidden; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #9cc1e7 0%, rgba(250,250,250,0) 100%);
+}
+.layer {
+  position: absolute; inset: 0;
+  -webkit-mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
+          mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
+}
+.layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+#shader { z-index: 0; overflow: hidden; }
+#grid   { z-index: 5; }
+.content { position: relative; z-index: 10; text-align: center; color: #1b2b4b; }
+.content h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0; opacity: .92; }
+
+/* --- Agregado para el preview: vista a pantalla completa --- */
+.hero--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  min-height: 100dvh;
+  border-radius: 0;
+}
+.hero-exit {
+  position: absolute;
+  inset-block-start: var(--spacing-4);
+  inset-inline-end: var(--spacing-4);
+  z-index: 20;
+  padding: var(--spacing-2) var(--spacing-4);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.18);
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.hero-exit:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}

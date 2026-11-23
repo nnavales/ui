@@ -1,0 +1,8 @@
+/* Container: layout only. Constrains width and centers horizontally. */
+
+.container {
+    width: 100%;
+    max-inline-size: var(--container-width, 100%);
+    margin-inline: auto;
+    min-inline-size: 0;
+}

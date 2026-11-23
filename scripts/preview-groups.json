@@ -1,0 +1,136 @@
+{
+  "groups": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "items": [
+        "design-tokens",
+        "themes"
+      ]
+    },
+    {
+      "id": "layout",
+      "title": "Layout",
+      "items": [
+        "page-widths",
+        "container",
+        "stack",
+        "cluster",
+        "grid",
+        "center",
+        "divider",
+        "spacer"
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "items": [
+        "button",
+        "button-group"
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "Forms",
+      "items": [
+        "input",
+        "input-group",
+        "textarea",
+        "checkbox",
+        "radio",
+        "switch",
+        "label-field",
+        "native-select",
+        "select",
+        "combobox",
+        "command",
+        "slider",
+        "calendar",
+        "date-picker"
+      ]
+    },
+    {
+      "id": "data",
+      "title": "Data display",
+      "items": [
+        "scroll-area",
+        "card",
+        "metric-card",
+        "badge",
+        "avatar",
+        "attachment",
+        "table",
+        "item",
+        "kbd",
+        "separator",
+        "code-block",
+        "carousel",
+        "resizable"
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback",
+      "items": [
+        "progress",
+        "toast",
+        "alert",
+        "skeleton",
+        "spinner",
+        "empty"
+      ]
+    },
+    {
+      "id": "overlays",
+      "title": "Overlays",
+      "items": [
+        "dialog",
+        "sheet",
+        "drawer",
+        "modal",
+        "popover",
+        "hover-card",
+        "tooltip",
+        "dropdown-menu",
+        "context-menu",
+        "menubar",
+        "navigation-menu",
+        "accordion",
+        "collapsible"
+      ]
+    },
+    {
+      "id": "navigation",
+      "title": "Navigation",
+      "items": [
+        "pagination",
+        "breadcrumb",
+        "tabs"
+      ]
+    },
+    {
+      "id": "charts",
+      "title": "Charts",
+      "items": [
+        "chart",
+        "chart-card",
+        "chart-gallery"
+      ]
+    },
+    {
+      "id": "effects",
+      "title": "Effects",
+      "items": [
+        "ambient-background"
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Reference",
+      "items": [
+        "component-index"
+      ]
+    }
+  ]
+}

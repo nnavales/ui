@@ -1,0 +1,67 @@
+.input {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--control-height);
+    padding: 0 var(--spacing-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-normal);
+    line-height: 1;
+    color: var(--foreground);
+    background: var(--surface);
+    background-clip: padding-box;
+    border: 0;
+    border-radius: var(--radius);
+    outline: none;
+    transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.input-lg {
+    height: var(--control-height-lg);
+}
+
+.input-secondary {
+    background: var(--surface-2);
+}
+
+.input::placeholder {
+    color: var(--muted-foreground);
+}
+
+.input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.input.input-invalid,
+.input[aria-invalid="true"],
+.input:user-invalid {
+    color: var(--destructive);
+    background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
+}
+
+.input-secondary.input-invalid,
+.input-secondary[aria-invalid="true"],
+.input-secondary:user-invalid {
+    background: color-mix(in srgb, var(--destructive) 10%, var(--surface-2));
+}
+
+.input[type="file"] {
+    display: block;
+    line-height: 26px;
+}
+
+.input[type="file"]::file-selector-button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0 var(--spacing-2) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .input {
+        transition: none;
+    }
+}

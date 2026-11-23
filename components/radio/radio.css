@@ -1,0 +1,77 @@
+.radio {
+    --radio-size: 16px;
+
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    position: relative;
+    width: var(--radio-size);
+    height: var(--radio-size);
+    margin: 0;
+    background: var(--surface);
+    border: 0;
+    border-radius: var(--radius-full);
+    outline: none;
+    cursor: pointer;
+}
+
+.radio-secondary {
+    background: var(--surface-2);
+}
+
+.radio-lg {
+    --radio-size: 20px;
+}
+
+/* Transparent overlay expands the hit area to 24px without resizing the glyph. */
+.radio::before {
+    content: "";
+    position: absolute;
+    inset: calc((var(--radio-size) - 24px) / 2);
+}
+
+.radio::after {
+    --dot-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 0 0 16a8 8 0 0 0 0-16z M8 4.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7z'/%3E%3C/svg%3E");
+    content: "";
+    width: calc(var(--radio-size) - 2px);
+    height: calc(var(--radio-size) - 2px);
+    background: var(--foreground);
+    -webkit-mask: var(--dot-mask) center / 100% 100% no-repeat;
+    mask: var(--dot-mask) center / 100% 100% no-repeat;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.radio:checked::after {
+    opacity: 1;
+}
+
+.radio:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.radio:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.radio[aria-invalid="true"] {
+    background: color-mix(in srgb, var(--destructive) 20%, var(--surface));
+}
+
+.radio-secondary[aria-invalid="true"] {
+    background: color-mix(in srgb, var(--destructive) 20%, var(--surface-2));
+}
+
+.radio[aria-invalid="true"]::after {
+    background: var(--destructive);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .radio::after {
+        transition: none;
+    }
+}

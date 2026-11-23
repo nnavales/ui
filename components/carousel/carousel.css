@@ -1,0 +1,97 @@
+.carousel {
+    position: relative;
+    width: 100%;
+}
+
+.carousel-viewport {
+    overflow: hidden;
+    outline: none;
+}
+
+.carousel-viewport:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: -2px;
+}
+
+.carousel-content {
+    display: flex;
+    align-items: stretch;
+    gap: var(--carousel-spacing, 0px);
+    will-change: transform;
+    transition: transform var(--duration-slow) var(--ease-default);
+    touch-action: pan-y pinch-zoom;
+}
+
+.carousel-content[data-dragging] {
+    transition: none;
+}
+
+.carousel-item {
+    box-sizing: border-box;
+    flex: 0 0 var(--carousel-basis, 100%);
+    min-width: 0;
+}
+
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    margin-block-start: var(--spacing-3);
+}
+
+.carousel-controls-between {
+    justify-content: space-between;
+}
+
+.carousel-controls-end {
+    justify-content: flex-end;
+}
+
+.carousel-controls .btn:disabled {
+    opacity: 0.5;
+}
+
+.carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-1-5);
+}
+
+.carousel-dot {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    background: var(--border);
+    border: 0;
+    border-radius: var(--radius-full);
+    outline: none;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        width var(--duration-fast) var(--ease-out);
+}
+
+/* Transparent overlay keeps the 6px dot visual while giving it a 24px hit area. */
+.carousel-dot::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+}
+
+.carousel-dot:hover {
+    background: var(--muted-foreground);
+}
+
+.carousel-dot:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.carousel-dot[data-active] {
+    width: 16px;
+    background: var(--foreground);
+}
+

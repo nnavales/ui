@@ -1,0 +1,59 @@
+.collapsible {
+    width: 100%;
+}
+
+.collapsible-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    width: 100%;
+    padding: var(--spacing-3) 0;
+    font-size: var(--text-base);
+    font-weight: var(--font-semibold);
+    color: var(--foreground);
+    text-align: start;
+    background: transparent;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+}
+
+.collapsible-trigger::after {
+    content: "";
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg) translate(-1px, -1px);
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.collapsible-trigger:focus-visible {
+    border-radius: var(--radius);
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.collapsible[data-open] .collapsible-trigger::after {
+    transform: rotate(225deg);
+}
+
+.collapsible-content {
+    display: none;
+    padding-block-end: var(--spacing-3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+}
+
+.collapsible[data-open] .collapsible-content {
+    display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .collapsible-trigger::after {
+        transition: none;
+    }
+}

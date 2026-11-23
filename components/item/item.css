@@ -1,0 +1,109 @@
+.item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-2);
+    border-radius: var(--radius);
+}
+
+.item-link {
+    text-decoration: none;
+}
+
+.item-link:hover {
+    background: var(--hover);
+}
+
+.item-link:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.item-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+}
+
+.item-separator {
+    margin-block: var(--spacing-1);
+    border-block-start: 1px solid var(--border);
+}
+
+.item-media {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-media-icon {
+    align-self: flex-start;
+    margin-inline-start: var(--spacing-1);
+    margin-block-start: calc(var(--text-sm) * (var(--leading-normal) - 1) / 2);
+    color: var(--foreground);
+}
+
+.item-media-icon svg {
+    width: 1em;
+    height: 1em;
+}
+
+.item-media-image {
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: var(--radius);
+}
+
+.item-media-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    min-inline-size: 0;
+}
+
+.item-title,
+.item-description {
+    margin-block: 0;
+}
+
+.item-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    line-height: var(--leading-normal);
+    color: var(--foreground);
+}
+
+.item-description {
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+}
+
+.item-actions {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: var(--spacing-2);
+    margin-inline-start: auto;
+}
+
+.item:has(.item-header) .item-actions {
+    margin-block-start: calc(var(--spacing-4) + var(--spacing-1));
+}
+
+.item-header,
+.item-footer {
+    flex-basis: 100%;
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}

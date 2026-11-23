@@ -1,0 +1,8 @@
+/* Stack: vertical composition. Spacing is owned by the container. */
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    min-width: 0;
+}

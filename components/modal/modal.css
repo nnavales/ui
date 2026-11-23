@@ -1,0 +1,14 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background: var(--overlay);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+[data-modal][hidden] {
+    display: none;
+}

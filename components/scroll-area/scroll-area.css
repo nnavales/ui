@@ -1,0 +1,79 @@
+.scroll-area {
+    position: relative;
+    display: flex;
+    max-block-size: var(--scroll-area-max-height, none);
+    overflow: hidden;
+}
+
+.scroll-area-viewport {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: none;
+}
+
+.scroll-area-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.scroll-area-bar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 3px;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.scroll-area:not([data-scrollable="true"]) .scroll-area-bar {
+    display: none;
+}
+
+.scroll-area:hover .scroll-area-bar,
+.scroll-area:focus-within .scroll-area-bar,
+.scroll-area[data-scrolling] .scroll-area-bar {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scroll-area[data-orientation="horizontal"] .scroll-area-bar {
+    inset-block: auto 0;
+    inset-inline: 0;
+    width: auto;
+    height: 3px;
+}
+
+.scroll-area-thumb {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+    cursor: grab;
+    touch-action: none;
+}
+
+/* Transparent overlay widens the 3px thumb's grab area without changing its look. */
+.scroll-area-thumb::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+}
+
+.scroll-area-thumb:active {
+    cursor: grabbing;
+}
+
+.scroll-area:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-area-bar {
+        transition: none;
+    }
+}

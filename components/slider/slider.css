@@ -1,0 +1,77 @@
+.slider {
+    --slider-thumb-inset: 7px;
+    --slider-track-size: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 16px;
+    touch-action: none;
+    user-select: none;
+}
+
+.slider-secondary .slider-track {
+    background: var(--surface-2);
+}
+
+.slider[data-orientation="vertical"] {
+    flex-direction: column;
+    width: 16px;
+}
+
+.slider-track,
+.slider-fill {
+    position: absolute;
+    border-radius: var(--radius-full);
+    pointer-events: none;
+}
+
+.slider-track {
+    inset-inline: var(--slider-thumb-inset);
+    inset-block-start: 50%;
+    height: var(--slider-track-size);
+    background: var(--surface);
+    transform: translateY(-50%);
+}
+
+.slider[data-orientation="vertical"] .slider-track {
+    inset-block: var(--slider-thumb-inset);
+    inset-inline-start: 50%;
+    width: var(--slider-track-size);
+    height: auto;
+    transform: translateX(-50%);
+}
+
+.slider-fill {
+    background: var(--foreground);
+}
+
+.slider-thumb {
+    position: absolute;
+    z-index: var(--z-sticky);
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    background: var(--foreground);
+    border: 0;
+    border-radius: var(--radius-full);
+    outline: none;
+    cursor: grab;
+    transform: translate(-50%, -50%);
+}
+
+/* Transparent overlay keeps the 14px glyph while giving the thumb a 24px hit area. */
+.slider-thumb::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+}
+
+.slider-thumb:active {
+    cursor: grabbing;
+}
+
+.slider[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+}

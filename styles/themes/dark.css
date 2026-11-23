@@ -1,0 +1,61 @@
+/* Default theme: applied to :root and to any explicitly dark scope. */
+
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Accent palette — dark theme. Single source for charts, semantics and syntax. */
+    --accent-rose: #f7abd1;
+    --accent-blue: #79bcf6;
+    --accent-sky: #aceafe;
+    --accent-cyan: #34daca;
+    --accent-green: #89e28d;
+    --accent-lilac: #bfbafa;
+    --accent-yellow: #e3b341;
+    --accent-orange: #eca25c;
+    --accent-red: #ff7a7a;
+
+    /* Semantic accents */
+    --accent: var(--accent-blue);
+    --destructive: var(--accent-red);
+    --success: var(--accent-green);
+    --warning: var(--accent-yellow);
+    --info: var(--accent-blue);
+    --focus-ring: var(--accent-blue);
+
+    /* Syntax highlighting — dark theme */
+    --code-comment: var(--muted-foreground);
+    --code-punctuation: var(--muted-foreground);
+    --code-line-number: var(--muted-foreground);
+
+    --code-diff-added: color-mix(in srgb, var(--accent-green) 12%, transparent);
+    --code-diff-removed: color-mix(in srgb, var(--accent-red) 12%, transparent);
+    --code-atrule: var(--accent-lilac);
+    --code-function: var(--accent-cyan);
+    --code-selector: var(--accent-sky);
+    --code-number: var(--accent-rose);
+    --code-attribute: var(--muted-foreground);
+    --code-entity: var(--accent-lilac);
+
+    /* Surfaces and text: surface < bg < surface-2 */
+    --bg: #212527;
+    --foreground: #d3d9da;
+    --surface: #1e2224;
+    --surface-2: #2a2f32;
+    --muted-foreground: #909c9e;
+
+    /* Borders and form controls */
+    --border: #373b3d;
+    --hover: #363b3e;
+
+    /* Semantic surfaces */
+    --primary: var(--foreground);
+    --secondary: var(--surface-2);
+
+    /* Overlays and selection */
+    --overlay: rgb(0 0 0 / 0.6);
+    --selection: #394b5b;
+    --selection-foreground: var(--foreground);
+
+    /* Backwards-compatible aliases for pre-semantic component styles. */
+}

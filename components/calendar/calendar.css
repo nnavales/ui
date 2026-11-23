@@ -1,0 +1,193 @@
+.calendar {
+    display: flex;
+    flex-direction: column;
+    width: min(280px, 100%);
+    max-inline-size: 100%;
+    user-select: none;
+}
+
+.calendar-basic {
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    padding: var(--spacing-3);
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.calendar-basic-secondary {
+    background: var(--surface-2);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+    min-height: 24px;
+    margin-block-end: var(--spacing-2);
+}
+
+.calendar-caption {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+    min-width: 0;
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--foreground);
+}
+
+.calendar-nav {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--spacing-1);
+}
+
+.calendar-nav-button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    color: var(--muted-foreground);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    outline: none;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+}
+
+.calendar-nav-button:hover {
+    color: var(--foreground);
+    background: var(--hover);
+}
+
+.calendar-nav-button:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.calendar-nav-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.calendar-caption .select {
+    width: 112px;
+}
+
+.calendar-caption .select[data-caption-select="year"] {
+    width: 80px;
+}
+
+.calendar-caption .select-content {
+    min-width: 144px;
+}
+
+.calendar-caption .select[data-caption-select="year"] .select-content {
+    min-width: 80px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekday {
+    display: grid;
+    place-items: center;
+    height: 24px;
+    font-size: var(--text-xs);
+    font-weight: var(--font-normal);
+    color: var(--muted-foreground);
+}
+
+.calendar-day {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 28px;
+    padding: 0;
+    font-size: var(--text-xs);
+    font-weight: var(--font-normal);
+    line-height: 1;
+    color: var(--foreground);
+    background: transparent;
+    background-clip: padding-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    outline: none;
+    cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out),
+        border-color var(--duration-fast) var(--ease-out);
+}
+
+.calendar-day:hover:not(:disabled):not([aria-pressed="true"]) .calendar-day-number {
+    background: var(--hover);
+}
+
+.calendar-day:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+.calendar-day:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.calendar-day[data-outside] {
+    color: var(--muted-foreground);
+    opacity: 0.55;
+}
+
+.calendar-day[aria-current="date"]::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 3px;
+    width: 3px;
+    height: 3px;
+    border-radius: var(--radius-full);
+    background: var(--info);
+}
+
+.calendar-day-number {
+    position: relative;
+    z-index: var(--z-sticky);
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius);
+}
+
+.calendar-day[aria-pressed="true"] .calendar-day-number {
+    color: var(--bg);
+    background: var(--foreground);
+    font-weight: var(--font-semibold);
+}
+
+.calendar-day[aria-pressed="true"]::after {
+    display: none;
+}
+
+.calendar[data-mode="range"] .calendar-day[data-range-end][aria-pressed="true"] .calendar-day-number {
+    color: var(--foreground);
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calendar-day,
+    .calendar-nav-button {
+        transition: none;
+    }
+}

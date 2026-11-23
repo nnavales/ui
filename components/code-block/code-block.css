@@ -1,0 +1,217 @@
+.code-block {
+    --code-line-highlight: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+
+    width: 100%;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    background: var(--surface);
+    border-radius: var(--radius);
+}
+
+.code-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-block-end: 1px solid var(--surface-2);
+}
+
+.code-block-filename {
+    font-size: var(--text-sm);
+    color: var(--code-comment);
+}
+
+.code-block-copy {
+    color: var(--code-comment);
+}
+
+.code-block-copy:hover {
+    color: var(--foreground);
+}
+
+.code-block-copy svg {
+    width: 12px;
+    height: 12px;
+}
+
+.code-block-content {
+    position: relative;
+    margin: 0;
+    padding: var(--spacing-4);
+    overflow-x: auto;
+    counter-reset: linenumber;
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    tab-size: 2;
+    hyphens: none;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+    word-wrap: normal;
+    text-align: left;
+}
+
+.code-block-content code {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.code-block-content::selection,
+.code-block-content *::selection {
+    background: var(--selection);
+    color: var(--foreground);
+}
+
+
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+    color: var(--code-comment);
+    font-style: italic;
+}
+
+.token.keyword { color: var(--info); }
+.token.atrule { color: var(--code-atrule); }
+
+.token.function,
+.token.function-variable { color: var(--code-function); }
+
+.token.class-name,
+.token.maybe-class-name,
+.token.tag,
+.token.selector { color: var(--code-selector); }
+
+.token.builtin {
+    color: var(--code-selector);
+    font-style: italic;
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.inserted { color: var(--success); }
+
+.token.boolean,
+.token.number { color: var(--code-number); }
+
+.token.constant { color: var(--foreground); }
+
+.token.important {
+    color: var(--code-number);
+    font-weight: bold;
+}
+
+.token.property,
+.token.attr-name { color: var(--code-attribute); }
+
+.token.variable,
+.token.parameter,
+.token.namespace { color: var(--foreground); }
+
+.token.punctuation,
+.token.operator { color: var(--code-punctuation); }
+
+.token.entity,
+.token.interpolation,
+.token.interpolation-punctuation { color: var(--code-entity); }
+
+.token.url {
+    color: var(--info);
+    text-decoration: underline;
+}
+
+.token.deleted { color: var(--destructive); }
+
+.token.bold { font-weight: bold; }
+.token.italic { font-style: italic; }
+
+
+
+.code-block.line-numbers .code-block-content {
+    padding-inline-start: calc(var(--spacing-4) + var(--spacing-3) + 4ch);
+}
+
+.code-block .line-numbers-rows {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--spacing-3);
+    width: 4ch;
+    padding-block: var(--spacing-4);
+    user-select: none;
+    pointer-events: none;
+}
+
+.code-block .line-numbers-rows > span {
+    display: block;
+    counter-increment: linenumber;
+}
+
+.code-block .line-numbers-rows > span::before {
+    content: counter(linenumber);
+    display: block;
+    padding-inline-end: var(--spacing-2);
+    color: var(--code-line-number);
+    text-align: end;
+}
+
+
+
+.code-block .line-highlight {
+    position: absolute;
+    inset-inline: 0;
+    margin: 0;
+    padding-inline: var(--spacing-4);
+    max-inline-size: 100%;
+    background: var(--code-line-highlight);
+    border: 0;
+    color: inherit;
+    line-height: inherit;
+    white-space: pre;
+    pointer-events: none;
+}
+
+.code-block .line-highlight::before,
+.code-block .line-highlight[data-end]::after {
+    display: none;
+}
+
+
+
+.code-block code.language-diff .token.deleted,
+.code-block code.language-diff .token.inserted {
+    display: block;
+    margin-inline: calc(-1 * var(--spacing-4));
+    padding-inline: var(--spacing-4);
+}
+
+.code-block code.language-diff .token.deleted {
+    background: var(--code-diff-removed);
+}
+
+.code-block code.language-diff .token.inserted {
+    background: var(--code-diff-added);
+}
+
+
+
+.code-block-show-more {
+    display: block;
+    width: 100%;
+    padding: var(--spacing-2) var(--spacing-4);
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+    text-align: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.code-block-show-more:hover {
+    color: var(--foreground);
+}
