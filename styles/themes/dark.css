@@ -15,6 +15,16 @@
     --accent-orange: #eca25c;
     --accent-red: #ff7a7a;
 
+    /* Categorical chart palette, hue-ordered from blue. Independent of semantic accents. */
+    --chart-1: #79bcf6;
+    --chart-2: #bfbafa;
+    --chart-3: #f7abd1;
+    --chart-4: #ff7a7a;
+    --chart-5: #eca25c;
+    --chart-6: #e3b341;
+    --chart-7: #89e28d;
+    --chart-8: #34daca;
+    --chart-9: #aceafe;
     /* Semantic accents */
     --accent: var(--accent-blue);
     --destructive: var(--accent-red);
@@ -40,7 +50,7 @@
     /* Surfaces and text: surface < bg < surface-2 */
     --bg: #212527;
     --foreground: #d3d9da;
-    --surface: #1e2224;
+    --surface: #191d1f;
     --surface-2: #2a2f32;
     --muted-foreground: #909c9e;
 

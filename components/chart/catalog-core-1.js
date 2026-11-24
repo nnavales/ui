@@ -23,7 +23,9 @@
 
     
     function seriesColor(ui, series, index, palette) {
-        return series.color ? ui.resolveColor(series.color) : palette[index % palette.length];
+        const custom = ui.palette && ui.palette();
+        return series.color ? ui.resolveColor(series.color)
+            : (custom ? custom[index % custom.length] : palette[index % palette.length]);
     }
 
     
@@ -57,7 +59,7 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, [t.sky]);
+                const color = seriesColor(ui, s, 0, window.Chart.ui.palette() || window.Chart.ui.charts(9));
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -92,7 +94,7 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, [t.blue]);
+                const color = seriesColor(ui, s, 0, window.Chart.ui.palette() || window.Chart.ui.charts(9));
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -125,7 +127,7 @@
             render(el, data) {
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
-                const colors = [t.sky, t.blue, t.lilac];
+                const colors = window.Chart.ui.palette() || window.Chart.ui.charts(9);
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -165,7 +167,7 @@
                 const ui = window.Chart.ui;
                 const r = ui.radius();
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, [t.green]);
+                const color = seriesColor(ui, s, 0, window.Chart.ui.palette() || window.Chart.ui.charts(9));
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -196,7 +198,7 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const r = ui.radius();
-                const colors = [t.green, alpha(t.green, "66")];
+                const colors = window.Chart.ui.palette() || window.Chart.ui.charts(9);
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -230,7 +232,7 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const r = ui.radius();
-                const colors = [t.blue, t.sky, t.lilac];
+                const colors = window.Chart.ui.palette() || window.Chart.ui.charts(9);
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -266,12 +268,12 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const r = ui.radius();
-                const colors = [t.blue, alpha(t.blue, "66")];
+                const colors = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const last = data.series.length - 1;
 
                 const yCats = data.labels.slice().reverse();
                 const yAxis = ui.categoryAxis(yCats);
-                yAxis.axisLabel = Object.assign({}, yAxis.axisLabel, { color: t.fg1 });
+                yAxis.axisLabel = Object.assign({}, yAxis.axisLabel, { color: t.foreground });
 
                 const option = Object.assign(ui.baseOption(), {
                     grid: Object.assign({}, ui.baseOption().grid, { top: 28, right: 24 }),
@@ -319,18 +321,18 @@
                 steps.forEach((step) => {
                     if (step.delta == null) {
                         placeholder.push(0);
-                        bars.push({ value: cum, itemStyle: { color: t.sky, borderRadius: [r, r, 0, 0] } });
-                        meta.push({ name: step.name, value: cum, color: t.sky });
+                        bars.push({ value: cum, itemStyle: { color: t.chart1, borderRadius: [r, r, 0, 0] } });
+                        meta.push({ name: step.name, value: cum, color: t.chart1 });
                     } else if (step.delta >= 0) {
                         placeholder.push(cum);
-                        bars.push({ value: step.delta, itemStyle: { color: t.green, borderRadius: [r, r, 0, 0] } });
-                        meta.push({ name: step.name, value: step.delta, color: t.green });
+                        bars.push({ value: step.delta, itemStyle: { color: t.success, borderRadius: [r, r, 0, 0] } });
+                        meta.push({ name: step.name, value: step.delta, color: t.success });
                         cum += step.delta;
                     } else {
                         const next = cum + step.delta;
                         placeholder.push(next);
-                        bars.push({ value: -step.delta, itemStyle: { color: t.red, borderRadius: [r, r, 0, 0] } });
-                        meta.push({ name: step.name, value: step.delta, color: t.red });
+                        bars.push({ value: -step.delta, itemStyle: { color: t.destructive, borderRadius: [r, r, 0, 0] } });
+                        meta.push({ name: step.name, value: step.delta, color: t.destructive });
                         cum = next;
                     }
                     running.push(cum);
@@ -345,7 +347,7 @@
                             type: "bar",
                             stack: "total",
                             silent: true,
-                            itemStyle: { color: t.bg2 + "00" },
+                            itemStyle: { color: t.surface2 + "00" },
                             emphasis: { disabled: true },
                             data: placeholder,
                         },

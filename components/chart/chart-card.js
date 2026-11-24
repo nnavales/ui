@@ -14,8 +14,7 @@
 (() => {
     "use strict";
 
-    const EXPAND_ICON =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path></svg>';
+    const EXPAND_ICON = window.Icons.expand;
 
     function escapeHtml(value) {
         return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
@@ -39,21 +38,34 @@
         const slot = root.querySelector(".chart-card-legend");
         if (!slot || !chart) return;
         const option = chart.getOption();
-        const source = Array.isArray(option.legend) && option.legend[0];
-        if (!source || !Array.isArray(source.data) || !source.data.length) {
+        const explicit = Array.isArray(option.legend) && option.legend[0] &&
+            Array.isArray(option.legend[0].data) && option.legend[0].data.length
+            ? option.legend[0].data : null;
+        const source = explicit || (Array.isArray(option.series) ? option.series
+            .filter((entry) => entry && entry.name)
+            .map((entry) => {
+                const datum = Array.isArray(entry.data) && entry.data.find((item) =>
+                    item && item.itemStyle && item.itemStyle.color);
+                const color = (entry.itemStyle && entry.itemStyle.color) ||
+                    (entry.lineStyle && entry.lineStyle.color) ||
+                    (datum && datum.itemStyle.color) || window.Chart.tokens.sky;
+                return { name: entry.name, itemStyle: { color } };
+            }) : []);
+        if (!source.length) {
             slot.innerHTML = "";
             slot.hidden = true;
             return;
         }
         slot.hidden = false;
-        slot.innerHTML = source.data.map((item) => {
+        slot.innerHTML = source.map((item) => {
             const name = typeof item === "string" ? item : item.name;
             const color = item && item.itemStyle && item.itemStyle.color || "";
             return `<button class="chart-card-legend-item" type="button" data-name="${escapeHtml(name)}" aria-pressed="true">` +
                 `<i style="background:${escapeHtml(color)}"></i>${escapeHtml(name)}</button>`;
         }).join("");
 
-        chart.setOption({ legend: { show: false } });
+        chart.setOption({ legend: { show: false, data: source.map((item) =>
+            typeof item === "string" ? item : item.name) } });
 
         slot.onclick = (event) => {
             const button = event.target.closest(".chart-card-legend-item");
@@ -138,7 +150,7 @@
 
     function paintChart(host, canvas, options) {
         try {
-            const controller = window.Chart.mount(canvas, options.preset, options.data, options.colors);
+            const controller = window.Chart._paint(canvas, options.preset, options.data, options.colors, options.palette);
             canvas._chartCardError = null;
             if (host !== canvas) fillLegend(host, controller && controller.chart);
             return controller;
@@ -157,28 +169,40 @@
         // teardown its ECharts instance and ResizeObserver stay alive.
         const previousCanvas = el.querySelector(".chart-card-canvas");
         if (previousCanvas) window.Chart.destroy(previousCanvas);
+
         const o = options || {};
-        const hasHeader = o.header !== false && o.header !== null;
-        el.className = "chart-card" + (hasHeader ? " chart-card--header" : " chart-card--bare");
-        el.innerHTML = (hasHeader ? headerMarkup(o.header) + '<div class="separator"></div>' : "") +
-            '<div class="chart-card-canvas"></div>';
+        const h = o.header || o;
+        const hasCard = o.card !== false;
+        const showHeader = hasCard && o.header !== false && o.header !== null;
+        const fullHeader = showHeader ? headerMarkup(h) : "";
+        const legendStrip = !fullHeader && h.legend
+            ? '<header class="chart-card-header chart-card-legend-strip"><div class="chart-card-legend"></div></header>'
+            : "";
+        const header = fullHeader || legendStrip;
+        el.className = hasCard ? "chart-card" + (header ? " chart-card--header" : "") : "";
+        el.innerHTML = (header || "") + '<div class="chart-card-canvas"></div>';
 
         const canvas = el.querySelector(".chart-card-canvas");
+        if (!canvas.hasAttribute("data-label") && el.dataset.label) {
+            canvas.setAttribute("data-label", el.dataset.label);
+        }
         const controller = paintChart(el, canvas, o);
         const error = canvas._chartCardError || null;
+        const expandButton = el.querySelector(".chart-card-expand");
 
-        const expand = el.querySelector(".chart-card-expand");
-        if (expand) {
-            expand.addEventListener("click", () => open({
-                preset: o.preset,
-                data: o.data,
-                title: o.header && o.header.title,
-                description: o.header && o.header.description,
-                colors: o.colors,
-                controls: o.header && o.header.controls,
-                onControlChange: o.header && o.header.onControlChange,
-                trigger: expand,
-            }));
+        const openOptions = () => ({
+            preset: o.preset,
+            data: o.data,
+            title: h.title,
+            description: h.description,
+            colors: o.colors,
+            controls: h.controls,
+            onControlChange: h.onControlChange,
+            trigger: expandButton || el,
+        });
+
+        if (expandButton) {
+            expandButton.addEventListener("click", () => open(openOptions()));
         }
 
         return {
@@ -186,6 +210,10 @@
             canvas,
             chart: controller && controller.chart,
             error,
+            update(next) { if (controller && controller.update) controller.update(next); },
+            resize() { if (controller && controller.resize) controller.resize(); },
+            open() { open(openOptions()); },
+            close() { close(); },
             destroy() { window.Chart.destroy(canvas); },
         };
     }
@@ -201,14 +229,14 @@
                 '<h3 class="chart-card-title" id="chart-card-modal-title"></h3><p class="chart-card-desc"></p>' +
                 '<div class="chart-card-legend"></div>' +
                 '<div class="chart-card-controls"></div></header>' +
-                '<div class="separator"></div>' +
                 '<div class="chart-card-canvas"></div></div></div>';
             modal = wrapper.firstElementChild;
             modal.querySelector(".chart-card-header").insertAdjacentHTML(
                 "beforeend",
-                '<button class="btn btn-icon btn-sm btn-ghost" type="button" data-modal-close aria-label="Close">✕</button>'
+                '<button class="btn btn-icon btn-sm btn-ghost" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>'
             );
             document.body.appendChild(modal);
+            window.Icons.hydrate(modal);
             window.Modal.init(modal);
             modal.hidden = true;
         }

@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html">Dialog</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html" aria-current="page">Tabs</a>
+          <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="tabs.html" aria-current="page">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="chart.html">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -129,7 +126,9 @@
         <a class="pv-onpage-link" href="#pv-label-1">Default</a>
         <a class="pv-onpage-link" href="#pv-label-2">With icons</a>
         <a class="pv-onpage-link" href="#pv-label-3">Line style with disabled tab</a>
-        <a class="pv-onpage-link" href="#pv-label-4">Vertical</a>
+        <a class="pv-onpage-link" href="#pv-label-4">Line style — full width (.tabs-line-full)</a>
+        <a class="pv-onpage-link" href="#pv-label-5">Plain — colour only</a>
+        <a class="pv-onpage-link" href="#pv-label-6">Vertical</a>
       </section>
       </div>
     </aside>
@@ -148,11 +147,11 @@
         <div class="pv-hero">
           <p class="pv-eyebrow">Navigation · tabs</p>
           <h1>Tabs</h1>
-          <p class="pv-lede">Tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles.</p>
+          <p class="pv-lede">Tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles.</p>
         </div>
             <section class="pv-hooks" aria-labelledby="pv-hooks-title">
         <h2 class="pv-hooks-title" id="pv-hooks-title">Class &amp; attribute hooks <span class="pv-hooks-note">components/tabs/ · .tabs</span></h2>
-        <div class="pv-hooks-row"><span class="pv-hooks-key">Classes</span><div class="pv-hooks-list"><code class="badge">tabs</code> <code class="badge">tabs-content</code> <code class="badge">tabs-line</code> <code class="badge">tabs-list</code> <code class="badge">tabs-trigger</code> <code class="badge">tabs-vertical</code></div></div>
+        <div class="pv-hooks-row"><span class="pv-hooks-key">Classes</span><div class="pv-hooks-list"><code class="badge">tabs</code> <code class="badge">tabs-content</code> <code class="badge">tabs-line</code> <code class="badge">tabs-line-full</code> <code class="badge">tabs-list</code> <code class="badge">tabs-plain</code> <code class="badge">tabs-trigger</code> <code class="badge">tabs-vertical</code></div></div>
         <div class="pv-hooks-row"><span class="pv-hooks-key">Attributes</span><div class="pv-hooks-list"><code class="badge">data-active</code></div></div>
       </section>
       <article class="pv-content">
@@ -246,7 +245,63 @@
 </details>
 </div>
     <div class="specimen">
-      <div class="doc-label" id="pv-label-4">Vertical</div>
+      <div class="doc-label" id="pv-label-4">Line style — full width (.tabs-line-full)</div>
+      <div class="tabs tabs-line tabs-line-full">
+        <div class="tabs-list" aria-label="Sections">
+          <button class="tabs-trigger" type="button" data-value="overview" data-active>Overview</button>
+          <button class="tabs-trigger" type="button" data-value="activity">Activity</button>
+          <button class="tabs-trigger" type="button" data-value="billing">Billing</button>
+        </div>
+        <div class="tabs-content" data-value="overview" data-active>Overview of your account and activity.</div>
+        <div class="tabs-content" data-value="activity">Recent activity appears here.</div>
+        <div class="tabs-content" data-value="billing">Billing information.</div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;tabs tabs-line tabs-line-full&quot;&gt;
+        &lt;div class=&quot;tabs-list&quot; aria-label=&quot;Sections&quot;&gt;
+          &lt;button class=&quot;tabs-trigger&quot; type=&quot;button&quot; data-value=&quot;overview&quot; data-active&gt;Overview&lt;/button&gt;
+          &lt;button class=&quot;tabs-trigger&quot; type=&quot;button&quot; data-value=&quot;activity&quot;&gt;Activity&lt;/button&gt;
+          &lt;button class=&quot;tabs-trigger&quot; type=&quot;button&quot; data-value=&quot;billing&quot;&gt;Billing&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;tabs-content&quot; data-value=&quot;overview&quot; data-active&gt;Overview of your account and activity.&lt;/div&gt;
+        &lt;div class=&quot;tabs-content&quot; data-value=&quot;activity&quot;&gt;Recent activity appears here.&lt;/div&gt;
+        &lt;div class=&quot;tabs-content&quot; data-value=&quot;billing&quot;&gt;Billing information.&lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-5">Plain — colour only</div>
+      <div class="tabs tabs-plain">
+        <div class="tabs-list" aria-label="Account sections">
+          <button class="tabs-trigger" type="button" data-value="overview" data-active>Overview</button>
+          <button class="tabs-trigger" type="button" data-value="reports">Reports</button>
+          <button class="tabs-trigger" type="button" data-value="settings">Settings</button>
+        </div>
+        <div class="tabs-content" data-value="overview" data-active>Account overview.</div>
+        <div class="tabs-content" data-value="reports">Recent reports.</div>
+        <div class="tabs-content" data-value="settings">Account settings.</div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;tabs tabs-plain&quot;&gt;
+        &lt;div class=&quot;tabs-list&quot; aria-label=&quot;Account sections&quot;&gt;
+          &lt;button class=&quot;tabs-trigger&quot; type=&quot;button&quot; data-value=&quot;overview&quot; data-active&gt;Overview&lt;/button&gt;
+          &lt;button class=&quot;tabs-trigger&quot; type=&quot;button&quot; data-value=&quot;reports&quot;&gt;Reports&lt;/button&gt;
+          &lt;button class=&quot;tabs-trigger&quot; type=&quot;button&quot; data-value=&quot;settings&quot;&gt;Settings&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;tabs-content&quot; data-value=&quot;overview&quot; data-active&gt;Account overview.&lt;/div&gt;
+        &lt;div class=&quot;tabs-content&quot; data-value=&quot;reports&quot;&gt;Recent reports.&lt;/div&gt;
+        &lt;div class=&quot;tabs-content&quot; data-value=&quot;settings&quot;&gt;Account settings.&lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-6">Vertical</div>
       <div class="tabs tabs-vertical">
         <div class="tabs-list" aria-label="Settings sections">
           <button class="tabs-trigger" type="button" data-value="general" data-active>General</button>
@@ -284,6 +339,7 @@
     </div>
   </div>
   <script src="../assets/site.js"></script>
+    <script src="../../components/icon/icons.js"></script>
     <script src="../../components/select/select.js"></script>
     <script src="../../components/calendar/calendar.js"></script>
     <script src="../../components/date-picker/date-picker.js"></script>

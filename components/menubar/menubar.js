@@ -156,6 +156,9 @@
                 if (content) {
                     content.tabIndex = -1;
                     content.focus();
+                    const first = Array.from(content.querySelectorAll(SELECTOR))
+                        .find((el) => !el.hasAttribute("data-disabled") && el.getClientRects().length);
+                    if (first) highlight(menu, first);
                 }
                 requestAnimationFrame(() => place(menu));
             };
@@ -291,7 +294,7 @@
                         closeTimer = setTimeout(() => {
                             sub.removeAttribute("data-open");
                             subTrigger.setAttribute("aria-expanded", "false");
-                        }, 120);
+                        }, 60);
                     }, { signal });
 
                     subContent.querySelectorAll(".menubar-item").forEach((item) => {

@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="pages/dialog.html">Dialog</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="pages/sheet.html">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="pages/drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="pages/sheet.html">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="pages/modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="pages/popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="pages/hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="pages/context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="pages/menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="pages/navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="pages/accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="pages/accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="pages/collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pages/pagination.html">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="pages/breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="pages/tabs.html">Tabs</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="pages/tabs.html">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="pages/chart.html">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="pages/chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="pages/chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="pages/chart.html">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -405,22 +402,17 @@
   </section>
 
   <section class="pv-group-block" data-pv-group-block>
-    <h2 class="pv-group-title-lg">Overlays <span class="pv-count">13</span></h2>
+    <h2 class="pv-group-title-lg">Overlays <span class="pv-count">12</span></h2>
     <div class="pv-card-grid">
         <a class="pv-card" data-pv-card data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="pages/dialog.html">
           <span class="pv-card-title">Dialog</span>
           <span class="pv-card-desc">The visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants.</span>
           <span class="pv-card-foot"><code class="badge">dialog</code></span>
         </a>
-        <a class="pv-card" data-pv-card data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="pages/sheet.html">
+        <a class="pv-card" data-pv-card data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="pages/sheet.html">
           <span class="pv-card-title">Sheet</span>
-          <span class="pv-card-desc">Edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control.</span>
+          <span class="pv-card-desc">Edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control.</span>
           <span class="pv-card-foot"><code class="badge">sheet</code></span>
-        </a>
-        <a class="pv-card" data-pv-card data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="pages/drawer.html">
-          <span class="pv-card-title">Drawer</span>
-          <span class="pv-card-desc">Slide-in panel surfaces for all four directions, including the grab handle and full slot structure.</span>
-          <span class="pv-card-foot"><code class="badge">drawer</code></span>
         </a>
         <a class="pv-card" data-pv-card data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="pages/modal.html">
           <span class="pv-card-title">Modal</span>
@@ -462,9 +454,9 @@
           <span class="pv-card-desc">Site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant.</span>
           <span class="pv-card-foot"><code class="badge">navigation-menu</code></span>
         </a>
-        <a class="pv-card" data-pv-card data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="pages/accordion.html">
+        <a class="pv-card" data-pv-card data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="pages/accordion.html">
           <span class="pv-card-title">Accordion</span>
-          <span class="pv-card-desc">Vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons.</span>
+          <span class="pv-card-desc">Vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons.</span>
           <span class="pv-card-foot"><code class="badge">accordion</code></span>
         </a>
         <a class="pv-card" data-pv-card data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="pages/collapsible.html">
@@ -488,31 +480,21 @@
           <span class="pv-card-desc">Hierarchy navigation with links, icons, omitted levels and the current page.</span>
           <span class="pv-card-foot"><code class="badge">breadcrumb</code></span>
         </a>
-        <a class="pv-card" data-pv-card data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="pages/tabs.html">
+        <a class="pv-card" data-pv-card data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="pages/tabs.html">
           <span class="pv-card-title">Tabs</span>
-          <span class="pv-card-desc">Tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles.</span>
+          <span class="pv-card-desc">Tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles.</span>
           <span class="pv-card-foot"><code class="badge">tabs</code></span>
         </a>
     </div>
   </section>
 
   <section class="pv-group-block" data-pv-group-block>
-    <h2 class="pv-group-title-lg">Charts <span class="pv-count">3</span></h2>
+    <h2 class="pv-group-title-lg">Charts <span class="pv-count">1</span></h2>
     <div class="pv-card-grid">
-        <a class="pv-card" data-pv-card data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="pages/chart.html">
+        <a class="pv-card" data-pv-card data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="pages/chart.html">
           <span class="pv-card-title">Chart</span>
-          <span class="pv-card-desc">Static host markup consumed by Chart.render and Chart.mount, with a shell target for the JavaScript-driven render.</span>
+          <span class="pv-card-desc">One-call charts with Chart.mount (card by default, card:false for bare), plus the low-level Chart.render escape hatch and the catalog presets.</span>
           <span class="pv-card-foot"><code class="badge">chart</code></span>
-        </a>
-        <a class="pv-card" data-pv-card data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="pages/chart-card.html">
-          <span class="pv-card-title">Chart card</span>
-          <span class="pv-card-desc">Static reference for the markup produced by ChartCard.render, including the bare variant, plus a shell target.</span>
-          <span class="pv-card-foot"><code class="badge">chart-card</code></span>
-        </a>
-        <a class="pv-card" data-pv-card data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="pages/chart-gallery.html">
-          <span class="pv-card-title">Chart gallery</span>
-          <span class="pv-card-desc">One render target per ChartCatalog preset, covering the core and advanced catalogs.</span>
-          <span class="pv-card-foot"><code class="badge">chart-gallery</code></span>
         </a>
     </div>
   </section>

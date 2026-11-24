@@ -247,8 +247,9 @@ repeated initialization.
 - Events: bubbling `CustomEvent`s named `<component><action|change>`, with
   details in `event.detail` (for example `modalclose`, `selectchange`,
   `dropdownaction`).
-- Cleanup: `Chart.destroy(el)`, the controllers returned by `Chart.render()` and
-  `ChartCard.render()`, and `host._scrollArea.destroy()`. Components that hold
+- Cleanup: `Chart.destroy(el)`, the controllers returned by `Chart.mount()` and
+  `Chart.render()` (also exposed as `ChartCard.render()` for compatibility), and
+  `host._scrollArea.destroy()`. Components that hold
   global state or observers also expose `Modal.destroy(host)`,
   `Menubar.destroy(host)`, `DropdownMenu.destroy(host)`,
   `ContextMenu.destroy(host)`, `Textarea.destroy(host)` and

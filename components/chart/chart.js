@@ -25,8 +25,12 @@
         yellow: "--accent-yellow",
         orange: "--accent-orange",
         red: "--accent-red",
+        chart1: "--chart-1", chart2: "--chart-2", chart3: "--chart-3",
+        chart4: "--chart-4", chart5: "--chart-5", chart6: "--chart-6",
+        chart7: "--chart-7", chart8: "--chart-8", chart9: "--chart-9",
         foreground: "--foreground", mutedForeground: "--muted-foreground",
-        bg: "--bg", surface2: "--surface-2", border: "--border",
+        success: "--success", destructive: "--destructive",
+        bg: "--bg", surface2: "--surface-2", border: "--border", hover: "--hover",
         fontFamily: "--font-sans", radius: "--radius", shadowMd: "--shadow-md",
     };
     const SIZE_TOKENS = { fontSizeXs: "--text-xs", fontSizeSm: "--text-sm" };
@@ -55,9 +59,12 @@
 
     let tokens = readTokens();
     let scopedTokens = null;
+    const mountedHosts = new Set();
+    const renderedCanvases = new Set();
 
     function refreshTokens() {
         tokens = readTokens();
+        refreshCharts();
         return tokens;
     }
 
@@ -79,8 +86,8 @@
         return {
             trigger: "axis",
             backgroundColor: t.surface2,
-            borderColor: t.border,
-            borderWidth: 1,
+            borderColor: "transparent",
+            borderWidth: 0,
             padding: [8, 12],
             textStyle: { color: t.foreground, fontSize: 12, fontFamily: t.fontFamily },
             extraCssText: `border-radius: ${t.radius}; box-shadow: ${t.shadowMd};`,
@@ -217,6 +224,8 @@
             return null;
         }
         destroy(el);
+        el._chartSource = opt;
+        renderedCanvases.add(el);
 
         normalizeLegend(opt);
         const chart = echarts.init(el, null, { renderer: "svg" });
@@ -268,6 +277,7 @@
         el._chart.dispose();
         el._chart = null;
         el._chartObserver = null;
+        renderedCanvases.delete(el);
     }
 
     
@@ -282,18 +292,47 @@
         return empty.length ? `Empty data for ${id}: ${empty.join(", ")}` : null;
     }
 
-    function mount(el, id, data, colors) {
+    // Internal: paints a catalog preset into a canvas element.
+    function paintPreset(el, id, data, colors, palette) {
         const preset = window.ChartCatalog && window.ChartCatalog[id];
         if (!preset) return null;
         const error = validate(id, data);
         if (error) throw new Error(error);
         const previous = scopedTokens;
-        scopedTokens = colors ? Object.assign({}, tokens, colors) : null;
+        scopedTokens = (colors || palette) ? Object.assign({}, tokens, colors || {}) : null;
+        if (scopedTokens && palette) scopedTokens.palette = palette;
         try {
             return preset.render(el, data);
         } finally {
             scopedTokens = previous;
         }
+    }
+
+    // Public: one call for the common case. Card by default, `card: false`
+    // for a bare chart. Accepts the legacy positional form too.
+    function mount(el, options, data, colors) {
+        if (!el) return null;
+        const o = typeof options === "string"
+            ? { preset: options, data, colors }
+            : (options || {});
+        const error = validate(o.preset, o.data);
+        if (error) throw new Error(error);
+        const controller = window.ChartCard.render(el, o);
+        el._chartMountOptions = o;
+        if (controller && controller.canvas) controller.canvas._chartHost = el;
+        mountedHosts.add(el);
+        return controller;
+    }
+
+    function refreshCharts() {
+        [...mountedHosts].forEach((host) => {
+            if (!host.isConnected) return;
+            try { mount(host, host._chartMountOptions); } catch (_) { /* invalid host data */ }
+        });
+        [...renderedCanvases].forEach((el) => {
+            if (el._chartHost || !el.isConnected || !el._chart) return;
+            render(el, el._chartSource);
+        });
     }
 
     window.Chart = {
@@ -302,10 +341,18 @@
         destroy,
         validate,
         refreshTokens,
+        _paint: paintPreset,
+        get catalog() { return window.ChartCatalog || {}; },
         get tokens() { return scopedTokens || tokens; },
         ui: {
             baseOption, tooltipBase, axisBase, categoryAxis, valueAxis,
             legend, tooltipRow, tooltipRows, resolveColor, radius,
+            palette() { return (scopedTokens && scopedTokens.palette) || null; },
+            charts(count) {
+                const active = scopedTokens || tokens;
+                return [1, 2, 3, 4, 5, 6, 7, 8, 9]
+                    .map((n) => active["chart" + n]).slice(0, count);
+            },
         },
     };
 

@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html">Dialog</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html">Tabs</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="tabs.html">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="chart.html">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -216,7 +213,7 @@
           <label class="label" for="f-comb-size-lg">Large · 32px</label>
           <div class="combobox combobox-lg">
             <input class="input combobox-input" id="f-comb-size-lg" type="text" placeholder="Framework" aria-label="Framework large" />
-            <button class="combobox-clear" type="button" aria-label="Clear selection" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            <button class="combobox-clear" type="button" aria-label="Clear selection" hidden></button>
             <div class="combobox-content"><div class="combobox-list"><div class="combobox-empty" hidden>No items found.</div><div class="combobox-item" data-value="next">Next.js</div><div class="combobox-item" data-value="astro">Astro</div></div></div>
           </div>
         </div>
@@ -237,7 +234,7 @@
           &lt;label class=&quot;label&quot; for=&quot;f-comb-size-lg&quot;&gt;Large · 32px&lt;/label&gt;
           &lt;div class=&quot;combobox combobox-lg&quot;&gt;
             &lt;input class=&quot;input combobox-input&quot; id=&quot;f-comb-size-lg&quot; type=&quot;text&quot; placeholder=&quot;Framework&quot; aria-label=&quot;Framework large&quot; /&gt;
-            &lt;button class=&quot;combobox-clear&quot; type=&quot;button&quot; aria-label=&quot;Clear selection&quot; hidden&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button class=&quot;combobox-clear&quot; type=&quot;button&quot; aria-label=&quot;Clear selection&quot; hidden&gt;&lt;/button&gt;
             &lt;div class=&quot;combobox-content&quot;&gt;&lt;div class=&quot;combobox-list&quot;&gt;&lt;div class=&quot;combobox-empty&quot; hidden&gt;No items found.&lt;/div&gt;&lt;div class=&quot;combobox-item&quot; data-value=&quot;next&quot;&gt;Next.js&lt;/div&gt;&lt;div class=&quot;combobox-item&quot; data-value=&quot;astro&quot;&gt;Astro&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
           &lt;/div&gt;
         &lt;/div&gt;
@@ -249,9 +246,7 @@
       <div class="field" style="max-width: min(260px, 100%)">
         <div class="combobox" data-open>
           <input class="input combobox-input" type="text" value="SvelteKit" placeholder="Select a framework" aria-label="Selected framework" />
-          <button class="combobox-clear" type="button" aria-label="Clear selection">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-          </button>
+          <button class="combobox-clear" type="button" aria-label="Clear selection"></button>
           <div class="combobox-content">
             <div class="combobox-list">
               <div class="combobox-empty" hidden>No items found.</div>
@@ -269,9 +264,7 @@
 <pre class="pv-code"><code>&lt;div class=&quot;field&quot; style=&quot;max-width: min(260px, 100%)&quot;&gt;
         &lt;div class=&quot;combobox&quot; data-open&gt;
           &lt;input class=&quot;input combobox-input&quot; type=&quot;text&quot; value=&quot;SvelteKit&quot; placeholder=&quot;Select a framework&quot; aria-label=&quot;Selected framework&quot; /&gt;
-          &lt;button class=&quot;combobox-clear&quot; type=&quot;button&quot; aria-label=&quot;Clear selection&quot;&gt;
-            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
-          &lt;/button&gt;
+          &lt;button class=&quot;combobox-clear&quot; type=&quot;button&quot; aria-label=&quot;Clear selection&quot;&gt;&lt;/button&gt;
           &lt;div class=&quot;combobox-content&quot;&gt;
             &lt;div class=&quot;combobox-list&quot;&gt;
               &lt;div class=&quot;combobox-empty&quot; hidden&gt;No items found.&lt;/div&gt;
@@ -290,14 +283,10 @@
         <div class="combobox" data-multiple data-open>
           <div class="combobox-chips">
             <span class="combobox-chip">Next.js
-              <button class="combobox-chip-remove" type="button" aria-label="Remove Next.js">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-              </button>
+              <button class="combobox-chip-remove" type="button" aria-label="Remove Next.js"></button>
             </span>
             <span class="combobox-chip">Astro
-              <button class="combobox-chip-remove" type="button" aria-label="Remove Astro">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-              </button>
+              <button class="combobox-chip-remove" type="button" aria-label="Remove Astro"></button>
             </span>
             <input class="combobox-chips-input" type="text" placeholder="Add framework" aria-label="Frameworks" />
           </div>
@@ -319,14 +308,10 @@
         &lt;div class=&quot;combobox&quot; data-multiple data-open&gt;
           &lt;div class=&quot;combobox-chips&quot;&gt;
             &lt;span class=&quot;combobox-chip&quot;&gt;Next.js
-              &lt;button class=&quot;combobox-chip-remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Next.js&quot;&gt;
-                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
-              &lt;/button&gt;
+              &lt;button class=&quot;combobox-chip-remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Next.js&quot;&gt;&lt;/button&gt;
             &lt;/span&gt;
             &lt;span class=&quot;combobox-chip&quot;&gt;Astro
-              &lt;button class=&quot;combobox-chip-remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Astro&quot;&gt;
-                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
-              &lt;/button&gt;
+              &lt;button class=&quot;combobox-chip-remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Astro&quot;&gt;&lt;/button&gt;
             &lt;/span&gt;
             &lt;input class=&quot;combobox-chips-input&quot; type=&quot;text&quot; placeholder=&quot;Add framework&quot; aria-label=&quot;Frameworks&quot; /&gt;
           &lt;/div&gt;
@@ -348,9 +333,7 @@
         <div class="combobox" data-multiple data-open>
           <div class="combobox-chips combobox-chips-secondary">
             <span class="combobox-chip">Next.js
-              <button class="combobox-chip-remove" type="button" aria-label="Remove Next.js">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-              </button>
+              <button class="combobox-chip-remove" type="button" aria-label="Remove Next.js"></button>
             </span>
             <input class="combobox-chips-input" type="text" placeholder="Add framework" aria-label="Frameworks" />
           </div>
@@ -371,9 +354,7 @@
         &lt;div class=&quot;combobox&quot; data-multiple data-open&gt;
           &lt;div class=&quot;combobox-chips combobox-chips-secondary&quot;&gt;
             &lt;span class=&quot;combobox-chip&quot;&gt;Next.js
-              &lt;button class=&quot;combobox-chip-remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Next.js&quot;&gt;
-                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
-              &lt;/button&gt;
+              &lt;button class=&quot;combobox-chip-remove&quot; type=&quot;button&quot; aria-label=&quot;Remove Next.js&quot;&gt;&lt;/button&gt;
             &lt;/span&gt;
             &lt;input class=&quot;combobox-chips-input&quot; type=&quot;text&quot; placeholder=&quot;Add framework&quot; aria-label=&quot;Frameworks&quot; /&gt;
           &lt;/div&gt;
@@ -587,6 +568,7 @@
     </div>
   </div>
   <script src="../assets/site.js"></script>
+    <script src="../../components/icon/icons.js"></script>
     <script src="../../components/select/select.js"></script>
     <script src="../../components/calendar/calendar.js"></script>
     <script src="../../components/date-picker/date-picker.js"></script>

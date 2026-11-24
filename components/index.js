@@ -1,3 +1,4 @@
+import "./icon/icons.js";
 import "./select/select.js";
 import "./calendar/calendar.js";
 import "./date-picker/date-picker.js";
@@ -50,6 +51,7 @@ import "./chart/catalog-advanced.js";
 import "./chart/chart-card.js";
 
 /* Public APIs are attached to window by the component scripts. */
+export const Icons = window.Icons;
 export const Accordion = window.Accordion;
 export const AmbientBackground = window.AmbientBackground;
 export const ButtonGroup = window.ButtonGroup;

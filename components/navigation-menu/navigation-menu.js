@@ -61,6 +61,15 @@
             };
 
             const triggerOf = (item) => item.querySelector(":scope > .navigation-menu-trigger");
+            const clearActive = () => {
+                items.forEach((other) => {
+                    other.removeAttribute("data-active");
+                    other.querySelector(":scope > .navigation-menu-link")
+                        ?.removeAttribute("aria-current");
+                });
+                if (indicator) indicator.style.opacity = "0";
+            };
+
 
             const open = (item) => {
                 clearTimeout(closeTimer);
@@ -88,11 +97,7 @@
                 const directLink = item.querySelector(":scope > .navigation-menu-link");
                 if (directLink) {
                     directLink.addEventListener("click", () => {
-                        items.forEach((other) => {
-                            other.removeAttribute("data-active");
-                            other.querySelector(":scope > .navigation-menu-link")
-                                ?.removeAttribute("aria-current");
-                        });
+                        clearActive();
                         item.setAttribute("data-active", "");
                         directLink.setAttribute("aria-current", "page");
                         moveIndicator(item);
@@ -126,31 +131,18 @@
                         return;
                     }
                     close();
-                }, 150);
+                }, 60);
             });
             nav.addEventListener("pointerenter", () => clearTimeout(closeTimer));
 
-            const clearActive = () => {
-                items.forEach((other) => {
-                    other.removeAttribute("data-active");
-                    other.querySelector(":scope > .navigation-menu-link")
-                        ?.removeAttribute("aria-current");
-                });
-                if (indicator) indicator.style.opacity = "0";
-            };
-
             api.onOutsidePointerDown = (event) => {
-                if (!nav.contains(event.target)) {
-                    close();
-                    clearActive();
-                }
+                if (!nav.contains(event.target)) close();
             };
 
             api.onKeyDown = (event) => {
                 if (event.key === "Escape") {
                     if (!current) return;
                     close();
-                    clearActive();
                     return;
                 }
                 if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;

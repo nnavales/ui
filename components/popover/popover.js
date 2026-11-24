@@ -57,6 +57,7 @@
             if (!trigger || !content) return;
 
             const api = { host };
+            let closeTimer;
             const align = host.dataset.align || "center";
             const gap = 8;
 
@@ -140,6 +141,7 @@
 
             const close = () => {
                 if (!isOpen()) return;
+                clearTimeout(closeTimer);
                 host.removeAttribute("data-open");
                 if (!hoverDriven) trigger.setAttribute("aria-expanded", "false");
             };
@@ -147,12 +149,11 @@
             host._popover = { open, close };
 
             if (hoverDriven) {
-                let closeTimer;
                 const cancelClose = () => { clearTimeout(closeTimer); open(); };
                 host.addEventListener("pointerenter", cancelClose);
                 host.addEventListener("pointerleave", () => {
                     clearTimeout(closeTimer);
-                    closeTimer = setTimeout(close, 120);
+                    closeTimer = setTimeout(close, 60);
                 });
                 host.addEventListener("focusin", cancelClose);
                 host.addEventListener("focusout", (event) => {
@@ -167,22 +168,22 @@
                     if (isOpen()) close();
                     else open();
                 });
-
-                api.onOutsidePointerDown = (event) => {
-                    if (isOpen() && !host.contains(event.target)) {
-                        const hadFocus = content.contains(document.activeElement);
-                        close();
-                        if (hadFocus) trigger.focus();
-                    }
-                };
-
-                api.onKeyDown = (event) => {
-                    if (event.key === "Escape" && isOpen()) {
-                        close();
-                        trigger.focus();
-                    }
-                };
             }
+
+            api.onOutsidePointerDown = (event) => {
+                if (isOpen() && !host.contains(event.target)) {
+                    const hadFocus = host.contains(document.activeElement);
+                    close();
+                    if (hadFocus) trigger.focus();
+                }
+            };
+
+            api.onKeyDown = (event) => {
+                if (event.key !== "Escape" || !isOpen()) return;
+                const hadFocus = host.contains(document.activeElement);
+                close();
+                if (hadFocus) trigger.focus();
+            };
 
             api.onViewportChange = () => { if (isOpen()) position(); };
             instances.add(api);

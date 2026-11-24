@@ -24,7 +24,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--spacing-1-5);
+    gap: var(--spacing-2);
     min-width: 28px;
     height: 28px;
     padding: 0 var(--spacing-2);
@@ -49,7 +49,7 @@
 .pagination-previous:hover,
 .pagination-next:hover {
     color: var(--foreground);
-    background: var(--surface-2);
+    background: var(--hover);
 }
 
 .pagination-link:focus-visible,

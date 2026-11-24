@@ -1,3 +1,41 @@
+/* Curated Lucide glyphs used by the library. No runtime dependency, no fetch. */
+(() => {
+    const svg = (body) =>
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ` +
+        `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+    const Icons = {
+        checkCircle: svg('<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>'),
+        infoCircle: svg('<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>'),
+        alertTriangle: svg('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path>'),
+        xCircle: svg('<circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path>'),
+        x: svg('<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>'),
+        chevronLeft: svg('<path d="m15 18-6-6 6-6"></path>'),
+        chevronRight: svg('<path d="m9 18 6-6-6-6"></path>'),
+        expand: svg('<path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path>'),
+        copy: svg('<rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>'),
+    };
+
+    const hydrate = (root = document) => {
+        const hosts = root.matches?.("[data-icon]") ? [root] : [];
+        hosts.push(...root.querySelectorAll("[data-icon]"));
+        hosts.forEach((host) => {
+            const icon = Icons[host.dataset.icon];
+            if (icon && !host.firstElementChild) host.innerHTML = icon;
+        });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => hydrate(), { once: true });
+    } else {
+        hydrate();
+    }
+
+    window.Icons = Icons;
+    window.Icons.hydrate = hydrate;
+})();
+
+;
 (() => {
     const findAll = (root, selector) => [
         ...(root.matches && root.matches(selector) ? [root] : []),
@@ -333,10 +371,8 @@
         })[char]);
 
     const ICONS = {
-        previous:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
-        next:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+        previous: window.Icons.chevronLeft,
+        next: window.Icons.chevronRight,
     };
 
     function mount(container, settings) {
@@ -1006,10 +1042,8 @@
     const SWIPE_RATIO = 0.2;
 
     const ICONS = {
-        previous:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
-        next:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+        previous: window.Icons.chevronLeft,
+        next: window.Icons.chevronRight,
     };
 
     const instances = new Set();
@@ -1288,6 +1322,34 @@
         'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
     const stack = [];
     let uid = 0;
+    let previousBodyPadding = "";
+    let scrollbarGap = 0;
+
+    // Hiding the body scrollbar changes the viewport width and shifts the page.
+    // Compensate only while at least one modal is open, and restore whatever
+    // inline padding the consumer had before.
+    const lockScroll = () => {
+        scrollbarGap = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        previousBodyPadding = document.body.style.getPropertyValue("padding-inline-end");
+        if (scrollbarGap) {
+            document.body.style.setProperty(
+                "padding-inline-end",
+                `calc(${previousBodyPadding || "0px"} + ${scrollbarGap}px)`
+            );
+        }
+        document.body.classList.add("modal-open");
+    };
+
+    const unlockScroll = () => {
+        document.body.classList.remove("modal-open");
+        if (previousBodyPadding) {
+            document.body.style.setProperty("padding-inline-end", previousBodyPadding);
+        } else {
+            document.body.style.removeProperty("padding-inline-end");
+        }
+        previousBodyPadding = "";
+        scrollbarGap = 0;
+    };
 
     const focusable = (host) =>
         Array.from(host.querySelectorAll(FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
@@ -1354,11 +1416,14 @@
         host.hidden = false;
         host.setAttribute("data-open", "");
 
+        if (!stack.length) lockScroll();
         stack.push(host);
-        document.body.classList.add("modal-open");
 
         const target = host.querySelector("[autofocus]") || focusable(host)[0];
-        if (target) target.focus();
+        // A scrollable dialog must open at the top: focusing a footer button
+        // otherwise scrolls its own content into view before the user reads it.
+        host.scrollTop = 0;
+        if (target) target.focus({ preventScroll: true });
 
         if (trigger && trigger !== host) {
             trigger.setAttribute("aria-expanded", "true");
@@ -1378,7 +1443,7 @@
         if (host._modalOverlay) host._modalOverlay.remove();
 
         stack.splice(stack.indexOf(host), 1);
-        if (!stack.length) document.body.classList.remove("modal-open");
+        if (!stack.length) unlockScroll();
 
         const trigger = host._modalTrigger;
         if (trigger) {
@@ -1542,6 +1607,7 @@
             if (!trigger || !content) return;
 
             const api = { host };
+            let closeTimer;
             const align = host.dataset.align || "center";
             const gap = 8;
 
@@ -1625,6 +1691,7 @@
 
             const close = () => {
                 if (!isOpen()) return;
+                clearTimeout(closeTimer);
                 host.removeAttribute("data-open");
                 if (!hoverDriven) trigger.setAttribute("aria-expanded", "false");
             };
@@ -1632,12 +1699,11 @@
             host._popover = { open, close };
 
             if (hoverDriven) {
-                let closeTimer;
                 const cancelClose = () => { clearTimeout(closeTimer); open(); };
                 host.addEventListener("pointerenter", cancelClose);
                 host.addEventListener("pointerleave", () => {
                     clearTimeout(closeTimer);
-                    closeTimer = setTimeout(close, 120);
+                    closeTimer = setTimeout(close, 60);
                 });
                 host.addEventListener("focusin", cancelClose);
                 host.addEventListener("focusout", (event) => {
@@ -1652,22 +1718,22 @@
                     if (isOpen()) close();
                     else open();
                 });
-
-                api.onOutsidePointerDown = (event) => {
-                    if (isOpen() && !host.contains(event.target)) {
-                        const hadFocus = content.contains(document.activeElement);
-                        close();
-                        if (hadFocus) trigger.focus();
-                    }
-                };
-
-                api.onKeyDown = (event) => {
-                    if (event.key === "Escape" && isOpen()) {
-                        close();
-                        trigger.focus();
-                    }
-                };
             }
+
+            api.onOutsidePointerDown = (event) => {
+                if (isOpen() && !host.contains(event.target)) {
+                    const hadFocus = host.contains(document.activeElement);
+                    close();
+                    if (hadFocus) trigger.focus();
+                }
+            };
+
+            api.onKeyDown = (event) => {
+                if (event.key !== "Escape" || !isOpen()) return;
+                const hadFocus = host.contains(document.activeElement);
+                close();
+                if (hadFocus) trigger.focus();
+            };
 
             api.onViewportChange = () => { if (isOpen()) position(); };
             instances.add(api);
@@ -2569,10 +2635,10 @@
 ;
 (() => {
     const ICONS = {
-        success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>',
-        info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>',
-        warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>',
-        error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg>',
+        success: window.Icons.checkCircle,
+        info: window.Icons.infoCircle,
+        warning: window.Icons.alertTriangle,
+        error: window.Icons.xCircle,
         loading: '<span class="spinner spinner-sm"></span>',
     };
 
@@ -2724,7 +2790,7 @@
         dismiss.className = "btn btn-icon btn-sm btn-ghost";
         dismiss.type = "button";
         dismiss.setAttribute("aria-label", "Dismiss");
-        dismiss.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+        dismiss.innerHTML = window.Icons.x;
         dismiss.addEventListener("click", () => close(id));
         el.appendChild(dismiss);
 
@@ -2816,6 +2882,7 @@
             const empty = combobox.querySelector(".combobox-empty");
             const chips = combobox.querySelector(".combobox-chips");
             const clearButton = combobox.querySelector(".combobox-clear");
+            if (clearButton && !clearButton.firstElementChild) clearButton.innerHTML = window.Icons.x;
             const placeholder = input.placeholder;
             const selected = items
                 .filter((item) => item.hasAttribute("data-selected"))
@@ -2894,7 +2961,7 @@
                     remove.type = "button";
                     remove.className = "combobox-chip-remove";
                     remove.setAttribute("aria-label", `Remove ${value}`);
-                    remove.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+                    remove.innerHTML = window.Icons.x;
                     remove.addEventListener("click", () => {
                         selected.splice(index, 1);
                         if (entry.item && !selected.some((other) => other.item === entry.item)) {
@@ -3353,7 +3420,7 @@
                     closeTimer = setTimeout(() => {
                         sub.removeAttribute("data-open");
                         subTrigger.setAttribute("aria-expanded", "false");
-                    }, 120);
+                    }, 60);
                 }, { signal });
 
                 subContent.querySelectorAll(".context-menu-item").forEach((item) => {
@@ -3692,7 +3759,7 @@
                     closeTimer = setTimeout(() => {
                         sub.removeAttribute("data-open");
                         subTrigger.setAttribute("aria-expanded", "false");
-                    }, 120);
+                    }, 60);
                 }, { signal });
 
                 subContent.querySelectorAll(".dropdown-menu-item").forEach((item) => {
@@ -3897,6 +3964,9 @@
                 if (content) {
                     content.tabIndex = -1;
                     content.focus();
+                    const first = Array.from(content.querySelectorAll(SELECTOR))
+                        .find((el) => !el.hasAttribute("data-disabled") && el.getClientRects().length);
+                    if (first) highlight(menu, first);
                 }
                 requestAnimationFrame(() => place(menu));
             };
@@ -4032,7 +4102,7 @@
                         closeTimer = setTimeout(() => {
                             sub.removeAttribute("data-open");
                             subTrigger.setAttribute("aria-expanded", "false");
-                        }, 120);
+                        }, 60);
                     }, { signal });
 
                     subContent.querySelectorAll(".menubar-item").forEach((item) => {
@@ -4218,6 +4288,15 @@
             };
 
             const triggerOf = (item) => item.querySelector(":scope > .navigation-menu-trigger");
+            const clearActive = () => {
+                items.forEach((other) => {
+                    other.removeAttribute("data-active");
+                    other.querySelector(":scope > .navigation-menu-link")
+                        ?.removeAttribute("aria-current");
+                });
+                if (indicator) indicator.style.opacity = "0";
+            };
+
 
             const open = (item) => {
                 clearTimeout(closeTimer);
@@ -4245,11 +4324,7 @@
                 const directLink = item.querySelector(":scope > .navigation-menu-link");
                 if (directLink) {
                     directLink.addEventListener("click", () => {
-                        items.forEach((other) => {
-                            other.removeAttribute("data-active");
-                            other.querySelector(":scope > .navigation-menu-link")
-                                ?.removeAttribute("aria-current");
-                        });
+                        clearActive();
                         item.setAttribute("data-active", "");
                         directLink.setAttribute("aria-current", "page");
                         moveIndicator(item);
@@ -4283,31 +4358,18 @@
                         return;
                     }
                     close();
-                }, 150);
+                }, 60);
             });
             nav.addEventListener("pointerenter", () => clearTimeout(closeTimer));
 
-            const clearActive = () => {
-                items.forEach((other) => {
-                    other.removeAttribute("data-active");
-                    other.querySelector(":scope > .navigation-menu-link")
-                        ?.removeAttribute("aria-current");
-                });
-                if (indicator) indicator.style.opacity = "0";
-            };
-
             api.onOutsidePointerDown = (event) => {
-                if (!nav.contains(event.target)) {
-                    close();
-                    clearActive();
-                }
+                if (!nav.contains(event.target)) close();
             };
 
             api.onKeyDown = (event) => {
                 if (event.key === "Escape") {
                     if (!current) return;
                     close();
-                    clearActive();
                     return;
                 }
                 if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -4624,26 +4686,9 @@
     let uid = 0;
 
     function copyIcon() {
-        const ns = "http://www.w3.org/2000/svg";
-        const svg = document.createElementNS(ns, "svg");
-        svg.setAttribute("viewBox", "0 0 24 24");
-        svg.setAttribute("fill", "none");
-        svg.setAttribute("stroke", "currentColor");
-        svg.setAttribute("stroke-width", "2");
-        svg.setAttribute("stroke-linecap", "round");
-        svg.setAttribute("stroke-linejoin", "round");
-        svg.setAttribute("aria-hidden", "true");
-        const rect = document.createElementNS(ns, "rect");
-        rect.setAttribute("x", "8");
-        rect.setAttribute("y", "8");
-        rect.setAttribute("width", "14");
-        rect.setAttribute("height", "14");
-        rect.setAttribute("rx", "2");
-        rect.setAttribute("ry", "2");
-        const path = document.createElementNS(ns, "path");
-        path.setAttribute("d", "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2");
-        svg.append(rect, path);
-        return svg;
+        const holder = document.createElement("span");
+        holder.innerHTML = window.Icons.copy;
+        return holder.firstElementChild;
     }
 
     function init(root = document) {
@@ -4907,8 +4952,12 @@
         yellow: "--accent-yellow",
         orange: "--accent-orange",
         red: "--accent-red",
+        chart1: "--chart-1", chart2: "--chart-2", chart3: "--chart-3",
+        chart4: "--chart-4", chart5: "--chart-5", chart6: "--chart-6",
+        chart7: "--chart-7", chart8: "--chart-8", chart9: "--chart-9",
         foreground: "--foreground", mutedForeground: "--muted-foreground",
-        bg: "--bg", surface2: "--surface-2", border: "--border",
+        success: "--success", destructive: "--destructive",
+        bg: "--bg", surface2: "--surface-2", border: "--border", hover: "--hover",
         fontFamily: "--font-sans", radius: "--radius", shadowMd: "--shadow-md",
     };
     const SIZE_TOKENS = { fontSizeXs: "--text-xs", fontSizeSm: "--text-sm" };
@@ -4937,9 +4986,12 @@
 
     let tokens = readTokens();
     let scopedTokens = null;
+    const mountedHosts = new Set();
+    const renderedCanvases = new Set();
 
     function refreshTokens() {
         tokens = readTokens();
+        refreshCharts();
         return tokens;
     }
 
@@ -4961,8 +5013,8 @@
         return {
             trigger: "axis",
             backgroundColor: t.surface2,
-            borderColor: t.border,
-            borderWidth: 1,
+            borderColor: "transparent",
+            borderWidth: 0,
             padding: [8, 12],
             textStyle: { color: t.foreground, fontSize: 12, fontFamily: t.fontFamily },
             extraCssText: `border-radius: ${t.radius}; box-shadow: ${t.shadowMd};`,
@@ -5099,6 +5151,8 @@
             return null;
         }
         destroy(el);
+        el._chartSource = opt;
+        renderedCanvases.add(el);
 
         normalizeLegend(opt);
         const chart = echarts.init(el, null, { renderer: "svg" });
@@ -5150,6 +5204,7 @@
         el._chart.dispose();
         el._chart = null;
         el._chartObserver = null;
+        renderedCanvases.delete(el);
     }
 
     
@@ -5164,18 +5219,47 @@
         return empty.length ? `Empty data for ${id}: ${empty.join(", ")}` : null;
     }
 
-    function mount(el, id, data, colors) {
+    // Internal: paints a catalog preset into a canvas element.
+    function paintPreset(el, id, data, colors, palette) {
         const preset = window.ChartCatalog && window.ChartCatalog[id];
         if (!preset) return null;
         const error = validate(id, data);
         if (error) throw new Error(error);
         const previous = scopedTokens;
-        scopedTokens = colors ? Object.assign({}, tokens, colors) : null;
+        scopedTokens = (colors || palette) ? Object.assign({}, tokens, colors || {}) : null;
+        if (scopedTokens && palette) scopedTokens.palette = palette;
         try {
             return preset.render(el, data);
         } finally {
             scopedTokens = previous;
         }
+    }
+
+    // Public: one call for the common case. Card by default, `card: false`
+    // for a bare chart. Accepts the legacy positional form too.
+    function mount(el, options, data, colors) {
+        if (!el) return null;
+        const o = typeof options === "string"
+            ? { preset: options, data, colors }
+            : (options || {});
+        const error = validate(o.preset, o.data);
+        if (error) throw new Error(error);
+        const controller = window.ChartCard.render(el, o);
+        el._chartMountOptions = o;
+        if (controller && controller.canvas) controller.canvas._chartHost = el;
+        mountedHosts.add(el);
+        return controller;
+    }
+
+    function refreshCharts() {
+        [...mountedHosts].forEach((host) => {
+            if (!host.isConnected) return;
+            try { mount(host, host._chartMountOptions); } catch (_) { /* invalid host data */ }
+        });
+        [...renderedCanvases].forEach((el) => {
+            if (el._chartHost || !el.isConnected || !el._chart) return;
+            render(el, el._chartSource);
+        });
     }
 
     window.Chart = {
@@ -5184,10 +5268,18 @@
         destroy,
         validate,
         refreshTokens,
+        _paint: paintPreset,
+        get catalog() { return window.ChartCatalog || {}; },
         get tokens() { return scopedTokens || tokens; },
         ui: {
             baseOption, tooltipBase, axisBase, categoryAxis, valueAxis,
             legend, tooltipRow, tooltipRows, resolveColor, radius,
+            palette() { return (scopedTokens && scopedTokens.palette) || null; },
+            charts(count) {
+                const active = scopedTokens || tokens;
+                return [1, 2, 3, 4, 5, 6, 7, 8, 9]
+                    .map((n) => active["chart" + n]).slice(0, count);
+            },
         },
     };
 
@@ -5224,7 +5316,9 @@
 
     
     function seriesColor(ui, series, index, palette) {
-        return series.color ? ui.resolveColor(series.color) : palette[index % palette.length];
+        const custom = ui.palette && ui.palette();
+        return series.color ? ui.resolveColor(series.color)
+            : (custom ? custom[index % custom.length] : palette[index % palette.length]);
     }
 
     
@@ -5258,7 +5352,7 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, [t.sky]);
+                const color = seriesColor(ui, s, 0, window.Chart.ui.palette() || window.Chart.ui.charts(9));
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -5293,7 +5387,7 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, [t.blue]);
+                const color = seriesColor(ui, s, 0, window.Chart.ui.palette() || window.Chart.ui.charts(9));
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -5326,7 +5420,7 @@
             render(el, data) {
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
-                const colors = [t.sky, t.blue, t.lilac];
+                const colors = window.Chart.ui.palette() || window.Chart.ui.charts(9);
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -5366,7 +5460,7 @@
                 const ui = window.Chart.ui;
                 const r = ui.radius();
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, [t.green]);
+                const color = seriesColor(ui, s, 0, window.Chart.ui.palette() || window.Chart.ui.charts(9));
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -5397,7 +5491,7 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const r = ui.radius();
-                const colors = [t.green, alpha(t.green, "66")];
+                const colors = window.Chart.ui.palette() || window.Chart.ui.charts(9);
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -5431,7 +5525,7 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const r = ui.radius();
-                const colors = [t.blue, t.sky, t.lilac];
+                const colors = window.Chart.ui.palette() || window.Chart.ui.charts(9);
 
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
@@ -5467,12 +5561,12 @@
                 const t = window.Chart.tokens;
                 const ui = window.Chart.ui;
                 const r = ui.radius();
-                const colors = [t.blue, alpha(t.blue, "66")];
+                const colors = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const last = data.series.length - 1;
 
                 const yCats = data.labels.slice().reverse();
                 const yAxis = ui.categoryAxis(yCats);
-                yAxis.axisLabel = Object.assign({}, yAxis.axisLabel, { color: t.fg1 });
+                yAxis.axisLabel = Object.assign({}, yAxis.axisLabel, { color: t.foreground });
 
                 const option = Object.assign(ui.baseOption(), {
                     grid: Object.assign({}, ui.baseOption().grid, { top: 28, right: 24 }),
@@ -5520,18 +5614,18 @@
                 steps.forEach((step) => {
                     if (step.delta == null) {
                         placeholder.push(0);
-                        bars.push({ value: cum, itemStyle: { color: t.sky, borderRadius: [r, r, 0, 0] } });
-                        meta.push({ name: step.name, value: cum, color: t.sky });
+                        bars.push({ value: cum, itemStyle: { color: t.chart1, borderRadius: [r, r, 0, 0] } });
+                        meta.push({ name: step.name, value: cum, color: t.chart1 });
                     } else if (step.delta >= 0) {
                         placeholder.push(cum);
-                        bars.push({ value: step.delta, itemStyle: { color: t.green, borderRadius: [r, r, 0, 0] } });
-                        meta.push({ name: step.name, value: step.delta, color: t.green });
+                        bars.push({ value: step.delta, itemStyle: { color: t.success, borderRadius: [r, r, 0, 0] } });
+                        meta.push({ name: step.name, value: step.delta, color: t.success });
                         cum += step.delta;
                     } else {
                         const next = cum + step.delta;
                         placeholder.push(next);
-                        bars.push({ value: -step.delta, itemStyle: { color: t.red, borderRadius: [r, r, 0, 0] } });
-                        meta.push({ name: step.name, value: step.delta, color: t.red });
+                        bars.push({ value: -step.delta, itemStyle: { color: t.destructive, borderRadius: [r, r, 0, 0] } });
+                        meta.push({ name: step.name, value: step.delta, color: t.destructive });
                         cum = next;
                     }
                     running.push(cum);
@@ -5546,7 +5640,7 @@
                             type: "bar",
                             stack: "total",
                             silent: true,
-                            itemStyle: { color: t.bg2 + "00" },
+                            itemStyle: { color: t.surface2 + "00" },
                             emphasis: { disabled: true },
                             data: placeholder,
                         },
@@ -5607,13 +5701,13 @@
                 const t = tokens();
                 const u = ui();
                 const { items, seriesName, valueLabel, shareLabel } = data;
-                const palette = [t.sky, t.green, t.yellow, t.blue, t.lilac];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const seriesData = items.map((item, i) => ({
                     name: item.name,
                     value: item.value,
                     itemStyle: {
                         color: palette[i % palette.length],
-                        borderColor: t.bg2,
+                        borderColor: t.surface2,
                         borderWidth: 2,
                     },
                 }));
@@ -5635,7 +5729,7 @@
                         itemStyle: { borderRadius: u.radius() },
                         label: {
                             show: true,
-                            color: t.fg1,
+                            color: t.foreground,
                             fontSize: 11,
                             fontFamily: t.fontFamily,
                             formatter: "{b}\n{d}%",
@@ -5663,8 +5757,8 @@
                     tooltip: Object.assign(u.tooltipBase(), {
                         trigger: "item",
                         formatter: (p) => u.tooltipRows([
-                            u.tooltipRow(t.sky, xLabel, p.value[0]),
-                            u.tooltipRow(t.green, yLabel, p.value[1]),
+                            u.tooltipRow(t.chart1, xLabel, p.value[0]),
+                            u.tooltipRow(t.chart3, yLabel, p.value[1]),
                         ], labels[p.dataIndex]),
                     }),
                     xAxis: Object.assign(u.valueAxis(), { scale: true, name: xLabel }),
@@ -5673,10 +5767,10 @@
                         name: seriesName,
                         type: "scatter",
                         symbolSize: 13,
-                        itemStyle: { color: t.sky + "CC", borderColor: t.sky, borderWidth: 1 },
+                        itemStyle: { color: t.chart1 + "CC", borderColor: t.chart1, borderWidth: 1 },
                         emphasis: {
                             scale: 1.4,
-                            itemStyle: { color: t.sky, borderColor: t.fg1, borderWidth: 1 },
+                            itemStyle: { color: t.chart1, borderColor: t.foreground, borderWidth: 1 },
                         },
                         data: points,
                     }],
@@ -5695,7 +5789,7 @@
                 const t = tokens();
                 const u = ui();
                 const { labels, groups, amountLabel, frequencyLabel, ticketLabel } = data;
-                const palette = [t.sky, t.green, t.orange, t.yellow, t.lilac, t.blue];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const series = groups.map((group, gi) => {
                     const color = palette[gi % palette.length];
                     return {
@@ -5749,8 +5843,8 @@
                     tooltip: Object.assign(u.tooltipBase(), {
                         trigger: "item",
                         formatter: (p) => u.tooltipRows([
-                            u.tooltipRow(t.blue, rangeLabel, `${p.value[0]} – ${p.value[0] + binWidth}`),
-                            u.tooltipRow(t.sky, frequencyLabel, p.value[1]),
+                            u.tooltipRow(t.chart1, rangeLabel, `${p.value[0]} – ${p.value[0] + binWidth}`),
+                            u.tooltipRow(t.chart1, frequencyLabel, p.value[1]),
                         ], tooltipTitle),
                     }),
                     xAxis: Object.assign(
@@ -5773,7 +5867,7 @@
                                     width: Math.max(end[0] - start[0] - 2, 1),
                                     height: Math.max(start[1] - end[1], 0),
                                 },
-                                style: { fill: t.blue + "CC", stroke: t.blue, lineWidth: 1 },
+                                style: { fill: t.chart1 + "CC", stroke: t.chart1, lineWidth: 1 },
                             };
                         },
                         data: bins,
@@ -5811,15 +5905,15 @@
                             if (p.seriesType === "boxplot") {
                                 const v = p.value;
                                 return u.tooltipRows([
-                                    u.tooltipRow(t.fg2, maxLabel, v[4]),
-                                    u.tooltipRow(t.blue, q3Label, v[3]),
-                                    u.tooltipRow(t.sky, medianLabel, v[2]),
-                                    u.tooltipRow(t.blue, q1Label, v[1]),
-                                    u.tooltipRow(t.fg2, minLabel, v[0]),
+                                    u.tooltipRow(t.mutedForeground, maxLabel, v[4]),
+                                    u.tooltipRow(t.chart1, q3Label, v[3]),
+                                    u.tooltipRow(t.chart1, medianLabel, v[2]),
+                                    u.tooltipRow(t.chart1, q1Label, v[1]),
+                                    u.tooltipRow(t.mutedForeground, minLabel, v[0]),
                                 ], categories[p.dataIndex]);
                             }
                             return u.tooltipRows([
-                                u.tooltipRow(t.red, outlierValueLabel, p.value[1]),
+                                u.tooltipRow(t.chart9, outlierValueLabel, p.value[1]),
                             ], categories[p.value[0]]);
                         },
                     }),
@@ -5832,12 +5926,12 @@
                             type: "boxplot",
                             data: boxes,
                             itemStyle: {
-                                color: t.blue + "44",
-                                borderColor: t.blue,
+                                color: t.chart1 + "44",
+                                borderColor: t.chart1,
                                 borderWidth: 2,
                             },
                             emphasis: {
-                                itemStyle: { color: t.blue + "77", borderColor: t.sky, borderWidth: 2 },
+                                itemStyle: { color: t.chart1 + "77", borderColor: t.chart1, borderWidth: 2 },
                             },
                         },
                         {
@@ -5845,7 +5939,7 @@
                             type: "scatter",
                             data: outliers,
                             symbolSize: 8,
-                            itemStyle: { color: t.red + "CC", borderColor: t.red, borderWidth: 1 },
+                            itemStyle: { color: t.chart9 + "CC", borderColor: t.chart9, borderWidth: 1 },
                         },
                     ],
                 });
@@ -5871,23 +5965,23 @@
                 } = data;
                 const palette = Array.isArray(data.colors) && data.colors.length
                     ? data.colors
-                    : [t.blue, t.sky, t.green, t.yellow, t.red];
+                    : window.Chart.ui.charts(9);
                 const option = Object.assign(u.baseOption(), {
                     grid: { top: 8, left: 8, right: 8, bottom: 8, containLabel: true },
                     tooltip: Object.assign(u.tooltipBase(), {
                         trigger: "item",
                         position: "top",
                         formatter: (p) => u.tooltipRows([
-                            u.tooltipRow(t.sky, amountLabel, p.value[2]),
+                            u.tooltipRow(t.chart1, amountLabel, p.value[2]),
                         ], `${categories[p.value[0]]} · ${months[p.value[1]]}`),
                     }),
                     xAxis: Object.assign(u.categoryAxis(categories), {
                         splitArea: { show: false },
-                        axisLabel: { color: t.fg2, fontSize: 10, fontFamily: t.fontFamily, interval: 0 },
+                        axisLabel: { color: t.mutedForeground, fontSize: 10, fontFamily: t.fontFamily, interval: 0 },
                     }),
                     yAxis: Object.assign(u.categoryAxis(months), {
                         splitArea: { show: false },
-                        axisLabel: { color: t.fg2, fontSize: 10, fontFamily: t.fontFamily },
+                        axisLabel: { color: t.mutedForeground, fontSize: 10, fontFamily: t.fontFamily },
                     }),
                     visualMap: {
                         show: false,
@@ -5901,14 +5995,14 @@
                         data: matrix,
                         label: {
                             show: true,
-                            color: t.bg2,
+                            color: t.surface2,
                             fontFamily: t.fontFamily,
                             fontSize: 10,
                             fontWeight: "bold",
                             formatter: (p) => p.value[2] == null ? "" : String(p.value[2]),
                         },
-                        itemStyle: { borderColor: t.bg2, borderWidth: 2, borderRadius: 2 },
-                        emphasis: { itemStyle: { borderColor: t.fg1, borderWidth: 2 } },
+                        itemStyle: { borderColor: t.surface2, borderWidth: 2, borderRadius: 2 },
+                        emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                     }],
                 });
                 return window.Chart.render(el, option);
@@ -5935,17 +6029,17 @@
                             type: "cross",
                             lineStyle: { color: t.border, type: "dashed" },
                             crossStyle: { color: t.border, type: "dashed" },
-                            label: { backgroundColor: t.bg3, color: t.fg1 },
+                            label: { backgroundColor: t.hover, color: t.foreground },
                         },
                         formatter: (params) => {
                             const p = params[0];
                             const raw = p.data || [];
                             const v = raw.length >= 4 ? raw : (p.value || []);
                             return u.tooltipRows([
-                                u.tooltipRow(t.fg2, openLabel, v[0]),
-                                u.tooltipRow(t.fg2, closeLabel, v[1]),
-                                u.tooltipRow(t.blue, lowLabel, v[2]),
-                                u.tooltipRow(t.orange, highLabel, v[3]),
+                                u.tooltipRow(t.mutedForeground, openLabel, v[0]),
+                                u.tooltipRow(t.mutedForeground, closeLabel, v[1]),
+                                u.tooltipRow(t.chart1, lowLabel, v[2]),
+                                u.tooltipRow(t.chart2, highLabel, v[3]),
                             ], labels[p.dataIndex] || p.axisValue);
                         },
                     }),
@@ -5956,10 +6050,10 @@
                         type: "candlestick",
                         data: ohlc,
                         itemStyle: {
-                            color: t.green,
-                            color0: t.red,
-                            borderColor: t.green,
-                            borderColor0: t.red,
+                            color: t.chart3,
+                            color0: t.chart9,
+                            borderColor: t.chart3,
+                            borderColor0: t.chart9,
                         },
                     }],
                 });
@@ -5979,6 +6073,37 @@
     "use strict";
 
     const Chart = () => window.Chart;
+
+    function parseHex(value) {
+        const text = String(value || "").trim();
+        const full = /^#([0-9a-f]{6})$/i.exec(text);
+        const short = /^#([0-9a-f]{3})$/i.exec(text);
+        if (full) return [0, 2, 4].map((i) => parseInt(full[1].slice(i, i + 2), 16));
+        if (short) return short[1].split("").map((c) => parseInt(c + c, 16));
+        return null;
+    }
+
+    function mixColor(a, b, t) {
+        const left = parseHex(a), right = parseHex(b);
+        if (!left || !right) return null;
+        return left.map((channel, i) => Math.round(channel + (right[i] - channel) * t));
+    }
+
+    function luminance(value) {
+        const rgb = parseHex(value);
+        if (!rgb) return 0.5;
+        const channels = rgb.map((c) => c / 255).map((c) =>
+            c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    }
+
+    function labelColor(background, bg, foreground) {
+        const perceived = luminance(background);
+        const foregroundIsDark = luminance(foreground) < luminance(bg);
+        const darkText = foregroundIsDark ? foreground : bg;
+        const lightText = foregroundIsDark ? bg : foreground;
+        return perceived > 0.4 ? darkText : lightText;
+    }
 
     
     function regression() {
@@ -6014,12 +6139,12 @@
                     series: [
                         {
                             name: obsName, type: "scatter", symbolSize: 9, data: pts,
-                            itemStyle: { color: t.sky + "CC", borderColor: t.sky, borderWidth: 1 },
+                            itemStyle: { color: t.chart1 + "CC", borderColor: t.chart1, borderWidth: 1 },
                         },
                         {
                             name: fitName, type: "line", showSymbol: false, smooth: false,
                             data: fitted, z: 3,
-                            lineStyle: { color: t.red, width: 2 }, itemStyle: { color: t.red },
+                            lineStyle: { color: t.chart9, width: 2 }, itemStyle: { color: t.chart9 },
                         },
                     ],
                     legend: ui.legend([obsName, fitName]),
@@ -6029,7 +6154,7 @@
                     formatter: (p) => {
                         const fitting = p.seriesName === fitName;
                         return ui.tooltipRows([
-                            ui.tooltipRow(fitting ? t.red : t.sky, fitting ? fitName : obsName, p.value[1]),
+                            ui.tooltipRow(fitting ? t.chart9 : t.chart1, fitting ? fitName : obsName, p.value[1]),
                         ], `x = ${p.value[0]}`);
                     },
                 });
@@ -6052,7 +6177,7 @@
                 const points = Array.isArray(d.points) ? d.points : [];
                 const dimensions = Array.isArray(d.dimensions) ? d.dimensions : [];
                 const pairs = (Array.isArray(d.pairs) ? d.pairs : []).slice(0, 3);
-                const palette = [t.sky, t.green, t.lilac];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const labels = pairs.map(([xi, yi]) => `${dimensions[xi] || "X"} vs ${dimensions[yi] || "Y"}`);
 
                 const option = Object.assign(ui.baseOption(), {
@@ -6092,7 +6217,17 @@
                 const dimensions = Array.isArray(d.dimensions) ? d.dimensions : [];
                 const matrix = Array.isArray(d.matrix) ? d.matrix : [];
                 const cells = [];
-                matrix.forEach((row, i) => row.forEach((v, j) => cells.push([j, i, v])));
+                matrix.forEach((row, i) => row.forEach((v, j) => {
+                    const ratio = Math.max(0, Math.min(1, (Number(v) + 1) / 2));
+                    const background = ratio < 0.5
+                        ? mixColor(t.destructive, t.surface2, ratio * 2)
+                        : mixColor(t.surface2, t.success, (ratio - 0.5) * 2);
+                    const hex = background ? "#" + background.map((c) => c.toString(16).padStart(2, "0")).join("") : null;
+                    cells.push({
+                        value: [j, i, v],
+                        label: { color: labelColor(hex, t.bg, t.foreground) },
+                    });
+                }));
 
                 const option = Object.assign(ui.baseOption(), {
                     grid: { top: 26, left: 8, right: 12, bottom: 52, containLabel: true },
@@ -6100,23 +6235,23 @@
                     yAxis: ui.categoryAxis(dimensions),
                     visualMap: {
                         show: false, min: -1, max: 1,
-                        textStyle: { color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
-                        inRange: { color: [t.red, t.bg2, t.green] },
+                        textStyle: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+                        inRange: { color: [t.destructive, t.surface2, t.success] },
                     },
                     series: [{
                         type: "heatmap", data: cells,
                         label: {
-                            show: true, color: t.fg1, fontSize: 11, fontFamily: t.fontFamily,
+                            show: true, fontSize: 11, fontFamily: t.fontFamily,
                             formatter: (p) => p.value[2],
                         },
-                        itemStyle: { borderColor: t.bg3, borderWidth: 2 },
-                        emphasis: { itemStyle: { borderColor: t.fg1, borderWidth: 2 } },
+                        itemStyle: { borderColor: t.hover, borderWidth: 2 },
+                        emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                     }],
                 });
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     trigger: "item",
                     formatter: (p) => ui.tooltipRows([
-                        ui.tooltipRow(t.lilac, "Correlation", p.value[2]),
+                        ui.tooltipRow(t.chart4, "Correlation", p.value[2]),
                     ], `${dimensions[p.value[0]]} ↔ ${dimensions[p.value[1]]}`),
                 });
                 return c.render(el, option);
@@ -6137,7 +6272,7 @@
             render(el, data) {
                 const c = Chart(), t = c.tokens, ui = c.ui;
                 const tree = Array.isArray(data && data.tree) ? data.tree : [];
-                const palette = [t.sky, t.green, t.yellow, t.red, t.lilac];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const styled = tree.map((cat, i) => Object.assign({}, cat, {
                     itemStyle: { color: palette[i % palette.length] },
                     children: (Array.isArray(cat.children) ? cat.children : []).map((ch, j) => Object.assign({}, ch, {
@@ -6149,9 +6284,9 @@
                     series: [{
                         type: "treemap", data: styled, roam: false, nodeClick: false,
                         breadcrumb: { show: false },
-                        label: { show: true, color: t.bg2, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
-                        upperLabel: { show: true, height: 20, color: t.bg2, fontSize: 11, fontFamily: t.fontFamily },
-                        itemStyle: { borderColor: t.bg2, borderWidth: 2, gapWidth: 2 },
+                        label: { show: true, color: t.surface2, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
+                        upperLabel: { show: true, height: 20, color: t.surface2, fontSize: 11, fontFamily: t.fontFamily },
+                        itemStyle: { borderColor: t.surface2, borderWidth: 2, gapWidth: 2 },
                         levels: [{}, { itemStyle: { borderWidth: 2, gapWidth: 2 } }, { itemStyle: { borderWidth: 1, gapWidth: 1 } }],
                     }],
                 });
@@ -6181,7 +6316,7 @@
                 const d = data || {};
                 const names = Array.isArray(d.nodes) ? d.nodes : [];
                 const links = Array.isArray(d.links) ? d.links : [];
-                const palette = [t.sky, t.green, t.lilac, t.yellow, t.blue, t.orange, t.red];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const nodes = names.map((name, i) => ({ name, itemStyle: { color: palette[i % palette.length] } }));
 
                 const option = Object.assign(ui.baseOption(), {
@@ -6189,7 +6324,7 @@
                         type: "sankey", data: nodes, links,
                         left: 8, right: 92, top: 18, bottom: 12,
                         nodeWidth: 14, nodeGap: 12, draggable: false, layoutIterations: 32,
-                        label: { color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
+                        label: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
                         lineStyle: { color: "gradient", opacity: 0.35, curveness: 0.5 },
                         itemStyle: { borderWidth: 0 },
                         emphasis: { focus: "adjacency" },
@@ -6200,7 +6335,7 @@
                     formatter: (p) => {
                         if (p.dataType === "edge") {
                             return ui.tooltipRows([
-                                ui.tooltipRow(t.blue, "Flow", p.data.value),
+                                ui.tooltipRow(t.chart1, "Flow", p.data.value),
                             ], `${p.data.source} → ${p.data.target}`);
                         }
                         return ui.tooltipRows([
@@ -6224,7 +6359,7 @@
             render(el, data) {
                 const c = Chart(), t = c.tokens, ui = c.ui;
                 const steps = Array.isArray(data && data.steps) ? data.steps : [];
-                const palette = [t.sky, t.blue, t.green, t.yellow, t.orange];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const values = steps.map((s) => Number(s.value) || 0);
                 const max = values.length ? Math.max(...values) : 0;
 
@@ -6234,11 +6369,11 @@
                         min: 0, max: max || 1, minSize: "18%", maxSize: "100%",
                         sort: "descending", gap: 4, funnelAlign: "center",
                         label: {
-                            show: true, position: "right", color: t.fg2,
+                            show: true, position: "right", color: t.mutedForeground,
                             fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}  {c}",
                         },
                         labelLine: { length: 14, lineStyle: { color: t.border } },
-                        itemStyle: { borderColor: t.bg2, borderWidth: 2 },
+                        itemStyle: { borderColor: t.surface2, borderWidth: 2 },
                         data: steps.map((s, i) => Object.assign({}, s, { itemStyle: { color: palette[i % palette.length] } })),
                     }],
                 });
@@ -6267,15 +6402,15 @@
                 const names = Array.isArray(d.indicators) ? d.indicators : [];
                 const series = Array.isArray(d.series) ? d.series : [];
                 const indicators = names.map((name) => ({ name }));
-                const palette = [t.sky, t.lilac, t.green, t.orange, t.blue, t.yellow];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
 
                 const option = Object.assign(ui.baseOption(), {
                     radar: {
                         indicator: indicators, center: ["50%", "54%"], radius: "62%", shape: "polygon",
-                        axisName: { color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
+                        axisName: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
                         axisLine: { lineStyle: { color: t.border } },
                         splitLine: { lineStyle: { color: t.border } },
-                        splitArea: { areaStyle: { color: [t.bg2 + "00", t.bg2 + "66"] } },
+                        splitArea: { areaStyle: { color: [t.surface2 + "00", t.surface2 + "66"] } },
                     },
                     series: [{
                         type: "radar",
@@ -6321,22 +6456,22 @@
                     series: [{
                         type: "gauge", min: 0, max: 100, splitNumber: 10,
                         center: ["50%", "58%"], radius: "78%", startAngle: 210, endAngle: -30,
-                        progress: { show: true, width: 14, roundCap: true, itemStyle: { color: t.sky } },
-                        axisLine: { lineStyle: { width: 14, color: [[1, t.bg3]] } },
-                        pointer: { width: 4, itemStyle: { color: t.sky } },
+                        progress: { show: true, width: 14, roundCap: true, itemStyle: { color: t.chart1 } },
+                        axisLine: { lineStyle: { width: 14, color: [[1, t.hover]] } },
+                        pointer: { width: 4, itemStyle: { color: t.chart1 } },
                         axisTick: { distance: -18, splitNumber: 5, lineStyle: { color: t.border, width: 1, length: 4 } },
                         splitLine: { distance: -20, length: 10, lineStyle: { color: t.border, width: 2 } },
-                        axisLabel: { distance: -30, color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
-                        anchor: { show: true, size: 10, itemStyle: { color: t.sky } },
-                        title: { show: true, offsetCenter: [0, "72%"], color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
-                        detail: { valueAnimation: true, offsetCenter: [0, "42%"], formatter: "{value}%", color: t.fg1, fontSize: 26, fontFamily: t.fontFamily },
+                        axisLabel: { distance: -30, color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+                        anchor: { show: true, size: 10, itemStyle: { color: t.chart1 } },
+                        title: { show: true, offsetCenter: [0, "72%"], color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+                        detail: { valueAnimation: true, offsetCenter: [0, "42%"], formatter: "{value}%", color: t.foreground, fontSize: 26, fontFamily: t.fontFamily },
                         data: [{ value, name }],
                     }],
                 });
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     trigger: "item",
                     formatter: (p) => ui.tooltipRows([
-                        ui.tooltipRow(t.sky, "Value", `${p.value}%`),
+                        ui.tooltipRow(t.chart1, "Value", `${p.value}%`),
                     ], p.name),
                 });
                 return c.render(el, option);
@@ -6376,8 +6511,7 @@
 (() => {
     "use strict";
 
-    const EXPAND_ICON =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path></svg>';
+    const EXPAND_ICON = window.Icons.expand;
 
     function escapeHtml(value) {
         return String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
@@ -6401,21 +6535,34 @@
         const slot = root.querySelector(".chart-card-legend");
         if (!slot || !chart) return;
         const option = chart.getOption();
-        const source = Array.isArray(option.legend) && option.legend[0];
-        if (!source || !Array.isArray(source.data) || !source.data.length) {
+        const explicit = Array.isArray(option.legend) && option.legend[0] &&
+            Array.isArray(option.legend[0].data) && option.legend[0].data.length
+            ? option.legend[0].data : null;
+        const source = explicit || (Array.isArray(option.series) ? option.series
+            .filter((entry) => entry && entry.name)
+            .map((entry) => {
+                const datum = Array.isArray(entry.data) && entry.data.find((item) =>
+                    item && item.itemStyle && item.itemStyle.color);
+                const color = (entry.itemStyle && entry.itemStyle.color) ||
+                    (entry.lineStyle && entry.lineStyle.color) ||
+                    (datum && datum.itemStyle.color) || window.Chart.tokens.sky;
+                return { name: entry.name, itemStyle: { color } };
+            }) : []);
+        if (!source.length) {
             slot.innerHTML = "";
             slot.hidden = true;
             return;
         }
         slot.hidden = false;
-        slot.innerHTML = source.data.map((item) => {
+        slot.innerHTML = source.map((item) => {
             const name = typeof item === "string" ? item : item.name;
             const color = item && item.itemStyle && item.itemStyle.color || "";
             return `<button class="chart-card-legend-item" type="button" data-name="${escapeHtml(name)}" aria-pressed="true">` +
                 `<i style="background:${escapeHtml(color)}"></i>${escapeHtml(name)}</button>`;
         }).join("");
 
-        chart.setOption({ legend: { show: false } });
+        chart.setOption({ legend: { show: false, data: source.map((item) =>
+            typeof item === "string" ? item : item.name) } });
 
         slot.onclick = (event) => {
             const button = event.target.closest(".chart-card-legend-item");
@@ -6500,7 +6647,7 @@
 
     function paintChart(host, canvas, options) {
         try {
-            const controller = window.Chart.mount(canvas, options.preset, options.data, options.colors);
+            const controller = window.Chart._paint(canvas, options.preset, options.data, options.colors, options.palette);
             canvas._chartCardError = null;
             if (host !== canvas) fillLegend(host, controller && controller.chart);
             return controller;
@@ -6519,28 +6666,40 @@
         // teardown its ECharts instance and ResizeObserver stay alive.
         const previousCanvas = el.querySelector(".chart-card-canvas");
         if (previousCanvas) window.Chart.destroy(previousCanvas);
+
         const o = options || {};
-        const hasHeader = o.header !== false && o.header !== null;
-        el.className = "chart-card" + (hasHeader ? " chart-card--header" : " chart-card--bare");
-        el.innerHTML = (hasHeader ? headerMarkup(o.header) + '<div class="separator"></div>' : "") +
-            '<div class="chart-card-canvas"></div>';
+        const h = o.header || o;
+        const hasCard = o.card !== false;
+        const showHeader = hasCard && o.header !== false && o.header !== null;
+        const fullHeader = showHeader ? headerMarkup(h) : "";
+        const legendStrip = !fullHeader && h.legend
+            ? '<header class="chart-card-header chart-card-legend-strip"><div class="chart-card-legend"></div></header>'
+            : "";
+        const header = fullHeader || legendStrip;
+        el.className = hasCard ? "chart-card" + (header ? " chart-card--header" : "") : "";
+        el.innerHTML = (header || "") + '<div class="chart-card-canvas"></div>';
 
         const canvas = el.querySelector(".chart-card-canvas");
+        if (!canvas.hasAttribute("data-label") && el.dataset.label) {
+            canvas.setAttribute("data-label", el.dataset.label);
+        }
         const controller = paintChart(el, canvas, o);
         const error = canvas._chartCardError || null;
+        const expandButton = el.querySelector(".chart-card-expand");
 
-        const expand = el.querySelector(".chart-card-expand");
-        if (expand) {
-            expand.addEventListener("click", () => open({
-                preset: o.preset,
-                data: o.data,
-                title: o.header && o.header.title,
-                description: o.header && o.header.description,
-                colors: o.colors,
-                controls: o.header && o.header.controls,
-                onControlChange: o.header && o.header.onControlChange,
-                trigger: expand,
-            }));
+        const openOptions = () => ({
+            preset: o.preset,
+            data: o.data,
+            title: h.title,
+            description: h.description,
+            colors: o.colors,
+            controls: h.controls,
+            onControlChange: h.onControlChange,
+            trigger: expandButton || el,
+        });
+
+        if (expandButton) {
+            expandButton.addEventListener("click", () => open(openOptions()));
         }
 
         return {
@@ -6548,6 +6707,10 @@
             canvas,
             chart: controller && controller.chart,
             error,
+            update(next) { if (controller && controller.update) controller.update(next); },
+            resize() { if (controller && controller.resize) controller.resize(); },
+            open() { open(openOptions()); },
+            close() { close(); },
             destroy() { window.Chart.destroy(canvas); },
         };
     }
@@ -6563,14 +6726,14 @@
                 '<h3 class="chart-card-title" id="chart-card-modal-title"></h3><p class="chart-card-desc"></p>' +
                 '<div class="chart-card-legend"></div>' +
                 '<div class="chart-card-controls"></div></header>' +
-                '<div class="separator"></div>' +
                 '<div class="chart-card-canvas"></div></div></div>';
             modal = wrapper.firstElementChild;
             modal.querySelector(".chart-card-header").insertAdjacentHTML(
                 "beforeend",
-                '<button class="btn btn-icon btn-sm btn-ghost" type="button" data-modal-close aria-label="Close">✕</button>'
+                '<button class="btn btn-icon btn-sm btn-ghost" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>'
             );
             document.body.appendChild(modal);
+            window.Icons.hydrate(modal);
             window.Modal.init(modal);
             modal.hidden = true;
         }

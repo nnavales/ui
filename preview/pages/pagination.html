@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html">Dialog</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html" aria-current="page">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html">Tabs</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="tabs.html">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="chart.html">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -159,13 +156,13 @@
       <div class="doc-label" id="pv-label-1">Full pagination with icons and ellipsis</div>
       <nav class="pagination pagination-icons" aria-label="Pagination">
         <ul class="pagination-content">
-          <li class="pagination-item"><a class="pagination-previous" href="pagination.html" aria-label="Previous page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg><span class="pagination-label">Previous</span></a></li>
+          <li class="pagination-item"><a class="pagination-previous" href="pagination.html" aria-label="Previous page"><span data-icon="chevronLeft"></span><span class="pagination-label">Previous</span></a></li>
           <li class="pagination-item"><a class="pagination-link" href="pagination.html">1</a></li>
           <li class="pagination-item"><a class="pagination-link" href="pagination.html" aria-current="page">2</a></li>
           <li class="pagination-item"><a class="pagination-link" href="pagination.html">3</a></li>
           <li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">...</span></li>
           <li class="pagination-item"><a class="pagination-link" href="pagination.html">8</a></li>
-          <li class="pagination-item"><a class="pagination-next" href="pagination.html" aria-label="Next page"><span class="pagination-label">Next</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li class="pagination-item"><a class="pagination-next" href="pagination.html" aria-label="Next page"><span class="pagination-label">Next</span><span data-icon="chevronRight"></span></a></li>
         </ul>
       </nav>
     
@@ -174,13 +171,13 @@
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;nav class=&quot;pagination pagination-icons&quot; aria-label=&quot;Pagination&quot;&gt;
         &lt;ul class=&quot;pagination-content&quot;&gt;
-          &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-previous&quot; href=&quot;#pagination&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;m15 18-6-6 6-6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span class=&quot;pagination-label&quot;&gt;Previous&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-previous&quot; href=&quot;#pagination&quot; aria-label=&quot;Previous page&quot;&gt;&lt;span data-icon=&quot;chevronLeft&quot;&gt;&lt;/span&gt;&lt;span class=&quot;pagination-label&quot;&gt;Previous&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
           &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-link&quot; href=&quot;#pagination&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
           &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-link&quot; href=&quot;#pagination&quot; aria-current=&quot;page&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
           &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-link&quot; href=&quot;#pagination&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
           &lt;li class=&quot;pagination-item&quot;&gt;&lt;span class=&quot;pagination-ellipsis&quot; aria-hidden=&quot;true&quot;&gt;...&lt;/span&gt;&lt;/li&gt;
           &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-link&quot; href=&quot;#pagination&quot;&gt;8&lt;/a&gt;&lt;/li&gt;
-          &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-next&quot; href=&quot;#pagination&quot; aria-label=&quot;Next page&quot;&gt;&lt;span class=&quot;pagination-label&quot;&gt;Next&lt;/span&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;m9 18 6-6-6-6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+          &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-next&quot; href=&quot;#pagination&quot; aria-label=&quot;Next page&quot;&gt;&lt;span class=&quot;pagination-label&quot;&gt;Next&lt;/span&gt;&lt;span data-icon=&quot;chevronRight&quot;&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/nav&gt;</code></pre>
 </details>
@@ -189,11 +186,11 @@
       <div class="doc-label" id="pv-label-2">Disabled edges</div>
       <nav class="pagination" aria-label="Pagination">
         <ul class="pagination-content">
-          <li class="pagination-item"><span class="pagination-previous" aria-disabled="true" aria-label="Previous page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg><span class="pagination-label">Previous</span></span></li>
+          <li class="pagination-item"><span class="pagination-previous" aria-disabled="true" aria-label="Previous page"><span data-icon="chevronLeft"></span><span class="pagination-label">Previous</span></span></li>
           <li class="pagination-item"><a class="pagination-link" href="pagination.html" aria-current="page">1</a></li>
           <li class="pagination-item"><a class="pagination-link" href="pagination.html">2</a></li>
           <li class="pagination-item"><a class="pagination-link" href="pagination.html">3</a></li>
-          <li class="pagination-item"><span class="pagination-next" aria-disabled="true" aria-label="Next page"><span class="pagination-label">Next</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></span></li>
+          <li class="pagination-item"><span class="pagination-next" aria-disabled="true" aria-label="Next page"><span class="pagination-label">Next</span><span data-icon="chevronRight"></span></span></li>
         </ul>
       </nav>
     
@@ -202,11 +199,11 @@
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;nav class=&quot;pagination&quot; aria-label=&quot;Pagination&quot;&gt;
         &lt;ul class=&quot;pagination-content&quot;&gt;
-          &lt;li class=&quot;pagination-item&quot;&gt;&lt;span class=&quot;pagination-previous&quot; aria-disabled=&quot;true&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;m15 18-6-6 6-6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;span class=&quot;pagination-label&quot;&gt;Previous&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
+          &lt;li class=&quot;pagination-item&quot;&gt;&lt;span class=&quot;pagination-previous&quot; aria-disabled=&quot;true&quot; aria-label=&quot;Previous page&quot;&gt;&lt;span data-icon=&quot;chevronLeft&quot;&gt;&lt;/span&gt;&lt;span class=&quot;pagination-label&quot;&gt;Previous&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
           &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-link&quot; href=&quot;#pagination&quot; aria-current=&quot;page&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
           &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-link&quot; href=&quot;#pagination&quot;&gt;2&lt;/a&gt;&lt;/li&gt;
           &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-link&quot; href=&quot;#pagination&quot;&gt;3&lt;/a&gt;&lt;/li&gt;
-          &lt;li class=&quot;pagination-item&quot;&gt;&lt;span class=&quot;pagination-next&quot; aria-disabled=&quot;true&quot; aria-label=&quot;Next page&quot;&gt;&lt;span class=&quot;pagination-label&quot;&gt;Next&lt;/span&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;m9 18 6-6-6-6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/li&gt;
+          &lt;li class=&quot;pagination-item&quot;&gt;&lt;span class=&quot;pagination-next&quot; aria-disabled=&quot;true&quot; aria-label=&quot;Next page&quot;&gt;&lt;span class=&quot;pagination-label&quot;&gt;Next&lt;/span&gt;&lt;span data-icon=&quot;chevronRight&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/nav&gt;</code></pre>
 </details>
@@ -215,14 +212,23 @@
       <div class="doc-label" id="pv-label-3">Rows per page</div>
       <div class="pagination-rows">
         <div class="pagination-rows-per-page">
-          <span class="field-description">Rows per page</span>
-          <select class="native-select" aria-label="Rows per page" style="width: 72px"><option>25</option><option>50</option><option>100</option></select>
+          <span class="field-description" id="f-pg-rows-label">Rows per page</span>
+          <div class="select" style="width: 72px">
+            <button class="select-trigger select-trigger-secondary" type="button" aria-labelledby="f-pg-rows-label"><span class="select-value">25</span></button>
+            <div class="select-content">
+              <div class="select-group">
+                <div class="select-item" data-value="25" data-selected>25</div>
+                <div class="select-item" data-value="50">50</div>
+                <div class="select-item" data-value="100">100</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <nav class="pagination" aria-label="Pagination">
+        <nav class="pagination pagination-icons" aria-label="Pagination">
           <ul class="pagination-content">
-            <li class="pagination-item"><a class="pagination-previous" href="pagination.html" aria-label="Previous page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></a></li>
+            <li class="pagination-item"><a class="pagination-previous" href="pagination.html" aria-label="Previous page"><span data-icon="chevronLeft"></span></a></li>
             <li class="pagination-item"><a class="pagination-link" href="pagination.html" aria-current="page">1</a></li>
-            <li class="pagination-item"><a class="pagination-next" href="pagination.html" aria-label="Next page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+            <li class="pagination-item"><a class="pagination-next" href="pagination.html" aria-label="Next page"><span data-icon="chevronRight"></span></a></li>
           </ul>
         </nav>
       </div>
@@ -233,14 +239,23 @@
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;pagination-rows&quot;&gt;
         &lt;div class=&quot;pagination-rows-per-page&quot;&gt;
-          &lt;span class=&quot;field-description&quot;&gt;Rows per page&lt;/span&gt;
-          &lt;select class=&quot;native-select&quot; aria-label=&quot;Rows per page&quot; style=&quot;width: 72px&quot;&gt;&lt;option&gt;25&lt;/option&gt;&lt;option&gt;50&lt;/option&gt;&lt;option&gt;100&lt;/option&gt;&lt;/select&gt;
+          &lt;span class=&quot;field-description&quot; id=&quot;f-pg-rows-label&quot;&gt;Rows per page&lt;/span&gt;
+          &lt;div class=&quot;select&quot; style=&quot;width: 72px&quot;&gt;
+            &lt;button class=&quot;select-trigger select-trigger-secondary&quot; type=&quot;button&quot; aria-labelledby=&quot;f-pg-rows-label&quot;&gt;&lt;span class=&quot;select-value&quot;&gt;25&lt;/span&gt;&lt;/button&gt;
+            &lt;div class=&quot;select-content&quot;&gt;
+              &lt;div class=&quot;select-group&quot;&gt;
+                &lt;div class=&quot;select-item&quot; data-value=&quot;25&quot; data-selected&gt;25&lt;/div&gt;
+                &lt;div class=&quot;select-item&quot; data-value=&quot;50&quot;&gt;50&lt;/div&gt;
+                &lt;div class=&quot;select-item&quot; data-value=&quot;100&quot;&gt;100&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
         &lt;/div&gt;
-        &lt;nav class=&quot;pagination&quot; aria-label=&quot;Pagination&quot;&gt;
+        &lt;nav class=&quot;pagination pagination-icons&quot; aria-label=&quot;Pagination&quot;&gt;
           &lt;ul class=&quot;pagination-content&quot;&gt;
-            &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-previous&quot; href=&quot;#pagination&quot; aria-label=&quot;Previous page&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;m15 18-6-6 6-6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-previous&quot; href=&quot;#pagination&quot; aria-label=&quot;Previous page&quot;&gt;&lt;span data-icon=&quot;chevronLeft&quot;&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
             &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-link&quot; href=&quot;#pagination&quot; aria-current=&quot;page&quot;&gt;1&lt;/a&gt;&lt;/li&gt;
-            &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-next&quot; href=&quot;#pagination&quot; aria-label=&quot;Next page&quot;&gt;&lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;m9 18 6-6-6-6&quot;&gt;&lt;/path&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+            &lt;li class=&quot;pagination-item&quot;&gt;&lt;a class=&quot;pagination-next&quot; href=&quot;#pagination&quot; aria-label=&quot;Next page&quot;&gt;&lt;span data-icon=&quot;chevronRight&quot;&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
           &lt;/ul&gt;
         &lt;/nav&gt;
       &lt;/div&gt;</code></pre>
@@ -256,6 +271,7 @@
     </div>
   </div>
   <script src="../assets/site.js"></script>
+    <script src="../../components/icon/icons.js"></script>
     <script src="../../components/select/select.js"></script>
     <script src="../../components/calendar/calendar.js"></script>
     <script src="../../components/date-picker/date-picker.js"></script>

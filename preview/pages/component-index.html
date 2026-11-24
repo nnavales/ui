@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html">Dialog</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html">Tabs</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="tabs.html">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="chart.html">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -180,7 +177,6 @@
           <tr class="table-row"><td class="table-cell">context-menu</td><td class="table-cell">Right-click menu anchored to the pointer.</td><td class="table-cell"><span class="badge">JS</span></td></tr>
           <tr class="table-row"><td class="table-cell">date-picker</td><td class="table-cell">Calendar in a popover with presets, range/value display and an optional time input.</td><td class="table-cell"><span class="badge">JS</span></td></tr>
           <tr class="table-row"><td class="table-cell">dialog</td><td class="table-cell">Visual dialog surface (behavior comes from Modal).</td><td class="table-cell"><span class="badge badge-secondary">CSS-only</span></td></tr>
-          <tr class="table-row"><td class="table-cell">drawer</td><td class="table-cell">Slide-in panel surface (visual only; behavior via Modal).</td><td class="table-cell"><span class="badge badge-secondary">CSS-only</span></td></tr>
           <tr class="table-row"><td class="table-cell">dropdown-menu</td><td class="table-cell">Click-driven menu attached to a trigger.</td><td class="table-cell"><span class="badge">JS</span></td></tr>
           <tr class="table-row"><td class="table-cell">empty</td><td class="table-cell">Empty-state message with media, title, description and action content.</td><td class="table-cell"><span class="badge badge-secondary">CSS-only</span></td></tr>
           <tr class="table-row"><td class="table-cell">field</td><td class="table-cell">Form row scaffolding with title, description and error slots.</td><td class="table-cell"><span class="badge badge-secondary">CSS-only</span></td></tr>
@@ -253,7 +249,6 @@
           &lt;tr class=&quot;table-row&quot;&gt;&lt;td class=&quot;table-cell&quot;&gt;context-menu&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;Right-click menu anchored to the pointer.&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;&lt;span class=&quot;badge&quot;&gt;JS&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
           &lt;tr class=&quot;table-row&quot;&gt;&lt;td class=&quot;table-cell&quot;&gt;date-picker&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;Calendar in a popover with presets, range/value display and an optional time input.&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;&lt;span class=&quot;badge&quot;&gt;JS&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
           &lt;tr class=&quot;table-row&quot;&gt;&lt;td class=&quot;table-cell&quot;&gt;dialog&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;Visual dialog surface (behavior comes from Modal).&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;&lt;span class=&quot;badge badge-secondary&quot;&gt;CSS-only&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
-          &lt;tr class=&quot;table-row&quot;&gt;&lt;td class=&quot;table-cell&quot;&gt;drawer&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;Slide-in panel surface (visual only; behavior via Modal).&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;&lt;span class=&quot;badge badge-secondary&quot;&gt;CSS-only&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
           &lt;tr class=&quot;table-row&quot;&gt;&lt;td class=&quot;table-cell&quot;&gt;dropdown-menu&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;Click-driven menu attached to a trigger.&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;&lt;span class=&quot;badge&quot;&gt;JS&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
           &lt;tr class=&quot;table-row&quot;&gt;&lt;td class=&quot;table-cell&quot;&gt;empty&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;Empty-state message with media, title, description and action content.&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;&lt;span class=&quot;badge badge-secondary&quot;&gt;CSS-only&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
           &lt;tr class=&quot;table-row&quot;&gt;&lt;td class=&quot;table-cell&quot;&gt;field&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;Form row scaffolding with title, description and error slots.&lt;/td&gt;&lt;td class=&quot;table-cell&quot;&gt;&lt;span class=&quot;badge badge-secondary&quot;&gt;CSS-only&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
@@ -308,6 +303,7 @@
     </div>
   </div>
   <script src="../assets/site.js"></script>
+    <script src="../../components/icon/icons.js"></script>
     <script src="../../components/select/select.js"></script>
     <script src="../../components/calendar/calendar.js"></script>
     <script src="../../components/date-picker/date-picker.js"></script>

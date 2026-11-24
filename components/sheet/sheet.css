@@ -1,4 +1,5 @@
 .sheet {
+    --sheet-inset: 0px;
     position: fixed;
     z-index: var(--z-dialog);
     display: flex;
@@ -7,40 +8,36 @@
     padding: var(--spacing-6);
     overflow-y: auto;
     background: var(--surface);
-    border: 1px solid var(--border);
     box-shadow: var(--shadow-md);
 }
 
+.sheet-floating {
+    --sheet-inset: var(--spacing-4);
+    border-radius: var(--radius);
+}
+
 .sheet-right {
-    inset-block: 0;
-    inset-inline-end: 0;
+    inset-block: var(--sheet-inset);
+    inset-inline-end: var(--sheet-inset);
     width: min(400px, 100vw);
-    border-block: 0;
-    border-inline-end: 0;
 }
 
 .sheet-left {
-    inset-block: 0;
-    inset-inline-start: 0;
+    inset-block: var(--sheet-inset);
+    inset-inline-start: var(--sheet-inset);
     width: min(400px, 100vw);
-    border-block: 0;
-    border-inline-start: 0;
 }
 
 .sheet-top {
-    inset-inline: 0;
-    inset-block-start: 0;
-    height: min(320px, 100dvh);
-    border-inline: 0;
-    border-block-start: 0;
+    inset-inline: var(--sheet-inset);
+    inset-block-start: var(--sheet-inset);
+    max-height: calc(100dvh - 6rem);
 }
 
 .sheet-bottom {
-    inset-inline: 0;
-    inset-block-end: 0;
-    height: min(320px, 100dvh);
-    border-inline: 0;
-    border-block-end: 0;
+    inset-inline: var(--sheet-inset);
+    inset-block-end: var(--sheet-inset);
+    max-height: calc(100dvh - 6rem);
 }
 
 .sheet-close {

@@ -23,13 +23,13 @@
                 const t = tokens();
                 const u = ui();
                 const { items, seriesName, valueLabel, shareLabel } = data;
-                const palette = [t.sky, t.green, t.yellow, t.blue, t.lilac];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const seriesData = items.map((item, i) => ({
                     name: item.name,
                     value: item.value,
                     itemStyle: {
                         color: palette[i % palette.length],
-                        borderColor: t.bg2,
+                        borderColor: t.surface2,
                         borderWidth: 2,
                     },
                 }));
@@ -51,7 +51,7 @@
                         itemStyle: { borderRadius: u.radius() },
                         label: {
                             show: true,
-                            color: t.fg1,
+                            color: t.foreground,
                             fontSize: 11,
                             fontFamily: t.fontFamily,
                             formatter: "{b}\n{d}%",
@@ -79,8 +79,8 @@
                     tooltip: Object.assign(u.tooltipBase(), {
                         trigger: "item",
                         formatter: (p) => u.tooltipRows([
-                            u.tooltipRow(t.sky, xLabel, p.value[0]),
-                            u.tooltipRow(t.green, yLabel, p.value[1]),
+                            u.tooltipRow(t.chart1, xLabel, p.value[0]),
+                            u.tooltipRow(t.chart3, yLabel, p.value[1]),
                         ], labels[p.dataIndex]),
                     }),
                     xAxis: Object.assign(u.valueAxis(), { scale: true, name: xLabel }),
@@ -89,10 +89,10 @@
                         name: seriesName,
                         type: "scatter",
                         symbolSize: 13,
-                        itemStyle: { color: t.sky + "CC", borderColor: t.sky, borderWidth: 1 },
+                        itemStyle: { color: t.chart1 + "CC", borderColor: t.chart1, borderWidth: 1 },
                         emphasis: {
                             scale: 1.4,
-                            itemStyle: { color: t.sky, borderColor: t.fg1, borderWidth: 1 },
+                            itemStyle: { color: t.chart1, borderColor: t.foreground, borderWidth: 1 },
                         },
                         data: points,
                     }],
@@ -111,7 +111,7 @@
                 const t = tokens();
                 const u = ui();
                 const { labels, groups, amountLabel, frequencyLabel, ticketLabel } = data;
-                const palette = [t.sky, t.green, t.orange, t.yellow, t.lilac, t.blue];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const series = groups.map((group, gi) => {
                     const color = palette[gi % palette.length];
                     return {
@@ -165,8 +165,8 @@
                     tooltip: Object.assign(u.tooltipBase(), {
                         trigger: "item",
                         formatter: (p) => u.tooltipRows([
-                            u.tooltipRow(t.blue, rangeLabel, `${p.value[0]} – ${p.value[0] + binWidth}`),
-                            u.tooltipRow(t.sky, frequencyLabel, p.value[1]),
+                            u.tooltipRow(t.chart1, rangeLabel, `${p.value[0]} – ${p.value[0] + binWidth}`),
+                            u.tooltipRow(t.chart1, frequencyLabel, p.value[1]),
                         ], tooltipTitle),
                     }),
                     xAxis: Object.assign(
@@ -189,7 +189,7 @@
                                     width: Math.max(end[0] - start[0] - 2, 1),
                                     height: Math.max(start[1] - end[1], 0),
                                 },
-                                style: { fill: t.blue + "CC", stroke: t.blue, lineWidth: 1 },
+                                style: { fill: t.chart1 + "CC", stroke: t.chart1, lineWidth: 1 },
                             };
                         },
                         data: bins,
@@ -227,15 +227,15 @@
                             if (p.seriesType === "boxplot") {
                                 const v = p.value;
                                 return u.tooltipRows([
-                                    u.tooltipRow(t.fg2, maxLabel, v[4]),
-                                    u.tooltipRow(t.blue, q3Label, v[3]),
-                                    u.tooltipRow(t.sky, medianLabel, v[2]),
-                                    u.tooltipRow(t.blue, q1Label, v[1]),
-                                    u.tooltipRow(t.fg2, minLabel, v[0]),
+                                    u.tooltipRow(t.mutedForeground, maxLabel, v[4]),
+                                    u.tooltipRow(t.chart1, q3Label, v[3]),
+                                    u.tooltipRow(t.chart1, medianLabel, v[2]),
+                                    u.tooltipRow(t.chart1, q1Label, v[1]),
+                                    u.tooltipRow(t.mutedForeground, minLabel, v[0]),
                                 ], categories[p.dataIndex]);
                             }
                             return u.tooltipRows([
-                                u.tooltipRow(t.red, outlierValueLabel, p.value[1]),
+                                u.tooltipRow(t.chart9, outlierValueLabel, p.value[1]),
                             ], categories[p.value[0]]);
                         },
                     }),
@@ -248,12 +248,12 @@
                             type: "boxplot",
                             data: boxes,
                             itemStyle: {
-                                color: t.blue + "44",
-                                borderColor: t.blue,
+                                color: t.chart1 + "44",
+                                borderColor: t.chart1,
                                 borderWidth: 2,
                             },
                             emphasis: {
-                                itemStyle: { color: t.blue + "77", borderColor: t.sky, borderWidth: 2 },
+                                itemStyle: { color: t.chart1 + "77", borderColor: t.chart1, borderWidth: 2 },
                             },
                         },
                         {
@@ -261,7 +261,7 @@
                             type: "scatter",
                             data: outliers,
                             symbolSize: 8,
-                            itemStyle: { color: t.red + "CC", borderColor: t.red, borderWidth: 1 },
+                            itemStyle: { color: t.chart9 + "CC", borderColor: t.chart9, borderWidth: 1 },
                         },
                     ],
                 });
@@ -287,23 +287,23 @@
                 } = data;
                 const palette = Array.isArray(data.colors) && data.colors.length
                     ? data.colors
-                    : [t.blue, t.sky, t.green, t.yellow, t.red];
+                    : window.Chart.ui.charts(9);
                 const option = Object.assign(u.baseOption(), {
                     grid: { top: 8, left: 8, right: 8, bottom: 8, containLabel: true },
                     tooltip: Object.assign(u.tooltipBase(), {
                         trigger: "item",
                         position: "top",
                         formatter: (p) => u.tooltipRows([
-                            u.tooltipRow(t.sky, amountLabel, p.value[2]),
+                            u.tooltipRow(t.chart1, amountLabel, p.value[2]),
                         ], `${categories[p.value[0]]} · ${months[p.value[1]]}`),
                     }),
                     xAxis: Object.assign(u.categoryAxis(categories), {
                         splitArea: { show: false },
-                        axisLabel: { color: t.fg2, fontSize: 10, fontFamily: t.fontFamily, interval: 0 },
+                        axisLabel: { color: t.mutedForeground, fontSize: 10, fontFamily: t.fontFamily, interval: 0 },
                     }),
                     yAxis: Object.assign(u.categoryAxis(months), {
                         splitArea: { show: false },
-                        axisLabel: { color: t.fg2, fontSize: 10, fontFamily: t.fontFamily },
+                        axisLabel: { color: t.mutedForeground, fontSize: 10, fontFamily: t.fontFamily },
                     }),
                     visualMap: {
                         show: false,
@@ -317,14 +317,14 @@
                         data: matrix,
                         label: {
                             show: true,
-                            color: t.bg2,
+                            color: t.surface2,
                             fontFamily: t.fontFamily,
                             fontSize: 10,
                             fontWeight: "bold",
                             formatter: (p) => p.value[2] == null ? "" : String(p.value[2]),
                         },
-                        itemStyle: { borderColor: t.bg2, borderWidth: 2, borderRadius: 2 },
-                        emphasis: { itemStyle: { borderColor: t.fg1, borderWidth: 2 } },
+                        itemStyle: { borderColor: t.surface2, borderWidth: 2, borderRadius: 2 },
+                        emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                     }],
                 });
                 return window.Chart.render(el, option);
@@ -351,17 +351,17 @@
                             type: "cross",
                             lineStyle: { color: t.border, type: "dashed" },
                             crossStyle: { color: t.border, type: "dashed" },
-                            label: { backgroundColor: t.bg3, color: t.fg1 },
+                            label: { backgroundColor: t.hover, color: t.foreground },
                         },
                         formatter: (params) => {
                             const p = params[0];
                             const raw = p.data || [];
                             const v = raw.length >= 4 ? raw : (p.value || []);
                             return u.tooltipRows([
-                                u.tooltipRow(t.fg2, openLabel, v[0]),
-                                u.tooltipRow(t.fg2, closeLabel, v[1]),
-                                u.tooltipRow(t.blue, lowLabel, v[2]),
-                                u.tooltipRow(t.orange, highLabel, v[3]),
+                                u.tooltipRow(t.mutedForeground, openLabel, v[0]),
+                                u.tooltipRow(t.mutedForeground, closeLabel, v[1]),
+                                u.tooltipRow(t.chart1, lowLabel, v[2]),
+                                u.tooltipRow(t.chart2, highLabel, v[3]),
                             ], labels[p.dataIndex] || p.axisValue);
                         },
                     }),
@@ -372,10 +372,10 @@
                         type: "candlestick",
                         data: ohlc,
                         itemStyle: {
-                            color: t.green,
-                            color0: t.red,
-                            borderColor: t.green,
-                            borderColor0: t.red,
+                            color: t.chart3,
+                            color0: t.chart9,
+                            borderColor: t.chart3,
+                            borderColor0: t.chart9,
                         },
                     }],
                 });

@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html">Dialog</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html">Tabs</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="tabs.html">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html" aria-current="page">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="chart.html" aria-current="page">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -128,6 +125,39 @@
         <h2 class="pv-group-title">On this page</h2>
         <a class="pv-onpage-link" href="#pv-label-1">Static chart host</a>
         <a class="pv-onpage-link" href="#pv-label-2">Second host with data-label</a>
+        <a class="pv-onpage-link" href="#pv-label-3">Default palette order (--chart-1 … --chart-9)</a>
+        <a class="pv-onpage-link" href="#pv-label-4">Custom palette array</a>
+        <a class="pv-onpage-link" href="#pv-label-5">Custom colors (colors override)</a>
+        <a class="pv-onpage-link" href="#pv-label-6">Header, title, description, legend, expand and canvas (rendered)</a>
+        <a class="pv-onpage-link" href="#pv-label-7">Card without header (.header: false)</a>
+        <a class="pv-onpage-link" href="#pv-label-8">Legend only (no title or description)</a>
+        <a class="pv-onpage-link" href="#pv-label-9">Bare with legend (card: false, legend: true)</a>
+        <a class="pv-onpage-link" href="#pv-label-10">Bare variant (.chart-card--bare — header: false)</a>
+        <a class="pv-onpage-link" href="#pv-label-11">Shell target</a>
+        <a class="pv-onpage-link" href="#pv-label-12">Rendering contract</a>
+        <a class="pv-onpage-link" href="#pv-label-13">Line — line</a>
+        <a class="pv-onpage-link" href="#pv-label-14">Area — area</a>
+        <a class="pv-onpage-link" href="#pv-label-15">Stacked Area — area-stacked</a>
+        <a class="pv-onpage-link" href="#pv-label-16">Bar — bar</a>
+        <a class="pv-onpage-link" href="#pv-label-17">Grouped Bar — bar-grouped</a>
+        <a class="pv-onpage-link" href="#pv-label-18">Stacked Bar — bar-stacked</a>
+        <a class="pv-onpage-link" href="#pv-label-19">Horizontal Bar — bar-horizontal-stacked</a>
+        <a class="pv-onpage-link" href="#pv-label-20">Waterfall — waterfall</a>
+        <a class="pv-onpage-link" href="#pv-label-21">Pie — pie</a>
+        <a class="pv-onpage-link" href="#pv-label-22">Scatter — scatter</a>
+        <a class="pv-onpage-link" href="#pv-label-23">Bubble — bubble</a>
+        <a class="pv-onpage-link" href="#pv-label-24">Histogram — histogram</a>
+        <a class="pv-onpage-link" href="#pv-label-25">Boxplot — boxplot</a>
+        <a class="pv-onpage-link" href="#pv-label-26">Heatmap — heatmap-cartesian</a>
+        <a class="pv-onpage-link" href="#pv-label-27">Candlestick — candlestick</a>
+        <a class="pv-onpage-link" href="#pv-label-28">Regression — regression</a>
+        <a class="pv-onpage-link" href="#pv-label-29">Scatter Matrix — scatter-matrix</a>
+        <a class="pv-onpage-link" href="#pv-label-30">Correlation Matrix — correlation-matrix</a>
+        <a class="pv-onpage-link" href="#pv-label-31">Treemap — treemap</a>
+        <a class="pv-onpage-link" href="#pv-label-32">Sankey — sankey</a>
+        <a class="pv-onpage-link" href="#pv-label-33">Funnel — funnel</a>
+        <a class="pv-onpage-link" href="#pv-label-34">Radar — radar</a>
+        <a class="pv-onpage-link" href="#pv-label-35">Gauge — gauge</a>
       </section>
       </div>
     </aside>
@@ -146,14 +176,14 @@
         <div class="pv-hero">
           <p class="pv-eyebrow">Charts · chart</p>
           <h1>Chart</h1>
-          <p class="pv-lede">Static host markup consumed by Chart.render and Chart.mount, with a shell target for the JavaScript-driven render.</p>
+          <p class="pv-lede">One-call charts with Chart.mount (card by default, card:false for bare), plus the low-level Chart.render escape hatch and the catalog presets.</p>
         </div>
             <article class="pv-content">
 <div class="doc-grid">
     <div class="specimen specimen-wide">
       <div class="doc-label" id="pv-label-1">Static chart host</div>
       <div id="demo-chart" data-label="Visits" style="height:240px"></div>
-      <div class="doc-note">Chart.render(el, option) renders an ECharts option and returns a controller { element, chart, update(next), resize(), destroy() }. Chart.mount(el, id, data, colors) renders a ChartCatalog preset by id, with colors optionally overriding the token palette. Hosts receive role="img" and an aria-label from data-label or the option title.</div>
+      <div class="doc-note">Chart.mount(el, { preset, data, title, description, legend, expand, colors, controls, onControlChange }) is the simple entry point: card by default, card:false for a bare chart. Chart.render(el, option) stays as the low-level ECharts escape hatch. Both return { element, canvas, chart, update, resize, destroy, open, close }. Hosts receive role="img" and an aria-label from data-label or the option title.</div>
     
 <details class="pv-markup">
 <summary>Show markup</summary>
@@ -171,16 +201,368 @@
 <pre class="pv-code"><code>&lt;div id=&quot;demo-chart-labeled&quot; data-label=&quot;Monthly revenue&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
 </details>
 </div>
+
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-3">Default palette order (--chart-1 … --chart-9)</div>
+      <div id="demo-chart-card-order"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;demo-chart-card-order&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-4">Custom palette array</div>
+      <div id="demo-chart-card-palette"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;demo-chart-card-palette&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-5">Custom colors (colors override)</div>
+      <div id="demo-chart-card-colors"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;demo-chart-card-colors&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-6">Header, title, description, legend, expand and canvas (rendered)</div>
+      <div class="chart-card chart-card--header" id="demo-chart-card-header">
+        <header class="chart-card-header">
+          <h3 class="chart-card-title">Revenue</h3>
+          <p class="chart-card-desc">Monthly overview for the current year</p>
+          <div class="chart-card-legend">
+            <button class="chart-card-legend-item" type="button" data-name="Visits" aria-pressed="true"><i style="background:var(--accent-sky)"></i>Visits</button>
+            <button class="chart-card-legend-item" type="button" data-name="Signups" aria-pressed="true"><i style="background:var(--accent-green)"></i>Signups</button>
+          </div>
+          <button class="chart-card-expand btn btn-icon btn-sm btn-ghost" type="button" aria-label="Expand"><span data-icon="expand"></span></button>
+        </header>
+        <div class="separator"></div>
+        <div class="chart-card-canvas"></div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;chart-card chart-card--header&quot; id=&quot;demo-chart-card-header&quot;&gt;
+        &lt;header class=&quot;chart-card-header&quot;&gt;
+          &lt;h3 class=&quot;chart-card-title&quot;&gt;Revenue&lt;/h3&gt;
+          &lt;p class=&quot;chart-card-desc&quot;&gt;Monthly overview for the current year&lt;/p&gt;
+          &lt;div class=&quot;chart-card-legend&quot;&gt;
+            &lt;button class=&quot;chart-card-legend-item&quot; type=&quot;button&quot; data-name=&quot;Visits&quot; aria-pressed=&quot;true&quot;&gt;&lt;i style=&quot;background:var(--accent-sky)&quot;&gt;&lt;/i&gt;Visits&lt;/button&gt;
+            &lt;button class=&quot;chart-card-legend-item&quot; type=&quot;button&quot; data-name=&quot;Signups&quot; aria-pressed=&quot;true&quot;&gt;&lt;i style=&quot;background:var(--accent-green)&quot;&gt;&lt;/i&gt;Signups&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;button class=&quot;chart-card-expand btn btn-icon btn-sm btn-ghost&quot; type=&quot;button&quot; aria-label=&quot;Expand&quot;&gt;&lt;span data-icon=&quot;expand&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;/header&gt;
+        &lt;div class=&quot;separator&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;chart-card-canvas&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-7">Card without header (.header: false)</div>
+      <div id="demo-chart-card-noheader"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;demo-chart-card-noheader&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-8">Legend only (no title or description)</div>
+      <div id="demo-chart-card-legend"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;demo-chart-card-legend&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-9">Bare with legend (card: false, legend: true)</div>
+      <div id="demo-chart-card-bare-legend"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;demo-chart-card-bare-legend&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-10">Bare variant (.chart-card--bare — header: false)</div>
+      <div class="chart-card chart-card--bare" id="demo-chart-card-bare"><div class="chart-card-canvas"></div></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div class=&quot;chart-card chart-card--bare&quot; id=&quot;demo-chart-card-bare&quot;&gt;&lt;div class=&quot;chart-card-canvas&quot;&gt;&lt;/div&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-11">Shell target</div>
+      <div id="demo-chart-card"></div>
+      <div class="doc-note">Chart.mount(el, { preset, data, ...options }) replaces the host with .chart-card by default. Use card:false for a bare chart; title, description, legend, expand, colors, controls and onControlChange are flat options. The controller exposes update, resize, open, close and destroy.</div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;demo-chart-card&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+
+    <div class="specimen specimen-wide">
+      <div class="doc-label" id="pv-label-12">Rendering contract</div>
+      <div class="doc-note">Each target below has id="chart-gallery-&lt;presetId&gt;". The shell iterates Object.keys(Chart.catalog) and calls Chart.mount(target, { preset: id, data: data[id], title: catalog[id].title, description: catalog[id].example, legend: true, expand: true }).</div>
+    </div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-13">Line — line</div>
+      <div id="chart-gallery-line" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-line&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-14">Area — area</div>
+      <div id="chart-gallery-area" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-area&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-15">Stacked Area — area-stacked</div>
+      <div id="chart-gallery-area-stacked" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-area-stacked&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-16">Bar — bar</div>
+      <div id="chart-gallery-bar" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-bar&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-17">Grouped Bar — bar-grouped</div>
+      <div id="chart-gallery-bar-grouped" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-bar-grouped&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-18">Stacked Bar — bar-stacked</div>
+      <div id="chart-gallery-bar-stacked" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-bar-stacked&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-19">Horizontal Bar — bar-horizontal-stacked</div>
+      <div id="chart-gallery-bar-horizontal-stacked" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-bar-horizontal-stacked&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-20">Waterfall — waterfall</div>
+      <div id="chart-gallery-waterfall" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-waterfall&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-21">Pie — pie</div>
+      <div id="chart-gallery-pie" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-pie&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-22">Scatter — scatter</div>
+      <div id="chart-gallery-scatter" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-scatter&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-23">Bubble — bubble</div>
+      <div id="chart-gallery-bubble" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-bubble&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-24">Histogram — histogram</div>
+      <div id="chart-gallery-histogram" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-histogram&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-25">Boxplot — boxplot</div>
+      <div id="chart-gallery-boxplot" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-boxplot&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-26">Heatmap — heatmap-cartesian</div>
+      <div id="chart-gallery-heatmap-cartesian" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-heatmap-cartesian&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-27">Candlestick — candlestick</div>
+      <div id="chart-gallery-candlestick" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-candlestick&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-28">Regression — regression</div>
+      <div id="chart-gallery-regression" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-regression&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-29">Scatter Matrix — scatter-matrix</div>
+      <div id="chart-gallery-scatter-matrix" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-scatter-matrix&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-30">Correlation Matrix — correlation-matrix</div>
+      <div id="chart-gallery-correlation-matrix" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-correlation-matrix&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-31">Treemap — treemap</div>
+      <div id="chart-gallery-treemap" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-treemap&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-32">Sankey — sankey</div>
+      <div id="chart-gallery-sankey" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-sankey&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-33">Funnel — funnel</div>
+      <div id="chart-gallery-funnel" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-funnel&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-34">Radar — radar</div>
+      <div id="chart-gallery-radar" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-radar&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-35">Gauge — gauge</div>
+      <div id="chart-gallery-gauge" style="height:200px"></div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;div id=&quot;chart-gallery-gauge&quot; style=&quot;height:200px&quot;&gt;&lt;/div&gt;</code></pre>
+</details>
+</div>
   </div>
       </article>
       <nav class="pv-pager" aria-label="Component pagination">
         <a class="pv-pager-link" href="spinner.html"><span>← Previous</span><strong>Spinner</strong></a>
-        <a class="pv-pager-link pv-pager-next" href="chart-card.html"><span>Next →</span><strong>Chart card</strong></a>
+        <a class="pv-pager-link pv-pager-next" href="code-block.html"><span>Next →</span><strong>Code block</strong></a>
       </nav>
       </main>
     </div>
   </div>
   <script src="../assets/site.js"></script>
+    <script src="../../components/icon/icons.js"></script>
     <script src="../../components/select/select.js"></script>
     <script src="../../components/calendar/calendar.js"></script>
     <script src="../../components/date-picker/date-picker.js"></script>
@@ -489,34 +871,99 @@
 
     const single = document.getElementById("demo-chart");
     if (single && window.Chart) {
-        window.Chart.render(single, {
-            grid: {}, xAxis: { type: "category", data: MONTHS.slice(0, 8) },
-            yAxis: { type: "value" },
+        const ui = window.Chart.ui;
+        window.Chart.render(single, Object.assign(ui.baseOption(), {
+            xAxis: ui.categoryAxis(MONTHS.slice(0, 8)),
+            yAxis: ui.valueAxis(),
             series: [{ type: "line", smooth: true, data: [12, 18, 15, 22, 28, 24, 31, 27] }],
-        });
+        }));
+    }
+
+    const labeledHost = document.getElementById("demo-chart-labeled");
+    if (labeledHost && window.Chart && window.ChartData.bar) {
+        window.Chart.mount(labeledHost, { preset: "bar", data: window.ChartData.bar, card: false });
     }
 
     const cardHost = document.getElementById("demo-chart-card");
-    if (cardHost && window.ChartCard && window.ChartData.line) {
-        window.ChartCard.render(cardHost, {
+    if (cardHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(cardHost, {
             preset: "line", data: window.ChartData.line,
-            header: { title: "Revenue", description: "ChartCard composition", legend: true, expand: true },
+            title: "Revenue", description: "Chart composition", legend: true, expand: true,
+        });
+    }
+
+    const orderHost = document.getElementById("demo-chart-card-order");
+    if (orderHost && window.Chart) {
+        const orderData = {
+            items: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ name: "S" + n, value: 10 - n })),
+            seriesName: "Series", valueLabel: "Value", shareLabel: "Share",
+        };
+        window.Chart.mount(orderHost, {
+            preset: "pie", data: orderData, title: "Default palette", legend: true,
+        });
+    }
+
+    const paletteHost = document.getElementById("demo-chart-card-palette");
+    if (paletteHost && window.Chart && window.ChartData.pie) {
+        window.Chart.mount(paletteHost, {
+            preset: "pie", data: window.ChartData.pie,
+            title: "Custom palette", legend: true,
+            palette: ["#f7abd1", "#79bcf6", "#89e28d", "#e3b341"],
+        });
+    }
+
+    const colorsHost = document.getElementById("demo-chart-card-colors");
+    if (colorsHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(colorsHost, {
+            preset: "line", data: window.ChartData.line,
+            title: "Custom palette", legend: true,
+            colors: { chart1: "#f7abd1" },
+        });
+    }
+
+    const headerHost = document.getElementById("demo-chart-card-header");
+    if (headerHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(headerHost, {
+            preset: "line", data: window.ChartData.line,
+            title: "Revenue", description: "Monthly overview for the current year",
+            legend: true, expand: true,
+        });
+    }
+
+    const noHeaderHost = document.getElementById("demo-chart-card-noheader");
+    if (noHeaderHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(noHeaderHost, {
+            preset: "line", data: window.ChartData.line, header: false,
+        });
+    }
+
+    const legendHost = document.getElementById("demo-chart-card-legend");
+    if (legendHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(legendHost, {
+            preset: "line", data: window.ChartData.line, legend: true,
+        });
+    }
+
+    const bareLegendHost = document.getElementById("demo-chart-card-bare-legend");
+    if (bareLegendHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(bareLegendHost, {
+            preset: "line", data: window.ChartData.line, card: false, legend: true,
         });
     }
 
     const bareHost = document.getElementById("demo-chart-card-bare");
-    if (bareHost && window.ChartCard && window.ChartData.bar) {
-        window.ChartCard.render(bareHost, { preset: "bar", data: window.ChartData.bar });
+    if (bareHost && window.Chart && window.ChartData.bar) {
+        window.Chart.mount(bareHost, { preset: "bar", data: window.ChartData.bar, card: false });
     }
 
-    if (window.ChartCard && window.ChartCatalog && window.ChartData) {
+    if (window.Chart && window.ChartCatalog && window.ChartData) {
         Object.keys(window.ChartCatalog).forEach((id) => {
             const target = document.getElementById("chart-gallery-" + id);
             if (!target) return;
             const preset = window.ChartCatalog[id];
-            window.ChartCard.render(target, {
+            window.Chart.mount(target, {
                 preset: id, data: window.ChartData[id],
-                header: { title: preset.title, description: preset.example, legend: true, expand: true },
+                title: preset.title, description: preset.example, legend: true, expand: true,
             });
         });
     }

@@ -1,6 +1,8 @@
 .tooltip {
     position: relative;
     display: inline-flex;
+    /* Do not stretch to the full width of a flex column specimen. */
+    align-self: flex-start;
 }
 
 .tooltip-content {
@@ -14,7 +16,7 @@
     padding: var(--spacing-1-5) var(--spacing-2);
     font-size: var(--text-xs);
     font-weight: var(--font-normal);
-    line-height: 1;
+    line-height: var(--leading-normal);
     color: var(--bg);
     background: var(--foreground);
     border-radius: var(--radius);

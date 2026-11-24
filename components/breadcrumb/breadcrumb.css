@@ -22,8 +22,15 @@
 }
 
 .breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
     color: var(--muted-foreground);
     text-decoration: none;
+}
+
+.breadcrumb-link svg {
+    flex-shrink: 0;
 }
 
 .breadcrumb-link:hover {
@@ -44,12 +51,8 @@
 .breadcrumb-separator {
     display: inline-flex;
     align-items: center;
+    line-height: 1;
     color: var(--muted-foreground);
-}
-
-.breadcrumb-separator svg {
-    width: 14px;
-    height: 14px;
 }
 
 .breadcrumb-ellipsis {

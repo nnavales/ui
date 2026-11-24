@@ -167,7 +167,6 @@
     <a href="#progress">Progress</a>
     <a href="#dialog">Dialog</a>
     <a href="#sheet">Sheet</a>
-    <a href="#drawer">Drawer</a>
     <a href="#modal">Modal</a>
     <a href="#popover">Popover</a>
     <a href="#hover-card">Hover Card</a>
@@ -197,8 +196,6 @@
     <a href="#skeleton">Skeleton</a>
     <a href="#spinner">Spinner</a>
     <a href="#chart">Chart</a>
-    <a href="#chart-card">Chart card</a>
-    <a href="#chart-gallery">Chart gallery</a>
     <a href="#code-block">Code block</a>
     <a href="#carousel">Carousel</a>
     <a href="#resizable">Resizable</a>
@@ -808,6 +805,7 @@
       <div class="field field-horizontal">
         <button class="btn" type="button">Default</button>
         <button class="btn btn-secondary" type="button">Secondary</button>
+        <button class="btn btn-action" type="button">Action</button>
         <button class="btn btn-ghost" type="button">Ghost</button>
         <button class="btn btn-destructive" type="button">Destructive</button>
         <button class="btn btn-link" type="button">Link</button>
@@ -2049,7 +2047,7 @@
           <label class="label" for="f-comb-size-lg">Large · 32px</label>
           <div class="combobox combobox-lg">
             <input class="input combobox-input" id="f-comb-size-lg" type="text" placeholder="Framework" aria-label="Framework large" />
-            <button class="combobox-clear" type="button" aria-label="Clear selection" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+            <button class="combobox-clear" type="button" aria-label="Clear selection" hidden></button>
             <div class="combobox-content"><div class="combobox-list"><div class="combobox-empty" hidden>No items found.</div><div class="combobox-item" data-value="next">Next.js</div><div class="combobox-item" data-value="astro">Astro</div></div></div>
           </div>
         </div>
@@ -2060,9 +2058,7 @@
       <div class="field" style="max-width: min(260px, 100%)">
         <div class="combobox" data-open>
           <input class="input combobox-input" type="text" value="SvelteKit" placeholder="Select a framework" aria-label="Selected framework" />
-          <button class="combobox-clear" type="button" aria-label="Clear selection">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-          </button>
+          <button class="combobox-clear" type="button" aria-label="Clear selection"></button>
           <div class="combobox-content">
             <div class="combobox-list">
               <div class="combobox-empty" hidden>No items found.</div>
@@ -2080,14 +2076,10 @@
         <div class="combobox" data-multiple data-open>
           <div class="combobox-chips">
             <span class="combobox-chip">Next.js
-              <button class="combobox-chip-remove" type="button" aria-label="Remove Next.js">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-              </button>
+              <button class="combobox-chip-remove" type="button" aria-label="Remove Next.js"></button>
             </span>
             <span class="combobox-chip">Astro
-              <button class="combobox-chip-remove" type="button" aria-label="Remove Astro">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-              </button>
+              <button class="combobox-chip-remove" type="button" aria-label="Remove Astro"></button>
             </span>
             <input class="combobox-chips-input" type="text" placeholder="Add framework" aria-label="Frameworks" />
           </div>
@@ -2108,9 +2100,7 @@
         <div class="combobox" data-multiple data-open>
           <div class="combobox-chips combobox-chips-secondary">
             <span class="combobox-chip">Next.js
-              <button class="combobox-chip-remove" type="button" aria-label="Remove Next.js">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-              </button>
+              <button class="combobox-chip-remove" type="button" aria-label="Remove Next.js"></button>
             </span>
             <input class="combobox-chips-input" type="text" placeholder="Add framework" aria-label="Frameworks" />
           </div>
@@ -2597,26 +2587,29 @@
   <div class="doc-grid">
     <div class="specimen">
       <div class="doc-label">Basic</div>
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ov-dialog-basic-title" style="position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none">
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-basic">Open dialog</button>
+      <div class="dialog" id="f-dialog-basic" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-dialog-basic-title">
         <div class="dialog-header">
+          <span class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
           <h3 class="dialog-title" id="ov-dialog-basic-title">Edit profile</h3>
           <p class="dialog-description">Make changes to your profile here. Click save when you're done.</p>
         </div>
         <div class="dialog-content">
           <div class="field">
             <label class="label" for="ov-dialog-name">Name</label>
-            <input class="input" id="ov-dialog-name" type="text" value="Evil Rabbit" />
+            <input class="input input-secondary" id="ov-dialog-name" type="text" value="Evil Rabbit" />
           </div>
         </div>
         <div class="dialog-footer">
-          <button class="btn" type="button">Save changes</button>
-          <button class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-action" type="button" data-modal-close>Save changes</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Cancel</button>
         </div>
       </div>
     </div>
     <div class="specimen">
       <div class="doc-label">Centered with icon</div>
-      <div class="dialog dialog-centered" role="alertdialog" aria-modal="true" aria-labelledby="ov-dialog-centered-title" aria-describedby="ov-dialog-centered-desc" style="position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none">
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-centered">Open centered</button>
+      <div class="dialog dialog-centered" id="f-dialog-centered" data-modal role="alertdialog" aria-modal="true" aria-labelledby="ov-dialog-centered-title" aria-describedby="ov-dialog-centered-desc">
         <div class="dialog-header">
           <span class="dialog-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -2625,14 +2618,15 @@
           <p class="dialog-description" id="ov-dialog-centered-desc">Do you want to allow the USB accessory to connect to this device?</p>
         </div>
         <div class="dialog-footer">
-          <button class="btn" type="button">Allow</button>
-          <button class="btn btn-secondary" type="button">Deny</button>
+          <button class="btn btn-action" type="button" data-modal-close>Allow</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Deny</button>
         </div>
       </div>
     </div>
     <div class="specimen">
       <div class="doc-label">Destructive centered</div>
-      <div class="dialog dialog-centered dialog-destructive" role="alertdialog" aria-modal="true" aria-labelledby="ov-dialog-danger-title" style="position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none">
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-destructive">Open destructive</button>
+      <div class="dialog dialog-centered dialog-destructive" id="f-dialog-destructive" data-modal role="alertdialog" aria-modal="true" aria-labelledby="ov-dialog-danger-title">
         <div class="dialog-header">
           <span class="dialog-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
@@ -2641,56 +2635,111 @@
           <p class="dialog-description">This permanently deletes this conversation and cannot be undone.</p>
         </div>
         <div class="dialog-footer">
-          <button class="btn btn-destructive" type="button">Delete</button>
-          <button class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-destructive" type="button" data-modal-close>Delete</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Cancel</button>
         </div>
       </div>
-      <div class="doc-note">Dialog is a CSS-only visual surface. Opening, closing, the focus trap, Escape handling and the overlay come from Modal (see the Modal section). The fixed positioning is neutralized here only to display the surface inline.</div>
+      <div class="doc-note">Dialog is the visual surface. The triggers below open it through Modal, which supplies the focus trap, Escape handling and overlay; add <code>data-modal</code> to the dialog and <code>data-modal-open</code> / <code>data-modal-close</code> to the buttons.</div>
     </div>
+    <div class="specimen">
+      <div class="doc-label">Narrow — --dialog-width: 320px</div>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-narrow">Open narrow</button>
+      <div class="dialog" id="f-dialog-narrow" data-modal role="dialog" aria-modal="true" aria-labelledby="f-dialog-narrow-title" style="--dialog-width: 320px">
+        <div class="dialog-header">
+          <h3 class="dialog-title" id="f-dialog-narrow-title">Discard changes?</h3>
+          <p class="dialog-description">Your edits will be lost.</p>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-action" type="button" data-modal-close>Discard</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Keep editing</button>
+        </div>
+      </div>
+    </div>
+    <div class="specimen">
+      <div class="doc-label">Long content — --dialog-max-height: 260px</div>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-long">Open long content</button>
+      <div class="dialog" id="f-dialog-long" data-modal role="dialog" aria-modal="true" aria-labelledby="f-dialog-long-title" style="--dialog-max-height: 260px">
+        <div class="dialog-header">
+          <h3 class="dialog-title" id="f-dialog-long-title">Release notes</h3>
+          <p class="dialog-description">The content scrolls inside the dialog.</p>
+        </div>
+        <div class="dialog-content">
+          <p>Added a token-driven size scale for controls and surfaces.</p>
+          <p>Removed container borders in favour of structural dividers.</p>
+          <p>Unified hover states across form controls and overlays.</p>
+          <p>Rebuilt the local preview from a single source of truth.</p>
+          <p>Improved alignment of icons, titles and actions across notifications.</p>
+          <p>Fixed separator sizing in nested resizable panel groups.</p>
+          <p>Documented the token overrides used by every component.</p>
+          <p>Added interactive examples for the JavaScript-driven components.</p>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-action" type="button" data-modal-close>Got it</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="specimen">
+      <div class="doc-label">Title and footer only</div>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-short">Open short</button>
+      <div class="dialog" id="f-dialog-short" data-modal role="dialog" aria-modal="true" aria-labelledby="f-dialog-short-title">
+        <div class="dialog-header">
+          <h3 class="dialog-title" id="f-dialog-short-title">Sign out?</h3>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-action" type="button" data-modal-close>Sign out</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Cancel</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <section id="sheet" class="doc-section">
   <header class="doc-head">
     <h2>Sheet</h2>
-    <p class="type-caption">Edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control.</p>
+    <p class="type-caption">Edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control.</p>
   </header>
   <div class="doc-grid">
     <div class="specimen">
       <div class="doc-label">Right sheet</div>
-      <div class="sheet sheet-right" role="dialog" aria-modal="true" aria-labelledby="ov-sheet-right-title" style="position: relative; inset: auto; width: min(100%, 400px); height: 260px">
-        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-right">Open right</button>
+      <div class="sheet sheet-right" id="f-sheet-right" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-right-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close">
+          <span data-icon="x"></span>
         </button>
         <div class="sheet-header">
           <h3 class="sheet-title" id="ov-sheet-right-title">Filters</h3>
           <p class="sheet-description">Refine the results shown in this view.</p>
         </div>
         <div class="sheet-content">
-          <div class="field"><label class="label" for="ov-sheet-query">Search</label><input class="input" id="ov-sheet-query" type="search" placeholder="Keywords…" /></div>
+          <div class="field"><label class="label" for="ov-sheet-query">Search</label><input class="input input-secondary" id="ov-sheet-query" type="search" placeholder="Keywords…" /></div>
         </div>
         <div class="sheet-footer">
-          <button class="btn" type="button">Apply</button>
-          <button class="btn btn-secondary" type="button">Reset</button>
+          <button class="btn btn-action" type="button" data-modal-close>Apply</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Reset</button>
         </div>
       </div>
     </div>
     <div class="specimen">
       <div class="doc-label">Left sheet</div>
-      <div class="sheet sheet-left" role="dialog" aria-modal="true" aria-labelledby="ov-sheet-left-title" style="position: relative; inset: auto; width: min(100%, 400px); height: 220px">
-        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-left">Open left</button>
+      <div class="sheet sheet-left" id="f-sheet-left" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-left-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close">
+          <span data-icon="x"></span>
         </button>
         <div class="sheet-header"><h3 class="sheet-title" id="ov-sheet-left-title">Navigation</h3><p class="sheet-description">Browse sections.</p></div>
         <div class="sheet-content">Home · Projects · Reports · Settings</div>
-        <div class="sheet-footer"><button class="btn btn-secondary" type="button">Close</button></div>
+        <div class="sheet-footer"><button class="btn btn-secondary" type="button" data-modal-close>Close</button></div>
       </div>
     </div>
     <div class="specimen">
       <div class="doc-label">Top sheet</div>
-      <div class="sheet sheet-top" role="dialog" aria-modal="true" aria-labelledby="ov-sheet-top-title" style="position: relative; inset: auto; width: 100%; height: 200px">
-        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-top">Open top</button>
+      <div class="sheet sheet-top" id="f-sheet-top" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-top-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close">
+          <span data-icon="x"></span>
         </button>
         <div class="sheet-header"><h3 class="sheet-title" id="ov-sheet-top-title">Quick actions</h3><p class="sheet-description">A panel anchored to the top edge.</p></div>
         <div class="sheet-content"><div class="group"><button class="btn btn-secondary" type="button">New</button><button class="btn btn-secondary" type="button">Import</button><button class="btn btn-secondary" type="button">Share</button></div></div>
@@ -2698,60 +2747,32 @@
     </div>
     <div class="specimen">
       <div class="doc-label">Bottom sheet</div>
-      <div class="sheet sheet-bottom" role="dialog" aria-modal="true" aria-labelledby="ov-sheet-bottom-title" style="position: relative; inset: auto; width: 100%; height: 200px">
-        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-bottom">Open bottom</button>
+      <div class="sheet sheet-bottom" id="f-sheet-bottom" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-bottom-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close">
+          <span data-icon="x"></span>
         </button>
         <div class="sheet-header"><h3 class="sheet-title" id="ov-sheet-bottom-title">Details</h3><p class="sheet-description">A panel anchored to the bottom edge.</p></div>
         <div class="sheet-content">Created 3 days ago by Ada Lovelace.</div>
-        <div class="sheet-footer"><button class="btn" type="button">Done</button></div>
+        <div class="sheet-footer"><button class="btn btn-action" type="button" data-modal-close>Done</button></div>
       </div>
     </div>
+    <div class="specimen">
+      <div class="doc-label">Floating — .sheet-floating</div>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-floating">Open floating</button>
+      <div class="sheet sheet-bottom sheet-floating" id="f-sheet-floating" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-floating-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>
+        <div class="sheet-header"><h3 class="sheet-title" id="ov-sheet-floating-title">Floating panel</h3><p class="sheet-description">Same sheet, detached from the edge.</p></div>
+        <div class="sheet-content">The modifier adds the inset and radius together.</div>
+        <div class="sheet-footer"><button class="btn btn-action" type="button" data-modal-close>Got it</button></div>
+      </div>
+    </div>
+    <div class="doc-note">The triggers open each edge through Modal, which supplies the focus trap, Escape handling and overlay. Add <code>data-modal</code> to the sheet and <code>data-modal-open</code> / <code>data-modal-close</code> to the buttons.</div>
+
   </div>
 </section>
 
-<section id="drawer" class="doc-section">
-  <header class="doc-head">
-    <h2>Drawer</h2>
-    <p class="type-caption">Slide-in panel surfaces for all four directions, including the grab handle and full slot structure.</p>
-  </header>
-  <div class="doc-grid">
-    <div class="specimen">
-      <div class="doc-label">Left drawer with handle</div>
-      <div class="drawer drawer-left" role="dialog" aria-modal="true" aria-labelledby="ov-drawer-left-title" style="position: relative; inset: auto; width: min(100%, 400px); height: 260px">
-        <div class="drawer-handle" aria-hidden="true"></div>
-        <div class="drawer-header"><h3 class="drawer-title" id="ov-drawer-left-title">Menu</h3><p class="drawer-description">Application navigation.</p></div>
-        <div class="drawer-content">Dashboard · Inbox · Calendar · Reports</div>
-        <div class="drawer-footer"><button class="btn btn-secondary" type="button">Close</button></div>
-      </div>
-    </div>
-    <div class="specimen">
-      <div class="doc-label">Right drawer</div>
-      <div class="drawer drawer-right" role="dialog" aria-modal="true" aria-labelledby="ov-drawer-right-title" style="position: relative; inset: auto; width: min(100%, 400px); height: 240px">
-        <div class="drawer-handle" aria-hidden="true"></div>
-        <div class="drawer-header"><h3 class="drawer-title" id="ov-drawer-right-title">Inspector</h3><p class="drawer-description">Properties of the selected item.</p></div>
-        <div class="drawer-content">Size, color and layout options appear here.</div>
-        <div class="drawer-footer"><button class="btn" type="button">Save</button></div>
-      </div>
-    </div>
-    <div class="specimen">
-      <div class="doc-label">Up drawer</div>
-      <div class="drawer drawer-up" role="dialog" aria-modal="true" aria-labelledby="ov-drawer-up-title" style="position: relative; inset: auto; width: 100%; max-width: 480px; height: 220px">
-        <div class="drawer-handle" aria-hidden="true"></div>
-        <div class="drawer-header"><h3 class="drawer-title" id="ov-drawer-up-title">Now playing</h3><p class="drawer-description">A drawer anchored to the top edge.</p></div>
-        <div class="drawer-content">Track information and playback controls.</div>
-      </div>
-    </div>
-    <div class="specimen">
-      <div class="doc-label">Down drawer</div>
-      <div class="drawer drawer-down" role="dialog" aria-modal="true" aria-labelledby="ov-drawer-down-title" style="position: relative; inset: auto; width: 100%; max-width: 480px; height: 220px">
-        <div class="drawer-handle" aria-hidden="true"></div>
-        <div class="drawer-header"><h3 class="drawer-title" id="ov-drawer-down-title">Activity</h3><p class="drawer-description">A drawer anchored to the bottom edge.</p></div>
-        <div class="drawer-content">Recent changes to this document.</div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section id="modal" class="doc-section">
   <header class="doc-head">
@@ -2778,7 +2799,7 @@
           </div>
         </div>
         <div class="dialog-footer">
-          <button class="btn" type="button" data-modal-close>Save changes</button>
+          <button class="btn btn-action" type="button" data-modal-close>Save changes</button>
           <button class="btn btn-secondary" type="button" data-modal-close>Cancel</button>
         </div>
       </div>
@@ -2795,12 +2816,12 @@
       </div>
       <div class="dialog" id="ov-modal-inner" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-modal-inner-title">
         <div class="dialog-header"><h3 class="dialog-title" id="ov-modal-inner-title">Inner dialog</h3><p class="dialog-description">Escape and Tab are trapped by the topmost dialog.</p></div>
-        <div class="dialog-footer"><button class="btn" type="button" data-modal-close>Close inner</button></div>
+        <div class="dialog-footer"><button class="btn btn-secondary" type="button" data-modal-close>Close inner</button></div>
       </div>
     </div>
     <div class="specimen">
       <div class="doc-label">Programmatic open</div>
-      <button class="btn" type="button" data-modal-open="ov-modal-api">Open via API</button>
+      <button class="btn btn-secondary" type="button" data-modal-open="ov-modal-api">Open via API</button>
       <div class="dialog" id="ov-modal-api" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-modal-api-title">
         <div class="dialog-header"><h3 class="dialog-title" id="ov-modal-api-title">Opened programmatically</h3><p class="dialog-description">The same host can be driven from script.</p></div>
         <div class="dialog-footer"><button class="btn btn-secondary" type="button" data-modal-close>Close</button></div>
@@ -2868,7 +2889,7 @@
           <div class="popover-header"><h4 class="popover-title">Profile</h4><p class="popover-description">Update your display name.</p></div>
           <div class="field"><label class="label" for="ov-popover-name">Name</label><input class="input" id="ov-popover-name" type="text" placeholder="Your name" /></div>
           <div style="margin-block-start: var(--spacing-4)">
-            <button class="btn" type="button">Save</button>
+            <button class="btn btn-action" type="button">Save</button>
             <button class="btn btn-secondary" type="button">Cancel</button>
           </div>
         </div>
@@ -2914,7 +2935,7 @@
         <button class="btn btn-secondary hover-card-trigger" type="button" aria-describedby="ov-hover-top">Top card</button>
         <div class="hover-card-content" id="ov-hover-top"><p class="field-description">This card prefers the top side.</p></div>
       </div>
-      <div class="doc-note">Uses <code>Popover.init()</code> with <code>.hover-card</code>, <code>.hover-card-trigger</code> and <code>.hover-card-content</code>. Options: <code>data-side</code> and <code>data-align</code> (also <code>.hover-card-top|-bottom|-left|-right</code>). Opens on pointerenter/focusin and closes on pointerleave (120 ms delay)/focusout.</div>
+      <div class="doc-note">Uses <code>Popover.init()</code> with <code>.hover-card</code>, <code>.hover-card-trigger</code> and <code>.hover-card-content</code>. Options: <code>data-side</code> and <code>data-align</code> (also <code>.hover-card-top|-bottom|-left|-right</code>). Opens on pointerenter/focusin and closes on pointerleave (60 ms delay), focusout, Escape or an outside pointerdown.</div>
     </div>
   </div>
 </section>
@@ -2949,6 +2970,14 @@
         <span class="tooltip tooltip-right"><button class="btn btn-secondary" type="button" aria-describedby="ov-ttip-5">Right</button><span class="tooltip-content" id="ov-ttip-5" role="tooltip">Right of the trigger</span></span>
       </div>
     </div>
+    <div class="specimen">
+      <div class="doc-label">Long description — wraps to several lines</div>
+      <span class="tooltip">
+        <button class="btn btn-secondary" type="button" aria-describedby="ov-ttip-long">Hover me</button>
+        <span class="tooltip-content" id="ov-ttip-long" role="tooltip">This is a much longer tooltip that wraps across several lines so the text balance and line height can be checked in the preview.</span>
+      </span>
+    </div>
+
   </div>
 </section>
 
@@ -3310,7 +3339,7 @@
 <section id="accordion" class="doc-section">
   <header class="doc-head">
     <h2>Accordion</h2>
-    <p class="type-caption">Vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons.</p>
+    <p class="type-caption">Vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons.</p>
   </header>
   <div class="doc-grid">
     <div class="specimen">
@@ -3344,8 +3373,8 @@
       </div>
     </div>
     <div class="specimen">
-      <div class="doc-label">Bordered with icons</div>
-      <div class="accordion accordion-bordered">
+      <div class="doc-label">With icons</div>
+      <div class="accordion">
         <div class="accordion-item" data-open>
           <button class="accordion-trigger" type="button">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
@@ -3409,7 +3438,7 @@
 <section id="tabs" class="doc-section">
   <header class="doc-head">
     <h2>Tabs</h2>
-    <p class="type-caption">Tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles.</p>
+    <p class="type-caption">Tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles.</p>
   </header>
   <div class="doc-grid">
     <div class="specimen">
@@ -3454,6 +3483,32 @@
       </div>
     </div>
     <div class="specimen">
+      <div class="doc-label">Line style — full width (.tabs-line-full)</div>
+      <div class="tabs tabs-line tabs-line-full">
+        <div class="tabs-list" aria-label="Sections">
+          <button class="tabs-trigger" type="button" data-value="overview" data-active>Overview</button>
+          <button class="tabs-trigger" type="button" data-value="activity">Activity</button>
+          <button class="tabs-trigger" type="button" data-value="billing">Billing</button>
+        </div>
+        <div class="tabs-content" data-value="overview" data-active>Overview of your account and activity.</div>
+        <div class="tabs-content" data-value="activity">Recent activity appears here.</div>
+        <div class="tabs-content" data-value="billing">Billing information.</div>
+      </div>
+    </div>
+    <div class="specimen">
+      <div class="doc-label">Plain — colour only</div>
+      <div class="tabs tabs-plain">
+        <div class="tabs-list" aria-label="Account sections">
+          <button class="tabs-trigger" type="button" data-value="overview" data-active>Overview</button>
+          <button class="tabs-trigger" type="button" data-value="reports">Reports</button>
+          <button class="tabs-trigger" type="button" data-value="settings">Settings</button>
+        </div>
+        <div class="tabs-content" data-value="overview" data-active>Account overview.</div>
+        <div class="tabs-content" data-value="reports">Recent reports.</div>
+        <div class="tabs-content" data-value="settings">Account settings.</div>
+      </div>
+    </div>
+    <div class="specimen">
       <div class="doc-label">Vertical</div>
       <div class="tabs tabs-vertical">
         <div class="tabs-list" aria-label="Settings sections">
@@ -3480,13 +3535,13 @@
       <div class="doc-label">Full pagination with icons and ellipsis</div>
       <nav class="pagination pagination-icons" aria-label="Pagination">
         <ul class="pagination-content">
-          <li class="pagination-item"><a class="pagination-previous" href="#pagination" aria-label="Previous page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg><span class="pagination-label">Previous</span></a></li>
+          <li class="pagination-item"><a class="pagination-previous" href="#pagination" aria-label="Previous page"><span data-icon="chevronLeft"></span><span class="pagination-label">Previous</span></a></li>
           <li class="pagination-item"><a class="pagination-link" href="#pagination">1</a></li>
           <li class="pagination-item"><a class="pagination-link" href="#pagination" aria-current="page">2</a></li>
           <li class="pagination-item"><a class="pagination-link" href="#pagination">3</a></li>
           <li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">...</span></li>
           <li class="pagination-item"><a class="pagination-link" href="#pagination">8</a></li>
-          <li class="pagination-item"><a class="pagination-next" href="#pagination" aria-label="Next page"><span class="pagination-label">Next</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+          <li class="pagination-item"><a class="pagination-next" href="#pagination" aria-label="Next page"><span class="pagination-label">Next</span><span data-icon="chevronRight"></span></a></li>
         </ul>
       </nav>
     </div>
@@ -3494,11 +3549,11 @@
       <div class="doc-label">Disabled edges</div>
       <nav class="pagination" aria-label="Pagination">
         <ul class="pagination-content">
-          <li class="pagination-item"><span class="pagination-previous" aria-disabled="true" aria-label="Previous page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg><span class="pagination-label">Previous</span></span></li>
+          <li class="pagination-item"><span class="pagination-previous" aria-disabled="true" aria-label="Previous page"><span data-icon="chevronLeft"></span><span class="pagination-label">Previous</span></span></li>
           <li class="pagination-item"><a class="pagination-link" href="#pagination" aria-current="page">1</a></li>
           <li class="pagination-item"><a class="pagination-link" href="#pagination">2</a></li>
           <li class="pagination-item"><a class="pagination-link" href="#pagination">3</a></li>
-          <li class="pagination-item"><span class="pagination-next" aria-disabled="true" aria-label="Next page"><span class="pagination-label">Next</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></span></li>
+          <li class="pagination-item"><span class="pagination-next" aria-disabled="true" aria-label="Next page"><span class="pagination-label">Next</span><span data-icon="chevronRight"></span></span></li>
         </ul>
       </nav>
     </div>
@@ -3506,14 +3561,23 @@
       <div class="doc-label">Rows per page</div>
       <div class="pagination-rows">
         <div class="pagination-rows-per-page">
-          <span class="field-description">Rows per page</span>
-          <select class="native-select" aria-label="Rows per page" style="width: 72px"><option>25</option><option>50</option><option>100</option></select>
+          <span class="field-description" id="f-pg-rows-label">Rows per page</span>
+          <div class="select" style="width: 72px">
+            <button class="select-trigger select-trigger-secondary" type="button" aria-labelledby="f-pg-rows-label"><span class="select-value">25</span></button>
+            <div class="select-content">
+              <div class="select-group">
+                <div class="select-item" data-value="25" data-selected>25</div>
+                <div class="select-item" data-value="50">50</div>
+                <div class="select-item" data-value="100">100</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <nav class="pagination" aria-label="Pagination">
+        <nav class="pagination pagination-icons" aria-label="Pagination">
           <ul class="pagination-content">
-            <li class="pagination-item"><a class="pagination-previous" href="#pagination" aria-label="Previous page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></a></li>
+            <li class="pagination-item"><a class="pagination-previous" href="#pagination" aria-label="Previous page"><span data-icon="chevronLeft"></span></a></li>
             <li class="pagination-item"><a class="pagination-link" href="#pagination" aria-current="page">1</a></li>
-            <li class="pagination-item"><a class="pagination-next" href="#pagination" aria-label="Next page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></a></li>
+            <li class="pagination-item"><a class="pagination-next" href="#pagination" aria-label="Next page"><span data-icon="chevronRight"></span></a></li>
           </ul>
         </nav>
       </div>
@@ -3726,7 +3790,7 @@
     <div class="specimen">
       <div class="doc-label">Default accent</div>
       <div class="card metric-card">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Revenue</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Revenue</span></div>
         <span class="metric-card-value">$12,400</span>
         <div class="metric-card-change" data-trend="up"><span>+12%</span><span>vs last month</span></div>
       </div>
@@ -3734,7 +3798,7 @@
     <div class="specimen">
       <div class="doc-label">Cyan accent (data-accent="cyan")</div>
       <div class="card metric-card" data-accent="cyan">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Visitors</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Visitors</span></div>
         <span class="metric-card-value">38,210</span>
         <div class="metric-card-change" data-trend="up"><span>+8.4%</span><span>vs last week</span></div>
       </div>
@@ -3742,7 +3806,7 @@
     <div class="specimen">
       <div class="doc-label">Green accent (data-accent="green")</div>
       <div class="card metric-card" data-accent="green">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Sales</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Sales</span></div>
         <span class="metric-card-value">1,250 u.</span>
         <div class="metric-card-change" data-trend="up"><span>+13.7%</span><span>vs last month</span></div>
       </div>
@@ -3750,7 +3814,7 @@
     <div class="specimen">
       <div class="doc-label">Red accent (data-accent="red")</div>
       <div class="card metric-card" data-accent="red">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Expenses</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Expenses</span></div>
         <span class="metric-card-value">$9,800</span>
         <div class="metric-card-change" data-trend="down"><span>−6.7%</span><span>vs last month</span></div>
       </div>
@@ -3758,7 +3822,7 @@
     <div class="specimen">
       <div class="doc-label">Yellow accent (data-accent="yellow")</div>
       <div class="card metric-card" data-accent="yellow">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Bitcoin</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Bitcoin</span></div>
         <span class="metric-card-value">62,022</span>
         <div class="metric-card-change" data-trend="down"><span>−1.66%</span><span>vs yesterday</span></div>
       </div>
@@ -3766,7 +3830,7 @@
     <div class="specimen">
       <div class="doc-label">Blue accent (data-accent="blue")</div>
       <div class="card metric-card" data-accent="blue">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Subscriptions</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Subscriptions</span></div>
         <span class="metric-card-value">$4,100</span>
         <div class="metric-card-change" data-trend="up"><span>+7.9%</span><span>vs last month</span></div>
       </div>
@@ -3774,7 +3838,7 @@
     <div class="specimen">
       <div class="doc-label">Negative trend (data-trend="down")</div>
       <div class="card metric-card">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Churn</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Churn</span></div>
         <span class="metric-card-value">2.4%</span>
         <div class="metric-card-change" data-trend="down"><span>▼ 0.8%</span><span>vs last quarter</span></div>
       </div>
@@ -3783,12 +3847,12 @@
       <div class="doc-label">Inverse trend colors (data-inverse)</div>
       <div class="group">
         <div class="card metric-card" data-accent="red" data-inverse>
-          <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Refunds — down is good</span></div>
+          <div class="metric-card-header"><span class="metric-card-title">Refunds — down is good</span></div>
           <span class="metric-card-value">$1,240</span>
           <div class="metric-card-change" data-trend="down"><span>▼ 4.2%</span><span>vs last month</span></div>
         </div>
         <div class="card metric-card" data-accent="green" data-inverse>
-          <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Latency — up is bad</span></div>
+          <div class="metric-card-header"><span class="metric-card-title">Latency — up is bad</span></div>
           <span class="metric-card-value">412 ms</span>
           <div class="metric-card-change" data-trend="up"><span>▲ 9.1%</span><span>vs last week</span></div>
         </div>
@@ -3797,7 +3861,7 @@
     <div class="specimen">
       <div class="doc-label">Accent bar (data-accent-bar)</div>
       <div class="card metric-card" data-accent="red" data-accent-bar>
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Monthly expenses</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Monthly expenses</span></div>
         <span class="metric-card-value">$9,800</span>
         <div class="metric-card-change" data-trend="down"><span>▼ 6.7%</span><span>vs last month</span></div>
       </div>
@@ -3806,7 +3870,7 @@
       <div class="doc-label">Small size (data-size="small")</div>
       <div class="group">
         <div class="card metric-card" data-size="small" data-accent="cyan">
-          <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Revenue</span></div>
+          <div class="metric-card-header"><span class="metric-card-title">Revenue</span></div>
           <span class="metric-card-value">$12,400</span>
           <div class="metric-card-change" data-trend="up"><span>+12%</span><span>vs last month</span></div>
         </div>
@@ -3828,7 +3892,7 @@
     <div class="specimen">
       <div class="doc-label">Clickable (data-clickable)</div>
       <div class="card metric-card" data-accent="blue" data-clickable>
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Open dashboard</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Open dashboard</span></div>
         <span class="metric-card-value">$4,100</span>
         <div class="metric-card-change" data-trend="up"><span>+7.9%</span><span>vs last month</span></div>
       </div>
@@ -4183,8 +4247,8 @@
           <p class="empty-description">Create your first project to start tracking activity and sharing reports with your team.</p>
         </div>
         <div class="empty-content">
-          <button class="btn" type="button">Create project</button>
-          <button class="btn btn-ghost" type="button">Learn more</button>
+          <button class="btn btn-action" type="button">Create project</button>
+          <button class="btn btn-secondary" type="button">Learn more</button>
         </div>
       </div>
     </div>
@@ -4410,30 +4474,34 @@
 <section id="chart" class="doc-section">
   <header class="doc-head">
     <h2>Chart</h2>
-    <p class="type-caption">Static host markup consumed by Chart.render and Chart.mount, with a shell target for the JavaScript-driven render.</p>
+    <p class="type-caption">One-call charts with Chart.mount (card by default, card:false for bare), plus the low-level Chart.render escape hatch and the catalog presets.</p>
   </header>
   <div class="doc-grid">
     <div class="specimen specimen-wide">
       <div class="doc-label">Static chart host</div>
       <div id="demo-chart" data-label="Visits" style="height:240px"></div>
-      <div class="doc-note">Chart.render(el, option) renders an ECharts option and returns a controller { element, chart, update(next), resize(), destroy() }. Chart.mount(el, id, data, colors) renders a ChartCatalog preset by id, with colors optionally overriding the token palette. Hosts receive role="img" and an aria-label from data-label or the option title.</div>
+      <div class="doc-note">Chart.mount(el, { preset, data, title, description, legend, expand, colors, controls, onControlChange }) is the simple entry point: card by default, card:false for a bare chart. Chart.render(el, option) stays as the low-level ECharts escape hatch. Both return { element, canvas, chart, update, resize, destroy, open, close }. Hosts receive role="img" and an aria-label from data-label or the option title.</div>
     </div>
     <div class="specimen specimen-wide">
       <div class="doc-label">Second host with data-label</div>
       <div id="demo-chart-labeled" data-label="Monthly revenue" style="height:200px"></div>
     </div>
-  </div>
-</section>
 
-<section id="chart-card" class="doc-section">
-  <header class="doc-head">
-    <h2>Chart card</h2>
-    <p class="type-caption">Static reference for the markup produced by ChartCard.render, including the bare variant, plus a shell target.</p>
-  </header>
-  <div class="doc-grid">
     <div class="specimen specimen-wide">
-      <div class="doc-label">Header, title, description, legend, expand and canvas</div>
-      <div class="chart-card chart-card--header">
+      <div class="doc-label">Default palette order (--chart-1 … --chart-9)</div>
+      <div id="demo-chart-card-order"></div>
+    </div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label">Custom palette array</div>
+      <div id="demo-chart-card-palette"></div>
+    </div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label">Custom colors (colors override)</div>
+      <div id="demo-chart-card-colors"></div>
+    </div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label">Header, title, description, legend, expand and canvas (rendered)</div>
+      <div class="chart-card chart-card--header" id="demo-chart-card-header">
         <header class="chart-card-header">
           <h3 class="chart-card-title">Revenue</h3>
           <p class="chart-card-desc">Monthly overview for the current year</p>
@@ -4441,33 +4509,37 @@
             <button class="chart-card-legend-item" type="button" data-name="Visits" aria-pressed="true"><i style="background:var(--accent-sky)"></i>Visits</button>
             <button class="chart-card-legend-item" type="button" data-name="Signups" aria-pressed="true"><i style="background:var(--accent-green)"></i>Signups</button>
           </div>
-          <button class="chart-card-expand btn btn-icon btn-sm btn-ghost" type="button" aria-label="Expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button>
+          <button class="chart-card-expand btn btn-icon btn-sm btn-ghost" type="button" aria-label="Expand"><span data-icon="expand"></span></button>
         </header>
         <div class="separator"></div>
         <div class="chart-card-canvas"></div>
       </div>
     </div>
     <div class="specimen specimen-wide">
+      <div class="doc-label">Card without header (.header: false)</div>
+      <div id="demo-chart-card-noheader"></div>
+    </div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label">Legend only (no title or description)</div>
+      <div id="demo-chart-card-legend"></div>
+    </div>
+    <div class="specimen specimen-wide">
+      <div class="doc-label">Bare with legend (card: false, legend: true)</div>
+      <div id="demo-chart-card-bare-legend"></div>
+    </div>
+    <div class="specimen specimen-wide">
       <div class="doc-label">Bare variant (.chart-card--bare — header: false)</div>
-      <div class="chart-card chart-card--bare"><div class="chart-card-canvas"></div></div>
+      <div class="chart-card chart-card--bare" id="demo-chart-card-bare"><div class="chart-card-canvas"></div></div>
     </div>
     <div class="specimen specimen-wide">
       <div class="doc-label">Shell target</div>
       <div id="demo-chart-card"></div>
-      <div class="doc-note">ChartCard.render(el, options) replaces the host with .chart-card and returns a controller { element, canvas, chart, error, destroy() }. Options include preset, data, colors and header { title, description, legend, expand, controls, onControlChange }.</div>
+      <div class="doc-note">Chart.mount(el, { preset, data, ...options }) replaces the host with .chart-card by default. Use card:false for a bare chart; title, description, legend, expand, colors, controls and onControlChange are flat options. The controller exposes update, resize, open, close and destroy.</div>
     </div>
-  </div>
-</section>
 
-<section id="chart-gallery" class="doc-section">
-  <header class="doc-head">
-    <h2>Chart gallery</h2>
-    <p class="type-caption">One render target per ChartCatalog preset, covering the core and advanced catalogs.</p>
-  </header>
-  <div class="doc-grid">
     <div class="specimen specimen-wide">
       <div class="doc-label">Rendering contract</div>
-      <div class="doc-note">Each target below has id="chart-gallery-&lt;presetId&gt;". The shell should iterate Object.keys(window.ChartCatalog) and call window.ChartCard.render(target, { preset: id, data: data[id], header: { title: catalog[id].title, description: catalog[id].example, legend: true, expand: true } }).</div>
+      <div class="doc-note">Each target below has id="chart-gallery-&lt;presetId&gt;". The shell iterates Object.keys(Chart.catalog) and calls Chart.mount(target, { preset: id, data: data[id], title: catalog[id].title, description: catalog[id].example, legend: true, expand: true }).</div>
     </div>
     <div class="specimen">
       <div class="doc-label">Line — line</div>
@@ -4562,6 +4634,10 @@
       <div id="chart-gallery-gauge" style="height:200px"></div>
     </div>
   </div>
+</section>
+
+</section>
+
 </section>
 
 
@@ -5113,7 +5189,6 @@ console.log(report)</code></pre>
           <tr class="table-row"><td class="table-cell">context-menu</td><td class="table-cell">Right-click menu anchored to the pointer.</td><td class="table-cell"><span class="badge">JS</span></td></tr>
           <tr class="table-row"><td class="table-cell">date-picker</td><td class="table-cell">Calendar in a popover with presets, range/value display and an optional time input.</td><td class="table-cell"><span class="badge">JS</span></td></tr>
           <tr class="table-row"><td class="table-cell">dialog</td><td class="table-cell">Visual dialog surface (behavior comes from Modal).</td><td class="table-cell"><span class="badge badge-secondary">CSS-only</span></td></tr>
-          <tr class="table-row"><td class="table-cell">drawer</td><td class="table-cell">Slide-in panel surface (visual only; behavior via Modal).</td><td class="table-cell"><span class="badge badge-secondary">CSS-only</span></td></tr>
           <tr class="table-row"><td class="table-cell">dropdown-menu</td><td class="table-cell">Click-driven menu attached to a trigger.</td><td class="table-cell"><span class="badge">JS</span></td></tr>
           <tr class="table-row"><td class="table-cell">empty</td><td class="table-cell">Empty-state message with media, title, description and action content.</td><td class="table-cell"><span class="badge badge-secondary">CSS-only</span></td></tr>
           <tr class="table-row"><td class="table-cell">field</td><td class="table-cell">Form row scaffolding with title, description and error slots.</td><td class="table-cell"><span class="badge badge-secondary">CSS-only</span></td></tr>
@@ -5162,6 +5237,7 @@ console.log(report)</code></pre>
 
   </main>
 
+    <script src="./components/icon/icons.js"></script>
     <script src="./components/select/select.js"></script>
     <script src="./components/calendar/calendar.js"></script>
     <script src="./components/date-picker/date-picker.js"></script>
@@ -5486,34 +5562,99 @@ console.log(report)</code></pre>
 
     const single = document.getElementById("demo-chart");
     if (single && window.Chart) {
-        window.Chart.render(single, {
-            grid: {}, xAxis: { type: "category", data: MONTHS.slice(0, 8) },
-            yAxis: { type: "value" },
+        const ui = window.Chart.ui;
+        window.Chart.render(single, Object.assign(ui.baseOption(), {
+            xAxis: ui.categoryAxis(MONTHS.slice(0, 8)),
+            yAxis: ui.valueAxis(),
             series: [{ type: "line", smooth: true, data: [12, 18, 15, 22, 28, 24, 31, 27] }],
-        });
+        }));
+    }
+
+    const labeledHost = document.getElementById("demo-chart-labeled");
+    if (labeledHost && window.Chart && window.ChartData.bar) {
+        window.Chart.mount(labeledHost, { preset: "bar", data: window.ChartData.bar, card: false });
     }
 
     const cardHost = document.getElementById("demo-chart-card");
-    if (cardHost && window.ChartCard && window.ChartData.line) {
-        window.ChartCard.render(cardHost, {
+    if (cardHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(cardHost, {
             preset: "line", data: window.ChartData.line,
-            header: { title: "Revenue", description: "ChartCard composition", legend: true, expand: true },
+            title: "Revenue", description: "Chart composition", legend: true, expand: true,
+        });
+    }
+
+    const orderHost = document.getElementById("demo-chart-card-order");
+    if (orderHost && window.Chart) {
+        const orderData = {
+            items: [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ name: "S" + n, value: 10 - n })),
+            seriesName: "Series", valueLabel: "Value", shareLabel: "Share",
+        };
+        window.Chart.mount(orderHost, {
+            preset: "pie", data: orderData, title: "Default palette", legend: true,
+        });
+    }
+
+    const paletteHost = document.getElementById("demo-chart-card-palette");
+    if (paletteHost && window.Chart && window.ChartData.pie) {
+        window.Chart.mount(paletteHost, {
+            preset: "pie", data: window.ChartData.pie,
+            title: "Custom palette", legend: true,
+            palette: ["#f7abd1", "#79bcf6", "#89e28d", "#e3b341"],
+        });
+    }
+
+    const colorsHost = document.getElementById("demo-chart-card-colors");
+    if (colorsHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(colorsHost, {
+            preset: "line", data: window.ChartData.line,
+            title: "Custom palette", legend: true,
+            colors: { chart1: "#f7abd1" },
+        });
+    }
+
+    const headerHost = document.getElementById("demo-chart-card-header");
+    if (headerHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(headerHost, {
+            preset: "line", data: window.ChartData.line,
+            title: "Revenue", description: "Monthly overview for the current year",
+            legend: true, expand: true,
+        });
+    }
+
+    const noHeaderHost = document.getElementById("demo-chart-card-noheader");
+    if (noHeaderHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(noHeaderHost, {
+            preset: "line", data: window.ChartData.line, header: false,
+        });
+    }
+
+    const legendHost = document.getElementById("demo-chart-card-legend");
+    if (legendHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(legendHost, {
+            preset: "line", data: window.ChartData.line, legend: true,
+        });
+    }
+
+    const bareLegendHost = document.getElementById("demo-chart-card-bare-legend");
+    if (bareLegendHost && window.Chart && window.ChartData.line) {
+        window.Chart.mount(bareLegendHost, {
+            preset: "line", data: window.ChartData.line, card: false, legend: true,
         });
     }
 
     const bareHost = document.getElementById("demo-chart-card-bare");
-    if (bareHost && window.ChartCard && window.ChartData.bar) {
-        window.ChartCard.render(bareHost, { preset: "bar", data: window.ChartData.bar });
+    if (bareHost && window.Chart && window.ChartData.bar) {
+        window.Chart.mount(bareHost, { preset: "bar", data: window.ChartData.bar, card: false });
     }
 
-    if (window.ChartCard && window.ChartCatalog && window.ChartData) {
+    if (window.Chart && window.ChartCatalog && window.ChartData) {
         Object.keys(window.ChartCatalog).forEach((id) => {
             const target = document.getElementById("chart-gallery-" + id);
             if (!target) return;
             const preset = window.ChartCatalog[id];
-            window.ChartCard.render(target, {
+            window.Chart.mount(target, {
                 preset: id, data: window.ChartData[id],
-                header: { title: preset.title, description: preset.example, legend: true, expand: true },
+                title: preset.title, description: preset.example, legend: true, expand: true,
             });
         });
     }

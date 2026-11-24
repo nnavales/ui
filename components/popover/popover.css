@@ -1,6 +1,8 @@
 .popover {
     position: relative;
     display: inline-flex;
+    /* Do not stretch to the full width of a flex column specimen. */
+    align-self: flex-start;
 }
 
 .popover-content {
@@ -13,7 +15,6 @@
     overflow-y: auto;
     padding: var(--spacing-4);
     background: var(--surface-2);
-    border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
 }

@@ -290,7 +290,7 @@
                     closeTimer = setTimeout(() => {
                         sub.removeAttribute("data-open");
                         subTrigger.setAttribute("aria-expanded", "false");
-                    }, 120);
+                    }, 60);
                 }, { signal });
 
                 subContent.querySelectorAll(".dropdown-menu-item").forEach((item) => {

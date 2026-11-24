@@ -8,6 +8,37 @@
 
     const Chart = () => window.Chart;
 
+    function parseHex(value) {
+        const text = String(value || "").trim();
+        const full = /^#([0-9a-f]{6})$/i.exec(text);
+        const short = /^#([0-9a-f]{3})$/i.exec(text);
+        if (full) return [0, 2, 4].map((i) => parseInt(full[1].slice(i, i + 2), 16));
+        if (short) return short[1].split("").map((c) => parseInt(c + c, 16));
+        return null;
+    }
+
+    function mixColor(a, b, t) {
+        const left = parseHex(a), right = parseHex(b);
+        if (!left || !right) return null;
+        return left.map((channel, i) => Math.round(channel + (right[i] - channel) * t));
+    }
+
+    function luminance(value) {
+        const rgb = parseHex(value);
+        if (!rgb) return 0.5;
+        const channels = rgb.map((c) => c / 255).map((c) =>
+            c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    }
+
+    function labelColor(background, bg, foreground) {
+        const perceived = luminance(background);
+        const foregroundIsDark = luminance(foreground) < luminance(bg);
+        const darkText = foregroundIsDark ? foreground : bg;
+        const lightText = foregroundIsDark ? bg : foreground;
+        return perceived > 0.4 ? darkText : lightText;
+    }
+
     
     function regression() {
         return {
@@ -42,12 +73,12 @@
                     series: [
                         {
                             name: obsName, type: "scatter", symbolSize: 9, data: pts,
-                            itemStyle: { color: t.sky + "CC", borderColor: t.sky, borderWidth: 1 },
+                            itemStyle: { color: t.chart1 + "CC", borderColor: t.chart1, borderWidth: 1 },
                         },
                         {
                             name: fitName, type: "line", showSymbol: false, smooth: false,
                             data: fitted, z: 3,
-                            lineStyle: { color: t.red, width: 2 }, itemStyle: { color: t.red },
+                            lineStyle: { color: t.chart9, width: 2 }, itemStyle: { color: t.chart9 },
                         },
                     ],
                     legend: ui.legend([obsName, fitName]),
@@ -57,7 +88,7 @@
                     formatter: (p) => {
                         const fitting = p.seriesName === fitName;
                         return ui.tooltipRows([
-                            ui.tooltipRow(fitting ? t.red : t.sky, fitting ? fitName : obsName, p.value[1]),
+                            ui.tooltipRow(fitting ? t.chart9 : t.chart1, fitting ? fitName : obsName, p.value[1]),
                         ], `x = ${p.value[0]}`);
                     },
                 });
@@ -80,7 +111,7 @@
                 const points = Array.isArray(d.points) ? d.points : [];
                 const dimensions = Array.isArray(d.dimensions) ? d.dimensions : [];
                 const pairs = (Array.isArray(d.pairs) ? d.pairs : []).slice(0, 3);
-                const palette = [t.sky, t.green, t.lilac];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const labels = pairs.map(([xi, yi]) => `${dimensions[xi] || "X"} vs ${dimensions[yi] || "Y"}`);
 
                 const option = Object.assign(ui.baseOption(), {
@@ -120,7 +151,17 @@
                 const dimensions = Array.isArray(d.dimensions) ? d.dimensions : [];
                 const matrix = Array.isArray(d.matrix) ? d.matrix : [];
                 const cells = [];
-                matrix.forEach((row, i) => row.forEach((v, j) => cells.push([j, i, v])));
+                matrix.forEach((row, i) => row.forEach((v, j) => {
+                    const ratio = Math.max(0, Math.min(1, (Number(v) + 1) / 2));
+                    const background = ratio < 0.5
+                        ? mixColor(t.destructive, t.surface2, ratio * 2)
+                        : mixColor(t.surface2, t.success, (ratio - 0.5) * 2);
+                    const hex = background ? "#" + background.map((c) => c.toString(16).padStart(2, "0")).join("") : null;
+                    cells.push({
+                        value: [j, i, v],
+                        label: { color: labelColor(hex, t.bg, t.foreground) },
+                    });
+                }));
 
                 const option = Object.assign(ui.baseOption(), {
                     grid: { top: 26, left: 8, right: 12, bottom: 52, containLabel: true },
@@ -128,23 +169,23 @@
                     yAxis: ui.categoryAxis(dimensions),
                     visualMap: {
                         show: false, min: -1, max: 1,
-                        textStyle: { color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
-                        inRange: { color: [t.red, t.bg2, t.green] },
+                        textStyle: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+                        inRange: { color: [t.destructive, t.surface2, t.success] },
                     },
                     series: [{
                         type: "heatmap", data: cells,
                         label: {
-                            show: true, color: t.fg1, fontSize: 11, fontFamily: t.fontFamily,
+                            show: true, fontSize: 11, fontFamily: t.fontFamily,
                             formatter: (p) => p.value[2],
                         },
-                        itemStyle: { borderColor: t.bg3, borderWidth: 2 },
-                        emphasis: { itemStyle: { borderColor: t.fg1, borderWidth: 2 } },
+                        itemStyle: { borderColor: t.hover, borderWidth: 2 },
+                        emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                     }],
                 });
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     trigger: "item",
                     formatter: (p) => ui.tooltipRows([
-                        ui.tooltipRow(t.lilac, "Correlation", p.value[2]),
+                        ui.tooltipRow(t.chart4, "Correlation", p.value[2]),
                     ], `${dimensions[p.value[0]]} ↔ ${dimensions[p.value[1]]}`),
                 });
                 return c.render(el, option);
@@ -165,7 +206,7 @@
             render(el, data) {
                 const c = Chart(), t = c.tokens, ui = c.ui;
                 const tree = Array.isArray(data && data.tree) ? data.tree : [];
-                const palette = [t.sky, t.green, t.yellow, t.red, t.lilac];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const styled = tree.map((cat, i) => Object.assign({}, cat, {
                     itemStyle: { color: palette[i % palette.length] },
                     children: (Array.isArray(cat.children) ? cat.children : []).map((ch, j) => Object.assign({}, ch, {
@@ -177,9 +218,9 @@
                     series: [{
                         type: "treemap", data: styled, roam: false, nodeClick: false,
                         breadcrumb: { show: false },
-                        label: { show: true, color: t.bg2, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
-                        upperLabel: { show: true, height: 20, color: t.bg2, fontSize: 11, fontFamily: t.fontFamily },
-                        itemStyle: { borderColor: t.bg2, borderWidth: 2, gapWidth: 2 },
+                        label: { show: true, color: t.surface2, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
+                        upperLabel: { show: true, height: 20, color: t.surface2, fontSize: 11, fontFamily: t.fontFamily },
+                        itemStyle: { borderColor: t.surface2, borderWidth: 2, gapWidth: 2 },
                         levels: [{}, { itemStyle: { borderWidth: 2, gapWidth: 2 } }, { itemStyle: { borderWidth: 1, gapWidth: 1 } }],
                     }],
                 });
@@ -209,7 +250,7 @@
                 const d = data || {};
                 const names = Array.isArray(d.nodes) ? d.nodes : [];
                 const links = Array.isArray(d.links) ? d.links : [];
-                const palette = [t.sky, t.green, t.lilac, t.yellow, t.blue, t.orange, t.red];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const nodes = names.map((name, i) => ({ name, itemStyle: { color: palette[i % palette.length] } }));
 
                 const option = Object.assign(ui.baseOption(), {
@@ -217,7 +258,7 @@
                         type: "sankey", data: nodes, links,
                         left: 8, right: 92, top: 18, bottom: 12,
                         nodeWidth: 14, nodeGap: 12, draggable: false, layoutIterations: 32,
-                        label: { color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
+                        label: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
                         lineStyle: { color: "gradient", opacity: 0.35, curveness: 0.5 },
                         itemStyle: { borderWidth: 0 },
                         emphasis: { focus: "adjacency" },
@@ -228,7 +269,7 @@
                     formatter: (p) => {
                         if (p.dataType === "edge") {
                             return ui.tooltipRows([
-                                ui.tooltipRow(t.blue, "Flow", p.data.value),
+                                ui.tooltipRow(t.chart1, "Flow", p.data.value),
                             ], `${p.data.source} → ${p.data.target}`);
                         }
                         return ui.tooltipRows([
@@ -252,7 +293,7 @@
             render(el, data) {
                 const c = Chart(), t = c.tokens, ui = c.ui;
                 const steps = Array.isArray(data && data.steps) ? data.steps : [];
-                const palette = [t.sky, t.blue, t.green, t.yellow, t.orange];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
                 const values = steps.map((s) => Number(s.value) || 0);
                 const max = values.length ? Math.max(...values) : 0;
 
@@ -262,11 +303,11 @@
                         min: 0, max: max || 1, minSize: "18%", maxSize: "100%",
                         sort: "descending", gap: 4, funnelAlign: "center",
                         label: {
-                            show: true, position: "right", color: t.fg2,
+                            show: true, position: "right", color: t.mutedForeground,
                             fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}  {c}",
                         },
                         labelLine: { length: 14, lineStyle: { color: t.border } },
-                        itemStyle: { borderColor: t.bg2, borderWidth: 2 },
+                        itemStyle: { borderColor: t.surface2, borderWidth: 2 },
                         data: steps.map((s, i) => Object.assign({}, s, { itemStyle: { color: palette[i % palette.length] } })),
                     }],
                 });
@@ -295,15 +336,15 @@
                 const names = Array.isArray(d.indicators) ? d.indicators : [];
                 const series = Array.isArray(d.series) ? d.series : [];
                 const indicators = names.map((name) => ({ name }));
-                const palette = [t.sky, t.lilac, t.green, t.orange, t.blue, t.yellow];
+                const palette = window.Chart.ui.palette() || window.Chart.ui.charts(9);
 
                 const option = Object.assign(ui.baseOption(), {
                     radar: {
                         indicator: indicators, center: ["50%", "54%"], radius: "62%", shape: "polygon",
-                        axisName: { color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
+                        axisName: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
                         axisLine: { lineStyle: { color: t.border } },
                         splitLine: { lineStyle: { color: t.border } },
-                        splitArea: { areaStyle: { color: [t.bg2 + "00", t.bg2 + "66"] } },
+                        splitArea: { areaStyle: { color: [t.surface2 + "00", t.surface2 + "66"] } },
                     },
                     series: [{
                         type: "radar",
@@ -349,22 +390,22 @@
                     series: [{
                         type: "gauge", min: 0, max: 100, splitNumber: 10,
                         center: ["50%", "58%"], radius: "78%", startAngle: 210, endAngle: -30,
-                        progress: { show: true, width: 14, roundCap: true, itemStyle: { color: t.sky } },
-                        axisLine: { lineStyle: { width: 14, color: [[1, t.bg3]] } },
-                        pointer: { width: 4, itemStyle: { color: t.sky } },
+                        progress: { show: true, width: 14, roundCap: true, itemStyle: { color: t.chart1 } },
+                        axisLine: { lineStyle: { width: 14, color: [[1, t.hover]] } },
+                        pointer: { width: 4, itemStyle: { color: t.chart1 } },
                         axisTick: { distance: -18, splitNumber: 5, lineStyle: { color: t.border, width: 1, length: 4 } },
                         splitLine: { distance: -20, length: 10, lineStyle: { color: t.border, width: 2 } },
-                        axisLabel: { distance: -30, color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
-                        anchor: { show: true, size: 10, itemStyle: { color: t.sky } },
-                        title: { show: true, offsetCenter: [0, "72%"], color: t.fg2, fontSize: 11, fontFamily: t.fontFamily },
-                        detail: { valueAnimation: true, offsetCenter: [0, "42%"], formatter: "{value}%", color: t.fg1, fontSize: 26, fontFamily: t.fontFamily },
+                        axisLabel: { distance: -30, color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+                        anchor: { show: true, size: 10, itemStyle: { color: t.chart1 } },
+                        title: { show: true, offsetCenter: [0, "72%"], color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+                        detail: { valueAnimation: true, offsetCenter: [0, "42%"], formatter: "{value}%", color: t.foreground, fontSize: 26, fontFamily: t.fontFamily },
                         data: [{ value, name }],
                     }],
                 });
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     trigger: "item",
                     formatter: (p) => ui.tooltipRows([
-                        ui.tooltipRow(t.sky, "Value", `${p.value}%`),
+                        ui.tooltipRow(t.chart1, "Value", `${p.value}%`),
                     ], p.name),
                 });
                 return c.render(el, option);

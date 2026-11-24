@@ -17,7 +17,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--spacing-1-5);
+    gap: var(--spacing-2);
     height: 28px;
     padding: 0 var(--spacing-3);
     font-size: var(--text-sm);
@@ -95,7 +95,28 @@
     border-block-end-color: var(--foreground);
 }
 
+.tabs-line-full .tabs-list {
+    display: flex;
+    width: 100%;
+}
 
+
+
+.tabs-plain .tabs-list {
+    gap: var(--spacing-4);
+    padding: 0;
+    background: transparent;
+}
+
+.tabs-plain .tabs-trigger {
+    height: 32px;
+    padding-inline: 0;
+    border-radius: 0;
+}
+
+.tabs-plain .tabs-trigger[data-active] {
+    background: transparent;
+}
 
 .tabs-vertical {
     display: flex;

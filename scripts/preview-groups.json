@@ -87,7 +87,6 @@
       "items": [
         "dialog",
         "sheet",
-        "drawer",
         "modal",
         "popover",
         "hover-card",
@@ -113,9 +112,7 @@
       "id": "charts",
       "title": "Charts",
       "items": [
-        "chart",
-        "chart-card",
-        "chart-gallery"
+        "chart"
       ]
     },
     {

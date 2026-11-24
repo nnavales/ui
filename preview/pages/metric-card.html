@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html">Dialog</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html">Tabs</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="tabs.html">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="chart.html">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -172,7 +169,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-1">Default accent</div>
       <div class="card metric-card">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Revenue</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Revenue</span></div>
         <span class="metric-card-value">$12,400</span>
         <div class="metric-card-change" data-trend="up"><span>+12%</span><span>vs last month</span></div>
       </div>
@@ -181,7 +178,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot;&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Revenue&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Revenue&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;$12,400&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;up&quot;&gt;&lt;span&gt;+12%&lt;/span&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -190,7 +187,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-2">Cyan accent (data-accent="cyan")</div>
       <div class="card metric-card" data-accent="cyan">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Visitors</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Visitors</span></div>
         <span class="metric-card-value">38,210</span>
         <div class="metric-card-change" data-trend="up"><span>+8.4%</span><span>vs last week</span></div>
       </div>
@@ -199,7 +196,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot; data-accent=&quot;cyan&quot;&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Visitors&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Visitors&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;38,210&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;up&quot;&gt;&lt;span&gt;+8.4%&lt;/span&gt;&lt;span&gt;vs last week&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -208,7 +205,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-3">Green accent (data-accent="green")</div>
       <div class="card metric-card" data-accent="green">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Sales</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Sales</span></div>
         <span class="metric-card-value">1,250 u.</span>
         <div class="metric-card-change" data-trend="up"><span>+13.7%</span><span>vs last month</span></div>
       </div>
@@ -217,7 +214,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot; data-accent=&quot;green&quot;&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Sales&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Sales&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;1,250 u.&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;up&quot;&gt;&lt;span&gt;+13.7%&lt;/span&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -226,7 +223,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-4">Red accent (data-accent="red")</div>
       <div class="card metric-card" data-accent="red">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Expenses</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Expenses</span></div>
         <span class="metric-card-value">$9,800</span>
         <div class="metric-card-change" data-trend="down"><span>−6.7%</span><span>vs last month</span></div>
       </div>
@@ -235,7 +232,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot; data-accent=&quot;red&quot;&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↘&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Expenses&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Expenses&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;$9,800&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;down&quot;&gt;&lt;span&gt;−6.7%&lt;/span&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -244,7 +241,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-5">Yellow accent (data-accent="yellow")</div>
       <div class="card metric-card" data-accent="yellow">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Bitcoin</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Bitcoin</span></div>
         <span class="metric-card-value">62,022</span>
         <div class="metric-card-change" data-trend="down"><span>−1.66%</span><span>vs yesterday</span></div>
       </div>
@@ -253,7 +250,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot; data-accent=&quot;yellow&quot;&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Bitcoin&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Bitcoin&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;62,022&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;down&quot;&gt;&lt;span&gt;−1.66%&lt;/span&gt;&lt;span&gt;vs yesterday&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -262,7 +259,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-6">Blue accent (data-accent="blue")</div>
       <div class="card metric-card" data-accent="blue">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Subscriptions</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Subscriptions</span></div>
         <span class="metric-card-value">$4,100</span>
         <div class="metric-card-change" data-trend="up"><span>+7.9%</span><span>vs last month</span></div>
       </div>
@@ -271,7 +268,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot; data-accent=&quot;blue&quot;&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Subscriptions&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Subscriptions&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;$4,100&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;up&quot;&gt;&lt;span&gt;+7.9%&lt;/span&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -280,7 +277,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-7">Negative trend (data-trend="down")</div>
       <div class="card metric-card">
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Churn</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Churn</span></div>
         <span class="metric-card-value">2.4%</span>
         <div class="metric-card-change" data-trend="down"><span>▼ 0.8%</span><span>vs last quarter</span></div>
       </div>
@@ -289,7 +286,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot;&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↘&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Churn&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Churn&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;2.4%&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;down&quot;&gt;&lt;span&gt;▼ 0.8%&lt;/span&gt;&lt;span&gt;vs last quarter&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -299,12 +296,12 @@
       <div class="doc-label" id="pv-label-8">Inverse trend colors (data-inverse)</div>
       <div class="group">
         <div class="card metric-card" data-accent="red" data-inverse>
-          <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Refunds — down is good</span></div>
+          <div class="metric-card-header"><span class="metric-card-title">Refunds — down is good</span></div>
           <span class="metric-card-value">$1,240</span>
           <div class="metric-card-change" data-trend="down"><span>▼ 4.2%</span><span>vs last month</span></div>
         </div>
         <div class="card metric-card" data-accent="green" data-inverse>
-          <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Latency — up is bad</span></div>
+          <div class="metric-card-header"><span class="metric-card-title">Latency — up is bad</span></div>
           <span class="metric-card-value">412 ms</span>
           <div class="metric-card-change" data-trend="up"><span>▲ 9.1%</span><span>vs last week</span></div>
         </div>
@@ -315,12 +312,12 @@
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;group&quot;&gt;
         &lt;div class=&quot;card metric-card&quot; data-accent=&quot;red&quot; data-inverse&gt;
-          &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↘&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Refunds — down is good&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Refunds — down is good&lt;/span&gt;&lt;/div&gt;
           &lt;span class=&quot;metric-card-value&quot;&gt;$1,240&lt;/span&gt;
           &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;down&quot;&gt;&lt;span&gt;▼ 4.2%&lt;/span&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;card metric-card&quot; data-accent=&quot;green&quot; data-inverse&gt;
-          &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Latency — up is bad&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Latency — up is bad&lt;/span&gt;&lt;/div&gt;
           &lt;span class=&quot;metric-card-value&quot;&gt;412 ms&lt;/span&gt;
           &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;up&quot;&gt;&lt;span&gt;▲ 9.1%&lt;/span&gt;&lt;span&gt;vs last week&lt;/span&gt;&lt;/div&gt;
         &lt;/div&gt;
@@ -330,7 +327,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-9">Accent bar (data-accent-bar)</div>
       <div class="card metric-card" data-accent="red" data-accent-bar>
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↘</span><span class="metric-card-title">Monthly expenses</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Monthly expenses</span></div>
         <span class="metric-card-value">$9,800</span>
         <div class="metric-card-change" data-trend="down"><span>▼ 6.7%</span><span>vs last month</span></div>
       </div>
@@ -339,7 +336,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot; data-accent=&quot;red&quot; data-accent-bar&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↘&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Monthly expenses&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Monthly expenses&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;$9,800&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;down&quot;&gt;&lt;span&gt;▼ 6.7%&lt;/span&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -349,7 +346,7 @@
       <div class="doc-label" id="pv-label-10">Small size (data-size="small")</div>
       <div class="group">
         <div class="card metric-card" data-size="small" data-accent="cyan">
-          <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Revenue</span></div>
+          <div class="metric-card-header"><span class="metric-card-title">Revenue</span></div>
           <span class="metric-card-value">$12,400</span>
           <div class="metric-card-change" data-trend="up"><span>+12%</span><span>vs last month</span></div>
         </div>
@@ -365,7 +362,7 @@
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;group&quot;&gt;
         &lt;div class=&quot;card metric-card&quot; data-size=&quot;small&quot; data-accent=&quot;cyan&quot;&gt;
-          &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Revenue&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Revenue&lt;/span&gt;&lt;/div&gt;
           &lt;span class=&quot;metric-card-value&quot;&gt;$12,400&lt;/span&gt;
           &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;up&quot;&gt;&lt;span&gt;+12%&lt;/span&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/div&gt;
         &lt;/div&gt;
@@ -398,7 +395,7 @@
     <div class="specimen">
       <div class="doc-label" id="pv-label-12">Clickable (data-clickable)</div>
       <div class="card metric-card" data-accent="blue" data-clickable>
-        <div class="metric-card-header"><span class="metric-card-icon" aria-hidden="true">↗</span><span class="metric-card-title">Open dashboard</span></div>
+        <div class="metric-card-header"><span class="metric-card-title">Open dashboard</span></div>
         <span class="metric-card-value">$4,100</span>
         <div class="metric-card-change" data-trend="up"><span>+7.9%</span><span>vs last month</span></div>
       </div>
@@ -407,7 +404,7 @@
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
 <pre class="pv-code"><code>&lt;div class=&quot;card metric-card&quot; data-accent=&quot;blue&quot; data-clickable&gt;
-        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-icon&quot; aria-hidden=&quot;true&quot;&gt;↗&lt;/span&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Open dashboard&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;metric-card-header&quot;&gt;&lt;span class=&quot;metric-card-title&quot;&gt;Open dashboard&lt;/span&gt;&lt;/div&gt;
         &lt;span class=&quot;metric-card-value&quot;&gt;$4,100&lt;/span&gt;
         &lt;div class=&quot;metric-card-change&quot; data-trend=&quot;up&quot;&gt;&lt;span&gt;+7.9%&lt;/span&gt;&lt;span&gt;vs last month&lt;/span&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
@@ -521,6 +518,7 @@
     </div>
   </div>
   <script src="../assets/site.js"></script>
+    <script src="../../components/icon/icons.js"></script>
     <script src="../../components/select/select.js"></script>
     <script src="../../components/calendar/calendar.js"></script>
     <script src="../../components/date-picker/date-picker.js"></script>

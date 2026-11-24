@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html">Dialog</a>
-          <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html" aria-current="page">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="sheet.html" aria-current="page">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html">Tabs</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="tabs.html">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="chart.html">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -130,6 +127,7 @@
         <a class="pv-onpage-link" href="#pv-label-2">Left sheet</a>
         <a class="pv-onpage-link" href="#pv-label-3">Top sheet</a>
         <a class="pv-onpage-link" href="#pv-label-4">Bottom sheet</a>
+        <a class="pv-onpage-link" href="#pv-label-5">Floating — .sheet-floating</a>
       </section>
       </div>
     </aside>
@@ -148,83 +146,88 @@
         <div class="pv-hero">
           <p class="pv-eyebrow">Overlays · sheet</p>
           <h1>Sheet</h1>
-          <p class="pv-lede">Edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control.</p>
+          <p class="pv-lede">Edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control.</p>
         </div>
             <section class="pv-hooks" aria-labelledby="pv-hooks-title">
         <h2 class="pv-hooks-title" id="pv-hooks-title">Class &amp; attribute hooks <span class="pv-hooks-note">components/sheet/ · .sheet</span></h2>
-        <div class="pv-hooks-row"><span class="pv-hooks-key">Classes</span><div class="pv-hooks-list"><code class="badge">sheet</code> <code class="badge">sheet-bottom</code> <code class="badge">sheet-close</code> <code class="badge">sheet-content</code> <code class="badge">sheet-description</code> <code class="badge">sheet-footer</code> <code class="badge">sheet-header</code> <code class="badge">sheet-left</code> <code class="badge">sheet-right</code> <code class="badge">sheet-title</code> <code class="badge">sheet-top</code></div></div>
+        <div class="pv-hooks-row"><span class="pv-hooks-key">Classes</span><div class="pv-hooks-list"><code class="badge">sheet</code> <code class="badge">sheet-bottom</code> <code class="badge">sheet-close</code> <code class="badge">sheet-content</code> <code class="badge">sheet-description</code> <code class="badge">sheet-floating</code> <code class="badge">sheet-footer</code> <code class="badge">sheet-header</code> <code class="badge">sheet-left</code> <code class="badge">sheet-right</code> <code class="badge">sheet-title</code> <code class="badge">sheet-top</code></div></div>
       </section>
       <article class="pv-content">
 <div class="doc-grid">
     <div class="specimen">
       <div class="doc-label" id="pv-label-1">Right sheet</div>
-      <div class="sheet sheet-right" role="dialog" aria-modal="true" aria-labelledby="ov-sheet-right-title" style="position: relative; inset: auto; width: min(100%, 400px); height: 260px">
-        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-right">Open right</button>
+      <div class="sheet sheet-right" id="f-sheet-right" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-right-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close">
+          <span data-icon="x"></span>
         </button>
         <div class="sheet-header">
           <h3 class="sheet-title" id="ov-sheet-right-title">Filters</h3>
           <p class="sheet-description">Refine the results shown in this view.</p>
         </div>
         <div class="sheet-content">
-          <div class="field"><label class="label" for="ov-sheet-query">Search</label><input class="input" id="ov-sheet-query" type="search" placeholder="Keywords…" /></div>
+          <div class="field"><label class="label" for="ov-sheet-query">Search</label><input class="input input-secondary" id="ov-sheet-query" type="search" placeholder="Keywords…" /></div>
         </div>
         <div class="sheet-footer">
-          <button class="btn" type="button">Apply</button>
-          <button class="btn btn-secondary" type="button">Reset</button>
+          <button class="btn btn-action" type="button" data-modal-close>Apply</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Reset</button>
         </div>
       </div>
     
 <details class="pv-markup">
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
-<pre class="pv-code"><code>&lt;div class=&quot;sheet sheet-right&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-right-title&quot; style=&quot;position: relative; inset: auto; width: min(100%, 400px); height: 260px&quot;&gt;
-        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;
-          &lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-sheet-right&quot;&gt;Open right&lt;/button&gt;
+      &lt;div class=&quot;sheet sheet-right&quot; id=&quot;f-sheet-right&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-right-title&quot;&gt;
+        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; data-modal-close aria-label=&quot;Close&quot;&gt;
+          &lt;span data-icon=&quot;x&quot;&gt;&lt;/span&gt;
         &lt;/button&gt;
         &lt;div class=&quot;sheet-header&quot;&gt;
           &lt;h3 class=&quot;sheet-title&quot; id=&quot;ov-sheet-right-title&quot;&gt;Filters&lt;/h3&gt;
           &lt;p class=&quot;sheet-description&quot;&gt;Refine the results shown in this view.&lt;/p&gt;
         &lt;/div&gt;
         &lt;div class=&quot;sheet-content&quot;&gt;
-          &lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;label&quot; for=&quot;ov-sheet-query&quot;&gt;Search&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;ov-sheet-query&quot; type=&quot;search&quot; placeholder=&quot;Keywords…&quot; /&gt;&lt;/div&gt;
+          &lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;label&quot; for=&quot;ov-sheet-query&quot;&gt;Search&lt;/label&gt;&lt;input class=&quot;input input-secondary&quot; id=&quot;ov-sheet-query&quot; type=&quot;search&quot; placeholder=&quot;Keywords…&quot; /&gt;&lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;sheet-footer&quot;&gt;
-          &lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Apply&lt;/button&gt;
-          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Reset&lt;/button&gt;
+          &lt;button class=&quot;btn btn-action&quot; type=&quot;button&quot; data-modal-close&gt;Apply&lt;/button&gt;
+          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-close&gt;Reset&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;</code></pre>
 </details>
 </div>
     <div class="specimen">
       <div class="doc-label" id="pv-label-2">Left sheet</div>
-      <div class="sheet sheet-left" role="dialog" aria-modal="true" aria-labelledby="ov-sheet-left-title" style="position: relative; inset: auto; width: min(100%, 400px); height: 220px">
-        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-left">Open left</button>
+      <div class="sheet sheet-left" id="f-sheet-left" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-left-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close">
+          <span data-icon="x"></span>
         </button>
         <div class="sheet-header"><h3 class="sheet-title" id="ov-sheet-left-title">Navigation</h3><p class="sheet-description">Browse sections.</p></div>
         <div class="sheet-content">Home · Projects · Reports · Settings</div>
-        <div class="sheet-footer"><button class="btn btn-secondary" type="button">Close</button></div>
+        <div class="sheet-footer"><button class="btn btn-secondary" type="button" data-modal-close>Close</button></div>
       </div>
     
 <details class="pv-markup">
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
-<pre class="pv-code"><code>&lt;div class=&quot;sheet sheet-left&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-left-title&quot; style=&quot;position: relative; inset: auto; width: min(100%, 400px); height: 220px&quot;&gt;
-        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;
-          &lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-sheet-left&quot;&gt;Open left&lt;/button&gt;
+      &lt;div class=&quot;sheet sheet-left&quot; id=&quot;f-sheet-left&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-left-title&quot;&gt;
+        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; data-modal-close aria-label=&quot;Close&quot;&gt;
+          &lt;span data-icon=&quot;x&quot;&gt;&lt;/span&gt;
         &lt;/button&gt;
         &lt;div class=&quot;sheet-header&quot;&gt;&lt;h3 class=&quot;sheet-title&quot; id=&quot;ov-sheet-left-title&quot;&gt;Navigation&lt;/h3&gt;&lt;p class=&quot;sheet-description&quot;&gt;Browse sections.&lt;/p&gt;&lt;/div&gt;
         &lt;div class=&quot;sheet-content&quot;&gt;Home · Projects · Reports · Settings&lt;/div&gt;
-        &lt;div class=&quot;sheet-footer&quot;&gt;&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Close&lt;/button&gt;&lt;/div&gt;
+        &lt;div class=&quot;sheet-footer&quot;&gt;&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-close&gt;Close&lt;/button&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
 </details>
 </div>
     <div class="specimen">
       <div class="doc-label" id="pv-label-3">Top sheet</div>
-      <div class="sheet sheet-top" role="dialog" aria-modal="true" aria-labelledby="ov-sheet-top-title" style="position: relative; inset: auto; width: 100%; height: 200px">
-        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-top">Open top</button>
+      <div class="sheet sheet-top" id="f-sheet-top" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-top-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close">
+          <span data-icon="x"></span>
         </button>
         <div class="sheet-header"><h3 class="sheet-title" id="ov-sheet-top-title">Quick actions</h3><p class="sheet-description">A panel anchored to the top edge.</p></div>
         <div class="sheet-content"><div class="group"><button class="btn btn-secondary" type="button">New</button><button class="btn btn-secondary" type="button">Import</button><button class="btn btn-secondary" type="button">Share</button></div></div>
@@ -233,9 +236,10 @@
 <details class="pv-markup">
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
-<pre class="pv-code"><code>&lt;div class=&quot;sheet sheet-top&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-top-title&quot; style=&quot;position: relative; inset: auto; width: 100%; height: 200px&quot;&gt;
-        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;
-          &lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-sheet-top&quot;&gt;Open top&lt;/button&gt;
+      &lt;div class=&quot;sheet sheet-top&quot; id=&quot;f-sheet-top&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-top-title&quot;&gt;
+        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; data-modal-close aria-label=&quot;Close&quot;&gt;
+          &lt;span data-icon=&quot;x&quot;&gt;&lt;/span&gt;
         &lt;/button&gt;
         &lt;div class=&quot;sheet-header&quot;&gt;&lt;h3 class=&quot;sheet-title&quot; id=&quot;ov-sheet-top-title&quot;&gt;Quick actions&lt;/h3&gt;&lt;p class=&quot;sheet-description&quot;&gt;A panel anchored to the top edge.&lt;/p&gt;&lt;/div&gt;
         &lt;div class=&quot;sheet-content&quot;&gt;&lt;div class=&quot;group&quot;&gt;&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;New&lt;/button&gt;&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Import&lt;/button&gt;&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Share&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
@@ -244,38 +248,65 @@
 </div>
     <div class="specimen">
       <div class="doc-label" id="pv-label-4">Bottom sheet</div>
-      <div class="sheet sheet-bottom" role="dialog" aria-modal="true" aria-labelledby="ov-sheet-bottom-title" style="position: relative; inset: auto; width: 100%; height: 200px">
-        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" aria-label="Close">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-bottom">Open bottom</button>
+      <div class="sheet sheet-bottom" id="f-sheet-bottom" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-bottom-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close">
+          <span data-icon="x"></span>
         </button>
         <div class="sheet-header"><h3 class="sheet-title" id="ov-sheet-bottom-title">Details</h3><p class="sheet-description">A panel anchored to the bottom edge.</p></div>
         <div class="sheet-content">Created 3 days ago by Ada Lovelace.</div>
-        <div class="sheet-footer"><button class="btn" type="button">Done</button></div>
+        <div class="sheet-footer"><button class="btn btn-action" type="button" data-modal-close>Done</button></div>
       </div>
     
 <details class="pv-markup">
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
-<pre class="pv-code"><code>&lt;div class=&quot;sheet sheet-bottom&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-bottom-title&quot; style=&quot;position: relative; inset: auto; width: 100%; height: 200px&quot;&gt;
-        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;
-          &lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M18 6 6 18&quot;&gt;&lt;/path&gt;&lt;path d=&quot;m6 6 12 12&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-sheet-bottom&quot;&gt;Open bottom&lt;/button&gt;
+      &lt;div class=&quot;sheet sheet-bottom&quot; id=&quot;f-sheet-bottom&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-bottom-title&quot;&gt;
+        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; data-modal-close aria-label=&quot;Close&quot;&gt;
+          &lt;span data-icon=&quot;x&quot;&gt;&lt;/span&gt;
         &lt;/button&gt;
         &lt;div class=&quot;sheet-header&quot;&gt;&lt;h3 class=&quot;sheet-title&quot; id=&quot;ov-sheet-bottom-title&quot;&gt;Details&lt;/h3&gt;&lt;p class=&quot;sheet-description&quot;&gt;A panel anchored to the bottom edge.&lt;/p&gt;&lt;/div&gt;
         &lt;div class=&quot;sheet-content&quot;&gt;Created 3 days ago by Ada Lovelace.&lt;/div&gt;
-        &lt;div class=&quot;sheet-footer&quot;&gt;&lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Done&lt;/button&gt;&lt;/div&gt;
+        &lt;div class=&quot;sheet-footer&quot;&gt;&lt;button class=&quot;btn btn-action&quot; type=&quot;button&quot; data-modal-close&gt;Done&lt;/button&gt;&lt;/div&gt;
       &lt;/div&gt;</code></pre>
 </details>
 </div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-5">Floating — .sheet-floating</div>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-sheet-floating">Open floating</button>
+      <div class="sheet sheet-bottom sheet-floating" id="f-sheet-floating" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-sheet-floating-title">
+        <button class="btn btn-icon btn-sm btn-ghost sheet-close" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>
+        <div class="sheet-header"><h3 class="sheet-title" id="ov-sheet-floating-title">Floating panel</h3><p class="sheet-description">Same sheet, detached from the edge.</p></div>
+        <div class="sheet-content">The modifier adds the inset and radius together.</div>
+        <div class="sheet-footer"><button class="btn btn-action" type="button" data-modal-close>Got it</button></div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-sheet-floating&quot;&gt;Open floating&lt;/button&gt;
+      &lt;div class=&quot;sheet sheet-bottom sheet-floating&quot; id=&quot;f-sheet-floating&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-sheet-floating-title&quot;&gt;
+        &lt;button class=&quot;btn btn-icon btn-sm btn-ghost sheet-close&quot; type=&quot;button&quot; data-modal-close aria-label=&quot;Close&quot;&gt;&lt;span data-icon=&quot;x&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;div class=&quot;sheet-header&quot;&gt;&lt;h3 class=&quot;sheet-title&quot; id=&quot;ov-sheet-floating-title&quot;&gt;Floating panel&lt;/h3&gt;&lt;p class=&quot;sheet-description&quot;&gt;Same sheet, detached from the edge.&lt;/p&gt;&lt;/div&gt;
+        &lt;div class=&quot;sheet-content&quot;&gt;The modifier adds the inset and radius together.&lt;/div&gt;
+        &lt;div class=&quot;sheet-footer&quot;&gt;&lt;button class=&quot;btn btn-action&quot; type=&quot;button&quot; data-modal-close&gt;Got it&lt;/button&gt;&lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="doc-note">The triggers open each edge through Modal, which supplies the focus trap, Escape handling and overlay. Add <code>data-modal</code> to the sheet and <code>data-modal-open</code> / <code>data-modal-close</code> to the buttons.</div>
+
   </div>
       </article>
       <nav class="pv-pager" aria-label="Component pagination">
         <a class="pv-pager-link" href="dialog.html"><span>← Previous</span><strong>Dialog</strong></a>
-        <a class="pv-pager-link pv-pager-next" href="drawer.html"><span>Next →</span><strong>Drawer</strong></a>
+        <a class="pv-pager-link pv-pager-next" href="modal.html"><span>Next →</span><strong>Modal</strong></a>
       </nav>
       </main>
     </div>
   </div>
   <script src="../assets/site.js"></script>
+    <script src="../../components/icon/icons.js"></script>
     <script src="../../components/select/select.js"></script>
     <script src="../../components/calendar/calendar.js"></script>
     <script src="../../components/date-picker/date-picker.js"></script>

@@ -16,10 +16,20 @@
     --accent-orange: #a65a10;
     --accent-red: #b3272e;
 
+    /* Categorical chart palette, same hue order, contrast-tuned for light. */
+    --chart-1: #1d6fa5;
+    --chart-2: #6d3fa8;
+    --chart-3: #b03a6e;
+    --chart-4: #b3272e;
+    --chart-5: #a65a10;
+    --chart-6: #8a5a00;
+    --chart-7: #1d7a35;
+    --chart-8: #0f6f6a;
+    --chart-9: #1c6b85;
     /* Surfaces and text: surface < bg < surface-2 */
     --bg: #eef1f2;
     --foreground: #1e2224;
-    --surface: #e4e9ea;
+    --surface: #dde3e5;
     --surface-2: #ffffff;
     --muted-foreground: #566266;
 

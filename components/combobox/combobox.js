@@ -39,6 +39,7 @@
             const empty = combobox.querySelector(".combobox-empty");
             const chips = combobox.querySelector(".combobox-chips");
             const clearButton = combobox.querySelector(".combobox-clear");
+            if (clearButton && !clearButton.firstElementChild) clearButton.innerHTML = window.Icons.x;
             const placeholder = input.placeholder;
             const selected = items
                 .filter((item) => item.hasAttribute("data-selected"))
@@ -117,7 +118,7 @@
                     remove.type = "button";
                     remove.className = "combobox-chip-remove";
                     remove.setAttribute("aria-label", `Remove ${value}`);
-                    remove.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>';
+                    remove.innerHTML = window.Icons.x;
                     remove.addEventListener("click", () => {
                         selected.splice(index, 1);
                         if (entry.item && !selected.some((other) => other.item === entry.item)) {

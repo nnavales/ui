@@ -1,6 +1,8 @@
 .hover-card {
     position: relative;
     display: inline-flex;
+    /* Do not stretch to the full width of a flex column specimen. */
+    align-self: flex-start;
 }
 
 .hover-card-content {
@@ -18,7 +20,6 @@
     line-height: var(--leading-normal);
     color: var(--foreground);
     background: var(--surface-2);
-    border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
     pointer-events: auto;

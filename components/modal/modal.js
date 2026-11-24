@@ -3,6 +3,34 @@
         'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])';
     const stack = [];
     let uid = 0;
+    let previousBodyPadding = "";
+    let scrollbarGap = 0;
+
+    // Hiding the body scrollbar changes the viewport width and shifts the page.
+    // Compensate only while at least one modal is open, and restore whatever
+    // inline padding the consumer had before.
+    const lockScroll = () => {
+        scrollbarGap = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        previousBodyPadding = document.body.style.getPropertyValue("padding-inline-end");
+        if (scrollbarGap) {
+            document.body.style.setProperty(
+                "padding-inline-end",
+                `calc(${previousBodyPadding || "0px"} + ${scrollbarGap}px)`
+            );
+        }
+        document.body.classList.add("modal-open");
+    };
+
+    const unlockScroll = () => {
+        document.body.classList.remove("modal-open");
+        if (previousBodyPadding) {
+            document.body.style.setProperty("padding-inline-end", previousBodyPadding);
+        } else {
+            document.body.style.removeProperty("padding-inline-end");
+        }
+        previousBodyPadding = "";
+        scrollbarGap = 0;
+    };
 
     const focusable = (host) =>
         Array.from(host.querySelectorAll(FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
@@ -69,11 +97,14 @@
         host.hidden = false;
         host.setAttribute("data-open", "");
 
+        if (!stack.length) lockScroll();
         stack.push(host);
-        document.body.classList.add("modal-open");
 
         const target = host.querySelector("[autofocus]") || focusable(host)[0];
-        if (target) target.focus();
+        // A scrollable dialog must open at the top: focusing a footer button
+        // otherwise scrolls its own content into view before the user reads it.
+        host.scrollTop = 0;
+        if (target) target.focus({ preventScroll: true });
 
         if (trigger && trigger !== host) {
             trigger.setAttribute("aria-expanded", "true");
@@ -93,7 +124,7 @@
         if (host._modalOverlay) host._modalOverlay.remove();
 
         stack.splice(stack.indexOf(host), 1);
-        if (!stack.length) document.body.classList.remove("modal-open");
+        if (!stack.length) unlockScroll();
 
         const trigger = host._modalTrigger;
         if (trigger) {

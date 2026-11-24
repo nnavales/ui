@@ -90,8 +90,7 @@
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Overlays</h2>
           <a class="pv-nav-link is-active" data-pv-nav-link data-pv-search-text="dialog dialog overlays the visual dialog surface, with header, title, description, content and footer slots, plus the centered/destructive variants." href="dialog.html" aria-current="page">Dialog</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="drawer drawer overlays slide-in panel surfaces for all four directions, including the grab handle and full slot structure." href="drawer.html">Drawer</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="sheet sheet overlays edge-anchored panel surfaces on all four sides, with an optional floating variant, header/title/description/content/footer slots and a close control." href="sheet.html">Sheet</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="modal modal overlays functional focus-managed dialogs opened from a trigger, with forms, a close control and a stacked inner modal." href="modal.html">Modal</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="popover popover overlays click-driven floating content anchored to a trigger, with preferred side and alignment options." href="popover.html">Popover</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="hover card hover-card overlays pointer/focus-driven floating card that describes a trigger, with side variants." href="hover-card.html">Hover Card</a>
@@ -100,20 +99,18 @@
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="context menu context-menu overlays right-click menu anchored to the pointer, with the same item variants and keyboard activation." href="context-menu.html">Context Menu</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="menubar menubar overlays horizontal application menu bar with multiple menus, submenus, checkbox/radio items and disabled entries." href="menubar.html">Menubar</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="navigation menu navigation-menu overlays site navigation with flyout panels, a sliding indicator, active direct links and a grid content variant." href="navigation-menu.html">Navigation Menu</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with borders, disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="accordion accordion overlays vertically stacked expandable items in single and multiple modes, with disabled items, an initially open item and icons." href="accordion.html">Accordion</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="collapsible collapsible overlays a single expandable section with a button trigger and content, openable initially via data-open." href="collapsible.html">Collapsible</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Navigation</h2>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="pagination pagination navigation page navigation with previous/next links, ellipsis, the current page, disabled edges and a rows-per-page select." href="pagination.html">Pagination</a>
           <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="breadcrumb breadcrumb navigation hierarchy navigation with links, icons, omitted levels and the current page." href="breadcrumb.html">Breadcrumb</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line and vertical styles." href="tabs.html">Tabs</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="tabs tabs navigation tabbed panels with roving focus, including icons, a disabled tab, and line, full-line, plain and vertical styles." href="tabs.html">Tabs</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Charts</h2>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts static host markup consumed by chart.render and chart.mount, with a shell target for the javascript-driven render." href="chart.html">Chart</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart card chart-card charts static reference for the markup produced by chartcard.render, including the bare variant, plus a shell target." href="chart-card.html">Chart card</a>
-          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart gallery chart-gallery charts one render target per chartcatalog preset, covering the core and advanced catalogs." href="chart-gallery.html">Chart gallery</a>
+          <a class="pv-nav-link" data-pv-nav-link data-pv-search-text="chart chart charts one-call charts with chart.mount (card by default, card:false for bare), plus the low-level chart.render escape hatch and the catalog presets." href="chart.html">Chart</a>
         </section>
         <section class="pv-group" data-pv-group>
           <h2 class="pv-group-title" data-pv-group-title>Effects</h2>
@@ -129,6 +126,9 @@
         <a class="pv-onpage-link" href="#pv-label-1">Basic</a>
         <a class="pv-onpage-link" href="#pv-label-2">Centered with icon</a>
         <a class="pv-onpage-link" href="#pv-label-3">Destructive centered</a>
+        <a class="pv-onpage-link" href="#pv-label-4">Narrow — --dialog-width: 320px</a>
+        <a class="pv-onpage-link" href="#pv-label-5">Long content — --dialog-max-height: 260px</a>
+        <a class="pv-onpage-link" href="#pv-label-6">Title and footer only</a>
       </section>
       </div>
     </aside>
@@ -157,47 +157,52 @@
 <div class="doc-grid">
     <div class="specimen">
       <div class="doc-label" id="pv-label-1">Basic</div>
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="ov-dialog-basic-title" style="position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none">
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-basic">Open dialog</button>
+      <div class="dialog" id="f-dialog-basic" data-modal role="dialog" aria-modal="true" aria-labelledby="ov-dialog-basic-title">
         <div class="dialog-header">
+          <span class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
           <h3 class="dialog-title" id="ov-dialog-basic-title">Edit profile</h3>
           <p class="dialog-description">Make changes to your profile here. Click save when you're done.</p>
         </div>
         <div class="dialog-content">
           <div class="field">
             <label class="label" for="ov-dialog-name">Name</label>
-            <input class="input" id="ov-dialog-name" type="text" value="Evil Rabbit" />
+            <input class="input input-secondary" id="ov-dialog-name" type="text" value="Evil Rabbit" />
           </div>
         </div>
         <div class="dialog-footer">
-          <button class="btn" type="button">Save changes</button>
-          <button class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-action" type="button" data-modal-close>Save changes</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Cancel</button>
         </div>
       </div>
     
 <details class="pv-markup">
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
-<pre class="pv-code"><code>&lt;div class=&quot;dialog&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-dialog-basic-title&quot; style=&quot;position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none&quot;&gt;
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-dialog-basic&quot;&gt;Open dialog&lt;/button&gt;
+      &lt;div class=&quot;dialog&quot; id=&quot;f-dialog-basic&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-dialog-basic-title&quot;&gt;
         &lt;div class=&quot;dialog-header&quot;&gt;
+          &lt;span class=&quot;dialog-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2&quot;&gt;&lt;/path&gt;&lt;circle cx=&quot;12&quot; cy=&quot;7&quot; r=&quot;4&quot;&gt;&lt;/circle&gt;&lt;/svg&gt;&lt;/span&gt;
           &lt;h3 class=&quot;dialog-title&quot; id=&quot;ov-dialog-basic-title&quot;&gt;Edit profile&lt;/h3&gt;
           &lt;p class=&quot;dialog-description&quot;&gt;Make changes to your profile here. Click save when you're done.&lt;/p&gt;
         &lt;/div&gt;
         &lt;div class=&quot;dialog-content&quot;&gt;
           &lt;div class=&quot;field&quot;&gt;
             &lt;label class=&quot;label&quot; for=&quot;ov-dialog-name&quot;&gt;Name&lt;/label&gt;
-            &lt;input class=&quot;input&quot; id=&quot;ov-dialog-name&quot; type=&quot;text&quot; value=&quot;Evil Rabbit&quot; /&gt;
+            &lt;input class=&quot;input input-secondary&quot; id=&quot;ov-dialog-name&quot; type=&quot;text&quot; value=&quot;Evil Rabbit&quot; /&gt;
           &lt;/div&gt;
         &lt;/div&gt;
         &lt;div class=&quot;dialog-footer&quot;&gt;
-          &lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Save changes&lt;/button&gt;
-          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Cancel&lt;/button&gt;
+          &lt;button class=&quot;btn btn-action&quot; type=&quot;button&quot; data-modal-close&gt;Save changes&lt;/button&gt;
+          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-close&gt;Cancel&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;</code></pre>
 </details>
 </div>
     <div class="specimen">
       <div class="doc-label" id="pv-label-2">Centered with icon</div>
-      <div class="dialog dialog-centered" role="alertdialog" aria-modal="true" aria-labelledby="ov-dialog-centered-title" aria-describedby="ov-dialog-centered-desc" style="position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none">
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-centered">Open centered</button>
+      <div class="dialog dialog-centered" id="f-dialog-centered" data-modal role="alertdialog" aria-modal="true" aria-labelledby="ov-dialog-centered-title" aria-describedby="ov-dialog-centered-desc">
         <div class="dialog-header">
           <span class="dialog-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
@@ -206,15 +211,16 @@
           <p class="dialog-description" id="ov-dialog-centered-desc">Do you want to allow the USB accessory to connect to this device?</p>
         </div>
         <div class="dialog-footer">
-          <button class="btn" type="button">Allow</button>
-          <button class="btn btn-secondary" type="button">Deny</button>
+          <button class="btn btn-action" type="button" data-modal-close>Allow</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Deny</button>
         </div>
       </div>
     
 <details class="pv-markup">
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
-<pre class="pv-code"><code>&lt;div class=&quot;dialog dialog-centered&quot; role=&quot;alertdialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-dialog-centered-title&quot; aria-describedby=&quot;ov-dialog-centered-desc&quot; style=&quot;position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none&quot;&gt;
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-dialog-centered&quot;&gt;Open centered&lt;/button&gt;
+      &lt;div class=&quot;dialog dialog-centered&quot; id=&quot;f-dialog-centered&quot; data-modal role=&quot;alertdialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-dialog-centered-title&quot; aria-describedby=&quot;ov-dialog-centered-desc&quot;&gt;
         &lt;div class=&quot;dialog-header&quot;&gt;
           &lt;span class=&quot;dialog-icon&quot; aria-hidden=&quot;true&quot;&gt;
             &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;11&quot; width=&quot;18&quot; height=&quot;11&quot; rx=&quot;2&quot;&gt;&lt;/rect&gt;&lt;path d=&quot;M7 11V7a5 5 0 0 1 10 0v4&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
@@ -223,15 +229,16 @@
           &lt;p class=&quot;dialog-description&quot; id=&quot;ov-dialog-centered-desc&quot;&gt;Do you want to allow the USB accessory to connect to this device?&lt;/p&gt;
         &lt;/div&gt;
         &lt;div class=&quot;dialog-footer&quot;&gt;
-          &lt;button class=&quot;btn&quot; type=&quot;button&quot;&gt;Allow&lt;/button&gt;
-          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Deny&lt;/button&gt;
+          &lt;button class=&quot;btn btn-action&quot; type=&quot;button&quot; data-modal-close&gt;Allow&lt;/button&gt;
+          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-close&gt;Deny&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;</code></pre>
 </details>
 </div>
     <div class="specimen">
       <div class="doc-label" id="pv-label-3">Destructive centered</div>
-      <div class="dialog dialog-centered dialog-destructive" role="alertdialog" aria-modal="true" aria-labelledby="ov-dialog-danger-title" style="position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none">
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-destructive">Open destructive</button>
+      <div class="dialog dialog-centered dialog-destructive" id="f-dialog-destructive" data-modal role="alertdialog" aria-modal="true" aria-labelledby="ov-dialog-danger-title">
         <div class="dialog-header">
           <span class="dialog-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
@@ -240,16 +247,17 @@
           <p class="dialog-description">This permanently deletes this conversation and cannot be undone.</p>
         </div>
         <div class="dialog-footer">
-          <button class="btn btn-destructive" type="button">Delete</button>
-          <button class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-destructive" type="button" data-modal-close>Delete</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Cancel</button>
         </div>
       </div>
-      <div class="doc-note">Dialog is a CSS-only visual surface. Opening, closing, the focus trap, Escape handling and the overlay come from Modal (see the Modal section). The fixed positioning is neutralized here only to display the surface inline.</div>
+      <div class="doc-note">Dialog is the visual surface. The triggers below open it through Modal, which supplies the focus trap, Escape handling and overlay; add <code>data-modal</code> to the dialog and <code>data-modal-open</code> / <code>data-modal-close</code> to the buttons.</div>
     
 <details class="pv-markup">
 <summary>Show markup</summary>
 <div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
-<pre class="pv-code"><code>&lt;div class=&quot;dialog dialog-centered dialog-destructive&quot; role=&quot;alertdialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-dialog-danger-title&quot; style=&quot;position: relative; inset: auto; margin-block: 0; width: min(100%, 448px); max-height: none&quot;&gt;
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-dialog-destructive&quot;&gt;Open destructive&lt;/button&gt;
+      &lt;div class=&quot;dialog dialog-centered dialog-destructive&quot; id=&quot;f-dialog-destructive&quot; data-modal role=&quot;alertdialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;ov-dialog-danger-title&quot;&gt;
         &lt;div class=&quot;dialog-header&quot;&gt;
           &lt;span class=&quot;dialog-icon&quot; aria-hidden=&quot;true&quot;&gt;
             &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M12 9v4&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M12 17h.01&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
@@ -258,12 +266,121 @@
           &lt;p class=&quot;dialog-description&quot;&gt;This permanently deletes this conversation and cannot be undone.&lt;/p&gt;
         &lt;/div&gt;
         &lt;div class=&quot;dialog-footer&quot;&gt;
-          &lt;button class=&quot;btn btn-destructive&quot; type=&quot;button&quot;&gt;Delete&lt;/button&gt;
-          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Cancel&lt;/button&gt;
+          &lt;button class=&quot;btn btn-destructive&quot; type=&quot;button&quot; data-modal-close&gt;Delete&lt;/button&gt;
+          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-close&gt;Cancel&lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;</code></pre>
 </details>
 </div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-4">Narrow — --dialog-width: 320px</div>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-narrow">Open narrow</button>
+      <div class="dialog" id="f-dialog-narrow" data-modal role="dialog" aria-modal="true" aria-labelledby="f-dialog-narrow-title" style="--dialog-width: 320px">
+        <div class="dialog-header">
+          <h3 class="dialog-title" id="f-dialog-narrow-title">Discard changes?</h3>
+          <p class="dialog-description">Your edits will be lost.</p>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-action" type="button" data-modal-close>Discard</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Keep editing</button>
+        </div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-dialog-narrow&quot;&gt;Open narrow&lt;/button&gt;
+      &lt;div class=&quot;dialog&quot; id=&quot;f-dialog-narrow&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;f-dialog-narrow-title&quot; style=&quot;--dialog-width: 320px&quot;&gt;
+        &lt;div class=&quot;dialog-header&quot;&gt;
+          &lt;h3 class=&quot;dialog-title&quot; id=&quot;f-dialog-narrow-title&quot;&gt;Discard changes?&lt;/h3&gt;
+          &lt;p class=&quot;dialog-description&quot;&gt;Your edits will be lost.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;dialog-footer&quot;&gt;
+          &lt;button class=&quot;btn btn-action&quot; type=&quot;button&quot; data-modal-close&gt;Discard&lt;/button&gt;
+          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-close&gt;Keep editing&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-5">Long content — --dialog-max-height: 260px</div>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-long">Open long content</button>
+      <div class="dialog" id="f-dialog-long" data-modal role="dialog" aria-modal="true" aria-labelledby="f-dialog-long-title" style="--dialog-max-height: 260px">
+        <div class="dialog-header">
+          <h3 class="dialog-title" id="f-dialog-long-title">Release notes</h3>
+          <p class="dialog-description">The content scrolls inside the dialog.</p>
+        </div>
+        <div class="dialog-content">
+          <p>Added a token-driven size scale for controls and surfaces.</p>
+          <p>Removed container borders in favour of structural dividers.</p>
+          <p>Unified hover states across form controls and overlays.</p>
+          <p>Rebuilt the local preview from a single source of truth.</p>
+          <p>Improved alignment of icons, titles and actions across notifications.</p>
+          <p>Fixed separator sizing in nested resizable panel groups.</p>
+          <p>Documented the token overrides used by every component.</p>
+          <p>Added interactive examples for the JavaScript-driven components.</p>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-action" type="button" data-modal-close>Got it</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Close</button>
+        </div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-dialog-long&quot;&gt;Open long content&lt;/button&gt;
+      &lt;div class=&quot;dialog&quot; id=&quot;f-dialog-long&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;f-dialog-long-title&quot; style=&quot;--dialog-max-height: 260px&quot;&gt;
+        &lt;div class=&quot;dialog-header&quot;&gt;
+          &lt;h3 class=&quot;dialog-title&quot; id=&quot;f-dialog-long-title&quot;&gt;Release notes&lt;/h3&gt;
+          &lt;p class=&quot;dialog-description&quot;&gt;The content scrolls inside the dialog.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;dialog-content&quot;&gt;
+          &lt;p&gt;Added a token-driven size scale for controls and surfaces.&lt;/p&gt;
+          &lt;p&gt;Removed container borders in favour of structural dividers.&lt;/p&gt;
+          &lt;p&gt;Unified hover states across form controls and overlays.&lt;/p&gt;
+          &lt;p&gt;Rebuilt the local preview from a single source of truth.&lt;/p&gt;
+          &lt;p&gt;Improved alignment of icons, titles and actions across notifications.&lt;/p&gt;
+          &lt;p&gt;Fixed separator sizing in nested resizable panel groups.&lt;/p&gt;
+          &lt;p&gt;Documented the token overrides used by every component.&lt;/p&gt;
+          &lt;p&gt;Added interactive examples for the JavaScript-driven components.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;dialog-footer&quot;&gt;
+          &lt;button class=&quot;btn btn-action&quot; type=&quot;button&quot; data-modal-close&gt;Got it&lt;/button&gt;
+          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-close&gt;Close&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+    <div class="specimen">
+      <div class="doc-label" id="pv-label-6">Title and footer only</div>
+      <button class="btn btn-secondary" type="button" data-modal-open="f-dialog-short">Open short</button>
+      <div class="dialog" id="f-dialog-short" data-modal role="dialog" aria-modal="true" aria-labelledby="f-dialog-short-title">
+        <div class="dialog-header">
+          <h3 class="dialog-title" id="f-dialog-short-title">Sign out?</h3>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-action" type="button" data-modal-close>Sign out</button>
+          <button class="btn btn-secondary" type="button" data-modal-close>Cancel</button>
+        </div>
+      </div>
+    
+<details class="pv-markup">
+<summary>Show markup</summary>
+<div class="pv-code-head"><span>HTML</span><button class="btn btn-ghost btn-sm" data-pv-copy type="button">Copy</button><span data-pv-copy-status role="status" hidden></span></div>
+<pre class="pv-code"><code>&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-open=&quot;f-dialog-short&quot;&gt;Open short&lt;/button&gt;
+      &lt;div class=&quot;dialog&quot; id=&quot;f-dialog-short&quot; data-modal role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-labelledby=&quot;f-dialog-short-title&quot;&gt;
+        &lt;div class=&quot;dialog-header&quot;&gt;
+          &lt;h3 class=&quot;dialog-title&quot; id=&quot;f-dialog-short-title&quot;&gt;Sign out?&lt;/h3&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;dialog-footer&quot;&gt;
+          &lt;button class=&quot;btn btn-action&quot; type=&quot;button&quot; data-modal-close&gt;Sign out&lt;/button&gt;
+          &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot; data-modal-close&gt;Cancel&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;</code></pre>
+</details>
+</div>
+
   </div>
       </article>
       <nav class="pv-pager" aria-label="Component pagination">
@@ -274,6 +391,7 @@
     </div>
   </div>
   <script src="../assets/site.js"></script>
+    <script src="../../components/icon/icons.js"></script>
     <script src="../../components/select/select.js"></script>
     <script src="../../components/calendar/calendar.js"></script>
     <script src="../../components/date-picker/date-picker.js"></script>

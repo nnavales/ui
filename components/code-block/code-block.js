@@ -9,26 +9,9 @@
     let uid = 0;
 
     function copyIcon() {
-        const ns = "http://www.w3.org/2000/svg";
-        const svg = document.createElementNS(ns, "svg");
-        svg.setAttribute("viewBox", "0 0 24 24");
-        svg.setAttribute("fill", "none");
-        svg.setAttribute("stroke", "currentColor");
-        svg.setAttribute("stroke-width", "2");
-        svg.setAttribute("stroke-linecap", "round");
-        svg.setAttribute("stroke-linejoin", "round");
-        svg.setAttribute("aria-hidden", "true");
-        const rect = document.createElementNS(ns, "rect");
-        rect.setAttribute("x", "8");
-        rect.setAttribute("y", "8");
-        rect.setAttribute("width", "14");
-        rect.setAttribute("height", "14");
-        rect.setAttribute("rx", "2");
-        rect.setAttribute("ry", "2");
-        const path = document.createElementNS(ns, "path");
-        path.setAttribute("d", "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2");
-        svg.append(rect, path);
-        return svg;
+        const holder = document.createElement("span");
+        holder.innerHTML = window.Icons.copy;
+        return holder.firstElementChild;
     }
 
     function init(root = document) {
