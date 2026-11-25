@@ -80,11 +80,6 @@ button:disabled {
     color: var(--selection-foreground);
 }
 
-:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -98,4 +93,17 @@ button:disabled {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* Two-tone alternation: controls and nested panels take the opposite tone of
+   their surface parent, so the hierarchy stays bg -> surface -> bg. */
+:where(.card, .dialog, .popover-content, .dropdown-menu-content, .context-menu-content,
+    .select-content, .combobox-content, .command, .sheet, .toast,
+    .chart-card, .metric-card, .tabs-list, .alert, .empty)
+:where(.btn, .input, .textarea, .select-trigger, .native-select, .badge, .checkbox,
+    .radio, .switch, .kbd, .progress, .slider-track,
+    .tabs-trigger[data-active], .pagination-link[data-active], .calendar,
+    .popover-content, .dropdown-menu-content, .context-menu-content,
+    .select-content, .combobox-content, .command):where(:not(.btn-link, .btn-destructive, .btn-action)) {
+    background: var(--bg);
 }

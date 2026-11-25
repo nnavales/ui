@@ -27,12 +27,14 @@
     border: 0;
     outline: none;
     cursor: pointer;
-    transition: color var(--duration-fast) var(--ease-out);
+    transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.accordion-trigger:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+.accordion-trigger > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    min-inline-size: 0;
 }
 
 .accordion-trigger::after {
@@ -44,15 +46,6 @@
     border-block-end: 1.5px solid currentColor;
     transform: rotate(45deg) translate(-1px, -1px);
     transition: transform var(--duration-slow) var(--ease-default);
-}
-
-.accordion-trigger:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
-.accordion-item[data-open] .accordion-trigger {
-    color: var(--foreground);
 }
 
 .accordion-item[data-open] .accordion-trigger::after {

@@ -14,6 +14,14 @@
         chevronRight: svg('<path d="m9 18 6-6-6-6"></path>'),
         expand: svg('<path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M21 16v3a2 2 0 0 1-2 2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path>'),
         copy: svg('<rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>'),
+        check: svg('<path d="M20 6 9 17l-5-5"></path>'),
+        chevronDown: svg('<path d="m6 9 6 6 6-6"></path>'),
+        chevronUp: svg('<path d="m18 15-6-6-6 6"></path>'),
+        resize: '<svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M7 1 1 7M7 4 4 7"></path></svg>',
+        checkSolid: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h16v16H0z M3.5 8.5 L6 11 L12.5 4.5 L13.6 5.6 L6 13.2 L2.4 9.6 Z"></path></svg>',
+        radioDot: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0a8 8 0 1 0 0 16a8 8 0 0 0 0-16z M8 4.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7z"></path></svg>',
+        calendar: svg('<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'),
+        search: svg('<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>'),
     };
 
     const hydrate = (root = document) => {
@@ -31,8 +39,47 @@
         hydrate();
     }
 
+    const create = (name, className = "") => {
+        const host = document.createElement("span");
+        if (className) host.className = className;
+        host.dataset.icon = name;
+        host.setAttribute("aria-hidden", "true");
+        const glyph = Icons[name];
+        if (glyph) host.innerHTML = glyph;
+        return host;
+    };
+
     window.Icons = Icons;
     window.Icons.hydrate = hydrate;
+    window.Icons.create = create;
+})();
+
+;
+(() => {
+    "use strict";
+
+    const findAll = (root, selector) => [
+        ...(root.matches && root.matches(selector) ? [root] : []),
+        ...root.querySelectorAll(selector),
+    ];
+
+    function init(root = document) {
+        findAll(root, ".native-select-wrapper").forEach((wrapper) => {
+            if (wrapper.dataset.nativeSelectReady) return;
+            wrapper.dataset.nativeSelectReady = "true";
+            if (!wrapper.querySelector(".native-select-icon")) {
+                wrapper.appendChild(window.Icons.create("chevronDown", "native-select-icon"));
+            }
+        });
+    }
+
+    window.NativeSelect = { init };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => init());
+    } else {
+        init();
+    }
 })();
 
 ;
@@ -78,7 +125,16 @@
 
             const items = Array.from(content.querySelectorAll(".select-item"));
             const groups = Array.from(content.querySelectorAll(".select-group"));
+            if (!trigger.querySelector(".select-chevron")) {
+                trigger.appendChild(window.Icons.create("chevronDown", "select-chevron"));
+            }
+            items.forEach((item) => {
+                if (!item.querySelector(".select-check")) {
+                    item.appendChild(window.Icons.create("check", "select-check"));
+                }
+            });
             const searchInput = content.querySelector(".select-search .input");
+            const scrollEl = () => content.querySelector(".simplebar-content-wrapper") || content;
             let pointerHighlight = false;
 
             const resetSearch = () => {
@@ -128,6 +184,19 @@
                 updateHint();
             };
 
+            const syncTriggerIcon = (item) => {
+                trigger.querySelectorAll(":scope > [data-select-icon]").forEach((node) => node.remove());
+                if (!item) return;
+                if (window.Icons && typeof window.Icons.hydrate === "function") window.Icons.hydrate(item);
+                const icon = [...item.querySelectorAll("svg")]
+                    .find((svg) => !svg.closest(".select-check"));
+                if (!icon) return;
+                const clone = icon.cloneNode(true);
+                clone.setAttribute("data-select-icon", "");
+                clone.setAttribute("aria-hidden", "true");
+                value.before(clone);
+            };
+
             const isOpen = () => select.hasAttribute("data-open");
             const open = () => {
                 // Only one select can be open at a time, including when opened
@@ -140,13 +209,13 @@
                 highlightSelected();
                 requestAnimationFrame(() => {
                     if (!isOpen()) return;
-                    content.scrollTop = 0;
+                    scrollEl().scrollTop = 0;
                     highlightSelected();
                     const selected = items.find((item) => item.hasAttribute("data-selected"));
                     if (selected) {
-                        content.scrollTop = Math.max(
+                        scrollEl().scrollTop = Math.max(
                             0,
-                            selected.offsetTop - (content.clientHeight - selected.offsetHeight) / 2
+                            selected.offsetTop - (scrollEl().clientHeight - selected.offsetHeight) / 2
                         );
                     }
                     updateHint();
@@ -158,7 +227,7 @@
                 trigger.setAttribute("aria-expanded", "false");
                 items.forEach((item) => item.removeAttribute("data-highlighted"));
                 pointerHighlight = false;
-                content.scrollTop = 0;
+                scrollEl().scrollTop = 0;
                 resetSearch();
             };
             const highlight = (index) => {
@@ -176,10 +245,19 @@
                 highlight(index >= 0 ? index : 0);
             };
 
+            const setHintIcon = (hint, direction) => {
+                hint.setAttribute("data-direction", direction);
+                const name = direction === "up" ? "chevronUp" : "chevronDown";
+                const host = hint.querySelector("[data-icon]");
+                if (host && host.dataset.icon === name) return;
+                if (host) host.replaceWith(window.Icons.create(name));
+                else hint.appendChild(window.Icons.create(name));
+            };
+
             const updateHint = () => {
                 let hint = content.querySelector(".select-hint");
                 const hintHeight = hint ? hint.offsetHeight : 0;
-                const overflow = content.scrollHeight - hintHeight > content.clientHeight + 1;
+                const overflow = scrollEl().scrollHeight - hintHeight > scrollEl().clientHeight + 1;
 
                 if (!overflow) {
                     if (hint) hint.remove();
@@ -190,11 +268,12 @@
                     hint = document.createElement("div");
                     hint.className = "select-hint";
                     hint.setAttribute("aria-hidden", "true");
+                    hint.appendChild(window.Icons.create("chevronDown"));
                     content.appendChild(hint);
                 }
 
-                const atBottom = content.scrollTop + content.clientHeight >= content.scrollHeight - 1;
-                hint.setAttribute("data-direction", atBottom ? "up" : "down");
+                const atBottom = scrollEl().scrollTop + scrollEl().clientHeight >= scrollEl().scrollHeight - 1;
+                setHintIcon(hint, atBottom ? "up" : "down");
             };
 
             trigger.setAttribute("role", "combobox");
@@ -211,7 +290,12 @@
                 item.setAttribute("aria-selected", String(item.hasAttribute("data-selected")));
             });
 
-            content.addEventListener("scroll", updateHint, { passive: true });
+            syncTriggerIcon(items.find((item) => item.hasAttribute("data-selected")));
+
+            const initialHint = content.querySelector(".select-hint");
+            if (initialHint) setHintIcon(initialHint, initialHint.dataset.direction || "down");
+
+            scrollEl().addEventListener("scroll", updateHint, { passive: true });
             if (searchInput) searchInput.addEventListener("input", applySearch);
 
             trigger.addEventListener("click", () => {
@@ -236,6 +320,7 @@
                     item.setAttribute("aria-selected", "true");
                     value.textContent = item.textContent.trim();
                     value.removeAttribute("data-placeholder");
+                    syncTriggerIcon(item);
                     select.dispatchEvent(
                         new CustomEvent("selectchange", {
                             detail: { value: item.dataset.value ?? item.textContent.trim() },
@@ -392,9 +477,10 @@
             settings
         );
 
+        const secondary = container.classList.contains("calendar-basic-secondary");
+
         const min = date.parseKey(options.min);
         const max = date.parseKey(options.max);
-        const secondary = container.classList.contains("calendar-basic-secondary");
 
         const element = document.createElement("div");
         element.className = "calendar";
@@ -554,7 +640,7 @@
                     'type="button"',
                     `aria-label="${escapeHtml(label)}"`,
                     isSelected ? 'aria-pressed="true"' : "",
-                    dayKey === currentKey ? 'aria-current="date"' : "",
+                    dayKey === currentKey ? 'aria-current="date" data-current' : "",
                     outside ? "data-outside" : "",
                     isStart ? "data-range-start" : "",
                     isEnd ? "data-range-end" : "",
@@ -782,7 +868,6 @@
         return {
             start: state.start ? date.key(state.start) : null,
             end: state.end ? date.key(state.end) : null,
-            time: state.time,
             value: display(host),
         };
     }
@@ -795,7 +880,7 @@
             const second = state.end ? format(state.end, state.format, state.locale) : "...";
             return `${first} - ${second}`;
         }
-        return state.time ? `${first}, ${state.time}` : first;
+        return first;
     }
 
     function render(host) {
@@ -820,7 +905,6 @@
             button.setAttribute("aria-pressed", String(active));
         });
 
-        if (state.timeInput) state.timeInput.value = state.time;
     }
 
     function emit(host) {
@@ -872,7 +956,6 @@
             if (input.end && !end) return;
             state.start = start;
             state.end = state.mode === "range" ? end : start;
-            if (typeof input.time === "string") state.time = input.time;
         } else {
             state.start = null;
             state.end = null;
@@ -892,12 +975,25 @@
             if (host._datePicker) return;
 
             const trigger = host.querySelector("[data-picker-trigger]");
+            if (trigger && window.Icons) {
+                if (!trigger.querySelector(".date-picker-icon") &&
+                    !trigger.querySelector("svg rect")) {
+                    trigger.prepend(window.Icons.create("calendar", "date-picker-icon"));
+                }
+                trigger.querySelectorAll("svg").forEach((svg) => {
+                    if (!svg.closest(".date-picker-icon")) svg.remove();
+                });
+                if (!trigger.querySelector(".date-picker-chevron")) {
+                    trigger.appendChild(window.Icons.create("chevronDown", "date-picker-chevron"));
+                }
+            }
             const content = host.querySelector("[data-picker-content]");
             const calendarSlot = host.querySelector("[data-picker-calendar]");
             if (!trigger || !content || !calendarSlot) return;
 
             const secondary = host.classList.contains("date-picker-secondary");
             if (secondary) calendarSlot.classList.add("calendar-basic-secondary");
+
             if (!host.id) host.id = `date-picker-${++uid}`;
 
             const locale = host.dataset.locale === "es" ? "es" : "en";
@@ -907,7 +1003,6 @@
             const initial = date.parseKey(host.dataset.value) || date.parseKey(host.dataset.start);
             const valueElement = host.querySelector("[data-picker-value]");
             const presetsSlot = host.querySelector("[data-picker-presets]");
-            const footer = host.querySelector("[data-picker-footer]");
             const state = {
                 trigger,
                 content,
@@ -915,7 +1010,6 @@
                 locale,
                 mode,
                 format: host.dataset.format || "PPP",
-                time: host.dataset.timeValue || "",
                 start: initial,
                 end: date.parseKey(host.dataset.end),
                 view: new Date(
@@ -927,7 +1021,6 @@
                 hover: null,
                 activePreset: null,
                 presetButtons: [],
-                timeInput: null,
                 calendar: null,
             };
             if (mode === "single") state.end = state.start;
@@ -984,34 +1077,6 @@
                     change(host);
                     close(host);
                 });
-            }
-
-            if (footer) {
-                footer.replaceChildren();
-                state.timeInput = null;
-                if (host.hasAttribute("data-time")) {
-                    const row = document.createElement("div");
-                    row.className = "date-picker-row";
-                    const label = document.createElement("label");
-                    label.className = "date-picker-label";
-                    label.textContent = locale === "es" ? "Hora" : "Time";
-                    const input = document.createElement("input");
-                    input.className = secondary ? "input input-secondary" : "input";
-                    input.type = "time";
-                    input.id = `${host.id}-time`;
-                    label.htmlFor = input.id;
-                    input.value = state.time;
-                    row.append(label, input);
-                    footer.appendChild(row);
-                    state.timeInput = input;
-                }
-
-                if (state.timeInput) {
-                    state.timeInput.addEventListener("change", () => {
-                        state.time = state.timeInput.value;
-                        change(host);
-                    });
-                }
             }
 
             render(host);
@@ -1422,7 +1487,8 @@
         const target = host.querySelector("[autofocus]") || focusable(host)[0];
         // A scrollable dialog must open at the top: focusing a footer button
         // otherwise scrolls its own content into view before the user reads it.
-        host.scrollTop = 0;
+        const scrollEl = host.querySelector(".simplebar-content-wrapper") || host;
+        scrollEl.scrollTop = 0;
         if (target) target.focus({ preventScroll: true });
 
         if (trigger && trigger !== host) {
@@ -1777,6 +1843,10 @@
         findAll(root, ".textarea-wrapper").forEach((wrapper) => {
             if (wrapper.dataset.resizeReady) return;
             wrapper.dataset.resizeReady = "true";
+
+            if (!wrapper.querySelector(".textarea-grip")) {
+                wrapper.appendChild(window.Icons.create("resize", "textarea-grip"));
+            }
 
             const textarea = wrapper.querySelector(".textarea");
             if (!textarea || textarea.disabled) return;
@@ -2169,6 +2239,18 @@
 })();
 
 ;
+/**
+ * simplebar - v6.3.3
+ * Scrollbars, simpler.
+ * https://grsmto.github.io/simplebar/
+ *
+ * Made by Adrien Denat from a fork by Jonathan Nicol
+ * Under MIT License
+ */
+
+var SimpleBar=function(){"use strict";var t=function(e,i){return t=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(t,e){t.__proto__=e}||function(t,e){for(var i in e)Object.prototype.hasOwnProperty.call(e,i)&&(t[i]=e[i])},t(e,i)};function e(t){var e=typeof t;return null!=t&&("object"==e||"function"==e)}var i="object"==typeof global&&global&&global.Object===Object&&global,s="object"==typeof self&&self&&self.Object===Object&&self,r=i||s||Function("return this")(),l=function(){return r.Date.now()},o=/\s/;var n=/^\s+/;function a(t){return t?t.slice(0,function(t){for(var e=t.length;e--&&o.test(t.charAt(e)););return e}(t)+1).replace(n,""):t}var c=r.Symbol,h=Object.prototype,u=h.hasOwnProperty,d=h.toString,p=c?c.toStringTag:void 0;var v=Object.prototype.toString;var f=c?c.toStringTag:void 0;function m(t){return null==t?void 0===t?"[object Undefined]":"[object Null]":f&&f in Object(t)?function(t){var e=u.call(t,p),i=t[p];try{t[p]=void 0;var s=!0}catch(t){}var r=d.call(t);return s&&(e?t[p]=i:delete t[p]),r}(t):function(t){return v.call(t)}(t)}var b=/^[-+]0x[0-9a-f]+$/i,g=/^0b[01]+$/i,x=/^0o[0-7]+$/i,y=parseInt;function E(t){if("number"==typeof t)return t;if(function(t){return"symbol"==typeof t||function(t){return null!=t&&"object"==typeof t}(t)&&"[object Symbol]"==m(t)}(t))return NaN;if(e(t)){var i="function"==typeof t.valueOf?t.valueOf():t;t=e(i)?i+"":i}if("string"!=typeof t)return 0===t?t:+t;t=a(t);var s=g.test(t);return s||x.test(t)?y(t.slice(2),s?2:8):b.test(t)?NaN:+t}var O=Math.max,w=Math.min;function S(t,i,s){var r,o,n,a,c,h,u=0,d=!1,p=!1,v=!0;if("function"!=typeof t)throw new TypeError("Expected a function");function f(e){var i=r,s=o;return r=o=void 0,u=e,a=t.apply(s,i)}function m(t){return u=t,c=setTimeout(g,i),d?f(t):a}function b(t){var e=t-h;return void 0===h||e>=i||e<0||p&&t-u>=n}function g(){var t=l();if(b(t))return x(t);c=setTimeout(g,function(t){var e=i-(t-h);return p?w(e,n-(t-u)):e}(t))}function x(t){return c=void 0,v&&r?f(t):(r=o=void 0,a)}function y(){var t=l(),e=b(t);if(r=arguments,o=this,h=t,e){if(void 0===c)return m(h);if(p)return clearTimeout(c),c=setTimeout(g,i),f(h)}return void 0===c&&(c=setTimeout(g,i)),a}return i=E(i)||0,e(s)&&(d=!!s.leading,n=(p="maxWait"in s)?O(E(s.maxWait)||0,i):n,v="trailing"in s?!!s.trailing:v),y.cancel=function(){void 0!==c&&clearTimeout(c),u=0,r=h=o=c=void 0},y.flush=function(){return void 0===c?a:x(l())},y}var A=function(){return A=Object.assign||function(t){for(var e,i=1,s=arguments.length;i<s;i++)for(var r in e=arguments[i])Object.prototype.hasOwnProperty.call(e,r)&&(t[r]=e[r]);return t},A.apply(this,arguments)};function k(t){return t&&t.ownerDocument&&t.ownerDocument.defaultView?t.ownerDocument.defaultView:window}function W(t){return t&&t.ownerDocument?t.ownerDocument:document}var M=function(t){return Array.prototype.reduce.call(t,(function(t,e){var i=e.name.match(/data-simplebar-(.+)/);if(i){var s=i[1].replace(/\W+(.)/g,(function(t,e){return e.toUpperCase()}));switch(e.value){case"true":t[s]=!0;break;case"false":t[s]=!1;break;case void 0:t[s]=!0;break;default:t[s]=e.value}}return t}),{})};function N(t,e){var i;t&&(i=t.classList).add.apply(i,e.split(" "))}function L(t,e){t&&e.split(" ").forEach((function(e){t.classList.remove(e)}))}function z(t){return".".concat(t.split(" ").join("."))}var C=!("undefined"==typeof window||!window.document||!window.document.createElement),T=Object.freeze({__proto__:null,addClasses:N,canUseDOM:C,classNamesToQuery:z,getElementDocument:W,getElementWindow:k,getOptions:M,removeClasses:L}),D=null,R=null;function V(){if(null===D){if("undefined"==typeof document)return D=0;var t=document.body,e=document.createElement("div");e.classList.add("simplebar-hide-scrollbar"),t.appendChild(e);var i=e.getBoundingClientRect().right;t.removeChild(e),D=i}return D}C&&window.addEventListener("resize",(function(){R!==window.devicePixelRatio&&(R=window.devicePixelRatio,D=null)}));var H=k,j=W,B=M,_=N,q=L,P=z,X=function(){function t(i,s){void 0===s&&(s={});var r=this;if(this.removePreventClickId=null,this.minScrollbarWidth=20,this.stopScrollDelay=175,this.isScrolling=!1,this.isMouseEntering=!1,this.isDragging=!1,this.scrollXTicking=!1,this.scrollYTicking=!1,this.wrapperEl=null,this.contentWrapperEl=null,this.contentEl=null,this.offsetEl=null,this.maskEl=null,this.placeholderEl=null,this.heightAutoObserverWrapperEl=null,this.heightAutoObserverEl=null,this.rtlHelpers=null,this.scrollbarWidth=0,this.resizeObserver=null,this.mutationObserver=null,this.elStyles=null,this.isRtl=null,this.mouseX=0,this.mouseY=0,this.onMouseMove=function(){},this.onWindowResize=function(){},this.onStopScrolling=function(){},this.onMouseEntered=function(){},this.onScroll=function(){var t=H(r.el);r.scrollXTicking||(t.requestAnimationFrame(r.scrollX),r.scrollXTicking=!0),r.scrollYTicking||(t.requestAnimationFrame(r.scrollY),r.scrollYTicking=!0),r.isScrolling||(r.isScrolling=!0,_(r.el,r.classNames.scrolling)),r.showScrollbar("x"),r.showScrollbar("y"),r.onStopScrolling()},this.scrollX=function(){r.axis.x.isOverflowing&&r.positionScrollbar("x"),r.scrollXTicking=!1},this.scrollY=function(){r.axis.y.isOverflowing&&r.positionScrollbar("y"),r.scrollYTicking=!1},this._onStopScrolling=function(){q(r.el,r.classNames.scrolling),r.options.autoHide&&(r.hideScrollbar("x"),r.hideScrollbar("y")),r.isScrolling=!1},this.onMouseEnter=function(){r.isMouseEntering||(_(r.el,r.classNames.mouseEntered),r.showScrollbar("x"),r.showScrollbar("y"),r.isMouseEntering=!0),r.onMouseEntered()},this._onMouseEntered=function(){q(r.el,r.classNames.mouseEntered),r.options.autoHide&&(r.hideScrollbar("x"),r.hideScrollbar("y")),r.isMouseEntering=!1},this._onMouseMove=function(t){r.mouseX=t.clientX,r.mouseY=t.clientY,(r.axis.x.isOverflowing||r.axis.x.forceVisible)&&r.onMouseMoveForAxis("x"),(r.axis.y.isOverflowing||r.axis.y.forceVisible)&&r.onMouseMoveForAxis("y")},this.onMouseLeave=function(){r.onMouseMove.cancel(),(r.axis.x.isOverflowing||r.axis.x.forceVisible)&&r.onMouseLeaveForAxis("x"),(r.axis.y.isOverflowing||r.axis.y.forceVisible)&&r.onMouseLeaveForAxis("y"),r.mouseX=-1,r.mouseY=-1},this._onWindowResize=function(){r.scrollbarWidth=r.getScrollbarWidth(),r.hideNativeScrollbar()},this.onPointerEvent=function(t){var e,i;r.axis.x.track.el&&r.axis.y.track.el&&r.axis.x.scrollbar.el&&r.axis.y.scrollbar.el&&(r.axis.x.track.rect=r.axis.x.track.el.getBoundingClientRect(),r.axis.y.track.rect=r.axis.y.track.el.getBoundingClientRect(),(r.axis.x.isOverflowing||r.axis.x.forceVisible)&&(e=r.isWithinBounds(r.axis.x.track.rect)),(r.axis.y.isOverflowing||r.axis.y.forceVisible)&&(i=r.isWithinBounds(r.axis.y.track.rect)),(e||i)&&(t.stopPropagation(),"pointerdown"===t.type&&"touch"!==t.pointerType&&(e&&(r.axis.x.scrollbar.rect=r.axis.x.scrollbar.el.getBoundingClientRect(),r.isWithinBounds(r.axis.x.scrollbar.rect)?r.onDragStart(t,"x"):r.onTrackClick(t,"x")),i&&(r.axis.y.scrollbar.rect=r.axis.y.scrollbar.el.getBoundingClientRect(),r.isWithinBounds(r.axis.y.scrollbar.rect)?r.onDragStart(t,"y"):r.onTrackClick(t,"y")))))},this.drag=function(e){var i,s,l,o,n,a,c,h,u,d,p;if(r.draggedAxis&&r.contentWrapperEl){var v=r.axis[r.draggedAxis].track,f=null!==(s=null===(i=v.rect)||void 0===i?void 0:i[r.axis[r.draggedAxis].sizeAttr])&&void 0!==s?s:0,m=r.axis[r.draggedAxis].scrollbar,b=null!==(o=null===(l=r.contentWrapperEl)||void 0===l?void 0:l[r.axis[r.draggedAxis].scrollSizeAttr])&&void 0!==o?o:0,g=parseInt(null!==(a=null===(n=r.elStyles)||void 0===n?void 0:n[r.axis[r.draggedAxis].sizeAttr])&&void 0!==a?a:"0px",10);e.preventDefault(),e.stopPropagation();var x=("y"===r.draggedAxis?e.pageY:e.pageX)-(null!==(h=null===(c=v.rect)||void 0===c?void 0:c[r.axis[r.draggedAxis].offsetAttr])&&void 0!==h?h:0)-r.axis[r.draggedAxis].dragOffset,y=(x="x"===r.draggedAxis&&r.isRtl?(null!==(d=null===(u=v.rect)||void 0===u?void 0:u[r.axis[r.draggedAxis].sizeAttr])&&void 0!==d?d:0)-m.size-x:x)/(f-m.size)*(b-g);"x"===r.draggedAxis&&r.isRtl&&(y=(null===(p=t.getRtlHelpers())||void 0===p?void 0:p.isScrollingToNegative)?-y:y),r.contentWrapperEl[r.axis[r.draggedAxis].scrollOffsetAttr]=y}},this.onEndDrag=function(t){r.isDragging=!1;var e=j(r.el),i=H(r.el);t.preventDefault(),t.stopPropagation(),q(r.el,r.classNames.dragging),r.onStopScrolling(),e.removeEventListener("mousemove",r.drag,!0),e.removeEventListener("mouseup",r.onEndDrag,!0),r.removePreventClickId=i.setTimeout((function(){e.removeEventListener("click",r.preventClick,!0),e.removeEventListener("dblclick",r.preventClick,!0),r.removePreventClickId=null}))},this.preventClick=function(t){t.preventDefault(),t.stopPropagation()},this.el=i,this.options=A(A({},t.defaultOptions),s),this.classNames=A(A({},t.defaultOptions.classNames),s.classNames),this.axis={x:{scrollOffsetAttr:"scrollLeft",sizeAttr:"width",scrollSizeAttr:"scrollWidth",offsetSizeAttr:"offsetWidth",offsetAttr:"left",overflowAttr:"overflowX",dragOffset:0,isOverflowing:!0,forceVisible:!1,track:{size:null,el:null,rect:null,isVisible:!1},scrollbar:{size:null,el:null,rect:null,isVisible:!1}},y:{scrollOffsetAttr:"scrollTop",sizeAttr:"height",scrollSizeAttr:"scrollHeight",offsetSizeAttr:"offsetHeight",offsetAttr:"top",overflowAttr:"overflowY",dragOffset:0,isOverflowing:!0,forceVisible:!1,track:{size:null,el:null,rect:null,isVisible:!1},scrollbar:{size:null,el:null,rect:null,isVisible:!1}}},"object"!=typeof this.el||!this.el.nodeName)throw new Error("Argument passed to SimpleBar must be an HTML element instead of ".concat(this.el));this.onMouseMove=function(t,i,s){var r=!0,l=!0;if("function"!=typeof t)throw new TypeError("Expected a function");return e(s)&&(r="leading"in s?!!s.leading:r,l="trailing"in s?!!s.trailing:l),S(t,i,{leading:r,maxWait:i,trailing:l})}(this._onMouseMove,64),this.onWindowResize=S(this._onWindowResize,64,{leading:!0}),this.onStopScrolling=S(this._onStopScrolling,this.stopScrollDelay),this.onMouseEntered=S(this._onMouseEntered,this.stopScrollDelay),this.init()}return t.getRtlHelpers=function(){if(t.rtlHelpers)return t.rtlHelpers;var e=document.createElement("div");e.innerHTML='<div class="simplebar-dummy-scrollbar-size"><div></div></div>';var i=e.firstElementChild,s=null==i?void 0:i.firstElementChild;if(!s)return null;document.body.appendChild(i),i.scrollLeft=0;var r=t.getOffset(i),l=t.getOffset(s);i.scrollLeft=-999;var o=t.getOffset(s);return document.body.removeChild(i),t.rtlHelpers={isScrollOriginAtZero:r.left!==l.left,isScrollingToNegative:l.left!==o.left},t.rtlHelpers},t.prototype.getScrollbarWidth=function(){try{return this.contentWrapperEl&&"none"===getComputedStyle(this.contentWrapperEl,"::-webkit-scrollbar").display||"scrollbarWidth"in document.documentElement.style||"-ms-overflow-style"in document.documentElement.style?0:V()}catch(t){return V()}},t.getOffset=function(t){var e=t.getBoundingClientRect(),i=j(t),s=H(t);return{top:e.top+(s.pageYOffset||i.documentElement.scrollTop),left:e.left+(s.pageXOffset||i.documentElement.scrollLeft)}},t.prototype.init=function(){C&&(this.initDOM(),this.rtlHelpers=t.getRtlHelpers(),this.scrollbarWidth=this.getScrollbarWidth(),this.recalculate(),this.initListeners())},t.prototype.initDOM=function(){var t,e;this.wrapperEl=this.el.querySelector(P(this.classNames.wrapper)),this.contentWrapperEl=this.options.scrollableNode||this.el.querySelector(P(this.classNames.contentWrapper)),this.contentEl=this.options.contentNode||this.el.querySelector(P(this.classNames.contentEl)),this.offsetEl=this.el.querySelector(P(this.classNames.offset)),this.maskEl=this.el.querySelector(P(this.classNames.mask)),this.placeholderEl=this.findChild(this.wrapperEl,P(this.classNames.placeholder)),this.heightAutoObserverWrapperEl=this.el.querySelector(P(this.classNames.heightAutoObserverWrapperEl)),this.heightAutoObserverEl=this.el.querySelector(P(this.classNames.heightAutoObserverEl)),this.axis.x.track.el=this.findChild(this.el,"".concat(P(this.classNames.track)).concat(P(this.classNames.horizontal))),this.axis.y.track.el=this.findChild(this.el,"".concat(P(this.classNames.track)).concat(P(this.classNames.vertical))),this.axis.x.scrollbar.el=(null===(t=this.axis.x.track.el)||void 0===t?void 0:t.querySelector(P(this.classNames.scrollbar)))||null,this.axis.y.scrollbar.el=(null===(e=this.axis.y.track.el)||void 0===e?void 0:e.querySelector(P(this.classNames.scrollbar)))||null,this.options.autoHide||(_(this.axis.x.scrollbar.el,this.classNames.visible),_(this.axis.y.scrollbar.el,this.classNames.visible))},t.prototype.initListeners=function(){var t,e=this,i=H(this.el);if(this.el.addEventListener("mouseenter",this.onMouseEnter),this.el.addEventListener("pointerdown",this.onPointerEvent,!0),this.el.addEventListener("mousemove",this.onMouseMove),this.el.addEventListener("mouseleave",this.onMouseLeave),null===(t=this.contentWrapperEl)||void 0===t||t.addEventListener("scroll",this.onScroll),i.addEventListener("resize",this.onWindowResize),this.contentEl){if(window.ResizeObserver){var s=!1,r=i.ResizeObserver||ResizeObserver;this.resizeObserver=new r((function(){s&&i.requestAnimationFrame((function(){e.recalculate()}))})),this.resizeObserver.observe(this.el),this.resizeObserver.observe(this.contentEl),i.requestAnimationFrame((function(){s=!0}))}this.mutationObserver=new i.MutationObserver((function(){i.requestAnimationFrame((function(){e.recalculate()}))})),this.mutationObserver.observe(this.contentEl,{childList:!0,subtree:!0,characterData:!0})}},t.prototype.recalculate=function(){if(this.heightAutoObserverEl&&this.contentEl&&this.contentWrapperEl&&this.wrapperEl&&this.placeholderEl){var t=H(this.el);this.elStyles=t.getComputedStyle(this.el),this.isRtl="rtl"===this.elStyles.direction;var e=this.contentEl.offsetWidth,i=this.heightAutoObserverEl.offsetHeight<=1,s=this.heightAutoObserverEl.offsetWidth<=1||e>0,r=this.contentWrapperEl.offsetWidth,l=this.elStyles.overflowX,o=this.elStyles.overflowY;this.contentEl.style.padding="".concat(this.elStyles.paddingTop," ").concat(this.elStyles.paddingRight," ").concat(this.elStyles.paddingBottom," ").concat(this.elStyles.paddingLeft),this.wrapperEl.style.margin="-".concat(this.elStyles.paddingTop," -").concat(this.elStyles.paddingRight," -").concat(this.elStyles.paddingBottom," -").concat(this.elStyles.paddingLeft);var n=this.contentEl.scrollHeight,a=this.contentEl.scrollWidth;this.contentWrapperEl.style.height=i?"auto":"100%",this.placeholderEl.style.width=s?"".concat(e||a,"px"):"auto",this.placeholderEl.style.height="".concat(n,"px");var c=this.contentWrapperEl.offsetHeight;this.axis.x.isOverflowing=0!==e&&a>e,this.axis.y.isOverflowing=n>c,this.axis.x.isOverflowing="hidden"!==l&&this.axis.x.isOverflowing,this.axis.y.isOverflowing="hidden"!==o&&this.axis.y.isOverflowing,this.axis.x.forceVisible="x"===this.options.forceVisible||!0===this.options.forceVisible,this.axis.y.forceVisible="y"===this.options.forceVisible||!0===this.options.forceVisible,this.hideNativeScrollbar();var h=this.axis.x.isOverflowing?this.scrollbarWidth:0,u=this.axis.y.isOverflowing?this.scrollbarWidth:0;this.axis.x.isOverflowing=this.axis.x.isOverflowing&&a>r-u,this.axis.y.isOverflowing=this.axis.y.isOverflowing&&n>c-h,this.axis.x.scrollbar.size=this.getScrollbarSize("x"),this.axis.y.scrollbar.size=this.getScrollbarSize("y"),this.axis.x.scrollbar.el&&(this.axis.x.scrollbar.el.style.width="".concat(this.axis.x.scrollbar.size,"px")),this.axis.y.scrollbar.el&&(this.axis.y.scrollbar.el.style.height="".concat(this.axis.y.scrollbar.size,"px")),this.positionScrollbar("x"),this.positionScrollbar("y"),this.toggleTrackVisibility("x"),this.toggleTrackVisibility("y")}},t.prototype.getScrollbarSize=function(t){var e,i;if(void 0===t&&(t="y"),!this.axis[t].isOverflowing||!this.contentEl)return 0;var s,r=this.contentEl[this.axis[t].scrollSizeAttr],l=null!==(i=null===(e=this.axis[t].track.el)||void 0===e?void 0:e[this.axis[t].offsetSizeAttr])&&void 0!==i?i:0,o=l/r;return s=Math.max(~~(o*l),this.options.scrollbarMinSize),this.options.scrollbarMaxSize&&(s=Math.min(s,this.options.scrollbarMaxSize)),s},t.prototype.positionScrollbar=function(e){var i,s,r;void 0===e&&(e="y");var l=this.axis[e].scrollbar;if(this.axis[e].isOverflowing&&this.contentWrapperEl&&l.el&&this.elStyles){var o=this.contentWrapperEl[this.axis[e].scrollSizeAttr],n=(null===(i=this.axis[e].track.el)||void 0===i?void 0:i[this.axis[e].offsetSizeAttr])||0,a=parseInt(this.elStyles[this.axis[e].sizeAttr],10),c=this.contentWrapperEl[this.axis[e].scrollOffsetAttr];c="x"===e&&this.isRtl&&(null===(s=t.getRtlHelpers())||void 0===s?void 0:s.isScrollOriginAtZero)?-c:c,"x"===e&&this.isRtl&&(c=(null===(r=t.getRtlHelpers())||void 0===r?void 0:r.isScrollingToNegative)?c:-c);var h=c/(o-a),u=~~((n-l.size)*h);u="x"===e&&this.isRtl?-u+(n-l.size):u,l.el.style.transform="x"===e?"translate3d(".concat(u,"px, 0, 0)"):"translate3d(0, ".concat(u,"px, 0)")}},t.prototype.toggleTrackVisibility=function(t){void 0===t&&(t="y");var e=this.axis[t].track.el,i=this.axis[t].scrollbar.el;e&&i&&this.contentWrapperEl&&(this.axis[t].isOverflowing||this.axis[t].forceVisible?(e.style.visibility="visible",this.contentWrapperEl.style[this.axis[t].overflowAttr]="scroll",this.el.classList.add("".concat(this.classNames.scrollable,"-").concat(t))):(e.style.visibility="hidden",this.contentWrapperEl.style[this.axis[t].overflowAttr]="hidden",this.el.classList.remove("".concat(this.classNames.scrollable,"-").concat(t))),this.axis[t].isOverflowing?i.style.display="block":i.style.display="none")},t.prototype.showScrollbar=function(t){void 0===t&&(t="y"),this.axis[t].isOverflowing&&!this.axis[t].scrollbar.isVisible&&(_(this.axis[t].scrollbar.el,this.classNames.visible),this.axis[t].scrollbar.isVisible=!0)},t.prototype.hideScrollbar=function(t){void 0===t&&(t="y"),this.isDragging||this.axis[t].isOverflowing&&this.axis[t].scrollbar.isVisible&&(q(this.axis[t].scrollbar.el,this.classNames.visible),this.axis[t].scrollbar.isVisible=!1)},t.prototype.hideNativeScrollbar=function(){this.offsetEl&&(this.offsetEl.style[this.isRtl?"left":"right"]=this.axis.y.isOverflowing||this.axis.y.forceVisible?"-".concat(this.scrollbarWidth,"px"):"0px",this.offsetEl.style.bottom=this.axis.x.isOverflowing||this.axis.x.forceVisible?"-".concat(this.scrollbarWidth,"px"):"0px")},t.prototype.onMouseMoveForAxis=function(t){void 0===t&&(t="y");var e=this.axis[t];e.track.el&&e.scrollbar.el&&(e.track.rect=e.track.el.getBoundingClientRect(),e.scrollbar.rect=e.scrollbar.el.getBoundingClientRect(),this.isWithinBounds(e.track.rect)?(this.showScrollbar(t),_(e.track.el,this.classNames.hover),this.isWithinBounds(e.scrollbar.rect)?_(e.scrollbar.el,this.classNames.hover):q(e.scrollbar.el,this.classNames.hover)):(q(e.track.el,this.classNames.hover),this.options.autoHide&&this.hideScrollbar(t)))},t.prototype.onMouseLeaveForAxis=function(t){void 0===t&&(t="y"),q(this.axis[t].track.el,this.classNames.hover),q(this.axis[t].scrollbar.el,this.classNames.hover),this.options.autoHide&&this.hideScrollbar(t)},t.prototype.onDragStart=function(t,e){var i;void 0===e&&(e="y"),this.isDragging=!0;var s=j(this.el),r=H(this.el),l=this.axis[e].scrollbar,o="y"===e?t.pageY:t.pageX;this.axis[e].dragOffset=o-((null===(i=l.rect)||void 0===i?void 0:i[this.axis[e].offsetAttr])||0),this.draggedAxis=e,_(this.el,this.classNames.dragging),s.addEventListener("mousemove",this.drag,!0),s.addEventListener("mouseup",this.onEndDrag,!0),null===this.removePreventClickId?(s.addEventListener("click",this.preventClick,!0),s.addEventListener("dblclick",this.preventClick,!0)):(r.clearTimeout(this.removePreventClickId),this.removePreventClickId=null)},t.prototype.onTrackClick=function(t,e){var i,s,r,l,o=this;void 0===e&&(e="y");var n=this.axis[e];if(this.options.clickOnTrack&&n.scrollbar.el&&this.contentWrapperEl){t.preventDefault();var a=H(this.el);this.axis[e].scrollbar.rect=n.scrollbar.el.getBoundingClientRect();var c=null!==(s=null===(i=this.axis[e].scrollbar.rect)||void 0===i?void 0:i[this.axis[e].offsetAttr])&&void 0!==s?s:0,h=parseInt(null!==(l=null===(r=this.elStyles)||void 0===r?void 0:r[this.axis[e].sizeAttr])&&void 0!==l?l:"0px",10),u=this.contentWrapperEl[this.axis[e].scrollOffsetAttr],d=("y"===e?this.mouseY-c:this.mouseX-c)<0?-1:1,p=-1===d?u-h:u+h,v=function(){o.contentWrapperEl&&(-1===d?u>p&&(u-=40,o.contentWrapperEl[o.axis[e].scrollOffsetAttr]=u,a.requestAnimationFrame(v)):u<p&&(u+=40,o.contentWrapperEl[o.axis[e].scrollOffsetAttr]=u,a.requestAnimationFrame(v)))};v()}},t.prototype.getContentElement=function(){return this.contentEl},t.prototype.getScrollElement=function(){return this.contentWrapperEl},t.prototype.removeListeners=function(){var t=H(this.el);this.el.removeEventListener("mouseenter",this.onMouseEnter),this.el.removeEventListener("pointerdown",this.onPointerEvent,!0),this.el.removeEventListener("mousemove",this.onMouseMove),this.el.removeEventListener("mouseleave",this.onMouseLeave),this.contentWrapperEl&&this.contentWrapperEl.removeEventListener("scroll",this.onScroll),t.removeEventListener("resize",this.onWindowResize),this.mutationObserver&&this.mutationObserver.disconnect(),this.resizeObserver&&this.resizeObserver.disconnect(),this.onMouseMove.cancel(),this.onWindowResize.cancel(),this.onStopScrolling.cancel(),this.onMouseEntered.cancel()},t.prototype.unMount=function(){this.removeListeners()},t.prototype.isWithinBounds=function(t){return this.mouseX>=t.left&&this.mouseX<=t.left+t.width&&this.mouseY>=t.top&&this.mouseY<=t.top+t.height},t.prototype.findChild=function(t,e){var i=t.matches||t.webkitMatchesSelector||t.mozMatchesSelector||t.msMatchesSelector;return Array.prototype.filter.call(t.children,(function(t){return i.call(t,e)}))[0]},t.rtlHelpers=null,t.defaultOptions={forceVisible:!1,clickOnTrack:!0,scrollbarMinSize:25,scrollbarMaxSize:0,ariaLabel:"scrollable content",tabIndex:0,classNames:{contentEl:"simplebar-content",contentWrapper:"simplebar-content-wrapper",offset:"simplebar-offset",mask:"simplebar-mask",wrapper:"simplebar-wrapper",placeholder:"simplebar-placeholder",scrollbar:"simplebar-scrollbar",track:"simplebar-track",heightAutoObserverWrapperEl:"simplebar-height-auto-observer-wrapper",heightAutoObserverEl:"simplebar-height-auto-observer",visible:"simplebar-visible",horizontal:"simplebar-horizontal",vertical:"simplebar-vertical",hover:"simplebar-hover",dragging:"simplebar-dragging",scrolling:"simplebar-scrolling",scrollable:"simplebar-scrollable",mouseEntered:"simplebar-mouse-entered"},scrollableNode:null,contentNode:null,autoHide:!0},t.getOptions=B,t.helpers=T,t}(),Y=X.helpers,F=Y.getOptions,I=Y.addClasses,U=Y.canUseDOM,$=function(e){function i(){for(var t=[],s=0;s<arguments.length;s++)t[s]=arguments[s];var r=e.apply(this,t)||this;return i.instances.set(t[0],r),r}return function(e,i){if("function"!=typeof i&&null!==i)throw new TypeError("Class extends value "+String(i)+" is not a constructor or null");function s(){this.constructor=e}t(e,i),e.prototype=null===i?Object.create(i):(s.prototype=i.prototype,new s)}(i,e),i.initDOMLoadedElements=function(){document.removeEventListener("DOMContentLoaded",this.initDOMLoadedElements),window.removeEventListener("load",this.initDOMLoadedElements),Array.prototype.forEach.call(document.querySelectorAll("[data-simplebar]"),(function(t){"init"===t.getAttribute("data-simplebar")||i.instances.has(t)||new i(t,F(t.attributes))}))},i.removeObserver=function(){var t;null===(t=i.globalObserver)||void 0===t||t.disconnect()},i.prototype.initDOM=function(){var t,e,i,s=this;if(!Array.prototype.filter.call(this.el.children,(function(t){return t.classList.contains(s.classNames.wrapper)})).length){for(this.wrapperEl=document.createElement("div"),this.contentWrapperEl=document.createElement("div"),this.offsetEl=document.createElement("div"),this.maskEl=document.createElement("div"),this.contentEl=document.createElement("div"),this.placeholderEl=document.createElement("div"),this.heightAutoObserverWrapperEl=document.createElement("div"),this.heightAutoObserverEl=document.createElement("div"),I(this.wrapperEl,this.classNames.wrapper),I(this.contentWrapperEl,this.classNames.contentWrapper),I(this.offsetEl,this.classNames.offset),I(this.maskEl,this.classNames.mask),I(this.contentEl,this.classNames.contentEl),I(this.placeholderEl,this.classNames.placeholder),I(this.heightAutoObserverWrapperEl,this.classNames.heightAutoObserverWrapperEl),I(this.heightAutoObserverEl,this.classNames.heightAutoObserverEl);this.el.firstChild;)this.contentEl.appendChild(this.el.firstChild);this.contentWrapperEl.appendChild(this.contentEl),this.offsetEl.appendChild(this.contentWrapperEl),this.maskEl.appendChild(this.offsetEl),this.heightAutoObserverWrapperEl.appendChild(this.heightAutoObserverEl),this.wrapperEl.appendChild(this.heightAutoObserverWrapperEl),this.wrapperEl.appendChild(this.maskEl),this.wrapperEl.appendChild(this.placeholderEl),this.el.appendChild(this.wrapperEl),null===(t=this.contentWrapperEl)||void 0===t||t.setAttribute("tabindex",this.options.tabIndex.toString()),null===(e=this.contentWrapperEl)||void 0===e||e.setAttribute("role","region"),null===(i=this.contentWrapperEl)||void 0===i||i.setAttribute("aria-label",this.options.ariaLabel)}if(!this.axis.x.track.el||!this.axis.y.track.el){var r=document.createElement("div"),l=document.createElement("div");I(r,this.classNames.track),I(l,this.classNames.scrollbar),r.appendChild(l),this.axis.x.track.el=r.cloneNode(!0),I(this.axis.x.track.el,this.classNames.horizontal),this.axis.y.track.el=r.cloneNode(!0),I(this.axis.y.track.el,this.classNames.vertical),this.el.appendChild(this.axis.x.track.el),this.el.appendChild(this.axis.y.track.el)}X.prototype.initDOM.call(this),this.el.setAttribute("data-simplebar","init")},i.prototype.unMount=function(){X.prototype.unMount.call(this),i.instances.delete(this.el)},i.initHtmlApi=function(){this.initDOMLoadedElements=this.initDOMLoadedElements.bind(this),"undefined"!=typeof MutationObserver&&(this.globalObserver=new MutationObserver(i.handleMutations),this.globalObserver.observe(document,{childList:!0,subtree:!0})),"complete"===document.readyState||"loading"!==document.readyState&&!document.documentElement.doScroll?window.setTimeout(this.initDOMLoadedElements):(document.addEventListener("DOMContentLoaded",this.initDOMLoadedElements),window.addEventListener("load",this.initDOMLoadedElements))},i.handleMutations=function(t){t.forEach((function(t){t.addedNodes.forEach((function(t){1===t.nodeType&&(t.hasAttribute("data-simplebar")?!i.instances.has(t)&&document.documentElement.contains(t)&&new i(t,F(t.attributes)):t.querySelectorAll("[data-simplebar]").forEach((function(t){"init"!==t.getAttribute("data-simplebar")&&!i.instances.has(t)&&document.documentElement.contains(t)&&new i(t,F(t.attributes))})))})),t.removedNodes.forEach((function(t){var e;1===t.nodeType&&("init"===t.getAttribute("data-simplebar")?!document.documentElement.contains(t)&&(null===(e=i.instances.get(t))||void 0===e||e.unMount()):Array.prototype.forEach.call(t.querySelectorAll('[data-simplebar="init"]'),(function(t){var e;!document.documentElement.contains(t)&&(null===(e=i.instances.get(t))||void 0===e||e.unMount())})))}))}))},i.instances=new WeakMap,i}(X);return U&&$.initHtmlApi(),$}();
+
+;
 (() => {
     const findAll = (root, selector) => [
         ...(root.matches && root.matches(selector) ? [root] : []),
@@ -2295,7 +2377,28 @@
             };
             update();
         });
+        initSimpleBars(root);
     }
+
+    // Containers that only scroll (no JS reading scrollTop) use SimpleBar as
+    // the library-wide default. Containers with their own scroll logic are
+    // included too, via the scroll-element helper in their scripts.
+    // Fixed/absolute overlay panels are intentionally excluded: SimpleBar's
+    // wrapper (height: 100%) collapses their auto-sized content. They use the
+    // shared native scrollbar styling instead.
+    const SIMPLEBAR_SELECTORS = [
+        ".dialog", ".sheet", ".sidebar-nav", ".code-block-content",
+        ".table", ".attachment-group", ".resizable-panel",
+        ".resizable-group .resizable-group",
+    ].join(",");
+
+    const initSimpleBars = (root) => {
+        if (!window.SimpleBar) return;
+        findAll(root, SIMPLEBAR_SELECTORS).forEach((el) => {
+            if (el.dataset.simplebar || el.classList.contains("scroll-area")) return;
+            new window.SimpleBar(el, { autoHide: false, forceVisible: "y" });
+        });
+    };
 
     window.ScrollArea = { init };
 
@@ -2773,7 +2876,7 @@
             const actions = document.createElement("div");
             actions.className = "toast-actions";
             const button = document.createElement("button");
-            button.className = "btn btn-sm btn-ghost";
+            button.className = "btn btn-sm btn-secondary";
             button.type = "button";
             button.textContent = options.actionProps.children || "Action";
             if (options.actionProps.onClick) {
@@ -2787,7 +2890,7 @@
         }
 
         const dismiss = document.createElement("button");
-        dismiss.className = "btn btn-icon btn-sm btn-ghost";
+        dismiss.className = "btn btn-icon btn-sm";
         dismiss.type = "button";
         dismiss.setAttribute("aria-label", "Dismiss");
         dismiss.innerHTML = window.Icons.x;
@@ -2879,18 +2982,38 @@
             const multiple = combobox.hasAttribute("data-multiple");
             const items = Array.from(combobox.querySelectorAll(".combobox-item"));
             const groups = Array.from(combobox.querySelectorAll(".combobox-group"));
+            items.forEach((item) => {
+                if (!item.querySelector(".combobox-check")) {
+                    item.appendChild(window.Icons.create("check", "combobox-check"));
+                }
+            });
             const empty = combobox.querySelector(".combobox-empty");
             const chips = combobox.querySelector(".combobox-chips");
             const clearButton = combobox.querySelector(".combobox-clear");
+            const scrollEl = () => content.querySelector(".simplebar-content-wrapper") || content;
             if (clearButton && !clearButton.firstElementChild) clearButton.innerHTML = window.Icons.x;
             const placeholder = input.placeholder;
             const selected = items
                 .filter((item) => item.hasAttribute("data-selected"))
                 .map((item) => ({ value: item.dataset.value || item.textContent.trim(), item }));
-            const iconSlot = document.createElement("span");
-            iconSlot.className = "combobox-selected-icon";
-            iconSlot.setAttribute("aria-hidden", "true");
-            input.parentNode.insertBefore(iconSlot, input);
+            let iconSlot = combobox.querySelector(".combobox-selected-icon");
+            if (!iconSlot) {
+                iconSlot = document.createElement("span");
+                iconSlot.className = "combobox-selected-icon";
+                iconSlot.setAttribute("aria-hidden", "true");
+                input.parentNode.insertBefore(iconSlot, input);
+            }
+            const syncSelectedIcon = (item) => {
+                iconSlot.replaceChildren();
+                if (!item) return;
+                if (window.Icons && typeof window.Icons.hydrate === "function") window.Icons.hydrate(item);
+                const icon = [...item.querySelectorAll("svg")]
+                    .find((svg) => !svg.closest(".combobox-check"));
+                if (!icon) return;
+                const clone = icon.cloneNode(true);
+                clone.setAttribute("aria-hidden", "true");
+                iconSlot.appendChild(clone);
+            };
 
             const isOpen = () => combobox.hasAttribute("data-open");
             const syncClear = () => {
@@ -2923,10 +3046,19 @@
                 updateHint();
             };
 
+            const setHintIcon = (hint, direction) => {
+                hint.setAttribute("data-direction", direction);
+                const name = direction === "up" ? "chevronUp" : "chevronDown";
+                const host = hint.querySelector("[data-icon]");
+                if (host && host.dataset.icon === name) return;
+                if (host) host.replaceWith(window.Icons.create(name));
+                else hint.appendChild(window.Icons.create(name));
+            };
+
             const updateHint = () => {
                 let hint = content.querySelector(".combobox-hint");
                 const hintHeight = hint ? hint.offsetHeight : 0;
-                const overflow = content.scrollHeight - hintHeight > content.clientHeight + 1;
+                const overflow = scrollEl().scrollHeight - hintHeight > scrollEl().clientHeight + 1;
                 if (!overflow) {
                     if (hint) hint.remove();
                     return;
@@ -2935,10 +3067,11 @@
                     hint = document.createElement("div");
                     hint.className = "combobox-hint";
                     hint.setAttribute("aria-hidden", "true");
+                    hint.appendChild(window.Icons.create("chevronDown"));
                     content.appendChild(hint);
                 }
-                const atBottom = content.scrollTop + content.clientHeight >= content.scrollHeight - 1;
-                hint.setAttribute("data-direction", atBottom ? "up" : "down");
+                const atBottom = scrollEl().scrollTop + scrollEl().clientHeight >= scrollEl().scrollHeight - 1;
+                setHintIcon(hint, atBottom ? "up" : "down");
             };
 
             const renderChips = () => {
@@ -2949,13 +3082,17 @@
                     const value = entry.value;
                     const chip = document.createElement("span");
                     chip.className = "combobox-chip";
-                    const icon = entry.item && entry.item.querySelector("svg");
+                    const icon = entry.item && [...entry.item.querySelectorAll("svg")]
+                        .find((svg) => !svg.closest(".combobox-check"));
                     if (icon) {
                         const clone = icon.cloneNode(true);
                         clone.setAttribute("aria-hidden", "true");
                         chip.appendChild(clone);
                     }
-                    chip.append(document.createTextNode(value));
+                    const label = document.createElement("span");
+                    label.className = "combobox-chip-label";
+                    label.textContent = value;
+                    chip.appendChild(label);
 
                     const remove = document.createElement("button");
                     remove.type = "button";
@@ -2979,9 +3116,16 @@
                 const value = item.dataset.value || item.textContent.trim();
 
                 if (multiple) {
-                    if (!selected.some((entry) => entry.item === item)) selected.push({ value, item });
-                    item.setAttribute("data-selected", "");
-                    item.setAttribute("aria-selected", "true");
+                    const index = selected.findIndex((entry) => entry.item === item);
+                    if (index >= 0) {
+                        selected.splice(index, 1);
+                        item.removeAttribute("data-selected");
+                        item.setAttribute("aria-selected", "false");
+                    } else {
+                        selected.push({ value, item });
+                        item.setAttribute("data-selected", "");
+                        item.setAttribute("aria-selected", "true");
+                    }
                     input.value = "";
                     renderChips();
                     filter();
@@ -2994,13 +3138,7 @@
                     item.setAttribute("aria-selected", "true");
                     input.value = item.textContent.trim();
                     input.placeholder = "";
-                    iconSlot.replaceChildren();
-                    const icon = item.querySelector("svg");
-                    if (icon) {
-                        const clone = icon.cloneNode(true);
-                        clone.setAttribute("aria-hidden", "true");
-                        iconSlot.appendChild(clone);
-                    }
+                    syncSelectedIcon(item);
                     selected.length = 0;
                     selected.push({ value, item });
                     syncClear();
@@ -3015,10 +3153,17 @@
                 );
             };
 
+            const showAll = () => {
+                items.forEach((item) => { item.hidden = false; });
+                groups.forEach((group) => { group.hidden = false; });
+                if (empty) empty.hidden = true;
+                highlight(null);
+                updateHint();
+            };
+
             const open = () => {
                 if (isOpen() || combobox.hasAttribute("data-disabled")) return;
                 combobox.setAttribute("data-open", "");
-                filter();
                 input.setAttribute("aria-expanded", "true");
             };
 
@@ -3041,16 +3186,21 @@
                 item.setAttribute("aria-selected", String(item.hasAttribute("data-selected")));
             });
 
-            content.addEventListener("scroll", updateHint, { passive: true });
-            input.addEventListener("focus", open);
-            input.addEventListener("click", open);
-            input.addEventListener("input", () => { filter(); open(); syncClear(); });
+            const initialHint = content.querySelector(".combobox-hint");
+            if (initialHint) setHintIcon(initialHint, initialHint.dataset.direction || "down");
+
+            scrollEl().addEventListener("scroll", updateHint, { passive: true });
+            // Open first: hint measurements need the panel laid out, otherwise
+            // the hint is removed and recreated on the next frame (visible flash).
+            input.addEventListener("focus", () => { open(); showAll(); });
+            input.addEventListener("click", () => { open(); showAll(); });
+            input.addEventListener("input", () => { open(); filter(); syncClear(); });
 
             if (clearButton) {
                 clearButton.addEventListener("pointerdown", (event) => event.preventDefault());
                 clearButton.addEventListener("click", () => {
                     input.value = "";
-                    iconSlot.replaceChildren();
+                    syncSelectedIcon(null);
                     selected.length = 0;
                     items.forEach((item) => {
                         item.removeAttribute("data-selected");
@@ -3075,7 +3225,9 @@
                 }
                 if (event.key === "ArrowDown" || event.key === "ArrowUp") {
                     event.preventDefault();
+                    const wasOpen = isOpen();
                     open();
+                    if (!wasOpen) showAll();
                     const list = visibleItems();
                     if (!list.length) return;
                     const current = list.findIndex((item) => item.hasAttribute("data-highlighted"));
@@ -3099,14 +3251,7 @@
                 });
             });
 
-            if (!multiple && selected.length) {
-                const icon = selected[0].item && selected[0].item.querySelector("svg");
-                if (icon) {
-                    const clone = icon.cloneNode(true);
-                    clone.setAttribute("aria-hidden", "true");
-                    iconSlot.appendChild(clone);
-                }
-            }
+            if (!multiple && selected.length) syncSelectedIcon(selected[0].item);
             renderChips();
             syncClear();
 
@@ -3251,9 +3396,6 @@
                 content.tabIndex = -1;
                 content.focus();
                 requestAnimationFrame(() => place(lastX, lastY));
-                const first = Array.from(content.querySelectorAll(SELECTOR))
-                    .find((el) => !el.hasAttribute("data-disabled") && el.getClientRects().length);
-                if (first) highlight(first);
             };
 
             const close = () => {
@@ -3590,9 +3732,6 @@
                 trigger.setAttribute("aria-expanded", "true");
                 content.tabIndex = -1;
                 content.focus();
-                const first = Array.from(content.querySelectorAll(SELECTOR))
-                    .find((el) => !el.hasAttribute("data-disabled") && el.getClientRects().length);
-                if (first) highlight(first);
                 requestAnimationFrame(place);
             };
 
@@ -4709,8 +4848,21 @@
 
             const code = block.querySelector("code[class*='language-']");
             if (code) window.Prism.highlightElement(code);
-
             const content = block.querySelector(".code-block-content");
+            block.querySelectorAll(".line-highlight[data-line]").forEach((band) => {
+                const target = band.closest(".code-block-content") || content;
+                if (!target) return;
+                const style = getComputedStyle(target);
+                const lineHeight = parseFloat(style.lineHeight) || 21;
+                const paddingTop = parseFloat(style.paddingTop) || 0;
+                const [from, rawTo] = String(band.dataset.line).split("-").map(Number);
+                const to = Number.isFinite(rawTo) ? rawTo : from;
+                if (!Number.isFinite(from)) return;
+                band.style.insetBlockStart = `${paddingTop + Math.max(0, from - 1) * lineHeight}px`;
+                band.style.blockSize = `${Math.max(1, to - from + 1) * lineHeight}px`;
+            });
+
+
             const collapsedHeight = Number(block.dataset.collapsedHeight);
             if (content && collapsedHeight > 0) {
                 if (!content.id) content.id = `code-block-content-${++uid}`;
@@ -4956,8 +5108,8 @@
         chart4: "--chart-4", chart5: "--chart-5", chart6: "--chart-6",
         chart7: "--chart-7", chart8: "--chart-8", chart9: "--chart-9",
         foreground: "--foreground", mutedForeground: "--muted-foreground",
-        success: "--success", destructive: "--destructive",
-        bg: "--bg", surface2: "--surface-2", border: "--border", hover: "--hover",
+        accent: "--accent", success: "--success", destructive: "--destructive",
+        bg: "--bg", surface: "--surface", border: "--border", hover: "--hover",
         fontFamily: "--font-sans", radius: "--radius", shadowMd: "--shadow-md",
     };
     const SIZE_TOKENS = { fontSizeXs: "--text-xs", fontSizeSm: "--text-sm" };
@@ -5012,7 +5164,7 @@
         const t = scopedTokens || tokens;
         return {
             trigger: "axis",
-            backgroundColor: t.surface2,
+            backgroundColor: t.surface,
             borderColor: "transparent",
             borderWidth: 0,
             padding: [8, 12],
@@ -5640,7 +5792,7 @@
                             type: "bar",
                             stack: "total",
                             silent: true,
-                            itemStyle: { color: t.surface2 + "00" },
+                            itemStyle: { color: t.surface + "00" },
                             emphasis: { disabled: true },
                             data: placeholder,
                         },
@@ -5707,7 +5859,7 @@
                     value: item.value,
                     itemStyle: {
                         color: palette[i % palette.length],
-                        borderColor: t.surface2,
+                        borderColor: t.surface,
                         borderWidth: 2,
                     },
                 }));
@@ -5995,13 +6147,13 @@
                         data: matrix,
                         label: {
                             show: true,
-                            color: t.surface2,
+                            color: t.surface,
                             fontFamily: t.fontFamily,
                             fontSize: 10,
                             fontWeight: "bold",
                             formatter: (p) => p.value[2] == null ? "" : String(p.value[2]),
                         },
-                        itemStyle: { borderColor: t.surface2, borderWidth: 2, borderRadius: 2 },
+                        itemStyle: { borderColor: t.surface, borderWidth: 2, borderRadius: 2 },
                         emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                     }],
                 });
@@ -6050,10 +6202,11 @@
                         type: "candlestick",
                         data: ohlc,
                         itemStyle: {
-                            color: t.chart3,
-                            color0: t.chart9,
-                            borderColor: t.chart3,
-                            borderColor0: t.chart9,
+                            /* Gain/loss is semantic, not a categorical slot. */
+                            color: t.success,
+                            color0: t.destructive,
+                            borderColor: t.success,
+                            borderColor0: t.destructive,
                         },
                     }],
                 });
@@ -6220,8 +6373,8 @@
                 matrix.forEach((row, i) => row.forEach((v, j) => {
                     const ratio = Math.max(0, Math.min(1, (Number(v) + 1) / 2));
                     const background = ratio < 0.5
-                        ? mixColor(t.destructive, t.surface2, ratio * 2)
-                        : mixColor(t.surface2, t.success, (ratio - 0.5) * 2);
+                        ? mixColor(t.destructive, t.surface, ratio * 2)
+                        : mixColor(t.surface, t.success, (ratio - 0.5) * 2);
                     const hex = background ? "#" + background.map((c) => c.toString(16).padStart(2, "0")).join("") : null;
                     cells.push({
                         value: [j, i, v],
@@ -6236,7 +6389,7 @@
                     visualMap: {
                         show: false, min: -1, max: 1,
                         textStyle: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
-                        inRange: { color: [t.destructive, t.surface2, t.success] },
+                        inRange: { color: [t.destructive, t.surface, t.success] },
                     },
                     series: [{
                         type: "heatmap", data: cells,
@@ -6244,14 +6397,14 @@
                             show: true, fontSize: 11, fontFamily: t.fontFamily,
                             formatter: (p) => p.value[2],
                         },
-                        itemStyle: { borderColor: t.hover, borderWidth: 2 },
+                        itemStyle: { borderColor: t.surface, borderWidth: 2 },
                         emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                     }],
                 });
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     trigger: "item",
                     formatter: (p) => ui.tooltipRows([
-                        ui.tooltipRow(t.chart4, "Correlation", p.value[2]),
+                        ui.tooltipRow(t.accent, "Correlation", p.value[2]),
                     ], `${dimensions[p.value[0]]} ↔ ${dimensions[p.value[1]]}`),
                 });
                 return c.render(el, option);
@@ -6284,9 +6437,9 @@
                     series: [{
                         type: "treemap", data: styled, roam: false, nodeClick: false,
                         breadcrumb: { show: false },
-                        label: { show: true, color: t.surface2, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
-                        upperLabel: { show: true, height: 20, color: t.surface2, fontSize: 11, fontFamily: t.fontFamily },
-                        itemStyle: { borderColor: t.surface2, borderWidth: 2, gapWidth: 2 },
+                        label: { show: true, color: t.surface, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
+                        upperLabel: { show: true, height: 20, color: t.surface, fontSize: 11, fontFamily: t.fontFamily },
+                        itemStyle: { borderColor: t.surface, borderWidth: 2, gapWidth: 2 },
                         levels: [{}, { itemStyle: { borderWidth: 2, gapWidth: 2 } }, { itemStyle: { borderWidth: 1, gapWidth: 1 } }],
                     }],
                 });
@@ -6373,7 +6526,7 @@
                             fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}  {c}",
                         },
                         labelLine: { length: 14, lineStyle: { color: t.border } },
-                        itemStyle: { borderColor: t.surface2, borderWidth: 2 },
+                        itemStyle: { borderColor: t.surface, borderWidth: 2 },
                         data: steps.map((s, i) => Object.assign({}, s, { itemStyle: { color: palette[i % palette.length] } })),
                     }],
                 });
@@ -6410,7 +6563,7 @@
                         axisName: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
                         axisLine: { lineStyle: { color: t.border } },
                         splitLine: { lineStyle: { color: t.border } },
-                        splitArea: { areaStyle: { color: [t.surface2 + "00", t.surface2 + "66"] } },
+                        splitArea: { areaStyle: { color: [t.surface + "00", t.surface + "66"] } },
                     },
                     series: [{
                         type: "radar",
@@ -6457,7 +6610,8 @@
                         type: "gauge", min: 0, max: 100, splitNumber: 10,
                         center: ["50%", "58%"], radius: "78%", startAngle: 210, endAngle: -30,
                         progress: { show: true, width: 14, roundCap: true, itemStyle: { color: t.chart1 } },
-                        axisLine: { lineStyle: { width: 14, color: [[1, t.hover]] } },
+                        /* Static track tone, not an interaction state. */
+                        axisLine: { lineStyle: { width: 14, color: [[1, t.bg]] } },
                         pointer: { width: 4, itemStyle: { color: t.chart1 } },
                         axisTick: { distance: -18, splitNumber: 5, lineStyle: { color: t.border, width: 1, length: 4 } },
                         splitLine: { distance: -20, length: 10, lineStyle: { color: t.border, width: 2 } },
@@ -6525,7 +6679,7 @@
         const description = h.description ? `<p class="chart-card-desc">${escapeHtml(h.description)}</p>` : "";
         const legend = h.legend ? '<div class="chart-card-legend"></div>' : "";
         const expand = h.expand
-            ? `<button class="chart-card-expand btn btn-icon btn-sm btn-ghost" type="button" aria-label="Expand">${EXPAND_ICON}</button>`
+            ? `<button class="chart-card-expand btn btn-icon btn-sm" type="button" aria-label="Expand">${EXPAND_ICON}</button>`
             : "";
         if (!title && !description && !legend && !expand) return "";
         return '<header class="chart-card-header">' + title + description + legend + expand + "</header>";
@@ -6545,7 +6699,7 @@
                     item && item.itemStyle && item.itemStyle.color);
                 const color = (entry.itemStyle && entry.itemStyle.color) ||
                     (entry.lineStyle && entry.lineStyle.color) ||
-                    (datum && datum.itemStyle.color) || window.Chart.tokens.sky;
+                    (datum && datum.itemStyle.color) || window.Chart.tokens.chart1;
                 return { name: entry.name, itemStyle: { color } };
             }) : []);
         if (!source.length) {
@@ -6605,7 +6759,7 @@
                 field.setAttribute("role", "group");
                 values.forEach((option) => {
                     const button = document.createElement("button");
-                    button.className = "btn btn-sm";
+                    button.className = "btn btn-sm btn-secondary";
                     button.type = "button";
                     button.dataset.control = control.id;
                     button.dataset.value = option.value;
@@ -6730,7 +6884,7 @@
             modal = wrapper.firstElementChild;
             modal.querySelector(".chart-card-header").insertAdjacentHTML(
                 "beforeend",
-                '<button class="btn btn-icon btn-sm btn-ghost" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>'
+                '<button class="btn btn-icon btn-sm" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>'
             );
             document.body.appendChild(modal);
             window.Icons.hydrate(modal);
@@ -7153,7 +7307,7 @@ void main() {
     if (next && !control) {
       control = document.createElement('button');
       control.type = 'button';
-      control.className = 'hero-exit';
+      control.className = 'btn btn-icon hero-exit';
       control.textContent = '✕';
       control.setAttribute('aria-label', 'Exit fullscreen');
       control.addEventListener('click', () => setFullscreen(element, false));

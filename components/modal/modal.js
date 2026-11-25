@@ -103,7 +103,8 @@
         const target = host.querySelector("[autofocus]") || focusable(host)[0];
         // A scrollable dialog must open at the top: focusing a footer button
         // otherwise scrolls its own content into view before the user reads it.
-        host.scrollTop = 0;
+        const scrollEl = host.querySelector(".simplebar-content-wrapper") || host;
+        scrollEl.scrollTop = 0;
         if (target) target.focus({ preventScroll: true });
 
         if (trigger && trigger !== host) {

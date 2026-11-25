@@ -154,8 +154,8 @@
                 matrix.forEach((row, i) => row.forEach((v, j) => {
                     const ratio = Math.max(0, Math.min(1, (Number(v) + 1) / 2));
                     const background = ratio < 0.5
-                        ? mixColor(t.destructive, t.surface2, ratio * 2)
-                        : mixColor(t.surface2, t.success, (ratio - 0.5) * 2);
+                        ? mixColor(t.destructive, t.surface, ratio * 2)
+                        : mixColor(t.surface, t.success, (ratio - 0.5) * 2);
                     const hex = background ? "#" + background.map((c) => c.toString(16).padStart(2, "0")).join("") : null;
                     cells.push({
                         value: [j, i, v],
@@ -170,7 +170,7 @@
                     visualMap: {
                         show: false, min: -1, max: 1,
                         textStyle: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
-                        inRange: { color: [t.destructive, t.surface2, t.success] },
+                        inRange: { color: [t.destructive, t.surface, t.success] },
                     },
                     series: [{
                         type: "heatmap", data: cells,
@@ -178,14 +178,14 @@
                             show: true, fontSize: 11, fontFamily: t.fontFamily,
                             formatter: (p) => p.value[2],
                         },
-                        itemStyle: { borderColor: t.hover, borderWidth: 2 },
+                        itemStyle: { borderColor: t.surface, borderWidth: 2 },
                         emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                     }],
                 });
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     trigger: "item",
                     formatter: (p) => ui.tooltipRows([
-                        ui.tooltipRow(t.chart4, "Correlation", p.value[2]),
+                        ui.tooltipRow(t.accent, "Correlation", p.value[2]),
                     ], `${dimensions[p.value[0]]} ↔ ${dimensions[p.value[1]]}`),
                 });
                 return c.render(el, option);
@@ -218,9 +218,9 @@
                     series: [{
                         type: "treemap", data: styled, roam: false, nodeClick: false,
                         breadcrumb: { show: false },
-                        label: { show: true, color: t.surface2, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
-                        upperLabel: { show: true, height: 20, color: t.surface2, fontSize: 11, fontFamily: t.fontFamily },
-                        itemStyle: { borderColor: t.surface2, borderWidth: 2, gapWidth: 2 },
+                        label: { show: true, color: t.surface, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
+                        upperLabel: { show: true, height: 20, color: t.surface, fontSize: 11, fontFamily: t.fontFamily },
+                        itemStyle: { borderColor: t.surface, borderWidth: 2, gapWidth: 2 },
                         levels: [{}, { itemStyle: { borderWidth: 2, gapWidth: 2 } }, { itemStyle: { borderWidth: 1, gapWidth: 1 } }],
                     }],
                 });
@@ -307,7 +307,7 @@
                             fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}  {c}",
                         },
                         labelLine: { length: 14, lineStyle: { color: t.border } },
-                        itemStyle: { borderColor: t.surface2, borderWidth: 2 },
+                        itemStyle: { borderColor: t.surface, borderWidth: 2 },
                         data: steps.map((s, i) => Object.assign({}, s, { itemStyle: { color: palette[i % palette.length] } })),
                     }],
                 });
@@ -344,7 +344,7 @@
                         axisName: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
                         axisLine: { lineStyle: { color: t.border } },
                         splitLine: { lineStyle: { color: t.border } },
-                        splitArea: { areaStyle: { color: [t.surface2 + "00", t.surface2 + "66"] } },
+                        splitArea: { areaStyle: { color: [t.surface + "00", t.surface + "66"] } },
                     },
                     series: [{
                         type: "radar",
@@ -391,7 +391,8 @@
                         type: "gauge", min: 0, max: 100, splitNumber: 10,
                         center: ["50%", "58%"], radius: "78%", startAngle: 210, endAngle: -30,
                         progress: { show: true, width: 14, roundCap: true, itemStyle: { color: t.chart1 } },
-                        axisLine: { lineStyle: { width: 14, color: [[1, t.hover]] } },
+                        /* Static track tone, not an interaction state. */
+                        axisLine: { lineStyle: { width: 14, color: [[1, t.bg]] } },
                         pointer: { width: 4, itemStyle: { color: t.chart1 } },
                         axisTick: { distance: -18, splitNumber: 5, lineStyle: { color: t.border, width: 1, length: 4 } },
                         splitLine: { distance: -20, length: 10, lineStyle: { color: t.border, width: 2 } },

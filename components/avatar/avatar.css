@@ -8,7 +8,7 @@
     width: var(--avatar-size);
     height: var(--avatar-size);
     border-radius: var(--radius-full);
-    background: var(--surface-2);
+    background: var(--surface);
     font-size: calc(var(--avatar-size) * 0.375);
     font-weight: var(--font-medium);
     color: var(--muted-foreground);
@@ -27,7 +27,8 @@
     inset-inline-end: 0;
     width: 10px;
     height: 10px;
-    border: 2px solid var(--surface);
+    /* Ring uses the tone opposite the surface avatar so the dot stays legible. */
+    border: 2px solid var(--bg);
     border-radius: var(--radius-full);
     background: var(--avatar-status-color, var(--success));
 }
@@ -51,7 +52,7 @@
     place-items: center;
     flex-shrink: 0;
     border-radius: var(--radius-full);
-    background: var(--surface-2);
+    background: var(--surface);
     font-size: calc(var(--avatar-size) * 0.375);
     font-weight: var(--font-medium);
     color: var(--muted-foreground);

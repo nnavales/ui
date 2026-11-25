@@ -28,7 +28,7 @@
         const description = h.description ? `<p class="chart-card-desc">${escapeHtml(h.description)}</p>` : "";
         const legend = h.legend ? '<div class="chart-card-legend"></div>' : "";
         const expand = h.expand
-            ? `<button class="chart-card-expand btn btn-icon btn-sm btn-ghost" type="button" aria-label="Expand">${EXPAND_ICON}</button>`
+            ? `<button class="chart-card-expand btn btn-icon btn-sm" type="button" aria-label="Expand">${EXPAND_ICON}</button>`
             : "";
         if (!title && !description && !legend && !expand) return "";
         return '<header class="chart-card-header">' + title + description + legend + expand + "</header>";
@@ -48,7 +48,7 @@
                     item && item.itemStyle && item.itemStyle.color);
                 const color = (entry.itemStyle && entry.itemStyle.color) ||
                     (entry.lineStyle && entry.lineStyle.color) ||
-                    (datum && datum.itemStyle.color) || window.Chart.tokens.sky;
+                    (datum && datum.itemStyle.color) || window.Chart.tokens.chart1;
                 return { name: entry.name, itemStyle: { color } };
             }) : []);
         if (!source.length) {
@@ -108,7 +108,7 @@
                 field.setAttribute("role", "group");
                 values.forEach((option) => {
                     const button = document.createElement("button");
-                    button.className = "btn btn-sm";
+                    button.className = "btn btn-sm btn-secondary";
                     button.type = "button";
                     button.dataset.control = control.id;
                     button.dataset.value = option.value;
@@ -233,7 +233,7 @@
             modal = wrapper.firstElementChild;
             modal.querySelector(".chart-card-header").insertAdjacentHTML(
                 "beforeend",
-                '<button class="btn btn-icon btn-sm btn-ghost" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>'
+                '<button class="btn btn-icon btn-sm" type="button" data-modal-close aria-label="Close"><span data-icon="x"></span></button>'
             );
             document.body.appendChild(modal);
             window.Icons.hydrate(modal);

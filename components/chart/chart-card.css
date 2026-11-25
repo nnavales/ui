@@ -11,13 +11,6 @@
     box-shadow: var(--shadow-sm);
 }
 
-.chart-card--bare {
-    padding: 0;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-}
-
 
 
 .chart-card-header {
@@ -54,9 +47,6 @@
 .chart-card-legend {
     grid-area: legend;
     justify-self: end;
-    
-
-    padding-inline-end: 5px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -87,6 +77,10 @@
     cursor: pointer;
 }
 
+.chart-card-legend-item:hover {
+    color: var(--foreground);
+}
+
 .chart-card-legend-item[aria-pressed="false"] {
     opacity: 0.4;
 }
@@ -98,22 +92,12 @@
     flex: 0 0 auto;
 }
 
-.chart-card-legend-item:focus-visible,
-.chart-card-expand:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
 
 
 .chart-card-canvas {
     inline-size: 100%;
     block-size: min(230px, 40vh);
     margin-block-start: var(--spacing-3);
-}
-
-.chart-card--bare .chart-card-canvas {
-    margin-block-start: 0;
 }
 
 .chart-card-error {

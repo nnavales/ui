@@ -40,7 +40,3 @@
   font-size: var(--text-sm);
   cursor: pointer;
 }
-.hero-exit:focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}

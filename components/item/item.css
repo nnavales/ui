@@ -15,11 +15,6 @@
     background: var(--hover);
 }
 
-.item-link:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
 .item-group {
     display: flex;
     flex-direction: column;

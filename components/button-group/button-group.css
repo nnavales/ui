@@ -12,7 +12,7 @@
 .btn-group > .btn,
 .btn-group > .input {
     border-radius: 0;
-    border-color: transparent;
+    border: 0;
 }
 
 .btn-group > .input {
@@ -21,9 +21,11 @@
     min-width: 0;
 }
 
-.btn-group > .btn[aria-pressed="true"] {
-    background: var(--border);
-    color: var(--foreground);
+/* Pressed is an interaction state, so it uses --hover. The :not() clauses keep
+   this above the global "controls inside a surface take --bg" rule. */
+.btn-group > .btn[aria-pressed="true"]:not(.btn-link):not(.btn-destructive):not(.btn-action) {
+    background: var(--foreground);
+    color: var(--bg);
 }
 
 .btn-group-vertical {
@@ -49,6 +51,6 @@
     padding: 0 var(--spacing-2);
     font-size: var(--text-sm);
     color: var(--muted-foreground);
-    background: var(--surface-2);
+    background: var(--surface);
 }
 

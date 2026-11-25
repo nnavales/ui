@@ -106,7 +106,6 @@
         return {
             start: state.start ? date.key(state.start) : null,
             end: state.end ? date.key(state.end) : null,
-            time: state.time,
             value: display(host),
         };
     }
@@ -119,7 +118,7 @@
             const second = state.end ? format(state.end, state.format, state.locale) : "...";
             return `${first} - ${second}`;
         }
-        return state.time ? `${first}, ${state.time}` : first;
+        return first;
     }
 
     function render(host) {
@@ -144,7 +143,6 @@
             button.setAttribute("aria-pressed", String(active));
         });
 
-        if (state.timeInput) state.timeInput.value = state.time;
     }
 
     function emit(host) {
@@ -196,7 +194,6 @@
             if (input.end && !end) return;
             state.start = start;
             state.end = state.mode === "range" ? end : start;
-            if (typeof input.time === "string") state.time = input.time;
         } else {
             state.start = null;
             state.end = null;
@@ -216,12 +213,25 @@
             if (host._datePicker) return;
 
             const trigger = host.querySelector("[data-picker-trigger]");
+            if (trigger && window.Icons) {
+                if (!trigger.querySelector(".date-picker-icon") &&
+                    !trigger.querySelector("svg rect")) {
+                    trigger.prepend(window.Icons.create("calendar", "date-picker-icon"));
+                }
+                trigger.querySelectorAll("svg").forEach((svg) => {
+                    if (!svg.closest(".date-picker-icon")) svg.remove();
+                });
+                if (!trigger.querySelector(".date-picker-chevron")) {
+                    trigger.appendChild(window.Icons.create("chevronDown", "date-picker-chevron"));
+                }
+            }
             const content = host.querySelector("[data-picker-content]");
             const calendarSlot = host.querySelector("[data-picker-calendar]");
             if (!trigger || !content || !calendarSlot) return;
 
             const secondary = host.classList.contains("date-picker-secondary");
             if (secondary) calendarSlot.classList.add("calendar-basic-secondary");
+
             if (!host.id) host.id = `date-picker-${++uid}`;
 
             const locale = host.dataset.locale === "es" ? "es" : "en";
@@ -231,7 +241,6 @@
             const initial = date.parseKey(host.dataset.value) || date.parseKey(host.dataset.start);
             const valueElement = host.querySelector("[data-picker-value]");
             const presetsSlot = host.querySelector("[data-picker-presets]");
-            const footer = host.querySelector("[data-picker-footer]");
             const state = {
                 trigger,
                 content,
@@ -239,7 +248,6 @@
                 locale,
                 mode,
                 format: host.dataset.format || "PPP",
-                time: host.dataset.timeValue || "",
                 start: initial,
                 end: date.parseKey(host.dataset.end),
                 view: new Date(
@@ -251,7 +259,6 @@
                 hover: null,
                 activePreset: null,
                 presetButtons: [],
-                timeInput: null,
                 calendar: null,
             };
             if (mode === "single") state.end = state.start;
@@ -308,34 +315,6 @@
                     change(host);
                     close(host);
                 });
-            }
-
-            if (footer) {
-                footer.replaceChildren();
-                state.timeInput = null;
-                if (host.hasAttribute("data-time")) {
-                    const row = document.createElement("div");
-                    row.className = "date-picker-row";
-                    const label = document.createElement("label");
-                    label.className = "date-picker-label";
-                    label.textContent = locale === "es" ? "Hora" : "Time";
-                    const input = document.createElement("input");
-                    input.className = secondary ? "input input-secondary" : "input";
-                    input.type = "time";
-                    input.id = `${host.id}-time`;
-                    label.htmlFor = input.id;
-                    input.value = state.time;
-                    row.append(label, input);
-                    footer.appendChild(row);
-                    state.timeInput = input;
-                }
-
-                if (state.timeInput) {
-                    state.timeInput.addEventListener("change", () => {
-                        state.time = state.timeInput.value;
-                        change(host);
-                    });
-                }
             }
 
             render(host);

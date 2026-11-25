@@ -32,13 +32,8 @@
     "index.js",
     "components/**/*.js"
   ],
-  "scripts": {
-    "test": "node tests/integration.mjs && node tests/run.mjs && node tests/crawl.mjs",
-    "test:behavior": "node tests/run.mjs",
-    "test:visual": "node tests/crawl.mjs",
-    "test:consumer": "node tests/consumer.mjs",
-    "preview:build": "node scripts/build-site.mjs",
-    "build": "node scripts/build.mjs"
-  },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "simplebar": "^6.3.3"
+  }
 }

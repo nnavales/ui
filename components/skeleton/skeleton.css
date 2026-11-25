@@ -3,9 +3,18 @@
     width: 100%;
     height: 16px;
     border-radius: var(--radius);
-    background: var(--surface-2);
+    /* On the page (--bg) a placeholder is the raised tone. */
+    background: var(--surface);
     /* Ambient loop: longer than the --duration-* scale, so kept as a literal. */
     animation: skeleton-pulse 2s ease-in-out infinite;
+}
+
+/* Inside a raised surface a placeholder flips to the opposite tone, keeping
+   the bg -> surface -> bg alternation (mirrors the global control rule). */
+:is(.card, .metric-card, .toast, .chart-card, .alert, .empty, .dialog, .sheet,
+    .popover-content, .dropdown-menu-content, .context-menu-content,
+    .select-content, .combobox-content, .command, .tabs-list) .skeleton {
+    background: var(--bg);
 }
 
 @keyframes skeleton-pulse {

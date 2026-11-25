@@ -7,16 +7,13 @@
     overflow: hidden;
 }
 
-.card-secondary {
-    background: var(--surface-2);
-}
-
 .card-image {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    background: var(--surface-2);
+    /* Nested inside the .card surface: take the opposite tone. */
+    background: var(--bg);
 }
 
 .card-header {
@@ -55,12 +52,15 @@
 .card-content {
     flex: 1;
     padding: var(--spacing-4);
+}
+
+.card-header + .card-content {
     padding-block-start: 0;
 }
 
 .card-row {
-    flex-wrap: wrap;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing-3);
@@ -83,12 +83,17 @@
     text-align: start;
     background: transparent;
     border: 0;
-    border-block-end: 1px solid var(--border);
     cursor: pointer;
 }
 
-.card-list-item:last-child {
-    border-block-end: 0;
+/* One structural divider between rows, expressed as border-block-start. */
+.card-list-item + .card-list-item {
+    border-block-start: 1px solid var(--border);
+}
+
+.card-list-item:hover,
+.card-list-item:active {
+    background: var(--hover);
 }
 
 .card-footer {
@@ -97,4 +102,9 @@
     gap: var(--spacing-3);
     padding: var(--spacing-4);
     border-block-start: 1px solid var(--border);
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.card-secondary {
+    background: var(--bg);
 }

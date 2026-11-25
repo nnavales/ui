@@ -124,9 +124,6 @@
                 content.tabIndex = -1;
                 content.focus();
                 requestAnimationFrame(() => place(lastX, lastY));
-                const first = Array.from(content.querySelectorAll(SELECTOR))
-                    .find((el) => !el.hasAttribute("data-disabled") && el.getClientRects().length);
-                if (first) highlight(first);
             };
 
             const close = () => {

@@ -16,6 +16,22 @@
     color: var(--muted-foreground);
 }
 
+/* The trigger keeps its resting tone on hover and while expanded. */
+.date-picker-trigger:hover,
+.date-picker-trigger[aria-expanded="true"] {
+    background: var(--surface);
+}
+
+.date-picker-chevron {
+    display: flex;
+    flex: none;
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.date-picker[data-open] .date-picker-chevron {
+    transform: rotate(180deg);
+}
+
 .date-picker-value {
     min-inline-size: 0;
     overflow: hidden;
@@ -27,12 +43,6 @@
     width: max-content;
     max-inline-size: calc(100vw - var(--spacing-4));
     padding: var(--spacing-2);
-    background: var(--surface);
-    border: 0;
-}
-
-.date-picker-secondary .popover-content.date-picker-content {
-    background: var(--surface-2);
 }
 
 .date-picker-layout {
@@ -75,50 +85,18 @@
     background: var(--hover);
 }
 
-.date-picker-preset:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
+/* Everything inside the panel keeps the trigger tone; only the month/year
+   selectors alternate. The active preset is marked by weight and colour. */
 .date-picker-preset[data-active] {
     color: var(--foreground);
-    background: var(--surface-2);
-}
-
-.date-picker-secondary .date-picker-preset[data-active] {
-    background: var(--border);
+    font-weight: var(--font-semibold);
+    background: transparent;
 }
 
 .date-picker-main {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2);
-}
-
-.date-picker-footer {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-1-5);
-    padding-block-start: var(--spacing-2);
-    border-block-start: 1px solid var(--border);
-}
-
-.date-picker-row {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-2);
-}
-
-.date-picker-label {
-    min-width: 52px;
-    font-size: var(--text-xs);
-    color: var(--muted-foreground);
-}
-
-.date-picker-footer .input {
-    width: 100%;
-    height: 24px;
-    font-size: var(--text-xs);
 }
 
 @media (max-width: 440px) {
@@ -147,4 +125,20 @@
     .date-picker-preset {
         transition: none;
     }
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.date-picker-secondary .popover-content.date-picker-content {
+    background: var(--bg);
+}
+
+.date-picker-secondary .date-picker-trigger:hover,
+.date-picker-secondary .date-picker-trigger[aria-expanded="true"] {
+    background: var(--bg);
+}
+
+/* Reverse the caption selectors against the secondary (bg) panel. */
+.date-picker-secondary .calendar-basic .select-trigger,
+.date-picker-secondary .calendar-basic-secondary .select-trigger {
+    background: var(--surface);
 }

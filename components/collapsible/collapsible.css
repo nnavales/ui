@@ -3,6 +3,7 @@
 }
 
 .collapsible-trigger {
+    border-radius: var(--radius);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -17,6 +18,7 @@
     border: 0;
     outline: none;
     cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .collapsible-trigger::after {
@@ -30,14 +32,14 @@
     transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.collapsible-trigger:focus-visible {
-    border-radius: var(--radius);
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
 .collapsible[data-open] .collapsible-trigger::after {
     transform: rotate(225deg);
+}
+
+.collapsible-content span > [data-icon] {
+    display: inline-flex;
+    vertical-align: -2px;
+    margin-inline-end: var(--spacing-1);
 }
 
 .collapsible-content {
@@ -53,6 +55,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .collapsible-trigger,
     .collapsible-trigger::after {
         transition: none;
     }

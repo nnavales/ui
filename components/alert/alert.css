@@ -58,10 +58,8 @@
     margin-block-start: calc((var(--leading-normal) * var(--text-sm) - var(--control-height-sm)) / 2);
 }
 
-.alert-destructive {
-    background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
-}
-
+/* Semantic variants only recolor the icon/title. The alert surface stays
+   --surface so the page keeps exactly two neutral background tones. */
 .alert-destructive .alert-icon,
 .alert-destructive .alert-title {
     color: var(--destructive);

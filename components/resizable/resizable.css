@@ -12,6 +12,11 @@
     flex-direction: column;
 }
 
+/* A group nested in another panel drops to the opposite tone. */
+.resizable-group .resizable-group {
+    background: var(--bg);
+}
+
 .resizable-panel {
     flex: 0 0 auto;
     min-width: 0;

@@ -10,10 +10,6 @@
     user-select: none;
 }
 
-.slider-secondary .slider-track {
-    background: var(--surface-2);
-}
-
 .slider[data-orientation="vertical"] {
     flex-direction: column;
     width: 16px;
@@ -74,4 +70,9 @@
 .slider[data-disabled] {
     opacity: 0.5;
     pointer-events: none;
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.slider-secondary .slider-track {
+    background: var(--bg);
 }

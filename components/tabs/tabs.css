@@ -9,7 +9,7 @@
     flex-wrap: wrap;
     gap: var(--spacing-1);
     padding: var(--spacing-1);
-    background: var(--surface-2);
+    background: var(--surface);
     border-radius: var(--radius);
 }
 
@@ -33,18 +33,21 @@
         background-color var(--duration-fast) var(--ease-out);
 }
 
-.tabs-trigger:hover {
+.tabs-trigger:not([data-active]):hover {
     color: var(--foreground);
+    background: var(--hover);
 }
 
+/* The list is a surface, so the selected trigger takes the opposite tone. */
 .tabs-trigger[data-active] {
     color: var(--foreground);
-    background: var(--surface);
+    background: var(--bg);
 }
 
-.tabs-trigger:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
+/* Line and plain lists stay on the page tone: hover is colour-only there. */
+.tabs-line .tabs-trigger:not([data-active]):hover,
+.tabs-plain .tabs-trigger:not([data-active]):hover {
+    background: transparent;
 }
 
 .tabs-trigger:disabled {
@@ -69,8 +72,6 @@
 .tabs-content[data-active] {
     display: block;
 }
-
-
 
 .tabs-line .tabs-list {
     gap: var(--spacing-4);
@@ -99,8 +100,6 @@
     display: flex;
     width: 100%;
 }
-
-
 
 .tabs-plain .tabs-list {
     gap: var(--spacing-4);

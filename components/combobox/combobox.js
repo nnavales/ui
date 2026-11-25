@@ -36,18 +36,38 @@
             const multiple = combobox.hasAttribute("data-multiple");
             const items = Array.from(combobox.querySelectorAll(".combobox-item"));
             const groups = Array.from(combobox.querySelectorAll(".combobox-group"));
+            items.forEach((item) => {
+                if (!item.querySelector(".combobox-check")) {
+                    item.appendChild(window.Icons.create("check", "combobox-check"));
+                }
+            });
             const empty = combobox.querySelector(".combobox-empty");
             const chips = combobox.querySelector(".combobox-chips");
             const clearButton = combobox.querySelector(".combobox-clear");
+            const scrollEl = () => content.querySelector(".simplebar-content-wrapper") || content;
             if (clearButton && !clearButton.firstElementChild) clearButton.innerHTML = window.Icons.x;
             const placeholder = input.placeholder;
             const selected = items
                 .filter((item) => item.hasAttribute("data-selected"))
                 .map((item) => ({ value: item.dataset.value || item.textContent.trim(), item }));
-            const iconSlot = document.createElement("span");
-            iconSlot.className = "combobox-selected-icon";
-            iconSlot.setAttribute("aria-hidden", "true");
-            input.parentNode.insertBefore(iconSlot, input);
+            let iconSlot = combobox.querySelector(".combobox-selected-icon");
+            if (!iconSlot) {
+                iconSlot = document.createElement("span");
+                iconSlot.className = "combobox-selected-icon";
+                iconSlot.setAttribute("aria-hidden", "true");
+                input.parentNode.insertBefore(iconSlot, input);
+            }
+            const syncSelectedIcon = (item) => {
+                iconSlot.replaceChildren();
+                if (!item) return;
+                if (window.Icons && typeof window.Icons.hydrate === "function") window.Icons.hydrate(item);
+                const icon = [...item.querySelectorAll("svg")]
+                    .find((svg) => !svg.closest(".combobox-check"));
+                if (!icon) return;
+                const clone = icon.cloneNode(true);
+                clone.setAttribute("aria-hidden", "true");
+                iconSlot.appendChild(clone);
+            };
 
             const isOpen = () => combobox.hasAttribute("data-open");
             const syncClear = () => {
@@ -80,10 +100,19 @@
                 updateHint();
             };
 
+            const setHintIcon = (hint, direction) => {
+                hint.setAttribute("data-direction", direction);
+                const name = direction === "up" ? "chevronUp" : "chevronDown";
+                const host = hint.querySelector("[data-icon]");
+                if (host && host.dataset.icon === name) return;
+                if (host) host.replaceWith(window.Icons.create(name));
+                else hint.appendChild(window.Icons.create(name));
+            };
+
             const updateHint = () => {
                 let hint = content.querySelector(".combobox-hint");
                 const hintHeight = hint ? hint.offsetHeight : 0;
-                const overflow = content.scrollHeight - hintHeight > content.clientHeight + 1;
+                const overflow = scrollEl().scrollHeight - hintHeight > scrollEl().clientHeight + 1;
                 if (!overflow) {
                     if (hint) hint.remove();
                     return;
@@ -92,10 +121,11 @@
                     hint = document.createElement("div");
                     hint.className = "combobox-hint";
                     hint.setAttribute("aria-hidden", "true");
+                    hint.appendChild(window.Icons.create("chevronDown"));
                     content.appendChild(hint);
                 }
-                const atBottom = content.scrollTop + content.clientHeight >= content.scrollHeight - 1;
-                hint.setAttribute("data-direction", atBottom ? "up" : "down");
+                const atBottom = scrollEl().scrollTop + scrollEl().clientHeight >= scrollEl().scrollHeight - 1;
+                setHintIcon(hint, atBottom ? "up" : "down");
             };
 
             const renderChips = () => {
@@ -106,13 +136,17 @@
                     const value = entry.value;
                     const chip = document.createElement("span");
                     chip.className = "combobox-chip";
-                    const icon = entry.item && entry.item.querySelector("svg");
+                    const icon = entry.item && [...entry.item.querySelectorAll("svg")]
+                        .find((svg) => !svg.closest(".combobox-check"));
                     if (icon) {
                         const clone = icon.cloneNode(true);
                         clone.setAttribute("aria-hidden", "true");
                         chip.appendChild(clone);
                     }
-                    chip.append(document.createTextNode(value));
+                    const label = document.createElement("span");
+                    label.className = "combobox-chip-label";
+                    label.textContent = value;
+                    chip.appendChild(label);
 
                     const remove = document.createElement("button");
                     remove.type = "button";
@@ -136,9 +170,16 @@
                 const value = item.dataset.value || item.textContent.trim();
 
                 if (multiple) {
-                    if (!selected.some((entry) => entry.item === item)) selected.push({ value, item });
-                    item.setAttribute("data-selected", "");
-                    item.setAttribute("aria-selected", "true");
+                    const index = selected.findIndex((entry) => entry.item === item);
+                    if (index >= 0) {
+                        selected.splice(index, 1);
+                        item.removeAttribute("data-selected");
+                        item.setAttribute("aria-selected", "false");
+                    } else {
+                        selected.push({ value, item });
+                        item.setAttribute("data-selected", "");
+                        item.setAttribute("aria-selected", "true");
+                    }
                     input.value = "";
                     renderChips();
                     filter();
@@ -151,13 +192,7 @@
                     item.setAttribute("aria-selected", "true");
                     input.value = item.textContent.trim();
                     input.placeholder = "";
-                    iconSlot.replaceChildren();
-                    const icon = item.querySelector("svg");
-                    if (icon) {
-                        const clone = icon.cloneNode(true);
-                        clone.setAttribute("aria-hidden", "true");
-                        iconSlot.appendChild(clone);
-                    }
+                    syncSelectedIcon(item);
                     selected.length = 0;
                     selected.push({ value, item });
                     syncClear();
@@ -172,10 +207,17 @@
                 );
             };
 
+            const showAll = () => {
+                items.forEach((item) => { item.hidden = false; });
+                groups.forEach((group) => { group.hidden = false; });
+                if (empty) empty.hidden = true;
+                highlight(null);
+                updateHint();
+            };
+
             const open = () => {
                 if (isOpen() || combobox.hasAttribute("data-disabled")) return;
                 combobox.setAttribute("data-open", "");
-                filter();
                 input.setAttribute("aria-expanded", "true");
             };
 
@@ -198,16 +240,21 @@
                 item.setAttribute("aria-selected", String(item.hasAttribute("data-selected")));
             });
 
-            content.addEventListener("scroll", updateHint, { passive: true });
-            input.addEventListener("focus", open);
-            input.addEventListener("click", open);
-            input.addEventListener("input", () => { filter(); open(); syncClear(); });
+            const initialHint = content.querySelector(".combobox-hint");
+            if (initialHint) setHintIcon(initialHint, initialHint.dataset.direction || "down");
+
+            scrollEl().addEventListener("scroll", updateHint, { passive: true });
+            // Open first: hint measurements need the panel laid out, otherwise
+            // the hint is removed and recreated on the next frame (visible flash).
+            input.addEventListener("focus", () => { open(); showAll(); });
+            input.addEventListener("click", () => { open(); showAll(); });
+            input.addEventListener("input", () => { open(); filter(); syncClear(); });
 
             if (clearButton) {
                 clearButton.addEventListener("pointerdown", (event) => event.preventDefault());
                 clearButton.addEventListener("click", () => {
                     input.value = "";
-                    iconSlot.replaceChildren();
+                    syncSelectedIcon(null);
                     selected.length = 0;
                     items.forEach((item) => {
                         item.removeAttribute("data-selected");
@@ -232,7 +279,9 @@
                 }
                 if (event.key === "ArrowDown" || event.key === "ArrowUp") {
                     event.preventDefault();
+                    const wasOpen = isOpen();
                     open();
+                    if (!wasOpen) showAll();
                     const list = visibleItems();
                     if (!list.length) return;
                     const current = list.findIndex((item) => item.hasAttribute("data-highlighted"));
@@ -256,14 +305,7 @@
                 });
             });
 
-            if (!multiple && selected.length) {
-                const icon = selected[0].item && selected[0].item.querySelector("svg");
-                if (icon) {
-                    const clone = icon.cloneNode(true);
-                    clone.setAttribute("aria-hidden", "true");
-                    iconSlot.appendChild(clone);
-                }
-            }
+            if (!multiple && selected.length) syncSelectedIcon(selected[0].item);
             renderChips();
             syncClear();
 

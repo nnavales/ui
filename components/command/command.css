@@ -36,7 +36,7 @@
 }
 
 .command-search .input {
-    background: var(--surface-2);
+    background: var(--bg);
     padding-inline-start: calc(var(--spacing-3) + 20px);
 }
 

@@ -27,13 +27,9 @@
         transform var(--duration-normal) var(--ease-out);
 }
 
-.btn:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
 .btn:disabled,
-.btn[aria-disabled="true"] {
+.btn[aria-disabled="true"],
+.btn[data-disabled] {
     pointer-events: none;
     opacity: 0.5;
 }
@@ -43,20 +39,13 @@
     background: var(--hover);
 }
 
-.btn-secondary {
-    background: var(--surface-2);
-    color: var(--foreground);
-}
-
-.btn-secondary:hover,
-.btn-secondary[aria-expanded="true"] {
-    background: var(--hover);
+.btn-ghost {
+    background: var(--bg);
 }
 
 .btn-ghost:hover,
 .btn-ghost[aria-expanded="true"] {
     background: var(--hover);
-    color: var(--foreground);
 }
 
 .btn-destructive {
@@ -132,4 +121,15 @@
     .btn {
         transition: none;
     }
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.btn-secondary {
+    background: var(--bg);
+    color: var(--foreground);
+}
+
+.btn-secondary:hover,
+.btn-secondary[aria-expanded="true"] {
+    background: var(--hover);
 }

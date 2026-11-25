@@ -35,17 +35,9 @@
     overflow: hidden;
 }
 
-.progress-secondary {
-    background: var(--surface-2);
-}
-
 .progress::-webkit-progress-bar {
     background: var(--surface);
     border-radius: var(--radius-full);
-}
-
-.progress-secondary::-webkit-progress-bar {
-    background: var(--surface-2);
 }
 
 .progress::-webkit-progress-value {
@@ -56,4 +48,13 @@
 .progress::-moz-progress-bar {
     background: var(--foreground);
     border-radius: var(--radius-full);
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.progress-secondary {
+    background: var(--bg);
+}
+
+.progress-secondary::-webkit-progress-bar {
+    background: var(--bg);
 }

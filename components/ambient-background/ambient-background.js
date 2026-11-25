@@ -371,7 +371,7 @@ void main() {
     if (next && !control) {
       control = document.createElement('button');
       control.type = 'button';
-      control.className = 'hero-exit';
+      control.className = 'btn btn-icon hero-exit';
       control.textContent = '✕';
       control.setAttribute('aria-label', 'Exit fullscreen');
       control.addEventListener('click', () => setFullscreen(element, false));

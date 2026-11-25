@@ -8,11 +8,6 @@
     outline: none;
 }
 
-.carousel-viewport:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: -2px;
-}
-
 .carousel-content {
     display: flex;
     align-items: stretch;
@@ -48,10 +43,6 @@
     justify-content: flex-end;
 }
 
-.carousel-controls .btn:disabled {
-    opacity: 0.5;
-}
-
 .carousel-dots {
     display: flex;
     align-items: center;
@@ -83,11 +74,6 @@
 
 .carousel-dot:hover {
     background: var(--muted-foreground);
-}
-
-.carousel-dot:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
 }
 
 .carousel-dot[data-active] {

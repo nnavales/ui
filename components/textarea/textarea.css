@@ -3,20 +3,21 @@
     width: 100%;
 }
 
-.textarea-wrapper::after {
-    content: "";
+.textarea-grip {
     position: absolute;
     inset-block-end: 2px;
     inset-inline-end: 2px;
-    width: 16px;
-    height: 16px;
-    background: var(--muted-foreground);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' fill='none' stroke='black' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M7 1 1 7M7 4 4 7'/%3E%3C/svg%3E") center / 8px 8px no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' fill='none' stroke='black' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M7 1 1 7M7 4 4 7'/%3E%3C/svg%3E") center / 8px 8px no-repeat;
-    cursor: ns-resize;
+    display: flex;
+    color: var(--muted-foreground);
+    pointer-events: none;
 }
 
-.textarea-wrapper:has(:disabled)::after {
+.textarea-grip svg {
+    inline-size: 8px;
+    block-size: 8px;
+}
+
+.textarea-wrapper:has(:disabled) .textarea-grip {
     display: none;
 }
 
@@ -37,10 +38,6 @@
     resize: none;
 }
 
-.textarea-secondary {
-    background: var(--surface-2);
-}
-
 .textarea::placeholder {
     color: var(--muted-foreground);
 }
@@ -50,13 +47,20 @@
     cursor: not-allowed;
 }
 
+.textarea[data-invalid],
 .textarea[aria-invalid="true"],
 .textarea:user-invalid {
     color: var(--destructive);
     background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
 }
 
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.textarea-secondary {
+    background: var(--bg);
+}
+
+.textarea-secondary[data-invalid],
 .textarea-secondary[aria-invalid="true"],
 .textarea-secondary:user-invalid {
-    background: color-mix(in srgb, var(--destructive) 10%, var(--surface-2));
+    background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
 }

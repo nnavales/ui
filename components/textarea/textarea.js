@@ -26,6 +26,10 @@
             if (wrapper.dataset.resizeReady) return;
             wrapper.dataset.resizeReady = "true";
 
+            if (!wrapper.querySelector(".textarea-grip")) {
+                wrapper.appendChild(window.Icons.create("resize", "textarea-grip"));
+            }
+
             const textarea = wrapper.querySelector(".textarea");
             if (!textarea || textarea.disabled) return;
 

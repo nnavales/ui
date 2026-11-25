@@ -20,10 +20,6 @@
     height: var(--control-height-lg);
 }
 
-.input-secondary {
-    background: var(--surface-2);
-}
-
 .input::placeholder {
     color: var(--muted-foreground);
 }
@@ -34,16 +30,11 @@
 }
 
 .input.input-invalid,
+.input[data-invalid],
 .input[aria-invalid="true"],
 .input:user-invalid {
     color: var(--destructive);
     background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
-}
-
-.input-secondary.input-invalid,
-.input-secondary[aria-invalid="true"],
-.input-secondary:user-invalid {
-    background: color-mix(in srgb, var(--destructive) 10%, var(--surface-2));
 }
 
 .input[type="file"] {
@@ -64,4 +55,16 @@
     .input {
         transition: none;
     }
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.input-secondary {
+    background: var(--bg);
+}
+
+.input-secondary.input-invalid,
+.input-secondary[data-invalid],
+.input-secondary[aria-invalid="true"],
+.input-secondary:user-invalid {
+    background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
 }

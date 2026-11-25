@@ -40,7 +40,16 @@
 
             const items = Array.from(content.querySelectorAll(".select-item"));
             const groups = Array.from(content.querySelectorAll(".select-group"));
+            if (!trigger.querySelector(".select-chevron")) {
+                trigger.appendChild(window.Icons.create("chevronDown", "select-chevron"));
+            }
+            items.forEach((item) => {
+                if (!item.querySelector(".select-check")) {
+                    item.appendChild(window.Icons.create("check", "select-check"));
+                }
+            });
             const searchInput = content.querySelector(".select-search .input");
+            const scrollEl = () => content.querySelector(".simplebar-content-wrapper") || content;
             let pointerHighlight = false;
 
             const resetSearch = () => {
@@ -90,6 +99,19 @@
                 updateHint();
             };
 
+            const syncTriggerIcon = (item) => {
+                trigger.querySelectorAll(":scope > [data-select-icon]").forEach((node) => node.remove());
+                if (!item) return;
+                if (window.Icons && typeof window.Icons.hydrate === "function") window.Icons.hydrate(item);
+                const icon = [...item.querySelectorAll("svg")]
+                    .find((svg) => !svg.closest(".select-check"));
+                if (!icon) return;
+                const clone = icon.cloneNode(true);
+                clone.setAttribute("data-select-icon", "");
+                clone.setAttribute("aria-hidden", "true");
+                value.before(clone);
+            };
+
             const isOpen = () => select.hasAttribute("data-open");
             const open = () => {
                 // Only one select can be open at a time, including when opened
@@ -102,13 +124,13 @@
                 highlightSelected();
                 requestAnimationFrame(() => {
                     if (!isOpen()) return;
-                    content.scrollTop = 0;
+                    scrollEl().scrollTop = 0;
                     highlightSelected();
                     const selected = items.find((item) => item.hasAttribute("data-selected"));
                     if (selected) {
-                        content.scrollTop = Math.max(
+                        scrollEl().scrollTop = Math.max(
                             0,
-                            selected.offsetTop - (content.clientHeight - selected.offsetHeight) / 2
+                            selected.offsetTop - (scrollEl().clientHeight - selected.offsetHeight) / 2
                         );
                     }
                     updateHint();
@@ -120,7 +142,7 @@
                 trigger.setAttribute("aria-expanded", "false");
                 items.forEach((item) => item.removeAttribute("data-highlighted"));
                 pointerHighlight = false;
-                content.scrollTop = 0;
+                scrollEl().scrollTop = 0;
                 resetSearch();
             };
             const highlight = (index) => {
@@ -138,10 +160,19 @@
                 highlight(index >= 0 ? index : 0);
             };
 
+            const setHintIcon = (hint, direction) => {
+                hint.setAttribute("data-direction", direction);
+                const name = direction === "up" ? "chevronUp" : "chevronDown";
+                const host = hint.querySelector("[data-icon]");
+                if (host && host.dataset.icon === name) return;
+                if (host) host.replaceWith(window.Icons.create(name));
+                else hint.appendChild(window.Icons.create(name));
+            };
+
             const updateHint = () => {
                 let hint = content.querySelector(".select-hint");
                 const hintHeight = hint ? hint.offsetHeight : 0;
-                const overflow = content.scrollHeight - hintHeight > content.clientHeight + 1;
+                const overflow = scrollEl().scrollHeight - hintHeight > scrollEl().clientHeight + 1;
 
                 if (!overflow) {
                     if (hint) hint.remove();
@@ -152,11 +183,12 @@
                     hint = document.createElement("div");
                     hint.className = "select-hint";
                     hint.setAttribute("aria-hidden", "true");
+                    hint.appendChild(window.Icons.create("chevronDown"));
                     content.appendChild(hint);
                 }
 
-                const atBottom = content.scrollTop + content.clientHeight >= content.scrollHeight - 1;
-                hint.setAttribute("data-direction", atBottom ? "up" : "down");
+                const atBottom = scrollEl().scrollTop + scrollEl().clientHeight >= scrollEl().scrollHeight - 1;
+                setHintIcon(hint, atBottom ? "up" : "down");
             };
 
             trigger.setAttribute("role", "combobox");
@@ -173,7 +205,12 @@
                 item.setAttribute("aria-selected", String(item.hasAttribute("data-selected")));
             });
 
-            content.addEventListener("scroll", updateHint, { passive: true });
+            syncTriggerIcon(items.find((item) => item.hasAttribute("data-selected")));
+
+            const initialHint = content.querySelector(".select-hint");
+            if (initialHint) setHintIcon(initialHint, initialHint.dataset.direction || "down");
+
+            scrollEl().addEventListener("scroll", updateHint, { passive: true });
             if (searchInput) searchInput.addEventListener("input", applySearch);
 
             trigger.addEventListener("click", () => {
@@ -198,6 +235,7 @@
                     item.setAttribute("aria-selected", "true");
                     value.textContent = item.textContent.trim();
                     value.removeAttribute("data-placeholder");
+                    syncTriggerIcon(item);
                     select.dispatchEvent(
                         new CustomEvent("selectchange", {
                             detail: { value: item.dataset.value ?? item.textContent.trim() },

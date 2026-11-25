@@ -14,7 +14,7 @@
     justify-content: space-between;
     gap: var(--spacing-3);
     padding: var(--spacing-2) var(--spacing-3);
-    border-block-end: 1px solid var(--surface-2);
+    border-block-end: 1px solid var(--border);
 }
 
 .code-block-filename {

@@ -4,18 +4,19 @@
     width: 100%;
 }
 
-.native-select-wrapper::after {
-    content: "";
+.native-select-icon {
     position: absolute;
     inset-inline-end: var(--spacing-2);
     inset-block-start: 50%;
-    width: 10px;
-    height: 10px;
-    background: var(--muted-foreground);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    display: flex;
+    color: var(--muted-foreground);
     transform: translateY(-50%);
     pointer-events: none;
+}
+
+.native-select-icon svg {
+    inline-size: 14px;
+    block-size: 14px;
 }
 
 .native-select {
@@ -40,24 +41,27 @@
     height: var(--control-height-lg);
 }
 
-.native-select-secondary {
-    background: var(--surface-2);
-}
-
 .native-select:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
+.native-select[data-invalid],
 .native-select[aria-invalid="true"] {
     color: var(--destructive);
     background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
 }
 
-.native-select-secondary[aria-invalid="true"] {
-    background: color-mix(in srgb, var(--destructive) 10%, var(--surface-2));
+.native-select-wrapper:has([data-invalid]) .native-select-icon,
+.native-select-wrapper:has([aria-invalid="true"]) .native-select-icon {
+    color: var(--destructive);
 }
 
-.native-select-wrapper:has([aria-invalid="true"])::after {
-    background: var(--destructive);
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.native-select-secondary {
+    background: var(--bg);
+}
+
+.native-select-secondary[data-invalid] {
+    background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
 }

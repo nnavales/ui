@@ -29,8 +29,8 @@
         chart4: "--chart-4", chart5: "--chart-5", chart6: "--chart-6",
         chart7: "--chart-7", chart8: "--chart-8", chart9: "--chart-9",
         foreground: "--foreground", mutedForeground: "--muted-foreground",
-        success: "--success", destructive: "--destructive",
-        bg: "--bg", surface2: "--surface-2", border: "--border", hover: "--hover",
+        accent: "--accent", success: "--success", destructive: "--destructive",
+        bg: "--bg", surface: "--surface", border: "--border", hover: "--hover",
         fontFamily: "--font-sans", radius: "--radius", shadowMd: "--shadow-md",
     };
     const SIZE_TOKENS = { fontSizeXs: "--text-xs", fontSizeSm: "--text-sm" };
@@ -85,7 +85,7 @@
         const t = scopedTokens || tokens;
         return {
             trigger: "axis",
-            backgroundColor: t.surface2,
+            backgroundColor: t.surface,
             borderColor: "transparent",
             borderWidth: 0,
             padding: [8, 12],

@@ -138,7 +138,7 @@
             const actions = document.createElement("div");
             actions.className = "toast-actions";
             const button = document.createElement("button");
-            button.className = "btn btn-sm btn-ghost";
+            button.className = "btn btn-sm btn-secondary";
             button.type = "button";
             button.textContent = options.actionProps.children || "Action";
             if (options.actionProps.onClick) {
@@ -152,7 +152,7 @@
         }
 
         const dismiss = document.createElement("button");
-        dismiss.className = "btn btn-icon btn-sm btn-ghost";
+        dismiss.className = "btn btn-icon btn-sm";
         dismiss.type = "button";
         dismiss.setAttribute("aria-label", "Dismiss");
         dismiss.innerHTML = window.Icons.x;

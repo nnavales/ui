@@ -347,7 +347,7 @@
                             type: "bar",
                             stack: "total",
                             silent: true,
-                            itemStyle: { color: t.surface2 + "00" },
+                            itemStyle: { color: t.surface + "00" },
                             emphasis: { disabled: true },
                             data: placeholder,
                         },

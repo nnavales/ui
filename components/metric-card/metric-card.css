@@ -1,36 +1,35 @@
-
-
-
-
 .metric-card {
-    --metric-card-accent: var(--info);
+    --metric-card-accent: var(--accent);
     --metric-card-title-size: var(--text-xs);
     --metric-card-icon-size: calc(var(--metric-card-title-size) + 4px);
     --metric-card-value-size: 25px;
     --metric-card-meta-size: var(--text-xs);
     --metric-card-gap: var(--spacing-2);
     --metric-card-padding: var(--spacing-4);
-    --metric-card-min-width: min(220px, 100%);
+    --metric-card-min-width: min(260px, 100%);
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: var(--metric-card-gap);
-    min-inline-size: var(--metric-card-min-width);
+    inline-size: var(--metric-card-min-width);
+    max-inline-size: 100%;
     padding: var(--metric-card-padding);
     padding-block-start: var(--spacing-2-5);
     color: var(--foreground);
+    background: var(--surface);
+    border-radius: var(--radius);
 }
 
-.metric-card[data-accent="cyan"] { --metric-card-accent: var(--info); }
+/* Accent variants map to the semantic accents only; cyan/blue were aliases of
+   the default --accent and are intentionally gone. */
 .metric-card[data-accent="green"] { --metric-card-accent: var(--success); }
 .metric-card[data-accent="red"] { --metric-card-accent: var(--destructive); }
 .metric-card[data-accent="yellow"] { --metric-card-accent: var(--warning); }
-.metric-card[data-accent="blue"] { --metric-card-accent: var(--info); }
 
 .metric-card[data-clickable] { cursor: pointer; }
-.metric-card[data-clickable]:hover { border-color: var(--metric-card-accent); }
-
+/* --hover is the only interaction background. */
+.metric-card[data-clickable]:hover { background: var(--hover); }
 
 .metric-card[data-accent-bar] {
     border-inline-start: 3px solid var(--metric-card-accent);
@@ -84,16 +83,8 @@
 }
 
 .metric-card-actions .btn { opacity: 0.6; }
-
 .metric-card-actions .btn:hover,
-.metric-card-actions .btn:focus-visible,
-.metric-card-actions .tooltip:focus-within .btn { opacity: 1; }
-
-.metric-card-actions .btn:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
+.metric-card-actions .tooltip:focus-within .btn{ opacity: 1; }
 
 .metric-card-value {
     font-size: var(--metric-card-value-size);

@@ -31,7 +31,6 @@
     --success: var(--accent-green);
     --warning: var(--accent-yellow);
     --info: var(--accent-blue);
-    --focus-ring: var(--accent-blue);
 
     /* Syntax highlighting — dark theme */
     --code-comment: var(--muted-foreground);
@@ -47,25 +46,22 @@
     --code-attribute: var(--muted-foreground);
     --code-entity: var(--accent-lilac);
 
-    /* Surfaces and text: surface < bg < surface-2 */
-    --bg: #212527;
+    /* Surfaces and text: two alternating tones, surface above bg */
+    --bg: #1c1f21;
     --foreground: #d3d9da;
-    --surface: #191d1f;
-    --surface-2: #2a2f32;
+    --surface: #212527;
     --muted-foreground: #909c9e;
 
     /* Borders and form controls */
     --border: #373b3d;
-    --hover: #363b3e;
+    --hover: #2a2f32;
 
     /* Semantic surfaces */
     --primary: var(--foreground);
-    --secondary: var(--surface-2);
 
     /* Overlays and selection */
-    --overlay: rgb(0 0 0 / 0.6);
+    --overlay: rgb(0 0 0 / 0.35);
     --selection: #394b5b;
     --selection-foreground: var(--foreground);
 
-    /* Backwards-compatible aliases for pre-semantic component styles. */
 }

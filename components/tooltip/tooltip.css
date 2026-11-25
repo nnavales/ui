@@ -17,13 +17,22 @@
     font-size: var(--text-xs);
     font-weight: var(--font-normal);
     line-height: var(--leading-normal);
-    color: var(--bg);
-    background: var(--foreground);
+    color: var(--foreground);
+    background: var(--surface);
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
     white-space: normal;
     text-wrap: balance;
     pointer-events: none;
+}
+
+/* A tooltip raised from a surface parent takes the opposite tone. */
+:is(.card, .dialog, .sheet, .popover-content, .dropdown-menu-content,
+    .context-menu-content, .select-content, .combobox-content, .command,
+    .menubar, .menubar-content, .navigation-menu-content, .hover-card-content,
+    .chart-card, .metric-card, .tabs-list, .alert, .empty, .resizable-group)
+.tooltip-content {
+    background: var(--bg);
 }
 
 .tooltip[data-open] > .tooltip-content {

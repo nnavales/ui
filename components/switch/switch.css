@@ -19,10 +19,6 @@
     transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.switch-secondary {
-    background: var(--surface-2);
-}
-
 .switch-lg {
     --switch-width: 36px;
     --switch-height: 20px;
@@ -50,6 +46,10 @@
         background-color var(--duration-fast) var(--ease-out);
 }
 
+.switch:not(:checked):not(:disabled):not([data-invalid]):not([aria-invalid="true"]):hover {
+    background: var(--hover);
+}
+
 .switch:checked {
     background: var(--foreground);
 }
@@ -59,22 +59,14 @@
     transform: translateX(calc(var(--switch-width) - var(--switch-knob) - 2 * var(--switch-gap)));
 }
 
-.switch:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
 .switch:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
+.switch[data-invalid],
 .switch[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--surface));
-}
-
-.switch-secondary[aria-invalid="true"] {
-    background: color-mix(in srgb, var(--destructive) 20%, var(--surface-2));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,4 +74,13 @@
     .switch::after {
         transition: none;
     }
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.switch-secondary {
+    background: var(--bg);
+}
+
+.switch-secondary[data-invalid] {
+    background: color-mix(in srgb, var(--destructive) 20%, var(--bg));
 }

@@ -14,8 +14,6 @@
     --page-padding-block: 0px;
 
     /* Shared dimensions used by focus outlines and borders */
-    --focus-ring-width: 2px;
-    --focus-ring-offset: 2px;
     --border-width: 1px;
 
     /* Common layout gaps */

@@ -19,16 +19,15 @@
     user-select: none;
 }
 
-.badge-secondary {
-    background: var(--surface-2);
-    color: var(--foreground);
-}
-
 .badge-lg {
     height: var(--control-height);
     padding: 0 var(--spacing-3);
     gap: var(--spacing-2);
     font-size: var(--text-sm);
+}
+
+a.badge:not(.badge-destructive):not(.badge-custom):hover {
+    background: var(--hover);
 }
 
 .badge-destructive {
@@ -58,4 +57,10 @@
 
 .badge-rounded {
     border-radius: var(--radius-full);
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.badge-secondary {
+    background: var(--bg);
+    color: var(--foreground);
 }

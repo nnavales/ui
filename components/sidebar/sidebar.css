@@ -80,18 +80,13 @@
 
 .sidebar-link:hover {
     color: var(--foreground);
-    background: var(--surface-2);
+    background: var(--surface);
 }
 
-.sidebar-link:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
-.sidebar-link[aria-current="page"] {
+.sidebar-link[data-active] {
     font-weight: var(--font-semibold);
     color: var(--foreground);
-    background: var(--surface-2);
+    background: var(--surface);
     box-shadow: inset 0 0 0 var(--border-width) var(--border);
 }
 

@@ -32,8 +32,21 @@
 
             const code = block.querySelector("code[class*='language-']");
             if (code) window.Prism.highlightElement(code);
-
             const content = block.querySelector(".code-block-content");
+            block.querySelectorAll(".line-highlight[data-line]").forEach((band) => {
+                const target = band.closest(".code-block-content") || content;
+                if (!target) return;
+                const style = getComputedStyle(target);
+                const lineHeight = parseFloat(style.lineHeight) || 21;
+                const paddingTop = parseFloat(style.paddingTop) || 0;
+                const [from, rawTo] = String(band.dataset.line).split("-").map(Number);
+                const to = Number.isFinite(rawTo) ? rawTo : from;
+                if (!Number.isFinite(from)) return;
+                band.style.insetBlockStart = `${paddingTop + Math.max(0, from - 1) * lineHeight}px`;
+                band.style.blockSize = `${Math.max(1, to - from + 1) * lineHeight}px`;
+            });
+
+
             const collapsedHeight = Number(block.dataset.collapsedHeight);
             if (content && collapsedHeight > 0) {
                 if (!content.id) content.id = `code-block-content-${++uid}`;

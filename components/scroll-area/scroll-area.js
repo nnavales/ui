@@ -124,7 +124,28 @@
             };
             update();
         });
+        initSimpleBars(root);
     }
+
+    // Containers that only scroll (no JS reading scrollTop) use SimpleBar as
+    // the library-wide default. Containers with their own scroll logic are
+    // included too, via the scroll-element helper in their scripts.
+    // Fixed/absolute overlay panels are intentionally excluded: SimpleBar's
+    // wrapper (height: 100%) collapses their auto-sized content. They use the
+    // shared native scrollbar styling instead.
+    const SIMPLEBAR_SELECTORS = [
+        ".dialog", ".sheet", ".sidebar-nav", ".code-block-content",
+        ".table", ".attachment-group", ".resizable-panel",
+        ".resizable-group .resizable-group",
+    ].join(",");
+
+    const initSimpleBars = (root) => {
+        if (!window.SimpleBar) return;
+        findAll(root, SIMPLEBAR_SELECTORS).forEach((el) => {
+            if (el.dataset.simplebar || el.classList.contains("scroll-area")) return;
+            new window.SimpleBar(el, { autoHide: false, forceVisible: "y" });
+        });
+    };
 
     window.ScrollArea = { init };
 

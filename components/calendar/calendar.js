@@ -85,9 +85,10 @@
             settings
         );
 
+        const secondary = container.classList.contains("calendar-basic-secondary");
+
         const min = date.parseKey(options.min);
         const max = date.parseKey(options.max);
-        const secondary = container.classList.contains("calendar-basic-secondary");
 
         const element = document.createElement("div");
         element.className = "calendar";
@@ -247,7 +248,7 @@
                     'type="button"',
                     `aria-label="${escapeHtml(label)}"`,
                     isSelected ? 'aria-pressed="true"' : "",
-                    dayKey === currentKey ? 'aria-current="date"' : "",
+                    dayKey === currentKey ? 'aria-current="date" data-current' : "",
                     outside ? "data-outside" : "",
                     isStart ? "data-range-start" : "",
                     isEnd ? "data-range-end" : "",

@@ -6,16 +6,19 @@
     user-select: none;
 }
 
+/* The host supplies the tone; the inner calendar stays transparent so nested
+   panels (date-picker, dialogs) keep one continuous surface. */
+.calendar-basic .calendar.calendar {
+    background: transparent;
+}
+
 .calendar-basic {
+    inline-size: min(280px, 100%);
     max-inline-size: 100%;
     box-sizing: border-box;
     padding: var(--spacing-3);
     background: var(--surface);
     border-radius: var(--radius);
-}
-
-.calendar-basic-secondary {
-    background: var(--surface-2);
 }
 
 .calendar-header {
@@ -65,11 +68,6 @@
 .calendar-nav-button:hover {
     color: var(--foreground);
     background: var(--hover);
-}
-
-.calendar-nav-button:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
 }
 
 .calendar-nav-button svg {
@@ -134,11 +132,6 @@
     background: var(--hover);
 }
 
-.calendar-day:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
 .calendar-day:disabled {
     opacity: 0.35;
     cursor: not-allowed;
@@ -149,7 +142,7 @@
     opacity: 0.55;
 }
 
-.calendar-day[aria-current="date"]::after {
+.calendar-day[data-current]::after {
     content: "";
     position: absolute;
     inset-block-end: 3px;
@@ -190,4 +183,9 @@
     .calendar-nav-button {
         transition: none;
     }
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.calendar-basic-secondary {
+    background: var(--bg);
 }

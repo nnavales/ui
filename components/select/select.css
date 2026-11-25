@@ -29,18 +29,21 @@
     height: var(--control-height-lg);
 }
 
-.select-trigger::after {
-    content: "";
-    flex-shrink: 0;
-    width: 10px;
-    height: 10px;
-    background: var(--muted-foreground);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+.select-chevron {
+    display: flex;
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--muted-foreground);
+    transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.select-trigger-secondary {
-    background: var(--surface-2);
+.select-chevron svg {
+    inline-size: 14px;
+    block-size: 14px;
+}
+
+.select[data-open] .select-chevron {
+    transform: rotate(180deg);
 }
 
 .select-value {
@@ -59,25 +62,23 @@
     cursor: not-allowed;
 }
 
+.select-trigger[data-invalid],
 .select-trigger[aria-invalid="true"] {
     color: var(--destructive);
     background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
 }
 
-.select-trigger-secondary[aria-invalid="true"] {
-    background: color-mix(in srgb, var(--destructive) 10%, var(--surface-2));
-}
-
-.select-trigger[aria-invalid="true"]::after {
-    background: var(--destructive);
-}
-
-.select-trigger[aria-invalid="true"] .select-value,
-.select-trigger[aria-invalid="true"] .select-value[data-placeholder] {
+.select-trigger[data-invalid] .select-chevron,
+.select-trigger[aria-invalid="true"] .select-chevron {
     color: var(--destructive);
 }
 
-
+.select-trigger[data-invalid] .select-value,
+.select-trigger[aria-invalid="true"] .select-value,
+.select-trigger[data-invalid] .select-value[data-placeholder],
+.select-trigger[aria-invalid="true"] .select-value[data-placeholder] {
+    color: var(--destructive);
+}
 
 .select-content {
     display: none;
@@ -102,12 +103,7 @@
     display: block;
 }
 
-.select:has(.select-trigger-secondary) .select-content,
-.select:has(.select-trigger-secondary) .select-search,
-.select:has(.select-trigger-secondary) .select-hint {
-    background: var(--surface-2);
-}
-
+/* Nested regions inside the surface panel take the opposite tone. */
 .select-search {
     position: sticky;
     inset-block-start: 0;
@@ -117,11 +113,7 @@
 }
 
 .select-search .input {
-    background: var(--surface-2);
-}
-
-.select:has(.select-trigger-secondary) .select-search .input {
-    background: var(--border);
+    background: var(--hover);
 }
 
 .select-search:has(.select-search-icon) .input {
@@ -137,10 +129,6 @@
 
 .select-trigger:has(svg) {
     justify-content: flex-start;
-}
-
-.select-trigger:has(svg)::after {
-    margin-inline-start: auto;
 }
 
 .select-search-icon {
@@ -176,10 +164,17 @@
 }
 
 .select-label {
-    padding: var(--spacing-1) var(--spacing-2);
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 var(--spacing-2);
     font-size: var(--text-xs);
     font-weight: var(--font-semibold);
     color: var(--muted-foreground);
+}
+
+.select-group:has(.select-label) .select-item {
+    padding-inline-start: var(--spacing-4);
 }
 
 .select-item {
@@ -201,20 +196,22 @@
     display: none;
 }
 
-.select-item::after {
-    content: "";
+.select-check {
     position: absolute;
+    inset-block-start: 50%;
     inset-inline-end: var(--spacing-2);
-    width: 16px;
-    height: 16px;
-    background: var(--foreground);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
-    opacity: 0;
+    display: none;
+    transform: translateY(-50%);
+    color: var(--foreground);
 }
 
-.select-item[data-selected]::after {
-    opacity: 1;
+.select-check svg {
+    inline-size: 14px;
+    block-size: 14px;
+}
+
+.select-item[data-selected] .select-check {
+    display: flex;
 }
 
 .select-item:hover,
@@ -231,17 +228,23 @@
     background: var(--surface);
 }
 
-.select-hint::after {
-    content: "";
-    width: 16px;
-    height: 16px;
-    background: var(--foreground);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+.select-hint svg {
+    inline-size: 16px;
+    block-size: 16px;
 }
 
-.select-hint[data-direction="up"]::after {
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.select-trigger-secondary {
+    background: var(--bg);
+}
+
+.select-trigger-secondary[data-invalid] {
+    background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
+}
+
+.select:has(.select-trigger-secondary) .select-content,
+.select:has(.select-trigger-secondary) .select-search,
+.select:has(.select-trigger-secondary) .select-hint {
+    background: var(--bg);
 }
 

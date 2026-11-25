@@ -26,11 +26,10 @@
     --chart-7: #1d7a35;
     --chart-8: #0f6f6a;
     --chart-9: #1c6b85;
-    /* Surfaces and text: surface < bg < surface-2 */
+    /* Surfaces and text: two alternating tones, surface above bg */
     --bg: #eef1f2;
     --foreground: #1e2224;
     --surface: #dde3e5;
-    --surface-2: #ffffff;
     --muted-foreground: #566266;
 
     /* Borders and form controls */
@@ -39,10 +38,9 @@
 
     /* Semantic surfaces */
     --primary: var(--foreground);
-    --secondary: var(--surface-2);
 
     /* Overlays and selection */
-    --overlay: rgb(20 24 26 / 0.45);
+    --overlay: rgb(20 24 26 / 0.25);
     --selection: #d2dadd;
     --selection-foreground: var(--foreground);
 
@@ -52,7 +50,6 @@
     --success: var(--accent-green);
     --warning: var(--accent-yellow);
     --info: var(--accent-blue);
-    --focus-ring: var(--accent-blue);
 
     /* Syntax highlighting for light surfaces */
     --code-comment: var(--muted-foreground);

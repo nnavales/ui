@@ -17,10 +17,6 @@
     cursor: pointer;
 }
 
-.radio-secondary {
-    background: var(--surface-2);
-}
-
 .radio-lg {
     --radio-size: 20px;
 }
@@ -33,13 +29,12 @@
 }
 
 .radio::after {
-    --dot-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 0 0 16a8 8 0 0 0 0-16z M8 4.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7z'/%3E%3C/svg%3E");
     content: "";
     width: calc(var(--radio-size) - 2px);
     height: calc(var(--radio-size) - 2px);
     background: var(--foreground);
-    -webkit-mask: var(--dot-mask) center / 100% 100% no-repeat;
-    mask: var(--dot-mask) center / 100% 100% no-repeat;
+    -webkit-mask: var(--icon-radio-dot) center / 100% 100% no-repeat;
+    mask: var(--icon-radio-dot) center / 100% 100% no-repeat;
     opacity: 0;
     transition: opacity var(--duration-fast) var(--ease-out);
 }
@@ -48,24 +43,21 @@
     opacity: 1;
 }
 
-.radio:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
-}
-
 .radio:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
+.radio:not(:disabled):not([data-invalid]):not([aria-invalid="true"]):hover {
+    background: var(--hover);
+}
+
+.radio[data-invalid],
 .radio[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--surface));
 }
 
-.radio-secondary[aria-invalid="true"] {
-    background: color-mix(in srgb, var(--destructive) 20%, var(--surface-2));
-}
-
+.radio[data-invalid]::after,
 .radio[aria-invalid="true"]::after {
     background: var(--destructive);
 }
@@ -74,4 +66,13 @@
     .radio::after {
         transition: none;
     }
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.radio-secondary {
+    background: var(--bg);
+}
+
+.radio-secondary[data-invalid] {
+    background: color-mix(in srgb, var(--destructive) 20%, var(--bg));
 }

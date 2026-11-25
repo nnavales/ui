@@ -29,7 +29,7 @@
                     value: item.value,
                     itemStyle: {
                         color: palette[i % palette.length],
-                        borderColor: t.surface2,
+                        borderColor: t.surface,
                         borderWidth: 2,
                     },
                 }));
@@ -317,13 +317,13 @@
                         data: matrix,
                         label: {
                             show: true,
-                            color: t.surface2,
+                            color: t.surface,
                             fontFamily: t.fontFamily,
                             fontSize: 10,
                             fontWeight: "bold",
                             formatter: (p) => p.value[2] == null ? "" : String(p.value[2]),
                         },
-                        itemStyle: { borderColor: t.surface2, borderWidth: 2, borderRadius: 2 },
+                        itemStyle: { borderColor: t.surface, borderWidth: 2, borderRadius: 2 },
                         emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                     }],
                 });
@@ -372,10 +372,11 @@
                         type: "candlestick",
                         data: ohlc,
                         itemStyle: {
-                            color: t.chart3,
-                            color0: t.chart9,
-                            borderColor: t.chart3,
-                            borderColor0: t.chart9,
+                            /* Gain/loss is semantic, not a categorical slot. */
+                            color: t.success,
+                            color0: t.destructive,
+                            borderColor: t.success,
+                            borderColor0: t.destructive,
                         },
                     }],
                 });

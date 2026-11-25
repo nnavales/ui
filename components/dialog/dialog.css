@@ -56,11 +56,32 @@
     border-block-start: 1px solid var(--border);
 }
 
-
-
 .dialog-centered .dialog-header {
     align-items: center;
     text-align: center;
+}
+
+.dialog-centered .dialog-content {
+    text-align: center;
+}
+
+/* Horizontal header: the icon sits on the same line as the title and
+   description, to their inline start. */
+.dialog:not(.dialog-centered) .dialog-header:has(.dialog-icon) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--spacing-3);
+}
+
+.dialog:not(.dialog-centered) .dialog-header:has(.dialog-icon) .dialog-icon {
+    grid-row: 1 / span 2;
+    margin-block-end: 0;
+}
+
+.dialog:not(.dialog-centered) .dialog-header:has(.dialog-icon) .dialog-title,
+.dialog:not(.dialog-centered) .dialog-header:has(.dialog-icon) .dialog-description {
+    grid-column: 2;
 }
 
 .dialog-icon {
@@ -70,7 +91,7 @@
     height: 40px;
     margin-block-end: var(--spacing-3);
     border-radius: var(--radius);
-    background: var(--surface-2);
+    background: var(--bg);
     color: var(--foreground);
 }
 
@@ -84,8 +105,7 @@
 }
 
 .dialog-destructive .dialog-icon {
-    background: color-mix(in srgb, var(--destructive) 15%, var(--surface));
+    background: color-mix(in srgb, var(--destructive) 15%, var(--bg));
     color: var(--destructive);
 }
-
 

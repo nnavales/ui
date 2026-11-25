@@ -10,14 +10,6 @@
     border-radius: var(--radius);
 }
 
-.attachment-secondary {
-    background: var(--surface-2);
-}
-
-.attachment-secondary .attachment-media {
-    background: var(--bg);
-}
-
 .attachment-vertical {
     flex-direction: column;
     align-items: flex-start;
@@ -31,7 +23,8 @@
     width: 32px;
     height: 32px;
     color: var(--muted-foreground);
-    background: var(--surface-2);
+    /* The row is a surface, so its media tile takes the bg tone. */
+    background: var(--bg);
     border-radius: var(--radius);
 }
 
@@ -89,11 +82,6 @@
     text-decoration: none;
 }
 
-.attachment-trigger:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: -2px;
-}
-
 .attachment-group {
     display: flex;
     gap: var(--spacing-2);
@@ -111,7 +99,9 @@
     scroll-snap-align: start;
 }
 
-
+.attachment:has(.attachment-trigger):not([data-state="error"]):hover {
+    background: var(--hover);
+}
 
 .attachment[data-state="error"] {
     background: color-mix(in srgb, var(--destructive) 10%, transparent);
@@ -120,6 +110,10 @@
 .attachment[data-state="error"] .attachment-description,
 .attachment[data-state="error"] .attachment-media {
     color: var(--destructive);
+}
+
+.attachment[data-state="done"] .attachment-media {
+    color: var(--success);
 }
 
 /* Ambient loop: longer than the --duration-* scale, so kept as a literal. */
@@ -136,8 +130,6 @@
         opacity: 0.5;
     }
 }
-
-
 
 .attachment-xs {
     gap: var(--spacing-2);
@@ -156,4 +148,13 @@
    .attachment[data-state="uploading"] .attachment-title {
         animation: none;
     }
+}
+
+/* Restored secondary variants: bg tone, alternating with surface parents. */
+.attachment-secondary {
+    background: var(--bg);
+}
+
+.attachment-secondary .attachment-media {
+    background: var(--bg);
 }

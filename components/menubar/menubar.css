@@ -37,12 +37,7 @@
 
 .menubar-menu[data-open] .menubar-trigger {
     color: var(--foreground);
-    background: var(--surface-2);
-}
-
-.menubar-trigger:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
+    background: var(--bg);
 }
 
 .menubar-content {
@@ -54,20 +49,32 @@
     max-block-size: calc(100dvh - var(--spacing-4));
     overflow-y: auto;
     padding: var(--spacing-1);
-    background: var(--surface-2);
+    /* The bar is a surface, so its flyout drops to the opposite tone. */
+    background: var(--bg);
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
 }
 
 .menubar-menu[data-open] > .menubar-content {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
 }
+
+
 
 .menubar-group {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-1);
 }
+
+.menubar-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+}
+
 
 .menubar-label {
     padding: var(--spacing-1) var(--spacing-2);
@@ -77,7 +84,6 @@
 }
 
 .menubar-separator {
-    margin-block: var(--spacing-1);
     border-block-start: 1px solid var(--border);
 }
 
@@ -88,6 +94,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
+    inline-size: 100%;
     min-height: 28px;
     padding: 0 var(--spacing-2);
     border-radius: var(--radius);
@@ -110,14 +117,6 @@
 .menubar-radio-item:hover,
 .menubar-radio-item[data-highlighted] {
     background: var(--hover);
-}
-
-.menubar-item:focus-visible,
-.menubar-sub-trigger:focus-visible,
-.menubar-checkbox-item:focus-visible,
-.menubar-radio-item:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring);
-    outline-offset: var(--focus-ring-offset);
 }
 
 .menubar-item[data-disabled],
@@ -183,7 +182,8 @@
     z-index: var(--z-popover);
     min-width: min(180px, calc(100vw - var(--spacing-8)));
     padding: var(--spacing-1);
-    background: var(--surface-2);
+    /* Nested one level deeper than the flyout, so back to the raised tone. */
+    background: var(--surface);
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
     max-block-size: calc(100dvh - var(--spacing-4));
@@ -191,5 +191,7 @@
 }
 
 .menubar-sub[data-open] > .menubar-sub-content {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
 }
