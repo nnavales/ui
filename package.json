@@ -8,9 +8,9 @@
   "style": "./dist/ui-library.css",
   "exports": {
     ".": {
+      "style": "./dist/ui-library.css",
       "import": "./src/index.js",
-      "default": "./src/index.js",
-      "style": "./dist/ui-library.css"
+      "default": "./src/index.js"
     },
     "./styles.css": "./dist/ui-library.css",
     "./package.json": "./package.json",
