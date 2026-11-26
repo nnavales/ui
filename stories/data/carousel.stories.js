@@ -1,3 +1,4 @@
+import { Carousel, Icons } from "ui-library";
 export default {
   title: "Data/Carousel",
 };
@@ -54,7 +55,7 @@ function createCarousel({ label, showDots, controlsClass }) {
   prev.type = "button";
   prev.dataset.carouselPrev = "";
   prev.setAttribute("aria-label", "Previous slide");
-  prev.innerHTML = window.Icons.create("chevronLeft").outerHTML;
+  prev.innerHTML = Icons.create("chevronLeft").outerHTML;
 
   if (showDots) {
     const dots = document.createElement("div");
@@ -70,7 +71,7 @@ function createCarousel({ label, showDots, controlsClass }) {
   next.type = "button";
   next.dataset.carouselNext = "";
   next.setAttribute("aria-label", "Next slide");
-  next.innerHTML = window.Icons.create("chevronRight").outerHTML;
+  next.innerHTML = Icons.create("chevronRight").outerHTML;
   controls.appendChild(next);
 
   carousel.appendChild(controls);
@@ -80,7 +81,7 @@ function createCarousel({ label, showDots, controlsClass }) {
 function renderCarousel(options) {
   const root = document.createElement("div");
   root.appendChild(createCarousel(options));
-  window.Carousel.init(root);
+  Carousel.init(root);
   return root;
 }
 

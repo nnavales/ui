@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 // Foundations/Sheet — CSS-only fixed panels. The transform on .frame makes
 // fixed descendants position against the compact preview instead of the viewport.
 
@@ -8,7 +9,7 @@ const view = (html, style = "") => {
   return root;
 };
 
-const icon = (name) => window.Icons.create(name).outerHTML;
+const icon = (name) => Icons.create(name).outerHTML;
 
 const frame = (markup, height = 220) =>
   `<div style="position:relative;transform:translateZ(0);width:100%;height:${height}px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)">${markup}</div>`;

@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 export default {
   title: "Data/Icons",
 };
@@ -22,7 +23,7 @@ export const GlyphGrid = {
         "display:flex;align-items:center;gap:10px;padding:10px 12px;" +
         "border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)";
 
-      const icon = window.Icons.create(name);
+      const icon = Icons.create(name);
       const svg = icon.querySelector("svg");
       if (svg) {
         svg.style.width = "18px";
@@ -48,7 +49,7 @@ export const GlyphGrid = {
       '<span data-icon="infoCircle"></span>' +
       '<span data-icon="alertTriangle"></span>' +
       '<span data-icon="search"></span>';
-    window.Icons.hydrate(hydrated);
+    Icons.hydrate(hydrated);
     root.appendChild(hydrated);
 
     return root;

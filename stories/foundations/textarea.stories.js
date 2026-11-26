@@ -1,3 +1,4 @@
+import { Textarea } from "ui-library";
 // Foundations/Textarea — JS-backed resize grip. Textarea.init(root) wires the
 // grip; beforeEach returns a cleanup that calls Textarea.destroy(host).
 
@@ -8,7 +9,7 @@ const view = (html, style = "") => {
   if (style) root.setAttribute("style", style);
   root.innerHTML = html.trim();
   host = root;
-  window.Textarea.init(root);
+  Textarea.init(root);
   return root;
 };
 
@@ -23,7 +24,7 @@ export default {
   title: "Foundations/Textarea",
   parameters: { layout: "centered" },
   beforeEach: () => () => {
-    if (host) window.Textarea.destroy(host);
+    if (host) Textarea.destroy(host);
     host = null;
   },
 };

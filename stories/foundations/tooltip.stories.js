@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 // Foundations/Tooltip — CSS-only. Open state is authored with data-open;
 // tooltip-content is position:fixed by default, so static previews pin it
 // absolutely under the trigger with an inline style.
@@ -27,7 +28,7 @@ export const Open = { render: () => view(tooltip({ open: true }), "padding:48px"
 export const OnIcon = {
   render: () =>
     view(
-      `<span class="tooltip" data-open><button class="btn btn-icon btn-ghost" aria-label="Information">${window.Icons.create("infoCircle").outerHTML}</button>` +
+      `<span class="tooltip" data-open><button class="btn btn-icon btn-ghost" aria-label="Information">${Icons.create("infoCircle").outerHTML}</button>` +
         `<span class="tooltip-content" style="position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:0">More information</span></span>`,
       "padding:48px",
     ),
@@ -44,7 +45,7 @@ export const Gallery = {
         cell("Closed", tooltip()),
         cell("Open (data-open)", tooltip({ open: true })),
         cell("Long text", tooltip({ open: true, text: "A longer tooltip that wraps across several lines and stays within the max width." })),
-        cell("On icon", `<span class="tooltip" data-open><button class="btn btn-icon btn-ghost" aria-label="Info">${window.Icons.create("infoCircle").outerHTML}</button><span class="tooltip-content" style="position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:0">Icon tooltip</span></span>`),
+        cell("On icon", `<span class="tooltip" data-open><button class="btn btn-icon btn-ghost" aria-label="Info">${Icons.create("infoCircle").outerHTML}</button><span class="tooltip-content" style="position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:0">Icon tooltip</span></span>`),
       ].join(""),
       "display:flex;flex-wrap:wrap;gap:16px;padding:16px",
     ),

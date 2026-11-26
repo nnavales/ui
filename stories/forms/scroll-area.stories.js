@@ -1,3 +1,4 @@
+import { ScrollArea } from "ui-library";
 const paragraphs = Array.from(
   { length: 12 },
   (_, index) =>
@@ -32,7 +33,7 @@ const scrollArea = ({ horizontal = false, labeled = false } = {}) => {
 
 const renderScrollArea = (options) => () => {
   const root = scrollArea(options);
-  window.ScrollArea.init(root);
+  ScrollArea.init(root);
   return root;
 };
 
@@ -57,7 +58,7 @@ export const Labeled = {
       <p class="field-description">The viewport announces itself as “Release notes”.</p>
       <div data-specimen></div>`;
     root.querySelector("[data-specimen]").append(scrollArea({ labeled: true }));
-    window.ScrollArea.init(root);
+    ScrollArea.init(root);
     return root;
   },
 };
@@ -77,7 +78,7 @@ export const Gallery = {
     root.querySelectorAll("[data-specimen]").forEach((host, index) => {
       host.append(scrollArea(variants[index][1]));
     });
-    window.ScrollArea.init(root);
+    ScrollArea.init(root);
     return root;
   },
 };

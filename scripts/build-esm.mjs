@@ -34,7 +34,7 @@ mkdirSync(OUT, { recursive: true });
 
 const compile = spawnSync(
   process.execPath,
-  [resolve(ROOT, "node_modules/typescript/bin/tsc"), "--noEmit", "false", "--outDir", OUT, "--rootDir", SRC],
+  [resolve(ROOT, "node_modules/typescript/bin/tsc"), "--noEmit", "false", "--declaration", "--outDir", OUT, "--rootDir", SRC],
   { cwd: ROOT, encoding: "utf8" },
 );
 if (compile.status !== 0) fail((compile.stdout + compile.stderr).trim());
@@ -54,12 +54,16 @@ for (const file of walk(SRC)) {
 
 const entry = resolve(OUT, "index.js");
 if (!existsSync(entry)) fail("no ESM entry generated");
+// Compiled ES modules live one directory below src/, so vendor specifiers
+// need one extra ../ after tsc emits them.
+for (const file of walk(OUT).filter((f) => f.endsWith(".js"))) {
+  const text = readFileSync(file, "utf8");
+  const rewritten = text
+    .replaceAll('from "../vendor/', 'from "../../vendor/')
+    .replaceAll('import "../vendor/', 'import "../../vendor/');
+  if (rewritten !== text) writeFileSync(file, rewritten, "utf8");
+}
 let entryText = readFileSync(entry, "utf8");
-const rewrittenEntry = entryText
-  .replaceAll('from "../vendor/', 'from "../../vendor/')
-  .replaceAll('import "../vendor/', 'import "../../vendor/');
-if (rewrittenEntry !== entryText) writeFileSync(entry, rewrittenEntry, "utf8");
-entryText = rewrittenEntry;
 if (entryText.includes('from "../vendor/') || entryText.includes('import "../vendor/')) {
   fail("vendor specifiers were not rewritten");
 }

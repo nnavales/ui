@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 // Foundations/Breadcrumb — CSS-only navigation trail.
 
 const view = (html, style = "") => {
@@ -7,7 +8,7 @@ const view = (html, style = "") => {
   return root;
 };
 
-const icon = (name) => window.Icons.create(name).outerHTML;
+const icon = (name) => Icons.create(name).outerHTML;
 
 const crumb = (label, { current = false, glyph = "", href = "#" } = {}) => {
   const body = glyph ? `${icon(glyph)}<span>${label}</span>` : label;

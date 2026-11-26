@@ -1,3 +1,4 @@
+import { Tabs } from "ui-library";
 const labels = ["Overview", "Activity", "Settings"];
 
 const tabs = ({ variant = "", active = 0, disabled = -1 } = {}) => {
@@ -27,7 +28,7 @@ const tabs = ({ variant = "", active = 0, disabled = -1 } = {}) => {
 
 const renderTabs = (options) => () => {
   const root = tabs(options);
-  window.Tabs.init(root);
+  Tabs.init(root);
   return root;
 };
 
@@ -82,7 +83,7 @@ export const Gallery = {
     root.querySelectorAll("[data-specimen]").forEach((host, index) => {
       host.append(tabs(variants[index][1]));
     });
-    window.Tabs.init(root);
+    Tabs.init(root);
     return root;
   },
 };

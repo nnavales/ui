@@ -1,8 +1,5 @@
-"use strict";
-(() => {
-    "use strict";
-    const chartWindow = () => window;
-    const Chart = () => chartWindow().Chart;
+import { catalog } from "./catalog-registry.js";
+export function register(api) {
     function parseHex(value) {
         const text = String(value || "").trim();
         const full = /^#([0-9a-f]{6})$/i.exec(text);
@@ -41,7 +38,7 @@
             group: "advanced",
             dataKeys: ["points", "names"],
             render(el, data) {
-                const c = Chart(), t = c.tokens, ui = c.ui;
+                const c = api, t = c.tokens, ui = c.ui;
                 const d = data || {};
                 const pts = Array.isArray(d.points) ? d.points : [];
                 const names = Array.isArray(d.names) ? d.names : [];
@@ -96,7 +93,7 @@
             group: "advanced",
             dataKeys: ["points", "dimensions", "pairs"],
             render(el, data) {
-                const c = Chart(), t = c.tokens, ui = c.ui;
+                const c = api, t = c.tokens, ui = c.ui;
                 const d = data || {};
                 const points = Array.isArray(d.points) ? d.points : [];
                 const dimensions = Array.isArray(d.dimensions) ? d.dimensions : [];
@@ -136,7 +133,7 @@
             group: "advanced",
             dataKeys: ["dimensions", "matrix"],
             render(el, data) {
-                const c = Chart(), t = c.tokens, ui = c.ui;
+                const c = api, t = c.tokens, ui = c.ui;
                 const d = data || {};
                 const dimensions = Array.isArray(d.dimensions) ? d.dimensions : [];
                 const matrix = Array.isArray(d.matrix) ? d.matrix : [];
@@ -192,7 +189,7 @@
             group: "advanced",
             dataKeys: ["tree"],
             render(el, data) {
-                const c = Chart(), t = c.tokens, ui = c.ui;
+                const c = api, t = c.tokens, ui = c.ui;
                 const tree = Array.isArray(data.tree) ? data.tree : [];
                 const palette = ui.palette() || ui.charts(9);
                 const styled = tree.map((cat, i) => Object.assign({}, cat, {
@@ -229,7 +226,7 @@
             group: "advanced",
             dataKeys: ["nodes", "links"],
             render(el, data) {
-                const c = Chart(), t = c.tokens, ui = c.ui;
+                const c = api, t = c.tokens, ui = c.ui;
                 const d = data || {};
                 const names = Array.isArray(d.nodes) ? d.nodes : [];
                 const links = Array.isArray(d.links) ? d.links : [];
@@ -271,7 +268,7 @@
             group: "advanced",
             dataKeys: ["steps"],
             render(el, data) {
-                const c = Chart(), t = c.tokens, ui = c.ui;
+                const c = api, t = c.tokens, ui = c.ui;
                 const steps = Array.isArray(data.steps) ? data.steps : [];
                 const palette = ui.palette() || ui.charts(9);
                 const values = steps.map((s) => Number(s.value) || 0);
@@ -308,7 +305,7 @@
             group: "advanced",
             dataKeys: ["indicators", "series"],
             render(el, data) {
-                const c = Chart(), t = c.tokens, ui = c.ui;
+                const c = api, t = c.tokens, ui = c.ui;
                 const d = data || {};
                 const names = Array.isArray(d.indicators) ? d.indicators : [];
                 const series = Array.isArray(d.series) ? d.series : [];
@@ -355,7 +352,7 @@
             group: "advanced",
             dataKeys: ["value", "name"],
             render(el, data) {
-                const c = Chart(), t = c.tokens, ui = c.ui;
+                const c = api, t = c.tokens, ui = c.ui;
                 const d = data || {};
                 const value = d.value;
                 const name = d.name || "";
@@ -386,8 +383,7 @@
             },
         };
     }
-    chartWindow().ChartCatalog = chartWindow().ChartCatalog || {};
-    Object.assign(chartWindow().ChartCatalog, {
+    Object.assign(catalog, {
         regression: regression(),
         "scatter-matrix": scatterMatrix(),
         "correlation-matrix": correlationMatrix(),
@@ -397,4 +393,4 @@
         radar: radar(),
         gauge: gauge(),
     });
-})();
+}

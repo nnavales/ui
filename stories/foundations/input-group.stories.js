@@ -1,3 +1,4 @@
+import { Icons, Textarea } from "ui-library";
 // Foundations/InputGroup — CSS-only composition of a control and addons.
 // :has() on the group derives backgrounds and invalid/disabled tones.
 
@@ -5,6 +6,7 @@ const view = (html, style = "") => {
   const root = document.createElement("div");
   if (style) root.setAttribute("style", style);
   root.innerHTML = html.trim();
+  Textarea.init(root);
   return root;
 };
 
@@ -32,7 +34,7 @@ export default {
 };
 
 export const AddonStart = {
-  render: () => view(group({ start: window.Icons.create("search").outerHTML, placeholder: "Search" }), "width:360px"),
+  render: () => view(group({ start: Icons.create("search").outerHTML, placeholder: "Search" }), "width:360px"),
 };
 
 export const AddonEnd = {
@@ -44,7 +46,7 @@ export const TextAddon = {
 };
 
 export const Secondary = {
-  render: () => view(group({ inputCls: "input-secondary", start: window.Icons.create("search").outerHTML }), "width:360px"),
+  render: () => view(group({ inputCls: "input-secondary", start: Icons.create("search").outerHTML }), "width:360px"),
 };
 
 export const Invalid = {
@@ -53,7 +55,7 @@ export const Invalid = {
 };
 
 export const Disabled = {
-  render: () => view(group({ attrs: "disabled value=\"Locked\"", start: window.Icons.create("search").outerHTML }), "width:360px"),
+  render: () => view(group({ attrs: "disabled value=\"Locked\"", start: Icons.create("search").outerHTML }), "width:360px"),
 };
 
 export const WithTextarea = { render: () => view(textareaGroup(), "width:360px") };
@@ -62,12 +64,12 @@ export const Gallery = {
   render: () => {
     const variants = [
       { label: "Default", opts: {} },
-      { label: "Icon start", opts: { start: window.Icons.create("search").outerHTML, placeholder: "Search" } },
+      { label: "Icon start", opts: { start: Icons.create("search").outerHTML, placeholder: "Search" } },
       { label: "Button end", opts: { end: `<button class="btn btn-sm">Go</button>` } },
       { label: "Text addon", opts: { start: `<span class="input-group-text">https://</span>`, placeholder: "example.com" } },
-      { label: "Secondary", opts: { inputCls: "input-secondary", start: window.Icons.create("search").outerHTML } },
+      { label: "Secondary", opts: { inputCls: "input-secondary", start: Icons.create("search").outerHTML } },
       { label: "Invalid", opts: { attrs: 'data-invalid value="bad"' } },
-      { label: "Disabled", opts: { attrs: "disabled", start: window.Icons.create("search").outerHTML } },
+      { label: "Disabled", opts: { attrs: "disabled", start: Icons.create("search").outerHTML } },
     ];
     return view(
       `<div style="display:flex;flex-wrap:wrap;gap:16px">${variants

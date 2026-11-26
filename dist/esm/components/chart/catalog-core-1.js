@@ -1,7 +1,5 @@
-"use strict";
-(() => {
-    "use strict";
-    const win = window;
+import { catalog } from "./catalog-registry.js";
+export function register(api) {
     function fade(color, top, bottom) {
         return {
             type: "linear", x: 0, y: 0, x2: 0, y2: 1,
@@ -35,10 +33,10 @@
             group: "core",
             dataKeys: ["labels", "series"],
             render(el, data) {
-                const t = win.Chart.tokens;
-                const ui = win.Chart.ui;
+                const t = api.tokens;
+                const ui = api.ui;
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, win.Chart.ui.palette() || win.Chart.ui.charts(9));
+                const color = seriesColor(ui, s, 0, api.ui.palette() || api.ui.charts(9));
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
                     yAxis: ui.valueAxis(),
@@ -58,7 +56,7 @@
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     formatter: rowsTooltip(ui),
                 });
-                return win.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         area: {
@@ -68,10 +66,10 @@
             group: "core",
             dataKeys: ["labels", "series"],
             render(el, data) {
-                const t = win.Chart.tokens;
-                const ui = win.Chart.ui;
+                const t = api.tokens;
+                const ui = api.ui;
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, win.Chart.ui.palette() || win.Chart.ui.charts(9));
+                const color = seriesColor(ui, s, 0, api.ui.palette() || api.ui.charts(9));
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
                     yAxis: ui.valueAxis(),
@@ -90,7 +88,7 @@
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     formatter: rowsTooltip(ui),
                 });
-                return win.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         "area-stacked": {
@@ -100,9 +98,9 @@
             group: "core",
             dataKeys: ["labels", "series"],
             render(el, data) {
-                const t = win.Chart.tokens;
-                const ui = win.Chart.ui;
-                const colors = win.Chart.ui.palette() || win.Chart.ui.charts(9);
+                const t = api.tokens;
+                const ui = api.ui;
+                const colors = api.ui.palette() || api.ui.charts(9);
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
                     yAxis: ui.valueAxis(),
@@ -126,7 +124,7 @@
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     formatter: seriesTooltip(ui),
                 });
-                return win.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         bar: {
@@ -136,11 +134,11 @@
             group: "core",
             dataKeys: ["labels", "series"],
             render(el, data) {
-                const t = win.Chart.tokens;
-                const ui = win.Chart.ui;
+                const t = api.tokens;
+                const ui = api.ui;
                 const r = ui.radius();
                 const s = data.series[0] || { data: [] };
-                const color = seriesColor(ui, s, 0, win.Chart.ui.palette() || win.Chart.ui.charts(9));
+                const color = seriesColor(ui, s, 0, api.ui.palette() || api.ui.charts(9));
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
                     yAxis: ui.valueAxis(),
@@ -156,7 +154,7 @@
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     formatter: rowsTooltip(ui),
                 });
-                return win.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         "bar-grouped": {
@@ -166,10 +164,10 @@
             group: "core",
             dataKeys: ["labels", "series"],
             render(el, data) {
-                const t = win.Chart.tokens;
-                const ui = win.Chart.ui;
+                const t = api.tokens;
+                const ui = api.ui;
                 const r = ui.radius();
-                const colors = win.Chart.ui.palette() || win.Chart.ui.charts(9);
+                const colors = api.ui.palette() || api.ui.charts(9);
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
                     yAxis: ui.valueAxis(),
@@ -188,7 +186,7 @@
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     formatter: seriesTooltip(ui),
                 });
-                return win.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         "bar-stacked": {
@@ -198,10 +196,10 @@
             group: "core",
             dataKeys: ["labels", "series"],
             render(el, data) {
-                const t = win.Chart.tokens;
-                const ui = win.Chart.ui;
+                const t = api.tokens;
+                const ui = api.ui;
                 const r = ui.radius();
-                const colors = win.Chart.ui.palette() || win.Chart.ui.charts(9);
+                const colors = api.ui.palette() || api.ui.charts(9);
                 const option = Object.assign(ui.baseOption(), {
                     xAxis: ui.categoryAxis(data.labels),
                     yAxis: ui.valueAxis(),
@@ -222,7 +220,7 @@
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     formatter: seriesTooltip(ui),
                 });
-                return win.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         "bar-horizontal-stacked": {
@@ -232,10 +230,10 @@
             group: "core",
             dataKeys: ["labels", "series"],
             render(el, data) {
-                const t = win.Chart.tokens;
-                const ui = win.Chart.ui;
+                const t = api.tokens;
+                const ui = api.ui;
                 const r = ui.radius();
-                const colors = win.Chart.ui.palette() || win.Chart.ui.charts(9);
+                const colors = api.ui.palette() || api.ui.charts(9);
                 const last = data.series.length - 1;
                 const yCats = data.labels.slice().reverse();
                 const yAxis = ui.categoryAxis(yCats);
@@ -261,7 +259,7 @@
                 option.tooltip = Object.assign(ui.tooltipBase(), {
                     formatter: seriesTooltip(ui),
                 });
-                return win.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         waterfall: {
@@ -271,8 +269,8 @@
             group: "core",
             dataKeys: ["steps"],
             render(el, data) {
-                const t = win.Chart.tokens;
-                const ui = win.Chart.ui;
+                const t = api.tokens;
+                const ui = api.ui;
                 const r = ui.radius();
                 const steps = data.steps;
                 const placeholder = [];
@@ -337,10 +335,9 @@
                         return ui.tooltipRows(rows, steps[i].name);
                     },
                 });
-                return win.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
     };
-    win.ChartCatalog = win.ChartCatalog || {};
-    Object.assign(win.ChartCatalog, CATALOG);
-})();
+    Object.assign(catalog, CATALOG);
+}

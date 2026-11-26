@@ -1,3 +1,4 @@
+import { AmbientBackground } from "ui-library";
 export default {
   title: "Data/AmbientBackground",
 };
@@ -36,7 +37,7 @@ export const Default = {
       title: "Ambient background",
       body: "An animated shader layer and a canvas grid render into the host automatically.",
     }));
-    window.AmbientBackground.init(root);
+    AmbientBackground.init(root);
     return root;
   },
 };

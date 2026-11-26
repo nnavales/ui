@@ -12,9 +12,8 @@ const config = {
       ...config.resolve,
       alias: {
         ...config.resolve?.alias,
-        // This commit publishes only a Classic JS bundle. Alias that declared
-        // public specifier; CSS now resolves through exports to dist/.
-        "ui-library/bundle.js": new URL("../dist/ui-library.js", import.meta.url).pathname,
+        // Stories consume the modular TypeScript source directly.
+        "ui-library": new URL("../src/index.ts", import.meta.url).pathname,
       },
     },
   }),

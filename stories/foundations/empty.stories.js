@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 // Foundations/Empty — CSS-only empty state.
 
 const view = (html, style = "") => {
@@ -7,7 +8,7 @@ const view = (html, style = "") => {
   return root;
 };
 
-const icon = (name) => window.Icons.create(name).outerHTML;
+const icon = (name) => Icons.create(name).outerHTML;
 
 const empty = ({ glyph = "search", title = "No results", description = "Try adjusting your search or filters to find what you need.", action = false }) =>
   `<div class="empty">` +

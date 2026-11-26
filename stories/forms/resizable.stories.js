@@ -1,3 +1,4 @@
+import { Resizable } from "ui-library";
 const panel = (label, size, style = "") =>
   `<div class="resizable-panel" data-size="${size}" style="padding:16px;display:flex;align-items:center;justify-content:center;${style}">${label}</div>`;
 
@@ -13,7 +14,7 @@ const resizable = ({ vertical = false } = {}) => {
 
 const renderResizable = (options) => () => {
   const root = resizable(options);
-  window.Resizable.init(root);
+  Resizable.init(root);
   return root;
 };
 
@@ -43,7 +44,7 @@ export const Gallery = {
     root.querySelectorAll("[data-specimen]").forEach((host, index) => {
       host.append(resizable(variants[index][1]));
     });
-    window.Resizable.init(root);
+    Resizable.init(root);
     return root;
   },
 };

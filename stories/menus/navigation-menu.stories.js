@@ -1,3 +1,4 @@
+import { NavigationMenu } from "ui-library";
 const openFirstMenu = (root) => {
   root.querySelector(".navigation-menu-trigger")?.click();
 };
@@ -10,7 +11,7 @@ const story = (markup, interact = openFirstMenu) => ({
   render: () => {
     const root = document.createElement("div");
     root.innerHTML = markup;
-    window.NavigationMenu.init(root);
+    NavigationMenu.init(root);
     interact(root);
     return root;
   },

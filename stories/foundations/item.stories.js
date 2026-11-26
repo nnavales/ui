@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 // Foundations/Item — CSS-only list row with media, title, actions and meta.
 
 const view = (html, style = "") => {
@@ -7,7 +8,7 @@ const view = (html, style = "") => {
   return root;
 };
 
-const icon = (name, cls = "item-media-icon") => window.Icons.create(name, cls).outerHTML;
+const icon = (name, cls = "item-media-icon") => Icons.create(name, cls).outerHTML;
 
 const cell = (label, markup) =>
   `<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);width:360px">` +
@@ -27,7 +28,7 @@ const item = ({ link = false, media = "icon", actions = true, header = "", foote
   return `<${link ? "a class=\"item item-link\" href=\"#\"" : "div class=\"item\""}>` +
     mediaMarkup +
     `<div class="item-content"><p class="item-title">${title}</p><p class="item-description">${description}</p></div>` +
-    (actions ? `<div class="item-actions"><button class="btn btn-sm btn-icon" aria-label="More">${window.Icons.create("chevronRight").outerHTML}</button></div>` : "") +
+    (actions ? `<div class="item-actions"><button class="btn btn-sm btn-icon" aria-label="More">${Icons.create("chevronRight").outerHTML}</button></div>` : "") +
     (header ? `<div class="item-header">${header}</div>` : "") +
     (footer ? `<div class="item-footer">${footer}</div>` : "") +
     `</${link ? "a" : "div"}>`;

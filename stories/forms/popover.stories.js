@@ -1,3 +1,4 @@
+import { Popover } from "ui-library";
 const floating = ({ kind = "popover", side = "bottom" } = {}) => {
   const root = document.createElement("div");
   if (kind === "popover") {
@@ -42,7 +43,7 @@ const openOnPlay = ({ canvasElement }) => {
 
 const renderFloating = (options) => () => {
   const root = floating(options);
-  window.Popover.init(root);
+  Popover.init(root);
   return root;
 };
 
@@ -92,7 +93,7 @@ export const Sides = {
       host.querySelector("button").textContent = `Open ${side}`;
       root.append(host);
     });
-    window.Popover.init(root);
+    Popover.init(root);
     return root;
   },
   play: ({ canvasElement }) => {
@@ -112,7 +113,7 @@ export const Gallery = {
     hosts[0].append(floating({}));
     hosts[1].append(floating({ kind: "tooltip" }));
     hosts[2].append(floating({ kind: "hover-card" }));
-    window.Popover.init(root);
+    Popover.init(root);
     return root;
   },
 };

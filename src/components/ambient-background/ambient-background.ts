@@ -1,9 +1,7 @@
 /* Ambient background — el código exacto del hero provisto.
-   Envuelto en un IIFE y con el canvas buscado dentro del host (en lugar de
+   Como módulo ES y con el canvas buscado dentro del host (en lugar de
    document.getElementById) para poder montar varias instancias. GLSL,
    uniforms, fases, velocidad, radio y cuadrícula quedan como los enviaste. */
-(() => {
-  "use strict";
 
   type UniformValue = number | number[];
   type Uniforms = Record<string, UniformValue>;
@@ -471,20 +469,13 @@ void main() {
     return unique.length;
   }
 
-  (window as unknown as Window & { AmbientBackground: AmbientBackgroundAPI }).AmbientBackground = {
-    render,
-    create,
-    init,
-    destroy,
-    fullscreen: setFullscreen,
-    shader: { vertex: VERT, fragment: FRAG },
-    uniforms: U,
-    loops: { L1, L2, PHI3, SPEED, R },
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => init());
-  } else {
-    init();
-  }
-})();
+export const AmbientBackground = {
+  render,
+  create,
+  init,
+  destroy,
+  fullscreen: setFullscreen,
+  shader: { vertex: VERT, fragment: FRAG },
+  uniforms: U,
+  loops: { L1, L2, PHI3, SPEED, R },
+};

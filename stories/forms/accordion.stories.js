@@ -1,3 +1,4 @@
+import { Accordion } from "ui-library";
 const items = [
   ["What is ui-library?", "A framework-free component library built on vanilla ES modules and CSS custom properties."],
   ["How do I install it?", "Import the public bundle and the stylesheet. No runtime framework is required."],
@@ -26,7 +27,7 @@ const accordion = ({ multiple = false, openFirst = false, disabledLast = false }
 
 const renderAccordion = (options) => () => {
   const root = accordion(options);
-  window.Accordion.init(root);
+  Accordion.init(root);
   return root;
 };
 
@@ -68,7 +69,7 @@ export const Gallery = {
     hosts[1].append(accordion({ openFirst: true }));
     hosts[2].append(accordion({ disabledLast: true }));
     hosts[3].append(accordion({ multiple: true, openFirst: true }));
-    window.Accordion.init(root);
+    Accordion.init(root);
     return root;
   },
 };

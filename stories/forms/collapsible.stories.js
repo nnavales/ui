@@ -1,3 +1,4 @@
+import { Collapsible, Icons } from "ui-library";
 const collapsible = ({ open = false } = {}) => {
   const root = document.createElement("div");
   root.className = "collapsible";
@@ -25,8 +26,8 @@ const frame = (...children) => {
 const renderCollapsible = (options) => () => {
   const root = collapsible(options);
   const card = frame(root);
-  window.Icons.hydrate(card);
-  window.Collapsible.init(card);
+  Icons.hydrate(card);
+  Collapsible.init(card);
   return card;
 };
 
@@ -53,8 +54,8 @@ export const Gallery = {
     const hosts = root.querySelectorAll("[data-specimen]");
     hosts[0].append(frame(collapsible()));
     hosts[1].append(frame(collapsible({ open: true })));
-    window.Icons.hydrate(root);
-    window.Collapsible.init(root);
+    Icons.hydrate(root);
+    Collapsible.init(root);
     return root;
   },
 };

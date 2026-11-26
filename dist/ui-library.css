@@ -5033,7 +5033,7 @@ body.modal-open {
 }
 
 /* Scrollbar skin shared by every scrollable container in the library.
-   .scroll-area keeps its own JS-driven bar, but uses the same tokens. */
+   SimpleBar draws the bars; these tokens style it and the native scrollbar. */
 :root {
     --scrollbar-size: 9px;
     --scrollbar-thumb: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
@@ -5081,74 +5081,6 @@ body.modal-open {
     display: flex;
     max-block-size: var(--scroll-area-max-height, none);
     overflow: hidden;
-}
-
-.scroll-area-viewport {
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-    overflow: auto;
-    scrollbar-width: none;
-}
-
-.scroll-area-viewport::-webkit-scrollbar {
-    display: none;
-}
-
-.scroll-area-bar {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    inline-size: 3px;
-    background: transparent;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-fast) var(--ease-out);
-}
-
-.scroll-area:not([data-scrollable="true"]) .scroll-area-bar {
-    display: none;
-}
-
-.scroll-area:hover .scroll-area-bar,
-.scroll-area:focus-within .scroll-area-bar,
-.scroll-area[data-scrolling] .scroll-area-bar {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.scroll-area[data-orientation="horizontal"] .scroll-area-bar {
-    inset-block: auto 0;
-    inset-inline: 0;
-    width: auto;
-    height: 3px;
-}
-
-.scroll-area-thumb {
-    position: relative;
-    inline-size: 100%;
-    block-size: 100%;
-    border-radius: var(--radius);
-    background: var(--scrollbar-thumb);
-    cursor: grab;
-    touch-action: none;
-}
-
-/* Transparent overlay widens the 3px thumb's grab area without changing its look. */
-.scroll-area-thumb::before {
-    content: "";
-    position: absolute;
-    inset: -8px 0;
-}
-
-.scroll-area-thumb:active {
-    cursor: grabbing;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .scroll-area-bar {
-        transition: none;
-    }
 }
 
 /* Unlayered so it beats component-level overflow rules: SimpleBar needs the

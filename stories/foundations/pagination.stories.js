@@ -1,3 +1,4 @@
+import { Icons as UIIcons } from "ui-library";
 // Foundations/Pagination — CSS-only pager; active/disabled are data attributes.
 
 const view = (html, style = "") => {
@@ -7,7 +8,7 @@ const view = (html, style = "") => {
   return root;
 };
 
-const icon = (name) => window.Icons.create(name).outerHTML;
+const icon = (name) => UIIcons.create(name).outerHTML;
 
 const cell = (label, markup) =>
   `<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);min-width:320px">` +

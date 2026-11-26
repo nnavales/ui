@@ -1,3 +1,4 @@
+import { CodeBlock } from "ui-library";
 export default {
   title: "Data/CodeBlock",
 };
@@ -47,7 +48,7 @@ export const JavaScript = {
         'console.log("Total:", total);',
       ],
     }));
-    window.CodeBlock.init(root);
+    CodeBlock.init(root);
     return root;
   },
 };
@@ -67,7 +68,7 @@ export const Diff = {
         '+ console.log("Total:", total);',
       ],
     }));
-    window.CodeBlock.init(root);
+    CodeBlock.init(root);
     return root;
   },
 };
@@ -98,7 +99,7 @@ export const CollapsedHeight = {
         "console.log(values);",
       ],
     }));
-    window.CodeBlock.init(root);
+    CodeBlock.init(root);
     return root;
   },
 };
@@ -117,7 +118,7 @@ export const LineNumbers = {
         "console.log(\"Total:\", total);",
       ],
     }));
-    window.CodeBlock.init(root);
+    CodeBlock.init(root);
     return root;
   },
 };
@@ -137,7 +138,7 @@ export const LineHighlight = {
         "console.log(\"Total:\", total);",
       ],
     }));
-    window.CodeBlock.init(root);
+    CodeBlock.init(root);
     return root;
   },
 };

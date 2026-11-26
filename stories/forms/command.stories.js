@@ -1,3 +1,4 @@
+import { Command, Icons } from "ui-library";
 const command = ({ grouped = false, disabled = false, empty = false } = {}) => {
   const root = document.createElement("div");
   root.className = "command";
@@ -43,8 +44,8 @@ const command = ({ grouped = false, disabled = false, empty = false } = {}) => {
 
 const renderCommand = (options) => () => {
   const root = command(options);
-  window.Icons.hydrate(root);
-  window.Command.init(root);
+  Icons.hydrate(root);
+  Command.init(root);
   return root;
 };
 
@@ -84,8 +85,8 @@ export const Gallery = {
     root.querySelectorAll("[data-specimen]").forEach((host, index) => {
       host.append(command(variants[index][1]));
     });
-    window.Icons.hydrate(root);
-    window.Command.init(root);
+    Icons.hydrate(root);
+    Command.init(root);
     return root;
   },
 };

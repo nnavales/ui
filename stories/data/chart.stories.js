@@ -1,3 +1,4 @@
+import { Chart } from "ui-library";
 export default {
   title: "Data/Chart",
 };
@@ -23,8 +24,8 @@ export const Line = {
     const el = canvas("Monthly sessions");
     root.appendChild(el);
 
-    const ui = window.Chart.ui;
-    const color = window.Chart.tokens.chart1;
+    const ui = Chart.ui;
+    const color = Chart.tokens.chart1;
     const option = Object.assign(ui.baseOption(), {
       xAxis: ui.categoryAxis(months),
       yAxis: ui.valueAxis(),
@@ -38,7 +39,7 @@ export const Line = {
         itemStyle: { color },
       }],
     });
-    window.Chart.render(el, option);
+    Chart.render(el, option);
     return root;
   },
 };
@@ -49,8 +50,8 @@ export const Bar = {
     const el = canvas("Revenue by month");
     root.appendChild(el);
 
-    const ui = window.Chart.ui;
-    const color = window.Chart.tokens.chart2;
+    const ui = Chart.ui;
+    const color = Chart.tokens.chart2;
     const option = Object.assign(ui.baseOption(), {
       xAxis: ui.categoryAxis(months),
       yAxis: ui.valueAxis(),
@@ -62,7 +63,7 @@ export const Bar = {
         itemStyle: { color, borderRadius: [6, 6, 0, 0] },
       }],
     });
-    window.Chart.render(el, option);
+    Chart.render(el, option);
     return root;
   },
 };
@@ -75,7 +76,7 @@ export const WithLegend = {
     const el = canvas("Sessions and signups");
     root.appendChild(el);
 
-    const ui = window.Chart.ui;
+    const ui = Chart.ui;
     const option = Object.assign(ui.baseOption(), {
       legend: ui.legend(["Sessions", "Signups"]),
       xAxis: ui.categoryAxis(months),
@@ -87,8 +88,8 @@ export const WithLegend = {
           smooth: true,
           showSymbol: false,
           data: [18, 24, 21, 32, 28, 36],
-          lineStyle: { color: window.Chart.tokens.chart1, width: 3 },
-          itemStyle: { color: window.Chart.tokens.chart1 },
+          lineStyle: { color: Chart.tokens.chart1, width: 3 },
+          itemStyle: { color: Chart.tokens.chart1 },
         },
         {
           name: "Signups",
@@ -96,12 +97,12 @@ export const WithLegend = {
           smooth: true,
           showSymbol: false,
           data: [6, 9, 8, 12, 11, 15],
-          lineStyle: { color: window.Chart.tokens.chart2, width: 3 },
-          itemStyle: { color: window.Chart.tokens.chart2 },
+          lineStyle: { color: Chart.tokens.chart2, width: 3 },
+          itemStyle: { color: Chart.tokens.chart2 },
         },
       ],
     });
-    window.Chart.render(el, option);
+    Chart.render(el, option);
     return root;
   },
 };
@@ -131,7 +132,7 @@ const card = (label) => {
 export const Card = {
   render: () => {
     const [root, host] = card();
-    window.Chart.mount(host, {
+    Chart.mount(host, {
       preset: "line",
       data: lineData,
       header: {
@@ -147,7 +148,7 @@ export const Card = {
 export const ExpandableCard = {
   render: () => {
     const [root, host] = card("Traffic by device");
-    window.Chart.mount(host, {
+    Chart.mount(host, {
       preset: "bar-grouped",
       data: groupedData,
       header: {
@@ -166,7 +167,7 @@ export const ExpandableCard = {
 export const WithoutSurface = {
   render: () => {
     const [root, host] = card();
-    window.Chart.mount(host, {
+    Chart.mount(host, {
       preset: "line",
       data: lineData,
       card: false,

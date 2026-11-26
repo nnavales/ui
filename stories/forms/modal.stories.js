@@ -1,3 +1,4 @@
+import { Icons, Modal } from "ui-library";
 let uid = 0;
 let activeHost = null;
 
@@ -41,8 +42,8 @@ const modal = ({ centered = false, destructive = false, autofocus = false } = {}
 const renderModal = (options) => () => {
   const root = modal(options);
   activeHost = root.querySelector("[data-modal]");
-  window.Icons.hydrate(root);
-  window.Modal.init(root);
+  Icons.hydrate(root);
+  Modal.init(root);
   return root;
 };
 
@@ -52,7 +53,7 @@ export default {
   beforeEach: ({ canvasElement }) => () => {
     const host = canvasElement.__storyModalHost || activeHost;
     if (host) {
-      window.Modal.destroy(host);
+      Modal.destroy(host);
       delete canvasElement.__storyModalHost;
       activeHost = null;
     }
@@ -61,7 +62,7 @@ export default {
     const host = canvasElement.querySelector("[data-modal]");
     const trigger = canvasElement.querySelector("[data-modal-open]");
     canvasElement.__storyModalHost = host;
-    window.Modal.open(host, trigger);
+    Modal.open(host, trigger);
   },
 };
 

@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 // Foundations/Button — CSS-only. Hover is represented statically with
 // aria-expanded="true" (the same selector the CSS uses); focus is an
 // illustrative ring because button.css intentionally has no focus rule.
@@ -9,7 +10,7 @@ const view = (html, style = "") => {
   return root;
 };
 
-const icon = (name) => window.Icons.create(name).outerHTML;
+const icon = (name) => Icons.create(name).outerHTML;
 
 const cell = (label, markup) =>
   `<div style="display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--border);border-radius:var(--radius);min-width:140px">` +

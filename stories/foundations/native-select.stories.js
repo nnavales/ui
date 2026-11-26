@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 // Foundations/NativeSelect — CSS-only author markup. NativeSelect is an
 // internal auto-init API; stories author the wrapper and chevron themselves
 // and never call window.NativeSelect.
@@ -19,7 +20,7 @@ const options = ["Choose a framework", "Vanilla JS", "TypeScript", "Web Componen
 
 const select = ({ cls = "", attrs = "" }) =>
   `<div class="native-select-wrapper"><select class="native-select${cls ? " " + cls : ""}" ${attrs}>${options}</select>` +
-  `${window.Icons.create("chevronDown", "native-select-icon").outerHTML}</div>`;
+  `${Icons.create("chevronDown", "native-select-icon").outerHTML}</div>`;
 
 export default {
   title: "Foundations/NativeSelect",

@@ -1,3 +1,4 @@
+import { Icons, Select } from "ui-library";
 let uid = 0;
 
 const option = (value, label, selected = false, icon = "infoCircle") =>
@@ -75,8 +76,8 @@ const select = ({ variant = "default", open = false } = {}) => {
 
 const renderSelect = (options) => () => {
   const root = select(options);
-  window.Icons.hydrate(root);
-  window.Select.init(root);
+  Icons.hydrate(root);
+  Select.init(root);
   return root;
 };
 
@@ -131,8 +132,8 @@ export const Gallery = {
     root.querySelectorAll("[data-specimen]").forEach((host, index) => {
       host.append(select(variants[index][1]));
     });
-    window.Icons.hydrate(root);
-    window.Select.init(root);
+    Icons.hydrate(root);
+    Select.init(root);
     return root;
   },
 };

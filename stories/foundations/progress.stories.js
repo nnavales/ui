@@ -1,3 +1,4 @@
+import { Progress } from "ui-library";
 // Foundations/Progress — Progress.init(root) reads the value/max attributes and
 // renders .progress-value; the wrapper exposes setValue/getValue.
 
@@ -5,7 +6,7 @@ const view = (html, style = "") => {
   const root = document.createElement("div");
   if (style) root.setAttribute("style", style);
   root.innerHTML = html.trim();
-  window.Progress.init(root);
+  Progress.init(root);
   return root;
 };
 

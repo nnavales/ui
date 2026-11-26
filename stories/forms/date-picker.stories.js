@@ -1,3 +1,4 @@
+import { DatePicker, Icons } from "ui-library";
 const datePicker = ({ mode = "single", presets = false, secondary = false, locale = "en" } = {}) => {
   const root = document.createElement("div");
   root.className = "field";
@@ -32,13 +33,13 @@ const datePicker = ({ mode = "single", presets = false, secondary = false, local
 
 const openOnPlay = ({ canvasElement }) => {
   const host = canvasElement.querySelector("[data-date-picker]");
-  if (host) window.DatePicker.open(host);
+  if (host) DatePicker.open(host);
 };
 
 const renderDatePicker = (options) => () => {
   const root = datePicker(options);
-  window.Icons.hydrate(root);
-  window.DatePicker.init(root);
+  Icons.hydrate(root);
+  DatePicker.init(root);
   return root;
 };
 
@@ -90,8 +91,8 @@ export const Gallery = {
     root.querySelectorAll("[data-specimen]").forEach((host, index) => {
       host.append(datePicker(variants[index][1]));
     });
-    window.Icons.hydrate(root);
-    window.DatePicker.init(root);
+    Icons.hydrate(root);
+    DatePicker.init(root);
     return root;
   },
 };

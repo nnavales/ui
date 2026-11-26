@@ -1,15 +1,12 @@
-"use strict";
 /* Ambient background — el código exacto del hero provisto.
-   Envuelto en un IIFE y con el canvas buscado dentro del host (en lugar de
+   Como módulo ES y con el canvas buscado dentro del host (en lugar de
    document.getElementById) para poder montar varias instancias. GLSL,
    uniforms, fases, velocidad, radio y cuadrícula quedan como los enviaste. */
-(() => {
-    "use strict";
-    /* ================= Shader (GLSL literal del sitio original) ================= */
-    const VERT = `#version 300 es
+/* ================= Shader (GLSL literal del sitio original) ================= */
+const VERT = `#version 300 es
 in vec4 a_position;
 void main() { gl_Position = a_position; }`;
-    const FRAG = `#version 300 es
+const FRAG = `#version 300 es
 precision mediump float;
 
 uniform vec2 u_loop1, u_loop2, u_loop3, u_loop4;
@@ -136,319 +133,312 @@ void main() {
     fragColor.rgb += (g - 0.5) * u_grain;
   }
 }`;
-    /* ================= Uniforms capturados del sitio ================= */
-    const U = {
-        u_grain: 0,
-        u_distortion: 0.2,
-        u_rotation: -0.0555555559694767,
-        u_offset: [0, 0.65],
-        u_colorCount: 3,
-        u_swirl: 0.24,
-        u_shapeScale: 0.1,
-        u_softness: 1,
-        u_proportion: 0.5,
-        u_scale: 0.5,
-        u_shape: 0, // 0 = checks
-        u_swirlIterations: 8,
-        u_color1: [0.5411765, 0.6392157, 0.8392157, 1], // #8AA3D6
-        u_color2: [1, 1, 1, 1],
-        u_color3: [1, 1, 1, 1],
-        u_color4: [0, 0, 0, 1],
-        u_color5: [0, 0, 0, 1],
-        u_color6: [0, 0, 0, 1],
-    };
-    /* Fase inicial capturada (el frame en t=0 coincide con tu captura) */
-    const L1 = [0.5018723, 8.7957001];
-    const L2 = [1.0738161, 8.8803482];
-    const PHI3 = Math.atan2(0.492730975, 0.870181679);
-    const SPEED = 0.35; // rad/s. Sube/baja para acelerar o frenar la animación
-    const R = 0.6; // radio del recorrido del ruido (aproximado)
-    const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* ================= Shader ================= */
-    function mountShader(host) {
-        const canvas = host.querySelector('canvas');
-        const gl = canvas.getContext('webgl2', { antialias: false });
-        if (!gl) {
-            console.warn('WebGL2 no disponible: se muestra el degradado CSS.');
-            return null;
-        }
-        const compile = (type, src) => {
-            const s = gl.createShader(type);
-            gl.shaderSource(s, src);
-            gl.compileShader(s);
-            if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
-                console.error(gl.getShaderInfoLog(s));
-            return s;
-        };
-        const prog = gl.createProgram();
-        gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
-        gl.linkProgram(prog);
-        gl.useProgram(prog);
-        const buf = gl.createBuffer();
-        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-        const loc = gl.getAttribLocation(prog, 'a_position');
-        gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-        const L = {};
-        const uni = (n) => (L[n] ??= gl.getUniformLocation(prog, n));
-        const set = (n, v) => {
-            const l = uni(n);
-            if (!l)
-                return;
-            if (typeof v === 'number')
-                gl.uniform1f(l, v);
-            else if (v.length === 2)
-                gl.uniform2fv(l, v);
-            else
-                gl.uniform4fv(l, v);
-        };
-        for (const k in U)
-            set(k, U[k]);
-        const resize = () => {
-            const dpr = Math.min(devicePixelRatio || 1, 2);
-            canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
-            canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
-            gl.viewport(0, 0, canvas.width, canvas.height);
-            set('u_resolution', [canvas.width, canvas.height]);
-            set('u_pixelRatio', dpr);
-        };
-        const draw = (sec) => {
-            const t = sec * SPEED;
-            set('u_loop1', [L1[0] + R * (Math.cos(t) - 1), L1[1] + R * Math.sin(t)]);
-            set('u_loop2', [L2[0] + R * (Math.cos(t) - 1), L2[1] + R * Math.sin(t)]);
-            set('u_loop3', [Math.sin(PHI3 + t), Math.cos(PHI3 + t)]);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        };
-        let raf = 0;
-        const loop = (ms) => { draw(ms / 1000); raf = requestAnimationFrame(loop); };
-        const start = () => { if (!raf && !reduced())
-            raf = requestAnimationFrame(loop); };
-        const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-        const observer = new ResizeObserver(() => { resize(); if (reduced() || !raf)
-            draw(0); });
-        observer.observe(canvas);
-        document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-        resize();
-        draw(0);
-        start();
-        return {
-            canvas,
-            draw,
-            setMotion() { reduced() ? (stop(), draw(0)) : start(); },
-            destroy() {
-                stop();
-                observer.disconnect();
-                gl.deleteBuffer(buf);
-                gl.deleteProgram(prog);
-            },
-        };
+/* ================= Uniforms capturados del sitio ================= */
+const U = {
+    u_grain: 0,
+    u_distortion: 0.2,
+    u_rotation: -0.0555555559694767,
+    u_offset: [0, 0.65],
+    u_colorCount: 3,
+    u_swirl: 0.24,
+    u_shapeScale: 0.1,
+    u_softness: 1,
+    u_proportion: 0.5,
+    u_scale: 0.5,
+    u_shape: 0, // 0 = checks
+    u_swirlIterations: 8,
+    u_color1: [0.5411765, 0.6392157, 0.8392157, 1], // #8AA3D6
+    u_color2: [1, 1, 1, 1],
+    u_color3: [1, 1, 1, 1],
+    u_color4: [0, 0, 0, 1],
+    u_color5: [0, 0, 0, 1],
+    u_color6: [0, 0, 0, 1],
+};
+/* Fase inicial capturada (el frame en t=0 coincide con tu captura) */
+const L1 = [0.5018723, 8.7957001];
+const L2 = [1.0738161, 8.8803482];
+const PHI3 = Math.atan2(0.492730975, 0.870181679);
+const SPEED = 0.35; // rad/s. Sube/baja para acelerar o frenar la animación
+const R = 0.6; // radio del recorrido del ruido (aproximado)
+const reduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ================= Shader ================= */
+function mountShader(host) {
+    const canvas = host.querySelector('canvas');
+    const gl = canvas.getContext('webgl2', { antialias: false });
+    if (!gl) {
+        console.warn('WebGL2 no disponible: se muestra el degradado CSS.');
+        return null;
     }
-    /* ================= Cuadrícula (canvas 2D) ================= */
-    function mountGrid(host) {
-        const GRID = { color: '60, 100, 160', spacing: 90, lineOpacity: 0.1, dotOpacity: 0.04 };
-        const canvases = host.querySelectorAll('canvas');
-        const canvas = canvases[canvases.length - 1];
-        const ctx = canvas.getContext('2d');
-        function drawGrid() {
-            const dpr = Math.min(devicePixelRatio || 1, 2);
-            const w = canvas.clientWidth, h = canvas.clientHeight, n = GRID.spacing;
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, w, h);
-            const cols = Math.ceil(w / n) + 1, rows = Math.ceil(h / n) + 1;
-            const ox = (w - (cols - 1) * n) / 2, oy = (h - (rows - 1) * n) / 2;
-            const pts = [];
-            for (let r = 0; r < rows; r++)
-                for (let c = 0; c < cols; c++)
-                    pts.push({ x: ox + c * n, y: oy + r * n });
-            ctx.strokeStyle = `rgba(${GRID.color}, ${GRID.lineOpacity})`;
-            ctx.lineWidth = 0.5;
-            const seg = (a, b) => {
-                const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-                if (d <= 20)
-                    return;
-                const ux = dx / d * 10, uy = dy / d * 10;
-                ctx.beginPath();
-                ctx.moveTo(a.x + ux, a.y + uy);
-                ctx.lineTo(b.x - ux, b.y - uy);
-                ctx.stroke();
-            };
-            for (let r = 0; r < rows; r++)
-                for (let c = 0; c < cols - 1; c++)
-                    seg(pts[r * cols + c], pts[r * cols + c + 1]);
+    const compile = (type, src) => {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+            console.error(gl.getShaderInfoLog(s));
+        return s;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a_position');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const L = {};
+    const uni = (n) => (L[n] ??= gl.getUniformLocation(prog, n));
+    const set = (n, v) => {
+        const l = uni(n);
+        if (!l)
+            return;
+        if (typeof v === 'number')
+            gl.uniform1f(l, v);
+        else if (v.length === 2)
+            gl.uniform2fv(l, v);
+        else
+            gl.uniform4fv(l, v);
+    };
+    for (const k in U)
+        set(k, U[k]);
+    const resize = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+        canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        set('u_resolution', [canvas.width, canvas.height]);
+        set('u_pixelRatio', dpr);
+    };
+    const draw = (sec) => {
+        const t = sec * SPEED;
+        set('u_loop1', [L1[0] + R * (Math.cos(t) - 1), L1[1] + R * Math.sin(t)]);
+        set('u_loop2', [L2[0] + R * (Math.cos(t) - 1), L2[1] + R * Math.sin(t)]);
+        set('u_loop3', [Math.sin(PHI3 + t), Math.cos(PHI3 + t)]);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+    let raf = 0;
+    const loop = (ms) => { draw(ms / 1000); raf = requestAnimationFrame(loop); };
+    const start = () => { if (!raf && !reduced())
+        raf = requestAnimationFrame(loop); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    const observer = new ResizeObserver(() => { resize(); if (reduced() || !raf)
+        draw(0); });
+    observer.observe(canvas);
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    resize();
+    draw(0);
+    start();
+    return {
+        canvas,
+        draw,
+        setMotion() { reduced() ? (stop(), draw(0)) : start(); },
+        destroy() {
+            stop();
+            observer.disconnect();
+            gl.deleteBuffer(buf);
+            gl.deleteProgram(prog);
+        },
+    };
+}
+/* ================= Cuadrícula (canvas 2D) ================= */
+function mountGrid(host) {
+    const GRID = { color: '60, 100, 160', spacing: 90, lineOpacity: 0.1, dotOpacity: 0.04 };
+    const canvases = host.querySelectorAll('canvas');
+    const canvas = canvases[canvases.length - 1];
+    const ctx = canvas.getContext('2d');
+    function drawGrid() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth, h = canvas.clientHeight, n = GRID.spacing;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        const cols = Math.ceil(w / n) + 1, rows = Math.ceil(h / n) + 1;
+        const ox = (w - (cols - 1) * n) / 2, oy = (h - (rows - 1) * n) / 2;
+        const pts = [];
+        for (let r = 0; r < rows; r++)
             for (let c = 0; c < cols; c++)
-                for (let r = 0; r < rows - 1; r++)
-                    seg(pts[r * cols + c], pts[(r + 1) * cols + c]);
-            ctx.fillStyle = `rgba(${GRID.color}, ${GRID.dotOpacity})`;
-            for (const p of pts) {
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-        const onResize = () => drawGrid();
-        window.addEventListener('resize', onResize);
-        drawGrid();
-        return { drawGrid, destroy() { window.removeEventListener('resize', onResize); } };
-    }
-    /* ================= Adapter mínimo como componente ================= */
-    function render(element) {
-        if (!element)
-            return null;
-        destroy(element);
-        if (!element.classList.contains('hero'))
-            element.classList.add('hero');
-        element.classList.add('ambient-background');
-        element.setAttribute('aria-label', 'Ambient background');
-        let layers = element.querySelectorAll(':scope > .layer');
-        if (!layers.length) {
-            element.innerHTML =
-                '<div class="layer" id="shader"><canvas id="shaderCanvas" aria-hidden="true"></canvas></div>' +
-                    '<div class="layer" id="grid"><canvas id="gridCanvas" aria-hidden="true"></canvas></div>' +
-                    (element.innerHTML || '<div class="content"><h1>Tu contenido aquí</h1></div>');
-            layers = element.querySelectorAll(':scope > .layer');
-        }
-        const shaderCanvas = layers[0].querySelector('canvas');
-        shaderCanvas.id = 'shaderCanvas';
-        shaderCanvas.setAttribute('aria-hidden', 'true');
-        if (layers[1]) {
-            const gridCanvas = layers[1].querySelector('canvas') || document.createElement('canvas');
-            if (!gridCanvas.parentNode)
-                layers[1].appendChild(gridCanvas);
-            gridCanvas.id = 'gridCanvas';
-            gridCanvas.setAttribute('aria-hidden', 'true');
-        }
-        let resolveReady;
-        const ready = new Promise((resolve) => { resolveReady = resolve; });
-        let state;
-        const motionListener = () => { state.shader && state.shader.setMotion(); };
-        state = {
-            element,
-            shader: mountShader(element),
-            grid: layers[1] ? mountGrid(element) : null,
-            ready,
-            readyResolve: resolveReady,
-            motionQuery: null,
-            motionListener,
-            destroyed: false,
-        };
-        element._ambientBackground = state;
-        if (window.matchMedia) {
-            state.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-            state.motionQuery.addEventListener?.('change', motionListener);
-        }
-        resolveReady(Boolean(state.shader));
-        return {
-            element,
-            ready,
-            get canvas() { return state.shader && state.shader.canvas; },
-            destroy() { destroy(element); },
-        };
-    }
-    function create() {
-        const element = document.createElement('section');
-        return render(element);
-    }
-    function destroy(element) {
-        const state = element && element._ambientBackground;
-        if (!state)
-            return;
-        state.destroyed = true;
-        if (state.shader)
-            state.shader.destroy();
-        if (state.grid)
-            state.grid.destroy();
-        if (state.motionQuery)
-            state.motionQuery.removeEventListener?.('change', state.motionListener);
-        if (state.readyResolve)
-            state.readyResolve(false);
-        element._ambientBackground = null;
-    }
-    function setFullscreen(element, active) {
-        if (!element)
-            return false;
-        const next = active === undefined ? !element.classList.contains('hero--fullscreen') : Boolean(active);
-        element.classList.toggle('hero--fullscreen', next);
-        let control = element.querySelector('.hero-exit');
-        if (next && !control) {
-            control = document.createElement('button');
-            control.type = 'button';
-            control.className = 'btn btn-icon hero-exit';
-            control.textContent = '✕';
-            control.setAttribute('aria-label', 'Exit fullscreen');
-            control.addEventListener('click', () => setFullscreen(element, false));
-            element.appendChild(control);
-        }
-        else if (!next && control) {
-            control.remove();
-        }
-        document.querySelectorAll('[data-ambient-fullscreen]').forEach((trigger) => {
-            if (trigger.dataset.ambientFullscreen === element.id)
-                trigger.setAttribute('aria-pressed', String(next));
-        });
-        return next;
-    }
-    function bindTriggers(root = document) {
-        const triggers = [];
-        if (root.matches && root.matches('[data-ambient-fullscreen]'))
-            triggers.push(root);
-        if (root.querySelectorAll)
-            triggers.push(...root.querySelectorAll('[data-ambient-fullscreen]'));
-        triggers.forEach((trigger) => {
-            if (trigger.dataset.ambientFullscreenBound)
+                pts.push({ x: ox + c * n, y: oy + r * n });
+        ctx.strokeStyle = `rgba(${GRID.color}, ${GRID.lineOpacity})`;
+        ctx.lineWidth = 0.5;
+        const seg = (a, b) => {
+            const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+            if (d <= 20)
                 return;
-            trigger.dataset.ambientFullscreenBound = 'true';
-            trigger.setAttribute('aria-pressed', 'false');
-            trigger.addEventListener('click', () => {
-                const target = document.getElementById(trigger.dataset.ambientFullscreen);
-                if (target)
-                    setFullscreen(target);
-            });
-        });
+            const ux = dx / d * 10, uy = dy / d * 10;
+            ctx.beginPath();
+            ctx.moveTo(a.x + ux, a.y + uy);
+            ctx.lineTo(b.x - ux, b.y - uy);
+            ctx.stroke();
+        };
+        for (let r = 0; r < rows; r++)
+            for (let c = 0; c < cols - 1; c++)
+                seg(pts[r * cols + c], pts[r * cols + c + 1]);
+        for (let c = 0; c < cols; c++)
+            for (let r = 0; r < rows - 1; r++)
+                seg(pts[r * cols + c], pts[(r + 1) * cols + c]);
+        ctx.fillStyle = `rgba(${GRID.color}, ${GRID.dotOpacity})`;
+        for (const p of pts) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+        }
     }
-    let escapeBound = false;
-    function bindEscape() {
-        if (escapeBound)
-            return;
-        escapeBound = true;
-        document.addEventListener('keydown', (event) => {
-            if (event.key !== 'Escape')
-                return;
-            const active = document.querySelector('.hero--fullscreen');
-            if (active)
-                setFullscreen(active, false);
-        });
+    const onResize = () => drawGrid();
+    window.addEventListener('resize', onResize);
+    drawGrid();
+    return { drawGrid, destroy() { window.removeEventListener('resize', onResize); } };
+}
+/* ================= Adapter mínimo como componente ================= */
+function render(element) {
+    if (!element)
+        return null;
+    destroy(element);
+    if (!element.classList.contains('hero'))
+        element.classList.add('hero');
+    element.classList.add('ambient-background');
+    element.setAttribute('aria-label', 'Ambient background');
+    let layers = element.querySelectorAll(':scope > .layer');
+    if (!layers.length) {
+        element.innerHTML =
+            '<div class="layer" id="shader"><canvas id="shaderCanvas" aria-hidden="true"></canvas></div>' +
+                '<div class="layer" id="grid"><canvas id="gridCanvas" aria-hidden="true"></canvas></div>' +
+                (element.innerHTML || '<div class="content"><h1>Tu contenido aquí</h1></div>');
+        layers = element.querySelectorAll(':scope > .layer');
     }
-    function init(root = document) {
-        const hosts = [];
-        if (root.matches && (root.matches('[data-ambient-background]') || root.matches('.hero')))
-            hosts.push(root);
-        if (root.querySelectorAll)
-            hosts.push(...root.querySelectorAll('[data-ambient-background], .hero'));
-        const unique = [...new Set(hosts)];
-        unique.forEach((host) => { if (!host._ambientBackground)
-            render(host); });
-        bindTriggers(root);
-        bindEscape();
-        return unique.length;
+    const shaderCanvas = layers[0].querySelector('canvas');
+    shaderCanvas.id = 'shaderCanvas';
+    shaderCanvas.setAttribute('aria-hidden', 'true');
+    if (layers[1]) {
+        const gridCanvas = layers[1].querySelector('canvas') || document.createElement('canvas');
+        if (!gridCanvas.parentNode)
+            layers[1].appendChild(gridCanvas);
+        gridCanvas.id = 'gridCanvas';
+        gridCanvas.setAttribute('aria-hidden', 'true');
     }
-    window.AmbientBackground = {
-        render,
-        create,
-        init,
-        destroy,
-        fullscreen: setFullscreen,
-        shader: { vertex: VERT, fragment: FRAG },
-        uniforms: U,
-        loops: { L1, L2, PHI3, SPEED, R },
+    let resolveReady;
+    const ready = new Promise((resolve) => { resolveReady = resolve; });
+    let state;
+    const motionListener = () => { state.shader && state.shader.setMotion(); };
+    state = {
+        element,
+        shader: mountShader(element),
+        grid: layers[1] ? mountGrid(element) : null,
+        ready,
+        readyResolve: resolveReady,
+        motionQuery: null,
+        motionListener,
+        destroyed: false,
     };
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => init());
+    element._ambientBackground = state;
+    if (window.matchMedia) {
+        state.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        state.motionQuery.addEventListener?.('change', motionListener);
     }
-    else {
-        init();
+    resolveReady(Boolean(state.shader));
+    return {
+        element,
+        ready,
+        get canvas() { return state.shader && state.shader.canvas; },
+        destroy() { destroy(element); },
+    };
+}
+function create() {
+    const element = document.createElement('section');
+    return render(element);
+}
+function destroy(element) {
+    const state = element && element._ambientBackground;
+    if (!state)
+        return;
+    state.destroyed = true;
+    if (state.shader)
+        state.shader.destroy();
+    if (state.grid)
+        state.grid.destroy();
+    if (state.motionQuery)
+        state.motionQuery.removeEventListener?.('change', state.motionListener);
+    if (state.readyResolve)
+        state.readyResolve(false);
+    element._ambientBackground = null;
+}
+function setFullscreen(element, active) {
+    if (!element)
+        return false;
+    const next = active === undefined ? !element.classList.contains('hero--fullscreen') : Boolean(active);
+    element.classList.toggle('hero--fullscreen', next);
+    let control = element.querySelector('.hero-exit');
+    if (next && !control) {
+        control = document.createElement('button');
+        control.type = 'button';
+        control.className = 'btn btn-icon hero-exit';
+        control.textContent = '✕';
+        control.setAttribute('aria-label', 'Exit fullscreen');
+        control.addEventListener('click', () => setFullscreen(element, false));
+        element.appendChild(control);
     }
-})();
+    else if (!next && control) {
+        control.remove();
+    }
+    document.querySelectorAll('[data-ambient-fullscreen]').forEach((trigger) => {
+        if (trigger.dataset.ambientFullscreen === element.id)
+            trigger.setAttribute('aria-pressed', String(next));
+    });
+    return next;
+}
+function bindTriggers(root = document) {
+    const triggers = [];
+    if (root.matches && root.matches('[data-ambient-fullscreen]'))
+        triggers.push(root);
+    if (root.querySelectorAll)
+        triggers.push(...root.querySelectorAll('[data-ambient-fullscreen]'));
+    triggers.forEach((trigger) => {
+        if (trigger.dataset.ambientFullscreenBound)
+            return;
+        trigger.dataset.ambientFullscreenBound = 'true';
+        trigger.setAttribute('aria-pressed', 'false');
+        trigger.addEventListener('click', () => {
+            const target = document.getElementById(trigger.dataset.ambientFullscreen);
+            if (target)
+                setFullscreen(target);
+        });
+    });
+}
+let escapeBound = false;
+function bindEscape() {
+    if (escapeBound)
+        return;
+    escapeBound = true;
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape')
+            return;
+        const active = document.querySelector('.hero--fullscreen');
+        if (active)
+            setFullscreen(active, false);
+    });
+}
+function init(root = document) {
+    const hosts = [];
+    if (root.matches && (root.matches('[data-ambient-background]') || root.matches('.hero')))
+        hosts.push(root);
+    if (root.querySelectorAll)
+        hosts.push(...root.querySelectorAll('[data-ambient-background], .hero'));
+    const unique = [...new Set(hosts)];
+    unique.forEach((host) => { if (!host._ambientBackground)
+        render(host); });
+    bindTriggers(root);
+    bindEscape();
+    return unique.length;
+}
+export const AmbientBackground = {
+    render,
+    create,
+    init,
+    destroy,
+    fullscreen: setFullscreen,
+    shader: { vertex: VERT, fragment: FRAG },
+    uniforms: U,
+    loops: { L1, L2, PHI3, SPEED, R },
+};

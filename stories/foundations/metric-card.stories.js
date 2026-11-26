@@ -1,3 +1,4 @@
+import { Icons, MetricCard } from "ui-library";
 // Foundations/MetricCard — CSS-only surface plus MetricCard.init(root) for
 // clickable cards (role, tabindex, aria-label and keyboard activation).
 
@@ -5,11 +6,11 @@ const view = (html, style = "") => {
   const root = document.createElement("div");
   if (style) root.setAttribute("style", style);
   root.innerHTML = html.trim();
-  window.MetricCard.init(root);
+  MetricCard.init(root);
   return root;
 };
 
-const icon = (name) => window.Icons.create(name).outerHTML;
+const icon = (name) => Icons.create(name).outerHTML;
 
 const cell = (label, markup) =>
   `<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--border);border-radius:var(--radius)">` +

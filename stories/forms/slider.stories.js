@@ -1,3 +1,4 @@
+import { Slider } from "ui-library";
 let uid = 0;
 
 const slider = ({ attributes = "", label = "Volume", value = 35 } = {}) => {
@@ -15,7 +16,7 @@ const slider = ({ attributes = "", label = "Volume", value = 35 } = {}) => {
 // after Storybook inserts the returned node into the canvas.
 const renderSlider = (options) => () => {
   const root = slider(options);
-  requestAnimationFrame(() => window.Slider.init(root));
+  requestAnimationFrame(() => Slider.init(root));
   return root;
 };
 
@@ -40,7 +41,7 @@ export const Vertical = {
     control.setAttribute("data-orientation", "vertical");
     control.style.height = "160px";
     root.append(host);
-    requestAnimationFrame(() => window.Slider.init(root));
+    requestAnimationFrame(() => Slider.init(root));
     return root;
   },
 };
@@ -58,7 +59,7 @@ export const Step = {
       <label class="label" for="rating-slider">Rating</label>
       <div class="slider" id="rating-slider" data-label="Rating" data-min="0" data-max="10" data-values="4"></div>
       <p class="field-description">Arrow keys move one step (1% of the range); Page Up/Down move ten.</p>`;
-    requestAnimationFrame(() => window.Slider.init(root));
+    requestAnimationFrame(() => Slider.init(root));
     return root;
   },
 };
@@ -82,7 +83,7 @@ export const Gallery = {
     variants.forEach((options, index) => {
       root.querySelector(`[data-specimen="${index}"]`).append(slider({ ...options, label: "Value" }));
     });
-    requestAnimationFrame(() => window.Slider.init(root));
+    requestAnimationFrame(() => Slider.init(root));
     return root;
   },
 };

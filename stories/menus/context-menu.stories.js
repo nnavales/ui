@@ -1,3 +1,4 @@
+import { ContextMenu } from "ui-library";
 const checkIcon = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>`;
 const dotIcon = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor" /></svg>`;
 const triggerStyle = "display:inline-flex;align-items:center;justify-content:center;min-width:260px;min-height:112px;border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted-foreground);cursor:context-menu;";
@@ -28,7 +29,7 @@ const story = (markup, interact = openMenus) => ({
     const root = document.createElement("div");
     root.innerHTML = markup;
     hostsByStory.set(id, findAll(root, ".context-menu"));
-    window.ContextMenu.init(root);
+    ContextMenu.init(root);
     interact(root);
     return root;
   },
@@ -40,7 +41,7 @@ export default {
   beforeEach: ({ id }) => () => {
     const hosts = hostsByStory.get(id);
     if (!hosts) return;
-    hosts.forEach((host) => window.ContextMenu.destroy(host));
+    hosts.forEach((host) => ContextMenu.destroy(host));
     hostsByStory.delete(id);
   },
 };

@@ -1,3 +1,4 @@
+import { Chart, ChartCatalog } from "ui-library";
 export default {
   title: "Data/ChartCatalog",
 };
@@ -50,8 +51,8 @@ export const PresetGallery = {
 
     const chips = document.createElement("div");
     chips.style.cssText = "display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px";
-    Object.keys(window.ChartCatalog).forEach((id) => {
-      const preset = window.ChartCatalog[id];
+    Object.keys(ChartCatalog).forEach((id) => {
+      const preset = ChartCatalog[id];
       const chip = document.createElement("div");
       chip.style.cssText =
         "display:flex;flex-direction:column;gap:2px;padding:8px 10px;" +
@@ -71,7 +72,7 @@ export const PresetGallery = {
     root.appendChild(chips);
 
     const previewHeading = document.createElement("h2");
-    previewHeading.textContent = "Rendered previews (4 of " + Object.keys(window.ChartCatalog).length + ")";
+    previewHeading.textContent = "Rendered previews (4 of " + Object.keys(ChartCatalog).length + ")";
     previewHeading.style.cssText = "margin:0;font-size:15px;color:var(--foreground)";
     root.appendChild(previewHeading);
 
@@ -92,7 +93,7 @@ export const PresetGallery = {
       card.appendChild(canvas);
       grid.appendChild(card);
 
-      window.Chart.mount(canvas, { preset: id, data, card: false, header: false });
+      Chart.mount(canvas, { preset: id, data, card: false, header: false });
       const inner = canvas.querySelector(".chart-card-canvas");
       if (inner) inner.style.height = "200px";
     });

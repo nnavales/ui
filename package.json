@@ -5,6 +5,7 @@
   "type": "module",
   "main": "./dist/esm/index.js",
   "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
   "style": "./dist/ui-library.css",
   "exports": {
     ".": {
@@ -26,13 +27,13 @@
   ],
   "sideEffects": [
     "**/*.css",
-    "src/**/*.js",
     "vendor/**/*.js",
-    "dist/esm/**/*.js"
+    "dist/esm/vendor-modules.js"
   ],
   "license": "UNLICENSED",
   "devDependencies": {
     "@storybook/html-vite": "^10.6.9",
+    "esbuild": "^0.28.2",
     "storybook": "^10.6.9",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"

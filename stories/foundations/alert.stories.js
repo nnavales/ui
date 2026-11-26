@@ -1,3 +1,4 @@
+import { Icons } from "ui-library";
 // Foundations/Alert — CSS-only. Semantic variant only recolors icon/title.
 
 const view = (html, style = "") => {
@@ -7,7 +8,7 @@ const view = (html, style = "") => {
   return root;
 };
 
-const icon = (name, cls = "alert-icon") => window.Icons.create(name, cls).outerHTML;
+const icon = (name, cls = "alert-icon") => Icons.create(name, cls).outerHTML;
 
 const cell = (label, markup) =>
   `<div style="display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--border);border-radius:var(--radius);min-width:300px">` +

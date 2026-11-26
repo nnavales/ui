@@ -1,3 +1,4 @@
+import { ButtonGroup } from "ui-library";
 const buttonGroup = ({ vertical = false, separator = false, text = false, pressed = -1 } = {}) => {
   const root = document.createElement("div");
   root.className = `btn-group${vertical ? " btn-group-vertical" : ""}`;
@@ -21,7 +22,7 @@ const buttonGroup = ({ vertical = false, separator = false, text = false, presse
 
 const renderGroup = (options) => () => {
   const root = buttonGroup(options);
-  window.ButtonGroup.init(root);
+  ButtonGroup.init(root);
   return root;
 };
 
@@ -66,7 +67,7 @@ export const Gallery = {
     root.querySelectorAll("[data-specimen]").forEach((host, index) => {
       host.append(buttonGroup(variants[index][1]));
     });
-    window.ButtonGroup.init(root);
+    ButtonGroup.init(root);
     return root;
   },
 };

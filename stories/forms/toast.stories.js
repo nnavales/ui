@@ -1,5 +1,6 @@
+import { Toast } from "ui-library";
 const show = (canvasElement, options) => {
-  const id = window.Toast.add({ duration: 0, ...options });
+  const id = Toast.add({ duration: 0, ...options });
   if (canvasElement.__storyToastIds) canvasElement.__storyToastIds.push(id);
 };
 
@@ -18,7 +19,7 @@ export default {
   beforeEach: ({ canvasElement }) => {
     canvasElement.__storyToastIds = [];
     return () => {
-      (canvasElement.__storyToastIds || []).forEach((id) => window.Toast.close(id));
+      (canvasElement.__storyToastIds || []).forEach((id) => Toast.close(id));
       delete canvasElement.__storyToastIds;
     };
   },

@@ -1,11 +1,8 @@
-"use strict";
-(() => {
-    "use strict";
-    const chartWindow = window;
-    const ui = () => chartWindow.Chart.ui;
-    const tokens = () => chartWindow.Chart.tokens;
-    chartWindow.ChartCatalog = chartWindow.ChartCatalog || {};
-    Object.assign(chartWindow.ChartCatalog, {
+import { catalog } from "./catalog-registry.js";
+export function register(api) {
+    const ui = () => api.ui;
+    const tokens = () => api.tokens;
+    Object.assign(catalog, {
         pie: {
             id: "pie",
             title: "Pie",
@@ -16,7 +13,7 @@
                 const t = tokens();
                 const u = ui();
                 const { items, seriesName, valueLabel, shareLabel } = data;
-                const palette = chartWindow.Chart.ui.palette() || chartWindow.Chart.ui.charts(9);
+                const palette = api.ui.palette() || api.ui.charts(9);
                 const seriesData = items.map((item, i) => ({
                     name: item.name,
                     value: item.value,
@@ -54,7 +51,7 @@
                             data: seriesData,
                         }],
                 });
-                return chartWindow.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         scatter: {
@@ -89,7 +86,7 @@
                             data: points,
                         }],
                 });
-                return chartWindow.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         bubble: {
@@ -102,7 +99,7 @@
                 const t = tokens();
                 const u = ui();
                 const { labels, groups, amountLabel, frequencyLabel, ticketLabel } = data;
-                const palette = chartWindow.Chart.ui.palette() || chartWindow.Chart.ui.charts(9);
+                const palette = api.ui.palette() || api.ui.charts(9);
                 const series = groups.map((group, gi) => {
                     const color = palette[gi % palette.length];
                     return {
@@ -132,7 +129,7 @@
                     yAxis: Object.assign(u.valueAxis(), { scale: true, name: frequencyLabel }),
                     series,
                 });
-                return chartWindow.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         histogram: {
@@ -179,7 +176,7 @@
                             data: bins,
                         }],
                 });
-                return chartWindow.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         boxplot: {
@@ -243,7 +240,7 @@
                         },
                     ],
                 });
-                return chartWindow.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         "heatmap-cartesian": {
@@ -261,7 +258,7 @@
                 const { categories, months, matrix, seriesName, amountLabel, visualMin, visualMax, highLabel, lowLabel, } = data;
                 const palette = Array.isArray(data.colors) && data.colors.length
                     ? data.colors
-                    : chartWindow.Chart.ui.charts(9);
+                    : api.ui.charts(9);
                 const option = Object.assign(u.baseOption(), {
                     grid: { top: 8, left: 8, right: 8, bottom: 8, containLabel: true },
                     tooltip: Object.assign(u.tooltipBase(), {
@@ -301,7 +298,7 @@
                             emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
                         }],
                 });
-                return chartWindow.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
         candlestick: {
@@ -353,8 +350,8 @@
                             },
                         }],
                 });
-                return chartWindow.Chart.render(el, option);
+                return api.render(el, option);
             },
         },
     });
-})();
+}

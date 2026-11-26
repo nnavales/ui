@@ -1,3 +1,4 @@
+import { Card } from "ui-library";
 // Foundations/Card — data-card markup is hydrated by Card.init(root) at render.
 // Image/row/list variations are authored directly from the CSS utility classes.
 
@@ -5,7 +6,7 @@ const view = (html, style = "") => {
   const root = document.createElement("div");
   if (style) root.setAttribute("style", style);
   root.innerHTML = html.trim();
-  window.Card.init(root);
+  Card.init(root);
   return root;
 };
 

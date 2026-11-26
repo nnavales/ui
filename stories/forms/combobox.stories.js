@@ -1,3 +1,4 @@
+import { Combobox, Icons } from "ui-library";
 const frameworks = [
   ["react", "React"],
   ["vue", "Vue"],
@@ -71,8 +72,8 @@ const combobox = ({ variant = "single", open = false } = {}) => {
 
 const renderCombobox = (options) => () => {
   const root = combobox(options);
-  window.Icons.hydrate(root);
-  window.Combobox.init(root);
+  Icons.hydrate(root);
+  Combobox.init(root);
   return root;
 };
 
@@ -132,8 +133,8 @@ export const Gallery = {
     root.querySelectorAll("[data-specimen]").forEach((host, index) => {
       host.append(combobox(variants[index][1]));
     });
-    window.Icons.hydrate(root);
-    window.Combobox.init(root);
+    Icons.hydrate(root);
+    Combobox.init(root);
     return root;
   },
 };
