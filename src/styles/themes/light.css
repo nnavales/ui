@@ -27,9 +27,9 @@
     --chart-8: #0f6f6a;
     --chart-9: #1c6b85;
     /* Surfaces and text: two alternating tones, surface above bg */
-    --bg: #eef1f2;
+    --bg: #dde3e5;
     --foreground: #1e2224;
-    --surface: #dde3e5;
+    --surface: #eef1f2;
     --muted-foreground: #566266;
 
     /* Borders and form controls */

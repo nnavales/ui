@@ -1,4 +1,4 @@
-import "ui-library/bundle.css";
+import "ui-library/styles.css";
 
 /** @type {import('storybook').Preview} */
 const preview = {

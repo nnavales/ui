@@ -12,10 +12,8 @@ const config = {
       ...config.resolve,
       alias: {
         ...config.resolve?.alias,
-        // These are the package's declared public subpaths. At this commit the
-        // manifest points at files that were moved under src/, so alias only
-        // these two specifiers; stories never import internals.
-        "ui-library/bundle.css": new URL("../src/styles/bundle.css", import.meta.url).pathname,
+        // This commit publishes only a Classic JS bundle. Alias that declared
+        // public specifier; CSS now resolves through exports to dist/.
         "ui-library/bundle.js": new URL("../dist/ui-library.js", import.meta.url).pathname,
       },
     },

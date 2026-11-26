@@ -5,16 +5,16 @@
   "type": "module",
   "main": "./src/index.js",
   "module": "./src/index.js",
-  "style": "./src/styles/bundle.css",
+  "style": "./dist/ui-library.css",
   "exports": {
     ".": {
       "import": "./src/index.js",
       "default": "./src/index.js",
-      "style": "./src/styles/bundle.css"
+      "style": "./dist/ui-library.css"
     },
-    "./styles.css": "./src/styles/bundle.css",
+    "./styles.css": "./dist/ui-library.css",
     "./package.json": "./package.json",
-    "./bundle.css": "./src/styles/bundle.css",
+    "./bundle.css": "./dist/ui-library.css",
     "./bundle.js": "./dist/ui-library.js"
   },
   "files": [
@@ -41,6 +41,7 @@
   },
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build:storybook": "storybook build"
+    "build:storybook": "storybook build",
+    "build:css": "node scripts/build-css.mjs"
   }
 }
