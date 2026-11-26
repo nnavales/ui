@@ -5,6 +5,12 @@
     --scrollbar-thumb: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
 }
 
+/* SimpleBar draws every library scrollbar; use the same token as the native
+   one instead of its default black thumb. */
+.simplebar-scrollbar:before {
+    background: var(--scrollbar-thumb);
+}
+
 /* Firefox: use the standard properties. An opaque track keeps the thumb visible
    where overlay scrollbars would otherwise hide it completely. */
 @supports (-moz-orient: vertical) {

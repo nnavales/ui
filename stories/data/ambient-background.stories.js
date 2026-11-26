@@ -40,30 +40,3 @@ export const Default = {
     return root;
   },
 };
-
-export const FullscreenTrigger = {
-  render: () => {
-    const root = document.createElement("div");
-    root.style.maxWidth = "720px";
-
-    const toolbar = document.createElement("div");
-    toolbar.style.cssText = "display:flex;justify-content:flex-end;margin-bottom:12px";
-    const trigger = document.createElement("button");
-    trigger.className = "btn btn-secondary";
-    trigger.type = "button";
-    trigger.dataset.ambientFullscreen = "pending";
-    trigger.textContent = "Toggle fullscreen";
-    toolbar.appendChild(trigger);
-    root.appendChild(toolbar);
-
-    const host = createHost({
-      title: "Fullscreen demo",
-      body: "The button above toggles ambient--fullscreen; Escape also exits fullscreen.",
-    });
-    trigger.dataset.ambientFullscreen = host.id;
-    root.appendChild(host);
-
-    window.AmbientBackground.init(root);
-    return root;
-  },
-};

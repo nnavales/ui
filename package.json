@@ -3,14 +3,14 @@
   "version": "1.0.0",
   "description": "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system.",
   "type": "module",
-  "main": "./src/index.js",
-  "module": "./src/index.js",
+  "main": "./dist/esm/index.js",
+  "module": "./dist/esm/index.js",
   "style": "./dist/ui-library.css",
   "exports": {
     ".": {
       "style": "./dist/ui-library.css",
-      "import": "./src/index.js",
-      "default": "./src/index.js"
+      "import": "./dist/esm/index.js",
+      "default": "./dist/esm/index.js"
     },
     "./styles.css": "./dist/ui-library.css",
     "./package.json": "./package.json",
@@ -21,19 +21,20 @@
     "src/",
     "dist/",
     "licenses/",
-    "docs/"
+    "docs/",
+    "vendor/"
   ],
   "sideEffects": [
     "**/*.css",
-    "src/**/*.js"
+    "src/**/*.js",
+    "vendor/**/*.js",
+    "dist/esm/**/*.js"
   ],
   "license": "UNLICENSED",
-  "dependencies": {
-    "simplebar": "^6.3.3"
-  },
   "devDependencies": {
     "@storybook/html-vite": "^10.6.9",
     "storybook": "^10.6.9",
+    "typescript": "^7.0.2",
     "vite": "^8.3.8"
   },
   "allowScripts": {
@@ -42,6 +43,10 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build",
-    "build:css": "node scripts/build-css.mjs"
+    "build:css": "node scripts/build-css.mjs",
+    "build:vendor": "node scripts/build-vendor.mjs",
+    "build:js": "npm run build:esm && node scripts/build-js.mjs",
+    "typecheck": "tsc --noEmit",
+    "build:esm": "node scripts/build-esm.mjs"
   }
 }

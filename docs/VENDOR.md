@@ -1,47 +1,317 @@
-# Vendor integrity
+# Vendor sources
 
-Third-party sources are canonical in `src/components/*/vendor/`. Never edit them.
-The SHA-256 values below identify the exact bytes currently in the repository.
-If a file changes for any reason, its hash changes and this record must be reviewed.
+Third-party sources are canonical in `vendor/`. Never edit them.
+Generated artifacts under `dist/` come from these files and from first-party CSS/JS.
+Regenerate them with `npm run build:vendor`, `npm run build:js` and `npm run build:css`; do not hand-edit them.
+Prism component load order is recorded in `vendor/prism/load-order.json` (PrismJS 1.29.0).
 
-## Canonical third-party sources
+## Canonical files
 
-| File | SHA-256 |
-|---|---|
-| `src/components/chart/vendor/echarts.min.js` | `bf4a223524e40b77c304bec67e1222cf551f14880cf42c69dc046558e11c07b1` |
-| `src/components/code-block/vendor/prism-bash.min.js` | `6260814110e5182f2956e3bd257429548d9dbf2a9b66a63719b26cf9fac966a7` |
-| `src/components/code-block/vendor/prism-clike.min.js` | `c76ba4e240932bdc75546be30e550f5ba5e13815ff71511c76e9e27ac3072444` |
-| `src/components/code-block/vendor/prism-core.min.js` | `e2624d4f66cc5f171cd460896b106630f7666a1e638b42dd9ddefd0ca7758683` |
-| `src/components/code-block/vendor/prism-css.min.js` | `8c9760dba7f26ea842016919544dd9b73a78a36d5b07a1e9842c333ed18ab6ae` |
-| `src/components/code-block/vendor/prism-diff-highlight.min.js` | `775bfefc886a7d43acc543b7c08cfad67b83a9208e7d6677130ce19a4cacf7d5` |
-| `src/components/code-block/vendor/prism-diff-lang.min.js` | `f16816fb2242a84c6ff6715a48c6d0a3e469e3250912cb9f1b755ca537d02f48` |
-| `src/components/code-block/vendor/prism-go.min.js` | `1225b4afb593126d4082da5fd2b131aede39831c2b2a62d6b07ea025acd2bf3f` |
-| `src/components/code-block/vendor/prism-javascript.min.js` | `0345ea83e12b7b974e953c79a64dea35a40308309449db70b82020fb688ac321` |
-| `src/components/code-block/vendor/prism-json.min.js` | `956d86baa5ae7ec4106758f354ac2d140bdcd7fc103dece02f73ed12b8d663e4` |
-| `src/components/code-block/vendor/prism-jsx.min.js` | `0c8b80e4d98f6813ef95fd0e7ae2862cc0804ec305e0ad1f99c0a4bb7c28f865` |
-| `src/components/code-block/vendor/prism-line-highlight.min.js` | `063ece5bd3ad41dcb2834ce96682fc0f1f0424071537a8f714ec722925c0f8fa` |
-| `src/components/code-block/vendor/prism-line-numbers.min.js` | `f5c99feed70b757a4ab0f8bfd80584f773db6694e9e0ce2dab3164fa55a89a35` |
-| `src/components/code-block/vendor/prism-markup.min.js` | `879fc9d256c352d980e053857fa707330853b8bfb67ce284ea661a24dec5756e` |
-| `src/components/code-block/vendor/prism-python.min.js` | `ed4385685bcf2d4935c8dbbab4bde16603da1329e092d2bf36c3dadd67e9a85c` |
-| `src/components/code-block/vendor/prism-rust.min.js` | `8ca261bb964333c717703059de8ff81e80a75d52c637913ef6f982da1ee82acb` |
-| `src/components/code-block/vendor/prism-sql.min.js` | `3fc5f8ce69950ec73adc972f061df42aaea78faa4864709134ea2adc083f3a33` |
-| `src/components/code-block/vendor/prism-tsx.min.js` | `752c15ed4ff1d03e042b407b332892e1097d5f5e348861e2e26db20d71b349bf` |
-| `src/components/code-block/vendor/prism-typescript.min.js` | `852f5513bb9ca9db247f86ecfce74acc91c541749d34929157240518fef8152a` |
-| `src/components/scroll-area/vendor/simplebar.css` | `b3d14876bcaeab0ddaba38322ad496a6683ef307162b4d6ff236d34ed62045f8` |
-| `src/components/scroll-area/vendor/simplebar.min.js` | `1be06d2afe222d2488d2f861bd4bfea2fb031ff5f50aa261b68e864d682fc660` |
+| File |
+|---|
+| `vendor/echarts/echarts.min.js` |
+| `vendor/prism/load-order.json` |
+| `vendor/prism/prism-abap.min.js` |
+| `vendor/prism/prism-abnf.min.js` |
+| `vendor/prism/prism-actionscript.min.js` |
+| `vendor/prism/prism-ada.min.js` |
+| `vendor/prism/prism-agda.min.js` |
+| `vendor/prism/prism-al.min.js` |
+| `vendor/prism/prism-antlr4.min.js` |
+| `vendor/prism/prism-apacheconf.min.js` |
+| `vendor/prism/prism-apex.min.js` |
+| `vendor/prism/prism-apl.min.js` |
+| `vendor/prism/prism-applescript.min.js` |
+| `vendor/prism/prism-aql.min.js` |
+| `vendor/prism/prism-arduino.min.js` |
+| `vendor/prism/prism-arff.min.js` |
+| `vendor/prism/prism-armasm.min.js` |
+| `vendor/prism/prism-arturo.min.js` |
+| `vendor/prism/prism-asciidoc.min.js` |
+| `vendor/prism/prism-asm6502.min.js` |
+| `vendor/prism/prism-asmatmel.min.js` |
+| `vendor/prism/prism-aspnet.min.js` |
+| `vendor/prism/prism-autohotkey.min.js` |
+| `vendor/prism/prism-autoit.min.js` |
+| `vendor/prism/prism-avisynth.min.js` |
+| `vendor/prism/prism-avro-idl.min.js` |
+| `vendor/prism/prism-awk.min.js` |
+| `vendor/prism/prism-bash.min.js` |
+| `vendor/prism/prism-basic.min.js` |
+| `vendor/prism/prism-batch.min.js` |
+| `vendor/prism/prism-bbcode.min.js` |
+| `vendor/prism/prism-bbj.min.js` |
+| `vendor/prism/prism-bicep.min.js` |
+| `vendor/prism/prism-birb.min.js` |
+| `vendor/prism/prism-bison.min.js` |
+| `vendor/prism/prism-bnf.min.js` |
+| `vendor/prism/prism-bqn.min.js` |
+| `vendor/prism/prism-brainfuck.min.js` |
+| `vendor/prism/prism-brightscript.min.js` |
+| `vendor/prism/prism-bro.min.js` |
+| `vendor/prism/prism-bsl.min.js` |
+| `vendor/prism/prism-c.min.js` |
+| `vendor/prism/prism-cfscript.min.js` |
+| `vendor/prism/prism-chaiscript.min.js` |
+| `vendor/prism/prism-cil.min.js` |
+| `vendor/prism/prism-cilkc.min.js` |
+| `vendor/prism/prism-cilkcpp.min.js` |
+| `vendor/prism/prism-clike.min.js` |
+| `vendor/prism/prism-clojure.min.js` |
+| `vendor/prism/prism-cmake.min.js` |
+| `vendor/prism/prism-cobol.min.js` |
+| `vendor/prism/prism-coffeescript.min.js` |
+| `vendor/prism/prism-concurnas.min.js` |
+| `vendor/prism/prism-cooklang.min.js` |
+| `vendor/prism/prism-coq.min.js` |
+| `vendor/prism/prism-core.min.js` |
+| `vendor/prism/prism-cpp.min.js` |
+| `vendor/prism/prism-crystal.min.js` |
+| `vendor/prism/prism-csharp.min.js` |
+| `vendor/prism/prism-cshtml.min.js` |
+| `vendor/prism/prism-csp.min.js` |
+| `vendor/prism/prism-css-extras.min.js` |
+| `vendor/prism/prism-css.min.js` |
+| `vendor/prism/prism-csv.min.js` |
+| `vendor/prism/prism-cue.min.js` |
+| `vendor/prism/prism-cypher.min.js` |
+| `vendor/prism/prism-d.min.js` |
+| `vendor/prism/prism-dart.min.js` |
+| `vendor/prism/prism-dataweave.min.js` |
+| `vendor/prism/prism-dax.min.js` |
+| `vendor/prism/prism-dhall.min.js` |
+| `vendor/prism/prism-diff.min.js` |
+| `vendor/prism/prism-django.min.js` |
+| `vendor/prism/prism-dns-zone-file.min.js` |
+| `vendor/prism/prism-docker.min.js` |
+| `vendor/prism/prism-dot.min.js` |
+| `vendor/prism/prism-ebnf.min.js` |
+| `vendor/prism/prism-editorconfig.min.js` |
+| `vendor/prism/prism-eiffel.min.js` |
+| `vendor/prism/prism-ejs.min.js` |
+| `vendor/prism/prism-elixir.min.js` |
+| `vendor/prism/prism-elm.min.js` |
+| `vendor/prism/prism-erb.min.js` |
+| `vendor/prism/prism-erlang.min.js` |
+| `vendor/prism/prism-etlua.min.js` |
+| `vendor/prism/prism-excel-formula.min.js` |
+| `vendor/prism/prism-factor.min.js` |
+| `vendor/prism/prism-false.min.js` |
+| `vendor/prism/prism-firestore-security-rules.min.js` |
+| `vendor/prism/prism-flow.min.js` |
+| `vendor/prism/prism-fortran.min.js` |
+| `vendor/prism/prism-fsharp.min.js` |
+| `vendor/prism/prism-ftl.min.js` |
+| `vendor/prism/prism-gap.min.js` |
+| `vendor/prism/prism-gcode.min.js` |
+| `vendor/prism/prism-gdscript.min.js` |
+| `vendor/prism/prism-gedcom.min.js` |
+| `vendor/prism/prism-gettext.min.js` |
+| `vendor/prism/prism-gherkin.min.js` |
+| `vendor/prism/prism-git.min.js` |
+| `vendor/prism/prism-glsl.min.js` |
+| `vendor/prism/prism-gml.min.js` |
+| `vendor/prism/prism-gn.min.js` |
+| `vendor/prism/prism-go-module.min.js` |
+| `vendor/prism/prism-go.min.js` |
+| `vendor/prism/prism-gradle.min.js` |
+| `vendor/prism/prism-graphql.min.js` |
+| `vendor/prism/prism-groovy.min.js` |
+| `vendor/prism/prism-haml.min.js` |
+| `vendor/prism/prism-handlebars.min.js` |
+| `vendor/prism/prism-haskell.min.js` |
+| `vendor/prism/prism-haxe.min.js` |
+| `vendor/prism/prism-hcl.min.js` |
+| `vendor/prism/prism-hlsl.min.js` |
+| `vendor/prism/prism-hoon.min.js` |
+| `vendor/prism/prism-hpkp.min.js` |
+| `vendor/prism/prism-hsts.min.js` |
+| `vendor/prism/prism-http.min.js` |
+| `vendor/prism/prism-ichigojam.min.js` |
+| `vendor/prism/prism-icon.min.js` |
+| `vendor/prism/prism-icu-message-format.min.js` |
+| `vendor/prism/prism-idris.min.js` |
+| `vendor/prism/prism-iecst.min.js` |
+| `vendor/prism/prism-ignore.min.js` |
+| `vendor/prism/prism-inform7.min.js` |
+| `vendor/prism/prism-ini.min.js` |
+| `vendor/prism/prism-io.min.js` |
+| `vendor/prism/prism-j.min.js` |
+| `vendor/prism/prism-java.min.js` |
+| `vendor/prism/prism-javadoc.min.js` |
+| `vendor/prism/prism-javadoclike.min.js` |
+| `vendor/prism/prism-javascript.min.js` |
+| `vendor/prism/prism-javastacktrace.min.js` |
+| `vendor/prism/prism-jexl.min.js` |
+| `vendor/prism/prism-jolie.min.js` |
+| `vendor/prism/prism-jq.min.js` |
+| `vendor/prism/prism-js-extras.min.js` |
+| `vendor/prism/prism-js-templates.min.js` |
+| `vendor/prism/prism-jsdoc.min.js` |
+| `vendor/prism/prism-json.min.js` |
+| `vendor/prism/prism-json5.min.js` |
+| `vendor/prism/prism-jsonp.min.js` |
+| `vendor/prism/prism-jsstacktrace.min.js` |
+| `vendor/prism/prism-jsx.min.js` |
+| `vendor/prism/prism-julia.min.js` |
+| `vendor/prism/prism-keepalived.min.js` |
+| `vendor/prism/prism-keyman.min.js` |
+| `vendor/prism/prism-kotlin.min.js` |
+| `vendor/prism/prism-kumir.min.js` |
+| `vendor/prism/prism-kusto.min.js` |
+| `vendor/prism/prism-latex.min.js` |
+| `vendor/prism/prism-latte.min.js` |
+| `vendor/prism/prism-less.min.js` |
+| `vendor/prism/prism-lilypond.min.js` |
+| `vendor/prism/prism-linker-script.min.js` |
+| `vendor/prism/prism-liquid.min.js` |
+| `vendor/prism/prism-lisp.min.js` |
+| `vendor/prism/prism-livescript.min.js` |
+| `vendor/prism/prism-llvm.min.js` |
+| `vendor/prism/prism-log.min.js` |
+| `vendor/prism/prism-lolcode.min.js` |
+| `vendor/prism/prism-lua.min.js` |
+| `vendor/prism/prism-magma.min.js` |
+| `vendor/prism/prism-makefile.min.js` |
+| `vendor/prism/prism-markdown.min.js` |
+| `vendor/prism/prism-markup-templating.min.js` |
+| `vendor/prism/prism-markup.min.js` |
+| `vendor/prism/prism-mata.min.js` |
+| `vendor/prism/prism-matlab.min.js` |
+| `vendor/prism/prism-maxscript.min.js` |
+| `vendor/prism/prism-mel.min.js` |
+| `vendor/prism/prism-mermaid.min.js` |
+| `vendor/prism/prism-metafont.min.js` |
+| `vendor/prism/prism-mizar.min.js` |
+| `vendor/prism/prism-mongodb.min.js` |
+| `vendor/prism/prism-monkey.min.js` |
+| `vendor/prism/prism-moonscript.min.js` |
+| `vendor/prism/prism-n1ql.min.js` |
+| `vendor/prism/prism-n4js.min.js` |
+| `vendor/prism/prism-nand2tetris-hdl.min.js` |
+| `vendor/prism/prism-naniscript.min.js` |
+| `vendor/prism/prism-nasm.min.js` |
+| `vendor/prism/prism-neon.min.js` |
+| `vendor/prism/prism-nevod.min.js` |
+| `vendor/prism/prism-nginx.min.js` |
+| `vendor/prism/prism-nim.min.js` |
+| `vendor/prism/prism-nix.min.js` |
+| `vendor/prism/prism-nsis.min.js` |
+| `vendor/prism/prism-objectivec.min.js` |
+| `vendor/prism/prism-ocaml.min.js` |
+| `vendor/prism/prism-odin.min.js` |
+| `vendor/prism/prism-opencl.min.js` |
+| `vendor/prism/prism-openqasm.min.js` |
+| `vendor/prism/prism-oz.min.js` |
+| `vendor/prism/prism-parigp.min.js` |
+| `vendor/prism/prism-parser.min.js` |
+| `vendor/prism/prism-pascal.min.js` |
+| `vendor/prism/prism-pascaligo.min.js` |
+| `vendor/prism/prism-pcaxis.min.js` |
+| `vendor/prism/prism-peoplecode.min.js` |
+| `vendor/prism/prism-perl.min.js` |
+| `vendor/prism/prism-php-extras.min.js` |
+| `vendor/prism/prism-php.min.js` |
+| `vendor/prism/prism-phpdoc.min.js` |
+| `vendor/prism/prism-plant-uml.min.js` |
+| `vendor/prism/prism-plsql.min.js` |
+| `vendor/prism/prism-powerquery.min.js` |
+| `vendor/prism/prism-powershell.min.js` |
+| `vendor/prism/prism-processing.min.js` |
+| `vendor/prism/prism-prolog.min.js` |
+| `vendor/prism/prism-promql.min.js` |
+| `vendor/prism/prism-properties.min.js` |
+| `vendor/prism/prism-protobuf.min.js` |
+| `vendor/prism/prism-psl.min.js` |
+| `vendor/prism/prism-pug.min.js` |
+| `vendor/prism/prism-puppet.min.js` |
+| `vendor/prism/prism-pure.min.js` |
+| `vendor/prism/prism-purebasic.min.js` |
+| `vendor/prism/prism-purescript.min.js` |
+| `vendor/prism/prism-python.min.js` |
+| `vendor/prism/prism-q.min.js` |
+| `vendor/prism/prism-qml.min.js` |
+| `vendor/prism/prism-qore.min.js` |
+| `vendor/prism/prism-qsharp.min.js` |
+| `vendor/prism/prism-r.min.js` |
+| `vendor/prism/prism-racket.min.js` |
+| `vendor/prism/prism-reason.min.js` |
+| `vendor/prism/prism-regex.min.js` |
+| `vendor/prism/prism-rego.min.js` |
+| `vendor/prism/prism-renpy.min.js` |
+| `vendor/prism/prism-rescript.min.js` |
+| `vendor/prism/prism-rest.min.js` |
+| `vendor/prism/prism-rip.min.js` |
+| `vendor/prism/prism-roboconf.min.js` |
+| `vendor/prism/prism-robotframework.min.js` |
+| `vendor/prism/prism-ruby.min.js` |
+| `vendor/prism/prism-rust.min.js` |
+| `vendor/prism/prism-sas.min.js` |
+| `vendor/prism/prism-sass.min.js` |
+| `vendor/prism/prism-scala.min.js` |
+| `vendor/prism/prism-scheme.min.js` |
+| `vendor/prism/prism-scss.min.js` |
+| `vendor/prism/prism-shell-session.min.js` |
+| `vendor/prism/prism-smali.min.js` |
+| `vendor/prism/prism-smalltalk.min.js` |
+| `vendor/prism/prism-smarty.min.js` |
+| `vendor/prism/prism-sml.min.js` |
+| `vendor/prism/prism-solidity.min.js` |
+| `vendor/prism/prism-solution-file.min.js` |
+| `vendor/prism/prism-soy.min.js` |
+| `vendor/prism/prism-sparql.min.js` |
+| `vendor/prism/prism-splunk-spl.min.js` |
+| `vendor/prism/prism-sqf.min.js` |
+| `vendor/prism/prism-sql.min.js` |
+| `vendor/prism/prism-squirrel.min.js` |
+| `vendor/prism/prism-stan.min.js` |
+| `vendor/prism/prism-stata.min.js` |
+| `vendor/prism/prism-stylus.min.js` |
+| `vendor/prism/prism-supercollider.min.js` |
+| `vendor/prism/prism-swift.min.js` |
+| `vendor/prism/prism-systemd.min.js` |
+| `vendor/prism/prism-t4-cs.min.js` |
+| `vendor/prism/prism-t4-templating.min.js` |
+| `vendor/prism/prism-t4-vb.min.js` |
+| `vendor/prism/prism-tap.min.js` |
+| `vendor/prism/prism-tcl.min.js` |
+| `vendor/prism/prism-textile.min.js` |
+| `vendor/prism/prism-toml.min.js` |
+| `vendor/prism/prism-tremor.min.js` |
+| `vendor/prism/prism-tsx.min.js` |
+| `vendor/prism/prism-tt2.min.js` |
+| `vendor/prism/prism-turtle.min.js` |
+| `vendor/prism/prism-twig.min.js` |
+| `vendor/prism/prism-typescript.min.js` |
+| `vendor/prism/prism-typoscript.min.js` |
+| `vendor/prism/prism-unrealscript.min.js` |
+| `vendor/prism/prism-uorazor.min.js` |
+| `vendor/prism/prism-uri.min.js` |
+| `vendor/prism/prism-v.min.js` |
+| `vendor/prism/prism-vala.min.js` |
+| `vendor/prism/prism-vbnet.min.js` |
+| `vendor/prism/prism-velocity.min.js` |
+| `vendor/prism/prism-verilog.min.js` |
+| `vendor/prism/prism-vhdl.min.js` |
+| `vendor/prism/prism-vim.min.js` |
+| `vendor/prism/prism-visual-basic.min.js` |
+| `vendor/prism/prism-warpscript.min.js` |
+| `vendor/prism/prism-wasm.min.js` |
+| `vendor/prism/prism-web-idl.min.js` |
+| `vendor/prism/prism-wgsl.min.js` |
+| `vendor/prism/prism-wiki.min.js` |
+| `vendor/prism/prism-wolfram.min.js` |
+| `vendor/prism/prism-wren.min.js` |
+| `vendor/prism/prism-xeora.min.js` |
+| `vendor/prism/prism-xml-doc.min.js` |
+| `vendor/prism/prism-xojo.min.js` |
+| `vendor/prism/prism-xquery.min.js` |
+| `vendor/prism/prism-yaml.min.js` |
+| `vendor/prism/prism-yang.min.js` |
+| `vendor/prism/prism-zig.min.js` |
+| `vendor/simplebar/simplebar.css` |
+| `vendor/simplebar/simplebar.min.js` |
 
-## Generated artifacts
-
-These files are produced from the canonical sources above and from first-party CSS/JS.
-Regenerate them with the build scripts; do not hand-edit them.
-
-| Artifact | SHA-256 |
-|---|---|
-| `dist/prism.js` | `6ec145c164afe89d9d587def658ee49c5c574725e5d480053e3271dfe60a9997` |
-| `dist/echarts.js` | `5dfab463093da4b4ea30f2c196fec11738d324993382a3fe3a0d0c2afc41d4c6` |
-| `dist/ui-library.js` | `94009bc11ec1518437303c9d11ebb1b6385e48e36735b6778b619fa88ae5fc77` |
-| `dist/ui-library.css` | `9de8a19eb9e664267e072057b68e3c6e469933b03a6bf910880bcf5bfc70a339` |
-
-Canonical files: 21.
+Total: 302 files.
 
 Licenses and notices live in `licenses/` and `docs/THIRD_PARTY_NOTICES.md`.

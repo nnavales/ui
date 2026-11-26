@@ -23,13 +23,13 @@ const modal = ({ centered = false, destructive = false, autofocus = false } = {}
       <div class="dialog-content">
         <div class="field">
           <label class="label" for="${id}-input">Confirmation</label>
-          <input class="input" id="${id}-input" type="text" placeholder="Type a note"${
+          <input class="input input-secondary" id="${id}-input" type="text" placeholder="Type a note"${
             autofocus ? " autofocus" : ""
           }>
         </div>
       </div>
       <div class="dialog-footer">
-        <button class="btn" type="button" data-modal-close>Cancel</button>
+        <button class="btn btn-ghost" type="button" data-modal-close>Cancel</button>
         <button class="btn ${destructive ? "btn-destructive" : "btn-action"}" type="button" data-modal-close>
           ${destructive ? "Delete project" : "Save changes"}
         </button>
@@ -48,6 +48,7 @@ const renderModal = (options) => () => {
 
 export default {
   title: "Forms/Modal",
+  parameters: { layout: "fullscreen" },
   beforeEach: ({ canvasElement }) => () => {
     const host = canvasElement.__storyModalHost || activeHost;
     if (host) {

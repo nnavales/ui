@@ -5,8 +5,9 @@ const frameworks = [
   ["angular", "Angular"],
 ];
 
-const option = ([value, label], selected = false) =>
-  `<div class="combobox-item" data-value="${value}"${selected ? " data-selected" : ""}>${label}</div>`;
+const option = ([value, label], selected = false, icon = "infoCircle") =>
+  `<div class="combobox-item" data-value="${value}"${selected ? " data-selected" : ""}>` +
+  `<span data-icon="${icon}"></span>${label}</div>`;
 
 const combobox = ({ variant = "single", open = false } = {}) => {
   const root = document.createElement("div");

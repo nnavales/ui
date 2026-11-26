@@ -23,7 +23,7 @@ const datePicker = ({ mode = "single", presets = false, secondary = false, local
       <div class="popover-content date-picker-content" data-picker-content>
         <div class="date-picker-layout">
           ${presets ? '<div class="date-picker-presets" data-picker-presets></div>' : ""}
-          <div class="date-picker-main"><div data-picker-calendar></div></div>
+          <div class="date-picker-main"><div class="calendar-basic" data-picker-calendar></div></div>
         </div>
       </div>
     </div>`;
@@ -61,13 +61,15 @@ export const Presets = {
   play: openOnPlay,
 };
 
-export const Secondary = {
-  render: renderDatePicker({ secondary: true }),
+export const Spanish = {
+  render: renderDatePicker({ locale: "es" }),
   play: openOnPlay,
 };
 
-export const Spanish = {
-  render: renderDatePicker({ locale: "es" }),
+// Same layout with inverted tones: the panel and calendar use `bg`, and the
+// month/year selectors switch to `surface` to keep the same contrast.
+export const Secondary = {
+  render: renderDatePicker({ secondary: true }),
   play: openOnPlay,
 };
 
@@ -79,8 +81,8 @@ export const Gallery = {
       ["Default", {}],
       ["Range", { mode: "range" }],
       ["Presets", { mode: "range", presets: true }],
-      ["Secondary", { secondary: true }],
       ["Spanish", { locale: "es" }],
+      ["Secondary", { secondary: true }],
     ];
     root.innerHTML = variants
       .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)

@@ -1545,7 +1545,7 @@ a.badge:not(.badge-destructive):not(.badge-custom):hover {
     width: 6px;
     height: 6px;
     padding: 0;
-    background: var(--border);
+    background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
     border: 0;
     border-radius: var(--radius-full);
     outline: none;
@@ -1583,11 +1583,15 @@ a.badge:not(.badge-destructive):not(.badge-custom):hover {
     min-height: 100dvh;
 }
 
-.chart-card {
+.chart-card,
+.chart-chrome {
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
     padding: var(--spacing-4);
+}
+
+.chart-card {
     background: var(--surface);
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
@@ -1596,6 +1600,7 @@ a.badge:not(.badge-destructive):not(.badge-custom):hover {
 
 
 .chart-card-header {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
@@ -1634,12 +1639,21 @@ a.badge:not(.badge-destructive):not(.badge-custom):hover {
     align-items: center;
     justify-content: flex-end;
     gap: var(--spacing-2);
+    /* Matches the inset of an action-button icon when the header has one. */
+    padding-inline-end: 6px;
 }
 
+/* The action sits in the title row but is taken out of flow so its height
+   cannot change the gap between title and description. */
 .chart-card-expand,
 .chart-card-header > .btn {
-    grid-area: action;
-    justify-self: end;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+}
+
+.chart-card-header:has(> .btn) .chart-card-title {
+    padding-inline-end: calc(var(--control-height-sm) + var(--spacing-2));
 }
 
 .chart-card-legend-strip {
@@ -1882,7 +1896,10 @@ a.badge:not(.badge-destructive):not(.badge-custom):hover {
 }
 
 .code-block-copy {
+    padding: 0;
     color: var(--code-comment);
+    background: transparent;
+    border: 0;
 }
 
 .code-block-copy:hover {
@@ -2826,7 +2843,14 @@ a.badge:not(.badge-destructive):not(.badge-custom):hover {
 .popover-content.date-picker-content {
     width: max-content;
     max-inline-size: calc(100vw - var(--spacing-4));
-    padding: var(--spacing-2);
+    padding: var(--spacing-3);
+}
+
+/* The panel supplies the same inset a standalone Calendar card does, so the
+   nested calendar must not add a second layer of padding. */
+.date-picker-content .calendar-basic {
+    padding: 0;
+    inline-size: auto;
 }
 
 .date-picker-layout {
@@ -4117,6 +4141,10 @@ a.badge:not(.badge-destructive):not(.badge-custom):hover {
 .metric-card-change > :last-child { color: var(--muted-foreground); }
 
 
+.metric-card-change + .metric-card-footer {
+    margin-block-start: calc(-1 * var(--spacing-2));
+}
+
 .metric-card-footer {
     margin-block-start: auto;
     font-size: var(--metric-card-meta-size);
@@ -5009,6 +5037,12 @@ body.modal-open {
 :root {
     --scrollbar-size: 9px;
     --scrollbar-thumb: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+}
+
+/* SimpleBar draws every library scrollbar; use the same token as the native
+   one instead of its default black thumb. */
+.simplebar-scrollbar:before {
+    background: var(--scrollbar-thumb);
 }
 
 /* Firefox: use the standard properties. An opaque track keeps the thumb visible
@@ -6231,6 +6265,7 @@ body.modal-open {
     align-items: flex-start;
     gap: var(--spacing-2);
     margin-block-end: var(--spacing-2);
+    min-block-size: var(--toast-step);
     padding: var(--spacing-3);
     background: var(--surface);
     border-radius: var(--radius);

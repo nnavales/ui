@@ -1,7 +1,8 @@
 let uid = 0;
 
-const option = (value, label, selected = false) =>
-  `<div class="select-item" data-value="${value}"${selected ? " data-selected" : ""}>${label}</div>`;
+const option = (value, label, selected = false, icon = "infoCircle") =>
+  `<div class="select-item" data-value="${value}"${selected ? " data-selected" : ""}>` +
+  `<span data-icon="${icon}"></span>${label}</div>`;
 
 const select = ({ variant = "default", open = false } = {}) => {
   const root = document.createElement("div");

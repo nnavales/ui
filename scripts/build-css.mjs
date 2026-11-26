@@ -51,7 +51,7 @@ for (const dir of componentDirs) {
     componentFiles.push(`src/components/${dir}/${file}`);
   }
   // The canonical SimpleBar stylesheet is inserted after resizable.css.
-  if (dir === "resizable") componentFiles.push("src/components/scroll-area/vendor/simplebar.css");
+  if (dir === "resizable") componentFiles.push("vendor/simplebar/simplebar.css");
 }
 
 const css = HEADER + inlineGlobal().trim() + "\n\n" +

@@ -42,7 +42,14 @@
 .popover-content.date-picker-content {
     width: max-content;
     max-inline-size: calc(100vw - var(--spacing-4));
-    padding: var(--spacing-2);
+    padding: var(--spacing-3);
+}
+
+/* The panel supplies the same inset a standalone Calendar card does, so the
+   nested calendar must not add a second layer of padding. */
+.date-picker-content .calendar-basic {
+    padding: 0;
+    inline-size: auto;
 }
 
 .date-picker-layout {

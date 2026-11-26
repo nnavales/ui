@@ -125,6 +125,10 @@
 .metric-card-change > :last-child { color: var(--muted-foreground); }
 
 
+.metric-card-change + .metric-card-footer {
+    margin-block-start: calc(-1 * var(--spacing-2));
+}
+
 .metric-card-footer {
     margin-block-start: auto;
     font-size: var(--metric-card-meta-size);

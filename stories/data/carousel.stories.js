@@ -18,8 +18,10 @@ function createCarousel({ label, showDots, controlsClass }) {
 
   const viewport = document.createElement("div");
   viewport.className = "carousel-viewport";
+  viewport.dataset.carouselViewport = "";
   const content = document.createElement("div");
   content.className = "carousel-content";
+  content.dataset.carouselContent = "";
 
   slides.forEach((slide) => {
     const item = document.createElement("div");
@@ -29,7 +31,7 @@ function createCarousel({ label, showDots, controlsClass }) {
     const card = document.createElement("div");
     card.style.cssText =
       "margin:0 8px;padding:32px;min-height:120px;" +
-      "border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)";
+      "border-radius:var(--radius);background:var(--surface)";
     const heading = document.createElement("h3");
     heading.textContent = slide.title;
     heading.style.cssText = "margin:0 0 8px;font-size:18px;color:var(--foreground)";
@@ -52,6 +54,7 @@ function createCarousel({ label, showDots, controlsClass }) {
   prev.type = "button";
   prev.dataset.carouselPrev = "";
   prev.setAttribute("aria-label", "Previous slide");
+  prev.innerHTML = window.Icons.create("chevronLeft").outerHTML;
 
   if (showDots) {
     const dots = document.createElement("div");
@@ -67,6 +70,7 @@ function createCarousel({ label, showDots, controlsClass }) {
   next.type = "button";
   next.dataset.carouselNext = "";
   next.setAttribute("aria-label", "Next slide");
+  next.innerHTML = window.Icons.create("chevronRight").outerHTML;
   controls.appendChild(next);
 
   carousel.appendChild(controls);

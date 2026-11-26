@@ -2,9 +2,9 @@ export default {
   title: "Data/CodeBlock",
 };
 
-function createBlock({ filename, language, lines, collapsedHeight }) {
+function createBlock({ filename, language, lines, collapsedHeight, lineNumbers = false, highlight = "" }) {
   const block = document.createElement("div");
-  block.className = "code-block";
+  block.className = "code-block" + (lineNumbers ? " line-numbers" : "");
   if (collapsedHeight) block.dataset.collapsedHeight = String(collapsedHeight);
 
   const header = document.createElement("div");
@@ -23,6 +23,12 @@ function createBlock({ filename, language, lines, collapsedHeight }) {
   code.className = "language-" + language;
   code.textContent = lines.join("\n");
   pre.appendChild(code);
+  if (highlight) {
+    const band = document.createElement("div");
+    band.className = "line-highlight";
+    band.dataset.line = highlight;
+    pre.insertBefore(band, code);
+  }
 
   block.append(header, pre);
   return block;
@@ -90,6 +96,45 @@ export const CollapsedHeight = {
         "const keys = ['a', 'b', 'c'];",
         "const values = keys.map(get);",
         "console.log(values);",
+      ],
+    }));
+    window.CodeBlock.init(root);
+    return root;
+  },
+};
+
+export const LineNumbers = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.maxWidth = "720px";
+    root.appendChild(createBlock({
+      filename: "numbered.js",
+      language: "js",
+      lineNumbers: true,
+      lines: [
+        "const prices = [12, 19, 14, 23];",
+        "const total = prices.reduce((sum, n) => sum + n, 0);",
+        "console.log(\"Total:\", total);",
+      ],
+    }));
+    window.CodeBlock.init(root);
+    return root;
+  },
+};
+
+export const LineHighlight = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.maxWidth = "720px";
+    root.appendChild(createBlock({
+      filename: "highlight.js",
+      language: "js",
+      lineNumbers: true,
+      highlight: "2-3",
+      lines: [
+        "const prices = [12, 19, 14, 23];",
+        "const total = prices.reduce((sum, n) => sum + n, 0);",
+        "console.log(\"Total:\", total);",
       ],
     }));
     window.CodeBlock.init(root);

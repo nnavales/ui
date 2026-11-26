@@ -13,7 +13,7 @@ const floating = ({ kind = "popover", side = "bottom" } = {}) => {
         </div>
         <div class="field">
           <label class="label" for="popover-width">Width</label>
-          <input class="input" id="popover-width" type="text" value="320px">
+          <input class="input input-secondary" id="popover-width" type="text" value="320px">
         </div>
       </div>`;
   } else if (kind === "tooltip") {
@@ -70,14 +70,33 @@ export const HoverCardOpen = {
 };
 
 export const Sides = {
+  // The panel flips to the opposite side when there is not enough room, so
+  // each trigger sits far enough from the viewport edges for its named side.
+  parameters: { layout: "fullscreen" },
   render: () => {
     const root = document.createElement("div");
-    root.style.cssText = "display:flex;gap:16px;padding:80px 16px";
-    ["top", "bottom", "left", "right"].forEach((side) => {
-      root.append(floating({ side }));
+    root.style.cssText = "position:relative;width:100%;height:100vh;min-height:600px";
+    const note = document.createElement("p");
+    note.className = "type-caption";
+    note.style.cssText = "position:absolute;top:16px;left:16px;margin:0";
+    note.textContent = "Each button requests a side; the panel flips only when there is not enough room.";
+    root.append(note);
+    [
+      ["top", 30, 43],
+      ["bottom", 62, 43],
+      ["left", 30, 62],
+      ["right", 62, 78],
+    ].forEach(([side, x, y]) => {
+      const host = floating({ side });
+      host.style.cssText = `position:absolute;left:${x}%;top:${y}%`;
+      host.querySelector("button").textContent = `Open ${side}`;
+      root.append(host);
     });
     window.Popover.init(root);
     return root;
+  },
+  play: ({ canvasElement }) => {
+    canvasElement.querySelectorAll(".popover").forEach((host) => host._popover?.open());
   },
 };
 

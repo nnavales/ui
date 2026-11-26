@@ -55,7 +55,7 @@
     width: 6px;
     height: 6px;
     padding: 0;
-    background: var(--border);
+    background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
     border: 0;
     border-radius: var(--radius-full);
     outline: none;

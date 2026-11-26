@@ -53,7 +53,7 @@ export const Groups = story(`
       </li>
       <li class="navigation-menu-item">
         <button class="navigation-menu-trigger" type="button">Platform</button>
-        <div class="navigation-menu-content-grid">
+        <div class="navigation-menu-content navigation-menu-content-grid">
           <div class="navigation-menu-group">
             <div class="type-caption" style="margin:0;">Build</div>
             <a class="navigation-menu-link" href="#studio">
@@ -115,6 +115,42 @@ export const ActiveLink = story(`
   </nav>
 `, activateActiveLink);
 
+export const Multiple = story(`
+  <p class="type-caption">Two independent navigations and a set of actions in the same toolbar. Each navigation keeps its own open menu and indicator.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;">
+    <nav class="navigation-menu" aria-label="Sections">
+      <ul class="navigation-menu-list">
+        <li class="navigation-menu-item">
+          <button class="navigation-menu-trigger" type="button">Product</button>
+          <div class="navigation-menu-content">
+            <a class="navigation-menu-link" href="#overview">Overview</a>
+            <a class="navigation-menu-link" href="#analytics">Analytics</a>
+          </div>
+        </li>
+        <li class="navigation-menu-item"><a class="navigation-menu-link" href="#docs">Docs</a></li>
+      </ul>
+      <span class="navigation-menu-indicator" aria-hidden="true"></span>
+    </nav>
+    <nav class="navigation-menu" aria-label="Workspace">
+      <ul class="navigation-menu-list">
+        <li class="navigation-menu-item">
+          <button class="navigation-menu-trigger" type="button">Workspace</button>
+          <div class="navigation-menu-content">
+            <a class="navigation-menu-link" href="#members">Members</a>
+            <a class="navigation-menu-link" href="#settings">Settings</a>
+          </div>
+        </li>
+        <li class="navigation-menu-item"><a class="navigation-menu-link" href="#billing">Billing</a></li>
+      </ul>
+      <span class="navigation-menu-indicator" aria-hidden="true"></span>
+    </nav>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-secondary" type="button">Invite</button>
+      <button class="btn btn-action" type="button">New project</button>
+    </div>
+  </div>
+`);
+
 const specimen = (label, content) => `
   <section style="display:flex;flex-direction:column;gap:8px;">
     <h3 class="type-caption" style="margin:0;">${label}</h3>
@@ -147,7 +183,7 @@ export const Gallery = story(`
       <li class="navigation-menu-item"><a class="navigation-menu-link" href="#home">Home</a></li>
       <li class="navigation-menu-item">
         <button class="navigation-menu-trigger" type="button">Platform</button>
-        <div class="navigation-menu-content-grid">
+        <div class="navigation-menu-content navigation-menu-content-grid">
           <div class="navigation-menu-group">
             <a class="navigation-menu-link" href="#studio">
               <span class="navigation-menu-link-title">Studio</span>

@@ -23,7 +23,10 @@
 }
 
 .code-block-copy {
+    padding: 0;
     color: var(--code-comment);
+    background: transparent;
+    border: 0;
 }
 
 .code-block-copy:hover {
