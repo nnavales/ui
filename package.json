@@ -3,34 +3,29 @@
   "version": "1.0.0",
   "description": "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system.",
   "type": "module",
-  "main": "./index.js",
-  "module": "./index.js",
-  "style": "./index.css",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "style": "./src/styles/bundle.css",
   "exports": {
     ".": {
-      "import": "./index.js",
-      "default": "./index.js",
-      "style": "./index.css"
+      "import": "./src/index.js",
+      "default": "./src/index.js",
+      "style": "./src/styles/bundle.css"
     },
-    "./styles.css": "./index.css",
+    "./styles.css": "./src/styles/bundle.css",
     "./package.json": "./package.json",
-    "./bundle.css": "./styles/bundle.css",
+    "./bundle.css": "./src/styles/bundle.css",
     "./bundle.js": "./dist/ui-library.js"
   },
   "files": [
-    "index.js",
-    "index.css",
-    "components/",
-    "styles/",
+    "src/",
+    "dist/",
     "licenses/",
-    "README.md",
-    "THIRD_PARTY_NOTICES.md",
-    "dist/"
+    "docs/"
   ],
   "sideEffects": [
     "**/*.css",
-    "index.js",
-    "components/**/*.js"
+    "src/**/*.js"
   ],
   "license": "UNLICENSED",
   "dependencies": {
