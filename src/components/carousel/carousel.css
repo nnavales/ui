@@ -1,4 +1,6 @@
 .carousel {
+    --width: 100%;
+    --height: none;
     position: relative;
     width: 100%;
 }
@@ -9,11 +11,12 @@
 }
 
 .carousel-content {
+    max-block-size: var(--height);
     display: flex;
     align-items: stretch;
-    gap: var(--carousel-spacing, 0px);
+    gap: 0px;
     will-change: transform;
-    transition: transform var(--duration-slow) var(--ease-default);
+    transition: transform var(--duration-normal) var(--ease-out);
     touch-action: pan-y pinch-zoom;
 }
 
@@ -23,7 +26,7 @@
 
 .carousel-item {
     box-sizing: border-box;
-    flex: 0 0 var(--carousel-basis, 100%);
+    flex: 0 0 var(--width);
     min-width: 0;
 }
 
@@ -47,13 +50,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--spacing-1-5);
+    gap: calc(var(--u) * 1.5);
 }
 
 .carousel-dot {
     position: relative;
-    width: 6px;
-    height: 6px;
+    width: calc(var(--u) * 1.5);
+    height: calc(var(--u) * 1.5);
     padding: 0;
     background: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
     border: 0;
@@ -65,11 +68,11 @@
         width var(--duration-fast) var(--ease-out);
 }
 
-/* Transparent overlay keeps the 6px dot visual while giving it a 24px hit area. */
+/* Transparent overlay keeps the calc(var(--u) * 1.5) dot visual while giving it a calc(var(--u) * 6) hit area. */
 .carousel-dot::before {
     content: "";
     position: absolute;
-    inset: -9px;
+    inset: calc(var(--u) * -2.25);
 }
 
 .carousel-dot:hover {
@@ -77,7 +80,7 @@
 }
 
 .carousel-dot[data-active] {
-    width: 16px;
+    width: calc(var(--u) * 4);
     background: var(--foreground);
 }
 

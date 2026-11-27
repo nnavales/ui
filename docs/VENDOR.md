@@ -1,8 +1,8 @@
 # Vendor sources
 
 Third-party sources are canonical in `vendor/`. Never edit them.
-Generated artifacts under `dist/` come from these files and from first-party CSS/JS.
-Regenerate them with `npm run build:vendor`, `npm run build:js` and `npm run build:css`; do not hand-edit them.
+Generated artifacts under `system/dist/` come from these files and from first-party CSS/JS.
+Regenerate them with `npm run build`; do not hand-edit them.
 A curated set of PrismJS 1.29.0 components is kept; load order is in `vendor/prism/load-order.json`.
 
 ## Canonical files
@@ -53,4 +53,4 @@ A curated set of PrismJS 1.29.0 components is kept; load order is in `vendor/pri
 
 Total: 41 files.
 
-Licenses and notices live in `licenses/` and `docs/THIRD_PARTY_NOTICES.md`.
+Licenses and notices live in `docs/licenses/` and `docs/THIRD_PARTY_NOTICES.md`.

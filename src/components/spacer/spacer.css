@@ -5,5 +5,3 @@
     min-width: 0;
 }
 
-.spacer-sm { flex-basis: var(--spacing-2); }
-.spacer-lg { flex-basis: var(--spacing-8); }

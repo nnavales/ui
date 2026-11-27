@@ -1,40 +1,78 @@
-/* Copiado literal del hero provisto. La única omisión es el reset global
-   `html, body { ... background: #fafafa }`: en la librería sobrescribiría los
-   temas claro/oscuro de todo el sitio. Todo lo demás está igual. */
+/* Ambient background. Static colors and sizes come from tokens so both themes
+   stay readable and the single scale applies to typography and spacing. */
 
 .hero {
-  position: relative; overflow: hidden; min-height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(180deg, #9cc1e7 0%, rgba(250,250,250,0) 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-blue) 14%, var(--bg)) 0%,
+    var(--bg) 100%
+  );
 }
+
 .layer {
-  position: absolute; inset: 0;
+  position: absolute;
+  inset: 0;
   -webkit-mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
           mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
 }
-.layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
-#shader { z-index: 0; overflow: hidden; }
-#grid   { z-index: 5; }
-.content { position: relative; z-index: 10; text-align: center; color: #1b2b4b; }
-.content h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 0; opacity: .92; }
 
-/* --- Agregado para el preview: vista a pantalla completa --- */
+.layer canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.layer-shader { z-index: var(--z-base); overflow: hidden; }
+.layer-grid { z-index: var(--z-sticky); }
+
+.content {
+  position: relative;
+  z-index: var(--z-floating);
+  text-align: center;
+  color: var(--foreground);
+}
+
+.content h1 {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-tight);
+  opacity: 0.92;
+}
+
+.content p {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--muted-foreground);
+}
+
+/* Fullscreen preview control. */
 .hero--fullscreen {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-dialog);
   min-height: 100dvh;
   border-radius: 0;
 }
+
 .hero-exit {
   position: absolute;
   inset-block-start: var(--spacing-4);
   inset-inline-end: var(--spacing-4);
-  z-index: 20;
+  z-index: var(--z-toast);
   padding: var(--spacing-2) var(--spacing-4);
   border: 1px solid currentColor;
   border-radius: var(--radius);
-  background: rgba(0, 0, 0, 0.18);
+  background: var(--overlay);
   color: inherit;
   font: inherit;
   font-size: var(--text-sm);

@@ -1,14 +1,12 @@
 /* Scrollbar skin shared by every scrollable container in the library.
    SimpleBar draws the bars; these tokens style it and the native scrollbar. */
 :root {
-    --scrollbar-size: 9px;
-    --scrollbar-thumb: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
 }
 
 /* SimpleBar draws every library scrollbar; use the same token as the native
    one instead of its default black thumb. */
 .simplebar-scrollbar:before {
-    background: var(--scrollbar-thumb);
+    background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
 }
 
 /* Firefox: use the standard properties. An opaque track keeps the thumb visible
@@ -21,8 +19,8 @@
 }
 
 ::-webkit-scrollbar {
-    inline-size: var(--scrollbar-size);
-    block-size: var(--scrollbar-size);
+    inline-size: calc(var(--u) * 2.25);
+    block-size: calc(var(--u) * 2.25);
 }
 
 ::-webkit-scrollbar-track {
@@ -35,17 +33,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    /* Transparent border insets the 3px thumb from the rounded container edge. */
-    border: 3px solid transparent;
+    /* Transparent border insets the calc(var(--u) * 0.75) thumb from the rounded container edge. */
+    border: calc(var(--u) * 0.75) solid transparent;
     border-radius: var(--radius-full);
-    background-color: var(--scrollbar-thumb);
+    background-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
     background-clip: padding-box;
 }
 
 .scroll-area {
+    --width: none;
+    --height: none;
     position: relative;
     display: flex;
-    max-block-size: var(--scroll-area-max-height, none);
+    max-block-size: var(--height);
+    max-inline-size: var(--width);
     overflow: hidden;
 }
 
@@ -57,16 +58,16 @@
 
 /* SimpleBar uses the same tokens as the native/JS scrollbar. */
 .simplebar-track.simplebar-vertical {
-    inline-size: 9px;
+    inline-size: calc(var(--u) * 2.25);
 }
 
 .simplebar-track.simplebar-horizontal {
-    block-size: 9px;
+    block-size: calc(var(--u) * 2.25);
 }
 
 .simplebar-scrollbar::before,
 .simplebar-scrollbar.simplebar-visible::before {
-    background: var(--scrollbar-thumb);
+    background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
     border-radius: var(--radius-full);
     opacity: 1;
 }

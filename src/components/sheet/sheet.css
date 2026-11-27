@@ -1,5 +1,4 @@
 .sheet {
-    --sheet-inset: 0px;
     position: fixed;
     z-index: var(--z-dialog);
     display: flex;
@@ -8,35 +7,34 @@
     padding: var(--spacing-6);
     overflow-y: auto;
     background: var(--surface);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow);
 }
 
 .sheet-floating {
-    --sheet-inset: var(--spacing-4);
     border-radius: var(--radius);
 }
 
 .sheet-right {
-    inset-block: var(--sheet-inset);
-    inset-inline-end: var(--sheet-inset);
-    width: min(400px, 100vw);
+    inset-block: 0px;
+    inset-inline-end: 0px;
+    width: min(calc(var(--u) * 100), 100vw);
 }
 
 .sheet-left {
-    inset-block: var(--sheet-inset);
-    inset-inline-start: var(--sheet-inset);
-    width: min(400px, 100vw);
+    inset-block: 0px;
+    inset-inline-start: 0px;
+    width: min(calc(var(--u) * 100), 100vw);
 }
 
 .sheet-top {
-    inset-inline: var(--sheet-inset);
-    inset-block-start: var(--sheet-inset);
+    inset-inline: 0px;
+    inset-block-start: 0px;
     max-height: calc(100dvh - 6rem);
 }
 
 .sheet-bottom {
-    inset-inline: var(--sheet-inset);
-    inset-block-end: var(--sheet-inset);
+    inset-inline: 0px;
+    inset-block-end: 0px;
     max-height: calc(100dvh - 6rem);
 }
 
@@ -87,3 +85,9 @@
     padding-block-start: var(--spacing-4);
     border-block-start: 1px solid var(--border);
 }
+
+/* Floating variant keeps the same geometry with a token-based offset. */
+.sheet-floating.sheet-right { inset-block: var(--spacing-4); inset-inline-end: var(--spacing-4); }
+.sheet-floating.sheet-left { inset-block: var(--spacing-4); inset-inline-start: var(--spacing-4); }
+.sheet-floating.sheet-top { inset-inline: var(--spacing-4); inset-block-start: var(--spacing-4); }
+.sheet-floating.sheet-bottom { inset-inline: var(--spacing-4); inset-block-end: var(--spacing-4); }

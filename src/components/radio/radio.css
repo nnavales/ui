@@ -1,5 +1,4 @@
 .radio {
-    --radio-size: 16px;
 
     appearance: none;
     display: inline-grid;
@@ -7,8 +6,8 @@
     flex-shrink: 0;
     box-sizing: border-box;
     position: relative;
-    width: var(--radio-size);
-    height: var(--radio-size);
+    width: var(--control-box);
+    height: var(--control-box);
     margin: 0;
     background: var(--surface);
     border: 0;
@@ -17,24 +16,20 @@
     cursor: pointer;
 }
 
-.radio-lg {
-    --radio-size: 20px;
-}
-
-/* Transparent overlay expands the hit area to 24px without resizing the glyph. */
+/* Transparent overlay expands the hit area to calc(var(--u) * 6) without resizing the glyph. */
 .radio::before {
     content: "";
     position: absolute;
-    inset: calc((var(--radio-size) - 24px) / 2);
+    inset: calc((var(--control-box) - var(--spacing-6)) / 2);
 }
 
 .radio::after {
     content: "";
-    width: calc(var(--radio-size) - 2px);
-    height: calc(var(--radio-size) - 2px);
+    width: calc(var(--control-box) - calc(var(--u) * 0.5));
+    height: calc(var(--control-box) - calc(var(--u) * 0.5));
     background: var(--foreground);
-    -webkit-mask: var(--icon-radio-dot) center / 100% 100% no-repeat;
-    mask: var(--icon-radio-dot) center / 100% 100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 0 0 16a8 8 0 0 0 0-16z M8 4.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 1 0 0 16a8 8 0 0 0 0-16z M8 4.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     opacity: 0;
     transition: opacity var(--duration-fast) var(--ease-out);
 }

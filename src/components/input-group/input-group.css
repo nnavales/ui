@@ -113,7 +113,7 @@
 .input-group:has(textarea) .input-group-addon:has(button) {
     flex: 0 0 auto;
     order: 1;
-    padding-block: var(--spacing-1-5);
+    padding-block: calc(var(--u) * 1.5);
 }
 
 .input-group:has(textarea) .input-group-addon-inline-start:has(button) {

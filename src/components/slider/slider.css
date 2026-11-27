@@ -1,18 +1,16 @@
 .slider {
-    --slider-thumb-inset: 7px;
-    --slider-track-size: 4px;
     position: relative;
     display: flex;
     align-items: center;
     width: 100%;
-    height: 16px;
+    height: calc(var(--u) * 4);
     touch-action: none;
     user-select: none;
 }
 
 .slider[data-orientation="vertical"] {
     flex-direction: column;
-    width: 16px;
+    width: calc(var(--u) * 4);
 }
 
 .slider-track,
@@ -23,17 +21,17 @@
 }
 
 .slider-track {
-    inset-inline: var(--slider-thumb-inset);
+    inset-inline: calc(var(--u) * 1.75);
     inset-block-start: 50%;
-    height: var(--slider-track-size);
+    height: calc(var(--u) * 1);
     background: var(--surface);
     transform: translateY(-50%);
 }
 
 .slider[data-orientation="vertical"] .slider-track {
-    inset-block: var(--slider-thumb-inset);
+    inset-block: calc(var(--u) * 1.75);
     inset-inline-start: 50%;
-    width: var(--slider-track-size);
+    width: calc(var(--u) * 1);
     height: auto;
     transform: translateX(-50%);
 }
@@ -45,8 +43,8 @@
 .slider-thumb {
     position: absolute;
     z-index: var(--z-sticky);
-    width: 14px;
-    height: 14px;
+    width: calc(var(--u) * 3.5);
+    height: calc(var(--u) * 3.5);
     padding: 0;
     background: var(--foreground);
     border: 0;
@@ -56,11 +54,11 @@
     transform: translate(-50%, -50%);
 }
 
-/* Transparent overlay keeps the 14px glyph while giving the thumb a 24px hit area. */
+/* Transparent overlay keeps the calc(var(--u) * 3.5) glyph while giving the thumb a calc(var(--u) * 6) hit area. */
 .slider-thumb::before {
     content: "";
     position: absolute;
-    inset: -5px;
+    inset: calc(var(--u) * -1.25);
 }
 
 .slider-thumb:active {

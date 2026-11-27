@@ -22,14 +22,13 @@
 /* Typography presets: the full scale, set once. */
 
 .type-display {
-    font-size: var(--text-3xl);
+    font-size: var(--text-xl);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-tight);
 }
 
 .type-title {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
 }

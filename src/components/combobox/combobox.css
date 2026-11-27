@@ -7,7 +7,7 @@
 .combobox-content {
     display: none;
     position: absolute;
-    z-index: var(--z-dropdown);
+    z-index: var(--z-floating);
     inset-block-start: calc(100% + var(--spacing-1));
     inset-inline-start: 0;
     min-width: 100%;
@@ -15,7 +15,7 @@
     overflow-y: auto;
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow);
     scrollbar-width: none;
 }
 
@@ -25,18 +25,6 @@
 
 .combobox[data-open] .combobox-content {
     display: block;
-}
-
-.combobox-lg .input {
-    height: var(--control-height-lg);
-}
-
-.combobox-lg .combobox-chips {
-    min-height: var(--control-height-lg);
-}
-
-.combobox-lg .combobox-clear {
-    inset-block-start: calc(var(--control-height-lg) / 2);
 }
 
 .combobox-list {
@@ -82,8 +70,8 @@
 }
 
 .combobox-check svg {
-    inline-size: 14px;
-    block-size: 14px;
+    inline-size: calc(var(--u) * 3.5);
+    block-size: calc(var(--u) * 3.5);
 }
 
 .combobox-item[data-selected] .combobox-check {
@@ -110,8 +98,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
+    width: calc(var(--u) * 4);
+    height: calc(var(--u) * 4);
     padding: 0;
     color: var(--muted-foreground);
     background: transparent;
@@ -127,7 +115,7 @@
 .combobox-clear::after {
     content: "";
     position: absolute;
-    inset: -4px;
+    inset: calc(var(--u) * -1);
 }
 
 .combobox-clear:hover {
@@ -136,12 +124,12 @@
 }
 
 .combobox-clear svg {
-    width: 12px;
-    height: 12px;
+    width: calc(var(--u) * 3);
+    height: calc(var(--u) * 3);
 }
 
 .combobox:has(.combobox-clear:not([hidden])) .combobox-input {
-    padding-inline-end: calc(var(--spacing-2) + 24px);
+    padding-inline-end: calc(var(--spacing-2) + var(--spacing-6));
 }
 
 .combobox-selected-icon {
@@ -159,12 +147,12 @@
 }
 
 .combobox-selected-icon svg {
-    width: 14px;
-    height: 14px;
+    width: calc(var(--u) * 3.5);
+    height: calc(var(--u) * 3.5);
 }
 
 .combobox:has(.combobox-selected-icon:not(:empty)) .combobox-input {
-    padding-inline-start: calc(var(--spacing-2) + 20px);
+    padding-inline-start: calc(var(--spacing-2) + calc(var(--u) * 5));
 }
 
 .combobox-hint {
@@ -177,14 +165,14 @@
 }
 
 .combobox-hint svg {
-    inline-size: 16px;
-    block-size: 16px;
+    inline-size: calc(var(--u) * 4);
+    block-size: calc(var(--u) * 4);
 }
 
 .combobox-label {
     display: flex;
     align-items: center;
-    min-height: 26px;
+    min-height: calc(var(--u) * 6.5);
     padding: 0 var(--spacing-2);
     font-size: var(--text-xs);
     font-weight: var(--font-semibold);
@@ -203,7 +191,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--spacing-1-5);
+    gap: calc(var(--u) * 1.5);
     width: 100%;
     min-height: var(--control-height);
     padding: calc(var(--spacing-1) / 2) var(--spacing-2);
@@ -215,13 +203,13 @@
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-1);
-    height: 20px;
-    padding: 0 var(--spacing-1-5);
+    height: calc(var(--u) * 5);
+    padding: 0 calc(var(--u) * 1.5);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
-    /* Even line-height centres the text box on the 20px chip, matching the X
-       and the leading icon at 10px from the top. */
-    line-height: 16px;
+    /* Even line-height centres the text box on the calc(var(--u) * 5) chip, matching the X
+       and the leading icon at calc(var(--u) * 2.5) from the top. */
+    line-height: calc(var(--u) * 4);
     color: var(--foreground);
     /* Chips sit inside the surface chips field, so they take the bg tone. */
     background: var(--bg);
@@ -235,8 +223,8 @@
 
 .combobox-chip > svg {
     flex: none;
-    inline-size: 14px;
-    block-size: 14px;
+    inline-size: calc(var(--u) * 3.5);
+    block-size: calc(var(--u) * 3.5);
 }
 
 .combobox-chip-remove {
@@ -245,8 +233,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    inline-size: 14px;
-    block-size: 14px;
+    inline-size: calc(var(--u) * 3.5);
+    block-size: calc(var(--u) * 3.5);
     padding: 0;
     line-height: 1;
     background: transparent;
@@ -255,11 +243,11 @@
     cursor: pointer;
 }
 
-/* Transparent overlay expands the remove button's hit area to 24px. */
+/* Transparent overlay expands the remove button's hit area to calc(var(--u) * 6). */
 .combobox-chip-remove::after {
     content: "";
     position: absolute;
-    inset: -6px;
+    inset: calc(var(--u) * -1.5);
 }
 
 .combobox-chip-remove:hover {
@@ -268,14 +256,14 @@
 }
 
 .combobox-chip-remove svg {
-    width: 12px;
-    height: 12px;
+    width: calc(var(--u) * 3);
+    height: calc(var(--u) * 3);
 }
 
 .combobox-chips-input {
     flex: 1;
-    min-width: 80px;
-    height: 20px;
+    min-width: calc(var(--u) * 20);
+    height: calc(var(--u) * 5);
     padding: 0;
     font-size: var(--text-sm);
     color: var(--foreground);

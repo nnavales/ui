@@ -1,6 +1,6 @@
 .dialog.command-dialog {
     width: max-content;
-    min-inline-size: min(360px, calc(100vw - var(--spacing-8)));
+    min-inline-size: min(calc(var(--u) * 90), calc(100vw - var(--spacing-8)));
     max-inline-size: calc(100vw - var(--spacing-8));
     padding: 0;
     border: 0;
@@ -31,24 +31,24 @@
 }
 
 .command-search-icon svg {
-    width: 14px;
-    height: 14px;
+    width: calc(var(--u) * 3.5);
+    height: calc(var(--u) * 3.5);
 }
 
 .command-search .input {
     background: var(--bg);
-    padding-inline-start: calc(var(--spacing-3) + 20px);
+    padding-inline-start: calc(var(--spacing-3) + calc(var(--u) * 5));
 }
 
 .command-list {
-    max-height: min(360px, 50vh);
+    max-height: min(calc(var(--u) * 90), 50vh);
     padding: 0 var(--spacing-2) var(--spacing-2);
 }
 
 .command-group {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: calc(var(--u) * 0.5);
     padding-block: var(--spacing-1);
 }
 
@@ -67,7 +67,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-    min-height: var(--control-height-lg);
+    min-height: calc(var(--u) * 8);
     padding: 0 var(--spacing-2);
     border-radius: var(--radius);
     font-size: var(--text-sm);
@@ -100,8 +100,8 @@
 }
 
 .command-item-icon svg {
-    width: 16px;
-    height: 16px;
+    width: calc(var(--u) * 4);
+    height: calc(var(--u) * 4);
 }
 
 .command-shortcut {

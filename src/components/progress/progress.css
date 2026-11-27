@@ -27,7 +27,7 @@
     appearance: none;
     display: block;
     width: 100%;
-    height: 6px;
+    height: calc(var(--u) * 1.5);
     margin: 0;
     border: 0;
     border-radius: var(--radius-full);

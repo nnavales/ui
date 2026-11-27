@@ -18,7 +18,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 24px;
+    height: calc(var(--u) * 6);
     padding: 0 var(--spacing-2);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
@@ -43,16 +43,16 @@
 .menubar-content {
     display: none;
     position: fixed;
-    z-index: var(--z-dropdown);
-    min-width: min(192px, calc(100vw - var(--spacing-8)));
-    max-inline-size: min(280px, calc(100vw - var(--spacing-4)));
+    z-index: var(--z-floating);
+    min-width: min(calc(var(--u) * 48), calc(100vw - var(--spacing-8)));
+    max-inline-size: min(calc(var(--u) * 70), calc(100vw - var(--spacing-4)));
     max-block-size: calc(100dvh - var(--spacing-4));
     overflow-y: auto;
     padding: var(--spacing-1);
     /* The bar is a surface, so its flyout drops to the opposite tone. */
     background: var(--bg);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow);
 }
 
 .menubar-menu[data-open] > .menubar-content {
@@ -60,8 +60,6 @@
     flex-direction: column;
     gap: var(--spacing-1);
 }
-
-
 
 .menubar-group {
     display: flex;
@@ -74,7 +72,6 @@
     flex-direction: column;
     gap: var(--spacing-1);
 }
-
 
 .menubar-label {
     padding: var(--spacing-1) var(--spacing-2);
@@ -95,7 +92,7 @@
     align-items: center;
     gap: var(--spacing-2);
     inline-size: 100%;
-    min-height: 28px;
+    min-height: calc(var(--u) * 7);
     padding: 0 var(--spacing-2);
     border-radius: var(--radius);
     font-size: var(--text-sm);
@@ -145,15 +142,15 @@
 .menubar-indicator {
     display: grid;
     place-items: center;
-    width: 14px;
-    height: 14px;
+    width: calc(var(--u) * 3.5);
+    height: calc(var(--u) * 3.5);
     flex-shrink: 0;
-    margin-inline-start: -2px;
+    margin-inline-start: calc(var(--u) * -0.5);
 }
 
 .menubar-indicator svg {
-    width: 14px;
-    height: 14px;
+    width: calc(var(--u) * 3.5);
+    height: calc(var(--u) * 3.5);
     opacity: 0;
 }
 
@@ -168,8 +165,8 @@
 
 .menubar-sub-trigger::after {
     content: "";
-    width: 6px;
-    height: 6px;
+    width: calc(var(--u) * 1.5);
+    height: calc(var(--u) * 1.5);
     margin-inline-start: auto;
     border-inline-end: 1.5px solid currentColor;
     border-block-start: 1.5px solid currentColor;
@@ -179,13 +176,13 @@
 .menubar-sub-content {
     display: none;
     position: fixed;
-    z-index: var(--z-popover);
-    min-width: min(180px, calc(100vw - var(--spacing-8)));
+    z-index: var(--z-floating);
+    min-width: min(calc(var(--u) * 45), calc(100vw - var(--spacing-8)));
     padding: var(--spacing-1);
     /* Nested one level deeper than the flyout, so back to the raised tone. */
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow);
     max-block-size: calc(100dvh - var(--spacing-4));
     overflow-y: auto;
 }

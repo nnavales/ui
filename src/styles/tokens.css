@@ -1,0 +1,70 @@
+:root {
+    /* Font families. Override either token to use your own fonts; bundled
+       fonts are optional defaults, never a hard dependency. */
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Ioskeley Mono", ui-monospace, SFMono-Regular, monospace;
+
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings:
+        "cv01" 1,
+        "cv02" 1,
+        "cv03" 1,
+        "cv04" 1,
+        "cv09" 1,
+        "cv08" 1,
+        "cv05" 1,
+        "cv10" 1;
+
+    /* THE SCALE. One decision for the whole design system.
+       Every value derives from --u. Contexts override --u, never its children. */
+    --u: 0.25rem;
+
+    /* Type: modular scale, ~1.2 ratio: 12 / 14 / 17 / 20 / 24 px. */
+    --text-xs: calc(var(--u) * 3);
+    --text-sm: calc(var(--u) * 3.5);
+    --text-md: calc(var(--u) * 4.25);
+    --text-lg: calc(var(--u) * 5);
+    --text-xl: calc(var(--u) * 6);
+
+    /* Weights */
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+
+    /* Line heights */
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+
+    /* Controls */
+    --control-height: calc(var(--u) * 7);
+    --control-box: calc(var(--u) * 4);
+    --icon-size: calc(var(--u) * 3.5);
+
+    /* Hairlines stay at one device pixel; scaling them makes borders muddy. */
+    --border-width: 1px;
+
+    /* Spacing: 4 / 8 / 12 / 16 / 24 / 32 px. No half steps. */
+    --spacing-1: calc(var(--u) * 1);
+    --spacing-2: calc(var(--u) * 2);
+    --spacing-3: calc(var(--u) * 3);
+    --spacing-4: calc(var(--u) * 4);
+    --spacing-6: calc(var(--u) * 6);
+    --spacing-8: calc(var(--u) * 8);
+
+    /* Radius. A pill is an infinity, not a measurement. */
+    --radius: calc(var(--u) * 2);
+    --radius-full: 999px;
+
+    /* Motion: two speeds, one curve. */
+    --duration-fast: 120ms;
+    --duration-normal: 200ms;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+    /* Layers */
+    --z-base: 0;
+    --z-sticky: 10;
+    --z-floating: 20;
+    --z-dialog: 30;
+    --z-toast: 40;
+}

@@ -73,22 +73,12 @@
     color: var(--foreground);
     text-decoration: none;
     text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
+    text-underline-offset: calc(var(--u) * 0.75);
 }
 
 .btn-link:hover {
     background: transparent;
     text-decoration: underline;
-}
-
-.btn-sm {
-    height: var(--control-height-sm);
-    font-size: var(--text-xs);
-}
-
-.btn-lg {
-    height: var(--control-height-lg);
-    font-size: var(--text-base);
 }
 
 .btn svg {

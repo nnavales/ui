@@ -1,5 +1,4 @@
-.kilo/
-todo.md
 node_modules/
-docs/TODO.md
-storybook-static/
+system/dist/exports/
+system/dist/web/
+ports/web/public/

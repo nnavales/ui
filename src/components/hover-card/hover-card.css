@@ -8,11 +8,11 @@
 .hover-card-content {
     display: none;
     position: fixed;
-    z-index: var(--z-dropdown);
+    z-index: var(--z-floating);
     flex-direction: column;
     gap: var(--spacing-3);
     width: max-content;
-    max-inline-size: min(320px, calc(100vw - var(--spacing-4)));
+    max-inline-size: min(calc(var(--u) * 80), calc(100vw - var(--spacing-4)));
     max-block-size: calc(100dvh - var(--spacing-4));
     overflow-y: auto;
     padding: var(--spacing-4);
@@ -21,7 +21,7 @@
     color: var(--foreground);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow);
     pointer-events: auto;
 }
 

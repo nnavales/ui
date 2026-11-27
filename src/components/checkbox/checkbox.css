@@ -1,5 +1,4 @@
 .checkbox {
-    --checkbox-size: 16px;
 
     appearance: none;
     display: inline-grid;
@@ -7,37 +6,33 @@
     flex-shrink: 0;
     box-sizing: border-box;
     position: relative;
-    width: var(--checkbox-size);
-    height: var(--checkbox-size);
+    width: var(--control-box);
+    height: var(--control-box);
     margin: 0;
     background: var(--surface);
     border: 0;
-    border-radius: calc(var(--checkbox-size) / 4);
+    border-radius: calc(var(--control-box) / 4);
     outline: none;
     cursor: pointer;
 }
 
-.checkbox-lg {
-    --checkbox-size: 20px;
-}
-
 .checkbox::before {
     content: "";
-    width: calc(var(--checkbox-size) - 2px);
-    height: calc(var(--checkbox-size) - 2px);
-    border-radius: calc(var(--checkbox-size) / 4);
+    width: calc(var(--control-box) - calc(var(--u) * 0.5));
+    height: calc(var(--control-box) - calc(var(--u) * 0.5));
+    border-radius: calc(var(--control-box) / 4);
     background: var(--foreground);
-    -webkit-mask: var(--icon-check-solid) center / 100% 100% no-repeat;
-    mask: var(--icon-check-solid) center / 100% 100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M0 0h16v16H0z M3.5 8.5 L6 11 L12.5 4.5 L13.6 5.6 L6 13.2 L2.4 9.6 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M0 0h16v16H0z M3.5 8.5 L6 11 L12.5 4.5 L13.6 5.6 L6 13.2 L2.4 9.6 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
     opacity: 0;
     transition: opacity var(--duration-fast) var(--ease-out);
 }
 
-/* Transparent overlay expands the hit area to 24px without resizing the glyph. */
+/* Transparent overlay expands the hit area to calc(var(--u) * 6) without resizing the glyph. */
 .checkbox::after {
     content: "";
     position: absolute;
-    inset: calc((var(--checkbox-size) - 24px) / 2);
+    inset: calc((var(--control-box) - var(--spacing-6)) / 2);
 }
 
 .checkbox:checked::before {

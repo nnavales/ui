@@ -54,5 +54,4 @@
     display: inline-flex;
     align-items: center;
     color: var(--muted-foreground);
-    letter-spacing: var(--tracking-wide);
 }

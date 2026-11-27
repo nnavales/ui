@@ -1,4 +1,6 @@
 .popover {
+    --width: calc(var(--u) * 80);
+    --height: calc(100dvh - var(--spacing-4));
     position: relative;
     display: inline-flex;
     /* Do not stretch to the full width of a flex column specimen. */
@@ -8,15 +10,15 @@
 .popover-content {
     display: none;
     position: fixed;
-    z-index: var(--z-dropdown);
+    z-index: var(--z-floating);
     width: max-content;
-    max-inline-size: min(320px, calc(100vw - var(--spacing-4)));
-    max-block-size: calc(100dvh - var(--spacing-4));
+    max-inline-size: min(var(--width), calc(100vw - var(--spacing-4)));
+    max-block-size: var(--height);
     overflow-y: auto;
     padding: var(--spacing-4);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow);
 }
 
 .popover[data-open] > .popover-content {

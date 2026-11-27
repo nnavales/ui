@@ -1,3 +1,2 @@
-// Side-effect-only imports of canonical vendor scripts. They expose no typed
-// exports to TypeScript; the APIs are read from window in index.ts.
+// Vendored scripts are plain side-effect modules with no type declarations.
 declare module "*.js" {}

@@ -15,15 +15,15 @@
 }
 
 .native-select-icon svg {
-    inline-size: 14px;
-    block-size: 14px;
+    inline-size: calc(var(--u) * 3.5);
+    block-size: calc(var(--u) * 3.5);
 }
 
 .native-select {
     appearance: none;
     width: 100%;
     height: var(--control-height);
-    padding: 0 calc(var(--spacing-2) + 16px) 0 var(--spacing-2);
+    padding: 0 calc(var(--spacing-2) + var(--spacing-4)) 0 var(--spacing-2);
     font-size: var(--text-sm);
     font-weight: var(--font-normal);
     line-height: 1;
@@ -35,10 +35,6 @@
     border-radius: var(--radius);
     outline: none;
     cursor: pointer;
-}
-
-.native-select-lg {
-    height: var(--control-height-lg);
 }
 
 .native-select:disabled {

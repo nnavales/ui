@@ -25,8 +25,8 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-2);
-    min-width: 28px;
-    height: 28px;
+    min-width: calc(var(--u) * 7);
+    height: calc(var(--u) * 7);
     padding: 0 var(--spacing-2);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
@@ -70,7 +70,7 @@
 
 .pagination-icons .pagination-previous,
 .pagination-icons .pagination-next {
-    width: 28px;
+    width: calc(var(--u) * 7);
     padding: 0;
 }
 
@@ -95,15 +95,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 28px;
-    height: 28px;
+    min-width: calc(var(--u) * 7);
+    height: calc(var(--u) * 7);
     color: var(--muted-foreground);
 }
 
 .pagination-previous svg,
 .pagination-next svg {
-    width: 14px;
-    height: 14px;
+    width: calc(var(--u) * 3.5);
+    height: calc(var(--u) * 3.5);
     flex-shrink: 0;
 }
 

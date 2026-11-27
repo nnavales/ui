@@ -3,38 +3,39 @@
   "version": "1.0.0",
   "description": "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system.",
   "type": "module",
-  "main": "./dist/esm/index.js",
-  "module": "./dist/esm/index.js",
-  "types": "./dist/esm/index.d.ts",
-  "style": "./dist/ui-library.css",
+  "main": "./system/dist/esm/index.js",
+  "module": "./system/dist/esm/index.js",
+  "types": "./system/dist/esm/index.d.ts",
+  "style": "./system/dist/ui-library.css",
   "exports": {
     ".": {
-      "style": "./dist/ui-library.css",
-      "import": "./dist/esm/index.js",
-      "default": "./dist/esm/index.js"
+      "style": "./system/dist/ui-library.css",
+      "import": "./system/dist/esm/index.js",
+      "default": "./system/dist/esm/index.js"
     },
-    "./styles.css": "./dist/ui-library.css",
+    "./styles.css": "./system/dist/ui-library.css",
     "./package.json": "./package.json",
-    "./bundle.css": "./dist/ui-library.css",
-    "./bundle.js": "./dist/ui-library.js"
+    "./bundle.js": "./system/dist/ui-library.js"
   },
   "files": [
     "src/",
-    "dist/",
-    "licenses/",
+    "system/",
     "docs/",
-    "vendor/"
+    "vendor/",
+    "ports/"
   ],
   "sideEffects": [
     "**/*.css",
     "vendor/**/*.js",
-    "dist/esm/vendor-modules.js"
+    "system/dist/esm/vendor-modules.js"
   ],
   "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
   "devDependencies": {
-    "@storybook/html-vite": "^10.6.9",
     "esbuild": "^0.28.2",
-    "storybook": "^10.6.9",
+    "playwright-core": "^1.65.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
   },
@@ -42,12 +43,9 @@
     "esbuild@0.28.2": true
   },
   "scripts": {
-    "storybook": "storybook dev -p 6006",
-    "build:storybook": "storybook build",
-    "build:css": "node scripts/build-css.mjs",
-    "build:vendor": "node scripts/build-vendor.mjs",
-    "build:js": "npm run build:esm && node scripts/build-js.mjs",
-    "typecheck": "tsc --noEmit",
-    "build:esm": "node scripts/build-esm.mjs"
+    "dev": "node system/scripts/build-vendor.mjs && vite --config ports/web/vite.config.js",
+    "check": "node system/scripts/run.mjs check",
+    "build": "node system/scripts/run.mjs build",
+    "export": "node system/scripts/run.mjs export"
   }
 }

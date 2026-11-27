@@ -2,7 +2,7 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--u) * 60), 100%), 1fr));
     gap: var(--spacing-4);
     min-width: 0;
 }

@@ -29,7 +29,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-1);
-    height: 32px;
+    height: calc(var(--u) * 8);
     padding: 0 var(--spacing-3);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
@@ -58,12 +58,12 @@
 
 .navigation-menu-trigger::after {
     content: "";
-    width: 6px;
-    height: 6px;
+    width: calc(var(--u) * 1.5);
+    height: calc(var(--u) * 1.5);
     margin-inline-start: var(--spacing-1);
     border-inline-end: 1.5px solid currentColor;
     border-block-end: 1.5px solid currentColor;
-    transform: translateY(-2px) rotate(45deg);
+    transform: translateY(calc(var(--u) * -0.5)) rotate(45deg);
     transition: transform var(--duration-fast) var(--ease-out);
 }
 
@@ -74,14 +74,14 @@
 .navigation-menu-content {
     display: none;
     position: absolute;
-    z-index: var(--z-dropdown);
+    z-index: var(--z-floating);
     inset-block-start: calc(100% + var(--spacing-2));
     inset-inline-start: 0;
-    min-width: min(240px, calc(100vw - var(--spacing-8)));
+    min-width: min(calc(var(--u) * 60), calc(100vw - var(--spacing-8)));
     padding: var(--spacing-2);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow);
 }
 
 .navigation-menu-item[data-open] > .navigation-menu-content {
@@ -90,9 +90,9 @@
 
 .navigation-menu-item[data-open] > .navigation-menu-content-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--u) * 50), 100%), 1fr));
     gap: var(--spacing-2);
-    min-width: min(440px, calc(100vw - var(--spacing-8)));
+    min-width: min(calc(var(--u) * 110), calc(100vw - var(--spacing-8)));
 }
 
 .navigation-menu-item[data-active] > .navigation-menu-link {
@@ -109,7 +109,7 @@
 .navigation-menu-content .navigation-menu-link {
     width: 100%;
     height: auto;
-    min-height: 32px;
+    min-height: calc(var(--u) * 8);
     align-items: flex-start;
     flex-direction: column;
     gap: var(--spacing-1);
@@ -135,7 +135,7 @@
 .navigation-menu-indicator {
     position: absolute;
     inset-block-end: calc(-1 * var(--spacing-2));
-    height: 2px;
+    height: calc(var(--u) * 0.5);
     background: var(--foreground);
     border-radius: var(--radius-full);
     opacity: 0;

@@ -1,0 +1,72 @@
+/* Paged media layer. PDFs and printed documents use the same components,
+   with physical units and page-break rules. */
+
+/* @page cannot inherit custom properties from :root, so this margin is
+   deliberately literal. Everything inside the page derives from --u. */
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+@media print {
+    :root:not([data-canvas]) {
+        --u: 1mm;
+        /* The screen hairline is too faint on paper; print a solid one. */
+        --edge: inset 0 0 0 1px var(--border);
+    }
+
+    html,
+    body {
+        background: #fff;
+        color: #000;
+    }
+
+    .page {
+        max-width: none;
+        padding-inline: 0;
+    }
+
+    /* Keep a card, table row, code block or figure whole across pages. */
+    .card,
+    .table tr,
+    .code-block,
+    .chart,
+    figure,
+    blockquote {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .card-title {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    /* A chapter starts on a fresh page. */
+    .page-break {
+        break-before: page;
+        page-break-before: always;
+    }
+
+    a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: var(--text-xs);
+        color: var(--muted-foreground);
+    }
+
+    .no-print,
+    [data-no-print] {
+        display: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

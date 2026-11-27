@@ -46,8 +46,8 @@
 }
 
 .item-media-image {
-    width: 40px;
-    height: 40px;
+    width: calc(var(--u) * 10);
+    height: calc(var(--u) * 10);
     overflow: hidden;
     border-radius: var(--radius);
 }

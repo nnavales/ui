@@ -4,7 +4,7 @@
     align-items: center;
     gap: var(--spacing-3);
     width: 100%;
-    max-width: 320px;
+    max-width: calc(var(--u) * 80);
     padding: var(--spacing-2);
     background: var(--surface);
     border-radius: var(--radius);
@@ -20,8 +20,8 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
+    width: calc(var(--u) * 8);
+    height: calc(var(--u) * 8);
     color: var(--muted-foreground);
     /* The row is a surface, so its media tile takes the bg tone. */
     background: var(--bg);
@@ -29,8 +29,8 @@
 }
 
 .attachment-media svg {
-    width: 20px;
-    height: 20px;
+    width: calc(var(--u) * 5);
+    height: calc(var(--u) * 5);
 }
 
 .attachment-content {
@@ -129,19 +129,6 @@
     50% {
         opacity: 0.5;
     }
-}
-
-.attachment-xs {
-    gap: var(--spacing-2);
-}
-
-.attachment-xs .attachment-media {
-    width: 26px;
-    height: 26px;
-}
-
-.attachment-xs .attachment-title {
-    font-size: var(--text-xs);
 }
 
 @media (prefers-reduced-motion: reduce) {

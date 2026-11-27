@@ -1,5 +1,9 @@
-
-
+.chart {
+    --width: 100%;
+    --height: calc(var(--u) * 115);
+    inline-size: var(--width);
+    block-size: var(--height);
+}
 
 .chart-card,
 .chart-chrome {
@@ -12,10 +16,8 @@
 .chart-card {
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--edge);
 }
-
-
 
 .chart-card-header {
     position: relative;
@@ -58,7 +60,7 @@
     justify-content: flex-end;
     gap: var(--spacing-2);
     /* Matches the inset of an action-button icon when the header has one. */
-    padding-inline-end: 6px;
+    padding-inline-end: calc(var(--u) * 1.5);
 }
 
 /* The action sits in the title row but is taken out of flow so its height
@@ -71,7 +73,7 @@
 }
 
 .chart-card-header:has(> .btn) .chart-card-title {
-    padding-inline-end: calc(var(--control-height-sm) + var(--spacing-2));
+    padding-inline-end: calc(calc(var(--u) * 6) + var(--spacing-2));
 }
 
 .chart-card-legend-strip {
@@ -83,7 +85,7 @@
     align-items: center;
     gap: var(--spacing-1);
     padding: 0;
-    min-block-size: 24px;
+    min-block-size: calc(var(--u) * 6);
     font-size: var(--text-xs);
     color: var(--muted-foreground);
     background: transparent;
@@ -100,17 +102,15 @@
 }
 
 .chart-card-legend-item i {
-    inline-size: 8px;
-    block-size: 8px;
-    border-radius: 2px;
+    inline-size: calc(var(--u) * 2);
+    block-size: calc(var(--u) * 2);
+    border-radius: calc(var(--u) * 0.5);
     flex: 0 0 auto;
 }
 
-
-
 .chart-card-canvas {
     inline-size: 100%;
-    block-size: min(230px, 40vh);
+    block-size: min(calc(var(--u) * 57.5), 40vh);
     margin-block-start: var(--spacing-3);
 }
 
@@ -120,9 +120,6 @@
     font-size: var(--text-xs);
     color: var(--destructive);
 }
-
-
-
 
 .chart-card-modal {
     position: fixed;
@@ -137,11 +134,11 @@
 .chart-card-modal-panel {
     position: relative;
     pointer-events: auto;
-    inline-size: min(1000px, 100%);
+    inline-size: min(calc(var(--u) * 250), 100%);
     padding: var(--spacing-4);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--edge);
 }
 
 .chart-card-modal-panel .chart-card-header {
@@ -155,19 +152,17 @@
 .chart-card-modal-panel .chart-card-desc,
 .chart-card-modal-panel .chart-card-legend-item {
     font-size: var(--text-sm);
-    line-height: 20px;
+    line-height: calc(var(--u) * 5);
 }
 
 .chart-card-modal-panel .chart-card-legend {
     gap: var(--spacing-4);
-    line-height: 20px;
+    line-height: calc(var(--u) * 5);
 }
 
 .chart-card-modal-panel .chart-card-canvas {
-    block-size: min(50vh, 420px);
+    block-size: min(50vh, calc(var(--u) * 105));
 }
-
-
 
 .chart-card-controls {
     grid-area: controls;
@@ -205,6 +200,6 @@
     }
 
     .chart-card-canvas {
-        block-size: 180px;
+        block-size: calc(var(--u) * 45);
     }
 }

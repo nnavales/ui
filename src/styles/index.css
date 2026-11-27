@@ -1,0 +1,10 @@
+/* Global foundation: design tokens, scale contexts, default theme, fonts and
+   base defaults. Import this once before component styles. */
+
+@import "./tokens.css";
+@import "./scales.css";
+@import "./themes.css";
+@import "./fonts.css";
+@import "./utilities.css";
+@import "./base.css";
+@import "./print.css";

@@ -10,7 +10,7 @@
     gap: var(--spacing-3);
     width: 100%;
     padding: var(--spacing-3) 0;
-    font-size: var(--text-base);
+    font-size: var(--text-md);
     font-weight: var(--font-semibold);
     color: var(--foreground);
     text-align: start;
@@ -24,8 +24,8 @@
 .collapsible-trigger::after {
     content: "";
     flex-shrink: 0;
-    width: 8px;
-    height: 8px;
+    width: calc(var(--u) * 2);
+    height: calc(var(--u) * 2);
     border-inline-end: 1.5px solid currentColor;
     border-block-end: 1.5px solid currentColor;
     transform: rotate(45deg) translate(-1px, -1px);
@@ -38,7 +38,7 @@
 
 .collapsible-content span > [data-icon] {
     display: inline-flex;
-    vertical-align: -2px;
+    vertical-align: calc(var(--u) * -0.5);
     margin-inline-end: var(--spacing-1);
 }
 

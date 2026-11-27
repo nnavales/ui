@@ -1,0 +1,138 @@
+/* Default theme: applied to :root and to any explicitly dark scope. */
+
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Surfaces and text */
+    --bg: #212527;
+    --foreground: #d3d9da;
+    --surface: #2a2f32;
+    --muted-foreground: #98a4a6;
+
+    /* Accent palette */
+    --accent-rose: #f7abd1;
+    --accent-blue: #79bcf6;
+    --accent-sky: #aceafe;
+    --accent-cyan: #34daca;
+    --accent-green: #89e28d;
+    --accent-lilac: #bfbafa;
+    --accent-yellow: #e3b341;
+    --accent-orange: #eca25c;
+    --accent-red: #ff7a7a;
+
+    /* Semantic accents */
+    --accent: var(--accent-blue);
+    --destructive: var(--accent-red);
+    --success: var(--accent-green);
+    --warning: var(--accent-yellow);
+    --info: var(--accent-blue);
+
+    /* Categorical chart palette, hue-ordered from blue */
+    --chart-1: #79bcf6;
+    --chart-2: #bfbafa;
+    --chart-3: #f7abd1;
+    --chart-4: #ff7a7a;
+    --chart-5: #eca25c;
+    --chart-6: #e3b341;
+    --chart-7: #89e28d;
+    --chart-8: #34daca;
+    --chart-9: #aceafe;
+
+    /* Interaction: borders, hover, selection and elevation */
+    --border: #32383b;
+    --hover: #32383b;
+    --overlay: rgb(0 0 0 / 0.35);
+    --selection: #394b5b;
+    --selection-foreground: var(--foreground);
+
+    /* Single hairline for surfaces. Keep a transparent border for geometry. */
+    --edge:
+        inset 0 0 0 1px color-mix(in srgb, var(--foreground) 7%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--foreground) 4%, transparent);
+
+    /* One elevation for overlays, tuned for a dark backdrop. */
+    --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 0 0 / 0.45);
+
+    /* Syntax highlighting */
+    --code-comment: var(--muted-foreground);
+    --code-punctuation: var(--muted-foreground);
+    --code-line-number: var(--muted-foreground);
+    --code-diff-added: color-mix(in srgb, var(--accent-green) 12%, transparent);
+    --code-diff-removed: color-mix(in srgb, var(--accent-red) 12%, transparent);
+    --code-atrule: var(--accent-lilac);
+    --code-function: var(--accent-cyan);
+    --code-selector: var(--accent-sky);
+    --code-number: var(--accent-rose);
+    --code-attribute: var(--muted-foreground);
+    --code-entity: var(--accent-lilac);
+}
+
+/* Opt-in theme: set data-theme="light" on <html> or any container. */
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    /* Surfaces and text */
+    --bg: #dde3e5;
+    --foreground: #1e2224;
+    --surface: #eef1f2;
+    --muted-foreground: #566266;
+
+    /* Accent palette: contrast-tuned for light surfaces */
+    --accent-rose: #b03a6e;
+    --accent-blue: #1d6fa5;
+    --accent-sky: #1c6b85;
+    --accent-cyan: #0f6f6a;
+    --accent-green: #1d7a35;
+    --accent-lilac: #6d3fa8;
+    --accent-yellow: #8a5a00;
+    --accent-orange: #a65a10;
+    --accent-red: #b3272e;
+
+    /* Semantic accents */
+    --accent: var(--accent-blue);
+    --destructive: var(--accent-red);
+    --success: var(--accent-green);
+    --warning: var(--accent-yellow);
+    --info: var(--accent-blue);
+
+    /* Categorical chart palette, same hue order, contrast-tuned for light */
+    --chart-1: #1d6fa5;
+    --chart-2: #6d3fa8;
+    --chart-3: #b03a6e;
+    --chart-4: #b3272e;
+    --chart-5: #a65a10;
+    --chart-6: #8a5a00;
+    --chart-7: #1d7a35;
+    --chart-8: #0f6f6a;
+    --chart-9: #1c6b85;
+
+    /* Interaction: borders, hover, selection and elevation */
+    --border: #d5dde0;
+    --hover: #ccd4d7;
+    --overlay: rgb(20 24 26 / 0.25);
+    --selection: #d2dadd;
+    --selection-foreground: var(--foreground);
+
+    /* Single hairline for surfaces. Keep a transparent border for geometry. */
+    --edge:
+        inset 0 0 0 1px color-mix(in srgb, var(--border) 9%, transparent),
+        0 1px 2px color-mix(in srgb, var(--border) 5%, transparent);
+
+    /* One elevation for overlays, tuned for a light backdrop. */
+    --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) calc(var(--u) * -0.5) rgb(28 31 33 / 0.12);
+
+    /* Syntax highlighting */
+    --code-comment: var(--muted-foreground);
+    --code-punctuation: var(--muted-foreground);
+    --code-line-number: var(--muted-foreground);
+    --code-diff-added: color-mix(in srgb, var(--accent-green) 12%, transparent);
+    --code-diff-removed: color-mix(in srgb, var(--accent-red) 12%, transparent);
+    --code-atrule: var(--accent-lilac);
+    --code-function: var(--accent-cyan);
+    --code-selector: var(--accent-blue);
+    --code-number: var(--accent-rose);
+    --code-attribute: var(--muted-foreground);
+    --code-entity: var(--accent-lilac);
+}

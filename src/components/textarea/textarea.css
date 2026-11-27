@@ -5,16 +5,16 @@
 
 .textarea-grip {
     position: absolute;
-    inset-block-end: 2px;
-    inset-inline-end: 2px;
+    inset-block-end: calc(var(--u) * 0.5);
+    inset-inline-end: calc(var(--u) * 0.5);
     display: flex;
     color: var(--muted-foreground);
     pointer-events: none;
 }
 
 .textarea-grip svg {
-    inline-size: 8px;
-    block-size: 8px;
+    inline-size: calc(var(--u) * 2);
+    block-size: calc(var(--u) * 2);
 }
 
 .textarea-wrapper:has(:disabled) .textarea-grip {

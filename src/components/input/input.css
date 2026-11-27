@@ -16,10 +16,6 @@
     transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.input-lg {
-    height: var(--control-height-lg);
-}
-
 .input::placeholder {
     color: var(--muted-foreground);
 }
@@ -39,7 +35,7 @@
 
 .input[type="file"] {
     display: block;
-    line-height: 26px;
+    line-height: calc(var(--u) * 6.5);
 }
 
 .input[type="file"]::file-selector-button {

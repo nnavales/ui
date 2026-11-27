@@ -1,21 +1,15 @@
 .metric-card {
-    --metric-card-accent: var(--accent);
-    --metric-card-title-size: var(--text-xs);
-    --metric-card-icon-size: calc(var(--metric-card-title-size) + 4px);
-    --metric-card-value-size: 25px;
-    --metric-card-meta-size: var(--text-xs);
-    --metric-card-gap: var(--spacing-2);
-    --metric-card-padding: var(--spacing-4);
-    --metric-card-min-width: min(260px, 100%);
-
+    --width: calc(var(--u) * 65);
+    --height: none;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: var(--metric-card-gap);
-    inline-size: var(--metric-card-min-width);
+    gap: var(--spacing-2);
+    inline-size: var(--width);
     max-inline-size: 100%;
-    padding: var(--metric-card-padding);
-    padding-block-start: var(--spacing-2-5);
+    max-block-size: var(--height);
+    padding: var(--spacing-4);
+    padding-block-start: calc(var(--u) * 2.5);
     color: var(--foreground);
     background: var(--surface);
     border-radius: var(--radius);
@@ -23,24 +17,23 @@
 
 /* Accent variants map to the semantic accents only; cyan/blue were aliases of
    the default --accent and are intentionally gone. */
-.metric-card[data-accent="green"] { --metric-card-accent: var(--success); }
-.metric-card[data-accent="red"] { --metric-card-accent: var(--destructive); }
-.metric-card[data-accent="yellow"] { --metric-card-accent: var(--warning); }
+.metric-card[data-accent="green"][data-accent-bar] { border-inline-start-color: var(--success); }
+.metric-card[data-accent="red"][data-accent-bar] { border-inline-start-color: var(--destructive); }
+.metric-card[data-accent="yellow"][data-accent-bar] { border-inline-start-color: var(--warning); }
 
 .metric-card[data-clickable] { cursor: pointer; }
 /* --hover is the only interaction background. */
 .metric-card[data-clickable]:hover { background: var(--hover); }
 
 .metric-card[data-accent-bar] {
-    border-inline-start: 3px solid var(--metric-card-accent);
+    border-inline-start: calc(var(--u) * 0.75) solid var(--accent);
 }
-
 
 .metric-card-header {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    block-size: var(--control-height-sm);
+    block-size: calc(var(--u) * 6);
     gap: var(--spacing-1);
     min-inline-size: 0;
 }
@@ -50,9 +43,9 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    font-size: var(--metric-card-icon-size);
+    font-size: calc(var(--text-xs) + var(--spacing-1));
     line-height: 1;
-    color: var(--metric-card-accent);
+    color: var(--accent);
 }
 
 .metric-card-icon svg {
@@ -64,10 +57,9 @@
 .metric-card-title {
     min-inline-size: 0;
     overflow: hidden;
-    font-size: var(--metric-card-title-size);
+    font-size: var(--text-xs);
     font-weight: var(--font-semibold);
     line-height: 1;
-    letter-spacing: 0.5px;
     text-overflow: ellipsis;
     text-transform: uppercase;
     white-space: nowrap;
@@ -87,26 +79,23 @@
 .metric-card-actions .tooltip:focus-within .btn{ opacity: 1; }
 
 .metric-card-value {
-    font-size: var(--metric-card-value-size);
+    font-size: calc(var(--u) * 6.25);
     font-weight: var(--font-semibold);
     font-variant-numeric: tabular-nums;
     line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-tight);
     color: var(--foreground);
     user-select: text;
 }
 
 .metric-card-value[data-empty] { color: var(--muted-foreground); }
 
-
 .metric-card-change {
-    --change-color: var(--muted-foreground);
 
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--spacing-1);
-    font-size: var(--metric-card-meta-size);
+    font-size: var(--text-xs);
     line-height: var(--leading-normal);
 }
 
@@ -118,12 +107,11 @@
 .metric-card-change > :first-child {
     font-weight: var(--font-medium);
     font-variant-numeric: tabular-nums;
-    color: var(--change-color);
+    color: var(--muted-foreground);
     user-select: text;
 }
 
 .metric-card-change > :last-child { color: var(--muted-foreground); }
-
 
 .metric-card-change + .metric-card-footer {
     margin-block-start: calc(-1 * var(--spacing-2));
@@ -131,30 +119,21 @@
 
 .metric-card-footer {
     margin-block-start: auto;
-    font-size: var(--metric-card-meta-size);
+    font-size: var(--text-xs);
     line-height: var(--leading-normal);
     color: var(--muted-foreground);
 }
 
-
-.metric-card .skeleton:first-of-type { inline-size: 60%; block-size: var(--metric-card-value-size); }
-.metric-card .skeleton:last-of-type { inline-size: 100%; block-size: 40px; }
+.metric-card .skeleton:first-of-type { inline-size: 60%; block-size: calc(var(--u) * 6.25); }
+.metric-card .skeleton:last-of-type { inline-size: 100%; block-size: calc(var(--u) * 10); }
 
 .metric-card-error {
     margin-block: 0;
-    font-size: var(--metric-card-meta-size);
+    font-size: var(--text-xs);
     line-height: var(--leading-normal);
     color: var(--destructive);
 }
 
-
-.metric-card[data-size="small"] {
-    --metric-card-title-size: 11px;
-    --metric-card-value-size: var(--text-lg);
-    --metric-card-meta-size: 11px;
-    --metric-card-gap: var(--spacing-1);
-    --metric-card-min-width: min(180px, 100%);
-}
 
 @media (prefers-reduced-motion: reduce) {
     .metric-card-actions .btn { transition: none; }

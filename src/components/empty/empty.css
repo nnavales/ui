@@ -4,7 +4,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-4);
-    min-height: 240px;
+    min-height: calc(var(--u) * 60);
     padding: var(--spacing-8);
     background: var(--surface);
     border-radius: var(--radius);
@@ -21,8 +21,8 @@
 .empty-media {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: calc(var(--u) * 10);
+    height: calc(var(--u) * 10);
     color: var(--muted-foreground);
     /* Nested inside the .empty surface: take the opposite tone. */
     background: var(--bg);
@@ -30,8 +30,8 @@
 }
 
 .empty-media svg {
-    width: 18px;
-    height: 18px;
+    width: calc(var(--u) * 4.5);
+    height: calc(var(--u) * 4.5);
 }
 
 .empty-title,
@@ -40,14 +40,14 @@
 }
 
 .empty-title {
-    font-size: var(--text-base);
+    font-size: var(--text-md);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
     color: var(--foreground);
 }
 
 .empty-description {
-    max-inline-size: 320px;
+    max-inline-size: calc(var(--u) * 80);
     font-size: var(--text-xs);
     line-height: var(--leading-normal);
     color: var(--muted-foreground);
