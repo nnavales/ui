@@ -46,7 +46,7 @@ export const PresetGallery = {
 
  const allHeading = document.createElement("h2");
  allHeading.textContent = "Available preset ids";
- allHeading.style.cssText = "margin:0;font-size:calc(var(--u) * 3.75);color:var(--foreground)";
+ allHeading.className = "heading-2";
  root.appendChild(allHeading);
 
  const chips = document.createElement("div");
@@ -59,13 +59,13 @@ export const PresetGallery = {
  "border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)";
  const name = document.createElement("strong");
  name.textContent = id;
- name.style.cssText = "font-size:calc(var(--u) * 3);color:var(--foreground)";
+ name.className = "detail";
  const meta = document.createElement("span");
  meta.textContent = `${preset.group || ""} · ${preset.title || ""}`;
- meta.style.cssText = "font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)";
+ meta.className = "caption";
  const keys = document.createElement("code");
  keys.textContent = (preset.dataKeys || []).join(", ");
- keys.style.cssText = "font-size:calc(var(--u) * 2.5);color:var(--muted-foreground)";
+ keys.className = "caption";
  chip.append(name, meta, keys);
  chips.appendChild(chip);
  });
@@ -73,7 +73,7 @@ export const PresetGallery = {
 
  const previewHeading = document.createElement("h2");
  previewHeading.textContent = "Rendered previews (4 of " + Object.keys(ChartCatalog).length + ")";
- previewHeading.style.cssText = "margin:0;font-size:calc(var(--u) * 3.75);color:var(--foreground)";
+ previewHeading.className = "heading-2";
  root.appendChild(previewHeading);
 
  const grid = document.createElement("div");
@@ -85,7 +85,7 @@ export const PresetGallery = {
 
  const label = document.createElement("div");
  label.textContent = id;
- label.style.cssText = "margin-bottom:calc(var(--u) * 2);font-size:calc(var(--u) * 3);color:var(--foreground)";
+ label.className = "detail";
  card.appendChild(label);
 
  const canvas = document.createElement("div");

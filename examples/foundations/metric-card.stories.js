@@ -13,8 +13,8 @@ const view = (html, style = "") => {
 const icon = (name) => Icons.create(name).outerHTML;
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const metric = ({
  accent = "",
@@ -97,7 +97,7 @@ export const Gallery = {
  { label: "With actions", opts: { actions: true } },
  ];
  return view(
- `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4)">${variants
+ `<div class="cluster" style="gap:var(--spacing-4)">${variants
  .map((variant) => cell(variant.label, metric(variant.opts)))
  .join("")}</div>`,
  "padding:calc(var(--u) * 4)",

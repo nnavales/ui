@@ -16,7 +16,7 @@ style manifest needs editing: directories are discovered automatically.
    A controller with `init`, and `destroy` when it installs observers or
    listeners. Never hardcode layout numbers: compute from the DOM or toggle a
    context class. Read tokens through `resolveToken()` from
-   `src/internal/css.ts`.
+   `src/internal/environments.ts`.
 
 3. **Public API** — one line in `src/internal/exports.ts`
    This file is the single list of exported components. Add the class there;

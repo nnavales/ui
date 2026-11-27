@@ -81,7 +81,7 @@ export const Sides = {
  const root = document.createElement("div");
  root.style.cssText = "position:relative;width:100%;height:100vh;min-height:calc(var(--u) * 150)";
  const note = document.createElement("p");
- note.className = "type-caption";
+ note.className = "caption";
  note.style.cssText = "position:absolute;top:calc(var(--u) * 4);left:calc(var(--u) * 4);margin:0";
  note.textContent = "Each button requests a side; the panel flips only when there is not enough room.";
  root.append(note);

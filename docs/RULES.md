@@ -21,9 +21,9 @@ Consumers select a context. They never write sizes.
 | Context | Selector | Effect |
 |---|---|---|
 | Comfortable | default | `--u: 0.25rem`, follows browser zoom |
-| Compact | `[data-density="compact"]` or `.u-compact` | `--u: 0.21875rem` (12.5% smaller) |
-| Touch | `[data-input="touch"]` or `.u-touch` | Controls grow to 44px, type unchanged |
-| Print | `[data-canvas="print"]` / `@media print` | `--u: 1mm`, physical units |
+| Compact | `[data-density="compact"]` | `--u: 0.21875rem` (12.5% smaller) |
+| Touch | `[data-input="touch"]` | Controls grow to 44px, type unchanged |
+| Print | `@media print` in `print.css` | `--u: 1mm`, physical units |
 
 A context overrides `--u` or control tokens derived from it. It never
 redefines a component.
@@ -98,7 +98,7 @@ rects). They must not contain layout constants like `28` or `8`. Read a computed
 style or measure the DOM instead of reading custom properties: computed lengths
 resolve `calc()` to px, while `getPropertyValue()` returns the expression verbatim.
 
-`resolveToken()` in `src/internal/css.ts` is the single helper for resolving a
+`resolveToken()` in `src/internal/environments.ts` is the single helper for resolving a
 token to a concrete value when a computed property cannot be used.
 
 ## 9. Validation

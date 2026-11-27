@@ -11,8 +11,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 6);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 55)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 6);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 55)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const tooltip = ({ open = false, text = "Helpful context for this control" } = {}) =>
  `<span class="tooltip"${open ? " data-open" : ""}><button class="btn">Hover me</button>` +

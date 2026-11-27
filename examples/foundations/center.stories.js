@@ -24,8 +24,8 @@ export const Gallery = {
  render: () =>
  view(
  [
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Fixed height</span><div class="center" style="height:calc(var(--u) * 40);border:1px solid var(--border)"><span class="badge">Centered</span></div></div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Screen (.center-screen)</span><div class="center center-screen" style="min-height:calc(var(--u) * 65);border:1px solid var(--border)"><span class="badge">Screen center</span></div></div>`,
+ `<div class="stack"><span class="caption">Fixed height</span><div class="center" style="height:calc(var(--u) * 40);border:1px solid var(--border)"><span class="badge">Centered</span></div></div>`,
+ `<div class="stack"><span class="caption">Screen (.center-screen)</span><div class="center center-screen" style="min-height:calc(var(--u) * 65);border:1px solid var(--border)"><span class="badge">Screen center</span></div></div>`,
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
  ),

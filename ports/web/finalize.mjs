@@ -6,7 +6,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const path = resolve(ROOT, "system/dist/web/index.html");
+const path = resolve(ROOT, "ports/web/dist/index.html");
 const html = readFileSync(path, "utf8")
   .replace(/<script type="module" crossorigin /g, '<script defer ')
   .replace(/<link rel="stylesheet" crossorigin /g, '<link rel="stylesheet" ');

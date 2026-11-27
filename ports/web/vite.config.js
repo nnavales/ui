@@ -11,7 +11,7 @@ export default defineConfig({
     alias: { "ui-library": resolve(ROOT, "src/index.ts") },
   },
   build: {
-    outDir: resolve(ROOT, "system/dist/web"),
+    outDir: resolve(ROOT, "ports/web/dist"),
     emptyOutDir: true,
     modulePreload: false,
     rollupOptions: { output: { format: "iife" } },

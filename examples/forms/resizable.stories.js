@@ -1,6 +1,6 @@
 import { Resizable } from "ui-library";
 const panel = (label, size, style = "") =>
- `<div class="resizable-panel" data-size="${size}" style="padding:calc(var(--u) * 4);display:flex;align-items:center;justify-content:center;${style}">${label}</div>`;
+ `<div class="resizable-panel" data-size="${size}" class="cluster" style="padding:calc(var(--u) * 4);justify-content:center;${style}">${label}</div>`;
 
 const handle = () => '<div class="resizable-handle resizable-handle-visible"></div>';
 

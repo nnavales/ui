@@ -11,8 +11,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 85)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 85)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const dataCard = (title, description, content, footer = "") =>
  `<div data-card data-title="${title}" data-description="${description}">` +

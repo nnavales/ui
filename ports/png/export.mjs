@@ -13,8 +13,8 @@ const flag = (name, fallback) => {
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 };
 
-const input = resolve(ROOT, flag("--input", "system/dist/web/index.html"));
-const output = resolve(ROOT, flag("--out", "system/dist/exports/web.png"));
+const input = resolve(ROOT, flag("--input", "ports/web/dist/index.html"));
+const output = resolve(ROOT, flag("--out", "ports/png/out/web.png"));
 const width = Number(flag("--width", "1280"));
 const scale = Number(flag("--scale", "2"));
 const theme = flag("--theme", "dark");

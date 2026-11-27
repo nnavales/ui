@@ -22,25 +22,13 @@
     --accent-red: #ff7a7a;
 
     /* Semantic accents */
-    --accent: var(--accent-blue);
+    --info: var(--accent-blue);
     --destructive: var(--accent-red);
     --success: var(--accent-green);
     --warning: var(--accent-yellow);
-    --info: var(--accent-blue);
-
-    /* Categorical chart palette, hue-ordered from blue */
-    --chart-1: #79bcf6;
-    --chart-2: #bfbafa;
-    --chart-3: #f7abd1;
-    --chart-4: #ff7a7a;
-    --chart-5: #eca25c;
-    --chart-6: #e3b341;
-    --chart-7: #89e28d;
-    --chart-8: #34daca;
-    --chart-9: #aceafe;
 
     /* Interaction: borders, hover, selection and elevation */
-    --border: #32383b;
+    --border: #363b3e;
     --hover: #32383b;
     --overlay: rgb(0 0 0 / 0.35);
     --selection: #394b5b;
@@ -48,24 +36,11 @@
 
     /* Single hairline for surfaces. Keep a transparent border for geometry. */
     --edge:
-        inset 0 0 0 1px color-mix(in srgb, var(--foreground) 7%, transparent),
-        inset 0 1px 0 color-mix(in srgb, var(--foreground) 4%, transparent);
+        inset 0 0 0 1px rgba(211, 217, 218, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
     /* One elevation for overlays, tuned for a dark backdrop. */
     --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 0 0 / 0.45);
-
-    /* Syntax highlighting */
-    --code-comment: var(--muted-foreground);
-    --code-punctuation: var(--muted-foreground);
-    --code-line-number: var(--muted-foreground);
-    --code-diff-added: color-mix(in srgb, var(--accent-green) 12%, transparent);
-    --code-diff-removed: color-mix(in srgb, var(--accent-red) 12%, transparent);
-    --code-atrule: var(--accent-lilac);
-    --code-function: var(--accent-cyan);
-    --code-selector: var(--accent-sky);
-    --code-number: var(--accent-rose);
-    --code-attribute: var(--muted-foreground);
-    --code-entity: var(--accent-lilac);
 }
 
 /* Opt-in theme: set data-theme="light" on <html> or any container. */
@@ -91,25 +66,13 @@
     --accent-red: #b3272e;
 
     /* Semantic accents */
-    --accent: var(--accent-blue);
+    --info: var(--accent-blue);
     --destructive: var(--accent-red);
     --success: var(--accent-green);
     --warning: var(--accent-yellow);
-    --info: var(--accent-blue);
-
-    /* Categorical chart palette, same hue order, contrast-tuned for light */
-    --chart-1: #1d6fa5;
-    --chart-2: #6d3fa8;
-    --chart-3: #b03a6e;
-    --chart-4: #b3272e;
-    --chart-5: #a65a10;
-    --chart-6: #8a5a00;
-    --chart-7: #1d7a35;
-    --chart-8: #0f6f6a;
-    --chart-9: #1c6b85;
 
     /* Interaction: borders, hover, selection and elevation */
-    --border: #d5dde0;
+    --border: #dbdedf;
     --hover: #ccd4d7;
     --overlay: rgb(20 24 26 / 0.25);
     --selection: #d2dadd;
@@ -117,22 +80,9 @@
 
     /* Single hairline for surfaces. Keep a transparent border for geometry. */
     --edge:
-        inset 0 0 0 1px color-mix(in srgb, var(--border) 9%, transparent),
-        0 1px 2px color-mix(in srgb, var(--border) 5%, transparent);
+        inset 0 0 0 1px rgba(28, 31, 33, 0.09),
+        0 1px 2px rgba(28, 31, 33, 0.05);
 
     /* One elevation for overlays, tuned for a light backdrop. */
     --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) calc(var(--u) * -0.5) rgb(28 31 33 / 0.12);
-
-    /* Syntax highlighting */
-    --code-comment: var(--muted-foreground);
-    --code-punctuation: var(--muted-foreground);
-    --code-line-number: var(--muted-foreground);
-    --code-diff-added: color-mix(in srgb, var(--accent-green) 12%, transparent);
-    --code-diff-removed: color-mix(in srgb, var(--accent-red) 12%, transparent);
-    --code-atrule: var(--accent-lilac);
-    --code-function: var(--accent-cyan);
-    --code-selector: var(--accent-blue);
-    --code-number: var(--accent-rose);
-    --code-attribute: var(--muted-foreground);
-    --code-entity: var(--accent-lilac);
 }

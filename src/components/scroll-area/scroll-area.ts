@@ -1,4 +1,4 @@
-import { getPeer } from "../../internal/peers.js";
+import { getPeer } from "../../internal/environments.js";
 import { findAll } from "../../internal/dom.js";
 type ScrollAreaHandle = {
  update(): void;

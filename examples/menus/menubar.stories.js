@@ -38,7 +38,7 @@ export default {
 };
 
 export const Default = story(`
- <p class="type-caption">Click a top-level trigger to open its menu. The first menu is shown open here.</p>
+ <p class="caption">Click a top-level trigger to open its menu. The first menu is shown open here.</p>
  <div class="menubar">
  <div class="menubar-menu">
  <button class="menubar-trigger" type="button">File</button>
@@ -66,7 +66,7 @@ export const Default = story(`
 `);
 
 export const CheckboxAndRadio = story(`
- <p class="type-caption">Checks toggle independently; radios are grouped by <code>.menubar-radio-group</code>.</p>
+ <p class="caption">Checks toggle independently; radios are grouped by <code>.menubar-radio-group</code>.</p>
  <div class="menubar">
  <div class="menubar-menu">
  <button class="menubar-trigger" type="button">View</button>
@@ -100,7 +100,7 @@ export const CheckboxAndRadio = story(`
 `);
 
 export const Disabled = story(`
- <p class="type-caption">Items with <code>data-disabled</code> are skipped by activation and keyboard navigation.</p>
+ <p class="caption">Items with <code>data-disabled</code> are skipped by activation and keyboard navigation.</p>
  <div class="menubar">
  <div class="menubar-menu">
  <button class="menubar-trigger" type="button">File</button>
@@ -134,7 +134,7 @@ export const Disabled = story(`
 `);
 
 export const Destructive = story(`
- <p class="type-caption"><code>.menubar-item-destructive</code> marks irreversible actions.</p>
+ <p class="caption"><code>.menubar-item-destructive</code> marks irreversible actions.</p>
  <div class="menubar">
  <div class="menubar-menu">
  <button class="menubar-trigger" type="button">Project</button>
@@ -158,7 +158,7 @@ export const Destructive = story(`
 `);
 
 export const Submenu = story(`
- <p class="type-caption">Hover or click the sub-trigger to open the nested menu.</p>
+ <p class="caption">Hover or click the sub-trigger to open the nested menu.</p>
  <div class="menubar">
  <div class="menubar-menu">
  <button class="menubar-trigger" type="button">File</button>
@@ -189,7 +189,7 @@ export const Submenu = story(`
 });
 
 export const Shortcuts = story(`
- <p class="type-caption"><code>.menubar-shortcut</code> aligns key hints to the end of a row.</p>
+ <p class="caption"><code>.menubar-shortcut</code> aligns key hints to the end of a row.</p>
  <div class="menubar">
  <div class="menubar-menu">
  <button class="menubar-trigger" type="button">Edit</button>
@@ -215,8 +215,8 @@ export const Shortcuts = story(`
 `);
 
 const specimen = (label, content) => `
- <section style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);">
- <h3 class="type-caption" style="margin:0;">${label}</h3>
+ <section class="stack">
+ <h3 class="caption" style="margin:0;">${label}</h3>
  <div class="menubar">
  <div class="menubar-menu">
  <button class="menubar-trigger" type="button">${label}</button>
@@ -238,7 +238,7 @@ const basicContent = `
 `;
 
 export const Gallery = story(`
- <p class="type-caption">One flyout per bar is shown open; use arrow keys to move between triggers.</p>
+ <p class="caption">One flyout per bar is shown open; use arrow keys to move between triggers.</p>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 60),1fr));gap:calc(var(--u) * 12) calc(var(--u) * 6);align-items:start;">
  ${specimen("Default", basicContent)}
  ${specimen("Checked", `

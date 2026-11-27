@@ -36,7 +36,7 @@ export default {
 };
 
 export const Default = story(`
- <p class="type-caption">Click the trigger to toggle. The flyout is shown open for inspection.</p>
+ <p class="caption">Click the trigger to toggle. The flyout is shown open for inspection.</p>
  <div class="dropdown-menu" data-align="start">
  <button class="btn dropdown-menu-trigger" type="button">Open menu</button>
  <div class="dropdown-menu-content">
@@ -50,7 +50,7 @@ export const Default = story(`
 `);
 
 export const CheckboxAndRadio = story(`
- <p class="type-caption">Checkboxes toggle independently; radio items are scoped to <code>.dropdown-menu-radio-group</code>.</p>
+ <p class="caption">Checkboxes toggle independently; radio items are scoped to <code>.dropdown-menu-radio-group</code>.</p>
  <div class="dropdown-menu" data-align="start">
  <button class="btn dropdown-menu-trigger" type="button">Preferences</button>
  <div class="dropdown-menu-content">
@@ -79,7 +79,7 @@ export const CheckboxAndRadio = story(`
 `);
 
 export const Disabled = story(`
- <p class="type-caption">Items with <code>data-disabled</code> cannot be activated.</p>
+ <p class="caption">Items with <code>data-disabled</code> cannot be activated.</p>
  <div class="dropdown-menu" data-align="start">
  <button class="btn dropdown-menu-trigger" type="button">Permissions</button>
  <div class="dropdown-menu-content">
@@ -107,7 +107,7 @@ export const Disabled = story(`
 `);
 
 export const Destructive = story(`
- <p class="type-caption"><code>.dropdown-menu-item-destructive</code> marks irreversible actions.</p>
+ <p class="caption"><code>.dropdown-menu-item-destructive</code> marks irreversible actions.</p>
  <div class="dropdown-menu" data-align="start">
  <button class="btn dropdown-menu-trigger" type="button">Project actions</button>
  <div class="dropdown-menu-content">
@@ -125,7 +125,7 @@ export const Destructive = story(`
 `);
 
 export const Submenu = story(`
- <p class="type-caption">Hover or click the sub-trigger to open the nested menu.</p>
+ <p class="caption">Hover or click the sub-trigger to open the nested menu.</p>
  <div class="dropdown-menu" data-align="start">
  <button class="btn dropdown-menu-trigger" type="button">Share</button>
  <div class="dropdown-menu-content">
@@ -150,7 +150,7 @@ export const Submenu = story(`
 });
 
 export const Shortcuts = story(`
- <p class="type-caption"><code>.dropdown-menu-shortcut</code> aligns key hints to the end of a row.</p>
+ <p class="caption"><code>.dropdown-menu-shortcut</code> aligns key hints to the end of a row.</p>
  <div class="dropdown-menu" data-align="start">
  <button class="btn dropdown-menu-trigger" type="button">Edit</button>
  <div class="dropdown-menu-content">
@@ -168,8 +168,8 @@ export const Shortcuts = story(`
 `);
 
 const specimen = (label, content, align = "start") => `
- <section style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);">
- <h3 class="type-caption" style="margin:0;">${label}</h3>
+ <section class="stack">
+ <h3 class="caption" style="margin:0;">${label}</h3>
  <div class="dropdown-menu" data-align="${align}">
  <button class="btn dropdown-menu-trigger" type="button">${label}</button>
  <div class="dropdown-menu-content">${content}</div>
@@ -183,7 +183,7 @@ const basicContent = `
 `;
 
 export const Gallery = story(`
- <p class="type-caption">Flyouts are shown open; <code>data-align</code> drives placement on <code>init()</code>.</p>
+ <p class="caption">Flyouts are shown open; <code>data-align</code> drives placement on <code>init()</code>.</p>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 60),1fr));gap:calc(var(--u) * 12) calc(var(--u) * 6);align-items:start;">
  ${specimen("Default", basicContent)}
  ${specimen("Checked", `

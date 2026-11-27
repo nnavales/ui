@@ -1,6 +1,5 @@
-
-/* Reset and document defaults. Scoped as narrowly as possible so consumer
-   applications keep control outside the library's own components. */
+/* Reset and document defaults. Scoped narrowly so consumer applications keep
+   control outside the library's own components. */
 
 *,
 *::before,
@@ -10,7 +9,6 @@
 
 html {
     background: var(--bg);
-    scroll-behavior: smooth;
 }
 
 body {
@@ -22,11 +20,22 @@ body {
     line-height: var(--leading-normal);
 }
 
-h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
     margin: 0;
 }
 
-ul, ol {
+ul,
+ol {
     margin: 0;
     padding: 0;
 }
@@ -35,11 +44,17 @@ a {
     color: inherit;
 }
 
-img, svg, video, canvas {
+img,
+svg,
+video,
+canvas {
     max-width: 100%;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     margin: 0;
     font: inherit;
     color: inherit;
@@ -53,7 +68,8 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* Shared icon map: hydrate [data-icon] hosts with a consistent glyph box. */
+/* Shared rules: icon box, selection and a single focus ring. The outline
+   composes with any box-shadow, so elevated components keep their shadow. */
 [data-icon] svg {
     display: block;
     width: var(--icon-size);
@@ -65,37 +81,18 @@ button:disabled {
     color: var(--selection-foreground);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+:focus-visible {
+    outline: calc(var(--u) * 0.5) solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    outline-offset: calc(var(--u) * 0.5);
+}
 
+/* Accessibility override, applied last. */
+@media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
     }
-}
-
-/* One focus ring for everything. Outline composes with any box-shadow, so
-   elevated components keep their shadow when focused. */
-:focus-visible {
-    outline: calc(var(--u) * 0.5) solid color-mix(in srgb, var(--foreground) 60%, transparent);
-    outline-offset: calc(var(--u) * 0.5);
-}
-
-/* Two-tone alternation: controls and nested panels take the opposite tone of
-   their surface parent, so the hierarchy stays bg -> surface -> bg. */
-:where(.card, .dialog, .popover-content, .dropdown-menu-content, .context-menu-content,
-    .select-content, .combobox-content, .command, .sheet, .toast,
-    .chart-card, .metric-card, .tabs-list, .alert, .empty)
-:where(.btn, .input, .textarea, .select-trigger, .native-select, .badge, .checkbox,
-    .radio, .switch, .kbd, .progress, .slider-track,
-    .tabs-trigger[data-active], .pagination-link[data-active], .calendar,
-    .popover-content, .dropdown-menu-content, .context-menu-content,
-    .select-content, .combobox-content, .command):where(:not(.btn-link, .btn-destructive, .btn-action)) {
-    background: var(--bg);
 }

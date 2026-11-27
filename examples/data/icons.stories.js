@@ -31,7 +31,7 @@ export const GlyphGrid = {
  }
  const label = document.createElement("span");
  label.textContent = name;
- label.style.cssText = "font-size:calc(var(--u) * 3);color:var(--muted-foreground)";
+ label.className = "caption";
  cell.append(icon, label);
  grid.appendChild(cell);
  });
@@ -39,7 +39,7 @@ export const GlyphGrid = {
 
  const note = document.createElement("p");
  note.textContent = "hydrate() fills [data-icon] hosts with the same glyphs:";
- note.style.cssText = "margin:calc(var(--u) * 5) 0 calc(var(--u) * 2);font-size:calc(var(--u) * 3);color:var(--muted-foreground)";
+ note.className = "caption";
  root.appendChild(note);
 
  const hydrated = document.createElement("div");

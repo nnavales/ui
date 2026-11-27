@@ -36,9 +36,9 @@ export const Gallery = {
  render: () =>
  view(
  [
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 85)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Default</span>${empty({})}</div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 85)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">With action</span>${empty({ glyph: "alertTriangle", title: "No matches", action: true })}</div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 85)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">No media</span>${empty({ glyph: "" })}</div>`,
+ `<div class="stack" style="width:calc(var(--u) * 85)"><span class="caption">Default</span>${empty({})}</div>`,
+ `<div class="stack" style="width:calc(var(--u) * 85)"><span class="caption">With action</span>${empty({ glyph: "alertTriangle", title: "No matches", action: true })}</div>`,
+ `<div class="stack" style="width:calc(var(--u) * 85)"><span class="caption">No media</span>${empty({ glyph: "" })}</div>`,
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
  ),

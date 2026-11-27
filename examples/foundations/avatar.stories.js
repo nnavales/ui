@@ -9,8 +9,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);align-items:flex-start">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);align-items:flex-start">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const image =
  "data:image/svg+xml;utf8," +
@@ -74,12 +74,12 @@ export const Gallery = {
  return cell(status.label, avatar(merged));
  })
  .join("");
- return `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center"><strong style="width:calc(var(--u) * 25);font-size:calc(var(--u) * 3)">${size.label}</strong>${cells}</div>`;
+ return `<div class="cluster"><strong style="width:calc(var(--u) * 25);font-size:var(--text-xs)">${size.label}</strong>${cells}</div>`;
  })
  .join("");
  return view(
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 3)">${matrix}` +
- `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2)">${cell("Image", avatar({ img: true, style: "--width:calc(var(--u) * 12)" }))}` +
+ `<div class="stack" style="gap:var(--spacing-3)">${matrix}` +
+ `<div class="cluster">${cell("Image", avatar({ img: true, style: "--width:calc(var(--u) * 12)" }))}` +
  `${cell("Group", `<span class="avatar-group">${avatar({ label: "AL" })}${avatar({ label: "JD" })}${avatar({ label: "MK" })}<span class="avatar-more">+5</span></span>`)}</div></div>`,
  "padding:calc(var(--u) * 4)",
  );

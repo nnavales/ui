@@ -81,8 +81,7 @@ for (const { rel, text } of sources) {
 
 // --- 3. context presets --------------------------------------------------
 const scales = read("src/styles/scales.css");
-for (const context of ['data-density="compact"', 'data-input="touch"',
-  'data-canvas="print"']) {
+for (const context of ['data-density="compact"', 'data-input="touch"']) {
   if (!scales.includes(context)) fail(`missing context preset: [${context}]`);
 }
 const printCss = read("src/styles/print.css");

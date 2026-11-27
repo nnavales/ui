@@ -10,8 +10,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 8);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 65)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 8);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 65)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const hoverCard = ({ open = false, rich = false } = {}) =>
  `<span class="hover-card"${open ? " data-open" : ""}><button class="btn">Hover card</button>` +

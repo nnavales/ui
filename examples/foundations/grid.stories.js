@@ -27,8 +27,8 @@ export const Gallery = {
  render: () =>
  view(
  [
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:100%"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Wide (auto-fit columns)</span><div class="grid">${tiles}</div></div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 75)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Narrow (single column)</span><div class="grid">${tilesN(3)}</div></div>`,
+ `<div class="stack" style="width:100%"><span class="caption">Wide (auto-fit columns)</span><div class="grid">${tiles}</div></div>`,
+ `<div class="stack" style="width:calc(var(--u) * 75)"><span class="caption">Narrow (single column)</span><div class="grid">${tilesN(3)}</div></div>`,
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
  ),

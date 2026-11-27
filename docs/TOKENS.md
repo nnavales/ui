@@ -8,7 +8,7 @@ CSS consumes it directly with `var()`. Everything else is a bundle of that CSS.
 | File | Role |
 |---|---|
 | `src/styles/tokens.css` | The scale (`--u`) and every derived size token — authored |
-| `src/styles/scales.css` | Context presets: compact, touch, print — authored |
+| `src/styles/scales.css` | Context presets: compact, touch — authored |
 | `src/styles/themes.css` | Dark and light color values — authored |
 | `src/styles/print.css` | `@page` rules and print overrides — authored |
 | `system/dist/ui-library.css` | All of the above plus components — generated |
@@ -33,6 +33,7 @@ from the scale. Everything else uses the global tokens directly. See
 
 ```
 src/styles/*.css + src/components/**/*.css
-        → npm run build
-        → system/dist/ui-library.css + system/dist/web/ (PDF and PNG input)
+        → npm run build        (artefactos + verificación en browser)
+        → prepack / npm run dist (solo lo que se publica)
+        → system/dist/ui-library.css + ports/web/dist/ (PDF and PNG input)
 ```

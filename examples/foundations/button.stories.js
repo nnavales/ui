@@ -13,8 +13,8 @@ const view = (html, style = "") => {
 const icon = (name) => Icons.create(name).outerHTML;
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 35)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 35)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const button = ({ label, cls = "", attrs = "", body }) =>
  `<button class="btn${cls ?" " + cls : ""}" ${attrs}>${body ?? label}</button>`;
@@ -123,13 +123,13 @@ export const Gallery = {
  return cell(spec.label, button(spec));
  })
  .join("");
- return `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center"><strong style="width:calc(var(--u) * 22.5);font-size:calc(var(--u) * 3)">${variant.label}</strong>${cells}</div>`;
+ return `<div class="cluster"><strong style="width:calc(var(--u) * 22.5);font-size:var(--text-xs)">${variant.label}</strong>${cells}</div>`;
  })
  .join("");
  return view(
  [
- `<p style="margin:0 0 calc(var(--u) * 3);font-size:calc(var(--u) * 3);color:var(--muted-foreground)">Hover uses aria-expanded="true"; keyboard focus has no dedicated rule in button.css.</p>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 3)">${markup}</div>`,
+ `<p class="caption" style="margin-block-end:var(--spacing-3)">Hover uses aria-expanded="true"; keyboard focus has no dedicated rule in button.css.</p>`,
+ `<div class="stack" style="gap:var(--spacing-3)">${markup}</div>`,
  cell("Icon", button({ cls: "btn-icon btn-ghost", attrs: 'aria-label="Copy"', body: icon("copy") })),
  cell("Between", button({ cls: "btn-between", attrs: 'style="width:calc(var(--u) * 50)"', body: `<span>Between</span>${icon("chevronDown")}` })),
  cell("Block", button({ cls: "btn-block", label: "Block" })),

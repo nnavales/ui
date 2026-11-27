@@ -35,10 +35,10 @@ function createCarousel({ label, showDots, controlsClass }) {
  "border-radius:var(--radius);background:var(--surface)";
  const heading = document.createElement("h3");
  heading.textContent = slide.title;
- heading.style.cssText = "margin:0 0 calc(var(--u) * 2);font-size:calc(var(--u) * 4.5);color:var(--foreground)";
+ heading.className = "heading-2";
  const body = document.createElement("p");
  body.textContent = slide.body;
- body.style.cssText = "margin:0;font-size:calc(var(--u) * 3.25);color:var(--muted-foreground)";
+ body.className = "caption";
  card.append(heading, body);
  item.appendChild(card);
  content.appendChild(item);

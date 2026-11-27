@@ -12,7 +12,7 @@ const scrollArea = ({ horizontal = false, labeled = false } = {}) => {
  root.setAttribute("data-orientation", "horizontal");
  root.style.height = "calc(var(--u) * 30)";
  if (labeled) root.setAttribute("aria-label", "Release timeline");
- root.innerHTML = `<div style="display:flex;gap:calc(var(--u) * 4);width:calc(var(--u) * 300)">
+ root.innerHTML = `<div class="cluster" style="gap:var(--spacing-4);width:calc(var(--u) * 300)">
  ${Array.from(
  { length: 8 },
  (_, index) => `<div class="card" style="min-width:calc(var(--u) * 35);padding:calc(var(--u) * 4)">Card ${index + 1}</div>`

@@ -19,7 +19,7 @@ export const Shortcut = {
 };
 
 export const InSentence = {
- render: () => view(`<span style="font-size:var(--text-sm)">Press <kbd class="kbd">Enter</kbd> to continue.</span>`),
+ render: () => view(`<span class="detail">Press <kbd class="kbd">Enter</kbd> to continue.</span>`),
 };
 
 export const Gallery = {
@@ -29,7 +29,7 @@ export const Gallery = {
  `<kbd class="kbd">A</kbd>`,
  `<kbd class="kbd">Esc</kbd>`,
  `<span class="group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">Shift</kbd><kbd class="kbd">P</kbd></span>`,
- `<span style="font-size:var(--text-sm)">Toggle with <kbd class="kbd">Space</kbd></span>`,
+ `<span class="detail">Toggle with <kbd class="kbd">Space</kbd></span>`,
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);align-items:center;padding:calc(var(--u) * 4)",
  ),

@@ -11,8 +11,8 @@ const view = (html, style = "") => {
 const icon = (name, cls = "item-media-icon") => Icons.create(name, cls).outerHTML;
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 90)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 90)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const image =
  "data:image/svg+xml;utf8," +

@@ -1,27 +1,14 @@
 /* Context presets. The consumer picks a context, never a number.
-   Every preset overrides --u or control tokens derived from it. */
+   Each preset only overrides --u or control tokens derived from it. */
 
-/* Dense data surfaces: the whole scale drops 12.5%. */
-[data-density="compact"],
-.u-compact {
-    --u: 0.21875rem; /* 3.5px at the default 16px root */
+/* Dense data surfaces: the whole scale drops 12.5%.
+   At the default 16px root, --u becomes 3.5px. */
+[data-density="compact"] {
+    --u: 0.21875rem;
 }
 
-/* Explicit opt-in back to the default. */
-[data-density="comfortable"],
-.u-comfortable {
-    --u: 0.25rem;
-}
-
-/* Touch targets: grow controls only. Typography stays on the global scale. */
-[data-input="touch"],
-.u-touch {
+/* Touch targets: controls grow, typography stays on the global scale. */
+[data-input="touch"] {
     --control-height: calc(var(--u) * 11);
     --control-box: calc(var(--u) * 6);
-}
-
-/* Deterministic physical units for printed documents. */
-[data-canvas="print"],
-.u-print {
-    --u: 1mm;
 }

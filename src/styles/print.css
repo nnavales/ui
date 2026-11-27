@@ -11,19 +11,12 @@
 @media print {
     :root:not([data-canvas]) {
         --u: 1mm;
-        /* The screen hairline is too faint on paper; print a solid one. */
-        --edge: inset 0 0 0 1px var(--border);
+        /* A translucent hairline disappears on paper; print a solid one. */
+        --edge: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 20%, var(--bg));
     }
 
-    html,
-    body {
-        background: #fff;
-        color: #000;
-    }
-
-    .page {
-        max-width: none;
-        padding-inline: 0;
+    .container {
+        max-inline-size: none;
     }
 
     /* Keep a card, table row, code block or figure whole across pages. */
@@ -58,8 +51,7 @@
         color: var(--muted-foreground);
     }
 
-    .no-print,
-    [data-no-print] {
+    .no-print {
         display: none !important;
     }
 

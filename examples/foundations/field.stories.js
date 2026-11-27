@@ -8,8 +8,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 75)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 75)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const field = ({ title = "Email", description = "", error = "", control = `<input class="input" placeholder="you@example.com">`, horizontal = false, disabled = false }) => {
  const attrs = `${horizontal ? ' class="field field-horizontal"' : ' class="field"'}${disabled ? " data-disabled" : ""}`;
@@ -80,7 +80,7 @@ export const Gallery = {
  { label: "Disabled", opts: { disabled: true, description: "Managed externally.", control: `<input class="input" disabled value="Locked">` } },
  ];
  return view(
- `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4)">${variants
+ `<div class="cluster" style="gap:var(--spacing-4)">${variants
  .map((variant) => cell(variant.label, field(variant.opts)))
  .join("")}` +
  cell(

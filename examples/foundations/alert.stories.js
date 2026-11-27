@@ -11,8 +11,8 @@ const view = (html, style = "") => {
 const icon = (name, cls = "alert-icon") => Icons.create(name, cls).outerHTML;
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 75)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 75)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const alert = ({ variant = "", glyph = "", withAction = false }) => {
  const iconMarkup = glyph ? icon(glyph) : "";
@@ -64,10 +64,10 @@ export const Gallery = {
  return cell(option.label, alert(spec));
  })
  .join("");
- return `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><strong style="font-size:calc(var(--u) * 3)">${variant.label}</strong>${cells}</div>`;
+ return `<div class="stack"><strong class="caption">${variant.label}</strong>${cells}</div>`;
  })
  .join("");
- return view(`<div style="display:flex;gap:calc(var(--u) * 4);flex-wrap:wrap">${matrix}</div>`, "padding:calc(var(--u) * 4)");
+ return view(`<div class="cluster" style="gap:var(--spacing-4)">${matrix}</div>`, "padding:calc(var(--u) * 4)");
  },
  parameters: { layout: "fullscreen" },
 };

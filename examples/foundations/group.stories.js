@@ -24,9 +24,9 @@ export const Gallery = {
  render: () =>
  view(
  [
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Natural width</span><div class="group">${items}</div></div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Wrapping (calc(var(--u) * 45))</span><div class="group" style="width:calc(var(--u) * 45)">${items}</div></div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Mixed controls</span><div class="group"><input class="input" style="width:calc(var(--u) * 40)" placeholder="Search"><button class="btn btn-action">Go</button></div></div>`,
+ `<div class="stack"><span class="caption">Natural width</span><div class="group">${items}</div></div>`,
+ `<div class="stack"><span class="caption">Wrapping (calc(var(--u) * 45))</span><div class="group" style="width:calc(var(--u) * 45)">${items}</div></div>`,
+ `<div class="stack"><span class="caption">Mixed controls</span><div class="group"><input class="input" style="width:calc(var(--u) * 40)" placeholder="Search"><button class="btn btn-action">Go</button></div></div>`,
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);padding:calc(var(--u) * 4)",
  ),

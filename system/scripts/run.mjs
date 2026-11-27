@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// One entry point for the project commands. Internal steps are plain calls,
-// so no command rebuilds the web port twice.
+// One entry point for the project commands.
+// `dist` builds only publishable artifacts; `build` and `export` also verify.
 import { spawnSync } from "node:child_process";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,8 +22,14 @@ const viteBuild = () => run(process.execPath, [
 
 const validate = () => node("system/scripts/validate-tokens.mjs");
 const typecheck = () => tsc();
+const vendor = () => node("system/scripts/build-vendor.mjs");
+const publishable = () => {
+  vendor();
+  node("system/scripts/build-css.mjs");
+  node("system/scripts/build-esm.mjs");
+  node("system/scripts/build-js.mjs");
+};
 const web = () => {
-  node("system/scripts/build-vendor.mjs");
   viteBuild();
   node("ports/web/finalize.mjs");
 };
@@ -31,21 +37,20 @@ const web = () => {
 if (command === "check") {
   validate();
   typecheck();
+} else if (command === "dist") {
+  publishable();
 } else if (command === "build") {
   validate();
   typecheck();
-  node("system/scripts/build-vendor.mjs");
-  node("system/scripts/build-css.mjs");
-  node("system/scripts/build-esm.mjs");
-  node("system/scripts/build-js.mjs");
-  viteBuild();
-  node("ports/web/finalize.mjs");
+  publishable();
+  web();
   node("ports/web/check.mjs");
 } else if (command === "export") {
+  vendor();
   web();
   node("ports/pdf/export.mjs");
   node("ports/png/export.mjs");
 } else {
-  console.error("usage: node system/scripts/run.mjs <check|build|export>");
+  console.error("usage: node system/scripts/run.mjs <check|dist|build|export>");
   process.exit(1);
 }

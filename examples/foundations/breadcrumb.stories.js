@@ -73,9 +73,9 @@ export const Gallery = {
  render: () =>
  view(
  [
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Default</span>${trail([{ label: "Home" }, { label: "Docs" }, { label: "Breadcrumb", current: true }])}</div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">With icons</span>${trail([{ label: "Home", glyph: "checkCircle" }, { label: "Gallery", current: true, glyph: "search" }])}</div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Ellipsis</span><nav class="breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb-list">${crumb("Home")}<li class="breadcrumb-separator">/</li><li class="breadcrumb-item"><span class="breadcrumb-ellipsis">•••</span></li><li class="breadcrumb-separator">/</li>${crumb("Detail", { current: true })}</ol></nav></div>`,
+ `<div class="stack"><span class="caption">Default</span>${trail([{ label: "Home" }, { label: "Docs" }, { label: "Breadcrumb", current: true }])}</div>`,
+ `<div class="stack"><span class="caption">With icons</span>${trail([{ label: "Home", glyph: "checkCircle" }, { label: "Gallery", current: true, glyph: "search" }])}</div>`,
+ `<div class="stack"><span class="caption">Ellipsis</span><nav class="breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb-list">${crumb("Home")}<li class="breadcrumb-separator">/</li><li class="breadcrumb-item"><span class="breadcrumb-ellipsis">•••</span></li><li class="breadcrumb-separator">/</li>${crumb("Detail", { current: true })}</ol></nav></div>`,
  ].join(""),
  "display:flex;flex-direction:column;gap:calc(var(--u) * 6);padding:calc(var(--u) * 4)",
  ),

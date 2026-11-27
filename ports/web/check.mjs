@@ -6,7 +6,7 @@ import { resolve, dirname } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const entry = pathToFileURL(resolve(ROOT, "system/dist/web/index.html")).href;
+const entry = pathToFileURL(resolve(ROOT, "ports/web/dist/index.html")).href;
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
   args: ["--no-sandbox", "--disable-dev-shm-usage"],

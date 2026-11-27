@@ -2,7 +2,7 @@
  soportar varias instancias. Los colores del shader se leen de los tokens
  del tema en cada render; las fases y la velocidad son propias del efecto. */
 
- import { resolveToken } from "../../internal/css.js";
+ import { resolveToken } from "../../internal/environments.js";
 
  type UniformValue = number | number[];
  type Uniforms = Record<string, UniformValue>;

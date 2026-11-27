@@ -8,8 +8,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 3);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);align-items:center;min-width:calc(var(--u) * 30)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="gap:var(--spacing-3);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 30)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const spinner = (cls = "") => `<span class="spinner${cls ?" " + cls : ""}" role="status"></span>`;
 
@@ -50,10 +50,10 @@ export const Gallery = {
  return cell(size.label, `<span class="spinner${cls ?" " + cls : ""}"${style}></span>`);
  })
  .join("");
- return `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center"><strong style="width:calc(var(--u) * 22.5);font-size:calc(var(--u) * 3)">${variant.label}</strong>${cells}</div>`;
+ return `<div class="cluster"><strong style="width:calc(var(--u) * 22.5);font-size:var(--text-xs)">${variant.label}</strong>${cells}</div>`;
  })
  .join("");
- return view(`<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 3)">${matrix}</div>`, "padding:calc(var(--u) * 4)");
+ return view(`<div class="stack" style="gap:var(--spacing-3)">${matrix}</div>`, "padding:calc(var(--u) * 4)");
  },
  parameters: { layout: "fullscreen" },
 };

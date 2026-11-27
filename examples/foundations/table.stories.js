@@ -8,8 +8,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:100%">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:100%">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const head = `<tr class="table-row"><th class="table-head" scope="col">Name</th><th class="table-head" scope="col">Status</th><th class="table-head" scope="col">Amount</th></tr>`;
 const body = [

@@ -1,4 +1,6 @@
 node_modules/
-system/dist/exports/
-system/dist/web/
+system/dist/
 ports/web/public/
+ports/web/dist/
+ports/pdf/out/
+ports/png/out/

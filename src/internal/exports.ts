@@ -1,5 +1,5 @@
 // Single source of the public API list for both entry points.
-import { resolveToken } from "./css.js";
+import { resolveToken } from "./environments.js";
 import { Icons } from "../components/icon/icons.js";
 import { Accordion } from "../components/accordion/accordion.js";
 import { AmbientBackground } from "../components/ambient-background/ambient-background.js";

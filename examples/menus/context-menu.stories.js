@@ -47,7 +47,7 @@ export default {
 };
 
 export const Default = story(`
- <p class="type-caption">Right-click (or press Enter on) the target. The menu is shown open here for inspection.</p>
+ <p class="caption">Right-click (or press Enter on) the target. The menu is shown open here for inspection.</p>
  <div class="context-menu">
  <div class="context-menu-trigger" style="${triggerStyle}">Right-click this area</div>
  <div class="context-menu-content">
@@ -61,7 +61,7 @@ export const Default = story(`
 `);
 
 export const CheckboxAndRadio = story(`
- <p class="type-caption">Checkboxes toggle independently; radio items share a <code>.context-menu-radio-group</code>.</p>
+ <p class="caption">Checkboxes toggle independently; radio items share a <code>.context-menu-radio-group</code>.</p>
  <div class="context-menu">
  <div class="context-menu-trigger" style="${triggerStyle}">Right-click for view options</div>
  <div class="context-menu-content">
@@ -90,7 +90,7 @@ export const CheckboxAndRadio = story(`
 `);
 
 export const Disabled = story(`
- <p class="type-caption">Items carrying <code>data-disabled</code> are inert and dimmed.</p>
+ <p class="caption">Items carrying <code>data-disabled</code> are inert and dimmed.</p>
  <div class="context-menu">
  <div class="context-menu-trigger" style="${triggerStyle}">Right-click for permissions</div>
  <div class="context-menu-content">
@@ -117,7 +117,7 @@ export const Disabled = story(`
 `);
 
 export const Destructive = story(`
- <p class="type-caption"><code>.context-menu-item-destructive</code> marks irreversible actions.</p>
+ <p class="caption"><code>.context-menu-item-destructive</code> marks irreversible actions.</p>
  <div class="context-menu">
  <div class="context-menu-trigger" style="${triggerStyle}">Right-click a file</div>
  <div class="context-menu-content">
@@ -133,7 +133,7 @@ export const Destructive = story(`
 `);
 
 export const Submenu = story(`
- <p class="type-caption">Hover or click the sub-trigger to reveal the nested menu.</p>
+ <p class="caption">Hover or click the sub-trigger to reveal the nested menu.</p>
  <div class="context-menu">
  <div class="context-menu-trigger" style="${triggerStyle}">Right-click for share options</div>
  <div class="context-menu-content">
@@ -158,7 +158,7 @@ export const Submenu = story(`
 });
 
 export const Shortcuts = story(`
- <p class="type-caption"><code>.context-menu-shortcut</code> aligns key hints to the end of a row.</p>
+ <p class="caption"><code>.context-menu-shortcut</code> aligns key hints to the end of a row.</p>
  <div class="context-menu">
  <div class="context-menu-trigger" style="${triggerStyle}">Right-click for edit actions</div>
  <div class="context-menu-content">
@@ -178,8 +178,8 @@ export const Shortcuts = story(`
 const specimenStyle = "display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--u) * 50);min-height:calc(var(--u) * 18);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted-foreground);cursor:context-menu;";
 
 const specimen = (label, content) => `
- <section style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);">
- <h3 class="type-caption" style="margin:0;">${label}</h3>
+ <section class="stack">
+ <h3 class="caption" style="margin:0;">${label}</h3>
  <div class="context-menu">
  <div class="context-menu-trigger" style="${specimenStyle}">Right-click here</div>
  <div class="context-menu-content">${content}</div>
@@ -193,7 +193,7 @@ const basicContent = `
 `;
 
 export const Gallery = story(`
- <p class="type-caption">Each target's menu is opened at its own coordinates on render.</p>
+ <p class="caption">Each target's menu is opened at its own coordinates on render.</p>
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 55),1fr));gap:calc(var(--u) * 12) calc(var(--u) * 6);align-items:start;">
  ${specimen("Default", basicContent)}
  ${specimen("Checked", `

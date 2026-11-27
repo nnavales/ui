@@ -24,7 +24,7 @@ for (const { title, name, story } of entries) {
     const section = document.createElement("section");
     section.className = "section";
     section.id = slug(title);
-    section.innerHTML = `<h2 class="type-title">${title}</h2>`;
+    section.innerHTML = `<h2 class="heading-2">${title}</h2>`;
     catalog.append(section);
 
     const link = document.createElement("a");

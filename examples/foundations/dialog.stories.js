@@ -16,7 +16,7 @@ const frame = (markup, height = 300) =>
  `<div style="position:relative;transform:translateZ(0);width:100%;height:${height}px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)">${markup}</div>`;
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 115);max-width:100%"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${frame(markup)}</div>`;
+ `<div class="stack" style="width:calc(var(--u) * 115);max-width:100%"><span class="caption">${label}</span>${frame(markup)}</div>`;
 
 const dialog = ({ centered = false, destructive = false, withIcon = false }) => {
  const id = `dialog-title-${++uid}`;

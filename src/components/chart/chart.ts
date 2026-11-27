@@ -1,6 +1,6 @@
 import type { CardOptions, CardController } from "./chart-chrome.js";
-import { getPeer } from "../../internal/peers.js";
-import { resolveToken } from "../../internal/css.js";
+import { getPeer } from "../../internal/environments.js";
+import { resolveToken } from "../../internal/environments.js";
 import { renderCard, open as openCard, close as closeCard, update as updateCard } from "./chart-chrome.js";
 import { catalog, type ChartCatalog as RegistryCatalog } from "./catalog-registry.js";
 import { register as registerCore1 } from "./catalog-core-1.js";
@@ -89,9 +89,10 @@ const TOKEN_MAP = {
  yellow: "--accent-yellow",
  orange: "--accent-orange",
  red: "--accent-red",
- chart1: "--chart-1", chart2: "--chart-2", chart3: "--chart-3",
- chart4: "--chart-4", chart5: "--chart-5", chart6: "--chart-6",
- chart7: "--chart-7", chart8: "--chart-8", chart9: "--chart-9",
+ // Categorical series read the palette directly in hue order; no chart tokens.
+ chart1: "--accent-blue", chart2: "--accent-lilac", chart3: "--accent-rose",
+ chart4: "--accent-red", chart5: "--accent-orange", chart6: "--accent-yellow",
+ chart7: "--accent-green", chart8: "--accent-cyan", chart9: "--accent-sky",
  foreground: "--foreground", mutedForeground: "--muted-foreground",
  accent: "--accent", success: "--success", destructive: "--destructive",
  bg: "--bg", surface: "--surface", border: "--border", hover: "--hover",
@@ -115,7 +116,9 @@ function readTokens(): Tokens {
  const root = parseFloat(style.fontSize) || 16;
  const result: Tokens = {};
  (Object.entries(TOKEN_MAP) as [TokenKey, string][]).forEach(([key, cssVar]) => {
- result[key] = get(cssVar);
+ // Colors may be aliases (var(--accent-blue)); resolve them before handing
+ // them to ECharts, which cannot parse CSS custom-property syntax.
+ result[key] = resolveToken(cssVar, "color") || get(cssVar);
  });
  result.radius = resolveToken("--radius", "font-size") || result.radius;
  result.shadowMd = resolveToken("--shadow", "box-shadow") || result.shadowMd;

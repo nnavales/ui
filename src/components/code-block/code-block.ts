@@ -1,6 +1,6 @@
 import { findAll } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
-import { getPeer } from "../../internal/peers.js";
+import { getPeer } from "../../internal/environments.js";
 
 interface PrismLike {
  manual: boolean;

@@ -14,9 +14,9 @@ const flag = (name, fallback) => {
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 };
 
-const input = resolve(ROOT, flag("--input", "system/dist/web/index.html"));
-const output = resolve(ROOT, flag("--out", "system/dist/exports/web.pdf"));
-const theme = flag("--theme", "dark");
+const input = resolve(ROOT, flag("--input", "ports/web/dist/index.html"));
+const output = resolve(ROOT, flag("--out", "ports/pdf/out/web.pdf"));
+const theme = flag("--theme", "light");
 mkdirSync(dirname(output), { recursive: true });
 
 const browser = await chromium.launch({

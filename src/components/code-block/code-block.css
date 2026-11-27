@@ -18,12 +18,12 @@
 
 .code-block-filename {
     font-size: var(--text-sm);
-    color: var(--code-comment);
+    color: var(--muted-foreground);
 }
 
 .code-block-copy {
     padding: 0;
-    color: var(--code-comment);
+    color: var(--muted-foreground);
     background: transparent;
     border: 0;
 }
@@ -71,23 +71,23 @@
 .token.prolog,
 .token.doctype,
 .token.cdata {
-    color: var(--code-comment);
+    color: var(--muted-foreground);
     font-style: italic;
 }
 
 .token.keyword { color: var(--info); }
-.token.atrule { color: var(--code-atrule); }
+.token.atrule { color: var(--accent-lilac); }
 
 .token.function,
-.token.function-variable { color: var(--code-function); }
+.token.function-variable { color: var(--accent-cyan); }
 
 .token.class-name,
 .token.maybe-class-name,
 .token.tag,
-.token.selector { color: var(--code-selector); }
+.token.selector { color: var(--accent-blue); }
 
 .token.builtin {
-    color: var(--code-selector);
+    color: var(--accent-blue);
     font-style: italic;
 }
 
@@ -98,28 +98,28 @@
 .token.inserted { color: var(--success); }
 
 .token.boolean,
-.token.number { color: var(--code-number); }
+.token.number { color: var(--accent-rose); }
 
 .token.constant { color: var(--foreground); }
 
 .token.important {
-    color: var(--code-number);
+    color: var(--accent-rose);
     font-weight: var(--font-semibold);
 }
 
 .token.property,
-.token.attr-name { color: var(--code-attribute); }
+.token.attr-name { color: var(--muted-foreground); }
 
 .token.variable,
 .token.parameter,
 .token.namespace { color: var(--foreground); }
 
 .token.punctuation,
-.token.operator { color: var(--code-punctuation); }
+.token.operator { color: var(--muted-foreground); }
 
 .token.entity,
 .token.interpolation,
-.token.interpolation-punctuation { color: var(--code-entity); }
+.token.interpolation-punctuation { color: var(--accent-lilac); }
 
 .token.url {
     color: var(--info);
@@ -154,7 +154,7 @@
     content: counter(linenumber);
     display: block;
     padding-inline-end: var(--spacing-2);
-    color: var(--code-line-number);
+    color: var(--muted-foreground);
     text-align: end;
 }
 
@@ -185,11 +185,11 @@
 }
 
 .code-block code.language-diff .token.deleted {
-    background: var(--code-diff-removed);
+    background: color-mix(in srgb, var(--accent-red) 12%, transparent);
 }
 
 .code-block code.language-diff .token.inserted {
-    background: var(--code-diff-added);
+    background: color-mix(in srgb, var(--accent-green) 12%, transparent);
 }
 
 .code-block-show-more {

@@ -8,8 +8,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 65)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 65)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const input = ({ cls = "", attrs = "", placeholder = "Enter value" }) =>
  `<input class="input${cls ?" " + cls : ""}" placeholder="${placeholder}" ${attrs}>`;
@@ -38,7 +38,7 @@ export const Gallery = {
  { label: "Required", attrs: "required" },
  ];
  return view(
- `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4)">${variants
+ `<div class="cluster" style="gap:var(--spacing-4)">${variants
  .map((variant) => cell(variant.label, input(variant)))
  .join("")}${cell("File", `<input class="input" type="file">`)}${cell(
  "Secondary + invalid",

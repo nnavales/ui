@@ -11,8 +11,8 @@ const view = (html, style = "") => {
 const icon = (name) => Icons.create(name).outerHTML;
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);align-items:flex-start">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);align-items:flex-start">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const badge = ({ label, cls = "", style = "", body }) =>
  `<span class="badge${cls ?" " + cls : ""}"${style ? ` style="${style}"` : ""}>${body ?? label}</span>`;
@@ -55,7 +55,7 @@ export const AnchorHover = {
  render: () =>
  view(
  `<a class="badge" href="#">Hoverable badge</a>` +
- `<span style="font-size:calc(var(--u) * 3);color:var(--muted-foreground)">a.badge (non-destructive, non-custom) gets a hover background.</span>`,
+ `<span class="caption">a.badge (non-destructive, non-custom) gets a hover background.</span>`,
  "display:flex;flex-direction:column;gap:calc(var(--u) * 2);align-items:flex-start",
  ),
 };
@@ -84,11 +84,11 @@ export const Gallery = {
  return cell(specimen.label, badge({ ...merged, cls }));
  })
  .join("");
- return `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center"><strong style="width:calc(var(--u) * 22.5);font-size:calc(var(--u) * 3)">${variant.label}</strong>${cells}</div>`;
+ return `<div class="cluster"><strong style="width:calc(var(--u) * 22.5);font-size:var(--text-xs)">${variant.label}</strong>${cells}</div>`;
  })
  .join("");
  return view(
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 3)">${matrix}${cell("Icon at end", badge({ cls: "badge-icon badge-icon-end", body: icon("chevronRight") }))}${cell("Anchor hover", `<a class="badge" href="#">Badge link</a>`)}</div>`,
+ `<div class="stack" style="gap:var(--spacing-3)">${matrix}${cell("Icon at end", badge({ cls: "badge-icon badge-icon-end", body: icon("chevronRight") }))}${cell("Anchor hover", `<a class="badge" href="#">Badge link</a>`)}</div>`,
  "padding:calc(var(--u) * 4)",
  );
  },

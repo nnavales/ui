@@ -46,11 +46,11 @@ export const Open = {
 export const Gallery = {
  render: () => {
  const root = view(
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 3);padding:calc(var(--u) * 4)">` +
- `<p style="margin:0;font-size:calc(var(--u) * 3);color:var(--muted-foreground)">Open state is authored with <code>body[data-sidebar-open]</code>; below calc(var(--u) * 225) the sidebar slides in and the backdrop appears. Use the toggle to change it.</p>` +
+ `<div class="stack" style="gap:var(--spacing-3);padding:calc(var(--u) * 4)">` +
+ `<p class="caption" style="margin:0">Open state is authored with <code>body[data-sidebar-open]</code>; below calc(var(--u) * 225) the sidebar slides in and the backdrop appears. Use the toggle to change it.</p>` +
  `<button class="btn" data-toggle-sidebar>Toggle body[data-sidebar-open]</button>` +
- `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4)">` +
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 85);max-width:100%"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Sticky sidebar</span>${frame(sidebar())}</div>` +
+ `<div class="cluster" style="gap:var(--spacing-4)">` +
+ `<div class="stack" style="width:calc(var(--u) * 85);max-width:100%"><span class="caption">Sticky sidebar</span>${frame(sidebar())}</div>` +
  `</div></div>`,
  );
  root.querySelector("[data-toggle-sidebar]").addEventListener("click", () => {

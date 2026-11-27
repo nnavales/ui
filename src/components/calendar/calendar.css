@@ -149,7 +149,7 @@
     width: calc(var(--u) * 0.75);
     height: calc(var(--u) * 0.75);
     border-radius: var(--radius-full);
-    background: var(--info);
+    background: var(--foreground);
 }
 
 .calendar-day-number {

@@ -79,7 +79,7 @@
 }
 
 .toast[data-type="success"] .toast-icon { color: var(--success); }
-.toast[data-type="info"] .toast-icon { color: var(--accent); }
+.toast[data-type="info"] .toast-icon { color: var(--info); }
 .toast[data-type="warning"] .toast-icon { color: var(--warning); }
 .toast[data-type="error"] .toast-icon { color: var(--destructive); }
 

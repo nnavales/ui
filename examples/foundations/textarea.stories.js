@@ -14,8 +14,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 70)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 70)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const textarea = ({ cls = "", attrs = "", placeholder = "Write a message…" }) =>
  `<div class="textarea-wrapper"><textarea class="textarea${cls ?" " + cls : ""}" placeholder="${placeholder}" ${attrs}></textarea></div>`;
@@ -51,8 +51,8 @@ export const Gallery = {
  { label: "Disabled", attrs: "disabled" },
  ];
  return view(
- `<p style="margin:0 0 calc(var(--u) * 3);font-size:calc(var(--u) * 3);color:var(--muted-foreground)">The resize grip is injected by Textarea.init and hidden for disabled controls.</p>` +
- `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4)">${variants
+ `<p class="caption" style="margin-block-end:var(--spacing-3)">The resize grip is injected by Textarea.init and hidden for disabled controls.</p>` +
+ `<div class="cluster" style="gap:var(--spacing-4)">${variants
  .map((variant) => cell(variant.label, textarea(variant)))
  .join("")}</div>`,
  "padding:calc(var(--u) * 4)",

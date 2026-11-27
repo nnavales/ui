@@ -31,9 +31,9 @@ export const Gallery = {
  render: () =>
  view(
  [
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 60)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Single line</span><span class="skeleton"></span></div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 60)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Text lines</span>${lines(["60%", "100%", "80%"])}</div>`,
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);width:calc(var(--u) * 60)"><span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">Inside .card (opposite tone)</span><div class="card" style="padding:calc(var(--u) * 4)">${lines(["60%", "100%"])}</div></div>`,
+ `<div class="stack" style="width:calc(var(--u) * 60)"><span class="caption">Single line</span><span class="skeleton"></span></div>`,
+ `<div class="stack" style="width:calc(var(--u) * 60)"><span class="caption">Text lines</span>${lines(["60%", "100%", "80%"])}</div>`,
+ `<div class="stack" style="width:calc(var(--u) * 60)"><span class="caption">Inside .card (opposite tone)</span><div class="card" style="padding:calc(var(--u) * 4)">${lines(["60%", "100%"])}</div></div>`,
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
  ),

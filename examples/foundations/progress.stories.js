@@ -11,8 +11,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 75)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 75)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const progress = ({ value = 45, max = 100, secondary = false, label = "Upload progress" }) =>
  `<div class="progress-wrapper"><div class="progress-header"><span class="progress-label">${label}</span><span class="progress-value"></span></div>` +

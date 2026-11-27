@@ -23,7 +23,7 @@ export default {
 };
 
 export const Default = story(`
- <p class="type-caption">Hover, focus or click a trigger to open its menu. The Products menu is shown open here.</p>
+ <p class="caption">Hover, focus or click a trigger to open its menu. The Products menu is shown open here.</p>
  <nav class="navigation-menu" aria-label="Main">
  <ul class="navigation-menu-list">
  <li class="navigation-menu-item">
@@ -46,7 +46,7 @@ export const Default = story(`
 `);
 
 export const Groups = story(`
- <p class="type-caption"><code>.navigation-menu-content-grid</code> arranges <code>.navigation-menu-group</code> columns.</p>
+ <p class="caption"><code>.navigation-menu-content-grid</code> arranges <code>.navigation-menu-group</code> columns.</p>
  <nav class="navigation-menu" aria-label="Product navigation">
  <ul class="navigation-menu-list">
  <li class="navigation-menu-item">
@@ -56,7 +56,7 @@ export const Groups = story(`
  <button class="navigation-menu-trigger" type="button">Platform</button>
  <div class="navigation-menu-content navigation-menu-content-grid">
  <div class="navigation-menu-group">
- <div class="type-caption" style="margin:0;">Build</div>
+ <div class="caption" style="margin:0;">Build</div>
  <a class="navigation-menu-link" href="#studio">
  <span class="navigation-menu-link-title">Studio</span>
  <span class="navigation-menu-link-description">Compose and preview experiences</span>
@@ -67,7 +67,7 @@ export const Groups = story(`
  </a>
  </div>
  <div class="navigation-menu-group">
- <div class="type-caption" style="margin:0;">Learn</div>
+ <div class="caption" style="margin:0;">Learn</div>
  <a class="navigation-menu-link" href="#docs">
  <span class="navigation-menu-link-title">Documentation</span>
  <span class="navigation-menu-link-description">Guides and reference material</span>
@@ -92,7 +92,7 @@ export const Groups = story(`
 `);
 
 export const ActiveLink = story(`
- <p class="type-caption">The active link carries <code>data-active</code> and <code>aria-current</code>; the indicator follows it.</p>
+ <p class="caption">The active link carries <code>data-active</code> and <code>aria-current</code>; the indicator follows it.</p>
  <nav class="navigation-menu" aria-label="Workspace navigation">
  <ul class="navigation-menu-list">
  <li class="navigation-menu-item">
@@ -117,8 +117,8 @@ export const ActiveLink = story(`
 `, activateActiveLink);
 
 export const Multiple = story(`
- <p class="type-caption">Two independent navigations and a set of actions in the same toolbar. Each navigation keeps its own open menu and indicator.</p>
- <div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:center;">
+ <p class="caption">Two independent navigations and a set of actions in the same toolbar. Each navigation keeps its own open menu and indicator.</p>
+ <div class="cluster" style="gap:var(--spacing-6)">
  <nav class="navigation-menu" aria-label="Sections">
  <ul class="navigation-menu-list">
  <li class="navigation-menu-item">
@@ -145,7 +145,7 @@ export const Multiple = story(`
  </ul>
  <span class="navigation-menu-indicator" aria-hidden="true"></span>
  </nav>
- <div style="display:flex;gap:calc(var(--u) * 2);">
+ <div class="cluster">
  <button class="btn btn-secondary" type="button">Invite</button>
  <button class="btn btn-action" type="button">New project</button>
  </div>
@@ -153,8 +153,8 @@ export const Multiple = story(`
 `);
 
 const specimen = (label, content) => `
- <section style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);">
- <h3 class="type-caption" style="margin:0;">${label}</h3>
+ <section class="stack">
+ <h3 class="caption" style="margin:0;">${label}</h3>
  <nav class="navigation-menu" aria-label="${label}">
  <ul class="navigation-menu-list">
  ${content}
@@ -177,8 +177,8 @@ const basicLinks = `
 `;
 
 export const Gallery = story(`
- <p class="type-caption">Each navigation is initialized independently; one menu or active link is applied per row.</p>
- <div style="display:flex;flex-direction:column;gap:calc(var(--u) * 18);align-items:flex-start;">
+ <p class="caption">Each navigation is initialized independently; one menu or active link is applied per row.</p>
+ <div class="stack" style="gap:calc(var(--u) * 18);align-items:flex-start">
  ${specimen("Default", basicLinks)}
  ${specimen("Groups", `
  <li class="navigation-menu-item"><a class="navigation-menu-link" href="#home">Home</a></li>

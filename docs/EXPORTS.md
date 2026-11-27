@@ -7,14 +7,14 @@ or PNG implementation. Each port has its own directory under
 ## Web / Static HTML / Responsive — `ports/web/`
 
 Source: `ports/web/index.html`. Development: `npm run dev` (Vite, hot reload).
-`npm run build` produces `system/dist/web/` and asserts sizes in a browser.
+`npm run build` produces `ports/web/dist/` and asserts sizes in a browser.
 
 ## PDF — `ports/pdf/`
 
 ```bash
 npm run export
 # custom:
-node ports/pdf/export.mjs --input system/dist/web/index.html --out out.pdf --theme light
+node ports/pdf/export.mjs --input ports/web/dist/index.html --out out.pdf --theme light
 ```
 
 Uses Chromium with `@media print`, `@page { size: A4; margin: 15mm }` and

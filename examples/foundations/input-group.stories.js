@@ -11,8 +11,8 @@ const view = (html, style = "") => {
 };
 
 const cell = (label, markup) =>
- `<div style="display:flex;flex-direction:column;gap:calc(var(--u) * 2);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 80)">` +
- `<span style="font-size:calc(var(--u) * 2.75);color:var(--muted-foreground)">${label}</span>${markup}</div>`;
+ `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 80)">` +
+ `<span class="caption">${label}</span>${markup}</div>`;
 
 const addon = (side, content) =>
  `<span class="input-group-addon input-group-addon-${side}">${content}</span>`;
@@ -72,7 +72,7 @@ export const Gallery = {
  { label: "Disabled", opts: { attrs: "disabled", start: Icons.create("search").outerHTML } },
  ];
  return view(
- `<div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4)">${variants
+ `<div class="cluster" style="gap:var(--spacing-4)">${variants
  .map((variant) => cell(variant.label, group(variant.opts)))
  .join("")}${cell("Textarea + action", textareaGroup())}</div>`,
  "padding:calc(var(--u) * 4)",
