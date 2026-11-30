@@ -286,7 +286,8 @@ void main() {
 
  const observer = new ResizeObserver(() => { resize(); if (reduced() || !raf) draw(0); });
  observer.observe(canvas);
- document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+ const onVisibility = (): void => { if (document.hidden) stop(); else start(); };
+ document.addEventListener('visibilitychange', onVisibility);
  resize();
  draw(0);
  start();
@@ -297,6 +298,7 @@ void main() {
  setMotion() { reduced() ? (stop(), draw(0)) : start(); },
  destroy() {
  stop();
+ document.removeEventListener('visibilitychange', onVisibility);
  observer.disconnect();
  gl.deleteBuffer(buf);
  gl.deleteProgram(prog);

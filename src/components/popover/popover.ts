@@ -19,6 +19,7 @@ type PopoverInstance = {
 
 type PopoverAPI = {
  init(root?: ParentNode): void;
+ of(host: HTMLElement | null | undefined): PopoverController | undefined;
 };
 
 
@@ -190,5 +191,8 @@ function init(root: ParentNode = document): void {
  });
 }
 
-export const Popover: PopoverAPI = { init };
+export const Popover: PopoverAPI = {
+ init,
+ of(host) { return (host as PopoverHost | null | undefined)?._popover; },
+};
 

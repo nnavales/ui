@@ -1,8 +1,7 @@
 import { view } from "../view.js";
 import { Icons } from "ui-library";
-// Foundations/NativeSelect — CSS-only author markup. NativeSelect is an
-// internal auto-init API; stories author the wrapper and chevron themselves
-// and never call window.NativeSelect.
+// Foundations/NativeSelect — CSS-only author markup: the wrapper and chevron
+// are authored directly, so this component has no controller.
 
 
 const cell = (label, markup) =>

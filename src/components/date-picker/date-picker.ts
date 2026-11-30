@@ -1,6 +1,7 @@
 import { emit, findAll } from "../../internal/dom.js";
 import { Calendar } from "../calendar/calendar.js";
 import { Icons } from "../icon/icons.js";
+import { Popover } from "../popover/popover.js";
 
 type Locale = "en" | "es";
 type DateInput = string | Date | null | undefined;
@@ -32,11 +33,6 @@ type CalendarController = {
  getView(): Date;
 };
 
-type PopoverController = {
- open(): void;
- close(): void;
-};
-
 type PickerState = {
  trigger: HTMLElement;
  content: HTMLElement;
@@ -56,7 +52,6 @@ type PickerState = {
 
 type PickerHost = HTMLElement & {
  _datePicker: PickerState;
- _popover?: PopoverController;
 };
 
 type Preset = {
@@ -151,7 +146,8 @@ function close(host: PickerHost | null | undefined): void {
  const state = host && host._datePicker;
  if (!host || !state || !host.hasAttribute("data-open")) return;
  const hadFocus = state.content.contains(document.activeElement);
- if (host._popover) host._popover.close();
+ const popover = Popover.of(host);
+ if (popover) popover.close();
  else {
  host.removeAttribute("data-open");
  state.trigger.setAttribute("aria-expanded", "false");
@@ -161,7 +157,8 @@ function close(host: PickerHost | null | undefined): void {
 
 function open(host: PickerHost | null | undefined): void {
  if (!host || !host._datePicker || host.hasAttribute("data-open")) return;
- if (host._popover) host._popover.open();
+ const popover = Popover.of(host);
+ if (popover) popover.open();
  else {
  const state = host._datePicker;
  host.setAttribute("data-open", "");
