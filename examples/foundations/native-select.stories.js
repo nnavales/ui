@@ -1,14 +1,9 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/NativeSelect — CSS-only author markup. NativeSelect is an
 // internal auto-init API; stories author the wrapper and chevron themselves
 // and never call window.NativeSelect.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 65)">` +
@@ -24,7 +19,6 @@ const select = ({ cls = "", attrs = "" }) =>
 
 export default {
  title: "Foundations/NativeSelect",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(select({}), "width:calc(var(--u) * 80)") };
@@ -44,5 +38,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

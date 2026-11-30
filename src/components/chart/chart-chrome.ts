@@ -1,7 +1,8 @@
+import { emit } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 import { Modal } from "../modal/modal.js";
 import { destroy, escapeHtml, getScopedTokens, paintPreset } from "./chart.js";
-import type { ChartCanvas, ChartController, ChartData, ChartOption, EChartsInstance, OptionObject, TokenOverrides } from "./chart.js";
+import type { ChartCanvas, ChartController, ChartData, EChartsInstance, OptionObject, TokenOverrides } from "./chart.js";
 
 type LegendEntry = { name?: string; data?: LegendItem[]; itemStyle?: { color?: string } };
 type LegendItem = string | LegendEntry;
@@ -178,7 +179,7 @@ function renderControls(modal: ModalHost, controls: Control[] | undefined, optio
  source,
  options: modal._chartCardOptions || {},
  };
- modal.dispatchEvent(new CustomEvent("chartcardcontrolchange", { bubbles: true, detail }));
+ emit(modal, "chartcardcontrolchange", detail);
  const callback = modal._chartCardOptions && modal._chartCardOptions.onControlChange;
  if (typeof callback === "function") {
  const patch = callback(detail);
@@ -225,6 +226,7 @@ export function renderCard(el: HTMLElement | null | undefined, options?: CardOpt
  if (previousCanvas) destroy(previousCanvas);
 
  const o = options || {};
+ let painted = { ...o };
  const h = (o.header as CardOptions | undefined) || o;
  const hasCard = o.card !== false;
  const showHeader = o.header !== false && o.header !== null;
@@ -245,13 +247,13 @@ export function renderCard(el: HTMLElement | null | undefined, options?: CardOpt
  const expandButton = el.querySelector<HTMLButtonElement>(".chart-card-expand");
 
  const openOptions = (): CardOptions => ({
- preset: o.preset,
- data: o.data,
- title: h.title,
- description: h.description,
- colors: o.colors,
- controls: h.controls,
- onControlChange: h.onControlChange,
+ preset: painted.preset,
+ data: painted.data,
+ title: painted.title,
+ description: painted.description,
+ colors: painted.colors,
+ controls: painted.controls,
+ onControlChange: painted.onControlChange,
  trigger: expandButton || el,
  });
 
@@ -265,7 +267,12 @@ export function renderCard(el: HTMLElement | null | undefined, options?: CardOpt
  chart: controller && controller.chart,
  error,
  update(next) {
- if (controller && controller.update) controller.update(next as unknown as ChartOption);
+ painted = { ...painted, ...next };
+ const title = el.querySelector<HTMLElement>(".chart-card-title");
+ if (title) title.textContent = painted.title || "";
+ const description = el.querySelector<HTMLElement>(".chart-card-desc");
+ if (description) description.textContent = painted.description || "";
+ paintChart(el, canvas, painted);
  },
  resize() { if (controller && controller.resize) controller.resize(); },
  open() { open(openOptions()); },

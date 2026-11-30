@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 import { Select } from "../select/select.js";
 
@@ -338,10 +338,7 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
 }
 
 function init(root: ParentNode = document): void {
- findAll(root, "[data-calendar]").forEach((node) => {
- const host = node as CalendarHost;
- if (host.dataset.calendarReady) return;
- host.dataset.calendarReady = "true";
+ initOnce<CalendarHost>(root, "[data-calendar]", "calendarReady", (host) => {
 
  const value = date.parseKey(host.dataset.value);
  const controller = mount(host, {
@@ -373,12 +370,7 @@ function init(root: ParentNode = document): void {
  selected: { start: selectedDate, end: selectedDate },
  focusDate: selectedDate,
  });
- host.dispatchEvent(
- new CustomEvent("calendarchange", {
- detail: { value: date.key(selectedDate) },
- bubbles: true,
- })
- );
+ emit(host, "calendarchange", { value: date.key(selectedDate) });
  },
  });
 

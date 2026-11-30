@@ -1,14 +1,9 @@
+import { withInit } from "../view.js";
 import { Icons, MetricCard } from "ui-library";
 // Foundations/MetricCard — CSS-only surface plus MetricCard.init(root) for
 // clickable cards (role, tabindex, aria-label and keyboard activation).
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- MetricCard.init(root);
- return root;
-};
+const view = withInit(MetricCard.init);
 
 const icon = (name) => Icons.create(name).outerHTML;
 
@@ -56,7 +51,6 @@ const metric = ({
 
 export default {
  title: "Foundations/MetricCard",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(metric({}), "width:calc(var(--u) * 75)") };
@@ -103,5 +97,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

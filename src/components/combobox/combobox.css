@@ -298,8 +298,6 @@
     opacity: 0.5;
     pointer-events: none;
 }
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .combobox:has(.input-secondary) .combobox-content,
 .combobox:has(.input-secondary) .combobox-hint,
 .combobox:has(.combobox-chips-secondary) .combobox-content,

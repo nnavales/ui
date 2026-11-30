@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Item — CSS-only list row with media, title, actions and meta.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name, cls = "item-media-icon") => Icons.create(name, cls).outerHTML;
 
@@ -36,7 +31,6 @@ const item = ({ link = false, media = "icon", actions = true, header = "", foote
 
 export default {
  title: "Foundations/Item",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(item({}), "width:calc(var(--u) * 105);max-width:100%") };
@@ -68,5 +62,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

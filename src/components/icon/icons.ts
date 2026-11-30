@@ -51,13 +51,12 @@ const glyphs: IconRegistry = {
  search: svg('<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>'),
 };
 
-const iconLookup: IconLookup = glyphs as unknown as IconLookup;
+const iconLookup: IconLookup = glyphs;
 const iconFor = (name: string | undefined): string | undefined =>
  name === undefined ? undefined : iconLookup[name];
 
 const hydrate: Hydrate = (root = document) => {
- findAll(root, "[data-icon]").forEach((host) => {
- const element = host as unknown as HTMLElement;
+ findAll<HTMLElement>(root, "[data-icon]").forEach((element) => {
  const icon = iconFor(element.dataset.icon);
  if (icon && !element.firstElementChild) element.innerHTML = icon;
  });

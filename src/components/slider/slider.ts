@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 interface SliderController {
  getValues(): number[];
  setValues(next: unknown): void;
@@ -25,10 +25,7 @@ const STEP_RATIO = 1 / 100;
 const PAGE_RATIO = 1 / 10;
 
 function init(root: ParentNode = document): void {
- findAll(root, ".slider").forEach((element) => {
- const slider = element as SliderElement;
- if (slider.dataset.sliderReady) return;
- slider.dataset.sliderReady = "true";
+ initOnce<SliderElement>(root, ".slider", "sliderReady", (slider) => {
 
  const min = Number(slider.dataset.min ?? 0);
  const max = Number(slider.dataset.max ?? 100);
@@ -114,13 +111,8 @@ function init(root: ParentNode = document): void {
  }
  };
 
- const emit = (next: number[] = values): void => {
- slider.dispatchEvent(
- new CustomEvent("sliderchange", {
- detail: { values: [...next] },
- bubbles: true,
- })
- );
+ const fire = (next: number[] = values): void => {
+ emit(slider, "sliderchange", { values: [...next] });
  };
 
  const withIndex = (index: number, value: number): number[] => {
@@ -137,7 +129,7 @@ function init(root: ParentNode = document): void {
  values = next;
  render(cached);
  }
- emit(next);
+ fire(next);
  };
 
  const valueFromPointer = (event: PointerEvent, cached: SliderMetrics): number => {
@@ -262,7 +254,7 @@ function init(root: ParentNode = document): void {
 
  values = normalized;
  render();
- if (changed) emit();
+ if (changed) fire();
  };
 
  render();

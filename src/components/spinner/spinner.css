@@ -26,9 +26,3 @@
     border-color: color-mix(in srgb, currentColor 20%, var(--surface));
     border-top-color: currentColor;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .spinner {
-        animation: none;
-    }
-}

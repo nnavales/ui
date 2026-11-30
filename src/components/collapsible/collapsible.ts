@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 interface CollapsibleController {
  setOpen(open: boolean): void;
  toggle(): void;
@@ -12,10 +12,7 @@ type CollapsibleWrapper = HTMLElement & CollapsibleController & {
 let uid = 0;
 
 function init(root: ParentNode = document): void {
- findAll(root, ".collapsible").forEach((node) => {
- const collapsible = node as CollapsibleWrapper;
- if (collapsible.dataset.collapsibleReady) return;
- collapsible.dataset.collapsibleReady = "true";
+ initOnce<CollapsibleWrapper>(root, ".collapsible", "collapsibleReady", (collapsible) => {
 
  const trigger = collapsible.querySelector<HTMLElement>(".collapsible-trigger");
  if (!trigger) return;
@@ -24,15 +21,9 @@ function init(root: ParentNode = document): void {
 
  const setOpen = (open: boolean): void => {
  if (open === isOpen()) return;
- if (open) collapsible.setAttribute("data-open", "");
- else collapsible.removeAttribute("data-open");
+ collapsible.toggleAttribute("data-open", open);
  trigger.setAttribute("aria-expanded", String(open));
- collapsible.dispatchEvent(
- new CustomEvent("collapsiblechange", {
- detail: { open },
- bubbles: true,
- })
- );
+ emit(collapsible, "collapsiblechange", { open });
  };
 
  trigger.setAttribute("aria-expanded", String(isOpen()));

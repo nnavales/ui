@@ -1,11 +1,6 @@
+import { view } from "../view.js";
 // Foundations/Input — CSS-only text controls.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 65)">` +
@@ -16,7 +11,6 @@ const input = ({ cls = "", attrs = "", placeholder = "Enter value" }) =>
 
 export default {
  title: "Foundations/Input",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(input({}), "width:calc(var(--u) * 80)") };
@@ -47,5 +41,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

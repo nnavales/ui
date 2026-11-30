@@ -1,13 +1,8 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Sheet — CSS-only fixed panels. The transform on .frame makes
 // fixed descendants position against the compact preview instead of the viewport.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => Icons.create(name).outerHTML;
 
@@ -29,7 +24,6 @@ const sheet = ({ side = "right", floating = false, withFooter = false }) =>
 
 export default {
  title: "Foundations/Sheet",
- parameters: { layout: "fullscreen" },
 };
 
 export const Right = { render: () => view(frame(sheet({})), "width:100%") };

@@ -1,15 +1,9 @@
+import { view } from "../view.js";
 // Foundations/Kbd — CSS-only inline keyboard key.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 export default {
  title: "Foundations/Kbd",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(`<kbd class="kbd">K</kbd>`) };
@@ -33,5 +27,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);align-items:center;padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

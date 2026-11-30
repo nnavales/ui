@@ -76,7 +76,6 @@ export const HoverCardOpen = {
 export const Sides = {
  // The panel flips to the opposite side when there is not enough room, so
  // each trigger sits far enough from the viewport edges for its named side.
- parameters: { layout: "fullscreen" },
  render: () => {
  const root = document.createElement("div");
  root.style.cssText = "position:relative;width:100%;height:100vh;min-height:calc(var(--u) * 150)";

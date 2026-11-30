@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { eachLive, emit, initOnce } from "../../internal/dom.js";
 type MenubarRoot = HTMLElement & {
  dataset: DOMStringMap & { menubarReady?: string };
 };
@@ -31,26 +31,7 @@ const disconnectObservers = (api: MenubarInstance): void => {
  api.observers = [];
 };
 
-const eachInstance = (callback: (api: MenubarInstance) => void): void => {
- instances.forEach((api) => {
- // Keep detached instances registered: a host moved through a
- // DocumentFragment is often reattached a moment later.
- if (!api.host.isConnected) {
- if (!api.detachedAt) {
- api.detachedAt = Date.now();
- setTimeout(() => {
- if (!api.host.isConnected) {
- disconnectObservers(api);
- instances.delete(api);
- } else api.detachedAt = 0;
- }, 1000);
- }
- return;
- }
- api.detachedAt = 0;
- callback(api);
- });
-};
+const eachInstance = (callback: (api: MenubarInstance) => void): void => eachLive(instances, callback, disconnectObservers);;
 
 document.addEventListener("pointerdown", (event) => {
  eachInstance((api) => api.onOutsidePointerDown && api.onOutsidePointerDown(event));
@@ -62,10 +43,7 @@ win.addEventListener("resize", () => eachInstance((api) => api.onViewportChange?
 win.addEventListener("scroll", () => eachInstance((api) => api.onViewportChange?.()), { passive: true, capture: true });
 
 function init(root: ParentNode = document): void {
- findAll(root, ".menubar").forEach((node) => {
- const menubar = node as MenubarRoot;
- if (menubar.dataset.menubarReady) return;
- menubar.dataset.menubarReady = "true";
+ initOnce<MenubarRoot>(root, ".menubar", "menubarReady", (menubar) => {
 
  const abortController = new AbortController();
  const signal = abortController.signal;
@@ -219,22 +197,12 @@ function init(root: ParentNode = document): void {
  if (checked) item.removeAttribute("data-checked");
  else item.setAttribute("data-checked", "");
  item.setAttribute("aria-checked", String(!checked));
- menubar.dispatchEvent(
- new CustomEvent("menubaraction", {
- detail: {
+ emit(menubar, "menubaraction", {
  value: actionValue(item),
  checked: !checked,
- },
- bubbles: true,
  })
- );
  } else {
- menubar.dispatchEvent(
- new CustomEvent("menubaraction", {
- detail: { value: actionValue(item) },
- bubbles: true,
- })
- );
+ emit(menubar, "menubaraction", { value: actionValue(item) });
  }
  closeMenu(menu);
  current = null;
@@ -251,15 +219,10 @@ function init(root: ParentNode = document): void {
  });
  item.setAttribute("data-checked", "");
  item.setAttribute("aria-checked", "true");
- menubar.dispatchEvent(
- new CustomEvent("menubaraction", {
- detail: {
+ emit(menubar, "menubaraction", {
  value: actionValue(item),
  checked: true,
- },
- bubbles: true,
  })
- );
  closeMenu(menu);
  current = null;
  }, { signal });
@@ -320,12 +283,7 @@ function init(root: ParentNode = document): void {
  subContent.querySelectorAll<HTMLElement>(".menubar-item").forEach((item) => {
  item.addEventListener("click", () => {
  if (item.hasAttribute("data-disabled")) return;
- menubar.dispatchEvent(
- new CustomEvent("menubaraction", {
- detail: { value: actionValue(item) },
- bubbles: true,
- })
- );
+ emit(menubar, "menubaraction", { value: actionValue(item) });
  closeMenu(menu);
  current = null;
  }, { signal });

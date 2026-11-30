@@ -1,11 +1,6 @@
+import { view } from "../view.js";
 // Foundations/Switch — CSS-only checkbox styled as a track and knob.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 37.5)">` +
@@ -16,7 +11,6 @@ const toggle = ({ cls = "", attrs = "", label = "Enabled" }) =>
 
 export default {
  title: "Foundations/Switch",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(toggle({})) };

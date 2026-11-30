@@ -49,7 +49,6 @@ const renderModal = (options) => () => {
 
 export default {
  title: "Forms/Modal",
- parameters: { layout: "fullscreen" },
  beforeEach: ({ canvasElement }) => () => {
  const host = canvasElement.__storyModalHost || activeHost;
  if (host) {

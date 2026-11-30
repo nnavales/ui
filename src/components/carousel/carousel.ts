@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { eachLive, emit, findAll } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 
 type DragAxis = "x" | "y";
@@ -45,24 +45,7 @@ const ICONS = {
 
 const instances = new Set<CarouselInstance>();
 
-const eachInstance = (callback: (api: CarouselInstance) => void): void => {
- instances.forEach((api) => {
- // Keep detached instances registered: a host moved through a
- // DocumentFragment is often reattached a moment later.
- if (!api.host.isConnected) {
- if (!api.detachedAt) {
- api.detachedAt = Date.now();
- setTimeout(() => {
- if (!api.host.isConnected) instances.delete(api);
- else api.detachedAt = 0;
- }, 1000);
- }
- return;
- }
- api.detachedAt = 0;
- callback(api);
- });
-};
+const eachInstance = (callback: (api: CarouselInstance) => void): void => eachLive(instances, callback);;
 
 window.addEventListener("resize", () => eachInstance((api) => api.onResize()), { passive: true });
 
@@ -190,12 +173,7 @@ function init(root: ParentNode = document): void {
  if (target === state.index) return;
  state.index = target;
  render();
- host.dispatchEvent(
- new CustomEvent("carouselchange", {
- detail: { index: state.index, count: items.length },
- bubbles: true,
- })
- );
+ emit(host, "carouselchange", { index: state.index, count: items.length });
  };
 
  const nextSlide = (): void => goTo(state.index + 1);

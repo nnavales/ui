@@ -127,14 +127,6 @@
         padding-inline: calc(var(--u) * 1.5);
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .date-picker-preset {
-        transition: none;
-    }
-}
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .date-picker-secondary .popover-content.date-picker-content {
     background: var(--bg);
 }

@@ -1,15 +1,9 @@
+import { view } from "../view.js";
 // Foundations/Separator — CSS-only hr.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 export default {
  title: "Foundations/Separator",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(`<hr class="separator">`, "width:calc(var(--u) * 80)") };
@@ -36,5 +30,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

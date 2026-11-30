@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 type ButtonGroup = HTMLElement & {
  dataset: DOMStringMap & { buttonGroupReady?: string };
 };
@@ -9,10 +9,7 @@ type ButtonToggle = HTMLElement & {
 
 
 function init(root: ParentNode = document): void {
- findAll(root, ".btn-group").forEach((node) => {
- const group = node as ButtonGroup;
- if (group.dataset.buttonGroupReady) return;
- group.dataset.buttonGroupReady = "true";
+ initOnce<ButtonGroup>(root, ".btn-group", "buttonGroupReady", (group) => {
 
  const toggles = Array.from(group.querySelectorAll<ButtonToggle>(".btn[aria-pressed]"));
  if (!toggles.length) return;
@@ -24,12 +21,7 @@ function init(root: ParentNode = document): void {
  toggles.forEach((other) => {
  other.setAttribute("aria-pressed", String(other === button));
  });
- group.dispatchEvent(
- new CustomEvent("buttongroupchange", {
- detail: { value: button, text: button.dataset.value || (button.textContent ?? "").trim(), button },
- bubbles: true,
- })
- );
+ emit(group, "buttongroupchange", { value: button, text: button.dataset.value || (button.textContent ?? "").trim(), button });
  });
  });
  });

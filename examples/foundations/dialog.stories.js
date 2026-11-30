@@ -1,13 +1,8 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Dialog — CSS-only centered modal surface. The transform on
 // .frame contains the fixed dialog so variants can be shown side by side.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => Icons.create(name).outerHTML;
 let uid = 0;
@@ -30,7 +25,6 @@ const dialog = ({ centered = false, destructive = false, withIcon = false }) => 
 
 export default {
  title: "Foundations/Dialog",
- parameters: { layout: "fullscreen" },
 };
 
 export const Default = { render: () => view(frame(dialog({})), "width:100%") };

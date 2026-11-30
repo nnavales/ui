@@ -1,11 +1,6 @@
+import { view } from "../view.js";
 // Foundations/Spinner — CSS-only loading ring; color via the text color.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="gap:var(--spacing-3);padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 30)">` +
@@ -15,7 +10,6 @@ const spinner = (cls = "") => `<span class="spinner${cls ?" " + cls : ""}" role=
 
 export default {
  title: "Foundations/Spinner",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(spinner()) };
@@ -55,5 +49,4 @@ export const Gallery = {
  .join("");
  return view(`<div class="stack" style="gap:var(--spacing-3)">${matrix}</div>`, "padding:calc(var(--u) * 4)");
  },
- parameters: { layout: "fullscreen" },
 };

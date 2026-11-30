@@ -53,10 +53,3 @@
 .collapsible[data-open] .collapsible-content {
     display: block;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .collapsible-trigger,
-    .collapsible-trigger::after {
-        transition: none;
-    }
-}

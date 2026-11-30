@@ -1,11 +1,6 @@
+import { view } from "../view.js";
 // Foundations/Grid — CSS-only intrinsic responsive columns (auto-fit, --u * 60 min).
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const tilesN = (count) =>
  Array.from({ length: count }, (_, index) =>
@@ -16,7 +11,6 @@ const tiles = tilesN(6);
 
 export default {
  title: "Foundations/Grid",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(`<div class="grid" style="width:100%">${tiles}</div>`, "width:calc(var(--u) * 180);max-width:100%") };
@@ -32,5 +26,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

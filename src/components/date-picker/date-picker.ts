@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, findAll } from "../../internal/dom.js";
 import { Calendar } from "../calendar/calendar.js";
 import { Icons } from "../icon/icons.js";
 
@@ -212,15 +212,13 @@ function render(host: PickerHost): void {
  });
 }
 
-function emit(host: PickerHost): void {
- host.dispatchEvent(
- new CustomEvent("datepickerchange", { detail: readValue(host), bubbles: true })
- );
+function fire(host: PickerHost): void {
+ emit(host, "datepickerchange", readValue(host));
 }
 
 function change(host: PickerHost): void {
  render(host);
- emit(host);
+ fire(host);
 }
 
 function select(host: PickerHost, value: Date): void {

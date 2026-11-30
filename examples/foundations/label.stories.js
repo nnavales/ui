@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 // Foundations/Label — CSS-only. Required marker and disabled states are
 // authored with .label-required and a following/preceding :disabled control.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 45)">` +
@@ -14,7 +9,6 @@ const cell = (label, markup) =>
 
 export default {
  title: "Foundations/Label",
- parameters: { layout: "centered" },
 };
 
 export const Default = {
@@ -44,5 +38,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

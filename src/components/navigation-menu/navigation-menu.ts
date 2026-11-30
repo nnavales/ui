@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { eachLive, initOnce } from "../../internal/dom.js";
 interface NavMenuInstance {
  host: HTMLElement;
  detachedAt?: number;
@@ -12,24 +12,7 @@ let uid = 0;
 
 const instances = new Set<NavMenuInstance>();
 
-const eachInstance = (callback: (api: NavMenuInstance) => void): void => {
- instances.forEach((api) => {
- // Keep detached instances registered: a host moved through a
- // DocumentFragment is often reattached a moment later.
- if (!api.host.isConnected) {
- if (!api.detachedAt) {
- api.detachedAt = Date.now();
- setTimeout(() => {
- if (!api.host.isConnected) instances.delete(api);
- else api.detachedAt = 0;
- }, 1000);
- }
- return;
- }
- api.detachedAt = 0;
- callback(api);
- });
-};
+const eachInstance = (callback: (api: NavMenuInstance) => void): void => eachLive(instances, callback);;
 
 document.addEventListener("pointerdown", (event: PointerEvent) => {
  eachInstance((api) => api.onOutsidePointerDown && api.onOutsidePointerDown(event));
@@ -40,13 +23,7 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
 window.addEventListener("resize", () => eachInstance((api) => api.onViewportChange()), { passive: true });
 
 function init(root: ParentNode = document): void {
- findAll(root, ".navigation-menu").forEach((node) => {
- const nav = node as HTMLElement & {
- dataset: DOMStringMap & { navMenuReady?: string };
- };
- if (nav.dataset.navMenuReady) return;
- nav.dataset.navMenuReady = "true";
-
+ initOnce<HTMLElement>(root, ".navigation-menu", "navMenuReady", (nav) => {
  const items = Array.from(nav.querySelectorAll<HTMLElement>(":scope .navigation-menu-item"));
  const indicator = nav.querySelector<HTMLElement>(":scope > .navigation-menu-indicator");
  let current: HTMLElement | null = null;

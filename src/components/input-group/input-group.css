@@ -7,8 +7,6 @@
     border-radius: var(--radius);
     overflow: hidden;
 }
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .input-group:has(.input:not(.input-secondary)),
 .input-group:has(.textarea:not(.textarea-secondary)) {
     background: var(--surface);

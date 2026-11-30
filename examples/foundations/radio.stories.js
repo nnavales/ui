@@ -1,11 +1,6 @@
+import { view } from "../view.js";
 // Foundations/Radio — CSS-only native radio input styled with an appearance reset.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 37.5)">` +
@@ -16,7 +11,6 @@ const radio = ({ cls = "", attrs = "", label = "Option", name = "radio-story" })
 
 export default {
  title: "Foundations/Radio",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(radio({})) };
@@ -51,5 +45,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

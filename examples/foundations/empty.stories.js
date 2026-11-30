@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Empty — CSS-only empty state.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => Icons.create(name).outerHTML;
 
@@ -19,7 +14,6 @@ const empty = ({ glyph = "search", title = "No results", description = "Try adju
 
 export default {
  title: "Foundations/Empty",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(empty({}), "width:calc(var(--u) * 105);max-width:100%") };
@@ -42,5 +36,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

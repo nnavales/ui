@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 type TabsRoot = HTMLElement & {
  dataset: DOMStringMap & { tabsReady?: string; label?: string };
 };
@@ -11,10 +11,7 @@ type TabTrigger = HTMLButtonElement & {
 let uid: number = 0;
 
 function init(root: ParentNode = document): void {
- findAll(root, ".tabs").forEach((node) => {
- const tabs = node as TabsRoot;
- if (tabs.dataset.tabsReady) return;
- tabs.dataset.tabsReady = "true";
+ initOnce<TabsRoot>(root, ".tabs", "tabsReady", (tabs) => {
 
  const list = tabs.querySelector<HTMLElement>(".tabs-list");
  const triggers: TabTrigger[] = Array.from(tabs.querySelectorAll<HTMLButtonElement>(".tabs-trigger"));
@@ -40,9 +37,7 @@ function init(root: ParentNode = document): void {
  });
 
  if (emitEvent) {
- tabs.dispatchEvent(
- new CustomEvent("tabschange", { detail: { value }, bubbles: true })
- );
+ emit(tabs, "tabschange", { value });
  }
  };
 

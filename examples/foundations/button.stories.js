@@ -1,14 +1,9 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Button — CSS-only. Hover is represented statically with
 // aria-expanded="true" (the same selector the CSS uses); focus is an
 // illustrative ring because button.css intentionally has no focus rule.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => Icons.create(name).outerHTML;
 
@@ -21,7 +16,6 @@ const button = ({ label, cls = "", attrs = "", body }) =>
 
 export default {
  title: "Foundations/Button",
- parameters: { layout: "centered" },
 };
 
 export const Default = {
@@ -137,5 +131,4 @@ export const Gallery = {
  "display:flex;flex-direction:column;gap:calc(var(--u) * 3);padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

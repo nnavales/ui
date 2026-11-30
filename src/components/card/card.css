@@ -103,8 +103,6 @@
     padding: var(--spacing-4);
     border-block-start: 1px solid var(--border);
 }
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .card-secondary {
     background: var(--bg);
 }

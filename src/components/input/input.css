@@ -46,14 +46,6 @@
     padding: 0;
     margin: 0 var(--spacing-2) 0 0;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .input {
-        transition: none;
-    }
-}
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .input-secondary {
     background: var(--bg);
 }

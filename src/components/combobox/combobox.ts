@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 
 interface ComboboxController {
@@ -38,10 +38,7 @@ document.addEventListener("pointerdown", (event: PointerEvent) => {
 });
 
 function init(root: ParentNode = document): void {
- findAll(root, ".combobox").forEach((node) => {
- const combobox = node as ComboboxElement;
- if (combobox.dataset.comboboxReady) return;
- combobox.dataset.comboboxReady = "true";
+ initOnce<ComboboxElement>(root, ".combobox", "comboboxReady", (combobox) => {
 
  const input = combobox.querySelector<HTMLInputElement>(".combobox-input, .combobox-chips-input");
  const content = combobox.querySelector<HTMLElement>(".combobox-content");
@@ -216,12 +213,7 @@ function init(root: ParentNode = document): void {
  close();
  }
 
- combobox.dispatchEvent(
- new CustomEvent("comboboxchange", {
- detail: { value, values: selected.map((entry) => entry.value) },
- bubbles: true,
- })
- );
+ emit(combobox, "comboboxchange", { value, values: selected.map((entry) => entry.value) });
  };
 
  const showAll = (): void => {
@@ -282,10 +274,7 @@ function init(root: ParentNode = document): void {
  syncClear();
  close();
  input.focus();
- combobox.dispatchEvent(new CustomEvent("comboboxchange", {
- detail: { value: null, values: [] },
- bubbles: true,
- }));
+ emit(combobox, "comboboxchange", { value: null, values: [] });
  });
  }
 

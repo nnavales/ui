@@ -106,14 +106,6 @@
 .btn-start {
     justify-content: flex-start;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .btn {
-        transition: none;
-    }
-}
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .btn-secondary {
     background: var(--bg);
     color: var(--foreground);

@@ -51,8 +51,6 @@ a.badge:not(.badge-destructive):not(.badge-custom):hover {
 .badge-rounded {
     border-radius: var(--radius-full);
 }
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .badge-secondary {
     background: var(--bg);
     color: var(--foreground);

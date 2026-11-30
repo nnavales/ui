@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Attachment — CSS-only list item; states are data-state values.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => Icons.create(name).outerHTML;
 
@@ -26,7 +21,6 @@ const attachment = ({ state = "", secondary = false, vertical = false, title = "
 
 export default {
  title: "Foundations/Attachment",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(attachment({})) };
@@ -73,5 +67,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

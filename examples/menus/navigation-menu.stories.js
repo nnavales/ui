@@ -19,7 +19,6 @@ const story = (markup, interact = openFirstMenu) => ({
 
 export default {
  title: "Menus/NavigationMenu",
- parameters: { layout: "padded" },
 };
 
 export const Default = story(`

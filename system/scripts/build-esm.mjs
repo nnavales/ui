@@ -39,6 +39,12 @@ const compile = spawnSync(
 );
 if (compile.status !== 0) fail((compile.stdout + compile.stderr).trim());
 
+// classic.ts is the esbuild entry for the IIFE bundle only. Its compiled ESM
+// twin has no consumer and would ship a second path to the same public API.
+for (const name of ["classic.js", "classic.d.ts"]) {
+  rmSync(join(OUT, name), { force: true });
+}
+
 let copied = 0;
 for (const file of walk(SRC)) {
   if (!file.endsWith(".js")) continue;

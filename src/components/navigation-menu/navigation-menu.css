@@ -143,12 +143,3 @@
         transform var(--duration-normal) var(--ease-out),
         opacity var(--duration-fast) var(--ease-out);
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .navigation-menu-trigger,
-    .navigation-menu-link,
-    .navigation-menu-trigger::after,
-    .navigation-menu-indicator {
-        transition: none;
-    }
-}

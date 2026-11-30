@@ -2,6 +2,7 @@
  soportar varias instancias. Los colores del shader se leen de los tokens
  del tema en cada render; las fases y la velocidad son propias del efecto. */
 
+ import { findAll } from "../../internal/dom.js";
  import { resolveToken } from "../../internal/environments.js";
 
  type UniformValue = number | number[];
@@ -445,9 +446,7 @@ void main() {
  }
 
  function bindTriggers(root: Root = document): void {
- const triggers: HTMLElement[] = [];
- if (root.matches && root.matches('[data-ambient-fullscreen]')) triggers.push(root as unknown as HTMLElement);
- if (root.querySelectorAll) triggers.push(...root.querySelectorAll<HTMLElement>('[data-ambient-fullscreen]'));
+ const triggers = findAll<HTMLElement>(root, '[data-ambient-fullscreen]');
  triggers.forEach((trigger) => {
  if (trigger.dataset.ambientFullscreenBound) return;
  trigger.dataset.ambientFullscreenBound = 'true';
@@ -471,9 +470,7 @@ void main() {
  }
 
  function init(root: Root = document): number {
- const hosts: AmbientHost[] = [];
- if (root.matches && (root.matches('[data-ambient-background]') || root.matches('.hero'))) hosts.push(root as unknown as AmbientHost);
- if (root.querySelectorAll) hosts.push(...root.querySelectorAll<AmbientHost>('[data-ambient-background], .hero'));
+ const hosts = findAll<AmbientHost>(root, '[data-ambient-background], .hero');
  const unique = [...new Set(hosts)];
  unique.forEach((host) => { if (!host._ambientBackground) render(host); });
  bindTriggers(root);

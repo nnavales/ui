@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 import { Icons as UIIcons } from "ui-library";
 // Foundations/Pagination — CSS-only pager; active/disabled are data attributes.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => UIIcons.create(name).outerHTML;
 
@@ -36,7 +31,6 @@ const pager = ({ icons = false, rows = false } = {}) => {
 
 export default {
  title: "Foundations/Pagination",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(pager()) };
@@ -57,5 +51,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

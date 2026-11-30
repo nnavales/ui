@@ -1,14 +1,9 @@
+import { withInit } from "../view.js";
 import { Card } from "ui-library";
 // Foundations/Card — data-card markup is hydrated by Card.init(root) at render.
 // Image/row/list variations are authored directly from the CSS utility classes.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- Card.init(root);
- return root;
-};
+const view = withInit(Card.init);
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 85)">` +
@@ -36,7 +31,6 @@ const listCard = () =>
 
 export default {
  title: "Foundations/Card",
- parameters: { layout: "centered" },
 };
 
 export const Default = {
@@ -67,5 +61,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

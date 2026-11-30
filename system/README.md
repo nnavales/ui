@@ -5,11 +5,9 @@ by hand: sources live in `src/`, delivery targets live in `ports/`.
 
 | Path | Role |
 |---|---|
-| `scripts/` | Four build scripts plus the token contract validator |
-| `dist/` | `ui-library.css`, `ui-library.js`, `esm/`, `fonts/`, `web/`, `exports/` |
+| `scripts/` | Build scripts and the token contract validator |
+| `dist/` | Publishable artifacts: `ui-library.css`, `ui-library.js`, `prism.js`, `echarts.js`, `esm/`, `fonts/` |
 
-Generated and gitignored: `dist/exports/`, `dist/web/`.
-
-There is no `tokens.json` and no token generator. CSS custom properties in
-`src/styles/tokens.css` are the tokens, and the stylesheet bundle is how they
-reach every medium.
+`dist/` is generated and gitignored. The catalog and its exports are not
+artifacts: they live in `ports/web/dist/`, `ports/pdf/out/` and `ports/png/out/`,
+also gitignored.

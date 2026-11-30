@@ -1,14 +1,9 @@
+import { withInit } from "../view.js";
 import { Progress } from "ui-library";
 // Foundations/Progress — Progress.init(root) reads the value/max attributes and
 // renders .progress-value; the wrapper exposes setValue/getValue.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- Progress.init(root);
- return root;
-};
+const view = withInit(Progress.init);
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 75)">` +
@@ -20,7 +15,6 @@ const progress = ({ value = 45, max = 100, secondary = false, label = "Upload pr
 
 export default {
  title: "Foundations/Progress",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(progress({}), "width:calc(var(--u) * 80)") };
@@ -57,5 +51,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

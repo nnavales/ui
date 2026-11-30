@@ -27,19 +27,14 @@ write("system/dist/prism.js", prism);
 copyFileSync(resolve(ROOT, "vendor/echarts/echarts.min.js"), resolve(ROOT, "system/dist/echarts.js"));
 write("system/dist/echarts.js", read("system/dist/echarts.js") + "\n");
 
-mkdirSync(resolve(ROOT, "system/dist/vendor/simplebar"), { recursive: true });
-copyFileSync(
-  resolve(ROOT, "vendor/simplebar/simplebar.min.js"),
-  resolve(ROOT, "system/dist/vendor/simplebar/simplebar.min.js"),
-);
-
-// The web port loads them as classic scripts from its own public directory;
+// The web port loads peers as classic scripts from its own public directory;
 // as ES imports Vite would tree-shake them and the peer globals would be lost.
+// SimpleBar is read from its canonical source: the IIFE already inlines it and
+// the ESM entry does not import it, so no copy belongs in the published dist.
 copyTo("system/dist/prism.js", "ports/web/public/prism.js");
 copyTo("system/dist/echarts.js", "ports/web/public/echarts.js");
-copyTo("system/dist/vendor/simplebar/simplebar.min.js",
-  "ports/web/public/vendor/simplebar/simplebar.min.js");
+copyTo("vendor/simplebar/simplebar.min.js", "ports/web/public/vendor/simplebar/simplebar.min.js");
 
 console.log(
-  `build-vendor: wrote system/dist/prism.js (${prism.length} bytes, ${prismFiles.length} sources), system/dist/echarts.js and system/dist/vendor/simplebar`,
+  `build-vendor: wrote system/dist/prism.js (${prism.length} bytes, ${prismFiles.length} sources) and system/dist/echarts.js`,
 );

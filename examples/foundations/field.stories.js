@@ -1,11 +1,6 @@
+import { view } from "../view.js";
 // Foundations/Field — CSS-only labels, descriptions, errors and fieldsets.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 75)">` +
@@ -21,7 +16,6 @@ const field = ({ title = "Email", description = "", error = "", control = `<inpu
 
 export default {
  title: "Foundations/Field",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(field({}), "width:calc(var(--u) * 80)") };
@@ -91,5 +85,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

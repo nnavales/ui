@@ -228,8 +228,6 @@
     inline-size: calc(var(--u) * 4);
     block-size: calc(var(--u) * 4);
 }
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .select-trigger-secondary {
     background: var(--bg);
 }

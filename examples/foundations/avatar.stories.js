@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 // Foundations/Avatar — CSS-only. Sizes and status colors are authored through
 // the custom properties --width for size and semantic color for status.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);align-items:flex-start">` +
@@ -26,7 +21,6 @@ const avatar = ({ label = "JD", style = "", status = "", img = false }) => {
 
 export default {
  title: "Foundations/Avatar",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(avatar({})) };
@@ -84,5 +78,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

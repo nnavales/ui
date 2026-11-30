@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 type MetricCard = HTMLElement & {
  dataset: DOMStringMap & { metricCardReady?: string };
 };
@@ -15,29 +15,17 @@ document.addEventListener("click", (event) => {
 
  const button = (event.target as Element).closest<HTMLElement>(".metric-card-action");
  if (button) {
- card.dispatchEvent(new CustomEvent("metriccardaction", {
- bubbles: true,
- detail: { action: button.dataset.action || "", button, card },
- }));
+ emit(card, "metriccardaction", { action: button.dataset.action || "", button, card });
  return;
  }
  if (card.hasAttribute("data-clickable") &&
  !(event.target as Element).closest("button, a, input, select, textarea")) {
- card.dispatchEvent(new CustomEvent("metriccardactivate", {
- bubbles: true,
- detail: { card },
- }));
+ emit(card, "metriccardactivate", { card });
  }
 });
 
 function init(root: ParentNode = document): number {
- const cards = findAll(root, ".metric-card");
-
- cards.forEach((node) => {
- const card = node as MetricCard;
- if (card.dataset.metricCardReady) return;
- card.dataset.metricCardReady = "true";
-
+ const cards = initOnce<MetricCard>(root, ".metric-card", "metricCardReady", (card) => {
  if (card.hasAttribute("data-clickable")) {
  card.setAttribute("role", "button");
  card.tabIndex = 0;
@@ -48,7 +36,7 @@ function init(root: ParentNode = document): number {
  }
 
  const fire = (name: string, detail: unknown): void => {
- card.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
+ emit(card, name, detail);
  };
 
  card.addEventListener("keydown", (event) => {

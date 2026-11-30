@@ -1,11 +1,6 @@
+import { view } from "../view.js";
 // Foundations/Table — CSS-only table with header/footer and optional caption.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:100%">` +
@@ -33,7 +28,6 @@ const table = ({ caption = "", footer = false }) =>
 
 export default {
  title: "Foundations/Table",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(table({}), "width:calc(var(--u) * 130);max-width:100%") };
@@ -54,5 +48,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-direction:column;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4);width:100%",
  ),
- parameters: { layout: "fullscreen" },
 };

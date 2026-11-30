@@ -1,13 +1,8 @@
+import { view } from "../view.js";
 // Foundations/HoverCard — CSS-only. Open state is authored with data-open;
 // content is position:fixed by default, pinned here with an inline style for
 // static previews.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 8);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 65)">` +
@@ -25,7 +20,6 @@ const hoverCard = ({ open = false, rich = false } = {}) =>
 
 export default {
  title: "Foundations/HoverCard",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(hoverCard(), "padding:calc(var(--u) * 12)") };
@@ -45,5 +39,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

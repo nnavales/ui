@@ -1,14 +1,9 @@
+import { withInit } from "../view.js";
 import { Icons, Textarea } from "ui-library";
 // Foundations/InputGroup — CSS-only composition of a control and addons.
 // :has() on the group derives backgrounds and invalid/disabled tones.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- Textarea.init(root);
- return root;
-};
+const view = withInit(Textarea.init);
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 80)">` +
@@ -30,7 +25,6 @@ const textareaGroup = () =>
 
 export default {
  title: "Foundations/InputGroup",
- parameters: { layout: "centered" },
 };
 
 export const AddonStart = {
@@ -78,5 +72,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

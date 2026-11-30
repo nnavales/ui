@@ -1,17 +1,11 @@
+import { view } from "../view.js";
 // Foundations/Group — CSS-only horizontal composition with a fixed gap.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const items = ["One", "Two", "Three"].map((label) => `<button class="btn">${label}</button>`).join("");
 
 export default {
  title: "Foundations/Group",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(`<div class="group">${items}</div>`) };
@@ -30,5 +24,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

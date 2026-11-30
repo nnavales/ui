@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Alert — CSS-only. Semantic variant only recolors icon/title.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name, cls = "alert-icon") => Icons.create(name, cls).outerHTML;
 
@@ -26,7 +21,6 @@ const alert = ({ variant = "", glyph = "", withAction = false }) => {
 
 export default {
  title: "Foundations/Alert",
- parameters: { layout: "centered" },
 };
 
 export const Default = {
@@ -69,5 +63,4 @@ export const Gallery = {
  .join("");
  return view(`<div class="cluster" style="gap:var(--spacing-4)">${matrix}</div>`, "padding:calc(var(--u) * 4)");
  },
- parameters: { layout: "fullscreen" },
 };

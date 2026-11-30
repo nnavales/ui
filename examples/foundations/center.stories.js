@@ -1,15 +1,9 @@
+import { view } from "../view.js";
 // Foundations/Center — CSS-only two-axis centering; .center-screen fills the viewport.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 export default {
  title: "Foundations/Center",
- parameters: { layout: "centered" },
 };
 
 export const Default = {
@@ -29,5 +23,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { eachLive, initOnce } from "../../internal/dom.js";
 type PopoverController = {
  open(): void;
  close(): void;
@@ -25,24 +25,7 @@ type PopoverAPI = {
 const instances = new Set<PopoverInstance>();
 let uid = 0;
 
-const eachInstance = (callback: (api: PopoverInstance) => void): void => {
- instances.forEach((api) => {
- // Keep detached instances registered: a host moved through a
- // DocumentFragment is often reattached a moment later.
- if (!api.host.isConnected) {
- if (!api.detachedAt) {
- api.detachedAt = Date.now();
- setTimeout(() => {
- if (!api.host.isConnected) instances.delete(api);
- else api.detachedAt = 0;
- }, 1000);
- }
- return;
- }
- api.detachedAt = 0;
- callback(api);
- });
-};
+const eachInstance = (callback: (api: PopoverInstance) => void): void => eachLive(instances, callback);;
 
 document.addEventListener("pointerdown", (event) => {
  eachInstance((api) => api.onOutsidePointerDown && api.onOutsidePointerDown(event));
@@ -54,10 +37,7 @@ window.addEventListener("resize", () => eachInstance((api) => api.onViewportChan
 window.addEventListener("scroll", () => eachInstance((api) => api.onViewportChange?.()), { passive: true, capture: true });
 
 function init(root: ParentNode = document): void {
- findAll(root, ".popover, .tooltip, .hover-card").forEach((node) => {
- const host = node as PopoverHost;
- if (host.dataset.popoverReady) return;
- host.dataset.popoverReady = "true";
+ initOnce<PopoverHost>(root, ".popover, .tooltip, .hover-card", "popoverReady", (host) => {
 
  const isTooltip = host.classList.contains("tooltip");
  const isHoverCard = host.classList.contains("hover-card");

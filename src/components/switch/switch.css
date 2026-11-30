@@ -58,15 +58,6 @@
 .switch[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--surface));
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .switch,
-    .switch::after {
-        transition: none;
-    }
-}
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .switch-secondary {
     background: var(--bg);
 }

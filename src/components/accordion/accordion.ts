@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 type AccordionContent = HTMLElement & {
  _accordionDone?: ((event: TransitionEvent) => void) | null;
 };
@@ -14,10 +14,7 @@ const reduceMotion = (): boolean =>
 let uid = 0;
 
 function init(root: ParentNode = document): void {
- findAll(root, ".accordion").forEach((node) => {
- const accordion = node as AccordionRoot;
- if (accordion.dataset.accordionReady) return;
- accordion.dataset.accordionReady = "true";
+ initOnce<AccordionRoot>(root, ".accordion", "accordionReady", (accordion) => {
 
  const multiple = accordion.hasAttribute("data-multiple");
  const items = Array.from(accordion.querySelectorAll(".accordion-item"));
@@ -104,12 +101,7 @@ function init(root: ParentNode = document): void {
  }
 
  setOpen(item, open);
- accordion.dispatchEvent(
- new CustomEvent("accordionchange", {
- detail: { item, open },
- bubbles: true,
- })
- );
+ emit(accordion, "accordionchange", { item, open });
  });
  });
  });

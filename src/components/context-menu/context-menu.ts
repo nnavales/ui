@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { eachLive, emit, initOnce } from "../../internal/dom.js";
 type MenuElement = HTMLElement & {
  dataset: DOMStringMap & { contextMenuReady?: string };
 };
@@ -36,26 +36,7 @@ const disconnectObservers = (api: InstanceAPI): void => {
  api.observers = [];
 };
 
-const eachInstance = (callback: (api: InstanceAPI) => void): void => {
- instances.forEach((api) => {
- // Keep detached instances registered: a host moved through a
- // DocumentFragment is often reattached a moment later.
- if (!api.host.isConnected) {
- if (!api.detachedAt) {
- api.detachedAt = Date.now();
- setTimeout(() => {
- if (!api.host.isConnected) {
- disconnectObservers(api);
- instances.delete(api);
- } else api.detachedAt = 0;
- }, 1000);
- }
- return;
- }
- api.detachedAt = 0;
- callback(api);
- });
-};
+const eachInstance = (callback: (api: InstanceAPI) => void): void => eachLive(instances, callback, disconnectObservers);;
 
 document.addEventListener("pointerdown", (event: PointerEvent) => {
  eachInstance((api) => { if (api.onOutsidePointerDown) api.onOutsidePointerDown(event); });
@@ -67,10 +48,7 @@ window.addEventListener("resize", () => eachInstance((api) => api.onViewportChan
 window.addEventListener("scroll", () => eachInstance((api) => api.onViewportChange?.()), { passive: true, capture: true });
 
 function init(root: ParentNode = document): void {
- findAll(root, ".context-menu").forEach((node) => {
- const menu = node as MenuElement;
- if (menu.dataset.contextMenuReady) return;
- menu.dataset.contextMenuReady = "true";
+ initOnce<MenuElement>(root, ".context-menu", "contextMenuReady", (menu) => {
 
  const trigger = menu.querySelector<HTMLElement>(".context-menu-trigger");
  const content = menu.querySelector<HTMLElement>(":scope > .context-menu-content");
@@ -217,22 +195,12 @@ function init(root: ParentNode = document): void {
  if (checked) item.removeAttribute("data-checked");
  else item.setAttribute("data-checked", "");
  item.setAttribute("aria-checked", String(!checked));
- menu.dispatchEvent(
- new CustomEvent<ActionDetail>("contextmenuaction", {
- detail: {
+ emit<ActionDetail>(menu, "contextmenuaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: !checked,
- },
- bubbles: true,
  })
- );
  } else {
- menu.dispatchEvent(
- new CustomEvent<ActionDetail>("contextmenuaction", {
- detail: { value: item.dataset.value || (item.textContent ?? "").trim() },
- bubbles: true,
- })
- );
+ emit<ActionDetail>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  }
  close();
  }, { signal });
@@ -248,15 +216,10 @@ function init(root: ParentNode = document): void {
  });
  item.setAttribute("data-checked", "");
  item.setAttribute("aria-checked", "true");
- menu.dispatchEvent(
- new CustomEvent<ActionDetail>("contextmenuaction", {
- detail: {
+ emit<ActionDetail>(menu, "contextmenuaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: true,
- },
- bubbles: true,
  })
- );
  close();
  }, { signal });
  });
@@ -317,12 +280,7 @@ function init(root: ParentNode = document): void {
  subContent.querySelectorAll<HTMLElement>(".context-menu-item").forEach((item) => {
  item.addEventListener("click", () => {
  if (item.hasAttribute("data-disabled")) return;
- menu.dispatchEvent(
- new CustomEvent<ActionDetail>("contextmenuaction", {
- detail: { value: item.dataset.value || (item.textContent ?? "").trim() },
- bubbles: true,
- })
- );
+ emit<ActionDetail>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  close();
  }, { signal });
  });

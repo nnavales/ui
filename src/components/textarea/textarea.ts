@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { findAll, initOnce } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 
 type TextareaWrapper = HTMLElement & {
@@ -25,10 +25,7 @@ const ensureDetachObserver = (): void => {
 
 function init(root: ParentNode = document): void {
  ensureDetachObserver();
- findAll(root, ".textarea-wrapper").forEach((node) => {
- const wrapper = node as TextareaWrapper;
- if (wrapper.dataset.resizeReady) return;
- wrapper.dataset.resizeReady = "true";
+ initOnce<TextareaWrapper>(root, ".textarea-wrapper", "resizeReady", (wrapper) => {
 
  if (!wrapper.querySelector(".textarea-grip")) {
  wrapper.appendChild(Icons.create("resize", "textarea-grip"));

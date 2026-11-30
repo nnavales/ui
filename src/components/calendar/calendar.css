@@ -177,15 +177,6 @@
     background: transparent;
     box-shadow: inset 0 0 0 1px var(--foreground);
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .calendar-day,
-    .calendar-nav-button {
-        transition: none;
-    }
-}
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .calendar-basic-secondary {
     background: var(--bg);
 }

@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Breadcrumb — CSS-only navigation trail.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => Icons.create(name).outerHTML;
 
@@ -31,7 +26,6 @@ const trail = (items, separator = "/") =>
 
 export default {
  title: "Foundations/Breadcrumb",
- parameters: { layout: "centered" },
 };
 
 export const Default = {
@@ -79,5 +73,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-direction:column;gap:calc(var(--u) * 6);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

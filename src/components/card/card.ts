@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { initOnce } from "../../internal/dom.js";
 type TrustedContent = {
  trustedHtml?: string;
  text?: unknown;
@@ -69,11 +69,7 @@ function create(options: CardOptions = {}): HTMLElement | null {
 }
 
 function init(root: ParentNode = document): number {
- const nodes = findAll(root, "[data-card]");
- nodes.forEach((node) => {
- const el = node as CardElement;
- if (el.dataset.cardReady) return;
- el.dataset.cardReady = "true";
+ const nodes = initOnce<CardElement>(root, "[data-card]", "cardReady", (el) => {
  const options: CardOptions = {};
  (["title", "description"] as const).forEach((key) => {
  const value = el.dataset[key];

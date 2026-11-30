@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 
 type SelectElement = HTMLElement & {
@@ -31,10 +31,7 @@ document.addEventListener("pointerdown", (event: PointerEvent) => {
 
 function init(root: ParentNode = document): void {
  instances.forEach((_, el) => { if (!el.isConnected) schedulePrune(el); });
- findAll(root, ".select").forEach((node) => {
- const select = node as SelectElement;
- if (select.dataset.selectReady) return;
- select.dataset.selectReady = "true";
+ initOnce<SelectElement>(root, ".select", "selectReady", (select) => {
 
  const trigger = select.querySelector<HTMLElement>(".select-trigger");
  const content = select.querySelector<HTMLElement>(".select-content");
@@ -239,12 +236,7 @@ function init(root: ParentNode = document): void {
  value.textContent = (item.textContent ?? "").trim();
  value.removeAttribute("data-placeholder");
  syncTriggerIcon(item);
- select.dispatchEvent(
- new CustomEvent("selectchange", {
- detail: { value: item.dataset.value ?? (item.textContent ?? "").trim() },
- bubbles: true,
- })
- );
+ emit(select, "selectchange", { value: item.dataset.value ?? (item.textContent ?? "").trim() });
  close();
  trigger.focus();
  });

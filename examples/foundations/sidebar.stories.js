@@ -1,13 +1,8 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Sidebar — CSS-only. The open state is author-driven: the CSS
 // reads body[data-sidebar-open]; no library script manages it.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => Icons.create(name).outerHTML;
 
@@ -28,7 +23,6 @@ const sidebar = () =>
 
 export default {
  title: "Foundations/Sidebar",
- parameters: { layout: "fullscreen" },
  beforeEach: () => () => {
  document.body.removeAttribute("data-sidebar-open");
  },

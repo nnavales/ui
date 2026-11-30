@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 import { Modal } from "../modal/modal.js";
 
 type CommandRoot = HTMLElement & {
@@ -13,10 +13,7 @@ type CommandItem = HTMLElement & {
 let uid = 0;
 
 function init(root: ParentNode = document): void {
- findAll(root, ".command").forEach((node) => {
- const command = node as CommandRoot;
- if (command.dataset.commandReady) return;
- command.dataset.commandReady = "true";
+ initOnce<CommandRoot>(root, ".command", "commandReady", (command) => {
 
  const input = command.querySelector<HTMLInputElement>(".command-input");
  const items = Array.from(command.querySelectorAll<CommandItem>(".command-item"));
@@ -67,12 +64,7 @@ function init(root: ParentNode = document): void {
 
  const choose = (item: CommandItem | null): void => {
  if (!item || item.hasAttribute("data-disabled")) return;
- command.dispatchEvent(
- new CustomEvent("commandaction", {
- detail: { value: item.dataset.value || (item.textContent ?? "").trim() },
- bubbles: true,
- })
- );
+ emit(command, "commandaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  const modal = command.closest<HTMLElement>("[data-modal]");
  if (modal) Modal.close(modal);
  };

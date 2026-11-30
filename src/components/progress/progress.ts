@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 interface ProgressController {
  getValue(): number;
  setValue(next: number): void;
@@ -14,10 +14,7 @@ type ProgressAPI = {
 
 
 function init(root: ParentNode = document): void {
- findAll(root, ".progress-wrapper").forEach((node) => {
- const wrapper = node as ProgressWrapper;
- if (wrapper.dataset.progressReady) return;
- wrapper.dataset.progressReady = "true";
+ initOnce<ProgressWrapper>(root, ".progress-wrapper", "progressReady", (wrapper) => {
 
  const bar = wrapper.querySelector<HTMLProgressElement>(".progress");
  if (!bar) return;
@@ -35,12 +32,7 @@ function init(root: ParentNode = document): void {
  wrapper.setValue = (next: number): void => {
  value = Math.max(0, Math.min(max, Number(next) || 0));
  render();
- wrapper.dispatchEvent(
- new CustomEvent("progresschange", {
- detail: { value },
- bubbles: true,
- })
- );
+ emit(wrapper, "progresschange", { value });
  };
 
  render();

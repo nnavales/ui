@@ -37,7 +37,6 @@ const story = (markup, interact = openMenus) => ({
 
 export default {
  title: "Menus/ContextMenu",
- parameters: { layout: "padded" },
  beforeEach: ({ id }) => () => {
  const hosts = hostsByStory.get(id);
  if (!hosts) return;

@@ -106,11 +106,3 @@
     height: calc(var(--u) * 3.5);
     flex-shrink: 0;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .pagination-link,
-    .pagination-previous,
-    .pagination-next {
-        transition: none;
-    }
-}

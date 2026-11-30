@@ -130,14 +130,6 @@
         opacity: 0.5;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-   .attachment[data-state="uploading"] .attachment-title {
-        animation: none;
-    }
-}
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .attachment-secondary {
     background: var(--bg);
 }

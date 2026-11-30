@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { initOnce } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 import { getPeer } from "../../internal/environments.js";
 
@@ -30,10 +30,7 @@ function init(root: ParentNode = document): void {
  }
  prism.manual = true;
 
- findAll(root, ".code-block").forEach((node) => {
- const block = node as HTMLElement;
- if (block.dataset.codeBlockReady) return;
- block.dataset.codeBlockReady = "true";
+ initOnce<HTMLElement>(root, ".code-block", "codeBlockReady", (block) => {
 
  const code = block.querySelector("code[class*='language-']");
  if (code) prism.highlightElement(code);
@@ -96,7 +93,8 @@ function init(root: ParentNode = document): void {
  const copy = block.querySelector(".code-block-copy");
  if (copy) {
  copy.classList.add("btn-icon");
- copy.replaceChildren(copyIcon() as unknown as Node);
+ const icon = copyIcon();
+ if (icon) copy.replaceChildren(icon);
  const defaultLabel = copy.getAttribute("aria-label") || "Copy code";
  copy.setAttribute("aria-label", defaultLabel);
  let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
@@ -111,7 +109,7 @@ function init(root: ParentNode = document): void {
  copy.addEventListener("click", async () => {
  if (!code) return;
  try {
- await navigator.clipboard.writeText(code.textContent as unknown as string);
+ await navigator.clipboard.writeText(code.textContent ?? "");
  feedback("Copied");
  } catch (error) {
  // Clipboard access can be denied by the browser; report

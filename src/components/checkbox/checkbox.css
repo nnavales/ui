@@ -57,14 +57,6 @@
 .checkbox[aria-invalid="true"]::before {
     background: var(--destructive);
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .checkbox::before {
-        transition: none;
-    }
-}
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .checkbox-secondary {
     background: var(--bg);
 }

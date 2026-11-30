@@ -52,8 +52,6 @@
 .native-select-wrapper:has([aria-invalid="true"]) .native-select-icon {
     color: var(--destructive);
 }
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .native-select-secondary {
     background: var(--bg);
 }

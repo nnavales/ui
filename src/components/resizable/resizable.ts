@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { initOnce } from "../../internal/dom.js";
 type ResizableAPI = {
  init(root?: ParentNode): void;
 };
@@ -15,13 +15,9 @@ interface HandleMeta {
 
 
 function init(root: ParentNode = document): void {
- findAll(root, ".resizable-group").forEach((element) => {
- const group = element as ResizableGroup;
- // Nested groups are not supported: their panels live inside
- // another group's panel and the two resizers fight for layout.
- if (group.parentElement?.closest(".resizable-group")) return;
- if (group.dataset.resizableReady) return;
- group.dataset.resizableReady = "true";
+ // Nested groups are not supported: their panels live inside another
+ // group's panel and the two resizers would fight for layout.
+ initOnce<ResizableGroup>(root, ".resizable-group", "resizableReady", (group) => {
 
  const vertical = group.classList.contains("resizable-vertical");
  const children = Array.from(group.children) as HTMLElement[];
@@ -142,7 +138,7 @@ function init(root: ParentNode = document): void {
  });
 
  apply();
- });
+ }, (group) => !group.parentElement?.closest(".resizable-group"));
 }
 
 export const Resizable: ResizableAPI = { init };

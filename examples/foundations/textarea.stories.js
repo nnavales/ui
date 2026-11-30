@@ -1,17 +1,11 @@
+import { withInit } from "../view.js";
 import { Textarea } from "ui-library";
 // Foundations/Textarea — JS-backed resize grip. Textarea.init(root) wires the
 // grip; beforeEach returns a cleanup that calls Textarea.destroy(host).
 
 let host = null;
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- host = root;
- Textarea.init(root);
- return root;
-};
+const view = withInit((root) => { host = root; Textarea.init(root); });
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 70)">` +
@@ -22,7 +16,6 @@ const textarea = ({ cls = "", attrs = "", placeholder = "Write a message…" }) 
 
 export default {
  title: "Foundations/Textarea",
- parameters: { layout: "centered" },
  beforeEach: () => () => {
  if (host) Textarea.destroy(host);
  host = null;
@@ -58,5 +51,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

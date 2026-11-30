@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { emit, initOnce } from "../../internal/dom.js";
 
 type ModalHost = HTMLElement & {
  dataset: DOMStringMap & { modalReady?: string };
@@ -162,7 +162,7 @@ const close = (host: HTMLElement | null | undefined): void => {
  modalHost._modalTrigger = null;
  }
 
- modalHost.dispatchEvent(new CustomEvent("modalclose", { bubbles: true }));
+ emit(modalHost, "modalclose");
 };
 
 document.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -207,17 +207,11 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
 });
 
 function init(root: ParentNode = document): void {
- findAll(root, "[data-modal]").forEach((node) => {
- const host = node as ModalHost;
- if (host.dataset.modalReady) return;
- host.dataset.modalReady = "true";
+ initOnce<ModalHost>(root, "[data-modal]", "modalReady", (host) => {
  host.hidden = true;
  });
 
- findAll(root, "[data-modal-open]").forEach((node) => {
- const trigger = node as ModalTrigger;
- if (trigger.dataset.modalOpenReady) return;
- trigger.dataset.modalOpenReady = "true";
+ initOnce<ModalTrigger>(root, "[data-modal-open]", "modalOpenReady", (trigger) => {
  trigger.setAttribute("aria-expanded", "false");
  trigger.setAttribute("aria-haspopup", "dialog");
  if (trigger.dataset.modalOpen) {
@@ -230,10 +224,7 @@ function init(root: ParentNode = document): void {
  });
  });
 
- findAll(root, "[data-modal-close]").forEach((node) => {
- const button = node as ModalCloseButton;
- if (button.dataset.modalCloseReady) return;
- button.dataset.modalCloseReady = "true";
+ initOnce<ModalCloseButton>(root, "[data-modal-close]", "modalCloseReady", (button) => {
  button.addEventListener("click", () => {
  close(button.closest<HTMLElement>("[data-modal]"));
  });

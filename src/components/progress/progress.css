@@ -49,8 +49,6 @@
     background: var(--foreground);
     border-radius: var(--radius-full);
 }
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .progress-secondary {
     background: var(--bg);
 }

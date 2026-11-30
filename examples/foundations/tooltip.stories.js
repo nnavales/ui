@@ -1,14 +1,9 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Tooltip — CSS-only. Open state is authored with data-open;
 // tooltip-content is position:fixed by default, so static previews pin it
 // absolutely under the trigger with an inline style.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 6);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 55)">` +
@@ -20,7 +15,6 @@ const tooltip = ({ open = false, text = "Helpful context for this control" } = {
 
 export default {
  title: "Foundations/Tooltip",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(tooltip(), "padding:calc(var(--u) * 12)") };
@@ -49,5 +43,4 @@ export const Gallery = {
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
  ),
- parameters: { layout: "fullscreen" },
 };

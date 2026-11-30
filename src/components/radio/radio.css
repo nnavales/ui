@@ -56,14 +56,6 @@
 .radio[aria-invalid="true"]::after {
     background: var(--destructive);
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .radio::after {
-        transition: none;
-    }
-}
-
-/* Restored secondary variants: bg tone, alternating with surface parents. */
 .radio-secondary {
     background: var(--bg);
 }

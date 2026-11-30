@@ -1,12 +1,7 @@
+import { view } from "../view.js";
 import { Icons } from "ui-library";
 // Foundations/Badge — CSS-only.
 
-const view = (html, style = "") => {
- const root = document.createElement("div");
- if (style) root.setAttribute("style", style);
- root.innerHTML = html.trim();
- return root;
-};
 
 const icon = (name) => Icons.create(name).outerHTML;
 
@@ -19,7 +14,6 @@ const badge = ({ label, cls = "", style = "", body }) =>
 
 export default {
  title: "Foundations/Badge",
- parameters: { layout: "centered" },
 };
 
 export const Default = { render: () => view(badge({ label: "Badge" })) };
@@ -92,5 +86,4 @@ export const Gallery = {
  "padding:calc(var(--u) * 4)",
  );
  },
- parameters: { layout: "fullscreen" },
 };

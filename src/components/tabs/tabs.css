@@ -133,9 +133,3 @@
     flex: 1;
     padding-block-start: 0;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .tabs-trigger {
-        transition: none;
-    }
-}

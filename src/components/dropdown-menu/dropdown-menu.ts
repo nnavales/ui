@@ -1,4 +1,4 @@
-import { findAll } from "../../internal/dom.js";
+import { eachLive, emit, initOnce } from "../../internal/dom.js";
 type DropdownMenuElement = HTMLElement & {
  dataset: DOMStringMap & { dropdownReady?: string };
 };
@@ -36,26 +36,7 @@ const disconnectObservers = (api: DropdownAPI): void => {
  api.observers = [];
 };
 
-const eachInstance = (callback: (api: DropdownAPI) => void): void => {
- instances.forEach((api) => {
- // Keep detached instances registered: a host moved through a
- // DocumentFragment is often reattached a moment later.
- if (!api.host.isConnected) {
- if (!api.detachedAt) {
- api.detachedAt = Date.now();
- setTimeout(() => {
- if (!api.host.isConnected) {
- disconnectObservers(api);
- instances.delete(api);
- } else api.detachedAt = 0;
- }, 1000);
- }
- return;
- }
- api.detachedAt = 0;
- callback(api);
- });
-};
+const eachInstance = (callback: (api: DropdownAPI) => void): void => eachLive(instances, callback, disconnectObservers);;
 
 document.addEventListener("pointerdown", (event: PointerEvent) => {
  eachInstance((api) => api.onOutsidePointerDown && api.onOutsidePointerDown(event));
@@ -67,10 +48,7 @@ window.addEventListener("resize", () => eachInstance((api) => api.onViewportChan
 window.addEventListener("scroll", () => eachInstance((api) => api.onViewportChange?.()), { passive: true, capture: true });
 
 function init(root: ParentNode = document): void {
- findAll(root, ".dropdown-menu").forEach((node) => {
- const menu = node as DropdownMenuElement;
- if (menu.dataset.dropdownReady) return;
- menu.dataset.dropdownReady = "true";
+ initOnce<DropdownMenuElement>(root, ".dropdown-menu", "dropdownReady", (menu) => {
 
  const trigger = menu.querySelector<HTMLElement>(".dropdown-menu-trigger");
  const content = menu.querySelector<HTMLElement>(":scope > .dropdown-menu-content");
@@ -210,22 +188,12 @@ function init(root: ParentNode = document): void {
  if (checked) item.removeAttribute("data-checked");
  else item.setAttribute("data-checked", "");
  item.setAttribute("aria-checked", String(!checked));
- menu.dispatchEvent(
- new CustomEvent<DropdownActionDetail>("dropdownaction", {
- detail: {
+ emit<DropdownActionDetail>(menu, "dropdownaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: !checked,
- },
- bubbles: true,
  })
- );
  } else {
- menu.dispatchEvent(
- new CustomEvent<DropdownActionDetail>("dropdownaction", {
- detail: { value: item.dataset.value || (item.textContent ?? "").trim() },
- bubbles: true,
- })
- );
+ emit<DropdownActionDetail>(menu, "dropdownaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  }
  close();
  }, { signal });
@@ -241,15 +209,10 @@ function init(root: ParentNode = document): void {
  });
  item.setAttribute("data-checked", "");
  item.setAttribute("aria-checked", "true");
- menu.dispatchEvent(
- new CustomEvent<DropdownActionDetail>("dropdownaction", {
- detail: {
+ emit<DropdownActionDetail>(menu, "dropdownaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: true,
- },
- bubbles: true,
  })
- );
  close();
  }, { signal });
  });
@@ -314,12 +277,7 @@ function init(root: ParentNode = document): void {
  subContent.querySelectorAll<HTMLElement>(".dropdown-menu-item").forEach((item) => {
  item.addEventListener("click", () => {
  if (item.hasAttribute("data-disabled")) return;
- menu.dispatchEvent(
- new CustomEvent<DropdownActionDetail>("dropdownaction", {
- detail: { value: item.dataset.value || (item.textContent ?? "").trim() },
- bubbles: true,
- })
- );
+ emit<DropdownActionDetail>(menu, "dropdownaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  close();
  }, { signal });
  });
