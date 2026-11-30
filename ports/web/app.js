@@ -1,47 +1,69 @@
 // The whole "viewer": import the real sources, then print every example.
 import "../../src/styles/index.css";
 import { resolveToken, AmbientBackground } from "ui-library";
+import { groupOf, matchesOnly, slug } from "./groups.js";
 
 import.meta.glob("../../src/components/**/*.css", { eager: true });
 const modules = import.meta.glob("../../examples/**/*.stories.js", { eager: true });
 
-const slug = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const only = new URLSearchParams(location.search).get("only");
 const entries = Object.entries(modules)
   .flatMap(([path, module]) =>
     Object.entries(module)
       .filter(([name]) => name !== "default")
       .map(([name, story]) => ({ title: module.default?.title ?? path, name, story })),
   )
-  .sort((a, b) => a.title.localeCompare(b.title) || a.name.localeCompare(b.name));
+  .filter(({ title }) => matchesOnly(title, only))
+  .map((entry) => ({ ...entry, ...groupOf(entry.title) }))
+  .sort((a, b) =>
+    a.level - b.level || a.order - b.order ||
+    a.title.localeCompare(b.title) || a.name.localeCompare(b.name));
 
 const catalog = document.getElementById("catalog");
 const nav = document.getElementById("nav");
-let currentTitle = "";
+const groups = new Map();
 
-for (const { title, name, story } of entries) {
-  if (title !== currentTitle) {
-    currentTitle = title;
+for (const entry of entries) {
+  const { group, level, order } = entry;
+  if (!groups.has(group.id)) {
+    groups.set(group.id, { group, level, order, components: new Map() });
     const section = document.createElement("section");
-    section.className = "section";
-    section.id = slug(title);
-    section.innerHTML = `<h2 class="heading-2">${title}</h2>`;
+    section.className = "catalog-group";
+    section.id = `group-${group.id}`;
+    section.innerHTML = `<h2 class="heading-2">${group.label}</h2>`;
     catalog.append(section);
 
     const link = document.createElement("a");
-    link.href = `#${section.id}`;
-    link.textContent = title;
+    link.href = `#group-${group.id}`;
+    link.className = "nav-group";
+    link.textContent = group.label;
     nav.append(link);
   }
 
-  const row = document.createElement("article");
-  row.className = "story";
-  row.innerHTML = `<h3>${name}</h3>`;
-  const host = document.createElement("div");
-  row.append(host);
-  catalog.lastElementChild.append(row);
+  const stored = groups.get(group.id);
+  const componentName = entry.title.split("/").pop();
+  if (!stored.components.has(componentName)) {
+    const box = document.createElement("div");
+    box.className = "catalog-component";
+    box.id = slug(componentName);
+    box.innerHTML = `<h3 class="detail">${componentName}</h3>`;
+    catalog.lastElementChild.append(box);
 
-  story.beforeEach?.({ canvasElement: host, id: name });
-  const node = story.render?.({ args: {}, globals: {} }, { id: name, canvasElement: host });
+    const link = document.createElement("a");
+    link.href = `#${box.id}`;
+    link.className = "nav-component";
+    link.textContent = componentName;
+    nav.append(link);
+    stored.components.set(componentName, box);
+  }
+
+  const host = document.createElement("article");
+  host.className = "story";
+  host.innerHTML = `<h4>${entry.name}</h4>`;
+  stored.components.get(componentName).append(host);
+
+  entry.story.beforeEach?.({ canvasElement: host, id: entry.name });
+  const node = entry.story.render?.({ args: {}, globals: {} }, { id: entry.name, canvasElement: host });
   if (typeof node === "string") host.innerHTML = node;
   else if (node) host.append(node);
 }

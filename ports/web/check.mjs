@@ -6,7 +6,9 @@ import { resolve, dirname } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const entry = pathToFileURL(resolve(ROOT, "ports/web/dist/index.html")).href;
+const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice(7);
+const entry = pathToFileURL(resolve(ROOT, "ports/web/dist/index.html")).href +
+  (only ? `?only=${encodeURIComponent(only)}` : "");
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
   args: ["--no-sandbox", "--disable-dev-shm-usage"],
@@ -21,19 +23,19 @@ const px = async (selector, property) =>
 const unit = () => page.$eval("html", (el) => parseFloat(el.dataset.u));
 
 check(Math.abs(await unit() - 4) < 0.01, "default --u is not 4px");
-check(Math.abs(await px(".btn", "height") - 28) < 0.5, "default button is not 28px");
-check(Math.abs(await px(".card", "border-radius") - 8) < 0.5, "radius is not 8px");
+if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - 28) < 0.5, "default button is not 28px");
+if (await page.$(".card")) check(Math.abs(await px(".card", "border-radius") - 8) < 0.5, "radius is not 8px");
 if (await page.$("[data-icon] svg")) {
   check(Math.abs(await px("[data-icon] svg", "width") - 14) < 0.5, "icon box is not 14px");
 }
 
 await page.click("#density");
 check(Math.abs(await unit() - 3.5) < 0.01, "compact --u is not 3.5px");
-check(Math.abs(await px(".btn", "height") - 24.5) < 0.6, "compact button did not scale with --u");
+if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - 24.5) < 0.6, "compact button did not scale with --u");
 await page.click("#density");
 
 await page.click("#touch");
-check(Math.abs(await px(".btn", "height") - 44) < 0.6, "touch button is not 44px");
+if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - 44) < 0.6, "touch button is not 44px");
 check(Math.abs(await unit() - 4) < 0.01, "touch changed the global scale (it must not)");
 
 // Resolve through a real property: getPropertyValue() returns calc() verbatim.
@@ -75,4 +77,4 @@ if (errors.length) {
   errors.forEach((message) => console.error(`  ${message}`));
   process.exit(1);
 }
-console.log("check-web: ok (default, compact and touch contexts all resolve)");
+console.log(`check-web: ok${only ? ` (only=${only})` : ""} (default, compact and touch contexts all resolve)`);

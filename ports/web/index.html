@@ -35,8 +35,12 @@
     }
     nav a { color: var(--muted-foreground); text-decoration: none; }
     nav a:hover { color: var(--foreground); text-decoration: underline; }
+    .nav-group { color: var(--foreground); font-weight: var(--font-medium); margin-block-start: var(--spacing-2); }
+    .nav-component { padding-inline-start: var(--spacing-3); }
     main { padding: var(--spacing-4); min-width: 0; }
-    .section { margin-block-end: calc(var(--u) * 10); }
+    .catalog-group { margin-block-end: calc(var(--u) * 12); }
+    .catalog-component { margin-block-start: calc(var(--u) * 8); }
+    .catalog-component > h3 { margin-block-end: var(--spacing-1); }
     .story {
       padding: var(--spacing-3);
       margin-block-start: var(--spacing-3);
@@ -47,7 +51,7 @@
       contain: paint;
       overflow: hidden;
     }
-    .story h3 { margin-block-end: var(--spacing-2); font-size: var(--text-xs); color: var(--muted-foreground); }
+    .story h4 { margin-block-end: var(--spacing-2); font-size: var(--text-xs); color: var(--muted-foreground); }
     @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } nav { display: none; } }
   </style>
 </head>
