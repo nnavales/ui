@@ -94,7 +94,7 @@
 
 /* Everything inside the panel keeps the trigger tone; only the month/year
    selectors alternate. The active preset is marked by weight and colour. */
-.date-picker-preset[data-active] {
+.date-picker-preset[aria-pressed="true"] {
     color: var(--foreground);
     font-weight: var(--font-semibold);
     background: transparent;

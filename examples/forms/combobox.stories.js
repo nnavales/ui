@@ -7,7 +7,7 @@ const frameworks = [
 ];
 
 const option = ([value, label], selected = false, icon = "infoCircle") =>
- `<div class="combobox-item" data-value="${value}"${selected ? " data-selected" : ""}>` +
+ `<div class="combobox-item" data-value="${value}"${selected ? ' aria-selected="true"' : ""}>` +
  `<span data-icon="${icon}"></span>${label}</div>`;
 
 const combobox = ({ variant = "single", open = false } = {}) => {
@@ -32,7 +32,7 @@ const combobox = ({ variant = "single", open = false } = {}) => {
  } else {
  field = `<input class="input combobox-input" type="text" value="${inputValue}" placeholder="Search frameworks..." aria-label="Framework"${
  disabled ? " disabled" : ""
- }${invalid ? ' data-invalid="" aria-invalid="true"' : ""}>
+ }${invalid ? ' aria-invalid="true"' : ""}>
  <button class="combobox-clear" type="button" aria-label="Clear"${
  inputValue ? "" : " hidden"
  }></button>`;
@@ -60,9 +60,9 @@ const combobox = ({ variant = "single", open = false } = {}) => {
 
  root.innerHTML = `
  <label class="label">Framework${multiple ? "s" : ""}</label>
- <div class="combobox"${multiple ? ' data-multiple=""' : ""}${
+ <div class="combobox"${multiple ? ' aria-multiselectable="true"' : ""}${
  open ? ' data-open=""' : ""
- }${disabled ? ' data-disabled=""' : ""}${invalid ? ' data-invalid=""' : ""}>
+ }${disabled ? ' aria-disabled="true"' : ""}>
  ${field}
  <div class="combobox-content">${body}</div>
  </div>
@@ -128,9 +128,9 @@ export const Gallery = {
  ["Invalid", { variant: "invalid" }],
  ];
  root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)
+ .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
  .join("");
- root.querySelectorAll("[data-specimen]").forEach((host, index) => {
+ root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(combobox(variants[index][1]));
  });
  Icons.hydrate(root);

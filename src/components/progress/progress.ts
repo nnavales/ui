@@ -1,42 +1,36 @@
-import { emit, initOnce } from "../../internal/dom.js";
-interface ProgressController {
- getValue(): number;
- setValue(next: number): void;
-}
+import { emit } from "../../internal/dom.js";
+import { createComponent, type ComponentController } from "../../internal/component.js";
 
-type ProgressWrapper = HTMLElement & ProgressController & {
- dataset: DOMStringMap & { progressReady?: string };
+export type ProgressController = ComponentController & {
+  getValue(): number;
+  setValue(next: number): void;
 };
 
-type ProgressAPI = {
- init(root?: ParentNode): void;
-};
+export const Progress = createComponent<HTMLElement, ProgressController>(
+  ".progress-wrapper",
+  (wrapper) => {
+    const bar = wrapper.querySelector<HTMLProgressElement>(".progress");
+    if (!bar) throw new Error("Progress requires a .progress element");
 
+    const output = wrapper.querySelector<HTMLElement>(".progress-value");
+    const max = Number(bar.max) || 100;
+    let value = Number(bar.value) || 0;
 
-function init(root: ParentNode = document): void {
- initOnce<ProgressWrapper>(root, ".progress-wrapper", "progressReady", (wrapper) => {
+    const render = (): void => {
+      bar.value = value;
+      if (output) output.textContent = `${Math.round((value / max) * 100)}%`;
+    };
 
- const bar = wrapper.querySelector<HTMLProgressElement>(".progress");
- if (!bar) return;
+    render();
 
- const output = wrapper.querySelector<HTMLElement>(".progress-value");
- const max = Number(bar.max) || 100;
- let value = Number(bar.value) || 0;
-
- const render = (): void => {
- bar.value = value;
- if (output) output.textContent = `${Math.round((value / max) * 100)}%`;
- };
-
- wrapper.getValue = (): number => value;
- wrapper.setValue = (next: number): void => {
- value = Math.max(0, Math.min(max, Number(next) || 0));
- render();
- emit(wrapper, "progresschange", { value });
- };
-
- render();
- });
-}
-
-export const Progress = { init };
+    return {
+      getValue: () => value,
+      setValue(next: number): void {
+        value = Math.max(0, Math.min(max, Number(next) || 0));
+        render();
+        emit(wrapper, "progresschange", { value });
+      },
+      destroy() {},
+    };
+  },
+);

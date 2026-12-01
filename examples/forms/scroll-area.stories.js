@@ -9,7 +9,7 @@ const scrollArea = ({ horizontal = false, labeled = false } = {}) => {
  const root = document.createElement("div");
  if (horizontal) {
  root.className = "scroll-area";
- root.setAttribute("data-orientation", "horizontal");
+ root.setAttribute("aria-orientation", "horizontal");
  root.style.height = "calc(var(--u) * 30)";
  if (labeled) root.setAttribute("aria-label", "Release timeline");
  root.innerHTML = `<div class="cluster" style="gap:var(--spacing-4);width:calc(var(--u) * 300)">
@@ -24,7 +24,6 @@ const scrollArea = ({ horizontal = false, labeled = false } = {}) => {
  root.style.maxWidth = "calc(var(--u) * 90)";
  if (labeled) {
  root.setAttribute("aria-label", "Release notes");
- root.dataset.label = "Release notes";
  }
  root.innerHTML = `<div class="field-content">${paragraphs}</div>`;
  }
@@ -56,8 +55,8 @@ export const Labeled = {
  root.innerHTML = `
  <p class="field-title">Release notes</p>
  <p class="field-description">The viewport announces itself as “Release notes”.</p>
- <div data-specimen></div>`;
- root.querySelector("[data-specimen]").append(scrollArea({ labeled: true }));
+ <div class="specimen"></div>`;
+ root.querySelector(".specimen").append(scrollArea({ labeled: true }));
  ScrollArea.init(root);
  return root;
  },
@@ -73,9 +72,9 @@ export const Gallery = {
  ["Labeled", { labeled: true }],
  ];
  root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)
+ .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
  .join("");
- root.querySelectorAll("[data-specimen]").forEach((host, index) => {
+ root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(scrollArea(variants[index][1]));
  });
  ScrollArea.init(root);

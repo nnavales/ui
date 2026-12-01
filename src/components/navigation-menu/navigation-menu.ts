@@ -1,33 +1,16 @@
-import { eachLive, initOnce } from "../../internal/dom.js";
-interface NavMenuInstance {
- host: HTMLElement;
- detachedAt?: number;
- onOutsidePointerDown: (event: PointerEvent) => void;
- onKeyDown: (event: KeyboardEvent) => void;
- onViewportChange: () => void;
-}
+import { createComponent, type ComponentController } from "../../internal/component.js";
+import { emit } from "../../internal/dom.js";
 
+export type NavigationMenuController = ComponentController;
 
 let uid = 0;
 
-const instances = new Set<NavMenuInstance>();
-
-const eachInstance = (callback: (api: NavMenuInstance) => void): void => eachLive(instances, callback);;
-
-document.addEventListener("pointerdown", (event: PointerEvent) => {
- eachInstance((api) => api.onOutsidePointerDown && api.onOutsidePointerDown(event));
-});
-document.addEventListener("keydown", (event: KeyboardEvent) => {
- eachInstance((api) => api.onKeyDown && api.onKeyDown(event));
-});
-window.addEventListener("resize", () => eachInstance((api) => api.onViewportChange()), { passive: true });
-
-function init(root: ParentNode = document): void {
- initOnce<HTMLElement>(root, ".navigation-menu", "navMenuReady", (nav) => {
+function mount(nav: HTMLElement): NavigationMenuController {
  const items = Array.from(nav.querySelectorAll<HTMLElement>(":scope .navigation-menu-item"));
  const indicator = nav.querySelector<HTMLElement>(":scope > .navigation-menu-indicator");
  let current: HTMLElement | null = null;
  let closeTimer: number | undefined;
+ const listeners: Array<() => void> = [];
 
  const moveIndicator = (item: HTMLElement | null): void => {
  if (!indicator || !item) return;
@@ -45,9 +28,9 @@ function init(root: ParentNode = document): void {
 
  const triggerOf = (item: HTMLElement): HTMLElement | null =>
  item.querySelector<HTMLElement>(":scope > .navigation-menu-trigger");
+
  const clearActive = (): void => {
  items.forEach((other) => {
- other.removeAttribute("data-active");
  other.querySelector<HTMLElement>(":scope > .navigation-menu-link")
  ?.removeAttribute("aria-current");
  });
@@ -57,6 +40,7 @@ function init(root: ParentNode = document): void {
  const open = (item: HTMLElement): void => {
  clearTimeout(closeTimer);
  if (current === item) return;
+ const wasOpen = current !== null;
  if (current) {
  current.removeAttribute("data-open");
  triggerOf(current)?.setAttribute("aria-expanded", "false");
@@ -65,6 +49,7 @@ function init(root: ParentNode = document): void {
  item.setAttribute("data-open", "");
  triggerOf(item)?.setAttribute("aria-expanded", "true");
  moveIndicator(item);
+ if (!wasOpen) emit(nav, "navigationmenuchange", { open: true });
  };
 
  const close = (): void => {
@@ -73,21 +58,23 @@ function init(root: ParentNode = document): void {
  triggerOf(current)?.setAttribute("aria-expanded", "false");
  current = null;
  if (indicator) indicator.style.opacity = "0";
+ emit(nav, "navigationmenuchange", { open: false });
  };
 
  const uidPrefix = `navigation-${++uid}`;
  items.forEach((item, index) => {
  const directLink = item.querySelector<HTMLElement>(":scope > .navigation-menu-link");
  if (directLink) {
- directLink.addEventListener("click", () => {
+ const onClick = (): void => {
  clearActive();
- item.setAttribute("data-active", "");
  directLink.setAttribute("aria-current", "page");
  moveIndicator(item);
- });
+ };
+ directLink.addEventListener("click", onClick);
+ listeners.push(() => directLink.removeEventListener("click", onClick));
  }
 
- const trigger = item.querySelector<HTMLElement>(":scope > .navigation-menu-trigger");
+ const trigger = triggerOf(item);
  if (trigger) {
  const content = item.querySelector<HTMLElement>(":scope > .navigation-menu-content");
  if (content) {
@@ -96,17 +83,26 @@ function init(root: ParentNode = document): void {
  }
  trigger.setAttribute("aria-haspopup", "menu");
  trigger.setAttribute("aria-expanded", "false");
- trigger.addEventListener("pointerenter", () => open(item));
- trigger.addEventListener("focus", () => open(item));
- trigger.addEventListener("click", (event: MouseEvent) => {
+
+ const onPointerEnter = (): void => open(item);
+ const onFocus = (): void => open(item);
+ const onClick = (event: MouseEvent): void => {
  event.stopPropagation();
  if (current === item) close();
  else open(item);
- });
+ };
+ trigger.addEventListener("pointerenter", onPointerEnter);
+ trigger.addEventListener("focus", onFocus);
+ trigger.addEventListener("click", onClick);
+ listeners.push(
+ () => trigger.removeEventListener("pointerenter", onPointerEnter),
+ () => trigger.removeEventListener("focus", onFocus),
+ () => trigger.removeEventListener("click", onClick),
+ );
  }
  });
 
- nav.addEventListener("pointerleave", () => {
+ const onPointerLeave = (): void => {
  clearTimeout(closeTimer);
  closeTimer = setTimeout(() => {
  if (!nav.isConnected) {
@@ -115,16 +111,21 @@ function init(root: ParentNode = document): void {
  }
  close();
  }, 60);
- });
- nav.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+ };
+ const onPointerEnter = (): void => clearTimeout(closeTimer);
+ nav.addEventListener("pointerleave", onPointerLeave);
+ nav.addEventListener("pointerenter", onPointerEnter);
+ listeners.push(
+ () => nav.removeEventListener("pointerleave", onPointerLeave),
+ () => nav.removeEventListener("pointerenter", onPointerEnter),
+ );
 
- const api: NavMenuInstance = {
- host: nav,
- onOutsidePointerDown: (event: PointerEvent): void => {
- if (!nav.contains(event.target as Node | null)) close();
- },
+ const onOutsidePointerDown = (event: PointerEvent): void => {
+ const target = event.target;
+ if (!nav.contains(target instanceof Node ? target : null)) close();
+ };
 
- onKeyDown: (event: KeyboardEvent): void => {
+ const onKeyDown = (event: KeyboardEvent): void => {
  if (event.key === "Escape") {
  if (!current) return;
  close();
@@ -133,7 +134,7 @@ function init(root: ParentNode = document): void {
  if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
 
  const triggers = items
- .map((item) => item.querySelector<HTMLElement>(":scope > .navigation-menu-trigger"))
+ .map((item) => triggerOf(item))
  .filter((trigger): trigger is HTMLElement => trigger !== null);
  if (!triggers.length) return;
 
@@ -147,14 +148,29 @@ function init(root: ParentNode = document): void {
  next.focus();
  const target = next.closest<HTMLElement>(".navigation-menu-item");
  if (target) open(target);
- },
+ };
 
- onViewportChange: (): void => {
+ const onViewportChange = (): void => {
  if (current) moveIndicator(current);
+ };
+
+ document.addEventListener("pointerdown", onOutsidePointerDown);
+ document.addEventListener("keydown", onKeyDown);
+ window.addEventListener("resize", onViewportChange, { passive: true });
+ listeners.push(
+ () => document.removeEventListener("pointerdown", onOutsidePointerDown),
+ () => document.removeEventListener("keydown", onKeyDown),
+ () => window.removeEventListener("resize", onViewportChange),
+ );
+
+ return {
+ destroy(): void {
+ clearTimeout(closeTimer);
+ closeTimer = undefined;
+ for (const remove of listeners) remove();
+ listeners.length = 0;
  },
  };
- instances.add(api);
- });
 }
 
-export const NavigationMenu = { init };
+export const NavigationMenu = createComponent<HTMLElement, NavigationMenuController>(".navigation-menu", mount);

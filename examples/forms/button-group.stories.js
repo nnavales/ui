@@ -62,9 +62,9 @@ export const Gallery = {
  ["Pressed button", { pressed: 1 }],
  ];
  root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)
+ .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
  .join("");
- root.querySelectorAll("[data-specimen]").forEach((host, index) => {
+ root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(buttonGroup(variants[index][1]));
  });
  ButtonGroup.init(root);

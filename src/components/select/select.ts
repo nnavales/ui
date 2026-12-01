@@ -1,42 +1,26 @@
-import { emit, initOnce } from "../../internal/dom.js";
+import { createComponent } from "../../internal/component.js";
+import { emit } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 
-type SelectElement = HTMLElement & {
- dataset: DOMStringMap & { selectReady?: string; prunePending?: string };
+type SelectController = {
+ destroy(): void;
 };
 
+const openSelects = new Map<HTMLElement, () => void>();
 
 let uid = 0;
 
-// One document listener for every select on the page. Calendar rebuilds its
-// caption selects on each render, so per-instance listeners would accumulate.
-const instances = new Map<SelectElement, () => void>();
-const schedulePrune = (select: SelectElement): void => {
- if (select.dataset.prunePending) return;
- select.dataset.prunePending = "true";
- setTimeout(() => {
- delete select.dataset.prunePending;
- if (!select.isConnected) instances.delete(select);
- }, 1000);
-};
-document.addEventListener("pointerdown", (event: PointerEvent) => {
- instances.forEach((close, select) => {
- if (!select.isConnected) {
- schedulePrune(select);
- return;
- }
- if (!select.contains(event.target as Node | null)) close();
- });
-});
+const targetNode = (event: Event): Node | null => (event.target instanceof Node ? event.target : null);
 
-function init(root: ParentNode = document): void {
- instances.forEach((_, el) => { if (!el.isConnected) schedulePrune(el); });
- initOnce<SelectElement>(root, ".select", "selectReady", (select) => {
-
+export const Select = createComponent<HTMLElement, SelectController>(".select", (select) => {
  const trigger = select.querySelector<HTMLElement>(".select-trigger");
  const content = select.querySelector<HTMLElement>(".select-content");
  const value = select.querySelector<HTMLElement>(".select-value");
- if (!trigger || !content || !value) return;
+ if (!trigger || !content || !value) return { destroy() {} };
+
+ const controller = new AbortController();
+ const { signal } = controller;
+ const frames: number[] = [];
 
  const items = Array.from(content.querySelectorAll<HTMLElement>(".select-item"));
  const groups = Array.from(content.querySelectorAll<HTMLElement>(".select-group"));
@@ -52,6 +36,10 @@ function init(root: ParentNode = document): void {
  const scrollEl = (): HTMLElement => content.querySelector<HTMLElement>(".simplebar-content-wrapper") || content;
  let pointerHighlight = false;
 
+ const requestFrame = (callback: () => void): void => {
+ frames.push(requestAnimationFrame(callback));
+ };
+
  const resetSearch = (): void => {
  if (!searchInput) return;
  searchInput.value = "";
@@ -59,6 +47,28 @@ function init(root: ParentNode = document): void {
  groups.forEach((group) => { group.hidden = false; });
  const empty = content.querySelector<HTMLElement>(".select-empty");
  if (empty) empty.hidden = true;
+ };
+
+ const updateHint = (): void => {
+ let hint = content.querySelector<HTMLElement>(".select-hint");
+ const hintHeight = hint ? hint.offsetHeight : 0;
+ const overflow = scrollEl().scrollHeight - hintHeight > scrollEl().clientHeight + 1;
+
+ if (!overflow) {
+ if (hint) hint.remove();
+ return;
+ }
+
+ if (!hint) {
+ hint = document.createElement("div");
+ hint.className = "select-hint";
+ hint.setAttribute("aria-hidden", "true");
+ hint.appendChild(Icons.create("chevronDown"));
+ content.appendChild(hint);
+ }
+
+ const atBottom = scrollEl().scrollTop + scrollEl().clientHeight >= scrollEl().scrollHeight - 1;
+ setHintIcon(hint, atBottom ? "up" : "down");
  };
 
  const applySearch = (): void => {
@@ -100,33 +110,32 @@ function init(root: ParentNode = document): void {
  };
 
  const syncTriggerIcon = (item: HTMLElement | undefined): void => {
- trigger.querySelectorAll(":scope > [data-select-icon]").forEach((node) => node.remove());
+ trigger.querySelectorAll(":scope > .select-value-icon").forEach((node) => node.remove());
  if (!item) return;
  if (Icons && typeof Icons.hydrate === "function") Icons.hydrate(item);
  const icon = [...item.querySelectorAll("svg")]
  .find((svg) => !svg.closest(".select-check"));
  if (!icon) return;
- const clone = icon.cloneNode(true) as SVGSVGElement;
- clone.setAttribute("data-select-icon", "");
+ const clone = icon.cloneNode(true);
+ if (!(clone instanceof Element)) return;
  clone.setAttribute("aria-hidden", "true");
+ clone.classList.add("select-value-icon");
  value.before(clone);
  };
 
  const isOpen = (): boolean => select.hasAttribute("data-open");
  const open = (): void => {
- // Only one select can be open at a time, including when opened
- // from the keyboard (which does not fire a document pointerdown).
- instances.forEach((close, el) => {
- if (el !== select && el.isConnected) close();
+ openSelects.forEach((closeOther, el) => {
+ if (el !== select && el.isConnected) closeOther();
  });
  select.setAttribute("data-open", "");
  trigger.setAttribute("aria-expanded", "true");
  highlightSelected();
- requestAnimationFrame(() => {
+ requestFrame(() => {
  if (!isOpen()) return;
  scrollEl().scrollTop = 0;
  highlightSelected();
- const selected = items.find((item) => item.hasAttribute("data-selected"));
+ const selected = items.find((item) => item.getAttribute("aria-selected") === "true");
  if (selected) {
  scrollEl().scrollTop = Math.max(
  0,
@@ -156,39 +165,19 @@ function init(root: ParentNode = document): void {
  };
 
  const highlightSelected = (): void => {
- const index = items.findIndex((item) => item.hasAttribute("data-selected"));
+ const index = items.findIndex((item) => item.getAttribute("aria-selected") === "true");
  highlight(index >= 0 ? index : 0);
  };
 
  const setHintIcon = (hint: HTMLElement, direction: string): void => {
- hint.setAttribute("data-direction", direction);
+ hint.setAttribute("data-placement", direction);
  const name = direction === "up" ? "chevronUp" : "chevronDown";
- const host = hint.querySelector<HTMLElement>("[data-icon]");
- if (host && host.dataset.icon === name) return;
- if (host) host.replaceWith(Icons.create(name));
- else hint.appendChild(Icons.create(name));
- };
-
- const updateHint = (): void => {
- let hint = content.querySelector<HTMLElement>(".select-hint");
- const hintHeight = hint ? hint.offsetHeight : 0;
- const overflow = scrollEl().scrollHeight - hintHeight > scrollEl().clientHeight + 1;
-
- if (!overflow) {
- if (hint) hint.remove();
- return;
- }
-
- if (!hint) {
- hint = document.createElement("div");
- hint.className = "select-hint";
- hint.setAttribute("aria-hidden", "true");
- hint.appendChild(Icons.create("chevronDown"));
- content.appendChild(hint);
- }
-
- const atBottom = scrollEl().scrollTop + scrollEl().clientHeight >= scrollEl().scrollHeight - 1;
- setHintIcon(hint, atBottom ? "up" : "down");
+ const existing = hint.querySelector<HTMLElement>("[data-icon], .select-hint-icon");
+ const next = Icons.create(name);
+ next.removeAttribute("data-icon");
+ next.classList.add("select-hint-icon");
+ if (existing) existing.replaceWith(next);
+ else hint.appendChild(next);
  };
 
  trigger.setAttribute("role", "combobox");
@@ -198,60 +187,57 @@ function init(root: ParentNode = document): void {
  if (!content.id) content.id = `select-list-${id}`;
  trigger.setAttribute("aria-controls", content.id);
  content.setAttribute("role", "listbox");
+content.setAttribute("aria-multiselectable", "true");
  const uidPrefix = `select-${id}`;
  items.forEach((item, index) => {
  item.setAttribute("role", "option");
  if (!item.id) item.id = `${uidPrefix}-option-${index}`;
- item.setAttribute("aria-selected", String(item.hasAttribute("data-selected")));
+ if (!item.hasAttribute("aria-selected")) item.setAttribute("aria-selected", "false");
  });
 
- syncTriggerIcon(items.find((item) => item.hasAttribute("data-selected")));
+ syncTriggerIcon(items.find((item) => item.getAttribute("aria-selected") === "true"));
 
  const initialHint = content.querySelector<HTMLElement>(".select-hint");
- if (initialHint) setHintIcon(initialHint, initialHint.dataset.direction || "down");
+ if (initialHint) setHintIcon(initialHint, "down");
 
- scrollEl().addEventListener("scroll", updateHint, { passive: true });
- if (searchInput) searchInput.addEventListener("input", applySearch);
+ scrollEl().addEventListener("scroll", updateHint, { passive: true, signal });
+ if (searchInput) searchInput.addEventListener("input", applySearch, { signal });
 
  trigger.addEventListener("click", () => {
  if (isOpen()) close();
  else open();
- });
+ }, { signal });
 
  trigger.addEventListener("keydown", (event: KeyboardEvent) => {
  if (event.key === "ArrowDown") {
  event.preventDefault();
  open();
  }
- });
+ }, { signal });
 
  items.forEach((item, index) => {
  item.addEventListener("click", () => {
- items.forEach((i) => {
- i.removeAttribute("data-selected");
- i.setAttribute("aria-selected", "false");
- });
- item.setAttribute("data-selected", "");
+ items.forEach((i) => i.setAttribute("aria-selected", "false"));
  item.setAttribute("aria-selected", "true");
  value.textContent = (item.textContent ?? "").trim();
- value.removeAttribute("data-placeholder");
+ value.classList.remove("select-placeholder");
  syncTriggerIcon(item);
  emit(select, "selectchange", { value: item.dataset.value ?? (item.textContent ?? "").trim() });
  close();
  trigger.focus();
- });
+ }, { signal });
 
  item.addEventListener("mouseenter", () => {
  pointerHighlight = true;
  highlight(index);
- });
+ }, { signal });
  });
 
  content.addEventListener("mouseleave", () => {
  if (!pointerHighlight) return;
  pointerHighlight = false;
  highlight(-1);
- });
+ }, { signal });
 
  select.addEventListener("keydown", (event: KeyboardEvent) => {
  pointerHighlight = false;
@@ -284,10 +270,20 @@ function init(root: ParentNode = document): void {
  close();
  trigger.focus();
  }
- });
+ }, { signal });
 
- instances.set(select, close);
- });
-}
+ document.addEventListener("pointerdown", (event) => {
+ if (!select.contains(targetNode(event))) close();
+ }, { signal });
 
-export const Select = { init };
+ openSelects.set(select, close);
+
+ const destroy = (): void => {
+ for (const id of frames) cancelAnimationFrame(id);
+ frames.length = 0;
+ controller.abort();
+ openSelects.delete(select);
+ };
+
+ return { destroy };
+});

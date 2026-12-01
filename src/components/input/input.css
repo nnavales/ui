@@ -25,8 +25,6 @@
     cursor: not-allowed;
 }
 
-.input.input-invalid,
-.input[data-invalid],
 .input[aria-invalid="true"],
 .input:user-invalid {
     color: var(--destructive);
@@ -50,8 +48,6 @@
     background: var(--bg);
 }
 
-.input-secondary.input-invalid,
-.input-secondary[data-invalid],
 .input-secondary[aria-invalid="true"],
 .input-secondary:user-invalid {
     background: color-mix(in srgb, var(--destructive) 10%, var(--bg));

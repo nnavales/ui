@@ -44,16 +44,14 @@
     cursor: not-allowed;
 }
 
-.checkbox:not(:disabled):not([data-invalid]):not([aria-invalid="true"]):hover {
+.checkbox:not(:disabled):not([aria-invalid="true"]):hover {
     background: var(--hover);
 }
 
-.checkbox[data-invalid],
 .checkbox[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--surface));
 }
 
-.checkbox[data-invalid]::before,
 .checkbox[aria-invalid="true"]::before {
     background: var(--destructive);
 }
@@ -61,6 +59,6 @@
     background: var(--bg);
 }
 
-.checkbox-secondary[data-invalid] {
+.checkbox-secondary[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--bg));
 }

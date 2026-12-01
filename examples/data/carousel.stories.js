@@ -10,24 +10,22 @@ const slides = [
  { title: "Themeable", body: "Colors come from the library CSS tokens." },
 ];
 
-function createCarousel({ label, showDots, controlsClass }) {
+function createCarousel({ label, showDots, controlsClass, perView, spacing }) {
  const carousel = document.createElement("div");
  carousel.className = "carousel";
- carousel.dataset.carousel = "";
- carousel.dataset.label = label;
+ carousel.setAttribute("aria-label", label);
  carousel.style.maxWidth = "calc(var(--u) * 160)";
+ if (perView !== undefined) carousel.style.setProperty("--carousel-per-view", String(perView));
+ if (spacing !== undefined) carousel.style.setProperty("--carousel-spacing", spacing);
 
  const viewport = document.createElement("div");
  viewport.className = "carousel-viewport";
- viewport.dataset.carouselViewport = "";
  const content = document.createElement("div");
  content.className = "carousel-content";
- content.dataset.carouselContent = "";
 
  slides.forEach((slide) => {
  const item = document.createElement("div");
  item.className = "carousel-item";
- item.dataset.carouselItem = "";
 
  const card = document.createElement("div");
  card.style.cssText =
@@ -53,14 +51,12 @@ function createCarousel({ label, showDots, controlsClass }) {
  const prev = document.createElement("button");
  prev.className = "btn btn-icon";
  prev.type = "button";
- prev.dataset.carouselPrev = "";
  prev.setAttribute("aria-label", "Previous slide");
  prev.innerHTML = Icons.create("chevronLeft").outerHTML;
 
  if (showDots) {
  const dots = document.createElement("div");
  dots.className = "carousel-dots";
- dots.dataset.carouselDots = "";
  controls.append(prev, dots);
  } else {
  controls.appendChild(prev);
@@ -69,7 +65,6 @@ function createCarousel({ label, showDots, controlsClass }) {
  const next = document.createElement("button");
  next.className = "btn btn-icon";
  next.type = "button";
- next.dataset.carouselNext = "";
  next.setAttribute("aria-label", "Next slide");
  next.innerHTML = Icons.create("chevronRight").outerHTML;
  controls.appendChild(next);
@@ -81,7 +76,7 @@ function createCarousel({ label, showDots, controlsClass }) {
 function renderCarousel(options) {
  const root = document.createElement("div");
  root.appendChild(createCarousel(options));
- Carousel.init(root);
+ requestAnimationFrame(() => Carousel.init(root));
  return root;
 }
 
@@ -91,6 +86,15 @@ export const Horizontal = {
 
 export const WithDots = {
  render: () => renderCarousel({ label: "Feature tour", showDots: true }),
+};
+
+export const PerView = {
+ render: () => renderCarousel({
+ label: "Two slides per view",
+ showDots: true,
+ perView: 2,
+ spacing: "calc(var(--u) * 2)",
+ }),
 };
 
 export const ControlsBetween = {

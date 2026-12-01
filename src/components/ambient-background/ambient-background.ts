@@ -2,6 +2,7 @@
  soportar varias instancias. Los colores del shader se leen de los tokens
  del tema en cada render; las fases y la velocidad son propias del efecto. */
 
+ import { type ComponentApi, createComponent } from "../../internal/component.js";
  import { findAll } from "../../internal/dom.js";
  import { resolveToken } from "../../internal/environments.js";
 
@@ -20,18 +21,9 @@
  destroy(): void;
  };
 
- type AmbientHost = HTMLElement & { _ambientBackground?: AmbientState | null };
+ type AmbientHost = HTMLElement;
 
- type AmbientState = {
- element: AmbientHost;
- shader: ShaderController | null;
- grid: GridController | null;
- ready: Promise<boolean>;
- readyResolve: ((value: boolean) => void) | undefined;
- motionQuery: MediaQueryList | null;
- motionListener: () => void;
- destroyed: boolean;
- };
+
 
  type AmbientComponent = {
  element: AmbientHost;
@@ -42,11 +34,10 @@
 
  type Root = ParentNode & { matches?: (selector: string) => boolean };
 
- type AmbientBackgroundAPI = {
- render: (element: AmbientHost | null) => AmbientComponent | null;
- create: () => AmbientComponent | null;
- init: (root?: Root) => number;
- destroy: (element: AmbientHost | null | undefined) => void;
+ type AmbientBackgroundAPI = ComponentApi<AmbientHost, AmbientComponent> & {
+ render: (element: AmbientHost | null) => AmbientHost | null;
+ create: () => AmbientHost;
+ mount: (container: HTMLElement | null) => AmbientComponent | null;
  fullscreen: (element: HTMLElement | null, active?: boolean) => boolean;
  shader: { vertex: string; fragment: string };
  uniforms: Uniforms;
@@ -228,17 +219,20 @@ void main() {
 
  /* ================= Shader ================= */
  function mountShader(host: HTMLElement): ShaderController | null {
- const canvas = host.querySelector<HTMLCanvasElement>('canvas') as HTMLCanvasElement;
+ const canvas = host.querySelector<HTMLCanvasElement>('canvas');
+ if (!canvas) return null;
  const gl = canvas.getContext('webgl2', { antialias: false });
  if (!gl) { console.warn('WebGL2 no disponible: se muestra el degradado CSS.'); return null; }
 
  const compile = (type: number, src: string): WebGLShader => {
- const s = gl.createShader(type) as WebGLShader;
+ const s = gl.createShader(type);
+ if (!s) throw new Error('No se pudo crear el shader');
  gl.shaderSource(s, src); gl.compileShader(s);
  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
  return s;
  };
- const prog = gl.createProgram() as WebGLProgram;
+ const prog = gl.createProgram();
+ if (!prog) throw new Error('No se pudo crear el programa WebGL');
  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
  gl.linkProgram(prog);
@@ -311,7 +305,9 @@ void main() {
  const GRID = { color: '60, 100, 160', spacing: 90, lineOpacity: 0.1, dotOpacity: 0.04 };
  const canvases = host.querySelectorAll<HTMLCanvasElement>('canvas');
  const canvas = canvases[canvases.length - 1];
- const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+ const rawCtx = canvas.getContext('2d');
+ if (!rawCtx) throw new Error('No se pudo obtener el contexto 2D');
+ const ctx: CanvasRenderingContext2D = rawCtx;
 
  function drawGrid(): void {
  const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -349,10 +345,10 @@ void main() {
  }
 
  /* ================= Adapter mínimo como componente ================= */
- function render(element: AmbientHost | null): AmbientComponent | null {
- if (!element) return null;
- destroy(element);
+const SELECTOR = '.hero';
+const TRIGGER_SELECTOR = '[data-ambient-target]';
 
+const component = createComponent<AmbientHost, AmbientComponent>(SELECTOR, (element) => {
  U.u_color1 = tokenRgb('--accent-blue');
  U.u_color2 = tokenRgb('--surface');
  U.u_color3 = tokenRgb('--bg');
@@ -370,7 +366,8 @@ void main() {
  layers = element.querySelectorAll(':scope > .layer');
  }
 
- const shaderCanvas = layers[0].querySelector<HTMLCanvasElement>('canvas') as HTMLCanvasElement;
+ const shaderCanvas = layers[0].querySelector<HTMLCanvasElement>('canvas');
+ if (!shaderCanvas) throw new Error('No se encontró el canvas del shader');
  shaderCanvas.setAttribute('aria-hidden', 'true');
  if (layers[1]) {
  const gridCanvas = layers[1].querySelector<HTMLCanvasElement>('canvas') || document.createElement('canvas');
@@ -380,51 +377,76 @@ void main() {
 
  let resolveReady: ((value: boolean) => void) | undefined;
  const ready = new Promise<boolean>((resolve) => { resolveReady = resolve; });
- let state: AmbientState;
- const motionListener = (): void => { state.shader && state.shader.setMotion(); };
- state = {
- element,
+ const state: {
+ shader: ShaderController | null;
+ grid: GridController | null;
+ motionQuery: MediaQueryList | null;
+ } = {
  shader: mountShader(element),
  grid: layers[1] ? mountGrid(element) : null,
- ready,
- readyResolve: resolveReady,
  motionQuery: null,
- motionListener,
- destroyed: false,
  };
- element._ambientBackground = state;
+ const motionListener = (): void => { state.shader && state.shader.setMotion(); };
 
  if (window.matchMedia) {
  state.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
  state.motionQuery.addEventListener?.('change', motionListener);
  }
- (resolveReady as (value: boolean) => void)(Boolean(state.shader));
+ resolveReady?.(Boolean(state.shader));
 
- return {
+ let destroyed = false;
+ const controller: AmbientComponent = {
  element,
  ready,
- get canvas() { return state.shader && state.shader.canvas; },
- destroy() { destroy(element); },
- };
- }
-
- function create(): AmbientComponent | null {
- const element = document.createElement('section');
- return render(element as AmbientHost);
- }
-
- function destroy(element: AmbientHost | null | undefined): void {
- const state = element && element._ambientBackground;
- if (!state) return;
- state.destroyed = true;
+ get canvas() { return state.shader ? state.shader.canvas : null; },
+ destroy() {
+ if (destroyed) return;
+ destroyed = true;
+ ambientHosts.delete(element);
  if (state.shader) state.shader.destroy();
  if (state.grid) state.grid.destroy();
- if (state.motionQuery) state.motionQuery.removeEventListener?.('change', state.motionListener);
- if (state.readyResolve) state.readyResolve(false);
- (element as AmbientHost)._ambientBackground = null;
- }
+ if (state.motionQuery) state.motionQuery.removeEventListener?.('change', motionListener);
+ resolveReady?.(false);
+ },
+ };
+ return controller;
+});
 
- function setFullscreen(element: HTMLElement | null, active?: boolean): boolean {
+function render(element: AmbientHost | null): AmbientHost | null {
+ if (!element) return null;
+ element.classList.add("hero");
+ if (!element.querySelector(":scope > .layer")) {
+ element.innerHTML =
+ '<div class="layer layer-shader"><canvas aria-hidden="true"></canvas></div>' +
+ '<div class="layer layer-grid"><canvas aria-hidden="true"></canvas></div>' +
+ (element.innerHTML || '<div class="content"><h1>Tu contenido aquí</h1></div>');
+ }
+ return element;
+}
+
+function create(): AmbientHost {
+ const element = document.createElement("section");
+ render(element);
+ return element;
+}
+
+function mount(container: HTMLElement | null): AmbientComponent | null {
+ if (!container) return null;
+ const element = create();
+ container.appendChild(element);
+ return init(element)[0] ?? null;
+}
+
+const ambientHosts = new Set<AmbientHost>();
+
+function destroy(root: ParentNode = document): void {
+ for (const host of findAll<HTMLElement>(root, '.hero--fullscreen')) setFullscreen(host, false);
+ component.destroy(root);
+ for (const trigger of findAll<HTMLElement>(root, TRIGGER_SELECTOR)) unbindTrigger(trigger);
+ if (ambientHosts.size === 0 && boundTriggers.size === 0) unbindEscape();
+}
+
+function setFullscreen(element: HTMLElement | null, active?: boolean): boolean {
  if (!element) return false;
  const next = active === undefined ? !element.classList.contains('hero--fullscreen') : Boolean(active);
  element.classList.toggle('hero--fullscreen', next);
@@ -441,49 +463,71 @@ void main() {
  } else if (!next && control) {
  control.remove();
  }
- document.querySelectorAll<HTMLElement>('[data-ambient-fullscreen]').forEach((trigger) => {
- if (trigger.dataset.ambientFullscreen === element.id) trigger.setAttribute('aria-pressed', String(next));
+ document.querySelectorAll<HTMLElement>('[data-ambient-target]').forEach((trigger) => {
+ if (trigger.dataset.ambientTarget === element.id) trigger.setAttribute('aria-pressed', String(next));
  });
  return next;
  }
 
- function bindTriggers(root: Root = document): void {
- const triggers = findAll<HTMLElement>(root, '[data-ambient-fullscreen]');
+const boundTriggers = new Map<HTMLElement, EventListener>();
+
+function unbindTrigger(trigger: HTMLElement): void {
+ const handler = boundTriggers.get(trigger);
+ if (!handler) return;
+ trigger.removeEventListener('click', handler);
+ boundTriggers.delete(trigger);
+}
+
+function bindTriggers(root: Root = document): void {
+ const triggers = findAll<HTMLElement>(root, TRIGGER_SELECTOR);
  triggers.forEach((trigger) => {
- if (trigger.dataset.ambientFullscreenBound) return;
- trigger.dataset.ambientFullscreenBound = 'true';
+ if (boundTriggers.has(trigger)) return;
  trigger.setAttribute('aria-pressed', 'false');
- trigger.addEventListener('click', () => {
- const target = document.getElementById(trigger.dataset.ambientFullscreen as string);
+ const onClick: EventListener = () => {
+ const id = trigger.dataset.ambientTarget;
+ const target = id ? document.getElementById(id) : null;
  if (target) setFullscreen(target);
- });
+ };
+ boundTriggers.set(trigger, onClick);
+ trigger.addEventListener('click', onClick);
  });
  }
 
- let escapeBound = false;
- function bindEscape(): void {
- if (escapeBound) return;
- escapeBound = true;
- document.addEventListener('keydown', (event) => {
+let escapeBound = false;
+const onEscape = (event: KeyboardEvent): void => {
  if (event.key !== 'Escape') return;
  const active = document.querySelector<HTMLElement>('.hero--fullscreen');
  if (active) setFullscreen(active, false);
- });
- }
+};
+function bindEscape(): void {
+ if (escapeBound) return;
+ escapeBound = true;
+ document.addEventListener('keydown', onEscape);
+}
+function unbindEscape(): void {
+ if (!escapeBound) return;
+ escapeBound = false;
+ document.removeEventListener('keydown', onEscape);
+}
 
- function init(root: Root = document): number {
- const hosts = findAll<AmbientHost>(root, '[data-ambient-background], .hero');
- const unique = [...new Set(hosts)];
- unique.forEach((host) => { if (!host._ambientBackground) render(host); });
+function of(element: Element | null | undefined): AmbientComponent | undefined {
+ return component.of(element);
+}
+
+function init(root: Root = document): AmbientComponent[] {
+ const controllers = component.init(root);
+ for (const controller of controllers) ambientHosts.add(controller.element);
  bindTriggers(root);
  bindEscape();
- return unique.length;
+ return controllers;
  }
 
-export const AmbientBackground = {
+export const AmbientBackground: AmbientBackgroundAPI = {
  render,
  create,
+ mount,
  init,
+ of,
  destroy,
  fullscreen: setFullscreen,
  shader: { vertex: VERT, fragment: FRAG },

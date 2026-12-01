@@ -7,7 +7,7 @@ const cell = (label, markup) =>
  `<span class="caption">${label}</span>${markup}</div>`;
 
 const field = ({ title = "Email", description = "", error = "", control = `<input class="input" placeholder="you@example.com">`, horizontal = false, disabled = false }) => {
- const attrs = `${horizontal ? ' class="field field-horizontal"' : ' class="field"'}${disabled ? " data-disabled" : ""}`;
+ const attrs = `${horizontal ? ' class="field field-horizontal"' : ' class="field"'}${disabled ? ' aria-disabled="true"' : ""}`;
  const header = `<div class="field-content"><label class="field-title">${title}</label>${
  description ? `<p class="field-description">${description}</p>` : ""
  }${error ? `<p class="field-error">${error}</p>` : ""}</div>`;

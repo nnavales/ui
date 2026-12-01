@@ -1,53 +1,53 @@
-# Cómo trabajar por componente
+# How to work per component
 
-Acuerdo de trabajo para cuando pidamos cambios componente por componente.
+Working agreement for when we request changes component by component.
 
-## Entrada mínima
+## Minimum input
 
 ```
-Componente: <nombre>
-Cambio:     <qué modificar>
-Criterio:   <cómo verificar que quedó bien>
+Component: <name>
+Change:    <what to modify>
+Criterion: <how to verify it's right>
 ```
 
-Sin criterio, hay que inferir qué significa "bien" y eso es lo que más tiempo consume.
+Without a criterion, I have to guess what "right" means, and that's what costs the most time.
 
-## Bucle por componente
+## Per-component loop
 
-1. **Leer** CSS + TS + story del componente y declarar su contrato actual: atributos `data-*`, eventos que emite, API pública.
-2. **Decir el contrato antes de tocar** (2–3 líneas). Si algo no cierra, corregir el rumbo antes de escribir código.
-3. **Cambiar solo ese componente.** No tocar `src/styles/`, `internal/` ni componentes vecinos salvo pedido explícito.
-4. **Verificar en escalones:**
-   - `npm run dev` con HMR para ver el cambio al instante (cero builds).
-   - `npm run check` (0,5 s) — tokens y tipos.
-   - `node ports/web/check.mjs --only=<grupo>` (~1–3 s) — el mismo barrido de estilos, sobre menos DOM.
-   - `npm run build` y `npm run export` solo cuando el cambio es visual o hace falta artefacto.
-5. **No commitear** salvo pedido explícito. Si se pide, un commit por componente: `component(<nombre>): <cambio>`.
+1. **Read** the component's CSS + TS + story and state its current contract: `data-*` attributes, events it emits, public API.
+2. **State the contract before touching anything** (2–3 lines). If something doesn't add up, correct course before writing code.
+3. **Change only that component.** Don't touch `src/styles/`, `internal/`, or neighboring components unless explicitly asked.
+4. **Verify in steps:**
+   - `npm run dev` with HMR to see the change instantly (zero builds).
+   - `npm run check` (0.5 s): tokens and types.
+   - `node ports/web/check.mjs --only=<group>` (~1–3 s): the same style sweep, over less DOM.
+   - `npm run build` and `npm run export` only when the change is visual or an artifact is needed.
+5. **Don't commit** unless explicitly asked. If asked, one commit per component: `component(<name>): <change>`.
 
-## Orden de trabajo: impacto, no dificultad
+## Work order: impact, not difficulty
 
-Lo que más consumen los demás va primero; la dificultad solo desempata dentro de un nivel. El orden vivo está en `ports/web/groups.js`:
+What the most other things depend on goes first; difficulty only breaks ties within a level. The live order is in `ports/web/groups.js`:
 
-| Nivel | Grupo | Criterio |
-|---|---|---|
-| 0 | Introducción | Orientación |
-| 1 | Base transversal | Lo usan casi todas las stories (Button, Icons, layout) |
-| 2 | Primitivas compartidas | Otros controllers dependen de ellas (Select, Modal, Popover, Calendar) |
-| 3 | Controles hoja | Nadie depende de ellas |
-| 4 | Estructura y overlays | Posicionamiento, foco, teclado |
-| 5 | Compuestos | Dependen de casi todo lo anterior |
+| Level | Group                  | Criterion                                                           |
+| ----- | ---------------------- | ------------------------------------------------------------------- |
+| 0     | Introduction           | Orientation                                                         |
+| 1     | Cross-cutting base     | Used by almost every story (Button, Icons, layout)                  |
+| 2     | Shared primitives      | Other controllers depend on them (Select, Modal, Popover, Calendar) |
+| 3     | Leaf controls          | Nothing depends on them                                             |
+| 4     | Structure and overlays | Positioning, focus, keyboard                                        |
+| 5     | Composites             | Depend on almost everything above                                   |
 
-Por encima de todos: `src/styles/` (tokens, temas, utilities). No está en el catálogo, pero es el cambio de mayor radio de impacto.
+Above all of them: `src/styles/` (tokens, themes, utilities). It isn't in the catalog, but it has the largest blast radius.
 
-## Límites que se cumplen sin repetirlos
+## Limits that apply without repeating them
 
-- No tocar tokens, temas ni utilities salvo cambio sistémico explícito.
-- No "aprovechar" para refactorizar el componente vecino.
-- No cambiar nombres de eventos ni atributos públicos: rompe stories y consumidores.
-- Ningún componente lee el estado privado de otro; las composiciones pasan por API pública.
-- El barrido completo de estilos se corre antes de un commit, no en cada cambio.
+- Don't touch tokens, themes, or utilities unless it's an explicit systemic change.
+- Don't "take the opportunity" to refactor the neighboring component.
+- Don't change public event or attribute names: it breaks stories and consumers.
+- No component reads another component's private state; compositions go through the public API.
+- The full style sweep runs before a commit, not on every change.
 
-## Filtros del catálogo
+## Catalog filters
 
-- `?only=<grupo>` o `?only=<componente>` en la URL del catálogo.
-- `node ports/web/check.mjs --only=<grupo|componente>` para verificar solo ese alcance.
+- `?only=<group>` or `?only=<component>` in the catalog URL.
+- `node ports/web/check.mjs --only=<group|component>` to verify only that scope.

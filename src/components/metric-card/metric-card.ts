@@ -1,54 +1,57 @@
-import { emit, initOnce } from "../../internal/dom.js";
-type MetricCard = HTMLElement & {
- dataset: DOMStringMap & { metricCardReady?: string };
-};
+import { createComponent, type ComponentController } from "../../internal/component.js";
+import { emit } from "../../internal/dom.js";
 
-type MetricCardAPI = {
- init(root?: ParentNode): number;
-};
+export type MetricCardController = ComponentController;
 
+function isClickable(card: HTMLElement): boolean {
+ return card.hasAttribute("data-action") ||
+ card.matches("a, button") ||
+ card.querySelector("[data-action], a, button") !== null;
+}
 
-// Delegated so cards inserted after initialization still respond to clicks.
-document.addEventListener("click", (event) => {
- const card = (event.target as Element).closest<MetricCard>(".metric-card");
- if (!card) return;
-
- const button = (event.target as Element).closest<HTMLElement>(".metric-card-action");
- if (button) {
- emit(card, "metriccardaction", { action: button.dataset.action || "", button, card });
- return;
- }
- if (card.hasAttribute("data-clickable") &&
- !(event.target as Element).closest("button, a, input, select, textarea")) {
- emit(card, "metriccardactivate", { card });
- }
-});
-
-function init(root: ParentNode = document): number {
- const cards = initOnce<MetricCard>(root, ".metric-card", "metricCardReady", (card) => {
- if (card.hasAttribute("data-clickable")) {
+function mount(card: HTMLElement): MetricCardController {
+ if (isClickable(card)) {
  card.setAttribute("role", "button");
  card.tabIndex = 0;
  if (!card.hasAttribute("aria-label")) {
- const title = card.querySelector<HTMLElement>(".metric-card-title, .card-title");
- if (title) card.setAttribute("aria-label", (title.textContent as string).trim());
+ const title = card.querySelector<HTMLElement>(".metric-card-title");
+ if (title) card.setAttribute("aria-label", (title.textContent ?? "").trim());
  }
  }
 
- const fire = (name: string, detail: unknown): void => {
- emit(card, name, detail);
- };
-
- card.addEventListener("keydown", (event) => {
- if (!card.hasAttribute("data-clickable")) return;
+ const onKeyDown = (event: KeyboardEvent): void => {
+ if (!isClickable(card)) return;
  if (event.key !== "Enter" && event.key !== " ") return;
  if (event.target !== card) return;
  event.preventDefault();
- fire("metriccardactivate", { card });
- });
- });
+ emit(card, "metriccardaction", { source: "card", action: "", button: null, card });
+ };
 
- return cards.length;
+ const onClick = (event: MouseEvent): void => {
+ const target = event.target;
+ if (!(target instanceof Element)) return;
+ if (target.closest(".metric-card") !== card) return;
+
+ const button = target.closest<HTMLElement>("[data-action]");
+ if (button && card.contains(button)) {
+ emit(card, "metriccardaction", { source: "action", action: button.dataset.action || "", button, card });
+ return;
+ }
+ if (isClickable(card) &&
+ !target.closest("button, a, input, select, textarea, [data-action]")) {
+ emit(card, "metriccardaction", { source: "card", action: card.dataset.action || "", button: null, card });
+ }
+ };
+
+ card.addEventListener("keydown", onKeyDown);
+ card.addEventListener("click", onClick);
+
+ return {
+ destroy(): void {
+ card.removeEventListener("keydown", onKeyDown);
+ card.removeEventListener("click", onClick);
+ },
+ };
 }
 
-export const MetricCard = { init };
+export const MetricCard = createComponent<HTMLElement, MetricCardController>(".metric-card", mount);

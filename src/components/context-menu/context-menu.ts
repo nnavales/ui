@@ -1,63 +1,37 @@
-import { eachLive, emit, initOnce } from "../../internal/dom.js";
-type MenuElement = HTMLElement & {
- dataset: DOMStringMap & { contextMenuReady?: string };
-};
+import { createComponent } from "../../internal/component.js";
+import { emit, isDisabled } from "../../internal/dom.js";
 
-type ActionDetail = {
- value: string;
- checked?: boolean;
-};
-
-type InstanceAPI = {
- host: HTMLElement;
- observers: MutationObserver[];
- abortController: AbortController;
- detachedAt?: number;
- onOutsidePointerDown?: (event: PointerEvent) => void;
- onKeyDown?: (event: KeyboardEvent) => void;
- onViewportChange?: () => void;
-};
-
-type ContextMenuAPI = {
- init(root?: ParentNode): void;
- destroy(host?: HTMLElement | null): void;
+type ContextMenuController = {
+ destroy(): void;
 };
 
 const SELECTOR =
  ".context-menu-item, .context-menu-sub-trigger, .context-menu-checkbox-item, .context-menu-radio-item";
 
-
 let uid = 0;
 
-const instances = new Set<InstanceAPI>();
+const targetNode = (event: Event): Node | null => (event.target instanceof Node ? event.target : null);
 
-const disconnectObservers = (api: InstanceAPI): void => {
- (api.observers || []).forEach((observer) => observer.disconnect());
- api.observers = [];
-};
-
-const eachInstance = (callback: (api: InstanceAPI) => void): void => eachLive(instances, callback, disconnectObservers);;
-
-document.addEventListener("pointerdown", (event: PointerEvent) => {
- eachInstance((api) => { if (api.onOutsidePointerDown) api.onOutsidePointerDown(event); });
-});
-document.addEventListener("keydown", (event: KeyboardEvent) => {
- eachInstance((api) => { if (api.onKeyDown) api.onKeyDown(event); });
-});
-window.addEventListener("resize", () => eachInstance((api) => api.onViewportChange?.()), { passive: true });
-window.addEventListener("scroll", () => eachInstance((api) => api.onViewportChange?.()), { passive: true, capture: true });
-
-function init(root: ParentNode = document): void {
- initOnce<MenuElement>(root, ".context-menu", "contextMenuReady", (menu) => {
-
+export const ContextMenu = createComponent<HTMLElement, ContextMenuController>(".context-menu", (menu) => {
  const trigger = menu.querySelector<HTMLElement>(".context-menu-trigger");
  const content = menu.querySelector<HTMLElement>(":scope > .context-menu-content");
- if (!trigger || !content) return;
+ if (!trigger || !content) return { destroy() {} };
 
- const abortController = new AbortController();
- const signal = abortController.signal;
- const api: InstanceAPI = { host: menu, observers: [], abortController };
+ const controller = new AbortController();
+ const { signal } = controller;
+ const timers: ReturnType<typeof setTimeout>[] = [];
+ const frames: number[] = [];
  const isOpen = (): boolean => menu.hasAttribute("data-open");
+
+ const requestFrame = (callback: () => void): void => {
+ frames.push(requestAnimationFrame(callback));
+ };
+
+ const schedule = (callback: () => void, ms: number): ReturnType<typeof setTimeout> => {
+ const id = setTimeout(callback, ms);
+ timers.push(id);
+ return id;
+ };
 
  const place = (x: number, y: number): void => {
  const rect = content.getBoundingClientRect();
@@ -84,10 +58,6 @@ function init(root: ParentNode = document): void {
  trigger.setAttribute("aria-haspopup", "menu");
  trigger.setAttribute("aria-expanded", "false");
  content.setAttribute("role", "menu");
- const syncDisabled = (el: Element): void => {
- if (el.hasAttribute("data-disabled")) el.setAttribute("aria-disabled", "true");
- else el.removeAttribute("aria-disabled");
- };
  content.querySelectorAll<HTMLElement>(SELECTOR).forEach((el, index) => {
  if (!el.id) el.id = `${uidPrefix}-item-${index}`;
  if (!el.hasAttribute("role")) {
@@ -95,13 +65,7 @@ function init(root: ParentNode = document): void {
  el.classList.contains("context-menu-checkbox-item") ? "menuitemcheckbox" :
  el.classList.contains("context-menu-radio-item") ? "menuitemradio" : "menuitem");
  }
- syncDisabled(el);
  });
- const observer = new MutationObserver((records) => {
- records.forEach((record) => syncDisabled(record.target as Element));
- });
- observer.observe(content, { subtree: true, attributes: true, attributeFilter: ["data-disabled"] });
- api.observers.push(observer);
 
  const highlight = (item: HTMLElement | null): void => {
  content.querySelectorAll<HTMLElement>(SELECTOR).forEach((el) => {
@@ -122,7 +86,7 @@ function init(root: ParentNode = document): void {
  trigger.setAttribute("aria-expanded", "true");
  content.tabIndex = -1;
  content.focus();
- requestAnimationFrame(() => place(lastX, lastY));
+ requestFrame(() => place(lastX, lastY));
  };
 
  const close = (): void => {
@@ -146,18 +110,16 @@ function init(root: ParentNode = document): void {
  trigger.addEventListener("keydown", (event) => {
  if (event.key !== "Enter" && event.key !== " ") return;
  event.preventDefault();
- // Keep the opening key from reaching the document handler, which
- // would immediately activate the highlighted item and close again.
  event.stopPropagation();
  const rect = trigger.getBoundingClientRect();
  open(rect.left, rect.bottom);
  }, { signal });
 
- api.onOutsidePointerDown = (event) => {
- if (isOpen() && !menu.contains(event.target as Node | null)) close();
- };
+ document.addEventListener("pointerdown", (event) => {
+ if (isOpen() && !menu.contains(targetNode(event))) close();
+ }, { signal });
 
- api.onKeyDown = (event) => {
+ document.addEventListener("keydown", (event) => {
  if (!isOpen()) return;
  if (event.key === "Escape") {
  close();
@@ -168,7 +130,7 @@ function init(root: ParentNode = document): void {
  event.key !== "Enter" && event.key !== " ") return;
 
  const items = Array.from(content.querySelectorAll<HTMLElement>(SELECTOR))
- .filter((el) => !el.hasAttribute("data-disabled") && el.getClientRects().length);
+ .filter((el) => !isDisabled(el) && el.getClientRects().length);
 
  if (event.key === "Enter" || event.key === " ") {
  const active = items.find((el) => el.hasAttribute("data-highlighted"));
@@ -184,23 +146,24 @@ function init(root: ParentNode = document): void {
  const current = items.findIndex((el) => el.hasAttribute("data-highlighted"));
  const step = event.key === "ArrowDown" ? 1 : -1;
  highlight(items[(current + step + items.length) % items.length]);
- };
+ }, { signal });
+
+ window.addEventListener("resize", () => { if (isOpen()) place(lastX, lastY); }, { passive: true, signal });
+ window.addEventListener("scroll", () => { if (isOpen()) place(lastX, lastY); }, { passive: true, capture: true, signal });
 
  content.querySelectorAll<HTMLElement>(".context-menu-item, .context-menu-checkbox-item").forEach((item) => {
  item.addEventListener("click", () => {
- if (item.hasAttribute("data-disabled")) return;
+ if (isDisabled(item)) return;
 
  if (item.classList.contains("context-menu-checkbox-item")) {
- const checked = item.hasAttribute("data-checked");
- if (checked) item.removeAttribute("data-checked");
- else item.setAttribute("data-checked", "");
+ const checked = item.getAttribute("aria-checked") === "true";
  item.setAttribute("aria-checked", String(!checked));
- emit<ActionDetail>(menu, "contextmenuaction", {
+ emit<{ value: string; checked?: boolean }>(menu, "contextmenuaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: !checked,
- })
+ });
  } else {
- emit<ActionDetail>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
+ emit<{ value: string; checked?: boolean }>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  }
  close();
  }, { signal });
@@ -208,18 +171,16 @@ function init(root: ParentNode = document): void {
 
  content.querySelectorAll<HTMLElement>(".context-menu-radio-item").forEach((item) => {
  item.addEventListener("click", () => {
- if (item.hasAttribute("data-disabled")) return;
+ if (isDisabled(item)) return;
  const group = item.closest<HTMLElement>(".context-menu-radio-group") || content;
  group.querySelectorAll<HTMLElement>(".context-menu-radio-item").forEach((other) => {
- other.removeAttribute("data-checked");
  other.setAttribute("aria-checked", "false");
  });
- item.setAttribute("data-checked", "");
  item.setAttribute("aria-checked", "true");
- emit<ActionDetail>(menu, "contextmenuaction", {
+ emit<{ value: string; checked?: boolean }>(menu, "contextmenuaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: true,
- })
+ });
  close();
  }, { signal });
  });
@@ -252,6 +213,7 @@ function init(root: ParentNode = document): void {
  subTrigger.setAttribute("aria-expanded", "false");
 
  subTrigger.addEventListener("click", (event) => {
+ if (isDisabled(subTrigger)) return;
  event.stopPropagation();
  const isSubOpen = sub.hasAttribute("data-open");
  if (isSubOpen) {
@@ -260,18 +222,19 @@ function init(root: ParentNode = document): void {
  } else {
  sub.setAttribute("data-open", "");
  subTrigger.setAttribute("aria-expanded", "true");
- requestAnimationFrame(placeSub);
+ requestFrame(placeSub);
  }
  }, { signal });
 
  sub.addEventListener("pointerenter", () => {
+ if (isDisabled(subTrigger)) return;
  clearTimeout(closeTimer);
  sub.setAttribute("data-open", "");
  subTrigger.setAttribute("aria-expanded", "true");
- requestAnimationFrame(placeSub);
+ requestFrame(placeSub);
  }, { signal });
  sub.addEventListener("pointerleave", () => {
- closeTimer = setTimeout(() => {
+ closeTimer = schedule(() => {
  sub.removeAttribute("data-open");
  subTrigger.setAttribute("aria-expanded", "false");
  }, 60);
@@ -279,32 +242,21 @@ function init(root: ParentNode = document): void {
 
  subContent.querySelectorAll<HTMLElement>(".context-menu-item").forEach((item) => {
  item.addEventListener("click", () => {
- if (item.hasAttribute("data-disabled")) return;
- emit<ActionDetail>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
+ if (isDisabled(item)) return;
+ emit<{ value: string; checked?: boolean }>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  close();
  }, { signal });
  });
  });
 
- api.onViewportChange = () => { if (isOpen()) place(lastX, lastY); };
- instances.add(api);
- });
-}
+ const destroy = (): void => {
+ for (const id of timers) clearTimeout(id);
+ timers.length = 0;
+ for (const id of frames) cancelAnimationFrame(id);
+ frames.length = 0;
+ controller.abort();
+ menu.removeAttribute("data-open");
+ };
 
-const destroy = (host?: HTMLElement | null): void => {
- instances.forEach((api) => {
- if (api.host !== host) return;
- disconnectObservers(api);
- api.abortController.abort();
- instances.delete(api);
- });
- // A destroyed host must be eligible for a fresh init(): the ready flag
- // would otherwise make init() skip the host and leave it inert.
- if (host) {
- host.removeAttribute("data-open");
- delete host.dataset.contextMenuReady;
- }
-};
-
-export const ContextMenu: ContextMenuAPI = { init, destroy };
-
+ return { destroy };
+});

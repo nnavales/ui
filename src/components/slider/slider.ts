@@ -1,12 +1,13 @@
-import { emit, initOnce } from "../../internal/dom.js";
+import { type ComponentApi, createComponent } from "../../internal/component.js";
+import { emit, isDisabled } from "../../internal/dom.js";
+
 interface SliderController {
  getValues(): number[];
  setValues(next: unknown): void;
+ destroy(): void;
 }
 
-type SliderElement = HTMLElement & SliderController & {
- dataset: DOMStringMap & { sliderReady?: string };
-};
+export type SliderApi = ComponentApi<HTMLElement, SliderController>;
 
 interface SliderMetrics {
  rect: DOMRect;
@@ -24,16 +25,15 @@ const TIE_TOLERANCE = 0.5;
 const STEP_RATIO = 1 / 100;
 const PAGE_RATIO = 1 / 10;
 
-function init(root: ParentNode = document): void {
- initOnce<SliderElement>(root, ".slider", "sliderReady", (slider) => {
+export const Slider: SliderApi = createComponent<HTMLElement, SliderController>(".slider", (slider) => {
 
  const min = Number(slider.dataset.min ?? 0);
  const max = Number(slider.dataset.max ?? 100);
- const vertical = slider.dataset.orientation === "vertical";
- const disabled = slider.hasAttribute("data-disabled");
- const controlled = slider.hasAttribute("data-controlled");
+ const vertical = slider.getAttribute("aria-orientation") === "vertical";
+ const disabled = isDisabled(slider);
+ const controlled = slider.hasAttribute("data-manual-value");
 
- let values: number[] = (slider.dataset.values ?? "0")
+ let values: number[] = (slider.dataset.value ?? "0")
  .split(",")
  .map((value: string): number => Number(value));
  if (!values.length || values.some((value: number): boolean => Number.isNaN(value))) values = [min];
@@ -61,13 +61,12 @@ function init(root: ParentNode = document): void {
  thumb.setAttribute("aria-disabled", String(disabled));
  const associated = slider.id && window.CSS && CSS.escape &&
  document.querySelector(`label[for="${CSS.escape(slider.id)}"]`);
- const label = slider.dataset.label || slider.getAttribute("aria-label") ||
+ const label = slider.getAttribute("aria-label") ||
  (associated && associated.textContent && associated.textContent.trim());
  if (label) {
  const suffix = values.length > 1 ? ` ${index + 1} of ${values.length}` : "";
  thumb.setAttribute("aria-label", `${label}${suffix}`);
  }
- thumb.dataset.index = String(index);
  slider.appendChild(thumb);
  return thumb;
  });
@@ -141,6 +140,7 @@ function init(root: ParentNode = document): void {
  };
 
  let lastTie = -1;
+ let activeDrag: { onMove: (event: PointerEvent) => void; onUp: (event: PointerEvent) => void } | null = null;
 
  // Resolve which thumb a pointer press belongs to. When two thumbs
  // overlap, alternate between them on successive presses and let the
@@ -170,7 +170,7 @@ function init(root: ParentNode = document): void {
  return { active: nearest, tied: ties.length > 1 ? [...ties] : [] };
  };
 
- slider.addEventListener("pointerdown", (event: PointerEvent): void => {
+ const onPointerDown = (event: PointerEvent): void => {
  if (disabled) return;
 
  const cached = metrics();
@@ -198,6 +198,7 @@ function init(root: ParentNode = document): void {
  propose(active, pointerValue, cached);
  };
  const onUp = (event: PointerEvent): void => {
+ activeDrag = null;
  slider.removeEventListener("pointermove", onMove);
  slider.removeEventListener("pointerup", onUp);
  slider.removeEventListener("pointercancel", onUp);
@@ -209,7 +210,10 @@ function init(root: ParentNode = document): void {
  slider.addEventListener("pointermove", onMove);
  slider.addEventListener("pointerup", onUp);
  slider.addEventListener("pointercancel", onUp);
- });
+ activeDrag = { onMove, onUp };
+ };
+
+ slider.addEventListener("pointerdown", onPointerDown);
 
  const step = (max - min) * STEP_RATIO;
  const keys: Record<string, number | undefined> = {
@@ -221,8 +225,10 @@ function init(root: ParentNode = document): void {
  PageDown: -(max - min) * PAGE_RATIO,
  };
 
+ const keydownHandlers: Array<(event: KeyboardEvent) => void> = [];
+
  thumbs.forEach((thumb: HTMLButtonElement, index: number): void => {
- thumb.addEventListener("keydown", (event: KeyboardEvent): void => {
+ const onKeydown = (event: KeyboardEvent): void => {
  if (disabled) return;
  if (event.key === "Home" || event.key === "End") {
  event.preventDefault();
@@ -235,14 +241,16 @@ function init(root: ParentNode = document): void {
  if (delta === undefined) return;
  event.preventDefault();
  propose(index, values[index] + delta);
- });
+ };
+ keydownHandlers.push(onKeydown);
+ thumb.addEventListener("keydown", onKeydown);
  });
 
- slider.getValues = (): number[] => [...values];
- slider.setValues = (next: unknown): void => {
+ const setValues = (next: unknown): void => {
  if (disabled) return;
  if (!Array.isArray(next) || !next.length) return;
- const normalized = (next as unknown[])
+ const list: unknown[] = next;
+ const normalized = list
  .map((value: unknown): number => {
  const number = Number(value);
  return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : min;
@@ -257,8 +265,28 @@ function init(root: ParentNode = document): void {
  if (changed) fire();
  };
 
- render();
+ const destroy = (): void => {
+ slider.removeEventListener("pointerdown", onPointerDown);
+ if (activeDrag) {
+ slider.removeEventListener("pointermove", activeDrag.onMove);
+ slider.removeEventListener("pointerup", activeDrag.onUp);
+ slider.removeEventListener("pointercancel", activeDrag.onUp);
+ activeDrag = null;
+ }
+ thumbs.forEach((thumb, index) => {
+ const handler = keydownHandlers[index];
+ if (handler) thumb.removeEventListener("keydown", handler);
  });
-}
+ track.remove();
+ fill.remove();
+ thumbs.forEach((thumb) => thumb.remove());
+ };
 
-export const Slider = { init };
+ render();
+
+ return {
+ getValues: (): number[] => [...values],
+ setValues,
+ destroy,
+ };
+});

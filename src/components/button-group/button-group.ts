@@ -1,30 +1,31 @@
-import { emit, initOnce } from "../../internal/dom.js";
-type ButtonGroup = HTMLElement & {
- dataset: DOMStringMap & { buttonGroupReady?: string };
-};
+import { emit } from "../../internal/dom.js";
+import { createComponent, type ComponentController } from "../../internal/component.js";
 
-type ButtonToggle = HTMLElement & {
- dataset: DOMStringMap & { value?: string };
-};
+export const ButtonGroup = createComponent<HTMLElement, ComponentController>(
+  ".btn-group",
+  (group) => {
+    const toggles = Array.from(group.querySelectorAll<HTMLElement>(".btn[aria-pressed]"));
+    const onClick = (event: Event): void => {
+      const button = event.currentTarget;
+      if (!(button instanceof HTMLElement)) return;
+      if (button.getAttribute("aria-pressed") === "true") return;
 
+      for (const other of toggles) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      emit(group, "buttongroupchange", {
+        value: button,
+        text: button.getAttribute("data-value") || (button.textContent ?? "").trim(),
+        button,
+      });
+    };
 
-function init(root: ParentNode = document): void {
- initOnce<ButtonGroup>(root, ".btn-group", "buttonGroupReady", (group) => {
+    for (const button of toggles) button.addEventListener("click", onClick);
 
- const toggles = Array.from(group.querySelectorAll<ButtonToggle>(".btn[aria-pressed]"));
- if (!toggles.length) return;
-
- toggles.forEach((button) => {
- button.addEventListener("click", () => {
- if (button.getAttribute("aria-pressed") === "true") return;
-
- toggles.forEach((other) => {
- other.setAttribute("aria-pressed", String(other === button));
- });
- emit(group, "buttongroupchange", { value: button, text: button.dataset.value || (button.textContent ?? "").trim(), button });
- });
- });
- });
-}
-
-export const ButtonGroup = { init };
+    return {
+      destroy() {
+        for (const button of toggles) button.removeEventListener("click", onClick);
+      },
+    };
+  },
+);

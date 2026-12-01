@@ -23,7 +23,7 @@ type IconRegistry = {
 
 type Hydrate = (root?: ParentNode) => void;
 type Create = (name: string, className?: string) => HTMLElement;
-export type IconsAPI = IconRegistry & { hydrate: Hydrate; create: Create };
+export type IconsApi = IconRegistry & { hydrate: Hydrate; create: Create };
 type IconLookup = Record<string, string | undefined>;
 
 
@@ -72,4 +72,4 @@ const create: Create = (name, className = "") => {
  return host;
 };
 
-export const Icons: IconsAPI = { ...glyphs, hydrate, create };
+export const Icons: IconsApi = { ...glyphs, hydrate, create };

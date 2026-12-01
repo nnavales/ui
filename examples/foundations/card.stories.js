@@ -1,6 +1,6 @@
 import { withInit } from "../view.js";
 import { Card } from "ui-library";
-// Foundations/Card — data-card markup is hydrated by Card.init(root) at render.
+// Foundations/Card — card markup is hydrated by Card.init(root) at render.
 // Image/row/list variations are authored directly from the CSS utility classes.
 
 const view = withInit(Card.init);
@@ -9,9 +9,9 @@ const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 85)">` +
  `<span class="caption">${label}</span>${markup}</div>`;
 
-const dataCard = (title, description, content, footer = "") =>
- `<div data-card data-title="${title}" data-description="${description}">` +
- `<div data-card-content>${content}</div>${footer ? `<div data-card-footer>${footer}</div>` : ""}</div>`;
+const card = (title, description, content, footer = "") =>
+ `<div class="card"><div class="card-header"><h3 class="card-title">${title}</h3><p class="card-description">${description}</p></div>` +
+ `<div class="card-content">${content}</div>${footer ? `<div class="card-footer">${footer}</div>` : ""}</div>`;
 
 const imageCard = () =>
  `<div class="card"><img class="card-image" alt="Abstract cover" src="data:image/svg+xml;utf8,${encodeURIComponent(
@@ -34,7 +34,7 @@ export default {
 };
 
 export const Default = {
- render: () => view(dataCard("Card title", "A short description.", "Card body content.", `<button class="btn">Action</button>`), "width:calc(var(--u) * 90)"),
+ render: () => view(card("Card title", "A short description.", "Card body content.", `<button class="btn">Action</button>`), "width:calc(var(--u) * 90)"),
 };
 
 export const Secondary = {
@@ -53,7 +53,7 @@ export const Gallery = {
  render: () =>
  view(
  [
- cell("Default (data-card)", dataCard("Card title", "Short description.", "Body content.", `<button class="btn">Action</button>`)),
+ cell("Default", card("Card title", "Short description.", "Body content.", `<button class="btn">Action</button>`)),
  cell("Secondary", `<div class="card card-secondary"><div class="card-header"><h3 class="card-title">Secondary</h3><p class="card-description">Opposite tone</p></div><div class="card-content">Body</div></div>`),
  cell("Image", imageCard()),
  cell("Row", rowCard()),

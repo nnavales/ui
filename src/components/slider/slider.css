@@ -8,7 +8,7 @@
     user-select: none;
 }
 
-.slider[data-orientation="vertical"] {
+.slider[aria-orientation="vertical"] {
     flex-direction: column;
     width: calc(var(--u) * 4);
 }
@@ -28,7 +28,7 @@
     transform: translateY(-50%);
 }
 
-.slider[data-orientation="vertical"] .slider-track {
+.slider[aria-orientation="vertical"] .slider-track {
     inset-block: calc(var(--u) * 1.75);
     inset-inline-start: 50%;
     width: calc(var(--u) * 1);
@@ -65,7 +65,7 @@
     cursor: grabbing;
 }
 
-.slider[data-disabled] {
+.slider[aria-disabled="true"] {
     opacity: 0.5;
     pointer-events: none;
 }

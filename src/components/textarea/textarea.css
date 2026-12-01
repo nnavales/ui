@@ -47,7 +47,6 @@
     cursor: not-allowed;
 }
 
-.textarea[data-invalid],
 .textarea[aria-invalid="true"],
 .textarea:user-invalid {
     color: var(--destructive);
@@ -57,7 +56,6 @@
     background: var(--bg);
 }
 
-.textarea-secondary[data-invalid],
 .textarea-secondary[aria-invalid="true"],
 .textarea-secondary:user-invalid {
     background: color-mix(in srgb, var(--destructive) 10%, var(--bg));

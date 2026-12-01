@@ -1,25 +1,23 @@
-import { emit, initOnce } from "../../internal/dom.js";
-import { Modal } from "../modal/modal.js";
+import { createComponent, type ComponentController } from "../../internal/component.js";
+import { emit, isDisabled } from "../../internal/dom.js";
+import { Modal, type ModalChangeDetail } from "../modal/modal.js";
 
-type CommandRoot = HTMLElement & {
- dataset: DOMStringMap & { commandReady?: string };
-};
+export type CommandController = ComponentController;
 
-type CommandItem = HTMLElement & {
- dataset: DOMStringMap & { value?: string };
-};
-
+type CommandItem = HTMLElement & { dataset: DOMStringMap & { value?: string } };
 
 let uid = 0;
 
-function init(root: ParentNode = document): void {
- initOnce<CommandRoot>(root, ".command", "commandReady", (command) => {
+function mount(command: HTMLElement): CommandController {
+ const noop: CommandController = { destroy(): void {} };
 
  const input = command.querySelector<HTMLInputElement>(".command-input");
+ if (!input) return noop;
+
  const items = Array.from(command.querySelectorAll<CommandItem>(".command-item"));
  const groups = Array.from(command.querySelectorAll<HTMLElement>(".command-group"));
  const empty = command.querySelector<HTMLElement>(".command-empty");
- if (!input) return;
+ const listeners: Array<() => void> = [];
 
  const uidPrefix = `command-${++uid}`;
  items.forEach((item, index) => {
@@ -36,7 +34,7 @@ function init(root: ParentNode = document): void {
  input.setAttribute("aria-autocomplete", "list");
 
  const visibleItems = (): CommandItem[] => items.filter((item) =>
- !item.hidden && !item.hasAttribute("data-disabled"));
+ !item.hidden && !isDisabled(item));
 
  const highlight = (item: CommandItem | null): void => {
  items.forEach((other) => {
@@ -63,15 +61,17 @@ function init(root: ParentNode = document): void {
  };
 
  const choose = (item: CommandItem | null): void => {
- if (!item || item.hasAttribute("data-disabled")) return;
+ if (!item || isDisabled(item)) return;
  emit(command, "commandaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
- const modal = command.closest<HTMLElement>("[data-modal]");
+ const modal = command.closest<HTMLElement>(".modal");
  if (modal) Modal.close(modal);
  };
 
- input.addEventListener("input", filter);
+ const onInput = (): void => filter();
+ input.addEventListener("input", onInput);
+ listeners.push(() => input.removeEventListener("input", onInput));
 
- input.addEventListener("keydown", (event: KeyboardEvent): void => {
+ const onKeyDown = (event: KeyboardEvent): void => {
  const list = visibleItems();
 
  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -91,25 +91,38 @@ function init(root: ParentNode = document): void {
  choose(active);
  }
  }
- });
+ };
+ input.addEventListener("keydown", onKeyDown);
+ listeners.push(() => input.removeEventListener("keydown", onKeyDown));
 
  items.forEach((item) => {
- item.addEventListener("pointerdown", (event: PointerEvent): void => {
+ const onPointerDown = (event: PointerEvent): void => {
  event.preventDefault();
  choose(item);
- });
+ };
+ item.addEventListener("pointerdown", onPointerDown);
+ listeners.push(() => item.removeEventListener("pointerdown", onPointerDown));
  });
 
- const modal = command.closest("[data-modal]");
+ const modal = command.closest(".modal");
  if (modal) {
- modal.addEventListener("modalclose", () => {
+ const onModalChange = (event: Event): void => {
+ if ((event as CustomEvent<ModalChangeDetail>).detail?.open) return;
  input.value = "";
  filter();
- });
+ };
+ modal.addEventListener("modalchange", onModalChange);
+ listeners.push(() => modal.removeEventListener("modalchange", onModalChange));
  }
 
  filter();
- });
+
+ return {
+ destroy(): void {
+ for (const remove of listeners) remove();
+ listeners.length = 0;
+ },
+ };
 }
 
-export const Command = { init };
+export const Command = createComponent<HTMLElement, CommandController>(".command", mount);

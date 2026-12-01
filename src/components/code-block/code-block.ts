@@ -1,4 +1,4 @@
-import { initOnce } from "../../internal/dom.js";
+import { createComponent, type ComponentApi, type ComponentController } from "../../internal/component.js";
 import { Icons } from "../icon/icons.js";
 import { getPeer } from "../../internal/environments.js";
 
@@ -7,8 +7,11 @@ interface PrismLike {
  highlightElement(element: Element): void;
 }
 
+export type CodeBlockController = ComponentController;
+
 const COPY_FEEDBACK_MS = 1500;
 let loadListenerRegistered = false;
+let loadListener: (() => void) | null = null;
 let uid = 0;
 
 function copyIcon(): Element | null {
@@ -17,23 +20,13 @@ function copyIcon(): Element | null {
  return holder.firstElementChild;
 }
 
-function init(root: ParentNode = document): void {
+function mount(block: HTMLElement): CodeBlockController {
  const prism = getPeer<PrismLike>("Prism");
- if (!prism) {
- if (!loadListenerRegistered) {
- loadListenerRegistered = true;
- window.addEventListener("load", () => {
- if (getPeer<PrismLike>("Prism")) init(root);
- }, { once: true });
- }
- return;
- }
- prism.manual = true;
-
- initOnce<HTMLElement>(root, ".code-block", "codeBlockReady", (block) => {
+ const listeners: Array<() => void> = [];
+ let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
 
  const code = block.querySelector("code[class*='language-']");
- if (code) prism.highlightElement(code);
+ if (code && prism) prism.highlightElement(code);
  const content = block.querySelector<HTMLElement>(".code-block-content");
  if (block.classList.contains("line-numbers") && content && code) {
  let rows = content.querySelector<HTMLElement>(".line-numbers-rows");
@@ -60,8 +53,8 @@ function init(root: ParentNode = document): void {
  band.style.blockSize = `${Math.max(1, to - from + 1) * lineHeight}px`;
  });
 
-
- const collapsedHeight = Number(block.dataset.collapsedHeight);
+ const collapsedHeight =
+ parseFloat(getComputedStyle(block).getPropertyValue("--code-block-collapsed-height")) || 0;
  if (content && collapsedHeight > 0) {
  if (!content.id) content.id = `code-block-content-${++uid}`;
  content.style.maxHeight = `${collapsedHeight}px`;
@@ -73,21 +66,21 @@ function init(root: ParentNode = document): void {
  button.textContent = "Show more";
  button.setAttribute("aria-controls", content.id);
  button.setAttribute("aria-expanded", "false");
- button.addEventListener("click", () => {
- const expanded = block.hasAttribute("data-expanded");
+ const onClick = (): void => {
+ const expanded = button.getAttribute("aria-expanded") === "true";
  if (expanded) {
- block.removeAttribute("data-expanded");
  content.style.maxHeight = `${collapsedHeight}px`;
  button.textContent = "Show more";
  button.setAttribute("aria-expanded", "false");
  } else {
- block.setAttribute("data-expanded", "");
  content.style.maxHeight = "";
  button.textContent = "Show less";
  button.setAttribute("aria-expanded", "true");
  }
- });
+ };
+ button.addEventListener("click", onClick);
  block.appendChild(button);
+ listeners.push(() => button.removeEventListener("click", onClick));
  }
 
  const copy = block.querySelector(".code-block-copy");
@@ -97,7 +90,6 @@ function init(root: ParentNode = document): void {
  if (icon) copy.replaceChildren(icon);
  const defaultLabel = copy.getAttribute("aria-label") || "Copy code";
  copy.setAttribute("aria-label", defaultLabel);
- let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
  const feedback = (message: string): void => {
  clearTimeout(feedbackTimer);
  copy.setAttribute("aria-label", message);
@@ -106,7 +98,7 @@ function init(root: ParentNode = document): void {
  }, COPY_FEEDBACK_MS);
  };
 
- copy.addEventListener("click", async () => {
+ const onCopyClick = async (): Promise<void> => {
  if (!code) return;
  try {
  await navigator.clipboard.writeText(code.textContent ?? "");
@@ -117,9 +109,51 @@ function init(root: ParentNode = document): void {
  feedback("Copy failed");
  console.warn("CodeBlock: clipboard write failed", error);
  }
- });
+ };
+ copy.addEventListener("click", onCopyClick);
+ listeners.push(() => copy.removeEventListener("click", onCopyClick));
  }
- });
+
+ return {
+ destroy(): void {
+ clearTimeout(feedbackTimer);
+ feedbackTimer = undefined;
+ for (const remove of listeners) remove();
+ listeners.length = 0;
+ },
+ };
 }
 
-export const CodeBlock = { init };
+const component = createComponent<HTMLElement, CodeBlockController>(".code-block", mount);
+
+export type CodeBlockApi = ComponentApi<HTMLElement, CodeBlockController>;
+
+function init(root: ParentNode = document): CodeBlockController[] {
+ const prism = getPeer<PrismLike>("Prism");
+ if (!prism) {
+ if (!loadListenerRegistered) {
+ loadListenerRegistered = true;
+ const listener = (): void => {
+ loadListenerRegistered = false;
+ loadListener = null;
+ if (getPeer<PrismLike>("Prism")) init(root);
+ };
+ loadListener = listener;
+ window.addEventListener("load", listener, { once: true });
+ }
+ return [];
+ }
+ prism.manual = true;
+ return component.init(root);
+}
+
+function destroy(root: ParentNode = document): void {
+ if (loadListener) {
+ window.removeEventListener("load", loadListener);
+ loadListener = null;
+ loadListenerRegistered = false;
+ }
+ component.destroy(root);
+}
+
+export const CodeBlock: CodeBlockApi = { init, of: component.of, destroy };

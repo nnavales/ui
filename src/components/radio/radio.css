@@ -43,16 +43,14 @@
     cursor: not-allowed;
 }
 
-.radio:not(:disabled):not([data-invalid]):not([aria-invalid="true"]):hover {
+.radio:not(:disabled):not([aria-invalid="true"]):hover {
     background: var(--hover);
 }
 
-.radio[data-invalid],
 .radio[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--surface));
 }
 
-.radio[data-invalid]::after,
 .radio[aria-invalid="true"]::after {
     background: var(--destructive);
 }
@@ -60,6 +58,6 @@
     background: var(--bg);
 }
 
-.radio-secondary[data-invalid] {
+.radio-secondary[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--bg));
 }

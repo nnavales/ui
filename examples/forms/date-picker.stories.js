@@ -5,12 +5,11 @@ const datePicker = ({ mode = "single", presets = false, secondary = false, local
  root.style.maxWidth = "calc(var(--u) * 80)";
 
  const attributes = [
- 'data-date-picker=""',
  `data-mode="${mode}"`,
- `data-locale="${locale}"`,
- 'data-label="Choose a date"',
- mode === "single" ? 'data-value="2026-11-15"' : 'data-start="2026-11-10" data-end="2026-11-16"',
- presets ? "data-presets" : "",
+ `lang="${locale}"`,
+ 'aria-label="Choose a date"',
+ mode === "single" ? 'data-value="2026-11-15"' : 'data-value="2026-11-10/2026-11-16"',
+ 
  ]
  .filter(Boolean)
  .join(" ");
@@ -18,13 +17,13 @@ const datePicker = ({ mode = "single", presets = false, secondary = false, local
  root.innerHTML = `
  <p class="field-title">${mode === "range" ? "Date range" : "Date"}</p>
  <div class="date-picker popover${secondary ?" date-picker-secondary" : ""}" ${attributes}>
- <button class="btn date-picker-trigger" type="button" data-picker-trigger aria-expanded="false">
- <span class="date-picker-value" data-picker-value></span>
+ <button class="btn date-picker-trigger" type="button" aria-expanded="false">
+ <span class="date-picker-value"></span>
  </button>
- <div class="popover-content date-picker-content" data-picker-content>
+ <div class="popover-content date-picker-content">
  <div class="date-picker-layout">
- ${presets ? '<div class="date-picker-presets" data-picker-presets></div>' : ""}
- <div class="date-picker-main"><div class="calendar-basic" data-picker-calendar></div></div>
+ ${presets ? '<div class="date-picker-presets"></div>' : ""}
+ <div class="date-picker-main"><div class="calendar-basic date-picker-calendar"></div></div>
  </div>
  </div>
  </div>`;
@@ -32,7 +31,7 @@ const datePicker = ({ mode = "single", presets = false, secondary = false, local
 };
 
 const openOnPlay = ({ canvasElement }) => {
- const host = canvasElement.querySelector("[data-date-picker]");
+ const host = canvasElement.querySelector("[]");
  if (host) DatePicker.open(host);
 };
 
@@ -86,9 +85,9 @@ export const Gallery = {
  ["Secondary", { secondary: true }],
  ];
  root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)
+ .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
  .join("");
- root.querySelectorAll("[data-specimen]").forEach((host, index) => {
+ root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(datePicker(variants[index][1]));
  });
  Icons.hydrate(root);

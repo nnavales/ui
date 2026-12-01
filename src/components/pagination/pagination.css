@@ -51,14 +51,14 @@
     background: var(--hover);
 }
 
-.pagination-link[data-active] {
+.pagination-link[aria-current="page"] {
     color: var(--foreground);
     background: var(--surface);
 }
 
-.pagination-link[data-disabled],
-.pagination-previous[data-disabled],
-.pagination-next[data-disabled] {
+.pagination-link:is(:disabled, [aria-disabled="true"]),
+.pagination-previous:is(:disabled, [aria-disabled="true"]),
+.pagination-next:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.5;
     pointer-events: none;
     cursor: not-allowed;

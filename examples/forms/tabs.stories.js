@@ -10,7 +10,7 @@ const tabs = ({ variant = "", active = 0, disabled = -1 } = {}) => {
  .map(
  (label, index) => `
  <button class="tabs-trigger" type="button" data-value="tab-${index}"${
- index === active ? " data-active" : ""
+ index === active ? ' aria-selected="true"' : ""
  }${index === disabled ? " disabled" : ""}>${label}</button>`
  )
  .join("")}
@@ -19,7 +19,7 @@ const tabs = ({ variant = "", active = 0, disabled = -1 } = {}) => {
  .map(
  (label, index) => `
  <div class="tabs-content" data-value="tab-${index}"${
- index === active ? " data-active" : ""
+ index === active ? "" : " hidden"
  }><p>${label} panel content.</p></div>`
  )
  .join("")}`;
@@ -78,9 +78,9 @@ export const Gallery = {
  ["Third tab active", { active: 2 }],
  ];
  root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)
+ .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
  .join("");
- root.querySelectorAll("[data-specimen]").forEach((host, index) => {
+ root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(tabs(variants[index][1]));
  });
  Tabs.init(root);

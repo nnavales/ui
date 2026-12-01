@@ -34,7 +34,7 @@ export default { title: "Foundations/MyComponent" };
 export const Default = { render: () => view(`<div class="my-component">…</div>`) };
 
 export const States = {
-  render: () => view(`… data-disabled aria-disabled="true" …`),
+  render: () => view(`… disabled …`),
 };
 ```
 

@@ -95,7 +95,7 @@
     min-width: min(calc(var(--u) * 110), calc(100vw - var(--spacing-8)));
 }
 
-.navigation-menu-item[data-active] > .navigation-menu-link {
+.navigation-menu-item > .navigation-menu-link[aria-current="page"] {
     color: var(--foreground);
     background: var(--surface);
 }

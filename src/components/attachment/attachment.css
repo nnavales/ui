@@ -99,25 +99,25 @@
     scroll-snap-align: start;
 }
 
-.attachment:has(.attachment-trigger):not([data-state="error"]):hover {
+.attachment:has(.attachment-trigger):not(.attachment-error):hover {
     background: var(--hover);
 }
 
-.attachment[data-state="error"] {
+.attachment-error {
     background: color-mix(in srgb, var(--destructive) 10%, transparent);
 }
 
-.attachment[data-state="error"] .attachment-description,
-.attachment[data-state="error"] .attachment-media {
+.attachment-error .attachment-description,
+.attachment-error .attachment-media {
     color: var(--destructive);
 }
 
-.attachment[data-state="done"] .attachment-media {
+.attachment-done .attachment-media {
     color: var(--success);
 }
 
 /* Ambient loop: longer than the --duration-* scale, so kept as a literal. */
-.attachment[data-state="uploading"] .attachment-title {
+.attachment-uploading .attachment-title {
     animation: attachment-shimmer 1.5s ease-in-out infinite;
 }
 

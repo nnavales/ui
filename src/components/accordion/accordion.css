@@ -71,10 +71,10 @@
     opacity: 1;
 }
 
-.accordion-item[data-disabled] {
+.accordion-item:is([aria-disabled="true"], :has(> .accordion-trigger:disabled)) {
     opacity: 0.5;
 }
 
-.accordion-item[data-disabled] .accordion-trigger {
+.accordion-item:is([aria-disabled="true"], :has(> .accordion-trigger:disabled)) .accordion-trigger {
     cursor: not-allowed;
 }

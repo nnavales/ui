@@ -15,18 +15,19 @@
     border-radius: var(--radius);
 }
 
-/* Accent variants map to the semantic accents only; cyan/blue were aliases of
-   the default --accent and are intentionally gone. */
-.metric-card[data-accent="green"][data-accent-bar] { border-inline-start-color: var(--success); }
-.metric-card[data-accent="red"][data-accent-bar] { border-inline-start-color: var(--destructive); }
-.metric-card[data-accent="yellow"][data-accent-bar] { border-inline-start-color: var(--warning); }
+.metric-card-accent { border-inline-start-color: var(--metric-card-accent, var(--foreground)); }
+.metric-card-accent-green { border-inline-start-color: var(--success); }
+.metric-card-accent-red { border-inline-start-color: var(--destructive); }
+.metric-card-accent-yellow { border-inline-start-color: var(--warning); }
 
-.metric-card[data-clickable] { cursor: pointer; }
+.metric-card:is([data-action], a, button),
+.metric-card:has([data-action], a, button) { cursor: pointer; }
 
 /* --hover is the only interaction background. */
-.metric-card[data-clickable]:hover { background: var(--hover); }
+.metric-card:is([data-action], a, button):hover,
+.metric-card:has([data-action], a, button):hover { background: var(--hover); }
 
-.metric-card[data-accent-bar] {
+.metric-card-accent-bar {
     border-inline-start: calc(var(--u) * 0.75) solid var(--foreground);
 }
 
@@ -88,7 +89,8 @@
     user-select: text;
 }
 
-.metric-card-value[data-empty] { color: var(--muted-foreground); }
+.metric-card-value:empty,
+.metric-card-value[hidden] { color: var(--muted-foreground); }
 
 .metric-card-change {
 
@@ -100,10 +102,10 @@
     line-height: var(--leading-normal);
 }
 
-.metric-card-change[data-trend="up"] { --change-color: var(--success); }
-.metric-card-change[data-trend="down"] { --change-color: var(--destructive); }
-.metric-card[data-inverse] .metric-card-change[data-trend="up"] { --change-color: var(--destructive); }
-.metric-card[data-inverse] .metric-card-change[data-trend="down"] { --change-color: var(--success); }
+.metric-card-trend-up { --change-color: var(--success); }
+.metric-card-trend-down { --change-color: var(--destructive); }
+.metric-card-inverse .metric-card-trend-up { --change-color: var(--destructive); }
+.metric-card-inverse .metric-card-trend-down { --change-color: var(--success); }
 
 .metric-card-change > :first-child {
     font-weight: var(--font-medium);

@@ -26,24 +26,23 @@ const metric = ({
  footer = "Updated 2 minutes ago",
  actions = false,
 } = {}) => {
- const attrs = [
- accent && `data-accent="${accent}"`,
- clickable && "data-clickable",
- inverse && "data-inverse",
- accentBar && "data-accent-bar",
- ]
- .filter(Boolean)
- .join(" ");
- return `<div class="metric-card"${attrs ? " " + attrs : ""}>` +
+ const classes = [
+ "metric-card",
+ accent && `metric-card-accent metric-card-accent-${accent}`,
+ clickable && "metric-card-clickable",
+ inverse && "metric-card-inverse",
+ accentBar && "metric-card-accent-bar",
+ ].filter(Boolean).join(" ");
+ return `<div class="${classes}">` +
  `<div class="metric-card-header"><span class="metric-card-icon">${icon("checkCircle")}</span>` +
  `<span class="metric-card-title">${title}</span>` +
  (actions ? `<span class="metric-card-actions"><button class="btn btn-icon" data-action="info" aria-label="Info">${icon("infoCircle")}</button></span>` : "") +
  `</div>` +
- `<div class="metric-card-value"${empty ? " data-empty" : ""}>${empty ? "—" : value}</div>` +
+ `<div class="metric-card-value"${empty ? "" : ""}>${empty ? "—" : value}</div>` +
  (error
  ? `<p class="metric-card-error">Could not load data</p>`
  : trend
- ? `<div class="metric-card-change" data-trend="${trend}"><span>${change}</span><span>${context}</span></div>`
+ ? `<div class="metric-card-change metric-card-trend-${trend}"><span>${change}</span><span>${context}</span></div>`
  : "") +
  (footer ? `<div class="metric-card-footer">${footer}</div>` : "") +
  `</div>`;

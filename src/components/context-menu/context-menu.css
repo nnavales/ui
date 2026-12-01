@@ -80,9 +80,10 @@
     background: var(--hover);
 }
 
-.context-menu-item[data-disabled],
-.context-menu-checkbox-item[data-disabled],
-.context-menu-radio-item[data-disabled] {
+.context-menu-item:is(:disabled, [aria-disabled="true"]),
+.context-menu-sub-trigger:is(:disabled, [aria-disabled="true"]),
+.context-menu-checkbox-item:is(:disabled, [aria-disabled="true"]),
+.context-menu-radio-item:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
@@ -118,8 +119,8 @@
     opacity: 0;
 }
 
-.context-menu-checkbox-item[data-checked] .context-menu-indicator svg,
-.context-menu-radio-item[data-checked] .context-menu-indicator svg {
+.context-menu-checkbox-item[aria-checked="true"] .context-menu-indicator svg,
+.context-menu-radio-item[aria-checked="true"] .context-menu-indicator svg {
     opacity: 1;
 }
 

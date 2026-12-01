@@ -108,10 +108,10 @@ export const Gallery = {
  const root = document.createElement("div");
  root.className = "field-group";
  root.innerHTML = `
- <div><p class="field-title">Popover</p><div data-specimen></div></div>
- <div><p class="field-title">Tooltip</p><div data-specimen></div></div>
- <div><p class="field-title">Hover card</p><div data-specimen></div></div>`;
- const hosts = root.querySelectorAll("[data-specimen]");
+ <div><p class="field-title">Popover</p><div class="specimen"></div></div>
+ <div><p class="field-title">Tooltip</p><div class="specimen"></div></div>
+ <div><p class="field-title">Hover card</p><div class="specimen"></div></div>`;
+ const hosts = root.querySelectorAll(".specimen");
  hosts[0].append(floating({}));
  hosts[1].append(floating({ kind: "tooltip" }));
  hosts[2].append(floating({ kind: "hover-card" }));

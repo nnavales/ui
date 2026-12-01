@@ -74,7 +74,7 @@
     block-size: calc(var(--u) * 3.5);
 }
 
-.combobox-item[data-selected] .combobox-check {
+.combobox-item[aria-selected="true"] .combobox-check {
     display: flex;
 }
 
@@ -276,25 +276,23 @@
     color: var(--muted-foreground);
 }
 
-.combobox[data-invalid] .input,
-.combobox .input[data-invalid],
+.combobox:has([aria-invalid="true"]) .input,
 .combobox .input[aria-invalid="true"] {
     color: var(--destructive);
     background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
 }
 
-.combobox[data-invalid] .combobox-chips {
+.combobox:has([aria-invalid="true"]) .combobox-chips {
     background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
 }
 
-.combobox[data-invalid] .input::placeholder,
-.combobox .input[data-invalid]::placeholder,
+.combobox:has([aria-invalid="true"]) .input::placeholder,
 .combobox .input[aria-invalid="true"]::placeholder,
-.combobox[data-invalid] .combobox-chips-input::placeholder {
+.combobox:has([aria-invalid="true"]) .combobox-chips-input::placeholder {
     color: var(--destructive);
 }
 
-.combobox[data-disabled] {
+.combobox:is([aria-disabled="true"], :has(:disabled)) {
     opacity: 0.5;
     pointer-events: none;
 }
@@ -313,11 +311,10 @@
     background: var(--border);
 }
 
-.combobox:has(.input-secondary)[data-invalid] .input,
-.combobox:has(.input-secondary) .input[data-invalid] {
+.combobox:has(.input-secondary):has([aria-invalid="true"]) .input {
     background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
 }
 
-.combobox[data-invalid] .combobox-chips-secondary {
+.combobox:has([aria-invalid="true"]) .combobox-chips-secondary {
     background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
 }

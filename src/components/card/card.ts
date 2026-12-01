@@ -1,4 +1,5 @@
-import { initOnce } from "../../internal/dom.js";
+import { createComponent, type ComponentApi, type ComponentController } from "../../internal/component.js";
+
 type TrustedContent = {
  trustedHtml?: string;
  text?: unknown;
@@ -6,7 +7,7 @@ type TrustedContent = {
 
 type ContentValue = string | TrustedContent | null | undefined;
 
-type CardOptions = {
+export type CardOptions = {
  className?: string;
  title?: string;
  description?: string;
@@ -15,16 +16,7 @@ type CardOptions = {
  footer?: ContentValue;
 };
 
-type CardElement = HTMLElement & {
- dataset: DOMStringMap & { cardReady?: string };
-};
-
-type CardAPI = {
- create(options?: CardOptions): HTMLElement | null;
- render(el: HTMLElement | null, options?: CardOptions): HTMLElement | null;
- init(root?: ParentNode): number;
-};
-
+export type CardController = ComponentController;
 
 const escapeHtml = (value: unknown): string =>
  String(value).replace(/[&<>"']/g, (char: string): string => {
@@ -42,7 +34,7 @@ function content(value: ContentValue): string {
  return escapeHtml(value.text ?? value);
 }
 
-function render(el: HTMLElement | null, options: CardOptions = {}): HTMLElement | null {
+export function render(el: HTMLElement | null, options: CardOptions = {}): HTMLElement | null {
  if (!el) return null;
  el.className = "card";
  if (options.className) {
@@ -64,24 +56,36 @@ function render(el: HTMLElement | null, options: CardOptions = {}): HTMLElement 
  return el;
 }
 
-function create(options: CardOptions = {}): HTMLElement | null {
- return render(document.createElement("div"), options);
-}
-
-function init(root: ParentNode = document): number {
- const nodes = initOnce<CardElement>(root, "[data-card]", "cardReady", (el) => {
- const options: CardOptions = {};
- (["title", "description"] as const).forEach((key) => {
- const value = el.dataset[key];
- if (value) options[key] = value;
- });
- const contentEl = el.querySelector("[data-card-content]");
- if (contentEl) options.content = { trustedHtml: contentEl.innerHTML };
- const footerEl = el.querySelector("[data-card-footer]");
- if (footerEl) options.footer = { trustedHtml: footerEl.innerHTML };
+export function create(options: CardOptions = {}): HTMLElement {
+ const el = document.createElement("div");
  render(el, options);
- });
- return nodes.length;
+ return el;
 }
 
-export const Card = { create, render, init };
+function mountCardElement(): CardController {
+ return { destroy(): void {} };
+}
+
+const component = createComponent<HTMLElement, CardController>(".card", mountCardElement);
+
+export function mount(container: HTMLElement | null, options: CardOptions = {}): CardController | null {
+ if (!container) return null;
+ const el = create(options);
+ container.appendChild(el);
+ return component.init(el)[0] ?? null;
+}
+
+export type CardApi = ComponentApi<HTMLElement, CardController> & {
+ create(options?: CardOptions): HTMLElement;
+ render(el: HTMLElement | null, options?: CardOptions): HTMLElement | null;
+ mount(container: HTMLElement | null, options?: CardOptions): CardController | null;
+};
+
+export const Card: CardApi = {
+ create,
+ render,
+ mount,
+ init: component.init,
+ of: component.of,
+ destroy: component.destroy,
+};

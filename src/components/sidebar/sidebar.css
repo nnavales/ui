@@ -85,7 +85,7 @@
     background: var(--surface);
 }
 
-.sidebar-link[data-active] {
+.sidebar-link[aria-current="page"] {
     font-weight: var(--font-semibold);
     color: var(--foreground);
     background: var(--surface);

@@ -36,7 +36,7 @@
         background-color var(--duration-fast) var(--ease-out);
 }
 
-.switch:not(:checked):not(:disabled):not([data-invalid]):not([aria-invalid="true"]):hover {
+.switch:not(:checked):not(:disabled):not([aria-invalid="true"]):hover {
     background: var(--hover);
 }
 
@@ -54,7 +54,6 @@
     cursor: not-allowed;
 }
 
-.switch[data-invalid],
 .switch[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--surface));
 }
@@ -62,6 +61,6 @@
     background: var(--bg);
 }
 
-.switch-secondary[data-invalid] {
+.switch-secondary[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, var(--bg));
 }

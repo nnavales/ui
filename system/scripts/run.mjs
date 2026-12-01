@@ -21,6 +21,7 @@ const viteBuild = () => run(process.execPath, [
 ]);
 
 const validate = () => node("system/scripts/validate-tokens.mjs");
+const checkLocale = () => node("system/scripts/check-locale.mjs");
 const typecheck = () => tsc();
 const vendor = () => node("system/scripts/build-vendor.mjs");
 const publishable = () => {
@@ -36,11 +37,13 @@ const web = () => {
 
 if (command === "check") {
   validate();
+  checkLocale();
   typecheck();
 } else if (command === "dist") {
   publishable();
 } else if (command === "build") {
   validate();
+  checkLocale();
   typecheck();
   publishable();
   web();

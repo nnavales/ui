@@ -6,7 +6,7 @@ export default {
 function createBlock({ filename, language, lines, collapsedHeight, lineNumbers = false, highlight = "" }) {
  const block = document.createElement("div");
  block.className = "code-block" + (lineNumbers ? " line-numbers" : "");
- if (collapsedHeight) block.dataset.collapsedHeight = String(collapsedHeight);
+ if (collapsedHeight) block.style.setProperty("--code-block-collapsed-height", `${collapsedHeight}px`);
 
  const header = document.createElement("div");
  header.className = "code-block-header";

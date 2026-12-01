@@ -1,6 +1,6 @@
 import { view } from "../view.js";
 import { Icons } from "ui-library";
-// Foundations/Attachment — CSS-only list item; states are data-state values.
+// Foundations/Attachment — CSS-only list item; states are classes.
 
 
 const icon = (name) => Icons.create(name).outerHTML;
@@ -10,9 +10,9 @@ const cell = (label, markup) =>
  `<span class="caption">${label}</span>${markup}</div>`;
 
 const attachment = ({ state = "", secondary = false, vertical = false, title = "report.pdf", description = "PDF · 1.2 MB · Uploaded" }) => {
- const cls = ["attachment", secondary && "attachment-secondary", vertical && "attachment-vertical"].filter(Boolean).join(" ");
+ const cls = ["attachment", state && `attachment-${state}`, secondary && "attachment-secondary", vertical && "attachment-vertical"].filter(Boolean).join(" ");
  const glyph = state === "error" ? "xCircle" : state === "done" ? "checkCircle" : "infoCircle";
- return `<div class="${cls}"${state ? ` data-state="${state}"` : ""}>` +
+ return `<div class="${cls}">` +
  `<span class="attachment-media">${icon(glyph)}</span>` +
  `<div class="attachment-content"><span class="attachment-title">${title}</span><span class="attachment-description">${description}</span></div>` +
  `<div class="attachment-actions"><button class="btn btn-icon" aria-label="Dismiss">${icon("x")}</button></div>` +

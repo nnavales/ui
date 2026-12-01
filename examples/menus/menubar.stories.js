@@ -71,7 +71,7 @@ export const CheckboxAndRadio = story(`
  <button class="menubar-trigger" type="button">View</button>
  <div class="menubar-content">
  <div class="menubar-label">Panels</div>
- <button class="menubar-checkbox-item" type="button" data-checked aria-checked="true" data-value="sidebar">
+ <button class="menubar-checkbox-item" type="button" aria-checked="true" data-value="sidebar">
  <span class="menubar-indicator">${checkIcon}</span>Sidebar
  </button>
  <button class="menubar-checkbox-item" type="button" aria-checked="false" data-value="statusbar">
@@ -80,7 +80,7 @@ export const CheckboxAndRadio = story(`
  <div class="menubar-separator" role="separator"></div>
  <div class="menubar-label">Layout</div>
  <div class="menubar-radio-group" role="group" aria-label="Layout">
- <button class="menubar-radio-item" type="button" data-checked aria-checked="true" data-value="comfortable">
+ <button class="menubar-radio-item" type="button" aria-checked="true" data-value="comfortable">
  <span class="menubar-indicator">${dotIcon}</span>Comfortable
  </button>
  <button class="menubar-radio-item" type="button" aria-checked="false" data-value="compact">
@@ -99,25 +99,25 @@ export const CheckboxAndRadio = story(`
 `);
 
 export const Disabled = story(`
- <p class="caption">Items with <code>data-disabled</code> are skipped by activation and keyboard navigation.</p>
+ <p class="caption">Items with <code>disabled</code> are skipped by activation and keyboard navigation.</p>
  <div class="menubar">
  <div class="menubar-menu">
  <button class="menubar-trigger" type="button">File</button>
  <div class="menubar-content">
  <button class="menubar-item" type="button" data-value="new">New</button>
- <button class="menubar-item" type="button" data-disabled data-value="import">Import…</button>
+ <button class="menubar-item" type="button" disabled data-value="import">Import…</button>
  <div class="menubar-separator" role="separator"></div>
- <button class="menubar-checkbox-item" type="button" data-checked aria-checked="true" data-value="autosave">
+ <button class="menubar-checkbox-item" type="button" aria-checked="true" data-value="autosave">
  <span class="menubar-indicator">${checkIcon}</span>Autosave
  </button>
- <button class="menubar-checkbox-item" type="button" data-disabled aria-checked="false" data-value="backup">
+ <button class="menubar-checkbox-item" type="button" disabled aria-checked="false" data-value="backup">
  <span class="menubar-indicator">${checkIcon}</span>Backup
  </button>
  <div class="menubar-radio-group" role="group" aria-label="Format">
- <button class="menubar-radio-item" type="button" data-checked aria-checked="true" data-value="json">
+ <button class="menubar-radio-item" type="button" aria-checked="true" data-value="json">
  <span class="menubar-indicator">${dotIcon}</span>JSON
  </button>
- <button class="menubar-radio-item" type="button" data-disabled aria-checked="false" data-value="yaml">
+ <button class="menubar-radio-item" type="button" disabled aria-checked="false" data-value="yaml">
  <span class="menubar-indicator">${dotIcon}</span>YAML
  </button>
  </div>
@@ -169,7 +169,7 @@ export const Submenu = story(`
  <button class="menubar-item" type="button" data-value="blank">Blank</button>
  <button class="menubar-item" type="button" data-value="report">Report</button>
  <div class="menubar-separator" role="separator"></div>
- <button class="menubar-item" type="button" data-disabled data-value="imported">Imported…</button>
+ <button class="menubar-item" type="button" disabled data-value="imported">Imported…</button>
  </div>
  </div>
  <button class="menubar-item" type="button" data-value="save">Save <span class="menubar-shortcut">⌘S</span></button>
@@ -196,10 +196,10 @@ export const Shortcuts = story(`
  <button class="menubar-item" type="button" data-value="undo">Undo <span class="menubar-shortcut">⌘Z</span></button>
  <button class="menubar-item" type="button" data-value="redo">Redo <span class="menubar-shortcut">⇧⌘Z</span></button>
  <div class="menubar-separator" role="separator"></div>
- <button class="menubar-checkbox-item" type="button" data-checked aria-checked="true" data-value="wrap">
+ <button class="menubar-checkbox-item" type="button" aria-checked="true" data-value="wrap">
  <span class="menubar-indicator">${checkIcon}</span>Wrap lines <span class="menubar-shortcut">⌘W</span>
  </button>
- <button class="menubar-radio-item" type="button" data-checked aria-checked="true" data-value="soft">
+ <button class="menubar-radio-item" type="button" aria-checked="true" data-value="soft">
  <span class="menubar-indicator">${dotIcon}</span>Soft wrap <span class="menubar-shortcut">⌥⌘W</span>
  </button>
  </div>
@@ -241,11 +241,11 @@ export const Gallery = story(`
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 60),1fr));gap:calc(var(--u) * 12) calc(var(--u) * 6);align-items:start;">
  ${specimen("Default", basicContent)}
  ${specimen("Checked", `
- <button class="menubar-checkbox-item" type="button" data-checked aria-checked="true">
+ <button class="menubar-checkbox-item" type="button" aria-checked="true">
  <span class="menubar-indicator">${checkIcon}</span>Enabled
  </button>
  <div class="menubar-radio-group" role="group" aria-label="Mode">
- <button class="menubar-radio-item" type="button" data-checked aria-checked="true">
+ <button class="menubar-radio-item" type="button" aria-checked="true">
  <span class="menubar-indicator">${dotIcon}</span>Auto
  </button>
  <button class="menubar-radio-item" type="button" aria-checked="false">
@@ -254,11 +254,11 @@ export const Gallery = story(`
  </div>
  `)}
  ${specimen("Disabled", `
- <button class="menubar-item" type="button" data-disabled>Unavailable</button>
- <button class="menubar-checkbox-item" type="button" data-disabled aria-checked="false">
+ <button class="menubar-item" type="button" disabled>Unavailable</button>
+ <button class="menubar-checkbox-item" type="button" disabled aria-checked="false">
  <span class="menubar-indicator">${checkIcon}</span>Disabled
  </button>
- <button class="menubar-radio-item" type="button" data-disabled aria-checked="false">
+ <button class="menubar-radio-item" type="button" disabled aria-checked="false">
  <span class="menubar-indicator">${dotIcon}</span>Disabled
  </button>
  `)}

@@ -1,11 +1,6 @@
-import { initOnce } from "../../internal/dom.js";
-type ResizableAPI = {
- init(root?: ParentNode): void;
-};
+import { createComponent, type ComponentController } from "../../internal/component.js";
 
-type ResizableGroup = HTMLElement & {
- dataset: DOMStringMap & { resizableReady?: string };
-};
+export type ResizableController = ComponentController;
 
 interface HandleMeta {
  handle: HTMLElement;
@@ -13,22 +8,24 @@ interface HandleMeta {
  afterIndex: number;
 }
 
+const MIN = 10;
 
-function init(root: ParentNode = document): void {
+function mount(group: HTMLElement): ResizableController {
+ const noop: ResizableController = { destroy(): void {} };
+
  // Nested groups are not supported: their panels live inside another
  // group's panel and the two resizers would fight for layout.
- initOnce<ResizableGroup>(root, ".resizable-group", "resizableReady", (group) => {
+ if (group.parentElement?.closest(".resizable-group")) return noop;
 
  const vertical = group.classList.contains("resizable-vertical");
- const children = Array.from(group.children) as HTMLElement[];
+ const children = Array.from(group.children).filter((el): el is HTMLElement => el instanceof HTMLElement);
  const panels = children.filter((el) => el.classList.contains("resizable-panel"));
  const handles = children.filter((el) => el.classList.contains("resizable-handle"));
- if (!panels.length || !handles.length) return;
+ if (!panels.length || !handles.length) return noop;
 
- const MIN = 10;
- const sizes = panels.map((panel) => Number(panel.dataset.size) || 100 / panels.length);
-
+ const sizes = panels.map((panel) => Number(panel.dataset.defaultSize) || 100 / panels.length);
  const meta: HandleMeta[] = [];
+ const listeners: Array<() => void> = [];
 
  const resize = (beforeIndex: number, afterIndex: number, before: number): void => {
  const combined = sizes[beforeIndex] + sizes[afterIndex];
@@ -98,25 +95,25 @@ function init(root: ParentNode = document): void {
  let startBefore = 0;
  let dragging = false;
 
- handle.addEventListener("pointerdown", (event) => {
+ const onPointerDown = (event: PointerEvent): void => {
  start = vertical ? event.clientY : event.clientX;
  startBefore = sizes[beforeIndex];
  dragging = true;
  handle.setAttribute("data-dragging", "");
  handle.setPointerCapture(event.pointerId);
  event.preventDefault();
- });
+ };
 
- handle.addEventListener("pointermove", (event) => {
+ const onPointerMove = (event: PointerEvent): void => {
  if (!dragging) return;
  const rect = group.getBoundingClientRect();
  const total = vertical ? rect.height : rect.width;
  const current = vertical ? event.clientY : event.clientX;
  const delta = ((current - start) / total) * 100;
  resize(beforeIndex, afterIndex, startBefore + delta);
- });
+ };
 
- handle.addEventListener("keydown", (event) => {
+ const onKeyDown = (event: KeyboardEvent): void => {
  const step = event.shiftKey ? 10 : 2;
  const decrease = event.key === "ArrowLeft" || event.key === "ArrowUp";
  const increase = event.key === "ArrowRight" || event.key === "ArrowDown";
@@ -124,22 +121,38 @@ function init(root: ParentNode = document): void {
  event.preventDefault();
  resize(beforeIndex, afterIndex,
  sizes[beforeIndex] + (increase ? step : -step));
- });
+ };
 
  const stop = (event: PointerEvent): void => {
  dragging = false;
  handle.removeAttribute("data-dragging");
- if (event?.pointerId != null && handle.hasPointerCapture?.(event.pointerId)) {
+ if (event.pointerId != null && handle.hasPointerCapture?.(event.pointerId)) {
  handle.releasePointerCapture(event.pointerId);
  }
  };
+
+ handle.addEventListener("pointerdown", onPointerDown);
+ handle.addEventListener("pointermove", onPointerMove);
+ handle.addEventListener("keydown", onKeyDown);
  handle.addEventListener("pointerup", stop);
  handle.addEventListener("pointercancel", stop);
+ listeners.push(
+ () => handle.removeEventListener("pointerdown", onPointerDown),
+ () => handle.removeEventListener("pointermove", onPointerMove),
+ () => handle.removeEventListener("keydown", onKeyDown),
+ () => handle.removeEventListener("pointerup", stop),
+ () => handle.removeEventListener("pointercancel", stop),
+ );
  });
 
  apply();
- }, (group) => !group.parentElement?.closest(".resizable-group"));
+
+ return {
+ destroy(): void {
+ for (const remove of listeners) remove();
+ listeners.length = 0;
+ },
+ };
 }
 
-export const Resizable: ResizableAPI = { init };
-
+export const Resizable = createComponent<HTMLElement, ResizableController>(".resizable-group", mount);

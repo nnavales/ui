@@ -1,95 +1,139 @@
-import { emit, initOnce } from "../../internal/dom.js";
-type TabsRoot = HTMLElement & {
- dataset: DOMStringMap & { tabsReady?: string; label?: string };
-};
+import { createComponent, type ComponentController } from "../../internal/component.js";
+import { emit } from "../../internal/dom.js";
 
-type TabTrigger = HTMLButtonElement & {
- dataset: DOMStringMap & { value?: string };
-};
+export type TabsController = ComponentController;
+export type TabsChangeDetail = { value: string };
 
+let uid = 0;
 
-let uid: number = 0;
+function mount(tabs: HTMLElement): TabsController {
+  const list = tabs.querySelector<HTMLElement>(".tabs-list");
+  const triggers = Array.from(tabs.querySelectorAll<HTMLButtonElement>(".tabs-trigger"));
+  const panels = Array.from(tabs.querySelectorAll<HTMLElement>(".tabs-content"));
+  const listeners: Array<() => void> = [];
+  const vertical = tabs.classList.contains("tabs-vertical");
 
-function init(root: ParentNode = document): void {
- initOnce<TabsRoot>(root, ".tabs", "tabsReady", (tabs) => {
+  const triggerValue = (trigger: HTMLButtonElement): string | undefined => {
+    const value = trigger.dataset.value;
+    return value === "" || value === undefined ? undefined : value;
+  };
 
- const list = tabs.querySelector<HTMLElement>(".tabs-list");
- const triggers: TabTrigger[] = Array.from(tabs.querySelectorAll<HTMLButtonElement>(".tabs-trigger"));
- const panels = Array.from(tabs.querySelectorAll<HTMLElement>(".tabs-content"));
+  const panelFor = (value: string): HTMLElement | undefined =>
+    panels.find((panel) => panel.dataset.value === value);
 
- const activate = (value: string | undefined, emitEvent: boolean = true): void => {
- triggers.forEach((trigger) => {
- const active = trigger.dataset.value === value;
- if (active) trigger.setAttribute("data-active", "");
- else trigger.removeAttribute("data-active");
- trigger.setAttribute("aria-selected", String(active));
- trigger.tabIndex = active ? 0 : -1;
- });
+  const triggerFor = (value: string): HTMLButtonElement | undefined =>
+    triggers.find((trigger) => triggerValue(trigger) === value);
 
- panels.forEach((panel) => {
- if (panel.dataset.value === value) {
- panel.setAttribute("data-active", "");
- panel.tabIndex = 0;
- } else {
- panel.removeAttribute("data-active");
- panel.tabIndex = -1;
- }
- });
+  const activate = (value: string | undefined, emitEvent = true): void => {
+    if (value === undefined) return;
+    const trigger = triggerFor(value);
+    const panel = panelFor(value);
+    if (!trigger || !panel || trigger.disabled) return;
 
- if (emitEvent) {
- emit(tabs, "tabschange", { value });
- }
- };
+    triggers.forEach((entry) => {
+      const active = entry === trigger;
+      entry.setAttribute("aria-selected", String(active));
+      entry.tabIndex = active ? 0 : -1;
+    });
 
- if (list) {
- list.setAttribute("role", "tablist");
- const label = list.getAttribute("aria-label") || list.dataset.label ||
- tabs.getAttribute("aria-label") || tabs.dataset.label || "Tabs";
- list.setAttribute("aria-label", label);
- }
- const uidPrefix = `tabs-${++uid}`;
- triggers.forEach((trigger, index) => {
- trigger.setAttribute("role", "tab");
- if (!trigger.id) trigger.id = `${uidPrefix}-tab-${index}`;
- const panel = panels.find((entry) => entry.dataset.value === trigger.dataset.value);
- if (panel) {
- if (!panel.id) panel.id = `${uidPrefix}-panel-${index}`;
- trigger.setAttribute("aria-controls", panel.id);
- }
- trigger.addEventListener("click", () => {
- if (!trigger.disabled) activate(trigger.dataset.value);
- });
- });
- panels.forEach((panel) => {
- panel.setAttribute("role", "tabpanel");
- const trigger = triggers.find((entry) => entry.dataset.value === panel.dataset.value);
- if (trigger) panel.setAttribute("aria-labelledby", trigger.id);
- });
+    panels.forEach((entry) => {
+      const active = entry === panel;
+      entry.hidden = !active;
+      entry.tabIndex = active ? 0 : -1;
+    });
 
- list?.addEventListener("keydown", (event: KeyboardEvent) => {
- const isArrow = ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key);
- if (!isArrow && event.key !== "Home" && event.key !== "End") return;
+    if (emitEvent) emit(tabs, "tabschange", { value } satisfies TabsChangeDetail);
+  };
 
- event.preventDefault();
- const available = triggers.filter((trigger) => !trigger.disabled);
- if (!available.length) return;
+  if (list) {
+    list.setAttribute("role", "tablist");
+    const label = list.getAttribute("aria-label") || tabs.getAttribute("aria-label") || "Tabs";
+    list.setAttribute("aria-label", label);
+    if (vertical) list.setAttribute("aria-orientation", "vertical");
+    else list.removeAttribute("aria-orientation");
+  }
 
- const current = available.findIndex((trigger) => trigger.hasAttribute("data-active"));
- let next: number;
- if (event.key === "Home") next = 0;
- else if (event.key === "End") next = available.length - 1;
- else {
- const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
- next = (current + step + available.length) % available.length;
- }
+  const uidPrefix = `tabs-${++uid}`;
+  triggers.forEach((trigger, index) => {
+    trigger.setAttribute("role", "tab");
+    if (!trigger.id) trigger.id = `${uidPrefix}-tab-${index}`;
+    const value = triggerValue(trigger);
+    const panel = value ? panelFor(value) : undefined;
+    if (panel) {
+      if (!panel.id) panel.id = `${uidPrefix}-panel-${index}`;
+      trigger.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", trigger.id);
+    }
 
- activate(available[next].dataset.value);
- available[next].focus();
- });
+    const onClick = (): void => {
+      const next = triggerValue(trigger);
+      if (!next || trigger.disabled) return;
+      if (!panelFor(next)) return;
+      activate(next);
+    };
+    trigger.addEventListener("click", onClick);
+    listeners.push(() => trigger.removeEventListener("click", onClick));
+  });
 
- const initial = triggers.find((trigger) => trigger.hasAttribute("data-active"));
- activate(initial ? initial.dataset.value : (triggers[0] && triggers[0].dataset.value), false);
- });
+  panels.forEach((panel) => {
+    panel.setAttribute("role", "tabpanel");
+    const value = panel.dataset.value;
+    if (!value) {
+      panel.hidden = true;
+      panel.tabIndex = -1;
+      return;
+    }
+    const trigger = triggerFor(value);
+    if (trigger) panel.setAttribute("aria-labelledby", trigger.id);
+    else {
+      panel.hidden = true;
+      panel.tabIndex = -1;
+    }
+  });
+
+  const onKeyDown = (event: KeyboardEvent): void => {
+    const prevKey = vertical ? "ArrowUp" : "ArrowLeft";
+    const nextKey = vertical ? "ArrowDown" : "ArrowRight";
+    const isArrow = event.key === prevKey || event.key === nextKey;
+    if (!isArrow && event.key !== "Home" && event.key !== "End") return;
+
+    event.preventDefault();
+    const available = triggers.filter((trigger) => !trigger.disabled && !!triggerValue(trigger) && !!panelFor(triggerValue(trigger)!));
+    if (!available.length) return;
+
+    const current = available.findIndex((trigger) => trigger.getAttribute("aria-selected") === "true");
+    let next: number;
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = available.length - 1;
+    else {
+      const step = event.key === nextKey ? 1 : -1;
+      next = (current + step + available.length) % available.length;
+    }
+
+    const value = triggerValue(available[next]);
+    if (!value) return;
+    activate(value);
+    available[next].focus();
+  };
+
+  if (list) {
+    list.addEventListener("keydown", onKeyDown);
+    listeners.push(() => list.removeEventListener("keydown", onKeyDown));
+  }
+
+  const initial = triggers.find((trigger) => trigger.getAttribute("aria-selected") === "true");
+  const initialValue = initial ? triggerValue(initial) : undefined;
+  const fallback = triggers.find((trigger) => !trigger.disabled && !!triggerValue(trigger) && !!panelFor(triggerValue(trigger)!));
+  const fallbackValue = fallback ? triggerValue(fallback) : undefined;
+  activate(initialValue ?? fallbackValue, false);
+
+  return {
+    destroy(): void {
+      for (const remove of listeners) remove();
+      listeners.length = 0;
+    },
+  };
 }
 
-export const Tabs = { init };
+export const Tabs = createComponent<HTMLElement, TabsController>(".tabs", mount);

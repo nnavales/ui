@@ -1,5 +1,6 @@
 .code-block {
 
+    --code-block-collapsed-height: 0px;
     width: 100%;
     overflow: hidden;
     font-family: var(--font-mono);
@@ -173,7 +174,7 @@
 }
 
 .code-block .line-highlight::before,
-.code-block .line-highlight[data-end]::after {
+.code-block .line-highlight[data-line-end]::after {
     display: none;
 }
 

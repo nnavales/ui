@@ -1,6 +1,8 @@
 .carousel {
     --width: 100%;
     --height: none;
+    --carousel-per-view: 1;
+    --carousel-spacing: 0px;
     position: relative;
     width: 100%;
 }
@@ -14,7 +16,7 @@
     max-block-size: var(--height);
     display: flex;
     align-items: stretch;
-    gap: 0px;
+    gap: var(--carousel-spacing);
     will-change: transform;
     transition: transform var(--duration-normal) var(--ease-out);
     touch-action: pan-y pinch-zoom;
@@ -26,7 +28,7 @@
 
 .carousel-item {
     box-sizing: border-box;
-    flex: 0 0 var(--width);
+    flex: 0 0 var(--carousel-basis, var(--width));
     min-width: 0;
 }
 
@@ -79,7 +81,7 @@
     background: var(--muted-foreground);
 }
 
-.carousel-dot[data-active] {
+.carousel-dot[aria-current="true"] {
     width: calc(var(--u) * 4);
     background: var(--foreground);
 }

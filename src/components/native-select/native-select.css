@@ -42,13 +42,11 @@
     cursor: not-allowed;
 }
 
-.native-select[data-invalid],
 .native-select[aria-invalid="true"] {
     color: var(--destructive);
     background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
 }
 
-.native-select-wrapper:has([data-invalid]) .native-select-icon,
 .native-select-wrapper:has([aria-invalid="true"]) .native-select-icon {
     color: var(--destructive);
 }
@@ -56,6 +54,6 @@
     background: var(--bg);
 }
 
-.native-select-secondary[data-invalid] {
+.native-select-secondary[aria-invalid="true"] {
     background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
 }

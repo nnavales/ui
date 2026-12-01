@@ -6,7 +6,7 @@ const command = ({ grouped = false, disabled = false, empty = false } = {}) => {
 
  const item = (value, label, shortcut, isDisabled = false) => `
  <div class="command-item" data-value="${value}"${
- isDisabled ? " data-disabled" : ""
+ isDisabled ? ' aria-disabled="true"' : ""
  }>
  <span class="command-item-icon" data-icon="copy"></span>
  <span>${label}</span>
@@ -80,9 +80,9 @@ export const Gallery = {
  ["Empty", { empty: true }],
  ];
  root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)
+ .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
  .join("");
- root.querySelectorAll("[data-specimen]").forEach((host, index) => {
+ root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(command(variants[index][1]));
  });
  Icons.hydrate(root);

@@ -49,9 +49,9 @@ export const Gallery = {
  root.className = "field-group";
  root.style.maxWidth = "calc(var(--u) * 160)";
  root.innerHTML = `
- <div><p class="field-title">Collapsed</p><div data-specimen></div></div>
- <div><p class="field-title">Expanded</p><div data-specimen></div></div>`;
- const hosts = root.querySelectorAll("[data-specimen]");
+ <div><p class="field-title">Collapsed</p><div class="specimen"></div></div>
+ <div><p class="field-title">Expanded</p><div class="specimen"></div></div>`;
+ const hosts = root.querySelectorAll(".specimen");
  hosts[0].append(frame(collapsible()));
  hosts[1].append(frame(collapsible({ open: true })));
  Icons.hydrate(root);

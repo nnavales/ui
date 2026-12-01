@@ -27,7 +27,7 @@ export const Gallery = {
  { label: "Default",  },
  { label: "Large",  },
  { label: "Secondary", cls: "native-select-secondary" },
- { label: "Invalid", attrs: 'data-invalid' },
+ { label: "Invalid", attrs: 'aria-invalid="true"' },
  { label: "Disabled", attrs: "disabled" },
  ];
  return view(

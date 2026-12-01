@@ -1,3 +1,4 @@
+import { type ComponentApi, createComponent } from "../../internal/component.js";
 import { Icons } from "../icon/icons.js";
 
 type ToastTarget = string | Element;
@@ -27,7 +28,9 @@ type TimerState = {
  paused: number;
 };
 
-type ToastAPI = {
+type ToastController = { destroy(): void };
+
+type ToastAPI = ComponentApi<HTMLElement, ToastController> & {
  add: (options?: ToastOptions) => string;
  close: (id: ToastTarget) => void;
  promise: <T>(
@@ -101,9 +104,8 @@ const ensureViewport = (): HTMLElement => {
  viewportObserver = new MutationObserver((records) => {
  records.forEach((record) => {
  record.removedNodes.forEach((node) => {
- const element = node as Element;
- if (element.nodeType === 1 && element.classList.contains("toast") &&
- !element.hasAttribute("data-leaving")) close(element);
+ if (node instanceof Element && node.classList.contains("toast") &&
+ !node.hasAttribute("data-leaving")) close(node);
  });
  });
  });
@@ -136,6 +138,38 @@ const close = (id: ToastTarget): void => {
  el.addEventListener("animationend", remove, { once: true });
 };
 
+const component = createComponent<HTMLElement, ToastController>(".toast", (el) => {
+ const id = el.id;
+ const pause = (): void => pauseTimer(id);
+ const resume = (): void => resumeTimer(id);
+ el.addEventListener("pointerenter", pause);
+ el.addEventListener("pointerleave", resume);
+ el.addEventListener("focusin", pause);
+ el.addEventListener("focusout", resume);
+ let destroyed = false;
+ return {
+ destroy(): void {
+ if (destroyed) return;
+ destroyed = true;
+ el.removeEventListener("pointerenter", pause);
+ el.removeEventListener("pointerleave", resume);
+ el.removeEventListener("focusin", pause);
+ el.removeEventListener("focusout", resume);
+ const timer = timers.get(id);
+ if (timer && timer.handle) clearTimeout(timer.handle);
+ timers.delete(id);
+ },
+ };
+});
+
+const setType = (el: Element, type: string): void => {
+ for (const name of Array.from(el.classList)) {
+  if (name.startsWith("toast-")) el.classList.remove(name);
+ }
+ el.classList.add(`toast-${type}`);
+ el.setAttribute("role", type === "error" ? "alert" : "status");
+};
+
 const add = (options: ToastOptions = {}): string => {
  const host = ensureViewport();
  const id = `toast-${++counter}`;
@@ -145,8 +179,7 @@ const add = (options: ToastOptions = {}): string => {
  const el = document.createElement("div");
  el.className = "toast";
  el.id = id;
- el.setAttribute("data-type", type);
- el.setAttribute("role", type === "error" ? "alert" : "status");
+ setType(el, type);
 
  if (ICONS[type]) {
  const icon = document.createElement("span");
@@ -200,12 +233,7 @@ const add = (options: ToastOptions = {}): string => {
  el.appendChild(dismiss);
 
  host.appendChild(el);
-
- el.addEventListener("pointerenter", () => pauseTimer(id));
- el.addEventListener("pointerleave", () => resumeTimer(id));
- el.addEventListener("focusin", () => pauseTimer(id));
- el.addEventListener("focusout", () => resumeTimer(id));
-
+ component.init(el);
  schedule(id, duration);
  return id;
 };
@@ -233,8 +261,7 @@ const promise = <T>(
 const elUpdate = (id: ToastTarget, options: ToastOptions): void => {
  const el = typeof id === "string" ? document.getElementById(id) : id;
  if (!el) return;
- el.setAttribute("data-type", options.type || "default");
- el.setAttribute("role", options.type === "error" ? "alert" : "status");
+ setType(el, options.type || "default");
  const icon = el.querySelector<HTMLElement>(".toast-icon");
  const markup = options.type === undefined ? undefined : ICONS[options.type];
  if (icon && markup) icon.innerHTML = markup;
@@ -245,4 +272,12 @@ const elUpdate = (id: ToastTarget, options: ToastOptions): void => {
  schedule(el.id, options.duration ?? 5000);
 };
 
-export const Toast: ToastAPI = { add, close, promise, update: elUpdate };
+export const Toast: ToastAPI = {
+ init: component.init,
+ of: component.of,
+ destroy: component.destroy,
+ add,
+ close,
+ promise,
+ update: elUpdate,
+};

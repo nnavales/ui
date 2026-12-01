@@ -116,9 +116,10 @@
     background: var(--hover);
 }
 
-.menubar-item[data-disabled],
-.menubar-checkbox-item[data-disabled],
-.menubar-radio-item[data-disabled] {
+.menubar-item:is(:disabled, [aria-disabled="true"]),
+.menubar-sub-trigger:is(:disabled, [aria-disabled="true"]),
+.menubar-checkbox-item:is(:disabled, [aria-disabled="true"]),
+.menubar-radio-item:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
@@ -154,8 +155,8 @@
     opacity: 0;
 }
 
-.menubar-checkbox-item[data-checked] .menubar-indicator svg,
-.menubar-radio-item[data-checked] .menubar-indicator svg {
+.menubar-checkbox-item[aria-checked="true"] .menubar-indicator svg,
+.menubar-radio-item[aria-checked="true"] .menubar-indicator svg {
     opacity: 1;
 }
 

@@ -112,3 +112,41 @@ npm run export         # PDF and PNG
 `system/scripts/validate-tokens.mjs` checks broken `var()` references, sizes that
 bypass `--u`, missing context presets, and WCAG contrast for the core text
 pairs in both themes.
+
+## 10. Component states and attributes
+
+- **Semantic first.** Use native HTML attributes and browser states whenever
+  available. Use ARIA for accessible semantics HTML does not provide. Use
+  `data-*` only for component-specific configuration, internal state, or hooks
+  without a native or ARIA equivalent; an attribute in the DOM is not public
+  API unless documented.
+- **One source of truth per state.** CSS and JavaScript read the same native or
+  ARIA state. Do not mirror `disabled`, `checked`, `aria-disabled`,
+  `aria-checked`, `aria-expanded`, `aria-selected`, `aria-pressed`, or
+  `aria-invalid` with parallel `data-*`, classes, or duplicate JavaScript
+  state. Internal `data-*` hooks are allowed only when they carry something
+  semantic attributes cannot carry.
+- **Disabled.** Prefer native `disabled`. `aria-disabled` is only for controls
+  without native `disabled`; it communicates state but does not block activation.
+  The component must prevent activation according to its own behavior. Do not
+  use `inert` as a general disabled mechanism and do not combine native
+  `disabled`, `aria-disabled`, and custom disabled `data-*`.
+- **Checked/selected.** Native `checked` or `:checked` for native controls;
+  `aria-checked` for custom checkable controls; `aria-selected` for custom
+  selected items; `aria-pressed` for toggle buttons. Do not mirror these states.
+- **Validation.** Use native constraint validation and `:invalid`/`:user-invalid`
+  where possible; use `aria-invalid` to expose explicit/custom invalid state.
+  Do not add `data-invalid`, `.input-invalid`, or parallel invalid classes.
+- **Disclosure.** `aria-expanded`, `aria-modal`, `aria-current`, `aria-busy`, and
+  native focus/hover states (`:focus-visible`, `:hover`) are the state source;
+  do not duplicate them with `data-*`.
+- **Per component.** Components use attributes according to their underlying
+  HTML semantics, not a uniform artificial convention. No global state helper,
+  state controller, or generic attribute abstraction. Document public contract
+  separately from internal DOM hooks.
+- **Migration.** Breaking hook renames ship as a major version with a migration
+  table; no aliases. Update CSS, JS, internal consumers, examples and ports.
+  Prefer semantic attributes, classes and custom properties over duplicate
+  `data-*`. Appearance uses classes; component sizing uses `--*`. Locale uses
+  `lang`, not `data-locale`. See `CHANGELOG.md`. Run `npm run check`,
+  `npm run build`, `check-web`.

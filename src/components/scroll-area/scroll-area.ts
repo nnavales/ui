@@ -1,12 +1,10 @@
+import { type ComponentApi, createComponent } from "../../internal/component.js";
 import { getPeer } from "../../internal/environments.js";
 import { findAll } from "../../internal/dom.js";
+
 type ScrollAreaHandle = {
  update(): void;
  destroy(): void;
-};
-
-type ScrollAreaHost = HTMLElement & {
- _scrollArea?: ScrollAreaHandle;
 };
 
 type SimpleBarInstance = {
@@ -20,77 +18,82 @@ type SimpleBarCtor = new (
  options: { autoHide: boolean; forceVisible: "x" | "y" },
 ) => SimpleBarInstance;
 
-
 // One scrollbar implementation for the whole library. `.scroll-area`
-// hosts keep their small controller (aria, data-scrollable, update/destroy)
+// hosts keep their small controller (aria, update/destroy)
 // but the bar itself is always SimpleBar's.
 // Fixed/absolute overlay panels are excluded: SimpleBar's wrapper
 // (height: 100%) collapses their auto-sized content. They use the shared
 // native scrollbar styling instead.
-const SIMPLEBAR_SELECTORS = [
- ".scroll-area", ".sheet", ".sidebar-nav", ".code-block-content",
+const EXTRA_SIMPLEBAR_SELECTORS = [
+ ".sheet", ".sidebar-nav", ".code-block-content",
  ".table", ".attachment-group", ".resizable-panel",
  ".resizable-group .resizable-group",
 ].join(",");
 
-const initSimpleBars = (root: ParentNode): void => {
+const extras = new Map<HTMLElement, SimpleBarInstance>();
+
+const scrollArea = createComponent<HTMLElement, ScrollAreaHandle>(".scroll-area", (el) => {
  const SimpleBar = getPeer<SimpleBarCtor>("SimpleBar");
- if (!SimpleBar) return;
- findAll(root, SIMPLEBAR_SELECTORS).forEach((node) => {
- const el = node as ScrollAreaHost;
- if (el.dataset.simplebar) return;
+ const horizontal = el.getAttribute("aria-orientation") === "horizontal";
+ if (!SimpleBar) return { update: (): void => {}, destroy: (): void => {} };
 
- const isScrollArea = el.classList.contains("scroll-area");
- const horizontal = isScrollArea && el.dataset.orientation === "horizontal";
- const instance = new SimpleBar(el, {
- autoHide: false,
- forceVisible: horizontal ? "x" : "y",
- });
- if (!isScrollArea) return;
+ // Reuse a SimpleBar already mounted by the extra pass.
+ const instance = extras.get(el) ?? (el.dataset.simplebar
+ ? null
+ : new SimpleBar(el, { autoHide: false, forceVisible: horizontal ? "x" : "y" }));
+ if (!instance) return { update: (): void => {}, destroy: (): void => {} };
 
- el.dataset.scrollReady = "true";
  const viewport = instance.getScrollElement();
  viewport.tabIndex = 0;
  viewport.setAttribute("role", "region");
  viewport.setAttribute(
  "aria-label",
- el.getAttribute("aria-label") || el.dataset.label || "Scrollable content"
+ el.getAttribute("aria-label") || "Scrollable content",
  );
 
- const update = (): void => {
- const max = horizontal
- ? viewport.scrollWidth - viewport.clientWidth
- : viewport.scrollHeight - viewport.clientHeight;
- el.dataset.scrollable = String(max > 0);
- };
- viewport.addEventListener("scroll", update, { passive: true });
- const observer = new ResizeObserver(update);
- observer.observe(viewport);
- let alive = true;
-
- el._scrollArea = {
+ const handle: ScrollAreaHandle = {
  update(): void {
  instance.recalculate();
- update();
  },
  destroy(): void {
- // Keep the API in place after teardown so repeated calls via
- // host._scrollArea.destroy() are harmless no-ops.
- if (!alive) return;
- alive = false;
- observer.disconnect();
- viewport.removeEventListener("scroll", update);
  instance.unMount();
- delete el.dataset.scrollReady;
- delete el._scrollArea;
  },
  };
- update();
+ return handle;
+});
+
+const initExtras = (root: ParentNode): void => {
+ const SimpleBar = getPeer<SimpleBarCtor>("SimpleBar");
+ if (!SimpleBar) return;
+ findAll<HTMLElement>(root, EXTRA_SIMPLEBAR_SELECTORS).forEach((el) => {
+ if (extras.has(el) || el.dataset.simplebar) return;
+ const instance = new SimpleBar(el, { autoHide: false, forceVisible: "y" });
+ extras.set(el, instance);
  });
 };
 
-function init(root: ParentNode = document): void {
- initSimpleBars(root);
-}
+const destroyExtras = (root: ParentNode): void => {
+ findAll<HTMLElement>(root, EXTRA_SIMPLEBAR_SELECTORS).forEach((el) => {
+ const instance = extras.get(el);
+ if (!instance) return;
+ instance.unMount();
+ extras.delete(el);
+ });
+};
 
-export const ScrollArea = { init };
+type ScrollAreaApi = ComponentApi<HTMLElement, ScrollAreaHandle>;
+
+const ScrollArea: ScrollAreaApi = {
+ init(root: ParentNode = document): ScrollAreaHandle[] {
+ if (!getPeer<SimpleBarCtor>("SimpleBar")) return [];
+ initExtras(root);
+ return scrollArea.init(root);
+ },
+ of: scrollArea.of,
+ destroy(root: ParentNode = document): void {
+ destroyExtras(root);
+ scrollArea.destroy(root);
+ },
+};
+
+export { ScrollArea };

@@ -1,25 +1,16 @@
-import { eachLive, emit, findAll } from "../../internal/dom.js";
+import { createComponent, type ComponentController } from "../../internal/component.js";
+import { emit } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 
-type DragAxis = "x" | "y";
+export type DragAxis = "x" | "y";
 
-type CarouselAPI = {
+export type CarouselController = ComponentController & {
  element: HTMLElement;
  next: () => void;
  prev: () => void;
  goTo: (index: number) => void;
  getIndex: () => number;
  getCount: () => number;
-};
-
-type CarouselElement = HTMLElement & {
- _carousel?: CarouselAPI;
-};
-
-type CarouselInstance = {
- host: CarouselElement;
- onResize: () => void;
- detachedAt?: number;
 };
 
 type CarouselState = {
@@ -32,7 +23,6 @@ type CarouselState = {
  axis: DragAxis | null;
 };
 
-
 const AXIS_LOCK_PX = 4;
 const EDGE_RESISTANCE = 0.35;
 const SWIPE_MIN_PX = 80;
@@ -43,42 +33,45 @@ const ICONS = {
  next: Icons.chevronRight,
 };
 
-const instances = new Set<CarouselInstance>();
+function mount(host: HTMLElement): CarouselController {
+ const noop: CarouselController = {
+ element: host,
+ next(): void {},
+ prev(): void {},
+ goTo(): void {},
+ getIndex(): number { return 0; },
+ getCount(): number { return 0; },
+ destroy(): void {},
+ };
 
-const eachInstance = (callback: (api: CarouselInstance) => void): void => eachLive(instances, callback);;
+ const viewport = host.querySelector<HTMLElement>(".carousel-viewport");
+ const content = host.querySelector<HTMLElement>(".carousel-content");
+ const items = Array.from(host.querySelectorAll<HTMLElement>(".carousel-item"));
+ if (!viewport || !content || !items.length) return noop;
 
-window.addEventListener("resize", () => eachInstance((api) => api.onResize()), { passive: true });
-
-function init(root: ParentNode = document): void {
- findAll(root, "[data-carousel]").forEach((node) => {
- const host = node as CarouselElement;
- if (host._carousel) return;
-
- const viewport = host.querySelector<HTMLElement>("[data-carousel-viewport]");
- const content = host.querySelector<HTMLElement>("[data-carousel-content]");
- const items = Array.from(host.querySelectorAll<HTMLElement>("[data-carousel-item]"));
- if (!viewport || !content || !items.length) return;
-
- const previous = host.querySelector<HTMLButtonElement>("[data-carousel-prev]");
- const next = host.querySelector<HTMLButtonElement>("[data-carousel-next]");
- const dotsSlot = host.querySelector<HTMLElement>("[data-carousel-dots]");
- const fixedPerView = host.dataset.perView
- ? Math.max(1, Number(host.dataset.perView) || 1)
- : null;
- const spacing = Math.max(0, Number(host.dataset.spacing) || 0);
-
- content.style.setProperty("--carousel-spacing", `${spacing}px`);
+ const previous = host.querySelector<HTMLButtonElement>(".carousel-prev");
+ const next = host.querySelector<HTMLButtonElement>(".carousel-next");
+ const dotsSlot = host.querySelector<HTMLElement>(".carousel-dots");
+ const perView = Math.max(
+ 1,
+ parseFloat(getComputedStyle(host).getPropertyValue("--carousel-per-view")) || 1
+ );
+ const spacing = Math.max(0, parseFloat(getComputedStyle(content).columnGap) || 0);
+ const listeners: Array<() => void> = [];
 
  const applySizing = (): void => {
- if (!fixedPerView) return;
- const width = (viewport.clientWidth - (fixedPerView - 1) * spacing) / fixedPerView;
+ if (perView <= 1) {
+ content.style.removeProperty("--carousel-basis");
+ return;
+ }
+ const width = (viewport.clientWidth - (perView - 1) * spacing) / perView;
  content.style.setProperty("--carousel-basis", `${Math.max(1, width)}px`);
  };
  applySizing();
  viewport.tabIndex = 0;
  viewport.setAttribute("role", "region");
  viewport.setAttribute("aria-roledescription", "carousel");
- viewport.setAttribute("aria-label", host.dataset.label || "Carousel");
+ viewport.setAttribute("aria-label", host.getAttribute("aria-label") || "Carousel");
  items.forEach((item, index) => {
  item.setAttribute("role", "group");
  item.setAttribute("aria-roledescription", "slide");
@@ -114,38 +107,15 @@ function init(root: ParentNode = document): void {
  };
 
  const visibleSlides = (): number => {
+ if (perView > 1) return perView;
  const viewportWidth = viewport.clientWidth;
- return fixedPerView || Math.max(
+ return Math.max(
  1,
  viewportWidth ? Math.round(viewportWidth / stepWidth()) : 1
  );
  };
 
  const getMaxIndex = (): number => Math.max(0, items.length - visibleSlides());
-
- const buildDots = (): void => {
- if (!dotsSlot) return;
- const count = getMaxIndex() + 1;
- if (count === dotCount) return;
- dotCount = count;
- const grouped = visibleSlides() > 1;
- dotsSlot.innerHTML = Array.from({ length: count }, (_, index) =>
- `<button class="carousel-dot" type="button" data-carousel-goto="${index}" ` +
- `aria-label="Go to ${grouped ? "group" : "slide"} ${index + 1}"></button>`
- ).join("");
- dots = Array.from(dotsSlot.querySelectorAll<HTMLButtonElement>("[data-carousel-goto]"));
- };
-
- if (dotsSlot) {
- buildDots();
- dotsSlot.addEventListener("click", (event: MouseEvent) => {
- const target = event.target;
- const dot = target instanceof Element
- ? target.closest<HTMLButtonElement>("[data-carousel-goto]")
- : null;
- if (dot) goTo(Number(dot.dataset.carouselGoto));
- });
- }
 
  const translate = (position: number): void => {
  content.style.transform = `translate3d(${position}px, 0, 0)`;
@@ -158,8 +128,6 @@ function init(root: ParentNode = document): void {
  if (previous) previous.disabled = state.index === 0;
  if (next) next.disabled = state.index === getMaxIndex();
  dots.forEach((dot, index) => {
- if (index === state.index) dot.setAttribute("data-active", "");
- else dot.removeAttribute("data-active");
  dot.setAttribute("aria-current", index === state.index ? "true" : "false");
  });
  const visible = visibleSlides();
@@ -179,10 +147,36 @@ function init(root: ParentNode = document): void {
  const nextSlide = (): void => goTo(state.index + 1);
  const previousSlide = (): void => goTo(state.index - 1);
 
+ const buildDots = (): void => {
+ if (!dotsSlot) return;
+ const count = getMaxIndex() + 1;
+ if (count === dotCount) return;
+ dotCount = count;
+ const grouped = visibleSlides() > 1;
+ dotsSlot.innerHTML = Array.from({ length: count }, (_, index) =>
+ `<button class="carousel-dot" type="button" data-goto="${index}" ` +
+ `aria-label="Go to ${grouped ? "group" : "slide"} ${index + 1}"></button>`
+ ).join("");
+ dots = Array.from(dotsSlot.querySelectorAll<HTMLButtonElement>("[data-goto]"));
+ };
+
+ if (dotsSlot) {
+ buildDots();
+ const onDotsClick = (event: MouseEvent): void => {
+ const target = event.target;
+ const dot = target instanceof Element
+ ? target.closest<HTMLButtonElement>("[data-goto]")
+ : null;
+ if (dot) goTo(Number(dot.dataset.goto));
+ };
+ dotsSlot.addEventListener("click", onDotsClick);
+ listeners.push(() => dotsSlot.removeEventListener("click", onDotsClick));
+ }
+
  let dragWidth = 0;
  let dragMaxIndex = 0;
 
- content.addEventListener("pointerdown", (event: PointerEvent) => {
+ const onPointerDown = (event: PointerEvent): void => {
  if (event.pointerType === "mouse" && event.button !== 0) return;
  state.dragging = true;
  state.pointerId = event.pointerId;
@@ -192,9 +186,9 @@ function init(root: ParentNode = document): void {
  dragWidth = stepWidth();
  dragMaxIndex = getMaxIndex();
  state.base = -state.index * dragWidth;
- });
+ };
 
- content.addEventListener("pointermove", (event: PointerEvent) => {
+ const onPointerMove = (event: PointerEvent): void => {
  if (!state.dragging || event.pointerId !== state.pointerId) return;
  const dx = event.clientX - state.startX;
  const dy = event.clientY - state.startY;
@@ -221,7 +215,7 @@ function init(root: ParentNode = document): void {
  offset *= EDGE_RESISTANCE;
  }
  translate(state.base + offset);
- });
+ };
 
  const endDrag = (event: PointerEvent): void => {
  if (!state.dragging) return;
@@ -242,10 +236,7 @@ function init(root: ParentNode = document): void {
  else render();
  };
 
- content.addEventListener("pointerup", endDrag);
- content.addEventListener("pointercancel", endDrag);
-
- viewport.addEventListener("keydown", (event: KeyboardEvent) => {
+ const onKeyDown = (event: KeyboardEvent): void => {
  if (event.key === "ArrowRight") {
  event.preventDefault();
  nextSlide();
@@ -253,30 +244,54 @@ function init(root: ParentNode = document): void {
  event.preventDefault();
  previousSlide();
  }
- });
+ };
 
- if (previous) previous.addEventListener("click", previousSlide);
- if (next) next.addEventListener("click", nextSlide);
+ content.addEventListener("pointerdown", onPointerDown);
+ content.addEventListener("pointermove", onPointerMove);
+ content.addEventListener("pointerup", endDrag);
+ content.addEventListener("pointercancel", endDrag);
+ viewport.addEventListener("keydown", onKeyDown);
+ listeners.push(
+ () => content.removeEventListener("pointerdown", onPointerDown),
+ () => content.removeEventListener("pointermove", onPointerMove),
+ () => content.removeEventListener("pointerup", endDrag),
+ () => content.removeEventListener("pointercancel", endDrag),
+ () => viewport.removeEventListener("keydown", onKeyDown),
+ );
 
- const api: CarouselAPI = {
+ const onPreviousClick = (): void => previousSlide();
+ const onNextClick = (): void => nextSlide();
+ if (previous) {
+ previous.addEventListener("click", onPreviousClick);
+ listeners.push(() => previous.removeEventListener("click", onPreviousClick));
+ }
+ if (next) {
+ next.addEventListener("click", onNextClick);
+ listeners.push(() => next.removeEventListener("click", onNextClick));
+ }
+
+ const onResize = (): void => {
+ applySizing();
+ state.index = Math.min(state.index, getMaxIndex());
+ render();
+ };
+ window.addEventListener("resize", onResize, { passive: true });
+ listeners.push(() => window.removeEventListener("resize", onResize));
+
+ render();
+
+ return {
  element: host,
  next: nextSlide,
  prev: previousSlide,
  goTo,
  getIndex: () => state.index,
  getCount: () => items.length,
- };
- instances.add({
- host,
- onResize: () => {
- applySizing();
- state.index = Math.min(state.index, getMaxIndex());
- render();
+ destroy(): void {
+ for (const remove of listeners) remove();
+ listeners.length = 0;
  },
- });
- host._carousel = api;
- render();
- });
+ };
 }
 
-export const Carousel = { init };
+export const Carousel = createComponent<HTMLElement, CarouselController>(".carousel", mount);

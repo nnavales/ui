@@ -33,20 +33,20 @@
         background-color var(--duration-fast) var(--ease-out);
 }
 
-.tabs-trigger:not([data-active]):hover {
+.tabs-trigger:not([aria-selected="true"]):hover {
     color: var(--foreground);
     background: var(--hover);
 }
 
 /* The list is a surface, so the selected trigger takes the opposite tone. */
-.tabs-trigger[data-active] {
+.tabs-trigger[aria-selected="true"] {
     color: var(--foreground);
     background: var(--bg);
 }
 
 /* Line and plain lists stay on the page tone: hover is colour-only there. */
-.tabs-line .tabs-trigger:not([data-active]):hover,
-.tabs-plain .tabs-trigger:not([data-active]):hover {
+.tabs-line .tabs-trigger:not([aria-selected="true"]):hover,
+.tabs-plain .tabs-trigger:not([aria-selected="true"]):hover {
     background: transparent;
 }
 
@@ -62,15 +62,15 @@
 }
 
 .tabs-content {
-    display: none;
+    display: block;
     padding-block-start: var(--spacing-4);
     font-size: var(--text-sm);
     line-height: var(--leading-normal);
     color: var(--muted-foreground);
 }
 
-.tabs-content[data-active] {
-    display: block;
+.tabs-content[hidden] {
+    display: none;
 }
 
 .tabs-line .tabs-list {
@@ -90,7 +90,7 @@
     margin-block-end: -1px;
 }
 
-.tabs-line .tabs-trigger[data-active] {
+.tabs-line .tabs-trigger[aria-selected="true"] {
     color: var(--foreground);
     background: transparent;
     border-block-end-color: var(--foreground);
@@ -113,7 +113,7 @@
     border-radius: 0;
 }
 
-.tabs-plain .tabs-trigger[data-active] {
+.tabs-plain .tabs-trigger[aria-selected="true"] {
     background: transparent;
 }
 

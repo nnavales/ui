@@ -5,13 +5,13 @@ let activeHost = null;
 const modal = ({ centered = false, destructive = false, autofocus = false } = {}) => {
  const root = document.createElement("div");
  const id = `modal-story-${++uid}`;
- const classes = ["dialog", centered ? "dialog-centered" : "", destructive ? "dialog-destructive" : ""]
+ const classes = ["modal", "dialog", centered ? "dialog-centered" : "", destructive ? "dialog-destructive" : ""]
  .filter(Boolean)
  .join(" ");
 
  root.innerHTML = `
- <button class="btn" type="button" data-modal-open="${id}">Open dialog</button>
- <div class="${classes}" data-modal id="${id}" role="dialog" aria-modal="true" aria-labelledby="${id}-title">
+ <button class="btn modal-open" type="button" data-modal-target="${id}">Open dialog</button>
+ <div class="${classes}" id="${id}" role="dialog" aria-modal="true" aria-labelledby="${id}-title">
  <div class="dialog-header">
  ${destructive ? '<span class="dialog-icon" data-icon="alertTriangle"></span>' : ""}
  <h2 class="dialog-title" id="${id}-title">${destructive ? "Delete project" : "Confirm changes"}</h2>
@@ -30,8 +30,8 @@ const modal = ({ centered = false, destructive = false, autofocus = false } = {}
  </div>
  </div>
  <div class="dialog-footer">
- <button class="btn btn-ghost" type="button" data-modal-close>Cancel</button>
- <button class="btn ${destructive ?"btn-destructive" : "btn-action"}" type="button" data-modal-close>
+ <button class="btn btn-ghost modal-close" type="button">Cancel</button>
+ <button class="btn ${destructive ?"btn-destructive" : "btn-action"} modal-close" type="button">
  ${destructive ? "Delete project" : "Save changes"}
  </button>
  </div>
@@ -41,7 +41,7 @@ const modal = ({ centered = false, destructive = false, autofocus = false } = {}
 
 const renderModal = (options) => () => {
  const root = modal(options);
- activeHost = root.querySelector("[data-modal]");
+ activeHost = root.querySelector(".modal");
  Icons.hydrate(root);
  Modal.init(root);
  return root;
@@ -58,8 +58,8 @@ export default {
  }
  },
  play: ({ canvasElement }) => {
- const host = canvasElement.querySelector("[data-modal]");
- const trigger = canvasElement.querySelector("[data-modal-open]");
+ const host = canvasElement.querySelector(".modal");
+ const trigger = canvasElement.querySelector(".modal-open");
  canvasElement.__storyModalHost = host;
  Modal.open(host, trigger);
  },

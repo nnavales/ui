@@ -26,7 +26,7 @@ export const Gallery = {
  { label: "Disabled", attrs: "disabled" },
  { label: "Disabled checked", attrs: "disabled checked" },
  { label: "Invalid", attrs: 'aria-invalid="true"' },
- { label: "Invalid checked", attrs: "data-invalid checked" },
+ { label: "Invalid checked", attrs: 'aria-invalid="true" checked' },
  ];
  const matrix = tones
  .map((tone) => {

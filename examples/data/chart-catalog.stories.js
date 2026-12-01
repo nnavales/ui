@@ -93,7 +93,7 @@ export const PresetGallery = {
  card.appendChild(canvas);
  grid.appendChild(card);
 
- Chart.mount(canvas, { preset: id, data, card: false, header: false });
+ Chart.mountCard(canvas, { preset: id, data, card: false, header: false });
  const inner = canvas.querySelector(".chart-card-canvas");
  if (inner) inner.style.height = "calc(var(--u) * 50)";
  });

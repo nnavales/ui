@@ -1,11 +1,13 @@
 import type { CardOptions, CardController } from "./chart-chrome.js";
-import { getPeer } from "../../internal/environments.js";
-import { resolveToken } from "../../internal/environments.js";
-import { renderCard, open as openCard, close as closeCard, update as updateCard } from "./chart-chrome.js";
+import { getPeer, resolveToken } from "../../internal/environments.js";
+import { mountCard, renderCard, open as openCard, close as closeCard, update as updateCard } from "./chart-chrome.js";
 import { catalog, type ChartCatalog as RegistryCatalog } from "./catalog-registry.js";
 import { register as registerCore1 } from "./catalog-core-1.js";
 import { register as registerCore2 } from "./catalog-core-2.js";
 import { register as registerAdvanced } from "./catalog-advanced.js";
+import { createComponent, type ComponentApi } from "../../internal/component.js";
+
+export { mountCard } from "./chart-chrome.js";
 
 type OptionPrimitive = string | number | boolean | null | undefined;
 type OptionFn = (...args: unknown[]) => unknown;
@@ -50,17 +52,8 @@ export interface ChartController {
  destroy(): void;
 }
 
-type MountOptions = CardOptions;
 
-export type ChartCanvas = HTMLElement & {
- _chartSource?: ChartOption;
- _chart?: EChartsInstance | null;
- _chartDetachTimer?: ReturnType<typeof setTimeout> | null;
- _chartObserver?: ResizeObserver | null;
- _chartHost?: HTMLElement | null;
- _chartMountOptions?: MountOptions;
- _chartCardError?: unknown;
-};
+export type ChartCanvas = HTMLElement;
 
 type ChartUI = {
  baseOption(): ChartOption;
@@ -79,7 +72,7 @@ type ChartUI = {
 
 const getCatalog = (): RegistryCatalog => catalog;
 
-const TOKEN_MAP = {
+const TOKEN_MAP: Record<string, string> = {
  rose: "--accent-rose",
  blue: "--accent-blue",
  sky: "--accent-sky",
@@ -98,9 +91,9 @@ const TOKEN_MAP = {
  bg: "--bg", surface: "--surface", border: "--border", hover: "--hover",
  fontFamily: "--font-sans", radius: "--radius", shadowMd: "--shadow",
 };
-const SIZE_TOKENS = { fontSizeXs: "--text-xs", fontSizeSm: "--text-sm" };
-type TokenKey = keyof typeof TOKEN_MAP;
-type SizeTokenKey = keyof typeof SIZE_TOKENS;
+const SIZE_TOKENS: Record<string, string> = { fontSizeXs: "--text-xs", fontSizeSm: "--text-sm" };
+const CSS_VAR_TO_KEY = new Map<string, string>();
+for (const [key, cssVar] of Object.entries(TOKEN_MAP)) CSS_VAR_TO_KEY.set(cssVar, key);
 
 function toPx(value: unknown, root: number): string {
  const text = String(value || "").trim();
@@ -115,14 +108,14 @@ function readTokens(): Tokens {
  const get = (name: string): string => style.getPropertyValue(name).trim();
  const root = parseFloat(style.fontSize) || 16;
  const result: Tokens = {};
- (Object.entries(TOKEN_MAP) as [TokenKey, string][]).forEach(([key, cssVar]) => {
+ Object.entries(TOKEN_MAP).forEach(([key, cssVar]) => {
  // Colors may be aliases (var(--accent-blue)); resolve them before handing
  // them to ECharts, which cannot parse CSS custom-property syntax.
  result[key] = resolveToken(cssVar, "color") || get(cssVar);
  });
  result.radius = resolveToken("--radius", "font-size") || result.radius;
  result.shadowMd = resolveToken("--shadow", "box-shadow") || result.shadowMd;
- (Object.entries(SIZE_TOKENS) as [SizeTokenKey, string][]).forEach(([key, cssVar]) => {
+ Object.entries(SIZE_TOKENS).forEach(([key, cssVar]) => {
  result[key] = toPx(resolveToken(cssVar, "font-size") || get(cssVar), root);
  });
  return result;
@@ -130,10 +123,15 @@ function readTokens(): Tokens {
 
 let tokens: Tokens = readTokens();
 let scopedTokens: ScopedTokens | null = null;
-export const getScopedTokens = (): Tokens => scopedTokens || tokens;
+const renderedCanvases = new Set<HTMLElement>();
 
-const mountedHosts = new Set<HTMLElement>();
-const renderedCanvases = new Set<ChartCanvas>();
+interface CanvasState {
+ source: ChartOption;
+ chart: EChartsInstance | null;
+ detachTimer: ReturnType<typeof setTimeout> | null;
+ observer: ResizeObserver | null;
+}
+const canvasStates = new WeakMap<HTMLElement, CanvasState>();
 
 function refreshTokens(): Tokens {
  tokens = readTokens();
@@ -143,13 +141,11 @@ function refreshTokens(): Tokens {
 
 function resolveColor(value: unknown): unknown {
  const active = scopedTokens || tokens;
- const key = value as string;
- if (active[key] !== undefined) return active[key];
- if (typeof value === "string" && value.startsWith("var(")) {
+ if (typeof value !== "string") return value;
+ if (active[value] !== undefined) return active[value];
+ if (value.startsWith("var(")) {
  const cssVar = value.slice(4, -1).trim();
- const name = Object.keys(TOKEN_MAP).find(
- (entry) => TOKEN_MAP[entry as TokenKey] === cssVar
- );
+ const name = CSS_VAR_TO_KEY.get(cssVar);
  return name ? active[name] : value;
  }
  return value;
@@ -203,9 +199,11 @@ function legend(names: OptionValue[] | null | undefined): OptionObject {
  };
 }
 
-export const escapeHtml = (value: unknown): string => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+const ESCAPES: Record<string, string> = {
  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-} as Record<string, string>)[char]);
+};
+const escapeHtml = (value: unknown): string =>
+ String(value ?? "").replace(/[&<>"']/g, (char) => ESCAPES[char] ?? char);
 
 const safeColor = (value: OptionValue): OptionValue =>
  /^(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla)\([0-9.,%\s]+\)|[a-zA-Z]+|var\(--[a-zA-Z0-9-]+\))$/.test(String(value || ""))
@@ -236,41 +234,38 @@ function baseOption(): ChartOption {
  };
 }
 
-function seriesColor(series: OptionObject, name: unknown): OptionValue {
- const style = series.itemStyle as OptionObject | undefined;
- if (style && style.color) return style.color;
+function isObject(value: unknown): value is OptionObject {
+ return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function seriesColor(series: OptionObject, name: unknown): OptionValue | null {
+ if (isObject(series.itemStyle) && series.itemStyle.color) return series.itemStyle.color;
  const data = Array.isArray(series.data) ? series.data : [];
- const match = data.find((item) => {
- const datum = item as OptionObject | null | undefined;
- return Boolean(datum && datum.name === name);
- }) || data[0];
- const matchObj = match as OptionObject | null | undefined;
- return matchObj && matchObj.itemStyle
- ? (matchObj.itemStyle as OptionObject).color
- : null;
+ const match = data.find((item) => isObject(item) && item.name === name) ?? data[0];
+ if (isObject(match) && isObject(match.itemStyle)) return match.itemStyle.color ?? null;
+ return null;
 }
 
 function normalizeLegend(option: ChartOption): void {
  const legends: OptionObject[] = Array.isArray(option.legend)
- ? option.legend as OptionObject[]
- : (option.legend ? [option.legend as OptionObject] : []);
- const seriesList = option.series as OptionValue[] | undefined;
- if (!legends.length || !Array.isArray(seriesList)) return;
+ ? option.legend.filter(isObject)
+ : (isObject(option.legend) ? [option.legend] : []);
+ const seriesList = Array.isArray(option.series) ? option.series : [];
+ if (!legends.length || !seriesList.length) return;
 
- const seriesColors = new Map<OptionValue, OptionValue>();
- const datumColors = new Map<OptionValue, OptionValue>();
+ const seriesColors = new Map<unknown, OptionValue>();
+ const datumColors = new Map<unknown, OptionValue>();
  seriesList.forEach((seriesValue) => {
- const series = seriesValue as OptionObject;
- if (series.name && !seriesColors.has(series.name)) {
- const color = seriesColor(series, series.name);
- if (color) seriesColors.set(series.name, color);
+ if (!isObject(seriesValue)) return;
+ if (seriesValue.name && !seriesColors.has(seriesValue.name)) {
+ const color = seriesColor(seriesValue, seriesValue.name);
+ if (color) seriesColors.set(seriesValue.name, color);
  }
- const data = Array.isArray(series.data) ? series.data : [];
+ const data = Array.isArray(seriesValue.data) ? seriesValue.data : [];
  data.forEach((item) => {
- const datum = item as OptionObject | null | undefined;
- if (datum && datum.name && datum.itemStyle && (datum.itemStyle as OptionObject).color &&
- !datumColors.has(datum.name)) {
- datumColors.set(datum.name, (datum.itemStyle as OptionObject).color);
+ if (isObject(item) && item.name && isObject(item.itemStyle) && item.itemStyle.color &&
+ !datumColors.has(item.name)) {
+ datumColors.set(item.name, item.itemStyle.color);
  }
  });
  });
@@ -281,113 +276,173 @@ function normalizeLegend(option: ChartOption): void {
  entry.itemWidth = 8;
  entry.itemHeight = 8;
  if (!Array.isArray(entry.data)) return;
- const items = entry.data as OptionValue[];
- entry.data = items.map((item) => {
- const name = typeof item === "string" ? item : (item as OptionObject).name;
+ entry.data = entry.data.map((item) => {
+ const name = typeof item === "string" ? item : (isObject(item) ? item.name : undefined);
  const color = colors.get(name);
  if (!color) return item;
  const solid = String(color).replace(/^(#[0-9a-f]{6})[0-9a-f]{2}$/i, "$1");
- const base: OptionObject = typeof item === "string" ? { name } : Object.assign({}, item as OptionObject);
+ const base: OptionObject = typeof item === "string" ? { name } : (isObject(item) ? { ...item } : { name });
  base.itemStyle = { color: solid };
  return base;
  });
  });
 }
 
-function render(el: HTMLElement | null | undefined, option?: ChartOption | null): ChartController | null {
- if (!el) return null;
- const canvas = el as ChartCanvas;
- const opt = option || {};
- if (!canvas.hasAttribute("role")) canvas.setAttribute("role", "img");
- if (!canvas.hasAttribute("aria-label")) {
- const title = ((opt.title as OptionObject | undefined)?.[0] as OptionObject | undefined)?.text
- || (opt.title as OptionObject | undefined)?.text
- || canvas.dataset.label;
- if (title) canvas.setAttribute("aria-label", String(title));
+function isChartController(value: unknown): value is ChartController {
+ if (!isObject(value)) return false;
+ return typeof value.element !== "undefined" &&
+ typeof value.update === "function" &&
+ typeof value.resize === "function" &&
+ typeof value.destroy === "function";
+}
+
+function titleLabel(opt: ChartOption): string {
+ const title = opt.title;
+ if (Array.isArray(title)) {
+ const first = title[0];
+ return isObject(first) && typeof first.text === "string" ? first.text : "";
  }
+ return isObject(title) && typeof title.text === "string" ? title.text : "";
+}
+
+function teardownCanvas(canvas: HTMLElement): void {
+ const state = canvasStates.get(canvas);
+ if (!state) return;
+ if (state.detachTimer) {
+ clearTimeout(state.detachTimer);
+ state.detachTimer = null;
+ }
+ if (state.observer) {
+ state.observer.disconnect();
+ state.observer = null;
+ }
+ if (state.chart) {
+ state.chart.dispose();
+ state.chart = null;
+ }
+ canvasStates.delete(canvas);
+ renderedCanvases.delete(canvas);
+}
+
+const CHART_SELECTOR = ".chart-canvas";
+const pendingRender = new WeakMap<HTMLElement, ChartOption | null>();
+
+const component = createComponent<HTMLElement, ChartController>(
+ CHART_SELECTOR,
+ (canvas) => {
+ const pending = pendingRender.get(canvas) ?? null;
+ pendingRender.delete(canvas);
+ return mountCanvas(canvas, pending ?? canvasStates.get(canvas)?.source ?? null);
+ },
+);
+
+function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): ChartController {
  const echarts = getPeer<EChartsLib>("echarts");
  if (typeof echarts === "undefined") {
  canvas.textContent = "ECharts unavailable";
- return null;
+ throw new Error("ECharts unavailable");
  }
- destroy(canvas);
- canvas._chartSource = opt;
- renderedCanvases.add(canvas);
 
- normalizeLegend(opt);
+ teardownCanvas(canvas);
+ const option = opt || {};
+ normalizeLegend(option);
  const chart = echarts.init(canvas, null, { renderer: "svg" });
- chart.setOption(opt, true);
- canvas._chart = chart;
- canvas._chartDetachTimer = null;
+ chart.setOption(option, true);
+ const state: CanvasState = { source: option, chart, detachTimer: null, observer: null };
+ canvasStates.set(canvas, state);
+ renderedCanvases.add(canvas);
 
  // Consumers should call destroy() when removing a chart element so the
  // ECharts instance and this observer are released. As a fallback, a detach
  // starts a short grace period so a transient DOM move can be reversed;
  // only a chart still detached when it expires is disposed.
  const clearDetachTimer = (): void => {
- if (canvas._chartDetachTimer) {
- clearTimeout(canvas._chartDetachTimer);
- canvas._chartDetachTimer = null;
+ if (state.detachTimer) {
+ clearTimeout(state.detachTimer);
+ state.detachTimer = null;
  }
  };
  const observer = new ResizeObserver(() => {
  if (canvas.isConnected) {
  clearDetachTimer();
  chart.resize();
- } else if (!canvas._chartDetachTimer) {
- canvas._chartDetachTimer = setTimeout(() => {
- canvas._chartDetachTimer = null;
- if (!canvas.isConnected && canvas._chart === chart) destroy(canvas);
+ } else if (!state.detachTimer) {
+ state.detachTimer = setTimeout(() => {
+ state.detachTimer = null;
+ if (!canvas.isConnected && canvasStates.get(canvas)?.chart === chart) component.destroy(canvas);
  }, 1000);
  }
  });
  observer.observe(canvas);
- canvas._chartObserver = observer;
+ state.observer = observer;
 
  return {
  element: canvas,
  chart,
  update(next: ChartOption) { chart.setOption(next, true); },
  resize() { chart.resize(); },
- destroy() { destroy(canvas); },
+ destroy() { teardownCanvas(canvas); },
  };
 }
 
-export function destroy(el: HTMLElement | null | undefined): void {
- if (!el) return;
- const canvas = el as ChartCanvas;
- if (canvas._chartDetachTimer) {
- clearTimeout(canvas._chartDetachTimer);
- canvas._chartDetachTimer = null;
+function render(el: HTMLElement | null | undefined, option?: ChartOption | null): ChartController | null {
+ if (!el) return null;
+ const canvas = el;
+ const opt = option || {};
+ if (!canvas.hasAttribute("role")) canvas.setAttribute("role", "img");
+ if (!canvas.hasAttribute("aria-label")) {
+ const label = titleLabel(opt);
+ if (label) canvas.setAttribute("aria-label", String(label));
  }
- if (!canvas._chart) return;
- if (canvas._chartObserver) canvas._chartObserver.disconnect();
- canvas._chart.dispose();
- canvas._chart = null;
- canvas._chartObserver = null;
- renderedCanvases.delete(canvas);
+ const echarts = getPeer<EChartsLib>("echarts");
+ if (typeof echarts === "undefined") {
+ canvas.textContent = "ECharts unavailable";
+ return null;
+ }
+
+ component.destroy(canvas);
+ teardownCanvas(canvas);
+ canvas.classList.add(CHART_SELECTOR.slice(1));
+ pendingRender.set(canvas, opt);
+ return component.init(canvas)[0] ?? null;
 }
 
-function validate(id: string | null | undefined, data: ChartData | null | undefined): string | null {
- const preset = getCatalog()[id as string];
+let destroyingCharts = false;
+
+function destroy(root: ParentNode | null | undefined = document): void {
+ if (!root || destroyingCharts) return;
+ destroyingCharts = true;
+ try {
+ component.destroy(root);
+ } finally {
+ destroyingCharts = false;
+ }
+}
+
+function validate(id: string | null | undefined, data: unknown): string | null {
+ const preset = getCatalog()[id ?? ""];
  if (!preset) return `Unknown chart: ${id}`;
  const keys = preset.dataKeys || [];
- const missing = keys.filter((key) => data == null || data[key] === undefined);
+ const bag: ChartData = isRecord(data) ? data : {};
+ const missing = keys.filter((key) => data == null || bag[key] === undefined);
  if (missing.length) return `Missing data for ${id}: ${missing.join(", ")}`;
- const bag = data as ChartData;
- const empty = keys.filter((key) => Array.isArray(bag[key]) && (bag[key] as unknown[]).length === 0);
+ const empty = keys.filter((key) => Array.isArray(bag[key]) && bag[key].length === 0);
  return empty.length ? `Empty data for ${id}: ${empty.join(", ")}` : null;
 }
 
+function isRecord(value: unknown): value is ChartData {
+ return typeof value === "object" && value !== null;
+}
+
 // Internal: paints a catalog preset into a canvas element.
-export function paintPreset(
+function paintPreset(
  el: HTMLElement,
  id: string | null | undefined,
- data: ChartData | null | undefined,
+ data: unknown,
  colors?: TokenOverrides | null,
  palette?: string[] | null,
 ): ChartController | null {
- const preset = getCatalog()[id as string];
+ const preset = getCatalog()[id ?? ""];
  if (!preset) return null;
  const error = validate(id, data);
  if (error) throw new Error(error);
@@ -395,70 +450,76 @@ export function paintPreset(
  scopedTokens = (colors || palette) ? Object.assign({}, tokens, colors || {}) : null;
  if (scopedTokens && palette) scopedTokens.palette = palette;
  try {
- return preset.render(el, data as ChartData) as ChartController | null;
+ const result = preset.render(el, isRecord(data) ? data : {});
+ return isChartController(result) ? result : null;
  } finally {
  scopedTokens = previous;
  }
 }
 
-// Public: one call for the common case. Card by default, `card: false`
-// for a bare chart. Accepts the legacy positional form too.
-function mount(
- el: HTMLElement | null | undefined,
- options?: string | MountOptions | null,
- data?: ChartData | null,
- colors?: TokenOverrides | null,
-): CardController | ChartController | null {
- if (!el) return null;
- const host = el as ChartCanvas;
- const o: MountOptions = typeof options === "string"
- ? { preset: options, data, colors }
- : (options || {});
- const error = validate(o.preset, o.data as ChartData | null);
- if (error) throw new Error(error);
- const controller = renderCard(host, o);
- host._chartMountOptions = o;
- if (controller && controller.canvas) (controller.canvas as ChartCanvas)._chartHost = host;
- mountedHosts.add(host);
- return controller;
+export function createChart(option?: ChartOption | null): HTMLElement {
+ const el = document.createElement("div");
+ el.className = "chart-canvas";
+ render(el, option);
+ return el;
+}
+
+export function mountChart(container: HTMLElement | null, option?: ChartOption | null): ChartController | null {
+ if (!container) return null;
+ const el = createChart(option);
+ container.appendChild(el);
+ return component.of(el) ?? render(el, option);
 }
 
 function refreshCharts(): void {
- [...mountedHosts].forEach((host) => {
- if (!host.isConnected) return;
- try { mount(host, (host as ChartCanvas)._chartMountOptions); } catch (_) { /* invalid host data */ }
- });
  [...renderedCanvases].forEach((el) => {
- if (el._chartHost || !el.isConnected || !el._chart) return;
- render(el, el._chartSource);
+ if (!el.isConnected || !canvasStates.get(el)?.chart) return;
+ render(el, canvasStates.get(el)?.source ?? null);
  });
 }
 
-export const Chart = {
+export type ChartApi = ComponentApi<HTMLElement, ChartController> & {
+ render: typeof render;
+ mountCard: typeof mountCard;
+ mountChart: typeof mountChart;
+ createChart: typeof createChart;
+ destroy: (root?: ParentNode | null) => void;
+ validate: typeof validate;
+ refreshTokens: typeof refreshTokens;
+ open: typeof openCard;
+ close: typeof closeCard;
+ update: typeof updateCard;
+ catalog: RegistryCatalog;
+ tokens: Tokens;
+ ui: ChartUI;
+};
+
+export const Chart: ChartApi = Object.assign(component, {
  render,
- mount,
+ mountCard,
+ mountChart,
+ createChart,
  destroy,
  validate,
  refreshTokens,
- _paint: paintPreset,
+ paintPreset,
  open: openCard,
  close: closeCard,
  update: updateCard,
- get catalog() { return getCatalog(); },
- get tokens() { return scopedTokens || tokens; },
+ get catalog(): RegistryCatalog { return getCatalog(); },
+ get tokens(): Tokens { return scopedTokens || tokens; },
  ui: {
  baseOption, tooltipBase, axisBase, categoryAxis, valueAxis,
  legend, tooltipRow, tooltipRows, resolveColor, radius,
- palette() { return (scopedTokens && scopedTokens.palette) || null; },
- charts(count: number) {
+ palette(): string[] | null { return (scopedTokens && scopedTokens.palette) || null; },
+ charts(count: number): string[] {
  const active = scopedTokens || tokens;
  return [1, 2, 3, 4, 5, 6, 7, 8, 9]
  .map((n) => active["chart" + n]).slice(0, count);
  },
  },
-};
+});
 
-export type ChartApi = typeof Chart;
 export const ChartCatalog = catalog;
 
 registerCore1(Chart);

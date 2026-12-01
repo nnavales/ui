@@ -7,9 +7,8 @@ let ambientUid = 0;
 
 function createHost({ title, body }) {
  const host = document.createElement("section");
- host.className = "ambient";
+ host.className = "ambient hero";
  host.id = "story-ambient-" + ++ambientUid;
- host.setAttribute("data-ambient-background", "");
  host.style.cssText =
  "position:relative;min-height:calc(var(--u) * 70);overflow:hidden;" +
  "border:1px solid var(--border);border-radius:var(--radius)";

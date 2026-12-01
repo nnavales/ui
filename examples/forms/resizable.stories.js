@@ -1,6 +1,6 @@
 import { Resizable } from "ui-library";
 const panel = (label, size, style = "") =>
- `<div class="resizable-panel" data-size="${size}" class="cluster" style="padding:calc(var(--u) * 4);justify-content:center;${style}">${label}</div>`;
+ `<div class="resizable-panel" data-default-size="${size}" class="cluster" style="padding:calc(var(--u) * 4);justify-content:center;${style}">${label}</div>`;
 
 const handle = () => '<div class="resizable-handle resizable-handle-visible"></div>';
 
@@ -39,9 +39,9 @@ export const Gallery = {
  ["Vertical", { vertical: true }],
  ];
  root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)
+ .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
  .join("");
- root.querySelectorAll("[data-specimen]").forEach((host, index) => {
+ root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(resizable(variants[index][1]));
  });
  Resizable.init(root);

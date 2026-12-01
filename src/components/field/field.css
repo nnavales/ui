@@ -82,7 +82,7 @@
     flex-basis: 100%;
 }
 
-.field[data-disabled] .label,
-.field[data-disabled] .field-description {
+.field:is(:disabled, [aria-disabled="true"]) .label,
+.field:is(:disabled, [aria-disabled="true"]) .field-description {
     opacity: 0.5;
 }

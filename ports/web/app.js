@@ -23,6 +23,22 @@ const catalog = document.getElementById("catalog");
 const nav = document.getElementById("nav");
 const groups = new Map();
 
+const closeOpenStates = (rootNode) => {
+  rootNode.querySelectorAll(".modal").forEach((modal) => { modal.hidden = true; });
+  rootNode.querySelectorAll("[data-open]").forEach((el) => {
+    el.removeAttribute("data-open");
+  });
+  rootNode.querySelectorAll("[aria-expanded=\"true\"]").forEach((el) => {
+    if (el.classList.contains("select-trigger") || el.classList.contains("popover-trigger") ||
+        el.classList.contains("dropdown-menu-trigger") || el.classList.contains("menubar-trigger") ||
+        el.classList.contains("navigation-menu-trigger") || el.classList.contains("combobox-trigger") ||
+        el.classList.contains("collapsible-trigger") || el.classList.contains("accordion-trigger")) {
+      el.setAttribute("aria-expanded", "false");
+    }
+  });
+  rootNode.querySelectorAll("[data-highlighted]").forEach((el) => el.removeAttribute("data-highlighted"));
+};
+
 for (const entry of entries) {
   const { group, level, order } = entry;
   if (!groups.has(group.id)) {
@@ -64,8 +80,9 @@ for (const entry of entries) {
 
   entry.story.beforeEach?.({ canvasElement: host, id: entry.name });
   const node = entry.story.render?.({ args: {}, globals: {} }, { id: entry.name, canvasElement: host });
-  if (typeof node === "string") host.innerHTML = node;
+  if (typeof node === "string") host.insertAdjacentHTML("beforeend", node);
   else if (node) host.append(node);
+  closeOpenStates(host);
 }
 
 const root = document.documentElement;
@@ -78,7 +95,7 @@ const update = () => {
 document.getElementById("theme").onclick = () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   // The shader bakes theme colors at init, so rebuild it for the new theme.
-  document.querySelectorAll('[data-ambient-background], .hero')
+  document.querySelectorAll('.hero')
     .forEach((host) => AmbientBackground.destroy(host));
   AmbientBackground.init(document);
 };

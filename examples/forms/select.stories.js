@@ -2,7 +2,7 @@ import { Icons, Select } from "ui-library";
 let uid = 0;
 
 const option = (value, label, selected = false, icon = "infoCircle") =>
- `<div class="select-item" data-value="${value}"${selected ? " data-selected" : ""}>` +
+ `<div class="select-item" data-value="${value}"${selected ? ' aria-selected="true"' : ""}>` +
  `<span data-icon="${icon}"></span>${label}</div>`;
 
 const select = ({ variant = "default", open = false } = {}) => {
@@ -44,7 +44,7 @@ const select = ({ variant = "default", open = false } = {}) => {
  body = `<div class="select-group">${names
  .map((name, index) => option(name.toLowerCase(), name, index === 0))
  .join("")}</div>
- <div class="select-hint" data-direction="down" aria-hidden="true"><span data-icon="chevronDown"></span></div>`;
+ <div class="select-hint" aria-hidden="true"><span data-icon="chevronDown"></span></div>`;
  selected = true;
  placeholder = "Afghanistan";
  } else {
@@ -63,10 +63,10 @@ const select = ({ variant = "default", open = false } = {}) => {
  <div class="select"${open ? ' data-open=""' : ""}>
  <button class="select-trigger" type="button" id="${id}"${
  disabled ? " disabled" : ""
- }${invalid ? ' data-invalid="" aria-invalid="true"' : ""}${
+ }${invalid ? ' aria-invalid="true"' : ""}${
  open ? ' aria-expanded="true"' : ""
  }>
- <span class="select-value"${selected || invalid ? "" : " data-placeholder"}>${placeholder}</span>
+ <span class="select-value${selected || invalid ? "" : " select-placeholder"}">${placeholder}</span>
  </button>
  <div class="select-content">${body}</div>
  </div>
@@ -127,9 +127,9 @@ export const Gallery = {
  ["Long list with hint", { variant: "long", open: true }],
  ];
  root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div data-specimen></div></div>`)
+ .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
  .join("");
- root.querySelectorAll("[data-specimen]").forEach((host, index) => {
+ root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(select(variants[index][1]));
  });
  Icons.hydrate(root);

@@ -16,22 +16,14 @@ export const whenReady = (run: () => void): void => {
   }
 };
 
-/** Initialize every matching node once, then return all matches. */
-export const initOnce = <T extends HTMLElement>(
-  root: ParentNode,
-  selector: string,
-  flag: string,
-  build: (node: T) => void,
-  accept?: (node: T) => boolean,
-): T[] => {
-  const nodes = findAll<T>(root, selector);
-  for (const node of nodes) {
-    if (node.dataset[flag] || (accept && !accept(node))) continue;
-    node.dataset[flag] = "true";
-    build(node);
-  }
-  return nodes;
-};
+/** Track initialized elements and their controllers without writing to the DOM. */
+export const createRegistry = <T extends object>(): {
+  ready: WeakSet<Element>;
+  controllers: WeakMap<Element, T>;
+} => ({
+  ready: new WeakSet<Element>(),
+  controllers: new WeakMap<Element, T>(),
+});
 
 /** Iterate a registry, pruning hosts that stay detached for over a second. */
 export const eachLive = <T extends { host: Element; detachedAt?: number }>(
@@ -61,3 +53,7 @@ export const eachLive = <T extends { host: Element; detachedAt?: number }>(
 export const emit = <T>(target: Element, name: string, detail?: T): void => {
   target.dispatchEvent(new CustomEvent<T>(name, { detail, bubbles: true }));
 };
+
+/** True when an element is natively disabled or marked aria-disabled="true". */
+export const isDisabled = (el: Element): boolean =>
+  el.matches(":disabled") || el.getAttribute("aria-disabled") === "true";

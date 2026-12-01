@@ -1,25 +1,31 @@
-import { emit, initOnce } from "../../internal/dom.js";
+import { createComponent, type ComponentApi } from "../../internal/component.js";
+import { emit, findAll } from "../../internal/dom.js";
 
-type ModalHost = HTMLElement & {
- dataset: DOMStringMap & { modalReady?: string };
- _modalOverlay?: HTMLDivElement | null;
- _modalTrigger?: HTMLElement | null;
- _modalDetachTimer?: ReturnType<typeof setTimeout> | null;
+export type ModalHost = HTMLElement;
+
+export type ModalChangeDetail = { open: boolean };
+
+export type ModalController = {
+ destroy(): void;
 };
 
-type ModalTrigger = HTMLElement & {
- dataset: DOMStringMap & { modalOpenReady?: string; modalOpen?: string };
+type ModalState = {
+ overlay: HTMLDivElement | null;
+ trigger: HTMLElement | null;
+ detachTimer: ReturnType<typeof setTimeout> | null;
 };
 
-type ModalCloseButton = HTMLElement & {
- dataset: DOMStringMap & { modalCloseReady?: string };
-};
+const states = new WeakMap<ModalHost, ModalState>();
+const triggerHandlers = new Map<HTMLElement, EventListener>();
+const closeHandlers = new Map<HTMLElement, EventListener>();
 
-type ModalAPI = {
- open(host: HTMLElement | null | undefined, trigger?: HTMLElement | null): void;
- close(host: HTMLElement | null | undefined): void;
- init(root?: ParentNode): void;
- destroy(host: HTMLElement | null | undefined): void;
+const stateOf = (host: ModalHost): ModalState => {
+ let state = states.get(host);
+ if (!state) {
+ state = { overlay: null, trigger: null, detachTimer: null };
+ states.set(host, state);
+ }
+ return state;
 };
 
 
@@ -60,9 +66,10 @@ const focusable = (host: HTMLElement): HTMLElement[] =>
  Array.from(host.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => el.getClientRects().length > 0);
 
 const cancelDetachTimer = (host: ModalHost): void => {
- if (host._modalDetachTimer) {
- clearTimeout(host._modalDetachTimer);
- host._modalDetachTimer = null;
+ const state = states.get(host);
+ if (state && state.detachTimer) {
+ clearTimeout(state.detachTimer);
+ state.detachTimer = null;
  }
 };
 
@@ -74,9 +81,10 @@ const closeIfDetached = (host: ModalHost): void => {
 // the passive observer disposes of it. The prune() below is the authoritative
 // cleanup used whenever modal state is consulted.
 const scheduleDetachTimer = (host: ModalHost): void => {
- if (host._modalDetachTimer) return;
- host._modalDetachTimer = setTimeout(() => {
- host._modalDetachTimer = null;
+ const state = stateOf(host);
+ if (state.detachTimer) return;
+ state.detachTimer = setTimeout(() => {
+ state.detachTimer = null;
  closeIfDetached(host);
  }, 1000);
 };
@@ -106,17 +114,18 @@ const ensureDetachObserver = (): void => {
 
 const open = (host: HTMLElement | null | undefined, trigger?: HTMLElement | null): void => {
  if (!host) return;
- const modalHost = host as ModalHost;
+ const modalHost = host;
  if (stack.includes(modalHost)) return;
  ensureDetachObserver();
  prune();
 
- let overlay = modalHost._modalOverlay;
+ const state = stateOf(modalHost);
+ let overlay = state.overlay;
  if (!overlay) {
  overlay = document.createElement("div");
  overlay.className = "modal-overlay";
  overlay.addEventListener("click", () => close(modalHost));
- modalHost._modalOverlay = overlay;
+ state.overlay = overlay;
  }
  document.body.appendChild(overlay);
 
@@ -138,31 +147,34 @@ const open = (host: HTMLElement | null | undefined, trigger?: HTMLElement | null
  trigger.setAttribute("aria-haspopup", "dialog");
  if (!modalHost.id) modalHost.id = `modal-${++uid}`;
  trigger.setAttribute("aria-controls", modalHost.id);
- modalHost._modalTrigger = trigger;
+ stateOf(modalHost).trigger = trigger;
  }
+
+ emit(modalHost, "modalchange", { open: true } satisfies ModalChangeDetail);
 };
 
 const close = (host: HTMLElement | null | undefined): void => {
  if (!host) return;
- const modalHost = host as ModalHost;
+ const modalHost = host;
  if (!stack.includes(modalHost)) return;
 
  cancelDetachTimer(modalHost);
  modalHost.removeAttribute("data-open");
  modalHost.hidden = true;
- if (modalHost._modalOverlay) modalHost._modalOverlay.remove();
+ const state = stateOf(modalHost);
+ if (state.overlay) state.overlay.remove();
 
  stack.splice(stack.indexOf(modalHost), 1);
  if (!stack.length) unlockScroll();
 
- const trigger = modalHost._modalTrigger;
+ const trigger = state.trigger;
  if (trigger) {
  trigger.setAttribute("aria-expanded", "false");
  trigger.focus();
- modalHost._modalTrigger = null;
+ state.trigger = null;
  }
 
- emit(modalHost, "modalclose");
+ emit(modalHost, "modalchange", { open: false } satisfies ModalChangeDetail);
 };
 
 document.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -206,35 +218,81 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
  }
 });
 
-function init(root: ParentNode = document): void {
- initOnce<ModalHost>(root, "[data-modal]", "modalReady", (host) => {
- host.hidden = true;
- });
+export type ModalApi = ComponentApi<ModalHost, ModalController> & {
+ open(host: HTMLElement | null | undefined, trigger?: HTMLElement | null): void;
+ close(host: HTMLElement | null | undefined): void;
+ remove(host: HTMLElement | null | undefined): void;
+};
 
- initOnce<ModalTrigger>(root, "[data-modal-open]", "modalOpenReady", (trigger) => {
+const modal = createComponent<ModalHost, ModalController>(".modal", (host) => {
+ host.hidden = true;
+ return {
+ destroy: (): void => destroyHost(host),
+ };
+});
+
+const destroyHost = (host: ModalHost): void => {
+ close(host);
+ cancelDetachTimer(host);
+ const state = states.get(host);
+ if (state && state.overlay) state.overlay.remove();
+ states.delete(host);
+};
+
+const bindTriggers = (root: ParentNode): void => {
+ findAll<HTMLElement>(root, ".modal-open").forEach((trigger) => {
+ if (triggerHandlers.has(trigger)) return;
  trigger.setAttribute("aria-expanded", "false");
  trigger.setAttribute("aria-haspopup", "dialog");
- if (trigger.dataset.modalOpen) {
- trigger.setAttribute("aria-controls", trigger.dataset.modalOpen);
- }
- trigger.addEventListener("click", (event) => {
+ const targetId = trigger.getAttribute("data-modal-target");
+ if (targetId) trigger.setAttribute("aria-controls", targetId);
+ const onClick = (event: Event): void => {
  event.stopPropagation();
- const host = document.getElementById(trigger.dataset.modalOpen as string);
+ const host = targetId ? document.getElementById(targetId) : null;
  open(host, trigger);
+ };
+ triggerHandlers.set(trigger, onClick);
+ trigger.addEventListener("click", onClick);
  });
- });
+};
 
- initOnce<ModalCloseButton>(root, "[data-modal-close]", "modalCloseReady", (button) => {
- button.addEventListener("click", () => {
- close(button.closest<HTMLElement>("[data-modal]"));
+const bindCloseButtons = (root: ParentNode): void => {
+ findAll<HTMLElement>(root, ".modal-close").forEach((button) => {
+ if (closeHandlers.has(button)) return;
+ const onClick = (): void => {
+ close(button.closest<HTMLElement>(".modal"));
+ };
+ closeHandlers.set(button, onClick);
+ button.addEventListener("click", onClick);
  });
- });
-}
+};
 
-const destroy = (host: HTMLElement | null | undefined): void => {
+const init = (root: ParentNode = document): ModalController[] => {
+ const controllers = modal.init(root);
+ bindTriggers(root);
+ bindCloseButtons(root);
+ return controllers;
+};
+
+const unbind = (root: ParentNode, selector: string, handlers: Map<HTMLElement, EventListener>): void => {
+ findAll<HTMLElement>(root, selector).forEach((el) => {
+ const handler = handlers.get(el);
+ if (!handler) return;
+ el.removeEventListener("click", handler);
+ handlers.delete(el);
+ });
+};
+
+const destroy = (root: ParentNode = document): void => {
+ unbind(root, ".modal-open", triggerHandlers);
+ unbind(root, ".modal-close", closeHandlers);
+ modal.destroy(root);
+};
+
+const remove = (host: HTMLElement | null | undefined): void => {
  if (!host) return;
- close(host);
+ destroy(host);
  host.remove();
 };
 
-export const Modal = { open, close, init, destroy };
+export const Modal: ModalApi = { open, close, init, destroy, remove, of: modal.of };

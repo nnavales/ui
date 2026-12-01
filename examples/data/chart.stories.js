@@ -8,7 +8,7 @@ const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
 const canvas = (label) => {
  const el = document.createElement("div");
  el.className = "chart";
- el.dataset.label = label;
+ el.setAttribute("aria-label", label);
  return el;
 };
 
@@ -124,7 +124,7 @@ const card = (label) => {
  const root = document.createElement("div");
  root.style.maxWidth = "calc(var(--u) * 160)";
  const host = document.createElement("div");
- if (label) host.dataset.label = label;
+ if (label) host.setAttribute("aria-label", label);
  root.appendChild(host);
  return [root, host];
 };
@@ -132,7 +132,7 @@ const card = (label) => {
 export const Card = {
  render: () => {
  const [root, host] = card();
- Chart.mount(host, {
+ Chart.mountCard(host, {
  preset: "line",
  data: lineData,
  header: {
@@ -148,7 +148,7 @@ export const Card = {
 export const ExpandableCard = {
  render: () => {
  const [root, host] = card("Traffic by device");
- Chart.mount(host, {
+ Chart.mountCard(host, {
  preset: "bar-grouped",
  data: groupedData,
  header: {
@@ -167,7 +167,7 @@ export const ExpandableCard = {
 export const WithoutSurface = {
  render: () => {
  const [root, host] = card();
- Chart.mount(host, {
+ Chart.mountCard(host, {
  preset: "line",
  data: lineData,
  card: false,

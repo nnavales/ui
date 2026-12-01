@@ -80,9 +80,10 @@
     background: var(--hover);
 }
 
-.dropdown-menu-item[data-disabled],
-.dropdown-menu-checkbox-item[data-disabled],
-.dropdown-menu-radio-item[data-disabled] {
+.dropdown-menu-item:is(:disabled, [aria-disabled="true"]),
+.dropdown-menu-sub-trigger:is(:disabled, [aria-disabled="true"]),
+.dropdown-menu-checkbox-item:is(:disabled, [aria-disabled="true"]),
+.dropdown-menu-radio-item:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
@@ -118,8 +119,8 @@
     opacity: 0;
 }
 
-.dropdown-menu-checkbox-item[data-checked] .dropdown-menu-indicator svg,
-.dropdown-menu-radio-item[data-checked] .dropdown-menu-indicator svg {
+.dropdown-menu-checkbox-item[aria-checked="true"] .dropdown-menu-indicator svg,
+.dropdown-menu-radio-item[aria-checked="true"] .dropdown-menu-indicator svg {
     opacity: 1;
 }
 

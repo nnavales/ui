@@ -1,51 +1,25 @@
-import { eachLive, initOnce } from "../../internal/dom.js";
-type PopoverController = {
+import { createComponent, type ComponentApi } from "../../internal/component.js";
+import { emit } from "../../internal/dom.js";
+
+export type PopoverController = {
  open(): void;
  close(): void;
+ destroy(): void;
 };
 
-type PopoverHost = HTMLElement & {
- dataset: DOMStringMap & { popoverReady?: string };
- _popover?: PopoverController;
-};
+export type PopoverApi = ComponentApi<HTMLElement, PopoverController>;
 
-type PopoverInstance = {
- host: PopoverHost;
- detachedAt?: number;
- onOutsidePointerDown?: (event: PointerEvent) => void;
- onKeyDown?: (event: KeyboardEvent) => void;
- onViewportChange?: () => void;
-};
-
-type PopoverAPI = {
- init(root?: ParentNode): void;
- of(host: HTMLElement | null | undefined): PopoverController | undefined;
-};
-
-
-const instances = new Set<PopoverInstance>();
 let uid = 0;
 
-const eachInstance = (callback: (api: PopoverInstance) => void): void => eachLive(instances, callback);;
+const targetNode = (event: Event): Node | null => (event.target instanceof Node ? event.target : null);
 
-document.addEventListener("pointerdown", (event) => {
- eachInstance((api) => api.onOutsidePointerDown && api.onOutsidePointerDown(event));
-});
-document.addEventListener("keydown", (event) => {
- eachInstance((api) => api.onKeyDown && api.onKeyDown(event));
-});
-window.addEventListener("resize", () => eachInstance((api) => api.onViewportChange?.()), { passive: true });
-window.addEventListener("scroll", () => eachInstance((api) => api.onViewportChange?.()), { passive: true, capture: true });
-
-function init(root: ParentNode = document): void {
- initOnce<PopoverHost>(root, ".popover, .tooltip, .hover-card", "popoverReady", (host) => {
-
+export const Popover: PopoverApi = createComponent<HTMLElement, PopoverController>(
+ ".popover, .tooltip, .hover-card",
+ (host) => {
  const isTooltip = host.classList.contains("tooltip");
  const isHoverCard = host.classList.contains("hover-card");
  const hoverDriven = isTooltip || isHoverCard;
 
- // Prefer an explicit trigger that is a direct child so a button
- // inside the content can never be mistaken for the trigger.
  const trigger = host.querySelector<HTMLElement>(
  ":scope > .popover-trigger, :scope > .tooltip-trigger, :scope > .hover-card-trigger"
  ) || host.querySelector<HTMLElement>(
@@ -54,12 +28,27 @@ function init(root: ParentNode = document): void {
  const content = host.querySelector<HTMLElement>(
  ".popover-content, .tooltip-content, .hover-card-content"
  );
- if (!trigger || !content) return;
+ if (!trigger || !content) return {
+  open() {},
+  close() {},
+  destroy() {
+   host.removeAttribute("data-open");
+   trigger?.setAttribute("aria-expanded", "false");
+  },
+ };
 
- const api: PopoverInstance = { host };
+ const controller = new AbortController();
+ const { signal } = controller;
  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+ const frames: number[] = [];
+
  const align = host.dataset.align || "center";
  const gap = 8;
+ const sideClass = ["top", "bottom", "left", "right"]
+  .find((name) => ["tooltip", "popover", "hover-card"]
+  .some((prefix) => host.classList.contains(`${prefix}-${name}`)));
+ const preferredSide = host.dataset.side || sideClass ||
+  (isTooltip ? "top" : "bottom");
 
  const isOpen = (): boolean => host.hasAttribute("data-open");
 
@@ -73,20 +62,13 @@ function init(root: ParentNode = document): void {
  const vw = window.innerWidth;
  const vh = window.innerHeight;
 
- const sideClass = ["top", "bottom", "left", "right"]
- .find((name) => ["tooltip", "popover", "hover-card"]
- .some((prefix) => host.classList.contains(`${prefix}-${name}`)));
- const preferred = host.dataset.side || sideClass ||
- (isTooltip ? "top" : "bottom");
-
- // NaN mirrors the original arithmetic when data-side is unrecognized.
  let top = NaN;
  let left = NaN;
- let side = preferred;
+ let side = preferredSide;
 
- if (preferred === "left" || preferred === "right") {
+ if (preferredSide === "left" || preferredSide === "right") {
  top = t.top + (t.height - c.height) / 2;
- if (preferred === "left") {
+ if (preferredSide === "left") {
  left = t.left - gap - c.width;
  if (left < gap && t.right + gap + c.width < vw - gap) {
  left = t.right + gap;
@@ -99,7 +81,7 @@ function init(root: ParentNode = document): void {
  side = "left";
  }
  }
- } else if (preferred === "bottom") {
+ } else if (preferredSide === "bottom") {
  top = t.bottom + gap;
  if (top + c.height > vh - gap && t.top - gap - c.height > gap) {
  top = t.top - gap - c.height;
@@ -124,42 +106,59 @@ function init(root: ParentNode = document): void {
 
  content.style.top = `${top}px`;
  content.style.left = `${left}px`;
- content.setAttribute("data-side", side);
+ content.setAttribute("data-placement", side);
+ };
+
+ const requestFrame = (callback: () => void): void => {
+ frames.push(requestAnimationFrame(callback));
  };
 
  const open = (): void => {
  if (isOpen()) return;
  host.setAttribute("data-open", "");
+ emit(host, "popoverchange", { open: true });
  if (!hoverDriven) {
  trigger.setAttribute("aria-expanded", "true");
  const target = content.querySelector<HTMLElement>(
  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
  );
- if (target) requestAnimationFrame(() => { if (isOpen()) target.focus(); });
+ if (target) requestFrame(() => { if (isOpen()) target.focus(); });
  }
- requestAnimationFrame(() => { if (isOpen()) position(); });
+ requestFrame(() => { if (isOpen()) position(); });
  };
 
  const close = (): void => {
  if (!isOpen()) return;
  clearTimeout(closeTimer);
+ closeTimer = undefined;
  host.removeAttribute("data-open");
  if (!hoverDriven) trigger.setAttribute("aria-expanded", "false");
+ emit(host, "popoverchange", { open: false });
  };
 
- host._popover = { open, close };
+ const destroy = (): void => {
+ clearTimeout(closeTimer);
+ closeTimer = undefined;
+ for (const id of frames) cancelAnimationFrame(id);
+ frames.length = 0;
+ controller.abort();
+ host.removeAttribute("data-open");
+ trigger.setAttribute("aria-expanded", "false");
+ content.removeAttribute("data-placement");
+ };
 
  if (hoverDriven) {
- const cancelClose = (): void => { clearTimeout(closeTimer); open(); };
- host.addEventListener("pointerenter", cancelClose);
+ const cancelClose = (): void => { clearTimeout(closeTimer); closeTimer = undefined; open(); };
+ host.addEventListener("pointerenter", cancelClose, { signal });
  host.addEventListener("pointerleave", () => {
  clearTimeout(closeTimer);
  closeTimer = setTimeout(close, 60);
- });
- host.addEventListener("focusin", cancelClose);
+ }, { signal });
+ host.addEventListener("focusin", cancelClose, { signal });
  host.addEventListener("focusout", (event: FocusEvent) => {
- if (!host.contains(event.relatedTarget as Node | null)) close();
- });
+ const related = event.relatedTarget;
+ if (!(related instanceof Node) || !host.contains(related)) close();
+ }, { signal });
  } else {
  trigger.setAttribute("aria-haspopup", "dialog");
  trigger.setAttribute("aria-expanded", "false");
@@ -168,31 +167,27 @@ function init(root: ParentNode = document): void {
  event.stopPropagation();
  if (isOpen()) close();
  else open();
- });
+ }, { signal });
  }
 
- api.onOutsidePointerDown = (event) => {
- if (isOpen() && !host.contains(event.target as Node | null)) {
+ document.addEventListener("pointerdown", (event) => {
+ if (isOpen() && !host.contains(targetNode(event))) {
  const hadFocus = host.contains(document.activeElement);
  close();
  if (hadFocus) trigger.focus();
  }
- };
+ }, { signal });
 
- api.onKeyDown = (event) => {
+ document.addEventListener("keydown", (event) => {
  if (event.key !== "Escape" || !isOpen()) return;
  const hadFocus = host.contains(document.activeElement);
  close();
  if (hadFocus) trigger.focus();
- };
+ }, { signal });
 
- api.onViewportChange = () => { if (isOpen()) position(); };
- instances.add(api);
- });
-}
+ window.addEventListener("resize", () => { if (isOpen()) position(); }, { passive: true, signal });
+ window.addEventListener("scroll", () => { if (isOpen()) position(); }, { passive: true, capture: true, signal });
 
-export const Popover: PopoverAPI = {
- init,
- of(host) { return (host as PopoverHost | null | undefined)?._popover; },
-};
-
+ return { open, close, destroy };
+ }
+);

@@ -54,7 +54,7 @@ export const CheckboxAndRadio = story(`
  <button class="btn dropdown-menu-trigger" type="button">Preferences</button>
  <div class="dropdown-menu-content">
  <div class="dropdown-menu-label">Options</div>
- <button class="dropdown-menu-checkbox-item" type="button" data-checked aria-checked="true" data-value="compact">
+ <button class="dropdown-menu-checkbox-item" type="button" aria-checked="true" data-value="compact">
  <span class="dropdown-menu-indicator">${checkIcon}</span>Compact density
  </button>
  <button class="dropdown-menu-checkbox-item" type="button" aria-checked="false" data-value="motion">
@@ -63,7 +63,7 @@ export const CheckboxAndRadio = story(`
  <div class="dropdown-menu-separator" role="separator"></div>
  <div class="dropdown-menu-label">Theme</div>
  <div class="dropdown-menu-radio-group" role="group" aria-label="Theme">
- <button class="dropdown-menu-radio-item" type="button" data-checked aria-checked="true" data-value="dark">
+ <button class="dropdown-menu-radio-item" type="button" aria-checked="true" data-value="dark">
  <span class="dropdown-menu-indicator">${dotIcon}</span>Dark
  </button>
  <button class="dropdown-menu-radio-item" type="button" aria-checked="false" data-value="light">
@@ -78,26 +78,26 @@ export const CheckboxAndRadio = story(`
 `);
 
 export const Disabled = story(`
- <p class="caption">Items with <code>data-disabled</code> cannot be activated.</p>
+ <p class="caption">Items with <code>disabled</code> cannot be activated.</p>
  <div class="dropdown-menu" data-align="start">
  <button class="btn dropdown-menu-trigger" type="button">Permissions</button>
  <div class="dropdown-menu-content">
  <div class="dropdown-menu-label">Team access</div>
  <button class="dropdown-menu-item" type="button" data-value="viewer">Viewer</button>
  <button class="dropdown-menu-item" type="button" data-value="editor">Editor</button>
- <button class="dropdown-menu-item" type="button" data-disabled data-value="owner">Owner</button>
+ <button class="dropdown-menu-item" type="button" disabled data-value="owner">Owner</button>
  <div class="dropdown-menu-separator" role="separator"></div>
- <button class="dropdown-menu-checkbox-item" type="button" data-checked aria-checked="true" data-value="notify">
+ <button class="dropdown-menu-checkbox-item" type="button" aria-checked="true" data-value="notify">
  <span class="dropdown-menu-indicator">${checkIcon}</span>Notify me
  </button>
- <button class="dropdown-menu-checkbox-item" type="button" data-disabled aria-checked="false" data-value="digest">
+ <button class="dropdown-menu-checkbox-item" type="button" disabled aria-checked="false" data-value="digest">
  <span class="dropdown-menu-indicator">${checkIcon}</span>Daily digest
  </button>
  <div class="dropdown-menu-radio-group" role="group" aria-label="Visibility">
- <button class="dropdown-menu-radio-item" type="button" data-checked aria-checked="true" data-value="public">
+ <button class="dropdown-menu-radio-item" type="button" aria-checked="true" data-value="public">
  <span class="dropdown-menu-indicator">${dotIcon}</span>Public
  </button>
- <button class="dropdown-menu-radio-item" type="button" data-disabled aria-checked="false" data-value="private">
+ <button class="dropdown-menu-radio-item" type="button" disabled aria-checked="false" data-value="private">
  <span class="dropdown-menu-indicator">${dotIcon}</span>Private
  </button>
  </div>
@@ -135,7 +135,7 @@ export const Submenu = story(`
  <button class="dropdown-menu-item" type="button" data-value="email">By email</button>
  <button class="dropdown-menu-item" type="button" data-value="link">Create link</button>
  <div class="dropdown-menu-separator" role="separator"></div>
- <button class="dropdown-menu-item" type="button" data-disabled data-value="contacts">Import contacts</button>
+ <button class="dropdown-menu-item" type="button" disabled data-value="contacts">Import contacts</button>
  </div>
  </div>
  <button class="dropdown-menu-item" type="button" data-value="copy">
@@ -156,10 +156,10 @@ export const Shortcuts = story(`
  <button class="dropdown-menu-item" type="button" data-value="undo">Undo <span class="dropdown-menu-shortcut">⌘Z</span></button>
  <button class="dropdown-menu-item" type="button" data-value="redo">Redo <span class="dropdown-menu-shortcut">⇧⌘Z</span></button>
  <div class="dropdown-menu-separator" role="separator"></div>
- <button class="dropdown-menu-checkbox-item" type="button" data-checked aria-checked="true" data-value="wrap">
+ <button class="dropdown-menu-checkbox-item" type="button" aria-checked="true" data-value="wrap">
  <span class="dropdown-menu-indicator">${checkIcon}</span>Wrap lines <span class="dropdown-menu-shortcut">⌘W</span>
  </button>
- <button class="dropdown-menu-radio-item" type="button" data-checked aria-checked="true" data-value="soft">
+ <button class="dropdown-menu-radio-item" type="button" aria-checked="true" data-value="soft">
  <span class="dropdown-menu-indicator">${dotIcon}</span>Soft wrap <span class="dropdown-menu-shortcut">⌥⌘W</span>
  </button>
  </div>
@@ -186,11 +186,11 @@ export const Gallery = story(`
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 60),1fr));gap:calc(var(--u) * 12) calc(var(--u) * 6);align-items:start;">
  ${specimen("Default", basicContent)}
  ${specimen("Checked", `
- <button class="dropdown-menu-checkbox-item" type="button" data-checked aria-checked="true">
+ <button class="dropdown-menu-checkbox-item" type="button" aria-checked="true">
  <span class="dropdown-menu-indicator">${checkIcon}</span>Enabled
  </button>
  <div class="dropdown-menu-radio-group" role="group" aria-label="Mode">
- <button class="dropdown-menu-radio-item" type="button" data-checked aria-checked="true">
+ <button class="dropdown-menu-radio-item" type="button" aria-checked="true">
  <span class="dropdown-menu-indicator">${dotIcon}</span>Auto
  </button>
  <button class="dropdown-menu-radio-item" type="button" aria-checked="false">
@@ -199,11 +199,11 @@ export const Gallery = story(`
  </div>
  `)}
  ${specimen("Disabled", `
- <button class="dropdown-menu-item" type="button" data-disabled>Unavailable</button>
- <button class="dropdown-menu-checkbox-item" type="button" data-disabled aria-checked="false">
+ <button class="dropdown-menu-item" type="button" disabled>Unavailable</button>
+ <button class="dropdown-menu-checkbox-item" type="button" disabled aria-checked="false">
  <span class="dropdown-menu-indicator">${checkIcon}</span>Disabled
  </button>
- <button class="dropdown-menu-radio-item" type="button" data-disabled aria-checked="false">
+ <button class="dropdown-menu-radio-item" type="button" disabled aria-checked="false">
  <span class="dropdown-menu-indicator">${dotIcon}</span>Disabled
  </button>
  `)}

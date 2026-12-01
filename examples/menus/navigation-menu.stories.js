@@ -4,7 +4,7 @@ const openFirstMenu = (root) => {
 };
 
 const activateActiveLink = (root) => {
- root.querySelector(".navigation-menu-item[data-active] > .navigation-menu-link")?.click();
+ root.querySelector('.navigation-menu-link[aria-current="page"]')?.click();
 };
 
 const story = (markup, interact = openFirstMenu) => ({
@@ -91,13 +91,13 @@ export const Groups = story(`
 `);
 
 export const ActiveLink = story(`
- <p class="caption">The active link carries <code>data-active</code> and <code>aria-current</code>; the indicator follows it.</p>
+ <p class="caption">The active link carries <code>aria-current="page"</code>; the indicator follows it.</p>
  <nav class="navigation-menu" aria-label="Workspace navigation">
  <ul class="navigation-menu-list">
  <li class="navigation-menu-item">
  <a class="navigation-menu-link" href="#overview">Overview</a>
  </li>
- <li class="navigation-menu-item" data-active>
+ <li class="navigation-menu-item">
  <a class="navigation-menu-link" href="#projects" aria-current="page">Projects</a>
  </li>
  <li class="navigation-menu-item">
@@ -201,7 +201,7 @@ export const Gallery = story(`
  `)}
  ${specimen("Active link", `
  <li class="navigation-menu-item"><a class="navigation-menu-link" href="#overview">Overview</a></li>
- <li class="navigation-menu-item" data-active>
+ <li class="navigation-menu-item">
  <a class="navigation-menu-link" href="#projects" aria-current="page">Projects</a>
  </li>
  <li class="navigation-menu-item">
@@ -230,7 +230,7 @@ export const Gallery = story(`
  </div>
 `, (root) => {
  root.querySelectorAll(".navigation-menu").forEach((nav) => {
- const active = nav.querySelector(".navigation-menu-item[data-active] > .navigation-menu-link");
+ const active = nav.querySelector('.navigation-menu-link[aria-current="page"]');
  if (active) active.click();
  else nav.querySelector(".navigation-menu-trigger")?.click();
  });

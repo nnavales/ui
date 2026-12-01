@@ -65,7 +65,7 @@ export const CheckboxAndRadio = story(`
  <div class="context-menu-trigger" style="${triggerStyle}">Right-click for view options</div>
  <div class="context-menu-content">
  <div class="context-menu-label">Show</div>
- <button class="context-menu-checkbox-item" type="button" data-checked aria-checked="true" data-value="grid">
+ <button class="context-menu-checkbox-item" type="button" aria-checked="true" data-value="grid">
  <span class="context-menu-indicator">${checkIcon}</span>Grid
  </button>
  <button class="context-menu-checkbox-item" type="button" aria-checked="false" data-value="rulers">
@@ -74,7 +74,7 @@ export const CheckboxAndRadio = story(`
  <div class="context-menu-separator" role="separator"></div>
  <div class="context-menu-label">Zoom</div>
  <div class="context-menu-radio-group" role="group" aria-label="Zoom">
- <button class="context-menu-radio-item" type="button" data-checked aria-checked="true" data-value="fit">
+ <button class="context-menu-radio-item" type="button" aria-checked="true" data-value="fit">
  <span class="context-menu-indicator">${dotIcon}</span>Fit to screen
  </button>
  <button class="context-menu-radio-item" type="button" aria-checked="false" data-value="100">
@@ -89,25 +89,25 @@ export const CheckboxAndRadio = story(`
 `);
 
 export const Disabled = story(`
- <p class="caption">Items carrying <code>data-disabled</code> are inert and dimmed.</p>
+ <p class="caption">Items carrying <code>disabled</code> are inert and dimmed.</p>
  <div class="context-menu">
  <div class="context-menu-trigger" style="${triggerStyle}">Right-click for permissions</div>
  <div class="context-menu-content">
  <div class="context-menu-label">Access</div>
  <button class="context-menu-item" type="button" data-value="view">View</button>
- <button class="context-menu-item" type="button" data-disabled data-value="edit">Edit</button>
- <button class="context-menu-checkbox-item" type="button" data-checked aria-checked="true" data-value="comments">
+ <button class="context-menu-item" type="button" disabled data-value="edit">Edit</button>
+ <button class="context-menu-checkbox-item" type="button" aria-checked="true" data-value="comments">
  <span class="context-menu-indicator">${checkIcon}</span>Comments
  </button>
- <button class="context-menu-checkbox-item" type="button" data-disabled aria-checked="false" data-value="download">
+ <button class="context-menu-checkbox-item" type="button" disabled aria-checked="false" data-value="download">
  <span class="context-menu-indicator">${checkIcon}</span>Download
  </button>
  <div class="context-menu-separator" role="separator"></div>
  <div class="context-menu-radio-group" role="group" aria-label="Role">
- <button class="context-menu-radio-item" type="button" data-checked aria-checked="true" data-value="viewer">
+ <button class="context-menu-radio-item" type="button" aria-checked="true" data-value="viewer">
  <span class="context-menu-indicator">${dotIcon}</span>Viewer
  </button>
- <button class="context-menu-radio-item" type="button" data-disabled aria-checked="false" data-value="admin">
+ <button class="context-menu-radio-item" type="button" disabled aria-checked="false" data-value="admin">
  <span class="context-menu-indicator">${dotIcon}</span>Admin
  </button>
  </div>
@@ -143,7 +143,7 @@ export const Submenu = story(`
  <button class="context-menu-item" type="button" data-value="email">By email</button>
  <button class="context-menu-item" type="button" data-value="link">Create link</button>
  <div class="context-menu-separator" role="separator"></div>
- <button class="context-menu-item" type="button" data-disabled data-value="contacts">Import contacts</button>
+ <button class="context-menu-item" type="button" disabled data-value="contacts">Import contacts</button>
  </div>
  </div>
  <button class="context-menu-item" type="button" data-value="copy">
@@ -164,10 +164,10 @@ export const Shortcuts = story(`
  <button class="context-menu-item" type="button" data-value="undo">Undo <span class="context-menu-shortcut">⌘Z</span></button>
  <button class="context-menu-item" type="button" data-value="redo">Redo <span class="context-menu-shortcut">⇧⌘Z</span></button>
  <div class="context-menu-separator" role="separator"></div>
- <button class="context-menu-checkbox-item" type="button" data-checked aria-checked="true" data-value="wrap">
+ <button class="context-menu-checkbox-item" type="button" aria-checked="true" data-value="wrap">
  <span class="context-menu-indicator">${checkIcon}</span>Wrap lines <span class="context-menu-shortcut">⌘W</span>
  </button>
- <button class="context-menu-radio-item" type="button" data-checked aria-checked="true" data-value="soft">
+ <button class="context-menu-radio-item" type="button" aria-checked="true" data-value="soft">
  <span class="context-menu-indicator">${dotIcon}</span>Soft wrap <span class="context-menu-shortcut">⌥⌘W</span>
  </button>
  </div>
@@ -196,11 +196,11 @@ export const Gallery = story(`
  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 55),1fr));gap:calc(var(--u) * 12) calc(var(--u) * 6);align-items:start;">
  ${specimen("Default", basicContent)}
  ${specimen("Checked", `
- <button class="context-menu-checkbox-item" type="button" data-checked aria-checked="true">
+ <button class="context-menu-checkbox-item" type="button" aria-checked="true">
  <span class="context-menu-indicator">${checkIcon}</span>Enabled
  </button>
  <div class="context-menu-radio-group" role="group" aria-label="Mode">
- <button class="context-menu-radio-item" type="button" data-checked aria-checked="true">
+ <button class="context-menu-radio-item" type="button" aria-checked="true">
  <span class="context-menu-indicator">${dotIcon}</span>Auto
  </button>
  <button class="context-menu-radio-item" type="button" aria-checked="false">
@@ -209,11 +209,11 @@ export const Gallery = story(`
  </div>
  `)}
  ${specimen("Disabled", `
- <button class="context-menu-item" type="button" data-disabled>Unavailable</button>
- <button class="context-menu-checkbox-item" type="button" data-disabled aria-checked="false">
+ <button class="context-menu-item" type="button" disabled>Unavailable</button>
+ <button class="context-menu-checkbox-item" type="button" disabled aria-checked="false">
  <span class="context-menu-indicator">${checkIcon}</span>Disabled
  </button>
- <button class="context-menu-radio-item" type="button" data-disabled aria-checked="false">
+ <button class="context-menu-radio-item" type="button" disabled aria-checked="false">
  <span class="context-menu-indicator">${dotIcon}</span>Disabled
  </button>
  `)}

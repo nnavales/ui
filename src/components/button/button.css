@@ -28,8 +28,7 @@
 }
 
 .btn:disabled,
-.btn[aria-disabled="true"],
-.btn[data-disabled] {
+.btn[aria-disabled="true"] {
     pointer-events: none;
     opacity: 0.5;
 }

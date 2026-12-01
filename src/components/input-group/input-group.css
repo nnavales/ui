@@ -29,53 +29,28 @@
     background: transparent;
 }
 
-.input-group .input[data-invalid],
-.input-group .input[aria-invalid="true"],
-.input-group .input.input-invalid,
-.input-group .input:user-invalid,
-.input-group .textarea[data-invalid],
-.input-group .textarea[aria-invalid="true"],
-.input-group .textarea:user-invalid {
+.input-group .input:is([aria-invalid="true"], :user-invalid),
+.input-group .textarea:is([aria-invalid="true"], :user-invalid) {
     background: transparent;
 }
 
-.input-group:has(.input[data-invalid]),
-.input-group:has(.input[aria-invalid="true"]),
-.input-group:has(.input.input-invalid),
-.input-group:has(.input:user-invalid),
-.input-group:has(.textarea[data-invalid]),
-.input-group:has(.textarea[aria-invalid="true"]),
-.input-group:has(.textarea:user-invalid) {
+.input-group:has(.input:is([aria-invalid="true"], :user-invalid)),
+.input-group:has(.textarea:is([aria-invalid="true"], :user-invalid)) {
     background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
 }
 
-.input-group:has(.input-secondary[data-invalid]),
-.input-group:has(.input-secondary[aria-invalid="true"]),
-.input-group:has(.input-secondary.input-invalid),
-.input-group:has(.input-secondary:user-invalid),
-.input-group:has(.textarea-secondary[data-invalid]),
-.input-group:has(.textarea-secondary[aria-invalid="true"]),
-.input-group:has(.textarea-secondary:user-invalid) {
+.input-group:has(.input-secondary:is([aria-invalid="true"], :user-invalid)),
+.input-group:has(.textarea-secondary:is([aria-invalid="true"], :user-invalid)) {
     background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
 }
 
-.input-group:has(.input[data-invalid]) .input-group-addon,
-.input-group:has(.input[aria-invalid="true"]) .input-group-addon,
-.input-group:has(.input.input-invalid) .input-group-addon,
-.input-group:has(.input:user-invalid) .input-group-addon,
-.input-group:has(.textarea[data-invalid]) .input-group-addon,
-.input-group:has(.textarea[aria-invalid="true"]) .input-group-addon,
-.input-group:has(.textarea:user-invalid) .input-group-addon {
+.input-group:has(.input:is([aria-invalid="true"], :user-invalid)) .input-group-addon,
+.input-group:has(.textarea:is([aria-invalid="true"], :user-invalid)) .input-group-addon {
     color: var(--destructive);
 }
 
-.input-group:has(.input[data-invalid]) .input-group-addon .btn,
-.input-group:has(.input[aria-invalid="true"]) .input-group-addon .btn,
-.input-group:has(.input.input-invalid) .input-group-addon .btn,
-.input-group:has(.input:user-invalid) .input-group-addon .btn,
-.input-group:has(.textarea[data-invalid]) .input-group-addon .btn,
-.input-group:has(.textarea[aria-invalid="true"]) .input-group-addon .btn,
-.input-group:has(.textarea:user-invalid) .input-group-addon .btn {
+.input-group:has(.input:is([aria-invalid="true"], :user-invalid)) .input-group-addon .btn,
+.input-group:has(.textarea:is([aria-invalid="true"], :user-invalid)) .input-group-addon .btn {
     color: var(--destructive);
 }
 
@@ -128,22 +103,12 @@
     color: inherit;
 }
 
-.input-group:has(.input-secondary[data-invalid]),
-.input-group:has(.input-secondary[aria-invalid="true"]),
-.input-group:has(.input-secondary.input-invalid),
-.input-group:has(.input-secondary:user-invalid),
-.input-group:has(.textarea-secondary[data-invalid]),
-.input-group:has(.textarea-secondary[aria-invalid="true"]),
-.input-group:has(.textarea-secondary:user-invalid) {
+.input-group:has(.input-secondary:is([aria-invalid="true"], :user-invalid)),
+.input-group:has(.textarea-secondary:is([aria-invalid="true"], :user-invalid)) {
     color: var(--destructive);
 }
 
-.input-group:has(.input-secondary[data-invalid]) :is(.input-group-addon, .input-group-addon .btn),
-.input-group:has(.input-secondary[aria-invalid="true"]) :is(.input-group-addon, .input-group-addon .btn),
-.input-group:has(.input-secondary.input-invalid) :is(.input-group-addon, .input-group-addon .btn),
-.input-group:has(.input-secondary:user-invalid) :is(.input-group-addon, .input-group-addon .btn),
-.input-group:has(.textarea-secondary[data-invalid]) :is(.input-group-addon, .input-group-addon .btn),
-.input-group:has(.textarea-secondary[aria-invalid="true"]) :is(.input-group-addon, .input-group-addon .btn),
-.input-group:has(.textarea-secondary:user-invalid) :is(.input-group-addon, .input-group-addon .btn) {
+.input-group:has(.input-secondary:is([aria-invalid="true"], :user-invalid)) :is(.input-group-addon, .input-group-addon .btn),
+.input-group:has(.textarea-secondary:is([aria-invalid="true"], :user-invalid)) :is(.input-group-addon, .input-group-addon .btn) {
     color: var(--destructive);
 }

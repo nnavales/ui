@@ -86,8 +86,8 @@
     background: var(--hover);
 }
 
-.command-item[data-disabled],
-.command-item[data-disabled]:hover {
+.command-item:is(:disabled, [aria-disabled="true"]),
+.command-item:is(:disabled, [aria-disabled="true"]):hover {
     opacity: 0.5;
     background: transparent;
     cursor: not-allowed;

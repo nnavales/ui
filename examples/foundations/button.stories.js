@@ -71,8 +71,6 @@ export const Disabled = {
  view(
  [
  button({ label: "Disabled attribute", attrs: "disabled" }),
- button({ label: "aria-disabled", attrs: 'aria-disabled="true"' }),
- button({ label: "data-disabled", attrs: "data-disabled" }),
  ].join(""),
  "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center",
  ),

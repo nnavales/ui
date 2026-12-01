@@ -14,10 +14,17 @@ const browser = await chromium.launch({
   args: ["--no-sandbox", "--disable-dev-shm-usage"],
 });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const runtimeErrors = [];
+page.on("pageerror", (error) => runtimeErrors.push(`pageerror: ${error.message}`));
+page.on("console", (msg) => {
+  if (msg.type() === "error") runtimeErrors.push(`console.error: ${msg.text()}`);
+});
 await page.goto(entry, { waitUntil: "networkidle" });
 
-const errors = [];
+const errors = [...runtimeErrors];
 const check = (condition, message) => { if (!condition) errors.push(message); };
+const storyCount = await page.$$eval(".story", (els) => els.length);
+check(storyCount > 0, only ? `no stories matched --only=${only}` : "no stories rendered");
 const px = async (selector, property) =>
   parseFloat(await page.$eval(selector, (el, prop) => getComputedStyle(el).getPropertyValue(prop), property));
 const unit = () => page.$eval("html", (el) => parseFloat(el.dataset.u));

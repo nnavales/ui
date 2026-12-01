@@ -78,10 +78,12 @@
     height: calc(var(--u) * 4);
 }
 
-.toast[data-type="success"] .toast-icon { color: var(--success); }
-.toast[data-type="info"] .toast-icon { color: var(--info); }
-.toast[data-type="warning"] .toast-icon { color: var(--warning); }
-.toast[data-type="error"] .toast-icon { color: var(--destructive); }
+.toast-success .toast-icon { color: var(--success); }
+.toast-info .toast-icon { color: var(--info); }
+.toast-warning .toast-icon { color: var(--warning); }
+.toast-error .toast-icon { color: var(--destructive); }
+.toast-loading .toast-icon,
+.toast-default .toast-icon { color: var(--muted-foreground); }
 
 .toast-content {
     display: flex;

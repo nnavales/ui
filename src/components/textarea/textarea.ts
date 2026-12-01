@@ -1,10 +1,11 @@
-import { findAll, initOnce } from "../../internal/dom.js";
+import { createComponent } from "../../internal/component.js";
 import { Icons } from "../icon/icons.js";
 
-type TextareaWrapper = HTMLElement & {
- dataset: DOMStringMap & { resizeReady?: string };
- _textareaResizeDown?: (event: PointerEvent) => void;
-};
+type TextareaWrapper = HTMLElement;
+
+interface TextareaController {
+ destroy(): void;
+}
 
 
 const GRIP_PX = 20;
@@ -23,16 +24,15 @@ const ensureDetachObserver = (): void => {
  detachObserver.observe(document.body, { childList: true, subtree: true });
 };
 
-function init(root: ParentNode = document): void {
+const Textarea = createComponent<TextareaWrapper, TextareaController>(".textarea-wrapper", (wrapper) => {
  ensureDetachObserver();
- initOnce<TextareaWrapper>(root, ".textarea-wrapper", "resizeReady", (wrapper) => {
 
  if (!wrapper.querySelector(".textarea-grip")) {
  wrapper.appendChild(Icons.create("resize", "textarea-grip"));
  }
 
  const textarea = wrapper.querySelector<HTMLTextAreaElement>(".textarea");
- if (!textarea || textarea.disabled) return;
+ if (!textarea || textarea.disabled) return { destroy: (): void => {} };
 
  let startY = 0;
  let startHeight = 0;
@@ -85,22 +85,15 @@ function init(root: ParentNode = document): void {
  document.addEventListener("pointerup", onUp);
  document.addEventListener("pointercancel", onUp);
  };
- wrapper._textareaResizeDown = onDown;
  wrapper.addEventListener("pointerdown", onDown);
- });
-}
 
-const destroy = (host: ParentNode): void => {
- findAll(host, ".textarea-wrapper").forEach((node) => {
- const wrapper = node as TextareaWrapper;
+ return {
+ destroy: (): void => {
  const release = activeDrags.get(wrapper);
  if (release) release();
- if (wrapper._textareaResizeDown) {
- wrapper.removeEventListener("pointerdown", wrapper._textareaResizeDown);
- delete wrapper._textareaResizeDown;
- }
- delete wrapper.dataset.resizeReady;
- });
-};
+ wrapper.removeEventListener("pointerdown", onDown);
+ },
+ };
+});
 
-export const Textarea = { init, destroy };
+export { Textarea };

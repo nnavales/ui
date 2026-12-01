@@ -36,7 +36,7 @@ export const Gallery = {
  .map((variant) => cell(variant.label, input(variant)))
  .join("")}${cell("File", `<input class="input" type="file">`)}${cell(
  "Secondary + invalid",
- input({ cls: "input-secondary input-invalid", attrs: 'data-invalid value="bad"' }),
+ input({ cls: "input-secondary", attrs: 'aria-invalid="true" value="bad"' }),
  )}</div>`,
  "padding:calc(var(--u) * 4)",
  );

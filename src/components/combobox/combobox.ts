@@ -1,14 +1,9 @@
-import { emit, initOnce } from "../../internal/dom.js";
+import { createComponent } from "../../internal/component.js";
+import { emit, isDisabled } from "../../internal/dom.js";
 import { Icons } from "../icon/icons.js";
 
-interface ComboboxController {
- isOpen(): boolean;
- close(): void;
-}
-
-type ComboboxElement = HTMLElement & ComboboxController & {
- dataset: DOMStringMap & { comboboxReady?: string; prunePending?: string };
- _combobox?: ComboboxController;
+type ComboboxController = {
+ destroy(): void;
 };
 
 type SelectedEntry = {
@@ -16,35 +11,19 @@ type SelectedEntry = {
  item: HTMLElement;
 };
 
-
 let uid = 0;
 
-const instances = new Set<ComboboxElement>();
-document.addEventListener("pointerdown", (event: PointerEvent) => {
- instances.forEach((host) => {
- if (!host.isConnected) {
- if (!host.dataset.prunePending) {
- host.dataset.prunePending = "true";
- setTimeout(() => {
- delete host.dataset.prunePending;
- if (!host.isConnected) instances.delete(host);
- }, 1000);
- }
- return;
- }
- const api = host._combobox;
- if (api && api.isOpen() && !host.contains(event.target as Node | null)) api.close();
- });
-});
+const targetNode = (event: Event): Node | null => (event.target instanceof Node ? event.target : null);
 
-function init(root: ParentNode = document): void {
- initOnce<ComboboxElement>(root, ".combobox", "comboboxReady", (combobox) => {
-
+export const Combobox = createComponent<HTMLElement, ComboboxController>(".combobox", (combobox) => {
  const input = combobox.querySelector<HTMLInputElement>(".combobox-input, .combobox-chips-input");
  const content = combobox.querySelector<HTMLElement>(".combobox-content");
- if (!input || !content) return;
+ if (!input || !content) return { destroy() {} };
 
- const multiple = combobox.hasAttribute("data-multiple");
+ const controller = new AbortController();
+ const { signal } = controller;
+
+ const multiple = combobox.hasAttribute("aria-multiselectable");
  const items = Array.from(combobox.querySelectorAll<HTMLElement>(".combobox-item"));
  const groups = Array.from(combobox.querySelectorAll<HTMLElement>(".combobox-group"));
  items.forEach((item) => {
@@ -59,7 +38,7 @@ function init(root: ParentNode = document): void {
  if (clearButton && !clearButton.firstElementChild) clearButton.innerHTML = Icons.x;
  const placeholder = input.placeholder;
  const selected: SelectedEntry[] = items
- .filter((item) => item.hasAttribute("data-selected"))
+ .filter((item) => item.getAttribute("aria-selected") === "true")
  .map((item) => ({ value: item.dataset.value || (item.textContent ?? "").trim(), item }));
 
  let slot: HTMLElement | null = combobox.querySelector<HTMLElement>(".combobox-selected-icon");
@@ -67,7 +46,7 @@ function init(root: ParentNode = document): void {
  slot = document.createElement("span");
  slot.className = "combobox-selected-icon";
  slot.setAttribute("aria-hidden", "true");
- (input.parentNode as Node).insertBefore(slot, input);
+ input.parentNode?.insertBefore(slot, input);
  }
  const iconSlot: HTMLElement = slot;
 
@@ -78,8 +57,8 @@ function init(root: ParentNode = document): void {
  const icon = [...item.querySelectorAll("svg")]
  .find((svg) => !svg.closest(".combobox-check"));
  if (!icon) return;
- const clone = icon.cloneNode(true) as Element;
- clone.setAttribute("aria-hidden", "true");
+ const clone = icon.cloneNode(true);
+ clone instanceof Element && clone.setAttribute("aria-hidden", "true");
  iconSlot.appendChild(clone);
  };
 
@@ -115,12 +94,14 @@ function init(root: ParentNode = document): void {
  };
 
  const setHintIcon = (hint: HTMLElement, direction: string): void => {
- hint.setAttribute("data-direction", direction);
+ hint.setAttribute("data-placement", direction);
  const name = direction === "up" ? "chevronUp" : "chevronDown";
- const host = hint.querySelector<HTMLElement>("[data-icon]");
- if (host && host.dataset.icon === name) return;
- if (host) host.replaceWith(Icons.create(name));
- else hint.appendChild(Icons.create(name));
+ const existing = hint.querySelector<HTMLElement>("[data-icon], .combobox-hint-icon");
+ const next = Icons.create(name);
+ next.removeAttribute("data-icon");
+ next.classList.add("combobox-hint-icon");
+ if (existing) existing.replaceWith(next);
+ else hint.appendChild(next);
  };
 
  const updateHint = (): void => {
@@ -153,9 +134,11 @@ function init(root: ParentNode = document): void {
  const icon = entry.item && [...entry.item.querySelectorAll("svg")]
  .find((svg) => !svg.closest(".combobox-check"));
  if (icon) {
- const clone = icon.cloneNode(true) as Element;
+ const clone = icon.cloneNode(true);
+ if (clone instanceof Element) {
  clone.setAttribute("aria-hidden", "true");
  chip.appendChild(clone);
+ }
  }
  const label = document.createElement("span");
  label.className = "combobox-chip-label";
@@ -170,11 +153,10 @@ function init(root: ParentNode = document): void {
  remove.addEventListener("click", () => {
  selected.splice(index, 1);
  if (entry.item && !selected.some((other) => other.item === entry.item)) {
- entry.item.removeAttribute("data-selected");
  entry.item.setAttribute("aria-selected", "false");
  }
  renderChips();
- });
+ }, { signal });
  chip.appendChild(remove);
  chips.insertBefore(chip, input);
  });
@@ -187,22 +169,16 @@ function init(root: ParentNode = document): void {
  const index = selected.findIndex((entry) => entry.item === item);
  if (index >= 0) {
  selected.splice(index, 1);
- item.removeAttribute("data-selected");
  item.setAttribute("aria-selected", "false");
  } else {
  selected.push({ value, item });
- item.setAttribute("data-selected", "");
  item.setAttribute("aria-selected", "true");
  }
  input.value = "";
  renderChips();
  filter();
  } else {
- items.forEach((i) => {
- i.removeAttribute("data-selected");
- i.setAttribute("aria-selected", "false");
- });
- item.setAttribute("data-selected", "");
+ items.forEach((i) => i.setAttribute("aria-selected", "false"));
  item.setAttribute("aria-selected", "true");
  input.value = (item.textContent ?? "").trim();
  input.placeholder = "";
@@ -225,7 +201,7 @@ function init(root: ParentNode = document): void {
  };
 
  const open = (): void => {
- if (isOpen() || combobox.hasAttribute("data-disabled")) return;
+ if (isOpen() || isDisabled(combobox) || isDisabled(input)) return;
  combobox.setAttribute("data-open", "");
  input.setAttribute("aria-expanded", "true");
  };
@@ -241,41 +217,37 @@ function init(root: ParentNode = document): void {
  input.setAttribute("aria-autocomplete", "list");
  input.setAttribute("aria-expanded", "false");
  content.setAttribute("role", "listbox");
+content.toggleAttribute("aria-multiselectable", multiple);
  input.setAttribute("aria-controls", content.id || (content.id = `combobox-list-${uid}`));
  const uidPrefix = `combobox-${++uid}`;
  items.forEach((item, index) => {
  if (!item.id) item.id = `${uidPrefix}-option-${index}`;
  item.setAttribute("role", "option");
- item.setAttribute("aria-selected", String(item.hasAttribute("data-selected")));
+ if (!item.hasAttribute("aria-selected")) item.setAttribute("aria-selected", "false");
  });
 
  const initialHint = content.querySelector<HTMLElement>(".combobox-hint");
- if (initialHint) setHintIcon(initialHint, initialHint.dataset.direction || "down");
+ if (initialHint) setHintIcon(initialHint, "down");
 
- scrollEl().addEventListener("scroll", updateHint, { passive: true });
- // Open first: hint measurements need the panel laid out, otherwise
- // the hint is removed and recreated on the next frame (visible flash).
- input.addEventListener("focus", () => { open(); showAll(); });
- input.addEventListener("click", () => { open(); showAll(); });
- input.addEventListener("input", () => { open(); filter(); syncClear(); });
+ scrollEl().addEventListener("scroll", updateHint, { passive: true, signal });
+ input.addEventListener("focus", () => { open(); showAll(); }, { signal });
+ input.addEventListener("click", () => { open(); showAll(); }, { signal });
+ input.addEventListener("input", () => { open(); filter(); syncClear(); }, { signal });
 
  if (clearButton) {
- clearButton.addEventListener("pointerdown", (event: PointerEvent) => event.preventDefault());
+ clearButton.addEventListener("pointerdown", (event: PointerEvent) => event.preventDefault(), { signal });
  clearButton.addEventListener("click", () => {
  input.value = "";
  syncSelectedIcon(null);
  selected.length = 0;
- items.forEach((item) => {
- item.removeAttribute("data-selected");
- item.setAttribute("aria-selected", "false");
- });
+ items.forEach((item) => item.setAttribute("aria-selected", "false"));
  renderChips();
  filter();
  syncClear();
  close();
  input.focus();
  emit(combobox, "comboboxchange", { value: null, values: [] });
- });
+ }, { signal });
  }
 
  input.addEventListener("keydown", (event: KeyboardEvent) => {
@@ -302,22 +274,26 @@ function init(root: ParentNode = document): void {
  select(active);
  }
  }
- });
+ }, { signal });
 
  items.forEach((item) => {
  item.addEventListener("pointerdown", (event: PointerEvent) => {
  event.preventDefault();
  select(item);
+ }, { signal });
  });
- });
+
+ document.addEventListener("pointerdown", (event) => {
+ if (isOpen() && !combobox.contains(targetNode(event))) close();
+ }, { signal });
 
  if (!multiple && selected.length) syncSelectedIcon(selected[0].item);
  renderChips();
  syncClear();
 
- combobox._combobox = { isOpen, close };
- instances.add(combobox);
- });
-}
+ const destroy = (): void => {
+ controller.abort();
+ };
 
-export const Combobox = { init };
+ return { destroy };
+});

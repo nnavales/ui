@@ -10,7 +10,7 @@ const frame = (markup, height = 300) =>
  `<div style="position:relative;transform:translateZ(0);width:100%;height:${height}px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)">${markup}</div>`;
 
 const navLink = (label, glyph, active = false) =>
- `<a class="sidebar-link" href="#"${active ? " data-active" : ""}>${icon(glyph)}<span>${label}</span></a>`;
+ `<a class="sidebar-link" href="#"${active ? ' aria-current="page"' : ""}>${icon(glyph)}<span>${label}</span></a>`;
 
 const sidebar = () =>
  `<aside class="sidebar" style="height:100%">` +
@@ -42,12 +42,12 @@ export const Gallery = {
  const root = view(
  `<div class="stack" style="gap:var(--spacing-3);padding:calc(var(--u) * 4)">` +
  `<p class="caption" style="margin:0">Open state is authored with <code>body[data-sidebar-open]</code>; below calc(var(--u) * 225) the sidebar slides in and the backdrop appears. Use the toggle to change it.</p>` +
- `<button class="btn" data-toggle-sidebar>Toggle body[data-sidebar-open]</button>` +
+ `<button class="btn" data-sidebar-toggle>Toggle body[data-sidebar-open]</button>` +
  `<div class="cluster" style="gap:var(--spacing-4)">` +
  `<div class="stack" style="width:calc(var(--u) * 85);max-width:100%"><span class="caption">Sticky sidebar</span>${frame(sidebar())}</div>` +
  `</div></div>`,
  );
- root.querySelector("[data-toggle-sidebar]").addEventListener("click", () => {
+ root.querySelector("[data-sidebar-toggle]").addEventListener("click", () => {
  if (document.body.hasAttribute("data-sidebar-open")) document.body.removeAttribute("data-sidebar-open");
  else document.body.setAttribute("data-sidebar-open", "");
  });

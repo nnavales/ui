@@ -1,6 +1,6 @@
 {
   "name": "ui-library",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system.",
   "type": "module",
   "main": "./system/dist/esm/index.js",
@@ -45,6 +45,7 @@
   "scripts": {
     "dev": "node system/scripts/build-vendor.mjs && vite --config ports/web/vite.config.js",
     "check": "node system/scripts/run.mjs check",
+    "audit:attributes": "node system/scripts/audit-attributes.mjs",
     "build": "node system/scripts/run.mjs build",
     "export": "node system/scripts/run.mjs export",
     "prepack": "node system/scripts/run.mjs dist"

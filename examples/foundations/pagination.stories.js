@@ -12,14 +12,14 @@ const cell = (label, markup) =>
 const item = (content) => `<li class="pagination-item">${content}</li>`;
 
 const pager = ({ icons = false, rows = false } = {}) => {
- const previous = `<button class="pagination-previous"${icons ? "" : ' data-disabled'}>${icon("chevronLeft")}<span class="pagination-label">Previous</span></button>`;
- const next = `<button class="pagination-next">${icon("chevronRight")}<span class="pagination-label">Next</span></button>`;
+ const previous = `<button class="pagination-previous" type="button"${icons ? "" : " disabled"}>${icon("chevronLeft")}<span class="pagination-label">Previous</span></button>`;
+ const next = `<button class="pagination-next" type="button">${icon("chevronRight")}<span class="pagination-label">Next</span></button>`;
  const links = [1, 2, 3]
- .map((page) => `<a class="pagination-link" href="#"${page === 2 ? " data-active" : ""}>${page}</a>`)
+ .map((page) => `<a class="pagination-link" href="#"${page === 2 ? ' aria-current="page"' : ""}>${page}</a>`)
  .map((link) => item(link))
  .join("");
  const ellipsis = item(`<span class="pagination-ellipsis" aria-hidden="true">…</span>`);
- const last = item(`<a class="pagination-link" href="#" data-disabled>12</a>`);
+ const last = item(`<a class="pagination-link" href="#" aria-disabled="true">12</a>`);
  const list =
  `<nav class="pagination${icons ?" pagination-icons" : ""}" aria-label="Pagination">` +
  `<ul class="pagination-content">${item(previous)}${links}${ellipsis}${last}${item(next)}</ul></nav>`;
@@ -38,7 +38,7 @@ export const Icons = { render: () => view(pager({ icons: true })) };
 export const WithRows = { render: () => view(pager({ rows: true })) };
 export const DisabledItem = {
  render: () =>
- view(`<nav class="pagination" aria-label="Pagination"><ul class="pagination-content"><li class="pagination-item"><button class="pagination-previous" data-disabled>${icon("chevronLeft")}<span class="pagination-label">Previous</span></button></li><li class="pagination-item"><a class="pagination-link" href="#">1</a></li><li class="pagination-item"><button class="pagination-next" data-disabled>${icon("chevronRight")}<span class="pagination-label">Next</span></button></li></ul></nav>`),
+ view(`<nav class="pagination" aria-label="Pagination"><ul class="pagination-content"><li class="pagination-item"><button class="pagination-previous" type="button" disabled>${icon("chevronLeft")}<span class="pagination-label">Previous</span></button></li><li class="pagination-item"><a class="pagination-link" href="#">1</a></li><li class="pagination-item"><button class="pagination-next" type="button" disabled>${icon("chevronRight")}<span class="pagination-label">Next</span></button></li></ul></nav>`),
 };
 
 export const Gallery = {

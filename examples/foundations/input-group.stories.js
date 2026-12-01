@@ -62,7 +62,7 @@ export const Gallery = {
  { label: "Button end", opts: { end: `<button class="btn">Go</button>` } },
  { label: "Text addon", opts: { start: `<span class="input-group-text">https://</span>`, placeholder: "example.com" } },
  { label: "Secondary", opts: { inputCls: "input-secondary", start: Icons.create("search").outerHTML } },
- { label: "Invalid", opts: { attrs: 'data-invalid value="bad"' } },
+ { label: "Invalid", opts: { attrs: 'aria-invalid="true" value="bad"' } },
  { label: "Disabled", opts: { attrs: "disabled", start: Icons.create("search").outerHTML } },
  ];
  return view(
