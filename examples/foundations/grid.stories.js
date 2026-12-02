@@ -1,29 +1,62 @@
 import { view } from "../view.js";
-// Foundations/Grid — CSS-only intrinsic responsive columns (auto-fit, --u * 60 min).
 
+const tiles = (count) =>
+  Array.from(
+    { length: count },
+    (_, index) =>
+      `<div style="padding:calc(var(--u) * 4);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)">Tile ${index + 1}</div>`,
+  ).join("");
 
-const tilesN = (count) =>
- Array.from({ length: count }, (_, index) =>
- `<div style="padding:calc(var(--u) * 4);background:var(--surface);border-radius:var(--radius)">Tile ${index + 1}</div>`,
- ).join("");
+const cell = (label, markup) =>
+  `<div class="stack" style="gap:var(--spacing-2);width:100%">` +
+  `<span class="caption">${label}</span>${markup}</div>`;
 
-const tiles = tilesN(6);
+const apiRow = (name, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${name}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Foundations/Grid",
+  title: "Foundations/Grid",
 };
 
-export const Default = { render: () => view(`<div class="grid" style="width:100%">${tiles}</div>`, "width:calc(var(--u) * 180);max-width:100%") };
+export const Overview = {
+  render: () => {
+    const examples = [
+      cell("Wide (auto-fit columns)", `<div class="grid">${tiles(6)}</div>`),
+      cell("Narrow (single column)", `<div style="width:calc(var(--u) * 75);max-width:100%"><div class="grid">${tiles(3)}</div></div>`),
+    ].join("");
 
-export const Narrow = { render: () => view(`<div class="grid">${tiles}</div>`, "width:calc(var(--u) * 75)") };
+    const api = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Grid es una primitiva de layout CSS-only (utility) con columnas responsivas intrínsecas, sin breakpoints.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "grid", "Grid con <code>auto-fit</code> y <code>minmax(min(calc(var(--u) * 60), 100%), 1fr)</code>.")}
+              ${apiRow("Gap", "gap: var(--spacing-4)", "Gap por defecto. Se puede sobrescribir con <code>gap</code> o tokens de spacing.")}
+              ${apiRow("Layout", "min-width: 0", "Evita overflow por contenido largo en contenedores flex/grid.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Gallery = {
- render: () =>
- view(
- [
- `<div class="stack" style="width:100%"><span class="caption">Wide (auto-fit columns)</span><div class="grid">${tiles}</div></div>`,
- `<div class="stack" style="width:calc(var(--u) * 75)"><span class="caption">Narrow (single column)</span><div class="grid">${tilesN(3)}</div></div>`,
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
- ),
+    return view(
+      [
+        `<div class="stack" style="gap:var(--spacing-4);width:100%">${examples}</div>`,
+        api,
+      ].join(""),
+      "display:flex;flex-direction:column;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
+    );
+  },
 };

@@ -91,6 +91,20 @@
     min-width: calc(var(--u) * 20);
 }
 
+.calendar-caption .select-trigger,
+.calendar-caption .select-content,
+.calendar-caption .select-search,
+.calendar-caption .select-hint {
+    background: var(--bg);
+}
+
+.calendar-basic-secondary .calendar-caption .select-trigger,
+.calendar-basic-secondary .calendar-caption .select-content,
+.calendar-basic-secondary .calendar-caption .select-search,
+.calendar-basic-secondary .calendar-caption .select-hint {
+    background: var(--surface);
+}
+
 .calendar-weekdays,
 .calendar-grid {
     display: grid;

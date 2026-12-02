@@ -134,8 +134,6 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  mode: settings?.mode ?? readMode(container),
  };
 
- const secondary = container.classList.contains("calendar-basic-secondary");
-
  const min = date.parseKey(options.min);
  const max = date.parseKey(options.max);
 
@@ -357,7 +355,7 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  }
 
  function renderCaption(year: number, month: number, months: string[], locale: Locale): string {
- const triggerClass = secondary ? "select-trigger" : "select-trigger select-trigger-secondary";
+ const triggerClass = "select-trigger";
  const from = min ? min.getFullYear() : today().getFullYear() - 100;
  const to = max ? max.getFullYear() : today().getFullYear() + 10;
  let years = "";

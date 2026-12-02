@@ -1,33 +1,61 @@
 import { view } from "../view.js";
-// Foundations/Separator — CSS-only hr.
 
+const cell = (label, markup) =>
+  `<div class="stack" style="gap:var(--spacing-2);width:min(100%, calc(var(--u) * 80))">` +
+  `<span class="caption">${label}</span>${markup}</div>`;
+
+const apiRow = (name, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${name}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Foundations/Separator",
+  title: "Foundations/Separator",
 };
 
-export const Default = { render: () => view(`<hr class="separator">`, "width:calc(var(--u) * 80)") };
+export const Overview = {
+  render: () => {
+    const examples = [
+      cell("Empty", `<hr class="separator">`),
+      cell("Labeled", `<div class="separator" role="separator">Or continue with</div>`),
+      cell(
+        "Vertical",
+        `<div class="cluster" style="gap:var(--spacing-3);height:calc(var(--u) * 12)">` +
+          `<span>First</span><hr class="separator separator-vertical" aria-orientation="vertical"><span>Second</span>` +
+        `</div>`,
+      ),
+    ].join("");
 
-export const WithLabel = {
- render: () => view(`<hr class="separator">Or continue with`, "width:calc(var(--u) * 80)"),
-};
+    const api = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Separator es CSS-only. Usá <code>&lt;hr&gt;</code> para separadores vacíos y un elemento con contenido para labeled.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "separator", "Separador horizontal. Vacío con <code>&lt;hr class=\"separator\"&gt;</code>.")}
+              ${apiRow("Labeled", "separator + contenido", "Usar <code>&lt;div class=\"separator\" role=\"separator\"&gt;Texto&lt;/div&gt;</code>.")}
+              ${apiRow("Variante", "separator-vertical", "Separador vertical. En <code>&lt;hr&gt;</code> agregar <code>aria-orientation=\"vertical\"</code>.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Vertical = {
- render: () =>
- view(
- `<div class="cluster" style="gap:var(--spacing-3);height:calc(var(--u) * 12)">` +
- `<span>First</span><hr class="separator separator-vertical"><span>Second</span></div>`,
- ),
-};
-
-export const Gallery = {
- render: () =>
- view(
- [
- `<div style="width:calc(var(--u) * 65)"><span class="caption">Empty</span><hr class="separator"></div>`,
- `<div style="width:calc(var(--u) * 65)"><span class="caption">Labeled</span><hr class="separator">Labeled</div>`,
- `<div class="cluster" style="gap:var(--spacing-3);height:calc(var(--u) * 12);width:calc(var(--u) * 65)"><span>Before</span><hr class="separator separator-vertical"><span>After</span></div>`,
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);padding:calc(var(--u) * 4)",
- ),
+    return view(
+      [
+        `<div class="stack" style="gap:var(--spacing-4)">${examples}</div>`,
+        api,
+      ].join(""),
+      "display:flex;flex-direction:column;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4);max-width:calc(var(--u) * 120)",
+    );
+  },
 };

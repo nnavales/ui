@@ -14,7 +14,7 @@ const hoverCard = ({ open = false, rich = false } = {}) =>
  (rich
  ? `<span class="item"><span class="avatar">JD</span><span class="item-content"><span class="item-title">Jamie Doe</span><span class="field-description">Product designer · joined 2024</span></span></span>` +
  `<span class="field-description">Worked on the design system and component library.</span>` +
- `<span class="group"><button class="btn btn-action">Follow</button><button class="btn btn-ghost">Message</button></span>`
+ `<span class="cluster"><button class="btn btn-action">Follow</button><button class="btn btn-ghost">Message</button></span>`
  : `<strong>Card title</strong><span class="field-description">A short description shown on hover.</span>`) +
  `</span></span>`;
 

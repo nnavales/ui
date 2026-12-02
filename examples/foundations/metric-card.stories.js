@@ -1,5 +1,6 @@
 import { withInit } from "../view.js";
-import { Icons, MetricCard } from "ui-library";
+import { MetricCard } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 // Foundations/MetricCard — CSS-only surface plus MetricCard.init(root) for
 // clickable cards (role, tabindex, aria-label and keyboard activation).
 

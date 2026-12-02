@@ -1,5 +1,5 @@
 import { view } from "../view.js";
-import { Icons } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 // Foundations/Badge — CSS-only.
 
 

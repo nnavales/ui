@@ -51,7 +51,7 @@ for (const entry of entries) {
 
     const link = document.createElement("a");
     link.href = `#group-${group.id}`;
-    link.className = "nav-group";
+    link.className = "nav-group detail";
     link.textContent = group.label;
     nav.append(link);
   }
@@ -67,7 +67,7 @@ for (const entry of entries) {
 
     const link = document.createElement("a");
     link.href = `#${box.id}`;
-    link.className = "nav-component";
+    link.className = "nav-component caption";
     link.textContent = componentName;
     nav.append(link);
     stored.components.set(componentName, box);
@@ -75,7 +75,7 @@ for (const entry of entries) {
 
   const host = document.createElement("article");
   host.className = "story";
-  host.innerHTML = `<h4>${entry.name}</h4>`;
+  host.innerHTML = `<h4 class="caption">${entry.name}</h4>`;
   stored.components.get(componentName).append(host);
 
   entry.story.beforeEach?.({ canvasElement: host, id: entry.name });
@@ -87,11 +87,19 @@ for (const entry of entries) {
 
 const root = document.documentElement;
 const readout = document.getElementById("readout");
+const uInput = document.getElementById("u-input");
 const update = () => {
   const px = parseFloat(resolveToken("--u", "width"));
   root.dataset.u = String(px);
   readout.textContent = `u = ${Math.round(px * 100) / 100}px`;
+  if (uInput && document.activeElement !== uInput) uInput.value = String(Math.round(px * 100) / 100);
 };
+uInput?.addEventListener("input", () => {
+  const value = parseFloat(uInput.value);
+  if (!Number.isFinite(value) || value <= 0) return;
+  root.style.setProperty("--u", `${value}px`);
+  update();
+});
 document.getElementById("theme").onclick = () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   // The shader bakes theme colors at init, so rebuild it for the new theme.
@@ -100,11 +108,13 @@ document.getElementById("theme").onclick = () => {
   AmbientBackground.init(document);
 };
 document.getElementById("density").onclick = () => {
+  root.style.removeProperty("--u");
   if (root.dataset.density === "compact") delete root.dataset.density;
   else root.dataset.density = "compact";
   update();
 };
 document.getElementById("touch").onclick = () => {
+  root.style.removeProperty("--u");
   if (root.dataset.input === "touch") delete root.dataset.input;
   else root.dataset.input = "touch";
   update();

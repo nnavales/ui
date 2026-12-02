@@ -1,4 +1,5 @@
-import { Collapsible, Icons } from "ui-library";
+import { Collapsible } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 const collapsible = ({ open = false } = {}) => {
  const root = document.createElement("div");
  root.className = "collapsible";

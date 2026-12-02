@@ -19,6 +19,7 @@
     outline: none;
     cursor: pointer;
     user-select: none;
+    box-shadow: var(--edge);
     transition:
         background-color var(--duration-fast) var(--ease-out),
         color var(--duration-fast) var(--ease-out),
@@ -38,8 +39,21 @@
     background: var(--hover);
 }
 
+.btn-default {
+    background: var(--surface);
+    color: var(--foreground);
+    box-shadow: var(--edge);
+}
+
+.btn-default:hover,
+.btn-default[aria-expanded="true"] {
+    background: var(--hover);
+}
+
 .btn-ghost {
     background: var(--bg);
+    border-color: transparent;
+    box-shadow: none;
 }
 
 .btn-ghost:hover,
@@ -50,34 +64,54 @@
 .btn-destructive {
     background: color-mix(in srgb, var(--destructive) 10%, transparent);
     color: var(--destructive);
+    box-shadow: var(--edge-destructive);
 }
 
-.btn-destructive:hover {
+.btn-destructive:hover,
+.btn-destructive[aria-expanded="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, transparent);
 }
 
 .btn-action {
     background: var(--foreground);
     color: var(--bg);
+    box-shadow: none;
 }
 
-.btn-action:hover {
+.btn-action:hover,
+.btn-action[aria-expanded="true"] {
     background: color-mix(in srgb, var(--foreground) 85%, var(--bg));
 }
 
 .btn-link {
+    position: relative;
     height: auto;
     padding: 0;
     background: transparent;
+    box-shadow: none;
     color: var(--foreground);
     text-decoration: none;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: calc(var(--u) * 0.75);
 }
 
-.btn-link:hover {
+.btn-link:hover,
+.btn-link[aria-expanded="true"] {
     background: transparent;
-    text-decoration: underline;
+}
+
+.btn-link:hover::after,
+.btn-link[aria-expanded="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(-1 * var(--u) * 1);
+    height: 1px;
+    background: currentColor;
+}
+
+.btn-link.btn-icon:hover::after,
+.btn-link.btn-icon[aria-expanded="true"]::after {
+    content: none;
 }
 
 .btn svg {
@@ -86,11 +120,36 @@
     flex-shrink: 0;
 }
 
-/* Icon buttons take their size from the button size class. */
+/* Icon-only buttons: square, no text padding. */
 .btn-icon {
     aspect-ratio: 1;
+    height: var(--control-height);
     padding: 0;
     gap: 0;
+    border-radius: var(--radius);
+    align-self: center;
+    flex: 0 0 auto;
+}
+
+.btn-icon:not(.btn-default):not(.btn-ghost):not(.btn-destructive):not(.btn-action):not(.btn-link) {
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted-foreground);
+}
+
+.btn-icon:not(.btn-default):not(.btn-ghost):not(.btn-destructive):not(.btn-action):not(
+        .btn-link
+    ):hover,
+.btn-icon:not(.btn-default):not(.btn-ghost):not(.btn-destructive):not(.btn-action):not(
+        .btn-link
+    )[aria-expanded="true"] {
+    background: transparent;
+    color: var(--foreground);
+}
+
+.btn-icon.btn-block {
+    width: auto;
+    display: inline-flex;
 }
 
 .btn-block {
@@ -104,13 +163,4 @@
 
 .btn-start {
     justify-content: flex-start;
-}
-.btn-secondary {
-    background: var(--bg);
-    color: var(--foreground);
-}
-
-.btn-secondary:hover,
-.btn-secondary[aria-expanded="true"] {
-    background: var(--hover);
 }

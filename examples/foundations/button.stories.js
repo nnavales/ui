@@ -1,132 +1,108 @@
 import { view } from "../view.js";
-import { Icons } from "ui-library";
-// Foundations/Button — CSS-only. Hover is represented statically with
-// aria-expanded="true" (the same selector the CSS uses); focus is an
-// illustrative ring because button.css intentionally has no focus rule.
-
+import { Icons } from "../../src/components/icon/icons.js";
 
 const icon = (name) => Icons.create(name).outerHTML;
 
-const cell = (label, markup) =>
- `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 35)">` +
- `<span class="caption">${label}</span>${markup}</div>`;
+const cell = (label, markup, style = "") =>
+  `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);${style}">` +
+  `<span class="caption">${label}</span>${markup}</div>`;
 
 const button = ({ label, cls = "", attrs = "", body }) =>
- `<button class="btn${cls ?" " + cls : ""}" ${attrs}>${body ?? label}</button>`;
+  `<button class="btn${cls ? " " + cls : ""}" ${attrs}>${body ?? label}</button>`;
+
+const apiRow = (name, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${name}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Foundations/Button",
+  title: "Foundations/Button",
 };
 
-export const Default = {
- render: () => view(button({ label: "Button" })),
-};
+export const Overview = {
+  render: () => {
+    const variants = [
+      { label: "Default", cls: "" },
+      { label: "Default (explicit)", cls: "btn-default" },
+      { label: "Ghost", cls: "btn-ghost" },
+      { label: "Destructive", cls: "btn-destructive" },
+      { label: "Action", cls: "btn-action" },
+      { label: "Link", cls: "btn-link" },
+    ];
+    const states = [
+      { label: "Default", attrs: "" },
+      { label: "Disabled", attrs: "disabled" },
+      { label: "Hover", attrs: 'aria-expanded="true"' },
+    ];
 
-export const Variants = {
- render: () =>
- view(
- [
- button({ label: "Default" }),
- button({ label: "Ghost", cls: "btn-ghost" }),
- button({ label: "Secondary", cls: "btn-secondary" }),
- button({ label: "Destructive", cls: "btn-destructive" }),
- button({ label: "Action", cls: "btn-action" }),
- `<a class="btn btn-link" href="#">Link</a>`,
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center",
- ),
-};
+    const head = ["", ...states.map((s) => s.label), "With icon", "Icon only"]
+      .map(
+        (label) =>
+          `<span class="caption" style="padding-block-end:var(--spacing-1)">${label}</span>`,
+      )
+      .join("");
 
-export const Layouts = {
- render: () =>
- view(
- [
- button({
- cls: "btn-icon btn-ghost",
- attrs: 'aria-label="Search"',
- body: icon("search"),
- }),
- button({
- cls: "btn-between",
- attrs: 'style="width:calc(var(--u) * 55)"',
- body: `<span>Between</span>${icon("chevronDown")}`,
- }),
- button({
- cls: "btn-start",
- attrs: 'style="width:calc(var(--u) * 55)"',
- body: `${icon("chevronLeft")}<span>Start</span>`,
- }),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center",
- ),
-};
+    const rows = variants
+      .map((variant) => {
+        const cells = states
+          .map((state) =>
+            `<div>${button({ label: variant.label, cls: variant.cls, attrs: state.attrs })}</div>`,
+          )
+          .join("");
+        const withIcon = `<div>${button({ cls: variant.cls, body: `${icon("search")}<span>${variant.label}</span>` })}</div>`;
+        const iconOnly = `<div>${button({ cls: [variant.cls, "btn-icon"].filter(Boolean).join(" "), attrs: 'aria-label="Search"', body: icon("search") })}</div>`;
+        return `<strong style="font-size:var(--text-xs);align-self:center">${variant.label}</strong>${cells}${withIcon}${iconOnly}`;
+      })
+      .join("");
 
-export const Block = {
- render: () =>
- view(button({ label: "Block button", cls: "btn-block" }), "width:calc(var(--u) * 80)"),
-};
+    const layouts = [
+      cell("Icon right", button({ body: `<span>Next</span>${icon("chevronRight")}` })),
+      cell("Full width (block)", button({ label: "Block button", cls: "btn-block" }), "width:min(100%, calc(var(--u) * 90))"),
+      cell("Space between", button({ cls: "btn-between", attrs: 'style="width:calc(var(--u) * 56)"', body: `<span>Label</span>${icon("chevronDown")}` })),
+      cell("Align start", button({ cls: "btn-start", attrs: 'style="width:calc(var(--u) * 56)"', body: `${icon("chevronLeft")}<span>Back</span>` })),
+    ].join("");
 
-export const Disabled = {
- render: () =>
- view(
- [
- button({ label: "Disabled attribute", attrs: "disabled" }),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center",
- ),
-};
+    const api = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="field-title">API</p>
+        <p class="caption">Button es CSS-only. La API pública son clases y atributos HTML.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "btn", "Clase base requerida.")}
+              ${apiRow("Variante", "btn-default", "Variante explícita del estilo default (mismo look que <code>btn</code>).")}
+              ${apiRow("Variante", "btn-ghost", "Sin edge, fondo sutil.")}
+              ${apiRow("Variante", "btn-destructive", "Acción destructiva, usa <code>--edge-destructive</code>.")}
+              ${apiRow("Variante", "btn-action", "Alta énfasis, fondo invertido, sin edge.")}
+              ${apiRow("Variante", "btn-link", "Aspecto de link, sin edge, altura auto.")}
+              ${apiRow("Modificador", "btn-icon", "Ícono solo (cuadrado, sin padding). Requiere <code>aria-label</code>. Sin variante de color, es quiet (muted, sin fondo/edge; hover a foreground). Se combina con variantes visuales; no combinar con <code>btn-block</code>.")}
+              ${apiRow("Layout", "btn-block", "Ancho completo (<code>display:flex; width:100%</code>).")}
+              ${apiRow("Layout", "btn-between", "Separa contenido al inicio y final.")}
+              ${apiRow("Layout", "btn-start", "Alinea contenido al inicio.")}
+              ${apiRow("Estado", "disabled", "Usar en <code>&lt;button&gt;</code> nativo.")}
+              ${apiRow("Estado", 'aria-disabled="true"', "Usar en <code>&lt;a&gt;</code>/elementos no-button; no bloquea acción por sí solo.")}
+              ${apiRow("Estado", 'aria-expanded="true"', "Lo setea JS cuando el botón controla un elemento abierto/cerrado. No usar como hover manual.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const HoverAndFocusHints = {
- render: () =>
- view(
- [
- cell("Hover / expanded", button({ label: "Hover", attrs: 'aria-expanded="true"' })),
- cell(
- "Focus (illustrative ring)",
- button({ label: "Focus", attrs: 'style="outline:calc(var(--u) * 0.5) solid var(--ring);outline-offset:calc(var(--u) * 0.5)"' }),
- ),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 3)",
- ),
-};
-
-export const Gallery = {
- render: () => {
- const variants = [
- { label: "Default",  },
- { label: "Ghost", cls: "btn-ghost" },
- { label: "Secondary", cls: "btn-secondary" },
- { label: "Destructive", cls: "btn-destructive" },
- { label: "Action", cls: "btn-action" },
- { label: "Link", cls: "btn-link" },
- ];
- const states = [
- { label: "Default", attrs: "", body: undefined },
- { label: "Small", attrs: "", body: undefined, extra: "" },
- { label: "Large", attrs: "", body: undefined, extra: "" },
- { label: "Disabled", attrs: "disabled" },
- { label: "Hover", attrs: 'aria-expanded="true"' },
- ];
- const markup = variants
- .map((variant) => {
- const cells = states
- .map((state) => {
- const spec = { ...variant, ...state, cls: [variant.cls, state.extra].filter(Boolean).join(" ") };
- return cell(spec.label, button(spec));
- })
- .join("");
- return `<div class="cluster"><strong style="width:calc(var(--u) * 22.5);font-size:var(--text-xs)">${variant.label}</strong>${cells}</div>`;
- })
- .join("");
- return view(
- [
- `<p class="caption" style="margin-block-end:var(--spacing-3)">Hover uses aria-expanded="true"; keyboard focus has no dedicated rule in button.css.</p>`,
- `<div class="stack" style="gap:var(--spacing-3)">${markup}</div>`,
- cell("Icon", button({ cls: "btn-icon btn-ghost", attrs: 'aria-label="Copy"', body: icon("copy") })),
- cell("Between", button({ cls: "btn-between", attrs: 'style="width:calc(var(--u) * 50)"', body: `<span>Between</span>${icon("chevronDown")}` })),
- cell("Block", button({ cls: "btn-block", label: "Block" })),
- ].join(""),
- "display:flex;flex-direction:column;gap:calc(var(--u) * 3);padding:calc(var(--u) * 4)",
- );
- },
+    return view(
+      [
+        `<div style="display:grid;grid-template-columns:calc(var(--u) * 24) repeat(5, max-content);gap:var(--spacing-3) var(--spacing-4);align-items:center">${head}${rows}</div>`,
+        `<div class="stack" style="gap:var(--spacing-2)"><p class="field-title">Layouts</p><div class="cluster" style="align-items:flex-end">${layouts}</div></div>`,
+        api,
+      ].join(""),
+      "display:flex;flex-direction:column;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
+    );
+  },
 };

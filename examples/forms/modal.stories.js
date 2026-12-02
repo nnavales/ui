@@ -1,82 +1,77 @@
-import { Icons, Modal } from "ui-library";
+import { Modal } from "ui-library";
+
 let uid = 0;
-let activeHost = null;
 
-const modal = ({ centered = false, destructive = false, autofocus = false } = {}) => {
- const root = document.createElement("div");
- const id = `modal-story-${++uid}`;
- const classes = ["modal", "dialog", centered ? "dialog-centered" : "", destructive ? "dialog-destructive" : ""]
- .filter(Boolean)
- .join(" ");
-
- root.innerHTML = `
- <button class="btn modal-open" type="button" data-modal-target="${id}">Open dialog</button>
- <div class="${classes}" id="${id}" role="dialog" aria-modal="true" aria-labelledby="${id}-title">
- <div class="dialog-header">
- ${destructive ? '<span class="dialog-icon" data-icon="alertTriangle"></span>' : ""}
- <h2 class="dialog-title" id="${id}-title">${destructive ? "Delete project" : "Confirm changes"}</h2>
- <p class="dialog-description">${
- destructive
- ? "This action cannot be undone. The project and its data will be permanently removed."
- : "Review the details before applying these changes to your workspace."
- }</p>
- </div>
- <div class="dialog-content">
- <div class="field">
- <label class="label" for="${id}-input">Confirmation</label>
- <input class="input input-secondary" id="${id}-input" type="text" placeholder="Type a note"${
- autofocus ? " autofocus" : ""
- }>
- </div>
- </div>
- <div class="dialog-footer">
- <button class="btn btn-ghost modal-close" type="button">Cancel</button>
- <button class="btn ${destructive ?"btn-destructive" : "btn-action"} modal-close" type="button">
- ${destructive ? "Delete project" : "Save changes"}
- </button>
- </div>
- </div>`;
- return root;
+const modalBlock = (label = "Open modal") => {
+  const id = `modal-story-${++uid}`;
+  return `
+    <button class="btn modal-open" type="button" data-modal-target="${id}">${label}</button>
+    <div class="modal" id="${id}" role="dialog" aria-modal="true" aria-label="Example modal">
+      <div style="padding:var(--spacing-4);background:var(--surface);border-radius:var(--radius);box-shadow:var(--edge),var(--shadow);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;position:fixed;inset:0;height:max-content;max-block-size:calc(var(--u) * 120);overflow:auto;z-index:var(--z-dialog)">
+        <div class="stack" style="gap:var(--spacing-3)">
+          <p class="detail">Modal content</p>
+          <p class="body">Modal es la primitiva: overlay, foco, Escape, stack y scroll lock. El contenido es tuyo.</p>
+          <div class="cluster">
+            <button class="btn modal-close" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
 };
 
-const renderModal = (options) => () => {
- const root = modal(options);
- activeHost = root.querySelector(".modal");
- Icons.hydrate(root);
- Modal.init(root);
- return root;
-};
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Forms/Modal",
- beforeEach: ({ canvasElement }) => () => {
- const host = canvasElement.__storyModalHost || activeHost;
- if (host) {
- Modal.destroy(host);
- delete canvasElement.__storyModalHost;
- activeHost = null;
- }
- },
- play: ({ canvasElement }) => {
- const host = canvasElement.querySelector(".modal");
- const trigger = canvasElement.querySelector(".modal-open");
- canvasElement.__storyModalHost = host;
- Modal.open(host, trigger);
- },
+  title: "Forms/Modal",
 };
 
-export const Basic = {
- render: renderModal({}),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const Centered = {
- render: renderModal({ centered: true }),
-};
+    root.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">Ejemplos</p>
+        <div class="cluster">
+          ${modalBlock("Open modal")}
+        </div>
+      </div>
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Modal es la primitiva JS. No impone superficie visual; <code>.dialog</code> es un componente separado que puede usar este comportamiento.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "modal", "Hook JS de la primitiva modal. Para Dialog, ver Foundations/Dialog.")}
+              ${apiRow("Trigger", "modal-open", "Botón que abre; apunta con <code>data-modal-target</code>.")}
+              ${apiRow("Close", "modal-close", "Botón dentro del modal que lo cierra.")}
+              ${apiRow("Estado", "data-open / hidden", "Runtime-owned. <code>hidden</code> al init, <code>data-open</code> mientras está abierto.")}
+              ${apiRow("Evento", "modalchange", "Detalle: <code>{ open: boolean }</code>.")}
+              ${apiRow("JS API", "Modal.init/of/destroy", "Ciclo de vida. <code>init</code> bindea triggers/close.")}
+              ${apiRow("JS API", "Modal.open/close", "Control estático por host.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Destructive = {
- render: renderModal({ destructive: true }),
-};
-
-export const Autofocus = {
- render: renderModal({ autofocus: true }),
+    Modal.init(root);
+    return root;
+  },
 };

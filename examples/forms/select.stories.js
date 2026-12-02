@@ -1,139 +1,159 @@
-import { Icons, Select } from "ui-library";
+import { Select } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
+
 let uid = 0;
 
 const option = (value, label, selected = false, icon = "infoCircle") =>
- `<div class="select-item" data-value="${value}"${selected ? ' aria-selected="true"' : ""}>` +
- `<span data-icon="${icon}"></span>${label}</div>`;
+  `<div class="select-item" data-value="${value}"${selected ? ' aria-selected="true"' : ""}>` +
+  `<span data-icon="${icon}"></span>${label}</div>`;
 
-const select = ({ variant = "default", open = false } = {}) => {
- const root = document.createElement("div");
- root.className = "field";
- root.style.maxWidth = "calc(var(--u) * 70)";
- const id = `select-story-${++uid}`;
+const select = ({ variant = "default", placeholder = "Select a fruit", selectedLabel = "", open = false } = {}) => {
+  const root = document.createElement("div");
+  root.className = "field";
+  root.style.maxWidth = "calc(var(--u) * 70)";
 
- let body = "";
- let placeholder = "Select a fruit";
- let selected = false;
+  let body = "";
+  let label = selectedLabel || placeholder;
+  let hasValue = Boolean(selectedLabel);
 
- if (variant === "search") {
- body = `<div class="select-search">
- <span class="select-search-icon" data-icon="search"></span>
- <input class="input" type="search" placeholder="Search...">
- </div>
- <div class="select-group">${option("apple", "Apple")}${option("banana", "Banana")}${option(
- "cherry",
- "Cherry"
- )}${option("date", "Date")}</div>`;
- } else if (variant === "grouped") {
- body = `<div class="select-group">
- <div class="select-label">Fruit</div>
- ${option("apple", "Apple", true)}${option("banana", "Banana")}
- </div>
- <div class="select-group">
- <div class="select-label">Vegetables</div>
- ${option("carrot", "Carrot")}${option("pepper", "Pepper")}
- </div>`;
- selected = true;
- placeholder = "Apple";
- } else if (variant === "long") {
- const names = [
- "Afghanistan", "Brazil", "Canada", "Denmark", "Egypt", "Finland", "Greece",
- "Honduras", "India", "Japan", "Kenya", "Lebanon", "Mexico", "Norway",
- "Oman", "Portugal", "Qatar", "Romania", "Spain", "Turkey", "Ukraine", "Vietnam",
- ];
- body = `<div class="select-group">${names
- .map((name, index) => option(name.toLowerCase(), name, index === 0))
- .join("")}</div>
- <div class="select-hint" aria-hidden="true"><span data-icon="chevronDown"></span></div>`;
- selected = true;
- placeholder = "Afghanistan";
- } else {
- body = `<div class="select-group">${option("apple", "Apple", variant === "default")}${option(
- "banana",
- "Banana"
- )}${option("cherry", "Cherry")}${option("date", "Date")}</div>`;
- selected = variant === "default";
- }
+  if (variant === "search") {
+    body = `<div class="select-search">
+      <input class="input" type="search" placeholder="Search...">
+    </div>
+    <div class="select-group">${option("apple", "Apple")}${option("banana", "Banana")}${option("cherry", "Cherry")}${option("date", "Date")}</div>`;
+  } else if (variant === "grouped") {
+    body = `<div class="select-group">
+      <div class="select-group-label">Fruit</div>
+      ${option("apple", "Apple", true)}${option("banana", "Banana")}
+    </div>
+    <div class="select-group">
+      <div class="select-group-label">Vegetables</div>
+      ${option("carrot", "Carrot")}${option("pepper", "Pepper")}
+    </div>`;
+    hasValue = true;
+    label = "Apple";
+  } else if (variant === "long") {
+    const names = [
+      "Afghanistan", "Brazil", "Canada", "Denmark", "Egypt", "Finland", "Greece",
+      "Honduras", "India", "Japan", "Kenya", "Lebanon", "Mexico", "Norway",
+      "Oman", "Portugal", "Qatar", "Romania", "Spain", "Turkey", "Ukraine", "Vietnam",
+    ];
+    body = `<div class="select-group">${names
+      .map((name, index) => option(name.toLowerCase(), name, index === 0))
+      .join("")}</div>`;
+    hasValue = true;
+    label = "Afghanistan";
+  } else {
+    body = `<div class="select-group">${option("apple", "Apple", variant === "selected")}${option("banana", "Banana")}${option("cherry", "Cherry")}${option("date", "Date")}</div>`;
+    hasValue = variant === "selected";
+    if (variant === "selected") label = "Apple";
+  }
 
- const invalid = variant === "invalid";
- const disabled = variant === "disabled";
+  const invalid = variant === "invalid";
+  const disabled = variant === "disabled";
 
- root.innerHTML = `
- <label class="label" for="${id}">Fruit</label>
- <div class="select"${open ? ' data-open=""' : ""}>
- <button class="select-trigger" type="button" id="${id}"${
- disabled ? " disabled" : ""
- }${invalid ? ' aria-invalid="true"' : ""}${
- open ? ' aria-expanded="true"' : ""
- }>
- <span class="select-value${selected || invalid ? "" : " select-placeholder"}">${placeholder}</span>
- </button>
- <div class="select-content">${body}</div>
- </div>
- ${invalid ? '<p class="field-error">Please choose a fruit.</p>' : ""}`;
- return root;
+  root.innerHTML = `
+    <label class="label">Fruit</label>
+    <div class="select" ${open ? 'data-story-open=""' : ""}${disabled ? " disabled" : ""}${invalid ? ' aria-invalid="true"' : ""}>
+      <span class="select-value"${hasValue || invalid ? "" : " data-placeholder"}>${label}</span>
+      ${body}
+    </div>
+  `;
+  return root;
 };
 
-const renderSelect = (options) => () => {
- const root = select(options);
- Icons.hydrate(root);
- Select.init(root);
- return root;
+// init handled in Overview render; open marked selects via controller.open().
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
 };
+
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Forms/Select",
+  title: "Forms/Select",
 };
 
-export const Default = {
- render: renderSelect({}),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const Open = {
- render: renderSelect({ open: true }),
-};
+    const examples = document.createElement("div");
+    examples.className = "stack";
+    examples.style.gap = "var(--spacing-4)";
 
-export const Search = {
- render: renderSelect({ variant: "search", open: true }),
-};
+    const configs = [
+      ["Default", { variant: "default" }],
+      ["Selected", { variant: "selected" }],
+      ["Open", { variant: "default", open: true }],
+      ["Search", { variant: "search", open: true }],
+      ["Grouped", { variant: "grouped", open: true }],
+      ["Disabled", { variant: "disabled" }],
+      ["Invalid", { variant: "invalid" }],
+      ["Long list with hint", { variant: "long", open: true }],
+    ];
 
-export const Grouped = {
- render: renderSelect({ variant: "grouped", open: true }),
-};
+    configs.forEach(([title, opts]) => {
+      examples.append(cell(title, select(opts)));
+    });
 
-export const Disabled = {
- render: renderSelect({ variant: "disabled" }),
-};
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Select es un componente JS. El listbox se crea por JS; el usuario declara trigger y opciones. <code>data-open</code> es runtime-owned.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "select", "Contenedor raíz. El trigger/listbox se crean por JS.")}
+              ${apiRow("Valor", "select-value", "Texto visible; estado placeholder con <code>data-placeholder</code>.")}
+              ${apiRow("Opción", "select-item", "Opción <code>role=option</code>; valor en <code>data-value</code>.")}
+              ${apiRow("Grupos", "select-group / select-group-label", "Agrupa opciones con etiqueta.")}
+              ${apiRow("Búsqueda", "select-search", "Filtro opcional dentro del contenido. El ícono de búsqueda se inyecta por JS.")}
+              ${apiRow("Estado", "data-open", "Runtime-owned. Indica que el select está abierto.")}
+              ${apiRow("Evento", "selectchange", "Detalle: <code>{ value: string }</code>.")}
+              ${apiRow("JS API", "Select.init/of/destroy", "Static: <code>init(root?)</code>, <code>of(el)</code>, <code>destroy(root?)</code>.")}
+              ${apiRow("Controller", "open/close/toggle/value/destroy", "Controller devuelto por init/of.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Invalid = {
- render: renderSelect({ variant: "invalid" }),
-};
+    root.append(examples, api);
 
-export const LongListWithHint = {
- render: renderSelect({ variant: "long", open: true }),
-};
+    Icons.hydrate(root);
+    const controllers = Select.init(root);
+    const selects = Array.from(root.querySelectorAll(".select"));
+    selects.forEach((el, i) => {
+      if (el.hasAttribute("data-story-open")) {
+        el.removeAttribute("data-story-open");
+        controllers[i]?.open();
+      }
+    });
 
-export const Gallery = {
- render: () => {
- const root = document.createElement("div");
- root.className = "field-group";
- const variants = [
- ["Default", {}],
- ["Open", { open: true }],
- ["Searchable", { variant: "search", open: true }],
- ["Grouped", { variant: "grouped", open: true }],
- ["Disabled", { variant: "disabled" }],
- ["Invalid", { variant: "invalid" }],
- ["Long list with hint", { variant: "long", open: true }],
- ];
- root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
- .join("");
- root.querySelectorAll(".specimen").forEach((host, index) => {
- host.append(select(variants[index][1]));
- });
- Icons.hydrate(root);
- Select.init(root);
- return root;
- },
+    return root;
+  },
 };

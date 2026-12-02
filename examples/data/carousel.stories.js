@@ -1,4 +1,5 @@
-import { Carousel, Icons } from "ui-library";
+import { Carousel } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 export default {
  title: "Data/Carousel",
 };

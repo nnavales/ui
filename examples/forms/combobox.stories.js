@@ -1,4 +1,5 @@
-import { Combobox, Icons } from "ui-library";
+import { Combobox } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 const frameworks = [
  ["react", "React"],
  ["vue", "Vue"],

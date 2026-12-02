@@ -40,6 +40,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2);
+    min-width: 0;
 }
 
 .cluster {
@@ -47,4 +48,41 @@
     flex-wrap: wrap;
     gap: var(--spacing-2);
     align-items: center;
+    min-width: 0;
+}
+
+/* Center: two-axis centering. */
+.center {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+}
+
+.center-screen {
+    min-height: 100dvh;
+}
+
+/* Grid: intrinsic, responsive columns. */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--u) * 60), 100%), 1fr));
+    gap: var(--spacing-4);
+    min-width: 0;
+}
+
+/* Container: constrains width and centers horizontally. */
+.container {
+    --width: calc(var(--u) * 256);
+    --height: none;
+    width: 100%;
+    max-inline-size: var(--width);
+    max-block-size: var(--height);
+    margin-inline: auto;
+    min-inline-size: 0;
+}
+
+/* Spacer: flexible empty space in flex layouts. */
+.spacer {
+    flex: 1 1 auto;
+    min-width: 0;
 }

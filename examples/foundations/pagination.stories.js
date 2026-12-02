@@ -1,9 +1,9 @@
 import { view } from "../view.js";
-import { Icons as UIIcons } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 // Foundations/Pagination — CSS-only pager; active/disabled are data attributes.
 
 
-const icon = (name) => UIIcons.create(name).outerHTML;
+const icon = (name) => Icons.create(name).outerHTML;
 
 const cell = (label, markup) =>
  `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 80)">` +
@@ -34,7 +34,7 @@ export default {
 };
 
 export const Default = { render: () => view(pager()) };
-export const Icons = { render: () => view(pager({ icons: true })) };
+export const WithIcons = { render: () => view(pager({ icons: true })) };
 export const WithRows = { render: () => view(pager({ rows: true })) };
 export const DisabledItem = {
  render: () =>

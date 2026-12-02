@@ -221,10 +221,9 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
 export type ModalApi = ComponentApi<ModalHost, ModalController> & {
  open(host: HTMLElement | null | undefined, trigger?: HTMLElement | null): void;
  close(host: HTMLElement | null | undefined): void;
- remove(host: HTMLElement | null | undefined): void;
 };
 
-const modal = createComponent<ModalHost, ModalController>(".modal", (host) => {
+const modal = createComponent<ModalHost, ModalController>(".modal, .dialog", (host) => {
  host.hidden = true;
  return {
  destroy: (): void => destroyHost(host),
@@ -260,7 +259,7 @@ const bindCloseButtons = (root: ParentNode): void => {
  findAll<HTMLElement>(root, ".modal-close").forEach((button) => {
  if (closeHandlers.has(button)) return;
  const onClick = (): void => {
- close(button.closest<HTMLElement>(".modal"));
+ close(button.closest<HTMLElement>(".modal, .dialog"));
  };
  closeHandlers.set(button, onClick);
  button.addEventListener("click", onClick);
@@ -289,10 +288,4 @@ const destroy = (root: ParentNode = document): void => {
  modal.destroy(root);
 };
 
-const remove = (host: HTMLElement | null | undefined): void => {
- if (!host) return;
- destroy(host);
- host.remove();
-};
-
-export const Modal: ModalApi = { open, close, init, destroy, remove, of: modal.of };
+export const Modal: ModalApi = { open, close, init, destroy, of: modal.of };

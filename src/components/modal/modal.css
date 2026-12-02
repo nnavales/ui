@@ -9,6 +9,7 @@ body.modal-open {
     overflow: hidden;
 }
 
-.modal[hidden] {
+.modal[hidden],
+.dialog[hidden] {
     display: none;
 }

@@ -1,5 +1,5 @@
 import { view } from "../view.js";
-import { Icons } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 // Foundations/Sheet — CSS-only fixed panels. The transform on .frame makes
 // fixed descendants position against the compact preview instead of the viewport.
 

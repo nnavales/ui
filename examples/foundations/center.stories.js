@@ -1,26 +1,60 @@
 import { view } from "../view.js";
-// Foundations/Center — CSS-only two-axis centering; .center-screen fills the viewport.
 
+const cell = (label, markup) =>
+  `<div class="stack" style="gap:var(--spacing-2)">` +
+  `<span class="caption">${label}</span>${markup}</div>`;
+
+const apiRow = (name, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${name}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Foundations/Center",
+  title: "Foundations/Center",
 };
 
-export const Default = {
- render: () => view(`<div class="center" style="height:calc(var(--u) * 45);width:calc(var(--u) * 80);border:1px solid var(--border)">Centered</div>`),
-};
+export const Overview = {
+  render: () => {
+    const examples = [
+      cell(
+        "Default",
+        `<div class="center" style="height:calc(var(--u) * 40);border:1px solid var(--border);border-radius:var(--radius)"><span class="badge">Centered</span></div>`,
+      ),
+      cell(
+        "Screen",
+        `<div class="center center-screen" style="min-height:calc(var(--u) * 50);border:1px solid var(--border);border-radius:var(--radius)"><span class="badge">Centered</span></div>`,
+      ),
+    ].join("");
 
-export const Screen = {
- render: () => view(`<div class="center center-screen"><div>Centered on screen</div></div>`),
-};
+    const api = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Center es una primitiva de layout CSS-only (utility) para centrar contenido en ambos ejes.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "center", "Centra contenido con <code>display:grid; place-items:center; min-width:0</code>.")}
+              ${apiRow("Modificador", "center-screen", "Agrega <code>min-height: 100dvh</code> para centrar en viewport.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Gallery = {
- render: () =>
- view(
- [
- `<div class="stack"><span class="caption">Fixed height</span><div class="center" style="height:calc(var(--u) * 40);border:1px solid var(--border)"><span class="badge">Centered</span></div></div>`,
- `<div class="stack"><span class="caption">Screen (.center-screen)</span><div class="center center-screen" style="min-height:calc(var(--u) * 65);border:1px solid var(--border)"><span class="badge">Screen center</span></div></div>`,
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
- ),
+    return view(
+      [
+        `<div class="stack" style="gap:var(--spacing-4)">${examples}</div>`,
+        api,
+      ].join(""),
+      "display:flex;flex-direction:column;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4);max-width:calc(var(--u) * 120)",
+    );
+  },
 };

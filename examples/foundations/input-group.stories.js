@@ -1,5 +1,6 @@
 import { withInit } from "../view.js";
-import { Icons, Textarea } from "ui-library";
+import { Textarea } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 // Foundations/InputGroup — CSS-only composition of a control and addons.
 // :has() on the group derives backgrounds and invalid/disabled tones.
 

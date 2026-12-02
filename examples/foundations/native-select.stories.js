@@ -1,5 +1,5 @@
 import { view } from "../view.js";
-import { Icons } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 // Foundations/NativeSelect — CSS-only author markup: the wrapper and chevron
 // are authored directly, so this component has no controller.
 

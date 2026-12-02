@@ -1,6 +1,5 @@
 // Single source of the public API list for both entry points.
 import { resolveToken } from "./environments.js";
-import { Icons } from "../components/icon/icons.js";
 import { Accordion } from "../components/accordion/accordion.js";
 import { AmbientBackground } from "../components/ambient-background/ambient-background.js";
 import { ButtonGroup } from "../components/button-group/button-group.js";
@@ -31,4 +30,5 @@ import { Textarea } from "../components/textarea/textarea.js";
 import { Toast } from "../components/toast/toast.js";
 
 
-export { resolveToken, Icons, Accordion, AmbientBackground, ButtonGroup, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Collapsible, Combobox, Command, ContextMenu, DatePicker, DropdownMenu, Menubar, MetricCard, Modal, NavigationMenu, Popover, Progress, Resizable, ScrollArea, Select, Slider, Tabs, Textarea, Toast };
+export { resolveToken, Accordion, AmbientBackground, ButtonGroup, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Collapsible, Combobox, Command, ContextMenu, DatePicker, DropdownMenu, Menubar, MetricCard, Modal, NavigationMenu, Popover, Progress, Resizable, ScrollArea, Select, Slider, Tabs, Textarea, Toast };
+export type { SelectChangeDetail } from "../components/select/select.js";

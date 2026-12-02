@@ -1,4 +1,5 @@
-import { DatePicker, Icons } from "ui-library";
+import { DatePicker } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 const datePicker = ({ mode = "single", presets = false, secondary = false, locale = "en" } = {}) => {
  const root = document.createElement("div");
  root.className = "field";

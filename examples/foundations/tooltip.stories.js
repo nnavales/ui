@@ -1,5 +1,5 @@
 import { view } from "../view.js";
-import { Icons } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 // Foundations/Tooltip — CSS-only. Open state is authored with data-open;
 // tooltip-content is position:fixed by default, so static previews pin it
 // absolutely under the trigger with an inline style.

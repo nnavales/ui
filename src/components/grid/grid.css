@@ -1,8 +1,0 @@
-/* Grid: intrinsic, responsive columns. No breakpoints required. */
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--u) * 60), 100%), 1fr));
-    gap: var(--spacing-4);
-    min-width: 0;
-}

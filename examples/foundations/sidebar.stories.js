@@ -1,5 +1,5 @@
 import { view } from "../view.js";
-import { Icons } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 // Foundations/Sidebar — CSS-only. The open state is author-driven: the CSS
 // reads body[data-sidebar-open]; no library script manages it.
 

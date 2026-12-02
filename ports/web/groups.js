@@ -12,7 +12,7 @@ export const GROUPS = [
     label: "1 · Base transversal",
     components: [
       "Button", "Icons", "Label", "Stack", "Center", "Grid", "Container",
-      "Group", "Item", "Spacer", "Separator", "Field", "Kbd", "Empty", "Breadcrumb",
+      "Cluster", "Item", "Spacer", "Separator", "Field", "Kbd", "Empty", "Breadcrumb",
     ],
   },
   {

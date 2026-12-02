@@ -19,7 +19,7 @@
 .field-title {
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
-    line-height: 1;
+    line-height: var(--leading-normal);
     color: var(--foreground);
 }
 
@@ -31,45 +31,16 @@
 
 .field-description {
     font-size: var(--text-xs);
+    line-height: var(--leading-normal);
     color: var(--muted-foreground);
 }
 
 .field-error {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
     color: var(--destructive);
 }
 
-.field-set {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-4);
-    margin-block: 0;
-    margin-inline: 0;
-    padding-block: 0;
-    padding-inline: 0;
-    border: 0;
-}
-
-.field-legend {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-2);
-    inline-size: 100%;
-    margin-block-end: calc(var(--u) * 1.5);
-    padding-inline: 0;
-    font-size: var(--text-md);
-    font-weight: var(--font-semibold);
-    color: var(--foreground);
-}
-
-.field-legend-label {
-    font-size: var(--text-sm);
-    font-weight: var(--font-medium);
-}
-
-.field-legend > .badge {
-    margin-inline-start: auto;
-}
 
 .field-horizontal {
     flex-direction: row;

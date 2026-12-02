@@ -2,6 +2,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: 0 0 auto;
+    width: fit-content;
     min-width: calc(var(--u) * 5);
     height: calc(var(--u) * 5);
     padding: 0 calc(var(--u) * 1.5);

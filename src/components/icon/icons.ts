@@ -21,10 +21,10 @@ type IconRegistry = {
  search: string;
 };
 
+export type IconName = keyof IconRegistry;
 type Hydrate = (root?: ParentNode) => void;
-type Create = (name: string, className?: string) => HTMLElement;
+type Create = (name: IconName, className?: string) => HTMLElement;
 export type IconsApi = IconRegistry & { hydrate: Hydrate; create: Create };
-type IconLookup = Record<string, string | undefined>;
 
 
 const svg = (body: string): string =>
@@ -51,7 +51,7 @@ const glyphs: IconRegistry = {
  search: svg('<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>'),
 };
 
-const iconLookup: IconLookup = glyphs;
+const iconLookup = glyphs as Record<string, string | undefined>;
 const iconFor = (name: string | undefined): string | undefined =>
  name === undefined ? undefined : iconLookup[name];
 

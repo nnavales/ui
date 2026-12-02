@@ -35,9 +35,10 @@
     --selection-foreground: var(--foreground);
 
     /* Single hairline for surfaces. Keep a transparent border for geometry. */
-    --edge:
-        inset 0 0 0 1px rgba(211, 217, 218, 0.07),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --edge: inset 0 0 0 1px rgba(211, 217, 218, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --edge-destructive:
+        inset 0 0 0 1px color-mix(in srgb, var(--destructive) 28%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--destructive) 6%, transparent);
 
     /* One elevation for overlays, tuned for a dark backdrop. */
     --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 0 0 / 0.45);
@@ -49,19 +50,19 @@
     color-scheme: light;
 
     /* Surfaces and text */
-    --bg: #dde3e5;
-    --foreground: #1e2224;
-    --surface: #eef1f2;
-    --muted-foreground: #566266;
+    --bg: #eef1f2;
+    --foreground: #1c1f21;
+    --surface: #ffffff;
+    --muted-foreground: #5b6669;
 
-    /* Accent palette: contrast-tuned for light surfaces */
-    --accent-rose: #b03a6e;
-    --accent-blue: #1d6fa5;
-    --accent-sky: #1c6b85;
-    --accent-cyan: #0f6f6a;
-    --accent-green: #1d7a35;
-    --accent-lilac: #6d3fa8;
-    --accent-yellow: #8a5a00;
+    /* Accent palette */
+    --accent-rose: #a83269;
+    --accent-blue: #236da3;
+    --accent-sky: #176b85;
+    --accent-cyan: #08736c;
+    --accent-green: #287a38;
+    --accent-lilac: #7045a5;
+    --accent-yellow: #8a5c00;
     --accent-orange: #a65a10;
     --accent-red: #b3272e;
 
@@ -73,15 +74,16 @@
 
     /* Interaction: borders, hover, selection and elevation */
     --border: #dbdedf;
-    --hover: #ccd4d7;
+    --hover: #d8dddd;
     --overlay: rgb(20 24 26 / 0.25);
     --selection: #d2dadd;
     --selection-foreground: var(--foreground);
 
     /* Single hairline for surfaces. Keep a transparent border for geometry. */
-    --edge:
-        inset 0 0 0 1px rgba(28, 31, 33, 0.09),
-        0 1px 2px rgba(28, 31, 33, 0.05);
+    --edge: inset 0 0 0 1px #cbd1d3, 0 1px 2px rgb(28 31 33 / 0.06);
+    --edge-destructive:
+        inset 0 0 0 1px color-mix(in srgb, var(--destructive) 44%, transparent),
+        0 1px 2px color-mix(in srgb, var(--destructive) 6%, transparent);
 
     /* One elevation for overlays, tuned for a light backdrop. */
     --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) calc(var(--u) * -0.5) rgb(28 31 33 / 0.12);

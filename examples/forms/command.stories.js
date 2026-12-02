@@ -1,4 +1,5 @@
-import { Command, Icons } from "ui-library";
+import { Command } from "ui-library";
+import { Icons } from "../../src/components/icon/icons.js";
 const command = ({ grouped = false, disabled = false, empty = false } = {}) => {
  const root = document.createElement("div");
  root.className = "command";
