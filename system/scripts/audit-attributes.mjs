@@ -9,8 +9,8 @@ const DIRS = ["src", "examples", "ports/web"];
 const SKIP = new Set(["node_modules", "dist", ".git", "vendor"]);
 const SKIP_FILES = new Set([resolve(ROOT, "ports/web/public/prism.js")]);
 
-const FOREIGN_NAMES = new Set(["data-manual", "data-simplebar", "data-line", "data-line-end"]);
-const FOREIGN_PREFIXES = ["data-simplebar-", "data-zr-"];
+const FOREIGN_NAMES = new Set(["data-manual", "data-line", "data-line-end"]);
+const FOREIGN_PREFIXES = ["data-zr-"];
 const isForeign = (name) =>
   FOREIGN_NAMES.has(name) || FOREIGN_PREFIXES.some((prefix) => name.startsWith(prefix));
 

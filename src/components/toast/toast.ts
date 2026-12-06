@@ -1,4 +1,5 @@
 import { type ComponentApi, createComponent } from "../../internal/component.js";
+import { resolveLocale } from "../../internal/locale.js";
 import { Icons } from "../icon/icons.js";
 
 type ToastTarget = string | Element;
@@ -142,15 +143,22 @@ const component = createComponent<HTMLElement, ToastController>(".toast", (el) =
  const id = el.id;
  const pause = (): void => pauseTimer(id);
  const resume = (): void => resumeTimer(id);
+ const syncHeight = (): void => {
+  el.style.setProperty("--toast-h", `${el.offsetHeight}px`);
+ };
  el.addEventListener("pointerenter", pause);
  el.addEventListener("pointerleave", resume);
  el.addEventListener("focusin", pause);
  el.addEventListener("focusout", resume);
+ const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncHeight) : null;
+ ro?.observe(el);
+ syncHeight();
  let destroyed = false;
  return {
  destroy(): void {
  if (destroyed) return;
  destroyed = true;
+ ro?.disconnect();
  el.removeEventListener("pointerenter", pause);
  el.removeEventListener("pointerleave", resume);
  el.removeEventListener("focusin", pause);
@@ -227,7 +235,7 @@ const add = (options: ToastOptions = {}): string => {
  const dismiss = document.createElement("button");
  dismiss.className = "btn btn-icon ";
  dismiss.type = "button";
- dismiss.setAttribute("aria-label", "Dismiss");
+ dismiss.setAttribute("aria-label", resolveLocale(host).language === "es" ? "Cerrar" : "Dismiss");
  dismiss.innerHTML = Icons.x;
  dismiss.addEventListener("click", () => close(id));
  el.appendChild(dismiss);

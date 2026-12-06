@@ -1,10 +1,9 @@
 .dialog.command-dialog {
     width: max-content;
-    min-inline-size: min(calc(var(--u) * 90), calc(100vw - var(--spacing-8)));
+    min-inline-size: min(calc(var(--u) * 124), calc(100vw - var(--spacing-8)));
     max-inline-size: calc(100vw - var(--spacing-8));
     padding: 0;
-    border: 0;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .command {
@@ -12,7 +11,13 @@
     flex-direction: column;
     width: auto;
     min-width: 0;
+    overflow: hidden;
     background: var(--surface);
+    border-radius: inherit;
+}
+
+.dialog.command-dialog > .command {
+    background: transparent;
 }
 
 .command-search {
@@ -36,12 +41,11 @@
 }
 
 .command-search .input {
-    background: var(--bg);
     padding-inline-start: calc(var(--spacing-3) + calc(var(--u) * 5));
 }
 
 .command-list {
-    max-height: min(calc(var(--u) * 90), 50vh);
+    max-height: min(calc(var(--u) * 100), 55vh);
     padding: 0 var(--spacing-2) var(--spacing-2);
 }
 

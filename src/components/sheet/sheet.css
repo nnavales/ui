@@ -7,7 +7,7 @@
     padding: var(--spacing-6);
     overflow-y: auto;
     background: var(--surface);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge), var(--shadow);
 }
 
 .sheet-floating {
@@ -57,7 +57,7 @@
 
 .sheet-title {
     padding-inline-end: var(--spacing-8);
-    font-size: var(--text-lg);
+    font-size: var(--text-md);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
     color: var(--foreground);

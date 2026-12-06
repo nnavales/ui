@@ -19,6 +19,7 @@
     padding: var(--spacing-3);
     background: var(--surface);
     border-radius: var(--radius);
+    box-shadow: var(--edge);
 }
 
 .calendar-header {
@@ -47,62 +48,12 @@
     gap: var(--spacing-1);
 }
 
-.calendar-nav-button {
-    display: grid;
-    place-items: center;
-    width: calc(var(--u) * 6);
-    height: calc(var(--u) * 6);
-    padding: 0;
-    color: var(--muted-foreground);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    outline: none;
-    cursor: pointer;
-    transition:
-        background-color var(--duration-fast) var(--ease-out),
-        color var(--duration-fast) var(--ease-out),
-        border-color var(--duration-fast) var(--ease-out);
+.calendar-caption-month {
+    min-width: calc(var(--u) * 28);
 }
 
-.calendar-nav-button:hover {
-    color: var(--foreground);
-    background: var(--hover);
-}
-
-.calendar-nav-button svg {
-    width: calc(var(--u) * 3.5);
-    height: calc(var(--u) * 3.5);
-}
-
-.calendar-caption .select {
-    width: calc(var(--u) * 28);
-}
-
-.calendar-caption .calendar-caption-year {
-    width: calc(var(--u) * 20);
-}
-
-.calendar-caption .select-content {
-    min-width: calc(var(--u) * 36);
-}
-
-.calendar-caption .calendar-caption-year .select-content {
+.calendar-caption-year {
     min-width: calc(var(--u) * 20);
-}
-
-.calendar-caption .select-trigger,
-.calendar-caption .select-content,
-.calendar-caption .select-search,
-.calendar-caption .select-hint {
-    background: var(--bg);
-}
-
-.calendar-basic-secondary .calendar-caption .select-trigger,
-.calendar-basic-secondary .calendar-caption .select-content,
-.calendar-basic-secondary .calendar-caption .select-search,
-.calendar-basic-secondary .calendar-caption .select-hint {
-    background: var(--surface);
 }
 
 .calendar-weekdays,

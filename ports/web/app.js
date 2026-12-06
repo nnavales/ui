@@ -1,7 +1,14 @@
 // The whole "viewer": import the real sources, then print every example.
 import "../../src/styles/index.css";
-import { resolveToken, AmbientBackground } from "ui-library";
+import { resolveToken, AmbientBackground, Sidebar } from "ui-library";
 import { groupOf, matchesOnly, slug } from "./groups.js";
+import { glyph } from "../../examples/icons.js";
+
+const storedLang = localStorage.getItem("ui-lang");
+const storedTz = localStorage.getItem("ui-tz");
+if (storedLang) document.documentElement.lang = storedLang;
+if (storedTz) document.documentElement.dataset.timezone = storedTz;
+else delete document.documentElement.dataset.timezone;
 
 import.meta.glob("../../src/components/**/*.css", { eager: true });
 const modules = import.meta.glob("../../examples/**/*.stories.js", { eager: true });
@@ -21,18 +28,46 @@ const entries = Object.entries(modules)
 
 const catalog = document.getElementById("catalog");
 const nav = document.getElementById("nav");
+const navGroups = document.getElementById("nav-groups");
 const groups = new Map();
 
+const sidebarToggle = document.getElementById("sidebar-toggle");
+const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+const sidebarHeader = document.querySelector(".sidebar-header");
+const sidebarCollapse = document.createElement("button");
+sidebarCollapse.className = "btn btn-icon btn-ghost";
+sidebarCollapse.id = "sidebar-collapse";
+sidebarCollapse.type = "button";
+sidebarCollapse.setAttribute("aria-label", "Collapse sidebar");
+sidebarCollapse.setAttribute("aria-controls", "nav");
+sidebarCollapse.innerHTML = glyph("sidebarCollapse");
+sidebarHeader?.append(sidebarCollapse);
+const mobile = () => window.matchMedia("(max-width: 900px)").matches;
+const closeSidebar = () => {
+  document.body.removeAttribute("data-sidebar-open");
+};
+sidebarToggle?.addEventListener("click", () => {
+  if (mobile()) {
+    document.body.toggleAttribute("data-sidebar-open");
+    return;
+  }
+  document.body.toggleAttribute("data-sidebar-collapsed");
+});
+sidebarCollapse?.addEventListener("click", () => {
+  document.body.toggleAttribute("data-sidebar-collapsed");
+});
+sidebarBackdrop?.addEventListener("click", closeSidebar);
+
 const closeOpenStates = (rootNode) => {
-  rootNode.querySelectorAll(".modal").forEach((modal) => { modal.hidden = true; });
+  rootNode.querySelectorAll(".modal, .dialog, .sheet[role='dialog']").forEach((el) => { el.hidden = true; });
   rootNode.querySelectorAll("[data-open]").forEach((el) => {
     el.removeAttribute("data-open");
   });
   rootNode.querySelectorAll("[aria-expanded=\"true\"]").forEach((el) => {
     if (el.classList.contains("select-trigger") || el.classList.contains("popover-trigger") ||
-        el.classList.contains("dropdown-menu-trigger") || el.classList.contains("menubar-trigger") ||
+        el.classList.contains("dropdown-menu-trigger") ||
         el.classList.contains("navigation-menu-trigger") || el.classList.contains("combobox-trigger") ||
-        el.classList.contains("collapsible-trigger") || el.classList.contains("accordion-trigger")) {
+        el.classList.contains("accordion-trigger")) {
       el.setAttribute("aria-expanded", "false");
     }
   });
@@ -42,18 +77,28 @@ const closeOpenStates = (rootNode) => {
 for (const entry of entries) {
   const { group, level, order } = entry;
   if (!groups.has(group.id)) {
-    groups.set(group.id, { group, level, order, components: new Map() });
     const section = document.createElement("section");
     section.className = "catalog-group";
     section.id = `group-${group.id}`;
     section.innerHTML = `<h2 class="heading-2">${group.label}</h2>`;
     catalog.append(section);
 
-    const link = document.createElement("a");
-    link.href = `#group-${group.id}`;
-    link.className = "nav-group detail";
-    link.textContent = group.label;
-    nav.append(link);
+    const navGroup = document.createElement("div");
+    navGroup.className = "sidebar-group";
+    const trigger = document.createElement("button");
+    trigger.className = "sidebar-group-label";
+    trigger.type = "button";
+    trigger.setAttribute("aria-expanded", "true");
+    const triggerText = document.createElement("span");
+    triggerText.className = "sidebar-group-label-text";
+    triggerText.textContent = group.label;
+    trigger.append(triggerText);
+    const content = document.createElement("div");
+    content.className = "sidebar-group-content";
+    navGroup.append(trigger, content);
+    navGroups.append(navGroup);
+
+    groups.set(group.id, { group, level, order, components: new Map(), section, navGroup, navContent: content });
   }
 
   const stored = groups.get(group.id);
@@ -63,13 +108,18 @@ for (const entry of entries) {
     box.className = "catalog-component";
     box.id = slug(componentName);
     box.innerHTML = `<h3 class="detail">${componentName}</h3>`;
-    catalog.lastElementChild.append(box);
+    stored.section.append(box);
 
     const link = document.createElement("a");
     link.href = `#${box.id}`;
-    link.className = "nav-component caption";
+    link.className = "sidebar-link";
     link.textContent = componentName;
-    nav.append(link);
+    link.addEventListener("click", () => {
+      navGroups.querySelectorAll(".sidebar-link[aria-current='page']").forEach((el) => el.removeAttribute("aria-current"));
+      link.setAttribute("aria-current", "page");
+      closeSidebar();
+    });
+    stored.navContent.append(link);
     stored.components.set(componentName, box);
   }
 
@@ -119,4 +169,47 @@ document.getElementById("touch").onclick = () => {
   else root.dataset.input = "touch";
   update();
 };
+
+const langSelect = document.getElementById("lang-select");
+const tzSelect = document.getElementById("tz-select");
+if (langSelect) {
+  langSelect.value = document.documentElement.lang || "en-US";
+  langSelect.addEventListener("change", () => {
+    localStorage.setItem("ui-lang", langSelect.value);
+    location.reload();
+  });
+}
+if (tzSelect) {
+  const currentTz = document.documentElement.dataset.timezone || "";
+  if (currentTz && ![...tzSelect.options].some((o) => o.value === currentTz)) {
+    const opt = document.createElement("option");
+    opt.value = currentTz;
+    opt.textContent = currentTz;
+    tzSelect.appendChild(opt);
+  }
+  tzSelect.value = currentTz;
+  tzSelect.addEventListener("change", () => {
+    const value = tzSelect.value.trim();
+    if (value) localStorage.setItem("ui-tz", value);
+    else localStorage.removeItem("ui-tz");
+    location.reload();
+  });
+}
+
 update();
+
+
+Sidebar.init(document);
+const syncCurrent = () => {
+  const id = location.hash.slice(1);
+  const links = navGroups.querySelectorAll('.sidebar-link[href^="#"]');
+  let matched = false;
+  links.forEach((link) => {
+    const on = link.getAttribute('href') === `#${id}`;
+    link.toggleAttribute('aria-current', on);
+    if (on) matched = true;
+  });
+  if (!matched && links[0]) links[0].setAttribute('aria-current', 'page');
+};
+window.addEventListener('hashchange', syncCurrent);
+syncCurrent();

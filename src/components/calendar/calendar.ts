@@ -1,6 +1,6 @@
 import { type ComponentApi } from "../../internal/component.js";
 import { emit, findAll } from "../../internal/dom.js";
-import { resolveLocale, type Locale } from "../../internal/locale.js";
+import { resolveLocale, type Language } from "../../internal/locale.js";
 import { Icons } from "../icon/icons.js";
 import { Select } from "../select/select.js";
 
@@ -14,8 +14,7 @@ export type CalendarState = {
  focusDate: Date | null;
 };
 export type CalendarSettings = {
- locale?: Locale;
- weekStart?: number;
+ locale?: Language;
  mode?: CalendarMode;
  min?: DateInput;
  max?: DateInput;
@@ -25,8 +24,14 @@ export type CalendarSettings = {
  onHover?: (value: Date | null) => void;
  onFocusMove?: (value: Date) => void;
 };
+export type CalendarChangeDetail = { value: string };
+
 export type CalendarController = {
  element: HTMLDivElement;
+ /** Selected date as YYYY-MM-DD, or null. */
+ value(): string | null;
+ /** Set selected date (YYYY-MM-DD) or clear with null. */
+ setValue(value: string | null): void;
  render(props?: Partial<CalendarState>): void;
  preview(props: Partial<CalendarState>): void;
  moveFocus(value: Date): void;
@@ -34,7 +39,7 @@ export type CalendarController = {
  destroy(): void;
 };
 
-const MONTHS: Record<Locale, string[]> = {
+const MONTHS: Record<Language, string[]> = {
  en: [
  "January", "February", "March", "April", "May", "June",
  "July", "August", "September", "October", "November", "December",
@@ -45,7 +50,7 @@ const MONTHS: Record<Locale, string[]> = {
  ],
 };
 
-const WEEKDAYS: Record<Locale, string[]> = {
+const WEEKDAYS: Record<Language, string[]> = {
  en: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
  es: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"],
 };
@@ -119,18 +124,26 @@ function unregister(controller: CalendarController): void {
  }
 }
 
+const STRINGS = {
+ en: { calendar: "Calendar", previousMonth: "Previous month", nextMonth: "Next month", month: "Month", year: "Year" },
+ es: { calendar: "Calendario", previousMonth: "Mes anterior", nextMonth: "Mes siguiente", month: "Mes", year: "Año" },
+} as const;
+
 function mount(container: HTMLElement, settings?: CalendarSettings): CalendarController {
- const options: Required<CalendarSettings> = {
- weekStart: 0,
- min: null,
- max: null,
- label: "Calendar",
- onSelect() {},
- onNavigate() {},
- onHover() {},
- onFocusMove() {},
- ...settings,
- locale: settings?.locale ?? resolveLocale(container),
+ const resolved = resolveLocale(container);
+ const language = settings?.locale ?? resolved.language;
+ const weekStart = resolved.weekStart;
+ const strings = STRINGS[language];
+
+ const options = {
+ min: settings?.min ?? null,
+ max: settings?.max ?? null,
+ label: settings?.label ?? strings.calendar,
+ onSelect: settings?.onSelect ?? (() => {}),
+ onNavigate: settings?.onNavigate ?? (() => {}),
+ onHover: settings?.onHover ?? (() => {}),
+ onFocusMove: settings?.onFocusMove ?? (() => {}),
+ locale: language,
  mode: settings?.mode ?? readMode(container),
  };
 
@@ -207,7 +220,7 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  if (!day) return;
  const current = cellDates.get(day);
  if (!current) return;
- const offset = (current.getDay() - options.weekStart + 7) % 7;
+ const offset = (current.getDay() - weekStart + 7) % 7;
  let next: Date | null = null;
 
  if (event.key === "ArrowLeft") next = date.addDays(current, -1);
@@ -285,18 +298,18 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  const month = view.getMonth();
  const locale = options.locale;
  const months = MONTHS[locale];
- const weekdayLabels = rotate(WEEKDAYS[locale], options.weekStart);
+ const weekdayLabels = rotate(WEEKDAYS[locale], weekStart);
  const selected = state.selected || { start: null, end: null };
  const { start: rangeStart, end: rangeEnd } = rangeFor(selected, state.hover);
 
  const caption = renderCaption(year, month, months, locale);
  const navigation = `<div class="calendar-nav">
- <button class="calendar-nav-button calendar-nav-previous" type="button" aria-label="Previous month">${ICONS.previous}</button>
- <button class="calendar-nav-button calendar-nav-next" type="button" aria-label="Next month">${ICONS.next}</button>
+ <button class="btn btn-icon calendar-nav-previous" type="button" aria-label="${strings.previousMonth}">${ICONS.previous}</button>
+ <button class="btn btn-icon calendar-nav-next" type="button" aria-label="${strings.nextMonth}">${ICONS.next}</button>
  </div>`;
 
  const first = new Date(year, month, 1);
- const offset = (first.getDay() - options.weekStart + 7) % 7;
+ const offset = (first.getDay() - weekStart + 7) % 7;
  const gridStart = date.addDays(first, -offset);
  const currentKey = date.key(date.today());
  const tabStopKey = date.key(state.focusDate || selected.start || date.today());
@@ -354,7 +367,7 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  if (hadFocus && state.focusDate) findCell(state.focusDate)?.focus();
  }
 
- function renderCaption(year: number, month: number, months: string[], locale: Locale): string {
+ function renderCaption(year: number, month: number, months: string[], _locale: Language): string {
  const triggerClass = "select-trigger";
  const from = min ? min.getFullYear() : today().getFullYear() - 100;
  const to = max ? max.getFullYear() : today().getFullYear() + 10;
@@ -368,13 +381,13 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  });
  return `<div class="calendar-caption">
  <div class="select calendar-caption-month">
- <button class="${triggerClass}" type="button" aria-label="${locale === "es" ? "Mes" : "Month"}">
+ <button class="${triggerClass}" type="button" aria-label="${strings.month}">
  <span class="select-value">${escapeHtml(months[month])}</span>
  </button>
  <div class="select-content"><div class="select-group">${monthOptions}</div></div>
  </div>
  <div class="select calendar-caption-year">
- <button class="${triggerClass}" type="button" aria-label="${locale === "es" ? "Año" : "Year"}">
+ <button class="${triggerClass}" type="button" aria-label="${strings.year}">
  <span class="select-value">${year}</span>
  </button>
  <div class="select-content"><div class="select-group">${years}</div></div>
@@ -396,6 +409,18 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
 
  const controller: CalendarController = {
  element,
+ value() {
+ return state.selected.start ? date.key(state.selected.start) : null;
+ },
+ setValue(value) {
+ const next = date.parseKey(value);
+ controller.render({
+ view: next ? new Date(next.getFullYear(), next.getMonth(), 1) : date.today(),
+ selected: next ? { start: next, end: next } : { start: null, end: null },
+ focusDate: next,
+ });
+ if (next) emit(container, "calendarchange", { value: date.key(next) } satisfies CalendarChangeDetail);
+ },
  render,
  preview,
  moveFocus,
@@ -410,13 +435,12 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  return controller;
 }
 
-const SELECTOR = ".calendar";
+const SELECTOR = "[data-calendar], .calendar-basic";
 
 function initHost(host: HTMLElement): CalendarController {
 
  const value = date.parseKey(host.dataset.value);
  const controller = mount(host, {
- weekStart: Number(host.dataset.weekStart ?? 0),
  min: host.dataset.min,
  max: host.dataset.max,
  onNavigate(view) {
@@ -441,7 +465,7 @@ function initHost(host: HTMLElement): CalendarController {
  selected: { start: selected, end: selected },
  focusDate: selected,
  });
- emit(host, "calendarchange", { value: date.key(selected) });
+ emit(host, "calendarchange", { value: date.key(selected) } satisfies CalendarChangeDetail);
  },
  });
 

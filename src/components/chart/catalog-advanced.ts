@@ -164,7 +164,7 @@ function regression(): Preset {
  series: [
  {
  name: obsName, type: "scatter", symbolSize: 9, data: pts,
- itemStyle: { color: t.chart1 + "CC", borderColor: t.chart1, borderWidth: 1 },
+ itemStyle: { color: ui.withAlpha(t.chart1, 0.8), borderColor: t.chart1, borderWidth: 1 },
  },
  {
  name: fitName, type: "line", showSymbol: false, smooth: false,
@@ -215,7 +215,7 @@ function scatterMatrix(): Preset {
  type: "scatter",
  symbolSize: 7,
  data: points.map((row) => [row[pair[0]], row[pair[1]]]),
- itemStyle: { color: palette[i % palette.length] + "CC", borderWidth: 0 },
+ itemStyle: { color: ui.withAlpha(palette[i % palette.length], 0.8), borderWidth: 0 },
  })),
  });
  option.tooltip = Object.assign(ui.tooltipBase(), {
@@ -308,7 +308,7 @@ function treemap(): Preset {
  const styled = tree.map((cat, i) => Object.assign({}, cat, {
  itemStyle: { color: palette[i % palette.length] },
  children: (Array.isArray(cat.children) ? cat.children : []).map((ch, j) => Object.assign({}, ch, {
- itemStyle: { color: palette[i % palette.length] + (j % 2 ? "99" : "CC") },
+ itemStyle: { color: ui.withAlpha(palette[i % palette.length], j % 2 ? 0.6 : 0.8) },
  })),
  }));
 
@@ -431,9 +431,9 @@ function radar(): Preset {
  render(el: HTMLElement, data: ChartData) {
  const c = api, t = c.tokens, ui = c.ui;
  const d = data || {};
- const names = Array.isArray(d.indicators) ? d.indicators : [];
+ const rawIndicators = Array.isArray(d.indicators) ? d.indicators : [];
  const series = Array.isArray(d.series) ? d.series : [];
- const indicators = names.map((name) => ({ name }));
+ const indicators = rawIndicators.map((entry) => typeof entry === "string" ? { name: entry } : entry);
  const palette = ui.palette() || ui.charts(9);
 
  const option = Object.assign(ui.baseOption(), {
@@ -442,7 +442,7 @@ function radar(): Preset {
  axisName: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
  axisLine: { lineStyle: { color: t.border } },
  splitLine: { lineStyle: { color: t.border } },
- splitArea: { areaStyle: { color: [t.surface + "00", t.surface + "66"] } },
+ splitArea: { areaStyle: { color: [ui.withAlpha(t.surface, 0), ui.withAlpha(t.surface, 0.4)] } },
  },
  series: [{
  type: "radar",
@@ -452,7 +452,7 @@ function radar(): Preset {
  name: s.name, value: s.values,
  itemStyle: { color },
  lineStyle: { color, width: 2, type: i > 0 ? "dashed" : "solid" },
- areaStyle: { color: color + (i > 0 ? "1F" : "33") },
+ areaStyle: { color: ui.withAlpha(color, i > 0 ? 0.12 : 0.2) },
  };
  }),
  }],

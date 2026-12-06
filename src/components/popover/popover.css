@@ -18,33 +18,10 @@
     padding: var(--spacing-4);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge), var(--shadow);
 }
 
 .popover[data-open] > .popover-content {
     display: block;
 }
 
-.popover-header {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-1);
-    margin-block-end: var(--spacing-3);
-}
-
-.popover-title,
-.popover-description {
-    margin-block: 0;
-}
-
-.popover-title {
-    font-size: var(--text-sm);
-    font-weight: var(--font-semibold);
-    color: var(--foreground);
-}
-
-.popover-description {
-    font-size: var(--text-xs);
-    line-height: var(--leading-normal);
-    color: var(--muted-foreground);
-}

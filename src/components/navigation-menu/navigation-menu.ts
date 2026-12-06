@@ -3,6 +3,10 @@ import { emit } from "../../internal/dom.js";
 
 export type NavigationMenuController = ComponentController;
 
+export type NavigationMenuChangeDetail = {
+  open: boolean;
+};
+
 let uid = 0;
 
 function mount(nav: HTMLElement): NavigationMenuController {
@@ -15,9 +19,9 @@ function mount(nav: HTMLElement): NavigationMenuController {
  const moveIndicator = (item: HTMLElement | null): void => {
  if (!indicator || !item) return;
  const navRect = nav.getBoundingClientRect();
- const trigger = item.querySelector<HTMLElement>(":scope > .navigation-menu-trigger");
- if (!trigger) return;
- const rect = trigger.getBoundingClientRect();
+ const control = item.querySelector<HTMLElement>(":scope > .navigation-menu-trigger, :scope > .navigation-menu-link");
+ if (!control) return;
+ const rect = control.getBoundingClientRect();
 
  const rowOffset = navRect.bottom - rect.bottom;
  indicator.style.width = `${rect.width}px`;
@@ -28,6 +32,15 @@ function mount(nav: HTMLElement): NavigationMenuController {
 
  const triggerOf = (item: HTMLElement): HTMLElement | null =>
  item.querySelector<HTMLElement>(":scope > .navigation-menu-trigger");
+
+ const activeItem = (): HTMLElement | null =>
+  items.find((item) => item.querySelector(':scope > .navigation-menu-link[aria-current="page"]')) ?? null;
+
+ const restoreIndicator = (): void => {
+  const active = activeItem();
+  if (active) moveIndicator(active);
+  else if (indicator) indicator.style.opacity = "0";
+ };
 
  const clearActive = (): void => {
  items.forEach((other) => {
@@ -49,7 +62,7 @@ function mount(nav: HTMLElement): NavigationMenuController {
  item.setAttribute("data-open", "");
  triggerOf(item)?.setAttribute("aria-expanded", "true");
  moveIndicator(item);
- if (!wasOpen) emit(nav, "navigationmenuchange", { open: true });
+ if (!wasOpen) emit<NavigationMenuChangeDetail>(nav, "navigationmenuchange", { open: true });
  };
 
  const close = (): void => {
@@ -57,8 +70,8 @@ function mount(nav: HTMLElement): NavigationMenuController {
  current.removeAttribute("data-open");
  triggerOf(current)?.setAttribute("aria-expanded", "false");
  current = null;
- if (indicator) indicator.style.opacity = "0";
- emit(nav, "navigationmenuchange", { open: false });
+ restoreIndicator();
+ emit<NavigationMenuChangeDetail>(nav, "navigationmenuchange", { open: false });
  };
 
  const uidPrefix = `navigation-${++uid}`;
@@ -66,12 +79,24 @@ function mount(nav: HTMLElement): NavigationMenuController {
  const directLink = item.querySelector<HTMLElement>(":scope > .navigation-menu-link");
  if (directLink) {
  const onClick = (): void => {
+ close();
  clearActive();
  directLink.setAttribute("aria-current", "page");
  moveIndicator(item);
  };
+ const onEnter = (): void => {
+  clearTimeout(closeTimer);
+  if (current) close();
+  moveIndicator(item);
+ };
  directLink.addEventListener("click", onClick);
- listeners.push(() => directLink.removeEventListener("click", onClick));
+ directLink.addEventListener("pointerenter", onEnter);
+ directLink.addEventListener("focus", onEnter);
+ listeners.push(
+  () => directLink.removeEventListener("click", onClick),
+  () => directLink.removeEventListener("pointerenter", onEnter),
+  () => directLink.removeEventListener("focus", onEnter),
+ );
  }
 
  const trigger = triggerOf(item);
@@ -80,6 +105,11 @@ function mount(nav: HTMLElement): NavigationMenuController {
  if (content) {
  if (!content.id) content.id = `${uidPrefix}-content-${index}`;
  trigger.setAttribute("aria-controls", content.id);
+ content.querySelectorAll<HTMLAnchorElement>("a.navigation-menu-link").forEach((link) => {
+  const onContentLinkClick = (): void => close();
+  link.addEventListener("click", onContentLinkClick);
+  listeners.push(() => link.removeEventListener("click", onContentLinkClick));
+ });
  }
  trigger.setAttribute("aria-haspopup", "menu");
  trigger.setAttribute("aria-expanded", "false");
@@ -109,7 +139,8 @@ function mount(nav: HTMLElement): NavigationMenuController {
  closeTimer = undefined;
  return;
  }
- close();
+ if (current) close();
+ else restoreIndicator();
  }, 60);
  };
  const onPointerEnter = (): void => clearTimeout(closeTimer);
@@ -152,7 +183,10 @@ function mount(nav: HTMLElement): NavigationMenuController {
 
  const onViewportChange = (): void => {
  if (current) moveIndicator(current);
+ else restoreIndicator();
  };
+
+ restoreIndicator();
 
  document.addEventListener("pointerdown", onOutsidePointerDown);
  document.addEventListener("keydown", onKeyDown);

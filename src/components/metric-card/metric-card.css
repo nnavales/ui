@@ -13,23 +13,20 @@
     color: var(--foreground);
     background: var(--surface);
     border-radius: var(--radius);
+    box-shadow: var(--edge);
 }
 
-.metric-card-accent { border-inline-start-color: var(--metric-card-accent, var(--foreground)); }
-.metric-card-accent-green { border-inline-start-color: var(--success); }
-.metric-card-accent-red { border-inline-start-color: var(--destructive); }
-.metric-card-accent-yellow { border-inline-start-color: var(--warning); }
+.metric-card-accent,
+.metric-card-accent-bar {
+    border-inline-start: calc(var(--u) * 0.75) solid var(--metric-card-accent, var(--foreground));
+}
 
-.metric-card:is([data-action], a, button),
-.metric-card:has([data-action], a, button) { cursor: pointer; }
+
+
+.metric-card[data-action] { cursor: pointer; }
 
 /* --hover is the only interaction background. */
-.metric-card:is([data-action], a, button):hover,
-.metric-card:has([data-action], a, button):hover { background: var(--hover); }
-
-.metric-card-accent-bar {
-    border-inline-start: calc(var(--u) * 0.75) solid var(--foreground);
-}
+.metric-card[data-action]:hover { background: var(--hover); }
 
 .metric-card-header {
     display: flex;
@@ -40,7 +37,7 @@
     min-inline-size: 0;
 }
 
-.metric-card-icon {
+.metric-card-header > :is(svg, [data-icon], .metric-card-media) {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
@@ -50,9 +47,15 @@
     color: var(--foreground);
 }
 
-.metric-card-icon svg {
+.metric-card-header > :is(svg, [data-icon], .metric-card-media) svg {
     inline-size: 1em;
     block-size: 1em;
+    stroke-width: 2.5;
+}
+
+.metric-card-header > svg {
+    inline-size: calc(var(--text-xs) + var(--spacing-1));
+    block-size: calc(var(--text-xs) + var(--spacing-1));
     stroke-width: 2.5;
 }
 
@@ -110,7 +113,7 @@
 .metric-card-change > :first-child {
     font-weight: var(--font-medium);
     font-variant-numeric: tabular-nums;
-    color: var(--muted-foreground);
+    color: var(--change-color, var(--muted-foreground));
     user-select: text;
 }
 

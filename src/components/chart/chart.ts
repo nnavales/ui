@@ -1,5 +1,6 @@
 import type { CardOptions, CardController } from "./chart-chrome.js";
 import { getPeer, resolveToken } from "../../internal/environments.js";
+import { resolveLocale } from "../../internal/locale.js";
 import { mountCard, renderCard, open as openCard, close as closeCard, update as updateCard } from "./chart-chrome.js";
 import { catalog, type ChartCatalog as RegistryCatalog } from "./catalog-registry.js";
 import { register as registerCore1 } from "./catalog-core-1.js";
@@ -8,6 +9,7 @@ import { register as registerAdvanced } from "./catalog-advanced.js";
 import { createComponent, type ComponentApi } from "../../internal/component.js";
 
 export { mountCard } from "./chart-chrome.js";
+export type { ControlChangeDetail, CardOptions, CardController } from "./chart-chrome.js";
 
 type OptionPrimitive = string | number | boolean | null | undefined;
 type OptionFn = (...args: unknown[]) => unknown;
@@ -66,6 +68,7 @@ type ChartUI = {
  tooltipRows(rows: string[], header?: unknown): string;
  resolveColor(value: unknown): unknown;
  radius(): number;
+ withAlpha(color: unknown, alpha: number): string;
  palette(): string[] | null;
  charts(count: number): string[];
 };
@@ -103,26 +106,43 @@ function toPx(value: unknown, root: number): string {
  return text;
 }
 
-function readTokens(): Tokens {
- const style = getComputedStyle(document.documentElement);
+function readTokens(root?: Element): Tokens {
+ if (typeof document === 'undefined') return {};
+ const el = root || document.documentElement;
+ const style = getComputedStyle(el);
  const get = (name: string): string => style.getPropertyValue(name).trim();
- const root = parseFloat(style.fontSize) || 16;
+ const rootFont = parseFloat(style.fontSize) || 16;
  const result: Tokens = {};
  Object.entries(TOKEN_MAP).forEach(([key, cssVar]) => {
- // Colors may be aliases (var(--accent-blue)); resolve them before handing
- // them to ECharts, which cannot parse CSS custom-property syntax.
- result[key] = resolveToken(cssVar, "color") || get(cssVar);
+ const raw = get(cssVar);
+ result[key] = raw && !raw.includes("var(") ? raw : (resolveToken(cssVar, "color", el) || raw);
  });
- result.radius = resolveToken("--radius", "font-size") || result.radius;
- result.shadowMd = resolveToken("--shadow", "box-shadow") || result.shadowMd;
+ result.radius = resolveToken("--radius", "font-size", el) || result.radius;
+ result.shadowMd = resolveToken("--shadow", "box-shadow", el) || result.shadowMd;
  Object.entries(SIZE_TOKENS).forEach(([key, cssVar]) => {
- result[key] = toPx(resolveToken(cssVar, "font-size") || get(cssVar), root);
+ result[key] = toPx(resolveToken(cssVar, "font-size", el) || get(cssVar), rootFont);
  });
  return result;
 }
 
-let tokens: Tokens = readTokens();
+let tokens: Tokens = {};
 let scopedTokens: ScopedTokens | null = null;
+let currentRoot: Element | null = null;
+let tokenGen = 0;
+const tokenCache = new WeakMap<Element, { gen: number; tokens: Tokens }>();
+function ensureTokens(root?: Element): Tokens {
+  if (root && root !== document.documentElement && typeof document !== 'undefined') {
+    const cached = tokenCache.get(root);
+    if (cached && cached.gen === tokenGen && Object.keys(cached.tokens).length > 0) return cached.tokens;
+    const t = readTokens(root);
+    tokenCache.set(root, { gen: tokenGen, tokens: t });
+    return t;
+  }
+  if (Object.keys(tokens).length === 0 && typeof document !== 'undefined') {
+    tokens = readTokens(document.documentElement);
+  }
+  return tokens;
+}
 const renderedCanvases = new Set<HTMLElement>();
 
 interface CanvasState {
@@ -130,17 +150,19 @@ interface CanvasState {
  chart: EChartsInstance | null;
  detachTimer: ReturnType<typeof setTimeout> | null;
  observer: ResizeObserver | null;
+ preset?: { id: string; data: unknown; colors?: TokenOverrides | null; palette?: string[] | null };
 }
 const canvasStates = new WeakMap<HTMLElement, CanvasState>();
 
 function refreshTokens(): Tokens {
- tokens = readTokens();
+ tokenGen++;
+ tokens = readTokens(document.documentElement);
  refreshCharts();
  return tokens;
 }
 
 function resolveColor(value: unknown): unknown {
- const active = scopedTokens || tokens;
+ const active = scopedTokens || ensureTokens();
  if (typeof value !== "string") return value;
  if (active[value] !== undefined) return active[value];
  if (value.startsWith("var(")) {
@@ -151,8 +173,12 @@ function resolveColor(value: unknown): unknown {
  return value;
 }
 
+function activeTokens(): Tokens {
+ return scopedTokens || ensureTokens(currentRoot || undefined);
+}
+
 function tooltipBase(): OptionObject {
- const t = scopedTokens || tokens;
+ const t = activeTokens();
  return {
  trigger: "axis",
  backgroundColor: t.surface,
@@ -166,10 +192,11 @@ function tooltipBase(): OptionObject {
 }
 
 function axisBase(): OptionObject {
+ const t = activeTokens();
  return {
- axisLine: { lineStyle: { color: tokens.border } },
+ axisLine: { lineStyle: { color: t.border } },
  axisTick: { show: false },
- axisLabel: { color: tokens.mutedForeground, fontSize: 11, fontFamily: tokens.fontFamily },
+ axisLabel: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
  };
 }
 
@@ -178,14 +205,16 @@ function categoryAxis(data: OptionValue[] | null | undefined): OptionObject {
 }
 
 function valueAxis(max?: number | string | null): OptionObject {
+ const t = activeTokens();
  const axis = Object.assign({ type: "value" }, axisBase(), {
- splitLine: { lineStyle: { color: tokens.border, type: "dashed" } },
+ splitLine: { lineStyle: { color: t.border, type: "dashed" } },
  });
  if (max != null) axis.max = max;
  return axis;
 }
 
 function legend(names: OptionValue[] | null | undefined): OptionObject {
+ const t = activeTokens();
  return {
  top: 0,
  right: 0,
@@ -193,9 +222,9 @@ function legend(names: OptionValue[] | null | undefined): OptionObject {
  itemWidth: 8,
  itemHeight: 8,
  itemGap: 12,
- textStyle: { color: tokens.mutedForeground, fontSize: 11, fontFamily: tokens.fontFamily },
+ textStyle: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
  data: names,
- inactiveColor: tokens.border,
+ inactiveColor: t.border,
  };
 }
 
@@ -215,20 +244,49 @@ function tooltipRow(color: OptionValue, label: unknown, value: unknown): string 
 }
 
 function radius(): number {
- return parseFloat(tokens.radius) || 8;
+ return parseFloat(activeTokens().radius) || 8;
+}
+
+function withAlpha(color: unknown, alpha: number): string {
+ const c = String(color || '').trim();
+ let m = /^#([0-9a-f]{3})$/i.exec(c);
+ if (m) {
+ const hex = m[1].split('').map(ch => ch+ch).join('');
+ const r = parseInt(hex.slice(0,2),16), g = parseInt(hex.slice(2,4),16), b = parseInt(hex.slice(4,6),16);
+ return `rgba(${r},${g},${b},${alpha})`;
+ }
+ m = /^#([0-9a-f]{6})$/i.exec(c);
+ if (m) {
+ const hex = m[1];
+ const r = parseInt(hex.slice(0,2),16), g = parseInt(hex.slice(2,4),16), b = parseInt(hex.slice(4,6),16);
+ return `rgba(${r},${g},${b},${alpha})`;
+ }
+ m = /^#([0-9a-f]{8})$/i.exec(c);
+ if (m) {
+ const hex = m[1];
+ const r = parseInt(hex.slice(0,2),16), g = parseInt(hex.slice(2,4),16), b = parseInt(hex.slice(4,6),16);
+ return `rgba(${r},${g},${b},${alpha})`;
+ }
+ m = /^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i.exec(c);
+ if (m) return `rgba(${m[1]},${m[2]},${m[3]},${alpha})`;
+ m = /^rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*[\d.]+\s*\)$/i.exec(c);
+ if (m) return `rgba(${m[1]},${m[2]},${m[3]},${alpha})`;
+ return c;
 }
 
 function tooltipRows(rows: string[], header?: unknown): string {
- return (header ? `<div style="font-size:${tokens.fontSizeXs};color:${tokens.mutedForeground};margin-bottom:4px">${escapeHtml(header)}</div>` : "") +
+ const t = activeTokens();
+ return (header ? `<div style="font-size:${t.fontSizeXs};color:${t.mutedForeground};margin-bottom:4px">${escapeHtml(header)}</div>` : "") +
  rows.filter(Boolean).join("");
 }
 
 function baseOption(): ChartOption {
+ const t = activeTokens();
  return {
  backgroundColor: "transparent",
  animationDuration: 600,
  animationEasing: "cubicOut",
- textStyle: { fontFamily: tokens.fontFamily, fontSize: 11, color: tokens.mutedForeground },
+ textStyle: { fontFamily: t.fontFamily, fontSize: 11, color: t.mutedForeground },
  grid: { top: 28, left: 8, right: 12, bottom: 8, containLabel: true },
  tooltip: tooltipBase(),
  };
@@ -339,23 +397,30 @@ const component = createComponent<HTMLElement, ChartController>(
 function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): ChartController {
  const echarts = getPeer<EChartsLib>("echarts");
  if (typeof echarts === "undefined") {
- canvas.textContent = "ECharts unavailable";
- throw new Error("ECharts unavailable");
+ const msg = resolveLocale(canvas).language === "es" ? "ECharts no disponible" : "ECharts unavailable";
+ canvas.textContent = msg;
+ throw new Error(msg);
  }
 
  teardownCanvas(canvas);
- const option = opt || {};
+ const sourceOpt = opt || {};
+ const previousRoot = currentRoot;
+ currentRoot = canvas;
+ let option: ChartOption;
+ try {
+ option = { ...sourceOpt };
+ if (Array.isArray(option.legend)) option.legend = option.legend.map((l: any) => (typeof l === "object" && l !== null ? { ...l } : l));
+ else if (typeof option.legend === "object" && option.legend !== null) option.legend = { ...option.legend };
  normalizeLegend(option);
+ } finally {
+ currentRoot = previousRoot;
+ }
  const chart = echarts.init(canvas, null, { renderer: "svg" });
  chart.setOption(option, true);
- const state: CanvasState = { source: option, chart, detachTimer: null, observer: null };
+ const state: CanvasState = { source: sourceOpt, chart, detachTimer: null, observer: null };
  canvasStates.set(canvas, state);
  renderedCanvases.add(canvas);
 
- // Consumers should call destroy() when removing a chart element so the
- // ECharts instance and this observer are released. As a fallback, a detach
- // starts a short grace period so a transient DOM move can be reversed;
- // only a chart still detached when it expires is disposed.
  const clearDetachTimer = (): void => {
  if (state.detachTimer) {
  clearTimeout(state.detachTimer);
@@ -396,7 +461,7 @@ function render(el: HTMLElement | null | undefined, option?: ChartOption | null)
  }
  const echarts = getPeer<EChartsLib>("echarts");
  if (typeof echarts === "undefined") {
- canvas.textContent = "ECharts unavailable";
+ canvas.textContent = resolveLocale(canvas).language === "es" ? "ECharts no disponible" : "ECharts unavailable";
  return null;
  }
 
@@ -407,16 +472,11 @@ function render(el: HTMLElement | null | undefined, option?: ChartOption | null)
  return component.init(canvas)[0] ?? null;
 }
 
+const baseDestroy = component.destroy.bind(component);
 let destroyingCharts = false;
 
 function destroy(root: ParentNode | null | undefined = document): void {
- if (!root || destroyingCharts) return;
- destroyingCharts = true;
- try {
- component.destroy(root);
- } finally {
- destroyingCharts = false;
- }
+ if (root) baseDestroy(root);
 }
 
 function validate(id: string | null | undefined, data: unknown): string | null {
@@ -447,13 +507,18 @@ function paintPreset(
  const error = validate(id, data);
  if (error) throw new Error(error);
  const previous = scopedTokens;
- scopedTokens = (colors || palette) ? Object.assign({}, tokens, colors || {}) : null;
+ const previousRoot = currentRoot;
+ currentRoot = el;
+ scopedTokens = (colors || palette) ? Object.assign({}, ensureTokens(el), colors || {}) : null;
  if (scopedTokens && palette) scopedTokens.palette = palette;
  try {
  const result = preset.render(el, isRecord(data) ? data : {});
+ const st = canvasStates.get(el);
+ if (st && id) st.preset = { id: String(id), data: isRecord(data) ? data : (data ?? null), colors: colors ?? null, palette: palette ?? null };
  return isChartController(result) ? result : null;
  } finally {
  scopedTokens = previous;
+ currentRoot = previousRoot;
  }
 }
 
@@ -473,8 +538,27 @@ export function mountChart(container: HTMLElement | null, option?: ChartOption |
 
 function refreshCharts(): void {
  [...renderedCanvases].forEach((el) => {
- if (!el.isConnected || !canvasStates.get(el)?.chart) return;
- render(el, canvasStates.get(el)?.source ?? null);
+ const state = canvasStates.get(el);
+ if (!el.isConnected || !state?.chart) return;
+ if (state.preset) {
+ const p = state.preset;
+ const previous = scopedTokens;
+ const previousRoot = currentRoot;
+ currentRoot = el;
+ scopedTokens = (p.colors || p.palette) ? Object.assign({}, ensureTokens(el), p.colors || {}) : null;
+ if (scopedTokens && p.palette) scopedTokens.palette = p.palette;
+ try {
+ const presetDef = getCatalog()[p.id];
+ if (presetDef) presetDef.render(el, isRecord(p.data) ? p.data : (p.data as any));
+ } catch (e) {
+ console.error('refresh preset failed', e);
+ } finally {
+ scopedTokens = previous;
+ currentRoot = previousRoot;
+ }
+ return;
+ }
+ render(el, state.source ?? null);
  });
 }
 
@@ -486,6 +570,13 @@ export type ChartApi = ComponentApi<HTMLElement, ChartController> & {
  destroy: (root?: ParentNode | null) => void;
  validate: typeof validate;
  refreshTokens: typeof refreshTokens;
+ paintPreset: (
+  el: HTMLElement,
+  id: string | null | undefined,
+  data: unknown,
+  colors?: Record<string, string> | null,
+  palette?: string[] | null,
+ ) => ChartController | null;
  open: typeof openCard;
  close: typeof closeCard;
  update: typeof updateCard;
@@ -494,7 +585,7 @@ export type ChartApi = ComponentApi<HTMLElement, ChartController> & {
  ui: ChartUI;
 };
 
-export const Chart: ChartApi = Object.assign(component, {
+export const Chart = Object.assign(component, {
  render,
  mountCard,
  mountChart,
@@ -506,18 +597,20 @@ export const Chart: ChartApi = Object.assign(component, {
  open: openCard,
  close: closeCard,
  update: updateCard,
- get catalog(): RegistryCatalog { return getCatalog(); },
- get tokens(): Tokens { return scopedTokens || tokens; },
  ui: {
  baseOption, tooltipBase, axisBase, categoryAxis, valueAxis,
- legend, tooltipRow, tooltipRows, resolveColor, radius,
+ legend, tooltipRow, tooltipRows, resolveColor, radius, withAlpha,
  palette(): string[] | null { return (scopedTokens && scopedTokens.palette) || null; },
  charts(count: number): string[] {
- const active = scopedTokens || tokens;
+ const active = scopedTokens || ensureTokens();
  return [1, 2, 3, 4, 5, 6, 7, 8, 9]
  .map((n) => active["chart" + n]).slice(0, count);
  },
  },
+}) as ChartApi;
+Object.defineProperties(Chart, {
+ tokens: { get: () => scopedTokens || ensureTokens(), enumerable: true },
+ catalog: { get: getCatalog, enumerable: true },
 });
 
 export const ChartCatalog = catalog;

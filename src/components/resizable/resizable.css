@@ -4,17 +4,10 @@
     width: 100%;
     height: min(calc(var(--u) * 50), 50vh);
     overflow: hidden;
-    background: var(--surface);
-    border-radius: var(--radius);
 }
 
 .resizable-vertical {
     flex-direction: column;
-}
-
-/* A group nested in another panel drops to the opposite tone. */
-.resizable-group .resizable-group {
-    background: var(--bg);
 }
 
 .resizable-panel {

@@ -1,121 +1,100 @@
 import { Popover } from "ui-library";
-let uid = 0;
 
-const floating = ({ kind = "popover", side = "bottom" } = {}) => {
- const root = document.createElement("div");
- if (kind === "popover") {
- const id = `popover-width-${++uid}`;
- root.className = "popover";
- root.dataset.side = side;
- root.dataset.align = "center";
- root.innerHTML = `
- <button class="btn" type="button">Open popover</button>
- <div class="popover-content">
- <div class="popover-header">
- <p class="popover-title">Dimensions</p>
- <p class="popover-description">Adjust the layout from this panel.</p>
- </div>
- <div class="field">
- <label class="label" for="${id}">Width</label>
- <input class="input input-secondary" id="${id}" type="text" value="320px">
- </div>
- </div>`;
- } else if (kind === "tooltip") {
- root.className = "tooltip";
- root.dataset.side = "top";
- root.innerHTML = `
- <button class="btn" type="button">Hover me</button>
- <div class="tooltip-content" role="tooltip">Copy the item ID to your clipboard.</div>`;
- } else {
- root.className = "hover-card";
- root.dataset.side = "bottom";
- root.innerHTML = `
- <button class="btn btn-link" type="button">@ada</button>
- <div class="hover-card-content">
- <p class="field-title">Ada Lovelace</p>
- <p class="field-description">Mathematician and the first computer programmer.</p>
- </div>`;
- }
- return root;
+const popover = ({ side = "bottom", label = "Open popover", open = false } = {}) => {
+  const root = document.createElement("div");
+  root.className = "popover";
+  root.dataset.side = side;
+  if (open) root.dataset.storyOpen = "";
+  root.innerHTML = `
+    <button class="btn" type="button">${label}</button>
+    <div>Popover content.</div>`;
+  return root;
 };
 
-const openOnPlay = ({ canvasElement }) => {
- const host = canvasElement.querySelector(".popover, .tooltip, .hover-card");
- if (host && host._popover) host._popover.open();
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
 };
 
-const renderFloating = (options) => () => {
- const root = floating(options);
- Popover.init(root);
- return root;
-};
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Forms/Popover",
+  title: "Forms/Popover",
 };
 
-export const Default = {
- render: renderFloating({}),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const Open = {
- render: renderFloating({}),
- play: openOnPlay,
-};
+    const examples = document.createElement("div");
+    examples.className = "stack";
+    examples.style.gap = "var(--spacing-4)";
 
-export const TooltipOpen = {
- render: renderFloating({ kind: "tooltip" }),
- play: openOnPlay,
-};
+    examples.append(cell("Default", popover({})));
+    examples.append(cell("Open", popover({ open: true })));
 
-export const HoverCardOpen = {
- render: renderFloating({ kind: "hover-card" }),
- play: openOnPlay,
-};
+    const sides = document.createElement("div");
+    sides.className = "cluster";
+    sides.style.gap = "calc(var(--u) * 6)";
+    sides.style.paddingBlock = "calc(var(--u) * 16)";
+    ["top", "bottom", "left", "right"].forEach((side) => {
+      sides.append(popover({ side, label: side, open: true }));
+    });
+    examples.append(cell("Sides", sides));
 
-export const Sides = {
- // The panel flips to the opposite side when there is not enough room, so
- // each trigger sits far enough from the viewport edges for its named side.
- render: () => {
- const root = document.createElement("div");
- root.style.cssText = "position:relative;width:100%;height:100vh;min-height:calc(var(--u) * 150)";
- const note = document.createElement("p");
- note.className = "caption";
- note.style.cssText = "position:absolute;top:calc(var(--u) * 4);left:calc(var(--u) * 4);margin:0";
- note.textContent = "Each button requests a side; the panel flips only when there is not enough room.";
- root.append(note);
- [
- ["top", 30, 43],
- ["bottom", 62, 43],
- ["left", 30, 62],
- ["right", 62, 78],
- ].forEach(([side, x, y]) => {
- const host = floating({ side });
- host.style.cssText = `position:absolute;left:${x}%;top:${y}%`;
- host.querySelector("button").textContent = `Open ${side}`;
- root.append(host);
- });
- Popover.init(root);
- return root;
- },
- play: ({ canvasElement }) => {
- canvasElement.querySelectorAll(".popover").forEach((host) => host._popover?.open());
- },
-};
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Popover es un contenedor flotante click-driven. <code>data-open</code> y <code>data-placement</code> son runtime-owned.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "popover", "Contenedor raíz.")}
+              ${apiRow("Trigger", "popover-trigger (opcional)", "Trigger de apertura. Si no está, JS usa el primer botón/link/focusable dentro de <code>.popover</code>.")}
+              ${apiRow("Contenido", "hijos de .popover", "Cualquier contenido; JS crea el panel flotante si falta.")}
+              ${apiRow("Input", "data-side", "Preferencia: <code>top|bottom|left|right</code>.")}
+              ${apiRow("Input", "data-align", "Alineación: <code>start|center|end</code>.")}
+              ${apiRow("Estado", "data-open / data-placement", "Runtime-owned.")}
+              ${apiRow("Evento", "popoverchange", "Detalle: <code>{ open: boolean }</code>.")}
+              ${apiRow("JS API", "Popover.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Controller", "open/close/destroy", "Control programático.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Gallery = {
- render: () => {
- const root = document.createElement("div");
- root.className = "field-group";
- root.innerHTML = `
- <div><p class="field-title">Popover</p><div class="specimen"></div></div>
- <div><p class="field-title">Tooltip</p><div class="specimen"></div></div>
- <div><p class="field-title">Hover card</p><div class="specimen"></div></div>`;
- const hosts = root.querySelectorAll(".specimen");
- hosts[0].append(floating({}));
- hosts[1].append(floating({ kind: "tooltip" }));
- hosts[2].append(floating({ kind: "hover-card" }));
- Popover.init(root);
- return root;
- },
+    root.append(examples, api);
+
+    Popover.init(root);
+    root.querySelectorAll("[data-story-open]").forEach((el) => {
+      el.removeAttribute("data-story-open");
+      Popover.of(el)?.open();
+    });
+
+    return root;
+  },
 };

@@ -82,8 +82,15 @@ button:disabled {
 }
 
 :focus-visible {
-    outline: calc(var(--u) * 0.5) solid color-mix(in srgb, var(--foreground) 60%, transparent);
-    outline-offset: calc(var(--u) * 0.5);
+    outline: 1px solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    outline-offset: 1px;
+}
+
+.input:focus-visible,
+.textarea:focus-visible,
+.combobox-input:focus-visible,
+.combobox-chips-input:focus-visible {
+    outline: none;
 }
 
 /* Accessibility override, applied last. */

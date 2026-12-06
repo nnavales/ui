@@ -1,9 +1,15 @@
 import { createComponent } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
+import { resolveLocale } from "../../internal/locale.js";
 import { Icons } from "../icon/icons.js";
 
-type ComboboxController = {
+export type ComboboxController = {
  destroy(): void;
+};
+
+export type ComboboxChangeDetail = {
+ value: string | null;
+ values: string[];
 };
 
 type SelectedEntry = {
@@ -23,7 +29,7 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  const controller = new AbortController();
  const { signal } = controller;
 
- const multiple = combobox.hasAttribute("aria-multiselectable");
+ const multiple = combobox.hasAttribute("data-multiple") || combobox.hasAttribute("aria-multiselectable");
  const items = Array.from(combobox.querySelectorAll<HTMLElement>(".combobox-item"));
  const groups = Array.from(combobox.querySelectorAll<HTMLElement>(".combobox-group"));
  items.forEach((item) => {
@@ -32,9 +38,26 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  }
  });
  const empty = combobox.querySelector<HTMLElement>(".combobox-empty");
- const chips = combobox.querySelector<HTMLElement>(".combobox-chips");
- const clearButton = combobox.querySelector<HTMLElement>(".combobox-clear");
- const scrollEl = (): Element => content.querySelector(".simplebar-content-wrapper") || content;
+ const lang = resolveLocale(combobox).language;
+ let chips = combobox.querySelector<HTMLElement>(".combobox-chips");
+ let clearButton = combobox.querySelector<HTMLButtonElement>(".combobox-clear");
+ if (multiple && !chips) {
+  chips = document.createElement("div");
+  chips.className = "combobox-chips";
+  input.classList.remove("combobox-input");
+  input.classList.add("combobox-chips-input");
+  input.parentNode?.insertBefore(chips, input);
+  chips.append(input);
+ }
+ if (!clearButton && (combobox.hasAttribute("data-clearable") || !multiple)) {
+  clearButton = document.createElement("button");
+  clearButton.type = "button";
+  clearButton.className = "combobox-clear";
+  clearButton.setAttribute("aria-label", lang === "es" ? "Limpiar" : "Clear");
+  clearButton.hidden = true;
+  (chips ?? input).insertAdjacentElement("afterend", clearButton);
+ }
+ const scrollEl = (): Element => content;
  if (clearButton && !clearButton.firstElementChild) clearButton.innerHTML = Icons.x;
  const placeholder = input.placeholder;
  const selected: SelectedEntry[] = items
@@ -148,7 +171,7 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  const remove = document.createElement("button");
  remove.type = "button";
  remove.className = "combobox-chip-remove";
- remove.setAttribute("aria-label", `Remove ${value}`);
+ remove.setAttribute("aria-label", lang === "es" ? `Quitar ${value}` : `Remove ${value}`);
  remove.innerHTML = Icons.x;
  remove.addEventListener("click", () => {
  selected.splice(index, 1);
@@ -189,7 +212,7 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  close();
  }
 
- emit(combobox, "comboboxchange", { value, values: selected.map((entry) => entry.value) });
+ emit(combobox, "comboboxchange", { value, values: selected.map((entry) => entry.value) } satisfies ComboboxChangeDetail);
  };
 
  const showAll = (): void => {

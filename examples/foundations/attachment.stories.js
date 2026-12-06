@@ -1,70 +1,101 @@
-import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
-// Foundations/Attachment — CSS-only list item; states are classes.
+import { icon } from "../icons.js";
 
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
+};
 
-const icon = (name) => Icons.create(name).outerHTML;
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
-const cell = (label, markup) =>
- `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 85)">` +
- `<span class="caption">${label}</span>${markup}</div>`;
-
-const attachment = ({ state = "", secondary = false, vertical = false, title = "report.pdf", description = "PDF · 1.2 MB · Uploaded" }) => {
- const cls = ["attachment", state && `attachment-${state}`, secondary && "attachment-secondary", vertical && "attachment-vertical"].filter(Boolean).join(" ");
- const glyph = state === "error" ? "xCircle" : state === "done" ? "checkCircle" : "infoCircle";
- return `<div class="${cls}">` +
- `<span class="attachment-media">${icon(glyph)}</span>` +
- `<div class="attachment-content"><span class="attachment-title">${title}</span><span class="attachment-description">${description}</span></div>` +
- `<div class="attachment-actions"><button class="btn btn-icon" aria-label="Dismiss">${icon("x")}</button></div>` +
- `</div>`;
+const attachment = ({ state = "", title = "report.pdf", description = "PDF · 1.2 MB" } = {}) => {
+  const root = document.createElement("div");
+  root.className = ["attachment", state && `attachment-${state}`].filter(Boolean).join(" ");
+  const media = document.createElement("span");
+  media.className = "attachment-media";
+  media.append(icon());
+  const content = document.createElement("div");
+  content.className = "attachment-content";
+  const t = document.createElement("span");
+  t.className = "attachment-title";
+  t.textContent = title;
+  const d = document.createElement("span");
+  d.className = "attachment-description";
+  d.textContent = description;
+  content.append(t, d);
+  const actions = document.createElement("div");
+  actions.className = "attachment-actions";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn btn-icon";
+  btn.setAttribute("aria-label", "Dismiss");
+  btn.append(icon());
+  actions.append(btn);
+  root.append(media, content, actions);
+  return root;
 };
 
 export default {
- title: "Foundations/Attachment",
+  title: "Foundations/Attachment",
 };
 
-export const Default = { render: () => view(attachment({})) };
-export const Error = { render: () => view(attachment({ state: "error", description: "Upload failed · Retry" })) };
-export const Done = { render: () => view(attachment({ state: "done", description: "PDF · 1.2 MB · Complete" })) };
-export const Uploading = { render: () => view(attachment({ state: "uploading", description: "Uploading… 45%" })) };
-export const Vertical = { render: () => view(attachment({ vertical: true })) };
-export const ExtraSmall = { render: () => view(attachment({ xs: true, title: "notes.txt", description: "12 KB" })) };
-export const Secondary = { render: () => view(attachment({ secondary: true })) };
-export const Group = {
- render: () =>
- view(
- `<div class="attachment-group">${attachment({ state: "done", title: "report.pdf" })}${attachment({ state: "uploading", title: "image.png" })}${attachment({ state: "error", title: "draft.docx" })}</div>`,
- "width:calc(var(--u) * 105);max-width:100%",
- ),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const Gallery = {
- render: () => {
- const states = [
- { label: "Default", state: "" },
- { label: "Done", state: "done" },
- { label: "Uploading", state: "uploading" },
- { label: "Error", state: "error" },
- ];
- const matrix = states
- .map((variant) => {
- const cells = [
- { label: "Horizontal", opts: {} },
- { label: "Secondary", opts: { secondary: true } },
- { label: "Vertical", opts: { vertical: true } },
- { label: "XS", opts: { xs: true } },
- ]
- .map((shape) => {
- const merged = { ...variant, ...shape };
- return cell(shape.label, attachment(merged));
- })
- .join("");
- return `<div class="cluster"><strong style="width:calc(var(--u) * 20);font-size:var(--text-xs)">${variant.label}</strong>${cells}</div>`;
- })
- .join("");
- return view(
- `<div class="stack" style="gap:var(--spacing-3)">${matrix}${cell("Group", `<div class="attachment-group">${attachment({ state: "done" })}${attachment({ state: "uploading" })}</div>`)}</div>`,
- "padding:calc(var(--u) * 4)",
- );
- },
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 70), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
+
+    examples.append(
+      cell("Default", attachment()),
+      cell("Done", attachment({ state: "done", description: "PDF · 1.2 MB · Complete" })),
+      cell("Uploading", attachment({ state: "uploading", description: "Uploading… 45%" })),
+      cell("Error", attachment({ state: "error", description: "Upload failed · Retry" })),
+    );
+
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Fila de adjunto CSS-only.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "attachment", "Contenedor.")}
+              ${apiRow("Hijos", "attachment-media/content/title/description/actions", "Estructura interna.")}
+              ${apiRow("Estado", "attachment-done / attachment-uploading / attachment-error", "Estado visual.")}
+              ${apiRow("Trigger", "attachment-trigger", "Overlay clickeable opcional; hover en card salvo error.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    return root;
+  },
 };

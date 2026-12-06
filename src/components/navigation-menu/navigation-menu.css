@@ -29,8 +29,8 @@
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-1);
-    height: calc(var(--u) * 8);
-    padding: 0 var(--spacing-3);
+    height: var(--control-height);
+    padding: 0 var(--spacing-2);
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
     color: var(--muted-foreground);
@@ -81,7 +81,7 @@
     padding: var(--spacing-2);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge), var(--shadow);
 }
 
 .navigation-menu-item[data-open] > .navigation-menu-content {

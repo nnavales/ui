@@ -13,10 +13,11 @@
     max-inline-size: min(calc(var(--u) * 70), calc(100vw - var(--spacing-4)));
     max-block-size: calc(100dvh - var(--spacing-4));
     overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--spacing-1);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge), var(--shadow);
 }
 
 .dropdown-menu[data-open] > .dropdown-menu-content {
@@ -146,9 +147,10 @@
     padding: var(--spacing-1);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge), var(--shadow);
     max-block-size: calc(100dvh - var(--spacing-4));
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .dropdown-menu-sub[data-open] > .dropdown-menu-sub-content {

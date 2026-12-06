@@ -1,92 +1,111 @@
 import { Toast } from "ui-library";
-const show = (canvasElement, options) => {
- const id = Toast.add({ duration: 0, ...options });
- if (canvasElement.__storyToastIds) canvasElement.__storyToastIds.push(id);
+
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
 };
 
-const renderToast = (title, description) => () => {
- const root = document.createElement("div");
- root.className = "field";
- root.style.maxWidth = "calc(var(--u) * 90)";
- root.innerHTML = `
- <p class="field-title">${title}</p>
- <p class="field-description">${description} The toast is added by the story's play function and closed on cleanup.</p>`;
- return root;
-};
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Forms/Toast",
- beforeEach: ({ canvasElement }) => {
- canvasElement.__storyToastIds = [];
- return () => {
- (canvasElement.__storyToastIds || []).forEach((id) => Toast.close(id));
- delete canvasElement.__storyToastIds;
- };
- },
+  title: "Forms/Toast",
 };
 
-export const Success = {
- render: renderToast("Success", "A confirmation toast."),
- play: ({ canvasElement }) =>
- show(canvasElement, {
- type: "success",
- title: "Changes saved",
- description: "Your profile has been updated.",
- }),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const Info = {
- render: renderToast("Info", "An informational toast."),
- play: ({ canvasElement }) =>
- show(canvasElement, {
- type: "info",
- title: "New version available",
- description: "Reload to pick up the latest changes.",
- }),
-};
+    const ids = [];
+    const track = (id) => { ids.push(id); return id; };
+    const closeAll = () => { ids.splice(0).forEach((id) => Toast.close(id)); };
 
-export const Warning = {
- render: renderToast("Warning", "A warning toast."),
- play: ({ canvasElement }) =>
- show(canvasElement, {
- type: "warning",
- title: "Storage almost full",
- description: "Remove a few files to free up space.",
- }),
-};
+    const observer = new MutationObserver(() => {
+      if (!root.isConnected) {
+        closeAll();
+        observer.disconnect();
+      }
+    });
+    queueMicrotask(() => observer.observe(root.parentElement || document.body, { childList: true, subtree: true }));
 
-export const Error = {
- render: renderToast("Error", "An error toast with alert semantics."),
- play: ({ canvasElement }) =>
- show(canvasElement, {
- type: "error",
- title: "Upload failed",
- description: "Check your connection and try again.",
- }),
-};
+    const mkBtn = (label, fn) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = label;
+      b.addEventListener("click", fn);
+      return b;
+    };
 
-export const WithAction = {
- render: renderToast("With action", "A toast with an action button."),
- play: ({ canvasElement }) =>
- show(canvasElement, {
- type: "info",
- title: "Message archived",
- description: "It can still be restored.",
- actionProps: { children: "Undo", onClick: () => {} },
- }),
-};
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 60), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
 
-export const Gallery = {
- render: renderToast("Gallery", "All toast types at once."),
- play: ({ canvasElement }) => {
- show(canvasElement, { type: "success", title: "Saved", description: "Everything is up to date." });
- show(canvasElement, { type: "info", title: "Tip", description: "Press ⌘K to search commands." });
- show(canvasElement, { type: "warning", title: "Warning", description: "Session expires soon." });
- show(canvasElement, { type: "error", title: "Error", description: "Could not sync changes." });
- show(canvasElement, {
- type: "info",
- title: "Archived",
- actionProps: { children: "Undo", onClick: () => {} },
- });
- },
+    const types = document.createElement("div");
+    types.className = "cluster";
+    types.style.gap = "var(--spacing-2)";
+    types.append(
+      mkBtn("Success", () => track(Toast.add({ type: "success", title: "Changes saved", description: "Your profile has been updated." }))),
+      mkBtn("Info", () => track(Toast.add({ type: "info", title: "New version available", description: "Reload to pick up the latest changes." }))),
+      mkBtn("Warning", () => track(Toast.add({ type: "warning", title: "Storage almost full", description: "Remove a few files to free up space." }))),
+      mkBtn("Error", () => track(Toast.add({ type: "error", title: "Upload failed", description: "Check your connection and try again." }))),
+    );
+
+    const actions = document.createElement("div");
+    actions.className = "cluster";
+    actions.style.gap = "var(--spacing-2)";
+    actions.append(
+      mkBtn("With action", () => track(Toast.add({ type: "info", title: "Message archived", description: "It can still be restored.", actionProps: { children: "Undo", onClick: () => {} } }))),
+      mkBtn("Title only", () => track(Toast.add({ type: "success", title: "Saved" }))),
+      mkBtn("Close all", closeAll),
+    );
+
+    examples.append(cell("Types", types), cell("Actions", actions));
+
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Toasts imperativos en viewport global. <code>duration: 0</code> los deja persistentes.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("JS", "Toast.init/of/destroy", "Ciclo de vida de instancias .toast.")}
+              ${apiRow("Crear", "Toast.add(options)", "Crea toast; retorna id.")}
+              ${apiRow("Cerrar", "Toast.close(id|el)", "Cierra con animación.")}
+              ${apiRow("Actualizar", "Toast.update(id|el, options)", "Actualiza tipo/contenido/duración.")}
+              ${apiRow("Promise", "Toast.promise(promise, options)", "Loading -> success/error.")}
+              ${apiRow("Opciones", "type, title, description, duration, actionProps", "Config del toast.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    return root;
+  },
 };

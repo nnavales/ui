@@ -1,7 +1,7 @@
 import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
+import { icon as svgIcon } from "../icons.js";
 
-const icon = (name, cls = "item-media-icon") => Icons.create(name, cls).outerHTML;
+const icon = (name, cls = "item-media-icon") => svgIcon(name, cls).outerHTML;
 const image =
   "data:image/svg+xml;utf8," +
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#4f6a8a"/></svg>');
@@ -9,7 +9,7 @@ const image =
 const item = ({ link = false, media = "icon", actions = false, title = "Row title", description = "Supporting description" }) => {
   const mediaMarkup =
     media === "icon"
-      ? `<span class="item-media">${icon("checkCircle")}</span>`
+      ? `<span class="item-media">${icon("demo")}</span>`
       : media === "image"
       ? `<span class="item-media item-media-image"><img src="${image}" alt=""></span>`
       : "";
@@ -17,7 +17,7 @@ const item = ({ link = false, media = "icon", actions = false, title = "Row titl
     mediaMarkup +
     `<p class="item-title">${title}</p>` +
     `<p class="item-description">${description}</p>` +
-    (actions ? `<div class="item-actions"><button class="btn btn-icon btn-ghost" aria-label="More actions">${Icons.create("chevronRight").outerHTML}</button></div>` : "") +
+    (actions ? `<div class="item-actions"><button class="btn btn-icon btn-ghost" aria-label="More actions">${svgIcon("demo").outerHTML}</button></div>` : "") +
     `</${link ? "a" : "div"}>`;
 };
 

@@ -1,34 +1,88 @@
-import { view } from "../view.js";
-// Foundations/Skeleton — CSS-only loading placeholder (background flips inside
-// raised surfaces such as .card, .alert, .empty).
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
+};
 
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
-const lines = (widths) =>
- `<div class="stack">${widths.map((width) => `<span class="skeleton" style="width:${width}"></span>`).join("")}</div>`;
+const lines = (widths) => {
+  const stack = document.createElement("div");
+  stack.className = "stack";
+  widths.forEach((w) => {
+    const s = document.createElement("span");
+    s.className = "skeleton";
+    s.style.width = w;
+    stack.append(s);
+  });
+  return stack;
+};
 
 export default {
- title: "Foundations/Skeleton",
+  title: "Foundations/Skeleton",
 };
 
-export const Default = { render: () => view(`<span class="skeleton"></span>`, "width:calc(var(--u) * 80)") };
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const TextLines = {
- render: () => view(lines(["60%", "100%", "100%", "80%"]), "width:calc(var(--u) * 80)"),
-};
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 60), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
 
-export const InsideCard = {
- render: () =>
- view(`<div class="card" style="padding:calc(var(--u) * 4)">${lines(["60%", "100%", "90%"])}</div>`, "width:calc(var(--u) * 80)"),
-};
+    const inCard = document.createElement("div");
+    inCard.className = "card";
+    inCard.style.padding = "calc(var(--u) * 4)";
+    inCard.append(lines(["60%", "100%", "90%"]));
 
-export const Gallery = {
- render: () =>
- view(
- [
- `<div class="stack" style="width:calc(var(--u) * 60)"><span class="caption">Single line</span><span class="skeleton"></span></div>`,
- `<div class="stack" style="width:calc(var(--u) * 60)"><span class="caption">Text lines</span>${lines(["60%", "100%", "80%"])}</div>`,
- `<div class="stack" style="width:calc(var(--u) * 60)"><span class="caption">Inside .card (opposite tone)</span><div class="card" style="padding:calc(var(--u) * 4)">${lines(["60%", "100%"])}</div></div>`,
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 6);align-items:flex-start;padding:calc(var(--u) * 4)",
- ),
+    const single = document.createElement("span");
+    single.className = "skeleton";
+
+    examples.append(
+      cell("Single", single),
+      cell("Text lines", lines(["60%", "100%", "100%", "80%"])),
+      cell("Inside card", inCard),
+    );
+
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Placeholder de carga CSS-only. Cambia tono dentro de superficies elevadas.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "skeleton", "Bloque animado de placeholder.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    return root;
+  },
 };

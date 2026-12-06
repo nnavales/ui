@@ -1,5 +1,7 @@
 import type { ChartApi } from "./chart.js";
 import { catalog } from "./catalog-registry.js";
+import { resolveLocale } from "../../internal/locale.js";
+import { chartLabels } from "./chart-labels.js";
 
 export function register(api: ChartApi): void {
 
@@ -59,15 +61,15 @@ interface WaterfallMeta {
  color: string;
 }
 
-function fade(color: string, top: string, bottom: string): Option {
+function fade(ui: any, color: string, top: number, bottom: number): Option {
  return {
  type: "linear", x: 0, y: 0, x2: 0, y2: 1,
- colorStops: [{ offset: 0, color: color + top }, { offset: 1, color: color + bottom }],
+ colorStops: [{ offset: 0, color: ui.withAlpha(color, top) }, { offset: 1, color: ui.withAlpha(color, bottom) }],
  };
 }
 
-function alpha(color: string, suffix: string): string {
- return color + suffix;
+function alpha(ui: any, color: string, a: number): string {
+ return ui.withAlpha(color, a);
 }
 
 function seriesColor(ui: ChartUI, series: SeriesInput, index: number, palette: string[]): string {
@@ -153,7 +155,7 @@ const CATALOG = {
  showSymbol: false,
  lineStyle: { color, width: 2.5 },
  itemStyle: { color, borderWidth: 0 },
- areaStyle: { color: fade(color, "55", "05") },
+ areaStyle: { color: fade(ui, color, 0.33, 0.02) },
  emphasis: { focus: "series" },
  }],
  });
@@ -190,7 +192,7 @@ const CATALOG = {
  showSymbol: false,
  lineStyle: { color, width: 1.5 },
  itemStyle: { color, borderWidth: 0 },
- areaStyle: { color: fade(color, "66", "18") },
+ areaStyle: { color: fade(ui, color, 0.4, 0.094) },
  emphasis: { focus: "series" },
  };
  }),
@@ -357,6 +359,7 @@ const CATALOG = {
  const ui = api.ui;
  const r = ui.radius();
  const steps = data.steps;
+ const L = chartLabels(resolveLocale(el).language, (data as any).labelsText);
 
  const placeholder: number[] = [];
  const bars: Array<{ value: number; itemStyle: { color: string; borderRadius: number[] } }> = [];
@@ -392,6 +395,7 @@ const CATALOG = {
  name: "placeholder",
  type: "bar",
  stack: "total",
+ stackStrategy: "all",
  silent: true,
  itemStyle: { color: t.surface + "00" },
  emphasis: { disabled: true },
@@ -401,6 +405,7 @@ const CATALOG = {
  name: "waterfall",
  type: "bar",
  stack: "total",
+ stackStrategy: "all",
  barMaxWidth: 36,
  data: bars,
  },
@@ -414,7 +419,7 @@ const CATALOG = {
  const sign = m.value < 0 ? "−" : "";
  const rows = [
  ui.tooltipRow(m.color, m.name, sign + Math.abs(m.value)),
- '<div style="margin-top:4px;padding-top:4px;border-top:1px solid ' + t.border + '">Cumulative: <b>' + running[i] + "</b></div>",
+ '<div style="margin-top:4px;padding-top:4px;border-top:1px solid ' + t.border + '">' + L.cumulative + ': <b>' + running[i] + "</b></div>",
  ];
  return ui.tooltipRows(rows, steps[i].name);
  },

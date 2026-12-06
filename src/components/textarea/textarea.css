@@ -5,11 +5,23 @@
 
 .textarea-grip {
     position: absolute;
-    inset-block-end: calc(var(--u) * 0.5);
-    inset-inline-end: calc(var(--u) * 0.5);
+    inset-block-end: 0;
+    inset-inline-end: 0;
     display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    inline-size: calc(var(--u) * 5);
+    block-size: calc(var(--u) * 5);
+    padding: calc(var(--u) * 0.5);
     color: var(--muted-foreground);
-    pointer-events: none;
+    cursor: nwse-resize;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+.textarea-grip,
+.textarea-grip svg {
+    cursor: nwse-resize;
 }
 
 .textarea-grip svg {
@@ -34,6 +46,7 @@
     background-clip: padding-box;
     border: 0;
     border-radius: var(--radius);
+    box-shadow: var(--edge);
     outline: none;
     resize: none;
 }
@@ -49,14 +62,5 @@
 
 .textarea[aria-invalid="true"],
 .textarea:user-invalid {
-    color: var(--destructive);
-    background: color-mix(in srgb, var(--destructive) 10%, var(--surface));
-}
-.textarea-secondary {
-    background: var(--bg);
-}
-
-.textarea-secondary[aria-invalid="true"],
-.textarea-secondary:user-invalid {
-    background: color-mix(in srgb, var(--destructive) 10%, var(--bg));
+    box-shadow: var(--edge-destructive);
 }

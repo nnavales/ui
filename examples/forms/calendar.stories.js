@@ -1,52 +1,83 @@
 import { Calendar } from "ui-library";
-const calendar = ({ value = "2026-11-15", locale = "en", weekStart, min, max } = {}) => {
- const root = document.createElement("div");
- root.className = "calendar-basic";
- root.dataset.calendar = "";
- if (value) root.dataset.value = value;
- if (locale !== "en") root.lang = locale;
- if (weekStart !== undefined) root.dataset.weekStart = String(weekStart);
- if (min) root.dataset.min = min;
- if (max) root.dataset.max = max;
- return root;
+
+const calendar = ({ value = "2026-11-15", min, max } = {}) => {
+  const root = document.createElement("div");
+  root.className = "calendar-basic";
+  root.dataset.calendar = "";
+  if (value) root.dataset.value = value;
+  if (min) root.dataset.min = min;
+  if (max) root.dataset.max = max;
+  return root;
 };
 
-const renderCalendar = (options) => () => {
- const root = calendar(options);
- Calendar.init(root);
- return root;
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
 };
+
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Forms/Calendar",
+  title: "Forms/Calendar",
 };
 
-export const Basic = {
- render: renderCalendar({}),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 140)";
 
-export const Locale = {
- render: renderCalendar({ locale: "es", weekStart: 1 }),
-};
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 70), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.append(
+      cell("Basic", calendar({})),
+      cell("Min / max", calendar({ min: "2026-11-05", max: "2026-11-20" })),
+    );
 
-export const MinMax = {
- render: renderCalendar({ min: "2026-11-05", max: "2026-11-20" }),
-};
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Calendar JS. El host recibe el calendario renderizado; locale desde <code>lang</code>/<code>data-timezone</code> (default <code>en-US</code>, timezone del sistema). Semana empieza en lunes.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Host", "data-calendar / calendar-basic", "Contenedor que Calendar inicializa.")}
+              ${apiRow("Input", "data-value", "Fecha seleccionada inicial (YYYY-MM-DD).")}
+              ${apiRow("Input", "data-min / data-max", "Rango permitido.")}
+              ${apiRow("Evento", "calendarchange", "Detalle: <code>{ value: string }</code> (YYYY-MM-DD).")}
+              ${apiRow("JS API", "Calendar.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Controller", "value / setValue / destroy", "Lee/escribe la fecha seleccionada o destruye la instancia.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Gallery = {
- render: () => {
- const root = document.createElement("div");
- root.className = "field-group";
- root.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 70),1fr));gap:calc(var(--u) * 6)";
- root.innerHTML = `
- <div><p class="field-title">Basic</p><div class="specimen"></div></div>
- <div><p class="field-title">Spanish, Monday start</p><div class="specimen"></div></div>
- <div><p class="field-title">Min / max</p><div class="specimen"></div></div>`;
- const hosts = root.querySelectorAll(".specimen");
- hosts[0].append(calendar({}));
- hosts[1].append(calendar({ locale: "es", weekStart: 1 }));
- hosts[2].append(calendar({ min: "2026-11-05", max: "2026-11-20" }));
- Calendar.init(root);
- return root;
- },
+    root.append(examples, api);
+    Calendar.init(root);
+    return root;
+  },
 };

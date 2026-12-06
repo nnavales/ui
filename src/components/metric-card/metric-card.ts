@@ -4,9 +4,7 @@ import { emit } from "../../internal/dom.js";
 export type MetricCardController = ComponentController;
 
 function isClickable(card: HTMLElement): boolean {
- return card.hasAttribute("data-action") ||
- card.matches("a, button") ||
- card.querySelector("[data-action], a, button") !== null;
+ return card.hasAttribute("data-action");
 }
 
 function mount(card: HTMLElement): MetricCardController {

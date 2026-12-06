@@ -1,112 +1,127 @@
 import { Slider } from "ui-library";
-let uid = 0;
 
-const slider = ({ attributes = "", label = "Volume", value = 35 } = {}) => {
- const root = document.createElement("div");
- root.className = "field";
- root.style.maxWidth = "calc(var(--u) * 75)";
- const id = `slider-story-${++uid}`;
- root.innerHTML = `
- <label class="label" for="${id}">${label}</label>
- <div class="slider" id="${id}" aria-label="${label}" data-value="${value}" ${attributes}></div>`;
- return root;
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
+
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
 };
 
-// Init is deferred by one frame so the slider measures its real width/height
-// after the catalog inserts the returned node into the page.
-const renderSlider = (options) => () => {
- const root = slider(options);
- requestAnimationFrame(() => Slider.init(root));
- return root;
+const slider = ({ id, label, value = 35, min, max, orientation, disabled = false } = {}) => {
+  const field = document.createElement("div");
+  field.className = "field";
+  field.style.maxWidth = "calc(var(--u) * 75)";
+
+  const labelEl = document.createElement("label");
+  labelEl.className = "label";
+  labelEl.htmlFor = id;
+  labelEl.textContent = label;
+
+  const control = document.createElement("div");
+  control.className = "slider";
+  control.id = id;
+  control.setAttribute("aria-label", label);
+  control.dataset.value = String(value);
+  if (min !== undefined) control.dataset.min = String(min);
+  if (max !== undefined) control.dataset.max = String(max);
+  if (orientation === "vertical") control.setAttribute("aria-orientation", "vertical");
+  if (disabled) control.setAttribute("aria-disabled", "true");
+
+  field.append(labelEl, control);
+  return { field, control };
 };
 
 export default {
- title: "Forms/Slider",
+  title: "Forms/Slider",
 };
 
-export const Single = {
- render: renderSlider({ value: 35 }),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const Multi = {
- render: renderSlider({ value: "20,80", label: "Range" }),
-};
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 60), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
 
-export const Vertical = {
- render: () => {
- const root = document.createElement("div");
- root.style.cssText = "display:flex;align-items:flex-end;gap:calc(var(--u) * 6);height:calc(var(--u) * 45)";
- const host = slider({ value: 60, label: "Volume" });
- const control = host.querySelector(".slider");
- control.setAttribute("aria-orientation", "vertical");
- control.style.height = "calc(var(--u) * 40)";
- root.append(host);
- requestAnimationFrame(() => Slider.init(root));
- return root;
- },
-};
+    const single = slider({ id: "slider-single", label: "Volume", value: 35 });
+    const range = slider({ id: "slider-range", label: "Range", value: "20,80" });
+    const multi = slider({ id: "slider-multi", label: "Multi", value: "10,40,70,90" });
+    const disabled = slider({ id: "slider-disabled", label: "Disabled", value: 40, disabled: true });
+    const stepped = slider({ id: "slider-stepped", label: "Rating", value: 4, min: 0, max: 10 });
+    const steppedDesc = document.createElement("p");
+    steppedDesc.className = "field-description";
+    steppedDesc.textContent = "Arrow keys: 1% del rango. Page Up/Down: 10%.";
+    stepped.field.append(steppedDesc);
 
-export const Disabled = {
- render: renderSlider({ value: 40, attributes: 'aria-disabled="true"' }),
-};
+    const verticalWrap = document.createElement("div");
+    verticalWrap.style.display = "flex";
+    verticalWrap.style.alignItems = "flex-end";
+    verticalWrap.style.gap = "calc(var(--u) * 4)";
+    verticalWrap.style.height = "calc(var(--u) * 45)";
+    const vertical = slider({ id: "slider-vertical", label: "Vertical", value: 60, orientation: "vertical" });
+    vertical.control.style.height = "calc(var(--u) * 40)";
+    verticalWrap.append(vertical.field);
 
-export const Step = {
- render: () => {
- const root = document.createElement("div");
- root.className = "field";
- root.style.maxWidth = "calc(var(--u) * 75)";
- root.innerHTML = `
- <label class="label" for="rating-slider">Rating</label>
- <div class="slider" id="rating-slider" aria-label="Rating" data-min="0" data-max="10" data-value="4"></div>
- <p class="field-description">Arrow keys move one step (1% of the range); Page Up/Down move ten.</p>`;
- requestAnimationFrame(() => Slider.init(root));
- return root;
- },
-};
+    examples.append(
+      cell("Single", single.field),
+      cell("Range", range.field),
+      cell("Multi (4 thumbs)", multi.field),
+      cell("Disabled", disabled.field),
+      cell("Stepped range", stepped.field),
+      cell("Vertical", verticalWrap),
+    );
 
-export const Controlled = {
- render: () => {
- const root = document.createElement("div");
- root.className = "field";
- root.style.maxWidth = "calc(var(--u) * 75)";
- root.innerHTML = `
- <label class="label" for="controlled-slider">Controlled volume</label>
- <div class="slider" id="controlled-slider" aria-label="Controlled volume" data-manual-value data-value="35"></div>
- <p class="field-description" id="controlled-slider-value">Value: 35</p>`;
- requestAnimationFrame(() => {
- Slider.init(root);
- const slider = root.querySelector(".slider");
- const output = root.querySelector("#controlled-slider-value");
- slider.addEventListener("sliderchange", (event) => {
- const [value] = event.detail.values;
- Slider.of(slider)?.setValues([Math.round(value)]);
- output.textContent = `Value: ${Math.round(value)}`;
- });
- });
- return root;
- },
-};
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Slider crea track/fill/thumbs en <code>init()</code>. Medir layout antes de init si se inserta dinámicamente (ej. <code>requestAnimationFrame</code>).</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", ".slider", "Contenedor del slider.")}
+              ${apiRow("Data", "data-value / data-min / data-max", "Valor inicial, mínimo y máximo.")}
+              ${apiRow("Atributo", 'aria-orientation="vertical"', "Orientación vertical.")}
+              ${apiRow("Atributo", 'aria-disabled="true"', "Deshabilita interacción.")}
+              ${apiRow("JS", "Slider.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Controller", "getValues() / setValues(next)", "Lee/escribe valores.")}
+              ${apiRow("Evento", "sliderchange", "Detail: <code>{ values: number[] }</code>.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Gallery = {
- render: () => {
- const root = document.createElement("div");
- root.className = "field-group";
- const variants = [
- { value: 35, label: "Single thumb" },
- { value: "20,80", label: "Two thumbs" },
- { value: 40, label: "Disabled", attributes: 'aria-disabled="true"' },
- { value: 4, label: "Small range (stepping)", attributes: 'data-min="0" data-max="10"' },
- ];
- root.innerHTML = variants
- .map(
- (options, index) =>
- `<div><p class="field-title">${options.label}</p><div class="specimen"></div></div>`
- )
- .join("");
- variants.forEach((options, index) => {
- root.querySelectorAll(".specimen")[index].append(slider({ ...options, label: "Value" }));
- });
- requestAnimationFrame(() => Slider.init(root));
- return root;
- },
+    root.append(examples, api);
+
+    requestAnimationFrame(() => {
+      Slider.init(root);
+    });
+
+    return root;
+  },
 };

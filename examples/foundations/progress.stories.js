@@ -1,54 +1,104 @@
-import { withInit } from "../view.js";
 import { Progress } from "ui-library";
-// Foundations/Progress — Progress.init(root) reads the value/max attributes and
-// renders .progress-value; the wrapper exposes setValue/getValue.
 
-const view = withInit(Progress.init);
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
+};
 
-const cell = (label, markup) =>
- `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 75)">` +
- `<span class="caption">${label}</span>${markup}</div>`;
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
-const progress = ({ value = 45, max = 100, secondary = false, label = "Upload progress" }) =>
- `<div class="progress-wrapper"><div class="progress-header"><span class="progress-label">${label}</span><span class="progress-value"></span></div>` +
- `<progress class="progress${secondary ?" progress-secondary" : ""}" value="${value}" max="${max}"></progress></div>`;
+const progress = ({ value = 45, max = 100, label = "Upload progress" } = {}) => {
+  const wrapper = document.createElement("div");
+  wrapper.className = "progress-wrapper";
+  wrapper.innerHTML = `
+    <div class="progress-header">
+      <span class="progress-label">${label}</span>
+      <span class="progress-value"></span>
+    </div>
+    <progress class="progress" value="${value}" max="${max}"></progress>`;
+  return wrapper;
+};
 
 export default {
- title: "Foundations/Progress",
+  title: "Foundations/Progress",
 };
 
-export const Default = { render: () => view(progress({}), "width:calc(var(--u) * 80)") };
-export const Secondary = { render: () => view(progress({ secondary: true, value: 70 }), "width:calc(var(--u) * 80)") };
-export const Empty = { render: () => view(progress({ value: 0, label: "Not started" }), "width:calc(var(--u) * 80)") };
-export const Complete = { render: () => view(progress({ value: 100, label: "Complete" }), "width:calc(var(--u) * 80)") };
-export const Interactive = {
- render: () => {
- const root = view(progress({ value: 25 }), "display:flex;flex-direction:column;gap:calc(var(--u) * 3);width:calc(var(--u) * 80)");
- const wrapper = root.querySelector(".progress-wrapper");
- const buttons = document.createElement("div");
- buttons.className = "group";
- [0, 50, 100].forEach((value) => {
- const button = document.createElement("button");
- button.className = "btn ";
- button.textContent = `Set ${value}`;
- button.addEventListener("click", () => wrapper.setValue(value));
- buttons.appendChild(button);
- });
- root.appendChild(buttons);
- return root;
- },
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const Gallery = {
- render: () =>
- view(
- [
- cell("Default (45)", progress({})),
- cell("Secondary (70)", progress({ secondary: true, value: 70 })),
- cell("Empty (0)", progress({ value: 0 })),
- cell("Complete (100)", progress({ value: 100 })),
- cell("Custom max (3 of 4)", progress({ value: 3, max: 4, label: "Steps" })),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
- ),
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 60), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
+
+    const interactive = progress({ value: 25, label: "Interactive" });
+    const buttons = document.createElement("div");
+    buttons.className = "group";
+    [0, 50, 100].forEach((value) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn";
+      button.textContent = `Set ${value}`;
+      button.addEventListener("click", () => Progress.of(interactive)?.setValue(value));
+      buttons.appendChild(button);
+    });
+    const interactiveWrap = document.createElement("div");
+    interactiveWrap.className = "stack";
+    interactiveWrap.style.gap = "var(--spacing-2)";
+    interactiveWrap.append(interactive, buttons);
+
+    examples.append(
+      cell("Default", progress({ value: 45 })),
+      cell("Empty", progress({ value: 0, label: "Not started" })),
+      cell("Complete", progress({ value: 100, label: "Complete" })),
+      cell("Custom max", progress({ value: 3, max: 4, label: "Steps" })),
+      cell("Interactive", interactiveWrap),
+    );
+
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption"><code>Progress.init()</code> lee value/max y renderiza <code>.progress-value</code>. Acepta <code>.progress</code> suelto o wrapper explícito.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", ".progress", "Control nativo; init auto-envuelve en wrapper si falta.")}
+              ${apiRow("JS", "Progress.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Controller", "getValue() / setValue(next)", "Lee/escribe valor.")}
+              ${apiRow("Evento", "progresschange", "Detail: <code>{ value: number }</code>.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    Progress.init(root);
+    return root;
+  },
 };

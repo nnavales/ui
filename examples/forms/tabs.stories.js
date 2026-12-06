@@ -1,89 +1,92 @@
 import { Tabs } from "ui-library";
+
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
+};
+
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
+
 const labels = ["Overview", "Activity", "Settings"];
 
 const tabs = ({ variant = "", active = 0, disabled = -1 } = {}) => {
- const root = document.createElement("div");
- root.className = `tabs ${variant}`.trim();
- root.innerHTML = `
- <div class="tabs-list" aria-label="Account sections">
- ${labels
- .map(
- (label, index) => `
- <button class="tabs-trigger" type="button" data-value="tab-${index}"${
- index === active ? ' aria-selected="true"' : ""
- }${index === disabled ? " disabled" : ""}>${label}</button>`
- )
- .join("")}
- </div>
- ${labels
- .map(
- (label, index) => `
- <div class="tabs-content" data-value="tab-${index}"${
- index === active ? "" : " hidden"
- }><p>${label} panel content.</p></div>`
- )
- .join("")}`;
- return root;
-};
-
-const renderTabs = (options) => () => {
- const root = tabs(options);
- Tabs.init(root);
- return root;
+  const root = document.createElement("div");
+  root.className = `tabs ${variant}`.trim();
+  root.innerHTML = `
+    <div class="tabs-list" aria-label="Account sections">
+      ${labels.map((label, index) => `
+        <button class="tabs-trigger" type="button" data-value="tab-${index}"${index === active ? ' aria-selected="true"' : ""}${index === disabled ? " disabled" : ""}>${label}</button>`).join("")}
+    </div>
+    ${labels.map((label, index) => `
+      <div class="tabs-content" data-value="tab-${index}"><p>${label} panel content.</p></div>`).join("")}`;
+  return root;
 };
 
 export default {
- title: "Forms/Tabs",
+  title: "Forms/Tabs",
 };
 
-export const Default = {
- render: renderTabs({}),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 180)";
 
-export const Line = {
- render: renderTabs({ variant: "tabs-line" }),
-};
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 70), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
 
-export const LineFull = {
- render: renderTabs({ variant: "tabs-line tabs-line-full" }),
-};
+    examples.append(
+      cell("Default", tabs()),
+      cell("Line", tabs({ variant: "tabs-line" })),
+      cell("Line full", tabs({ variant: "tabs-line tabs-line-full" })),
+      cell("Disabled tab", tabs({ disabled: 2 })),
+    );
 
-export const Plain = {
- render: renderTabs({ variant: "tabs-plain" }),
-};
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Tabs con triggers y panels vinculados por <code>data-value</code>.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "tabs / tabs-list / tabs-trigger / tabs-content", "Estructura.")}
+              ${apiRow("Vínculo", "data-value", "Conecta trigger con panel.")}
+              ${apiRow("Estado inicial", "aria-selected=\"true\"", "Tab activa al inicializar.")}
+              ${apiRow("Variantes", "tabs-line, tabs-line-full", "Layout/estilo.")}
+              ${apiRow("JS", "Tabs.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Evento", "tabschange", "Detail: { value }.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Vertical = {
- render: renderTabs({ variant: "tabs-vertical" }),
-};
-
-export const Disabled = {
- render: renderTabs({ disabled: 2 }),
-};
-
-export const ActiveTab = {
- render: renderTabs({ active: 2 }),
-};
-
-export const Gallery = {
- render: () => {
- const root = document.createElement("div");
- root.className = "field-group";
- const variants = [
- ["Default", {}],
- ["Line", { variant: "tabs-line" }],
- ["Line, full width", { variant: "tabs-line tabs-line-full" }],
- ["Plain", { variant: "tabs-plain" }],
- ["Vertical", { variant: "tabs-vertical" }],
- ["Disabled tab", { disabled: 2 }],
- ["Third tab active", { active: 2 }],
- ];
- root.innerHTML = variants
- .map(([title]) => `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`)
- .join("");
- root.querySelectorAll(".specimen").forEach((host, index) => {
- host.append(tabs(variants[index][1]));
- });
- Tabs.init(root);
- return root;
- },
+    root.append(examples, api);
+    Tabs.init(root);
+    return root;
+  },
 };

@@ -1,24 +1,6 @@
-import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
-
-const icon = (name) => Icons.create(name).outerHTML;
+import { icon } from "../icons.js";
+import { Modal } from "ui-library";
 let uid = 0;
-
-const frame = (markup, height = 300) =>
-  `<div style="position:relative;transform:translateZ(0);width:100%;height:${height}px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg)">${markup}</div>`;
-
-const cell = (label, markup) =>
-  `<div class="stack" style="width:min(100%, calc(var(--u) * 115));gap:var(--spacing-2)"><span class="caption">${label}</span>${frame(markup)}</div>`;
-
-const dialog = ({ centered = false, destructive = false, withIcon = false } = {}) => {
-  const id = `dialog-title-${++uid}`;
-  return `<div class="dialog${centered ? " dialog-centered" : ""}${destructive ? " dialog-destructive" : ""}" role="dialog" aria-modal="true" aria-labelledby="${id}">` +
-    `<div class="dialog-header">${withIcon ? `<span class="dialog-icon">${icon(destructive ? "alertTriangle" : "infoCircle")}</span>` : ""}` +
-    `<h2 class="dialog-title" id="${id}">${destructive ? "Delete project" : "Dialog title"}</h2><p class="dialog-description">A short description of the action and its consequences.</p></div>` +
-    `<div class="dialog-content">Dialog body content goes here.</div>` +
-    `<div class="dialog-footer"><button class="btn btn-ghost">Cancel</button><button class="btn${destructive ? " btn-destructive" : " btn-action"}">${destructive ? "Delete project" : "Confirm"}</button></div>` +
-    `</div>`;
-};
 
 const apiRow = (name, value, description) =>
   `<tr>
@@ -33,14 +15,56 @@ export default {
 
 export const Overview = {
   render: () => {
-    const examples = [
-      cell("Default", dialog({})),
-      cell("Centered", dialog({ centered: true })),
-      cell("With icon", dialog({ withIcon: true })),
-      cell("Destructive", dialog({ destructive: true, withIcon: true })),
-    ].join("");
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
 
-    const api = `
+    const modalDialog = ({ label, centered = false, destructive = false, withIcon = false }) => {
+      const id = `dialog-modal-${++uid}`;
+      const wrap = document.createElement("div");
+      wrap.className = "stack";
+      wrap.style.gap = "var(--spacing-2)";
+      const btn = document.createElement("button");
+      btn.className = "btn modal-open";
+      btn.type = "button";
+      btn.dataset.modalTarget = id;
+      btn.textContent = `Open ${label.toLowerCase()}`;
+      const d = document.createElement("div");
+      d.className = `dialog modal${centered ? " dialog-centered" : ""}${destructive ? " dialog-destructive" : ""}`;
+      d.id = id;
+      d.setAttribute("role", "dialog");
+      d.setAttribute("aria-modal", "true");
+      d.setAttribute("aria-labelledby", `${id}-title`);
+      d.innerHTML = `
+        <div class="dialog-header">${withIcon ? `<span class="dialog-icon">${icon().outerHTML}</span>` : ""}
+          <h2 class="dialog-title" id="${id}-title">${destructive ? "Delete project" : "Dialog title"}</h2>
+          <p class="dialog-description">A short description of the action and its consequences.</p>
+        </div>
+        <div class="dialog-content">Dialog body content goes here.</div>
+        <div class="dialog-footer">
+          <button class="btn modal-close" type="button">Cancel</button>
+          <button class="btn ${destructive ? "btn-destructive" : "btn-action"} modal-close" type="button">${destructive ? "Delete project" : "Confirm"}</button>
+        </div>`;
+      wrap.append(Object.assign(document.createElement("span"), { className: "caption", textContent: label }), Object.assign(document.createElement("div"), {}));
+      wrap.lastChild.append(btn, d);
+      return wrap;
+    };
+
+    const examples = document.createElement("div");
+    examples.style.display = "flex";
+    examples.style.flexWrap = "wrap";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.append(
+      modalDialog({ label: "Default" }),
+      modalDialog({ label: "Centered", centered: true }),
+      modalDialog({ label: "With icon", withIcon: true }),
+      modalDialog({ label: "Destructive", destructive: true, withIcon: true }),
+    );
+
+    const api = document.createElement("div");
+    api.innerHTML = `
       <div class="stack" style="gap:var(--spacing-3)">
         <p class="detail">API</p>
         <p class="caption">Dialog es un componente de superficie. Para comportamiento modal (overlay, foco, Escape, stack), usá <code>Modal</code> con <code>.dialog</code> como host (no hace falta <code>.modal</code>).</p>
@@ -66,9 +90,8 @@ export const Overview = {
         </div>
       </div>`;
 
-    return view(
-      [examples, api].join(""),
-      "display:flex;flex-direction:column;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
-    );
+    root.append(examples, api);
+    Modal.init(root);
+    return root;
   },
 };

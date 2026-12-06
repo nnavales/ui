@@ -7,6 +7,10 @@ interface SliderController {
  destroy(): void;
 }
 
+export interface SliderChangeDetail {
+  values: number[];
+}
+
 export type SliderApi = ComponentApi<HTMLElement, SliderController>;
 
 interface SliderMetrics {
@@ -31,7 +35,6 @@ export const Slider: SliderApi = createComponent<HTMLElement, SliderController>(
  const max = Number(slider.dataset.max ?? 100);
  const vertical = slider.getAttribute("aria-orientation") === "vertical";
  const disabled = isDisabled(slider);
- const controlled = slider.hasAttribute("data-manual-value");
 
  let values: number[] = (slider.dataset.value ?? "0")
  .split(",")
@@ -124,10 +127,8 @@ export const Slider: SliderApi = createComponent<HTMLElement, SliderController>(
 
  const propose = (index: number, value: number, cached?: SliderMetrics): void => {
  const next = withIndex(index, value);
- if (!controlled) {
  values = next;
  render(cached);
- }
  fire(next);
  };
 

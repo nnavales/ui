@@ -1,5 +1,6 @@
 import { createComponent, type ComponentController } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
+import { resolveLocale } from "../../internal/locale.js";
 
 export type TabsController = ComponentController;
 export type TabsChangeDetail = { value: string };
@@ -11,7 +12,6 @@ function mount(tabs: HTMLElement): TabsController {
   const triggers = Array.from(tabs.querySelectorAll<HTMLButtonElement>(".tabs-trigger"));
   const panels = Array.from(tabs.querySelectorAll<HTMLElement>(".tabs-content"));
   const listeners: Array<() => void> = [];
-  const vertical = tabs.classList.contains("tabs-vertical");
 
   const triggerValue = (trigger: HTMLButtonElement): string | undefined => {
     const value = trigger.dataset.value;
@@ -47,10 +47,9 @@ function mount(tabs: HTMLElement): TabsController {
 
   if (list) {
     list.setAttribute("role", "tablist");
-    const label = list.getAttribute("aria-label") || tabs.getAttribute("aria-label") || "Tabs";
+    const label = list.getAttribute("aria-label") || tabs.getAttribute("aria-label") || (resolveLocale(tabs).language === "es" ? "Pestañas" : "Tabs");
     list.setAttribute("aria-label", label);
-    if (vertical) list.setAttribute("aria-orientation", "vertical");
-    else list.removeAttribute("aria-orientation");
+    list.removeAttribute("aria-orientation");
   }
 
   const uidPrefix = `tabs-${++uid}`;
@@ -93,9 +92,7 @@ function mount(tabs: HTMLElement): TabsController {
   });
 
   const onKeyDown = (event: KeyboardEvent): void => {
-    const prevKey = vertical ? "ArrowUp" : "ArrowLeft";
-    const nextKey = vertical ? "ArrowDown" : "ArrowRight";
-    const isArrow = event.key === prevKey || event.key === nextKey;
+    const isArrow = event.key === "ArrowLeft" || event.key === "ArrowRight";
     if (!isArrow && event.key !== "Home" && event.key !== "End") return;
 
     event.preventDefault();
@@ -107,7 +104,7 @@ function mount(tabs: HTMLElement): TabsController {
     if (event.key === "Home") next = 0;
     else if (event.key === "End") next = available.length - 1;
     else {
-      const step = event.key === nextKey ? 1 : -1;
+      const step = event.key === "ArrowRight" ? 1 : -1;
       next = (current + step + available.length) % available.length;
     }
 

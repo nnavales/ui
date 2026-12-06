@@ -1,5 +1,6 @@
 import { emit } from "../../internal/dom.js";
 import { createComponent } from "../../internal/component.js";
+import { resolveLocale } from "../../internal/locale.js";
 import { Icons } from "../icon/icons.js";
 import { Modal } from "../modal/modal.js";
 import { Chart } from "./chart.js";
@@ -22,7 +23,7 @@ type Control = {
  value?: string | number | null;
  options?: ControlOption[];
 };
-type ControlChangeDetail = {
+export type ControlChangeDetail = {
  control: string | undefined;
  value: string | number | undefined;
  source: HTMLElement;
@@ -88,13 +89,13 @@ function controlField(control: HTMLElement): HTMLElement {
  return control.querySelector<HTMLElement>("select, button, output, input") || control;
 }
 
-function headerMarkup(options: CardOptions | undefined, buttonClass = ""): string {
+function headerMarkup(options: CardOptions | undefined, buttonClass = "", lang: "en" | "es" = "en"): string {
  const h = options || {};
  const title = h.title ? `<h3 class="chart-card-title">${escapeHtml(h.title)}</h3>` : "";
  const description = h.description ? `<p class="chart-card-desc">${escapeHtml(h.description)}</p>` : "";
  const legend = h.legend ? '<div class="chart-card-legend"></div>' : "";
  const expand = h.expand
- ? `<button class="chart-card-expand btn${buttonClass} btn-icon " type="button" aria-label="Expand">${EXPAND_ICON}</button>`
+ ? `<button class="chart-card-expand btn${buttonClass} btn-icon " type="button" aria-label="${lang === "es" ? "Expandir" : "Expand"}">${EXPAND_ICON}</button>`
  : "";
  if (!title && !description && !legend && !expand) return "";
  return '<header class="chart-card-header">' + title + description + legend + expand + "</header>";
@@ -298,7 +299,7 @@ function paintChart(host: HTMLElement, canvas: ChartCanvas, options: CardOptions
  if (host !== canvas) fillLegend(host, controller && controller.chart);
  return { controller, error: null };
  } catch (error) {
- canvas.textContent = "Could not render";
+ canvas.textContent = resolveLocale(host).language === "es" ? "No se pudo renderizar" : "Could not render";
  canvas.classList.add("chart-card-error");
  console.error("Chart:", options.preset, error);
  return { controller: null, error };
@@ -324,6 +325,8 @@ function buildCard(el: HTMLElement, o: CardOptions): CardController {
  cardStates.set(el, state);
 
  const paintResult = paintChart(el, canvas, o);
+ let currentController = paintResult.controller;
+ let currentError = paintResult.error;
  const expandButton = el.querySelector<HTMLButtonElement>(".chart-card-expand");
 
  const openOptions = (): CardOptions => ({
@@ -332,6 +335,7 @@ function buildCard(el: HTMLElement, o: CardOptions): CardController {
  title: painted.title,
  description: painted.description,
  colors: painted.colors,
+ palette: painted.palette,
  controls: painted.controls,
  onControlChange: painted.onControlChange,
  trigger: expandButton || el,
@@ -348,17 +352,19 @@ function buildCard(el: HTMLElement, o: CardOptions): CardController {
  return {
  element: el,
  canvas,
- chart: paintResult.controller && paintResult.controller.chart,
- error: paintResult.error,
+ get chart() { return currentController?.chart ?? null; },
+ get error() { return currentError; },
  update(next: Partial<CardOptions>) {
  painted = { ...painted, ...next };
  const title = el.querySelector<HTMLElement>(".chart-card-title");
  if (title) title.textContent = painted.title || "";
  const description = el.querySelector<HTMLElement>(".chart-card-desc");
  if (description) description.textContent = painted.description || "";
- paintChart(el, canvas, painted);
+ const r = paintChart(el, canvas, painted);
+ currentController = r.controller;
+ currentError = r.error;
  },
- resize() { if (paintResult.controller && paintResult.controller.resize) paintResult.controller.resize(); },
+ resize() { currentController?.resize?.(); },
  open() { open(openOptions()); },
  close() { close(); },
  destroy() {
@@ -374,12 +380,20 @@ function buildCard(el: HTMLElement, o: CardOptions): CardController {
 }
 
 function mountCardElement(el: HTMLElement): CardController {
- const o = pendingCardOptions.get(el) || {};
+ const raw = pendingCardOptions.get(el) || {};
  pendingCardOptions.delete(el);
- const h: CardOptions = (typeof o.header === "object" && o.header !== null) ? o.header : o;
+ const o: CardOptions = { ...raw };
+ if (typeof raw.header === "object" && raw.header !== null) {
+ o.title = o.title ?? raw.header.title;
+ o.description = o.description ?? raw.header.description;
+ o.legend = o.legend ?? raw.header.legend;
+ o.expand = o.expand ?? raw.header.expand;
+ }
+ const h: CardOptions = (typeof raw.header === "object" && raw.header !== null) ? { ...raw.header, title: o.title, description: o.description, legend: o.legend, expand: o.expand } : o;
  const hasCard = o.card !== false;
- const showHeader = o.header !== false && o.header !== null;
- const fullHeader = showHeader ? headerMarkup(h, hasCard ? "" : " btn-ghost") : "";
+ const showHeader = raw.header !== false && raw.header !== null;
+ const lang = resolveLocale(el).language;
+ const fullHeader = showHeader ? headerMarkup(h, hasCard ? "" : " btn-ghost", lang) : "";
  const legendStrip = !fullHeader && h.legend
  ? '<header class="chart-card-header chart-card-legend-strip"><div class="chart-card-legend"></div></header>'
  : "";
@@ -441,7 +455,7 @@ function getModal(): HTMLElement {
  const header = query<HTMLElement>(created, ".chart-card-header");
  header?.insertAdjacentHTML(
  "beforeend",
- '<button class="btn btn-icon modal-close" type="button" aria-label="Close"><span data-icon="x"></span></button>'
+ `<button class="btn btn-icon modal-close" type="button" aria-label="${resolveLocale(document.documentElement).language === "es" ? "Cerrar" : "Close"}"><span data-icon="x"></span></button>`
  );
  document.body.appendChild(created);
  Icons.hydrate(created);

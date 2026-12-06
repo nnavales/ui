@@ -1,4 +1,5 @@
 import { createComponent, type ComponentController } from "../../internal/component.js";
+import { resolveLocale } from "../../internal/locale.js";
 
 export type ResizableController = ComponentController;
 
@@ -85,7 +86,7 @@ function mount(group: HTMLElement): ResizableController {
 
  meta.push({ handle, beforeIndex, afterIndex });
  handle.setAttribute("role", "separator");
- handle.setAttribute("aria-label", "Resize panels");
+ handle.setAttribute("aria-label", resolveLocale(group).language === "es" ? "Redimensionar paneles" : "Resize panels");
  handle.tabIndex = 0;
  handle.setAttribute("aria-orientation", vertical ? "horizontal" : "vertical");
  handle.setAttribute("aria-valuemin", String(MIN));

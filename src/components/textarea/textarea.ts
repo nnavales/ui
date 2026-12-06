@@ -12,6 +12,7 @@ const GRIP_PX = 20;
 const DEFAULT_MIN_HEIGHT = 80;
 let dragCount = 0;
 const activeDrags = new Map<TextareaWrapper, () => void>();
+const initialized = new WeakSet<HTMLElement>();
 let detachObserver: MutationObserver | null = null;
 
 const ensureDetachObserver = (): void => {
@@ -24,14 +25,33 @@ const ensureDetachObserver = (): void => {
  detachObserver.observe(document.body, { childList: true, subtree: true });
 };
 
-const Textarea = createComponent<TextareaWrapper, TextareaController>(".textarea-wrapper", (wrapper) => {
+const Textarea = createComponent<HTMLElement, TextareaController>(".textarea-wrapper, .textarea", (el) => {
  ensureDetachObserver();
 
- if (!wrapper.querySelector(".textarea-grip")) {
- wrapper.appendChild(Icons.create("resize", "textarea-grip"));
+ let wrapper: TextareaWrapper;
+ let textarea: HTMLTextAreaElement | null;
+
+ if (el instanceof HTMLTextAreaElement) {
+  wrapper = (el.closest(".textarea-wrapper") as TextareaWrapper | null) ?? (() => {
+   const next = document.createElement("div");
+   next.className = "textarea-wrapper";
+   el.parentNode?.insertBefore(next, el);
+   next.append(el);
+   return next;
+  })();
+  textarea = el;
+ } else {
+  wrapper = el;
+  textarea = wrapper.querySelector<HTMLTextAreaElement>(".textarea");
  }
 
- const textarea = wrapper.querySelector<HTMLTextAreaElement>(".textarea");
+ if (initialized.has(wrapper)) return { destroy: (): void => {} };
+ initialized.add(wrapper);
+
+ if (!wrapper.querySelector(".textarea-grip")) {
+  wrapper.appendChild(Icons.create("resize", "textarea-grip"));
+ }
+
  if (!textarea || textarea.disabled) return { destroy: (): void => {} };
 
  let startY = 0;
@@ -89,9 +109,10 @@ const Textarea = createComponent<TextareaWrapper, TextareaController>(".textarea
 
  return {
  destroy: (): void => {
- const release = activeDrags.get(wrapper);
- if (release) release();
- wrapper.removeEventListener("pointerdown", onDown);
+  const release = activeDrags.get(wrapper);
+  if (release) release();
+  wrapper.removeEventListener("pointerdown", onDown);
+  initialized.delete(wrapper);
  },
  };
 });

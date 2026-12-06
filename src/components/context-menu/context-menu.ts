@@ -1,8 +1,13 @@
 import { createComponent } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
 
-type ContextMenuController = {
+export type ContextMenuController = {
  destroy(): void;
+};
+
+export type ContextMenuActionDetail = {
+ value: string;
+ checked?: boolean;
 };
 
 const SELECTOR =
@@ -22,6 +27,17 @@ export const ContextMenu = createComponent<HTMLElement, ContextMenuController>("
  const timers: ReturnType<typeof setTimeout>[] = [];
  const frames: number[] = [];
  const isOpen = (): boolean => menu.hasAttribute("data-open");
+
+ const ensureIndicator = (item: HTMLElement): void => {
+  if (item.querySelector(".context-menu-indicator")) return;
+  const indicator = document.createElement("span");
+  indicator.className = "context-menu-indicator";
+  indicator.setAttribute("aria-hidden", "true");
+  indicator.innerHTML = item.classList.contains("context-menu-radio-item")
+   ? '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor" /></svg>'
+   : '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>';
+  item.insertBefore(indicator, item.firstChild);
+ };
 
  const requestFrame = (callback: () => void): void => {
  frames.push(requestAnimationFrame(callback));
@@ -59,11 +75,16 @@ export const ContextMenu = createComponent<HTMLElement, ContextMenuController>("
  trigger.setAttribute("aria-expanded", "false");
  content.setAttribute("role", "menu");
  content.querySelectorAll<HTMLElement>(SELECTOR).forEach((el, index) => {
- if (!el.id) el.id = `${uidPrefix}-item-${index}`;
- if (!el.hasAttribute("role")) {
- el.setAttribute("role",
- el.classList.contains("context-menu-checkbox-item") ? "menuitemcheckbox" :
- el.classList.contains("context-menu-radio-item") ? "menuitemradio" : "menuitem");
+ const item = el;
+ if (!item.id) item.id = `${uidPrefix}-item-${index}`;
+ if (!item.hasAttribute("role")) {
+  item.setAttribute("role",
+   item.classList.contains("context-menu-checkbox-item") ? "menuitemcheckbox" :
+   item.classList.contains("context-menu-radio-item") ? "menuitemradio" : "menuitem");
+ }
+ if (item.classList.contains("context-menu-checkbox-item") || item.classList.contains("context-menu-radio-item")) {
+  ensureIndicator(item);
+  if (!item.hasAttribute("aria-checked")) item.setAttribute("aria-checked", "false");
  }
  });
 
@@ -149,7 +170,13 @@ export const ContextMenu = createComponent<HTMLElement, ContextMenuController>("
  }, { signal });
 
  window.addEventListener("resize", () => { if (isOpen()) place(lastX, lastY); }, { passive: true, signal });
- window.addEventListener("scroll", () => { if (isOpen()) place(lastX, lastY); }, { passive: true, capture: true, signal });
+ window.addEventListener("scroll", (event) => {
+  if (!isOpen()) return;
+  const target = event.target;
+  if (target instanceof Node && content.contains(target)) return;
+  close();
+ }, { passive: true, capture: true, signal });
+
 
  content.querySelectorAll<HTMLElement>(".context-menu-item, .context-menu-checkbox-item").forEach((item) => {
  item.addEventListener("click", () => {
@@ -158,12 +185,12 @@ export const ContextMenu = createComponent<HTMLElement, ContextMenuController>("
  if (item.classList.contains("context-menu-checkbox-item")) {
  const checked = item.getAttribute("aria-checked") === "true";
  item.setAttribute("aria-checked", String(!checked));
- emit<{ value: string; checked?: boolean }>(menu, "contextmenuaction", {
+ emit<ContextMenuActionDetail>(menu, "contextmenuaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: !checked,
  });
  } else {
- emit<{ value: string; checked?: boolean }>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
+ emit<ContextMenuActionDetail>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  }
  close();
  }, { signal });
@@ -177,7 +204,7 @@ export const ContextMenu = createComponent<HTMLElement, ContextMenuController>("
  other.setAttribute("aria-checked", "false");
  });
  item.setAttribute("aria-checked", "true");
- emit<{ value: string; checked?: boolean }>(menu, "contextmenuaction", {
+ emit<ContextMenuActionDetail>(menu, "contextmenuaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: true,
  });
@@ -243,7 +270,7 @@ export const ContextMenu = createComponent<HTMLElement, ContextMenuController>("
  subContent.querySelectorAll<HTMLElement>(".context-menu-item").forEach((item) => {
  item.addEventListener("click", () => {
  if (isDisabled(item)) return;
- emit<{ value: string; checked?: boolean }>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
+ emit<ContextMenuActionDetail>(menu, "contextmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  close();
  }, { signal });
  });

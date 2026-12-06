@@ -25,17 +25,26 @@ export const Popover: PopoverApi = createComponent<HTMLElement, PopoverControlle
  ) || host.querySelector<HTMLElement>(
  ".popover-trigger, .tooltip-trigger, .hover-card-trigger, button, a, [tabindex]"
  );
- const content = host.querySelector<HTMLElement>(
- ".popover-content, .tooltip-content, .hover-card-content"
- );
- if (!trigger || !content) return {
+ if (!trigger) return {
   open() {},
   close() {},
   destroy() {
    host.removeAttribute("data-open");
-   trigger?.setAttribute("aria-expanded", "false");
   },
  };
+
+ let content = host.querySelector<HTMLElement>(
+ ".popover-content, .tooltip-content, .hover-card-content"
+ );
+ if (!content) {
+  const contentClass = isTooltip ? "tooltip-content" : isHoverCard ? "hover-card-content" : "popover-content";
+  content = document.createElement("div");
+  content.className = contentClass;
+  Array.from(host.children).forEach((child) => {
+   if (child !== trigger) content!.appendChild(child);
+  });
+  host.appendChild(content);
+ }
 
  const controller = new AbortController();
  const { signal } = controller;
@@ -55,6 +64,10 @@ export const Popover: PopoverApi = createComponent<HTMLElement, PopoverControlle
  const contentId = `popover-content-${++uid}`;
  if (!content.id) content.id = contentId;
  trigger.setAttribute("aria-controls", content.id);
+ if (hoverDriven) {
+  trigger.setAttribute("aria-describedby", content.id);
+  if (isTooltip && !content.getAttribute("role")) content.setAttribute("role", "tooltip");
+ }
 
  const position = (): void => {
  const t = trigger.getBoundingClientRect();

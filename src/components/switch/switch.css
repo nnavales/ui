@@ -1,5 +1,4 @@
 .switch {
-
     appearance: none;
     position: relative;
     flex-shrink: 0;
@@ -10,9 +9,10 @@
     background: var(--surface);
     border: 0;
     border-radius: var(--radius-full);
+    box-shadow: var(--edge);
     outline: none;
     cursor: pointer;
-    transition: background-color var(--duration-fast) var(--ease-out);
+    transition: background-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
 }
 
 /* Transparent overlay raises the vertical hit area to at least calc(var(--u) * 6). */
@@ -36,12 +36,13 @@
         background-color var(--duration-fast) var(--ease-out);
 }
 
-.switch:not(:checked):not(:disabled):not([aria-invalid="true"]):hover {
+.switch:not(:checked):not(:disabled):hover {
     background: var(--hover);
 }
 
 .switch:checked {
     background: var(--foreground);
+    box-shadow: inset 0 0 0 1px var(--foreground);
 }
 
 .switch:checked::after {
@@ -52,15 +53,4 @@
 .switch:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-}
-
-.switch[aria-invalid="true"] {
-    background: color-mix(in srgb, var(--destructive) 20%, var(--surface));
-}
-.switch-secondary {
-    background: var(--bg);
-}
-
-.switch-secondary[aria-invalid="true"] {
-    background: color-mix(in srgb, var(--destructive) 20%, var(--bg));
 }

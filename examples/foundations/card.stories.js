@@ -1,64 +1,95 @@
-import { withInit } from "../view.js";
 import { Card } from "ui-library";
-// Foundations/Card — card markup is hydrated by Card.init(root) at render.
-// Image/row/list variations are authored directly from the CSS utility classes.
 
-const view = withInit(Card.init);
-
-const cell = (label, markup) =>
- `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 85)">` +
- `<span class="caption">${label}</span>${markup}</div>`;
-
-const card = (title, description, content, footer = "") =>
- `<div class="card"><div class="card-header"><h3 class="card-title">${title}</h3><p class="card-description">${description}</p></div>` +
- `<div class="card-content">${content}</div>${footer ? `<div class="card-footer">${footer}</div>` : ""}</div>`;
-
-const imageCard = () =>
- `<div class="card"><img class="card-image" alt="Abstract cover" src="data:image/svg+xml;utf8,${encodeURIComponent(
- '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#4f6a8a"/><circle cx="240" cy="50" r="40" fill="#e9eef5" opacity="0.6"/></svg>',
- )}">` +
- `<div class="card-header"><h3 class="card-title">Image card</h3><p class="card-description">Cover image uses .card-image.</p></div>` +
- `<div class="card-content">Body content.</div></div>`;
-
-const rowCard = () =>
- `<div class="card"><div class="card-content card-row"><div><strong class="card-title">Row card</strong><p class="card-description">Inline layout</p></div><button class="btn">Action</button></div></div>`;
-
-const listCard = () =>
- `<div class="card"><div class="card-header"><h3 class="card-title">List card</h3><p class="card-description">Three selectable rows</p></div>` +
- `<div class="card-content card-list">${["First", "Second", "Third"]
- .map((label) => `<button class="card-list-item"><span>${label}</span><span aria-hidden="true">›</span></button>`)
- .join("")}</div><div class="card-footer"><button class="btn btn-ghost">View all</button></div></div>`;
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Foundations/Card",
+  title: "Foundations/Card",
 };
 
-export const Default = {
- render: () => view(card("Card title", "A short description.", "Card body content.", `<button class="btn">Action</button>`), "width:calc(var(--u) * 90)"),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 140)";
 
-export const Secondary = {
- render: () =>
- view(
- `<div class="card card-secondary"><div class="card-header"><h3 class="card-title">Secondary card</h3><p class="card-description">Uses the opposite background tone.</p></div><div class="card-content">Body content.</div></div>`,
- "width:calc(var(--u) * 90)",
- ),
-};
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 70), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
 
-export const WithImage = { render: () => view(imageCard(), "width:calc(var(--u) * 90)") };
-export const Row = { render: () => view(rowCard(), "width:calc(var(--u) * 90)") };
-export const List = { render: () => view(listCard(), "width:calc(var(--u) * 90)") };
+    examples.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-2)">
+        <span class="caption">Default</span>
+        <div class="card">
+          <div class="card-header">
+            <p class="body" style="font-weight:var(--font-semibold);margin:0;color:var(--foreground)">Card title</p>
+            <p class="caption" style="margin:0">A short description.</p>
+          </div>
+          <div class="card-content">Card body content.</div>
+          <div class="card-footer"><button class="btn" type="button">Action</button></div>
+        </div>
+      </div>
+      <div class="stack" style="gap:var(--spacing-2)">
+        <span class="caption">With image</span>
+        <div class="card">
+          <img class="card-image" alt="Abstract cover" src="data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#4f6a8a"/><circle cx="240" cy="50" r="40" fill="#e9eef5" opacity="0.6"/></svg>')}">
+          <div class="card-header">
+            <p class="body" style="font-weight:var(--font-semibold);margin:0;color:var(--foreground)">Image card</p>
+            <p class="caption" style="margin:0">Cover image uses <code>.card-image</code>.</p>
+          </div>
+          <div class="card-content">Body content.</div>
+        </div>
+      </div>
+      <div class="stack" style="gap:var(--spacing-2)">
+        <span class="caption">Cover</span>
+        <div class="card card-cover">
+          <img class="card-image" alt="Abstract cover" src="data:image/svg+xml;utf8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#2f4a66"/><circle cx="240" cy="50" r="50" fill="#e9eef5" opacity="0.25"/><circle cx="80" cy="140" r="70" fill="#e9eef5" opacity="0.12"/></svg>')}">
+          <div class="card-content" style="display:flex;flex-direction:column;justify-content:flex-end;gap:var(--spacing-2);color:var(--foreground)">
+            <p class="body" style="font-weight:var(--font-semibold);margin:0;color:var(--foreground)">Cover card</p>
+            <p class="caption" style="margin:0;color:var(--foreground);opacity:0.8">Contenido encima de la imagen.</p>
+            <div><button class="btn" type="button">Action</button></div>
+          </div>
+        </div>
+      </div>
+    `;
 
-export const Gallery = {
- render: () =>
- view(
- [
- cell("Default", card("Card title", "Short description.", "Body content.", `<button class="btn">Action</button>`)),
- cell("Secondary", `<div class="card card-secondary"><div class="card-header"><h3 class="card-title">Secondary</h3><p class="card-description">Opposite tone</p></div><div class="card-content">Body</div></div>`),
- cell("Image", imageCard()),
- cell("Row", rowCard()),
- cell("List", listCard()),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
- ),
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Card es un componente CSS (superficie). No requiere JS para renderizar.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "card", "Contenedor superficie.")}
+              ${apiRow("Estructura", "card-header", "Slot superior opcional (el usuario define su contenido).")}
+              ${apiRow("Contenido", "card-content", "Cuerpo principal.")}
+              ${apiRow("Footer", "card-footer", "Acciones/pie.")}
+              ${apiRow("Media", "card-image", "Imagen de portada opcional.")}
+              ${apiRow("Variante", "card-cover", "Imagen llena toda la card; el contenido se superpone encima.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    Card.init(root);
+    return root;
+  },
 };

@@ -6,6 +6,7 @@
     font-family: var(--font-mono);
     background: var(--surface);
     border-radius: var(--radius);
+    box-shadow: var(--edge);
 }
 
 .code-block-header {

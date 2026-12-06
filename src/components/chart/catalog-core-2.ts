@@ -24,13 +24,14 @@ type ChartUI = {
  tooltipRow(color: string, label: string, value: unknown): string;
  tooltipRows(rows: string[], header?: string): string;
  radius(): number;
+ withAlpha(color: unknown, alpha: number): string;
  palette(): string[] | null;
  charts(count: number): string[];
 };
 
 type PieTooltipParam = { color: string; value: number; percent: number; name: string };
-type ArrayTooltipParam = { value: number[]; dataIndex: number; color: string; seriesName: string };
-type BoxplotTooltipParam = { seriesType?: string; dataIndex: number; value: number[] };
+type ArrayTooltipParam = { value: number[]; dataIndex: number; color: string; seriesName: string; seriesIndex: number };
+type BoxplotTooltipParam = { seriesType?: string; dataIndex: number; value?: number[]; data?: number[] };
 type CandlestickTooltipParam = {
  data?: number[];
  value?: number[];
@@ -143,7 +144,7 @@ Object.assign(catalog, {
  trigger: "item",
  formatter: (p: PieTooltipParam): string => u.tooltipRows([
  u.tooltipRow(p.color, valueLabel, p.value),
- u.tooltipRow(p.color, shareLabel, p.percent),
+ u.tooltipRow(p.color, shareLabel, p.percent + '%'),
  ], p.name),
  }),
  legend: u.legend(items.map((item) => item.name)),
@@ -194,7 +195,7 @@ Object.assign(catalog, {
  name: seriesName,
  type: "scatter",
  symbolSize: 13,
- itemStyle: { color: t.chart1 + "CC", borderColor: t.chart1, borderWidth: 1 },
+ itemStyle: { color: u.withAlpha(t.chart1, 0.8), borderColor: t.chart1, borderWidth: 1 },
  emphasis: {
  scale: 1.4,
  itemStyle: { color: t.chart1, borderColor: t.foreground, borderWidth: 1 },
@@ -224,7 +225,7 @@ Object.assign(catalog, {
  type: "scatter",
  symbolSize: (value: number[]): number => Math.max(Math.sqrt(value[2]) * 1.5, 8),
  itemStyle: {
- color: color + "99",
+ color: u.withAlpha(color, 0.6),
  borderColor: color,
  borderWidth: 1.5,
  },
@@ -235,11 +236,15 @@ Object.assign(catalog, {
  const option = Object.assign(u.baseOption(), {
  tooltip: Object.assign(u.tooltipBase(), {
  trigger: "item",
- formatter: (p: ArrayTooltipParam): string => u.tooltipRows([
+ formatter: (p: ArrayTooltipParam): string => {
+ const offset = groups.slice(0, p.seriesIndex || 0).reduce((n, g) => n + (g.points?.length || 0), 0);
+ const label = labels[offset + (p.dataIndex || 0)] ?? labels[p.dataIndex] ?? '';
+ return u.tooltipRows([
  u.tooltipRow(p.color, amountLabel, p.value[0]),
  u.tooltipRow(p.color, frequencyLabel, p.value[1]),
  u.tooltipRow(p.color, ticketLabel, p.value[2]),
- ], `${p.seriesName} · ${labels[p.dataIndex]}`),
+ ], `${p.seriesName} · ${label}`);
+ },
  }),
  legend: u.legend(groups.map((group) => group.name)),
  xAxis: Object.assign(u.valueAxis(), { scale: true, name: amountLabel }),
@@ -294,7 +299,7 @@ Object.assign(catalog, {
  width: Math.max(end[0] - start[0] - 2, 1),
  height: Math.max(start[1] - end[1], 0),
  },
- style: { fill: t.chart1 + "CC", stroke: t.chart1, lineWidth: 1 },
+ style: { fill: u.withAlpha(t.chart1, 0.8), stroke: t.chart1, lineWidth: 1 },
  };
  },
  data: bins,
@@ -330,7 +335,7 @@ Object.assign(catalog, {
  formatter: (params: BoxplotTooltipParam | BoxplotTooltipParam[]): string => {
  const p = Array.isArray(params) ? params[0] : params;
  if (p.seriesType === "boxplot") {
- const v = p.value;
+ const v = (p as any).data || p.value || [];
  return u.tooltipRows([
  u.tooltipRow(t.mutedForeground, maxLabel, v[4]),
  u.tooltipRow(t.chart1, q3Label, v[3]),
@@ -339,9 +344,10 @@ Object.assign(catalog, {
  u.tooltipRow(t.mutedForeground, minLabel, v[0]),
  ], categories[p.dataIndex]);
  }
+ const pv = (p as any).data || p.value || [];
  return u.tooltipRows([
- u.tooltipRow(t.chart9, outlierValueLabel, p.value[1]),
- ], categories[p.value[0]]);
+ u.tooltipRow(t.chart9, outlierValueLabel, pv[1]),
+ ], categories[pv[0]]);
  },
  }),
  legend: u.legend([boxLabel, outlierLabel]),
@@ -353,12 +359,12 @@ Object.assign(catalog, {
  type: "boxplot",
  data: boxes,
  itemStyle: {
- color: t.chart1 + "44",
+ color: u.withAlpha(t.chart1, 0.27),
  borderColor: t.chart1,
  borderWidth: 2,
  },
  emphasis: {
- itemStyle: { color: t.chart1 + "77", borderColor: t.chart1, borderWidth: 2 },
+ itemStyle: { color: u.withAlpha(t.chart1, 0.47), borderColor: t.chart1, borderWidth: 2 },
  },
  },
  {
@@ -366,7 +372,7 @@ Object.assign(catalog, {
  type: "scatter",
  data: outliers,
  symbolSize: 8,
- itemStyle: { color: t.chart9 + "CC", borderColor: t.chart9, borderWidth: 1 },
+ itemStyle: { color: u.withAlpha(t.chart9, 0.8), borderColor: t.chart9, borderWidth: 1 },
  },
  ],
  });
@@ -392,7 +398,7 @@ Object.assign(catalog, {
  } = data;
  const palette = Array.isArray(data.colors) && data.colors.length
  ? data.colors
- : api.ui.charts(9);
+ : [t.border, t.chart1];
  const option = Object.assign(u.baseOption(), {
  grid: { top: 8, left: 8, right: 8, bottom: 8, containLabel: true },
  tooltip: Object.assign(u.tooltipBase(), {
@@ -422,7 +428,7 @@ Object.assign(catalog, {
  data: matrix,
  label: {
  show: true,
- color: t.surface,
+ color: t.foreground,
  fontFamily: t.fontFamily,
  fontSize: 10,
  fontWeight: "bold",

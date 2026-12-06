@@ -1,8 +1,13 @@
 import { createComponent } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
 
-type DropdownMenuController = {
+export type DropdownMenuController = {
  destroy(): void;
+};
+
+export type DropdownMenuActionDetail = {
+ value: string;
+ checked?: boolean;
 };
 
 const SELECTOR =
@@ -24,6 +29,17 @@ export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>
 
  const align = menu.dataset.align || "start";
  const isOpen = (): boolean => menu.hasAttribute("data-open");
+
+ const ensureIndicator = (item: HTMLElement): void => {
+  if (item.querySelector(".dropdown-menu-indicator")) return;
+  const indicator = document.createElement("span");
+  indicator.className = "dropdown-menu-indicator";
+  indicator.setAttribute("aria-hidden", "true");
+  indicator.innerHTML = item.classList.contains("dropdown-menu-radio-item")
+   ? '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor" /></svg>'
+   : '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>';
+  item.insertBefore(indicator, item.firstChild);
+ };
 
  const requestFrame = (callback: () => void): void => {
  frames.push(requestAnimationFrame(callback));
@@ -61,11 +77,16 @@ export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>
  content.setAttribute("role", "menu");
 
  content.querySelectorAll(SELECTOR).forEach((el, index) => {
- if (!el.id) el.id = `${uidPrefix}-item-${index}`;
- if (!el.hasAttribute("role")) {
- el.setAttribute("role",
- el.classList.contains("dropdown-menu-checkbox-item") ? "menuitemcheckbox" :
- el.classList.contains("dropdown-menu-radio-item") ? "menuitemradio" : "menuitem");
+ const item = el as HTMLElement;
+ if (!item.id) item.id = `${uidPrefix}-item-${index}`;
+ if (!item.hasAttribute("role")) {
+  item.setAttribute("role",
+   item.classList.contains("dropdown-menu-checkbox-item") ? "menuitemcheckbox" :
+   item.classList.contains("dropdown-menu-radio-item") ? "menuitemradio" : "menuitem");
+ }
+ if (item.classList.contains("dropdown-menu-checkbox-item") || item.classList.contains("dropdown-menu-radio-item")) {
+  ensureIndicator(item);
+  if (!item.hasAttribute("aria-checked")) item.setAttribute("aria-checked", "false");
  }
  });
 
@@ -145,7 +166,13 @@ export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>
  }, { signal });
 
  window.addEventListener("resize", () => { if (isOpen()) place(); }, { passive: true, signal });
- window.addEventListener("scroll", () => { if (isOpen()) place(); }, { passive: true, capture: true, signal });
+ window.addEventListener("scroll", (event) => {
+  if (!isOpen()) return;
+  const target = event.target;
+  if (target instanceof Node && content.contains(target)) return;
+  close();
+ }, { passive: true, capture: true, signal });
+
 
  content.querySelectorAll<HTMLElement>(".dropdown-menu-item, .dropdown-menu-checkbox-item").forEach((item) => {
  item.addEventListener("click", () => {
@@ -154,12 +181,12 @@ export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>
  if (item.classList.contains("dropdown-menu-checkbox-item")) {
  const checked = item.getAttribute("aria-checked") === "true";
  item.setAttribute("aria-checked", String(!checked));
- emit<{ value: string; checked?: boolean }>(menu, "dropdownmenuaction", {
+ emit<DropdownMenuActionDetail>(menu, "dropdownmenuaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: !checked,
  });
  } else {
- emit<{ value: string; checked?: boolean }>(menu, "dropdownmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
+ emit<DropdownMenuActionDetail>(menu, "dropdownmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  }
  close();
  }, { signal });
@@ -173,7 +200,7 @@ export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>
  other.setAttribute("aria-checked", "false");
  });
  item.setAttribute("aria-checked", "true");
- emit<{ value: string; checked?: boolean }>(menu, "dropdownmenuaction", {
+ emit<DropdownMenuActionDetail>(menu, "dropdownmenuaction", {
  value: item.dataset.value || (item.textContent ?? "").trim(),
  checked: true,
  });
@@ -243,7 +270,7 @@ export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>
  subContent.querySelectorAll<HTMLElement>(".dropdown-menu-item").forEach((item) => {
  item.addEventListener("click", () => {
  if (isDisabled(item)) return;
- emit<{ value: string; checked?: boolean }>(menu, "dropdownmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
+ emit<DropdownMenuActionDetail>(menu, "dropdownmenuaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
  close();
  }, { signal });
  });

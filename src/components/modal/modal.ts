@@ -187,7 +187,7 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
  // dialog at the same time leaves focus on a removed element.
  const openLayer = document.querySelector(
  '.dropdown-menu[data-open], .context-menu[data-open], .popover[data-open], ' +
- '.tooltip[data-open], .hover-card[data-open], .menubar-menu[data-open], ' +
+ '.tooltip[data-open], .hover-card[data-open], ' +
  '.select[data-open], .combobox[data-open]'
  );
  if (openLayer && host.contains(openLayer)) return;

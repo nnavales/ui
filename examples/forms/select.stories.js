@@ -1,11 +1,11 @@
 import { Select } from "ui-library";
-import { Icons } from "../../src/components/icon/icons.js";
+import { icon as svgIcon, hydrateIcons } from "../icons.js";
 
 let uid = 0;
 
 const option = (value, label, selected = false, icon = "infoCircle") =>
   `<div class="select-item" data-value="${value}"${selected ? ' aria-selected="true"' : ""}>` +
-  `<span data-icon="${icon}"></span>${label}</div>`;
+  `<span data-icon="demo"></span>${label}</div>`;
 
 const select = ({ variant = "default", placeholder = "Select a fruit", selectedLabel = "", open = false } = {}) => {
   const root = document.createElement("div");
@@ -144,7 +144,7 @@ export const Overview = {
 
     root.append(examples, api);
 
-    Icons.hydrate(root);
+    hydrateIcons(root);
     const controllers = Select.init(root);
     const selects = Array.from(root.querySelectorAll(".select"));
     selects.forEach((el, i) => {

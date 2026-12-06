@@ -1,0 +1,69 @@
+.toggle-group {
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+    gap: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.toggle-group::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--edge);
+    pointer-events: none;
+}
+
+.toggle-group-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-2);
+    height: var(--control-height);
+    padding: 0 var(--spacing-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    line-height: 1;
+    color: var(--muted-foreground);
+    background: var(--surface);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+}
+
+.toggle-group-item svg {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+
+.toggle-group-item:hover:not([aria-pressed="true"]):not(:disabled) {
+    background: var(--hover);
+    color: var(--foreground);
+}
+
+.toggle-group-item[aria-pressed="true"] {
+    background: var(--foreground);
+    color: var(--bg);
+}
+
+.toggle-group-item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.toggle-group-vertical {
+    flex-direction: column;
+    align-items: stretch;
+}

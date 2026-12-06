@@ -1,144 +1,125 @@
 import { CodeBlock } from "ui-library";
-export default {
- title: "Data/CodeBlock",
+
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
 };
+
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 function createBlock({ filename, language, lines, collapsedHeight, lineNumbers = false, highlight = "" }) {
- const block = document.createElement("div");
- block.className = "code-block" + (lineNumbers ? " line-numbers" : "");
- if (collapsedHeight) block.style.setProperty("--code-block-collapsed-height", `${collapsedHeight}px`);
+  const block = document.createElement("div");
+  block.className = "code-block" + (lineNumbers ? " line-numbers" : "");
+  if (collapsedHeight) block.style.setProperty("--code-block-collapsed-height", `${collapsedHeight}px`);
 
- const header = document.createElement("div");
- header.className = "code-block-header";
- const name = document.createElement("span");
- name.className = "code-block-filename";
- name.textContent = filename;
- const copy = document.createElement("button");
- copy.className = "code-block-copy";
- copy.type = "button";
- header.append(name, copy);
+  const header = document.createElement("div");
+  header.className = "code-block-header";
+  const name = document.createElement("span");
+  name.className = "code-block-filename";
+  name.textContent = filename;
+  const copy = document.createElement("button");
+  copy.className = "code-block-copy";
+  copy.type = "button";
+  header.append(name, copy);
 
- const pre = document.createElement("pre");
- pre.className = "code-block-content";
- const code = document.createElement("code");
- code.className = "language-" + language;
- code.textContent = lines.join("\n");
- pre.appendChild(code);
- if (highlight) {
- const band = document.createElement("div");
- band.className = "line-highlight";
- band.dataset.line = highlight;
- pre.insertBefore(band, code);
- }
+  const pre = document.createElement("pre");
+  pre.className = "code-block-content";
+  const code = document.createElement("code");
+  code.className = "language-" + language;
+  code.textContent = lines.join("\n");
+  pre.appendChild(code);
+  if (highlight) {
+    const band = document.createElement("div");
+    band.className = "line-highlight";
+    band.dataset.line = highlight;
+    pre.insertBefore(band, code);
+  }
 
- block.append(header, pre);
- return block;
+  block.append(header, pre);
+  return block;
 }
 
-export const JavaScript = {
- render: () => {
- const root = document.createElement("div");
- root.style.maxWidth = "calc(var(--u) * 180)";
- root.appendChild(createBlock({
- filename: "totals.js",
- language: "js",
- lines: [
- "const prices = [12, 19, 14, 23];",
- "const total = prices.reduce((sum, n) => sum + n, 0);",
- 'console.log("Total:", total);',
- ],
- }));
- CodeBlock.init(root);
- return root;
- },
+export default {
+  title: "Data/CodeBlock",
 };
 
-export const Diff = {
- render: () => {
- const root = document.createElement("div");
- root.style.maxWidth = "calc(var(--u) * 180)";
- root.appendChild(createBlock({
- filename: "fix.patch",
- language: "diff",
- lines: [
- "- const total = prices.reduce((sum, n) => sum + n, 0);",
- "+ const total = prices.reduce((sum, n) => sum + n, 0) ?? 0;",
- " return total;",
- "- console.log(total);",
- '+ console.log("Total:", total);',
- ],
- }));
- CodeBlock.init(root);
- return root;
- },
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 180)";
 
-export const CollapsedHeight = {
- render: () => {
- const root = document.createElement("div");
- root.style.maxWidth = "calc(var(--u) * 180)";
- root.appendChild(createBlock({
- filename: "long-file.js",
- language: "js",
- collapsedHeight: 88,
- lines: [
- "// A long file with a collapsed preview.",
- "const config = { retries: 3, timeout: 5000 };",
- "const cache = new Map();",
- "function get(key) {",
- " if (cache.has(key)) return cache.get(key);",
- " const value = load(key);",
- " cache.set(key, value);",
- " return value;",
- "}",
- "function load(key) {",
- " return fetch('/api/' + key, config).then((r) => r.json());",
- "}",
- "const keys = ['a', 'b', 'c'];",
- "const values = keys.map(get);",
- "console.log(values);",
- ],
- }));
- CodeBlock.init(root);
- return root;
- },
-};
+    const examples = document.createElement("div");
+    examples.style.display = "flex";
+    examples.style.flexDirection = "column";
+    examples.style.gap = "calc(var(--u) * 4)";
 
-export const LineNumbers = {
- render: () => {
- const root = document.createElement("div");
- root.style.maxWidth = "calc(var(--u) * 180)";
- root.appendChild(createBlock({
- filename: "numbered.js",
- language: "js",
- lineNumbers: true,
- lines: [
- "const prices = [12, 19, 14, 23];",
- "const total = prices.reduce((sum, n) => sum + n, 0);",
- "console.log(\"Total:\", total);",
- ],
- }));
- CodeBlock.init(root);
- return root;
- },
-};
+    examples.append(
+      cell("JavaScript", createBlock({
+        filename: "totals.js",
+        language: "js",
+        lines: ["const prices = [12, 19, 14, 23];", "const total = prices.reduce((sum, n) => sum + n, 0);", 'console.log("Total:", total);'],
+      })),
+      cell("Diff", createBlock({
+        filename: "fix.patch",
+        language: "diff",
+        lines: ["- const total = prices.reduce((sum, n) => sum + n, 0);", "+ const total = prices.reduce((sum, n) => sum + n, 0) ?? 0;", " return total;"],
+      })),
+      cell("Collapsed", createBlock({
+        filename: "long-file.js",
+        language: "js",
+        collapsedHeight: 88,
+        lines: ["// A long file with a collapsed preview.", "const config = { retries: 3, timeout: 5000 };", "const cache = new Map();", "function get(key) {", "  if (cache.has(key)) return cache.get(key);", "  const value = load(key);", "  cache.set(key, value);", "  return value;", "}", "function load(key) {", "  return fetch('/api/' + key, config).then((r) => r.json());", "}"],
+      })),
+      cell("Line numbers + highlight", createBlock({
+        filename: "highlight.js",
+        language: "js",
+        lineNumbers: true,
+        highlight: "2-3",
+        lines: ["const prices = [12, 19, 14, 23];", "const total = prices.reduce((sum, n) => sum + n, 0);", 'console.log("Total:", total);'],
+      })),
+    );
 
-export const LineHighlight = {
- render: () => {
- const root = document.createElement("div");
- root.style.maxWidth = "calc(var(--u) * 180)";
- root.appendChild(createBlock({
- filename: "highlight.js",
- language: "js",
- lineNumbers: true,
- highlight: "2-3",
- lines: [
- "const prices = [12, 19, 14, 23];",
- "const total = prices.reduce((sum, n) => sum + n, 0);",
- "console.log(\"Total:\", total);",
- ],
- }));
- CodeBlock.init(root);
- return root;
- },
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Bloque de código con Prism opcional, copy, líneas, highlight y colapso.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "code-block", "Contenedor.")}
+              ${apiRow("Hijos", "code-block-header/filename/copy/content", "Estructura interna.")}
+              ${apiRow("Opciones", "line-numbers, --code-block-collapsed-height, .line-highlight[data-line]", "Números, colapso y highlight.")}
+              ${apiRow("JS", "CodeBlock.init/of/destroy", "Resalta, copy, líneas y colapso.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    CodeBlock.init(root);
+    return root;
+  },
 };

@@ -48,7 +48,7 @@ export const Overview = {
       </div>
       <div class="stack" style="gap:var(--spacing-3)">
         <p class="detail">API</p>
-        <p class="caption">Modal es la primitiva JS. No impone superficie visual; <code>.dialog</code> es un componente separado que puede usar este comportamiento.</p>
+        <p class="caption">Primitiva JS para overlays: overlay, foco, Escape, stack y scroll lock.</p>
         <div style="overflow:auto">
           <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
             <thead>
@@ -59,7 +59,7 @@ export const Overview = {
               </tr>
             </thead>
             <tbody>
-              ${apiRow("Base", "modal", "Hook JS de la primitiva modal. Para Dialog, ver Foundations/Dialog.")}
+              ${apiRow("Base", "modal", "Host del modal. JS gestiona apertura, foco, Escape y stack.")}
               ${apiRow("Trigger", "modal-open", "Botón que abre; apunta con <code>data-modal-target</code>.")}
               ${apiRow("Close", "modal-close", "Botón dentro del modal que lo cierra.")}
               ${apiRow("Estado", "data-open / hidden", "Runtime-owned. <code>hidden</code> al init, <code>data-open</code> mientras está abierto.")}

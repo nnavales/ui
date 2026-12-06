@@ -1,74 +1,252 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>UI Library — catalog</title>
-  <script src="/prism.js"></script>
-  <script src="/echarts.js"></script>
-  <script src="/vendor/simplebar/simplebar.min.js"></script>
-  <style>
-    /* Layout for the catalog only. Component sizes come from --u. */
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: var(--z-sticky);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--spacing-2);
-      align-items: center;
-      padding: var(--spacing-3) var(--spacing-4);
-      background: var(--surface);
-      border-block-end: 1px solid var(--border);
-    }
-    .layout { display: grid; grid-template-columns: calc(var(--u) * 70) 1fr; }
-    nav {
-      position: sticky;
-      top: calc(var(--u) * 16);
-      display: flex;
-      flex-direction: column;
-      gap: var(--spacing-1);
-      padding: var(--spacing-3);
-      max-height: calc(100dvh - var(--u) * 16);
-      overflow: auto;
-    }
-    nav a { color: var(--muted-foreground); text-decoration: none; }
-    nav a:hover { color: var(--foreground); text-decoration: underline; }
-    .nav-group { margin-block-start: var(--spacing-2); }
-    .nav-component { padding-inline-start: var(--spacing-3); }
-    main { padding: var(--spacing-4); min-width: 0; }
-    .catalog-group { margin-block-end: calc(var(--u) * 12); }
-    .catalog-component { margin-block-start: calc(var(--u) * 8); }
-    .catalog-component > h3 { margin-block-end: var(--spacing-1); }
-    .story {
-      padding: var(--spacing-3);
-      margin-block-start: var(--spacing-3);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg);
-    }
-    .story h4 { margin-block-end: var(--spacing-2); }
-    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } nav { display: none; } }
-  </style>
-</head>
-<body>
-  <div class="toolbar no-print">
-    <strong class="detail">UI Library</strong>
-    <span class="spacer"></span>
-    <button class="btn" id="theme" type="button">Theme</button>
-    <button class="btn" id="density" type="button">Density</button>
-    <button class="btn" id="touch" type="button">Touch</button>
-    <label class="detail" style="display:flex;align-items:center;gap:var(--spacing-1)">
-      u
-      <input id="u-input" class="input" type="number" min="1" max="12" step="0.25" style="width:calc(var(--u) * 20);height:calc(var(--u) * 7)">
-      px
-    </label>
-    <span class="badge" id="readout"></span>
-  </div>
-  <div class="layout">
-    <nav id="nav" class="no-print"></nav>
-    <main id="catalog"></main>
-  </div>
-  <script type="module" src="./app.js"></script>
-</body>
+<html lang="en-US" data-theme="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>UI Library — catalog</title>
+        <script src="/prism.js"></script>
+        <script src="/echarts.js"></script>
+
+        <style>
+            /* Layout for the catalog only. Component sizes come from --u. */
+            .toolbar {
+                position: sticky;
+                top: 0;
+                z-index: var(--z-sticky);
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--spacing-2);
+                align-items: center;
+                padding: var(--spacing-3) var(--spacing-4);
+                background: transparent;
+            }
+            .layout {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                min-height: 100dvh;
+            }
+            .content {
+                min-width: 0;
+            }
+            main {
+                padding: var(--spacing-4);
+                min-width: 0;
+            }
+            body[data-sidebar-collapsed] .layout {
+                grid-template-columns: auto 1fr;
+            }
+            body[data-sidebar-collapsed] .layout > .sidebar {
+                width: calc(var(--u) * 14);
+            }
+            body[data-sidebar-collapsed] .sidebar-title,
+            body[data-sidebar-collapsed] .sidebar-footer,
+            body[data-sidebar-collapsed] .sidebar-nav > .sidebar-group:not(#sidebar-actions) {
+                display: none;
+            }
+            body[data-sidebar-collapsed] #sidebar-actions .sidebar-link span {
+                display: none;
+            }
+            body[data-sidebar-collapsed] #sidebar-actions .sidebar-link {
+                justify-content: center;
+                padding-inline: 0;
+            }
+            body[data-sidebar-collapsed] .sidebar-header {
+                justify-content: center;
+                padding-inline: 0;
+            }
+            body[data-sidebar-collapsed] #sidebar-toggle {
+                display: none;
+            }
+            .catalog-group {
+                margin-block-end: calc(var(--u) * 12);
+            }
+            .catalog-component {
+                margin-block-start: calc(var(--u) * 8);
+            }
+            .catalog-component > h3 {
+                margin-block-end: var(--spacing-1);
+            }
+            .story {
+                padding: var(--spacing-3);
+                margin-block-start: var(--spacing-3);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                background: var(--bg);
+            }
+            .story h4 {
+                margin-block-end: var(--spacing-2);
+            }
+            #sidebar-toggle {
+                display: none;
+            }
+            @media (max-width: 900px) {
+                .layout {
+                    grid-template-columns: 1fr;
+                }
+                #sidebar-toggle {
+                    display: inline-flex;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="layout">
+            <aside class="sidebar no-print" id="nav" aria-label="Catalog">
+                <div class="sidebar-header">
+                    <span class="sidebar-title">UI Library</span>
+                </div>
+                <nav class="sidebar-nav" id="nav-groups" aria-label="Components">
+                    <div class="sidebar-group" id="sidebar-actions">
+                        <button class="sidebar-link" id="theme" type="button">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M12 3a7 7 0 1 0 0 14V3Z" />
+                                <path d="M12 3v14" />
+                                <circle cx="12" cy="12" r="9" />
+                            </svg>
+                            <span>Theme</span>
+                        </button>
+                        <button class="sidebar-link" id="density" type="button">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M4 7h16M4 12h16M4 17h16" />
+                            </svg>
+                            <span>Density</span>
+                        </button>
+                        <button class="sidebar-link" id="touch" type="button">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M9 11V5a1 1 0 0 1 2 0v6" />
+                                <path d="M11 11V4a1 1 0 1 1 2 0v7" />
+                                <path d="M13 11V6a1 1 0 1 1 2 0v6" />
+                                <path
+                                    d="M15 12V8a1 1 0 1 1 2 0v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-4-2l-2-3a1 1 0 0 1 1.7-1.1L9 15"
+                                />
+                            </svg>
+                            <span>Touch</span>
+                        </button>
+                    </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <span class="caption">Local catalog</span>
+                </div>
+            </aside>
+            <div class="sidebar-backdrop no-print" id="sidebar-backdrop"></div>
+            <div class="catalog-content">
+                <div class="toolbar no-print">
+                    <button
+                        class="btn btn-icon btn-ghost"
+                        id="sidebar-toggle"
+                        type="button"
+                        aria-label="Open menu"
+                        aria-controls="nav"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <span class="spacer"></span>
+                    <label
+                        class="detail"
+                        style="display: flex; align-items: center; gap: var(--spacing-1)"
+                    >
+                        lang
+                        <select
+                            id="lang-select"
+                            class="input"
+                            style="height: calc(var(--u) * 7); width: calc(var(--u) * 28)"
+                        >
+                            <option value="en-US">en-US</option>
+                            <option value="en">en</option>
+                            <option value="es">es</option>
+                            <option value="es-AR">es-AR</option>
+                            <option value="es-ES">es-ES</option>
+                        </select>
+                    </label>
+                    <label
+                        class="detail"
+                        style="display: flex; align-items: center; gap: var(--spacing-1)"
+                    >
+                        tz
+                        <select
+                            id="tz-select"
+                            class="input"
+                            style="height: calc(var(--u) * 7); width: calc(var(--u) * 52)"
+                        >
+                            <option value="">system</option>
+                            <option value="UTC">UTC</option>
+                            <option value="America/New_York">America/New_York</option>
+                            <option value="America/Chicago">America/Chicago</option>
+                            <option value="America/Denver">America/Denver</option>
+                            <option value="America/Los_Angeles">America/Los_Angeles</option>
+                            <option value="America/Argentina/Buenos_Aires">
+                                America/Argentina/Buenos_Aires
+                            </option>
+                            <option value="America/Mexico_City">America/Mexico_City</option>
+                            <option value="America/Sao_Paulo">America/Sao_Paulo</option>
+                            <option value="Europe/London">Europe/London</option>
+                            <option value="Europe/Madrid">Europe/Madrid</option>
+                            <option value="Europe/Berlin">Europe/Berlin</option>
+                            <option value="Asia/Tokyo">Asia/Tokyo</option>
+                            <option value="Australia/Sydney">Australia/Sydney</option>
+                        </select>
+                    </label>
+                    <label
+                        class="detail"
+                        style="display: flex; align-items: center; gap: var(--spacing-1)"
+                    >
+                        u
+                        <input
+                            id="u-input"
+                            class="input"
+                            type="number"
+                            min="1"
+                            max="12"
+                            step="0.25"
+                            style="width: calc(var(--u) * 20); height: calc(var(--u) * 7)"
+                        />
+                        px
+                    </label>
+                    <span class="badge" id="readout"></span>
+                </div>
+                <main id="catalog"></main>
+            </div>
+        </div>
+        <script type="module" src="./app.js"></script>
+    </body>
 </html>

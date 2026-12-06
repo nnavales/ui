@@ -1,4 +1,23 @@
 import { Accordion } from "ui-library";
+
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
+};
+
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
+
 const items = [
   ["What is ui-library?", "A framework-free component library built on vanilla ES modules and CSS custom properties."],
   ["How do I install it?", "Import the public bundle and the stylesheet. No runtime framework is required."],
@@ -8,12 +27,12 @@ const items = [
 const accordion = ({ multiple = false, openFirst = false, disabledLast = false } = {}) => {
   const root = document.createElement("div");
   root.className = "accordion";
-  if (multiple) root.setAttribute("data-multiple", "");
+  if (multiple) root.dataset.multiple = "";
   root.innerHTML = items
     .map(
       ([title, body], index) => `
-  <div class="accordion-item"${disabledLast && index === items.length - 1 ? ' aria-disabled="true"' : ""}>
-    <button class="accordion-trigger" type="button" aria-expanded="${openFirst && index === 0 ? "true" : "false"}"><span>${title}</span></button>
+  <div class="accordion-item">
+    <button class="accordion-trigger" type="button" aria-expanded="${openFirst && index === 0 ? "true" : "false"}"${disabledLast && index === items.length - 1 ? " disabled" : ""}><span>${title}</span></button>
     <div class="accordion-content"><p>${body}</p></div>
   </div>`
     )
@@ -21,50 +40,59 @@ const accordion = ({ multiple = false, openFirst = false, disabledLast = false }
   return root;
 };
 
-const renderAccordion = (options) => () => {
-  const root = accordion(options);
-  Accordion.init(root);
-  return root;
-};
-
-const specimen = (title, content) =>
-  `<div><p class="field-title">${title}</p><div class="specimen"></div></div>`;
-
 export default {
   title: "Forms/Accordion",
 };
 
-export const Default = {
-  render: renderAccordion({}),
-};
-
-export const Open = {
-  render: renderAccordion({ openFirst: true }),
-};
-
-export const Disabled = {
-  render: renderAccordion({ disabledLast: true }),
-};
-
-export const Multiple = {
-  render: renderAccordion({ multiple: true, openFirst: true }),
-};
-
-export const Gallery = {
+export const Overview = {
   render: () => {
     const root = document.createElement("div");
-    root.className = "field-group";
-    root.innerHTML = [
-      specimen("Single — all closed"),
-      specimen("First item open"),
-      specimen("Last item disabled"),
-      specimen("Multiple items open"),
-    ].join("");
-    const hosts = root.querySelectorAll(".specimen");
-    hosts[0].append(accordion({}));
-    hosts[1].append(accordion({ openFirst: true }));
-    hosts[2].append(accordion({ disabledLast: true }));
-    hosts[3].append(accordion({ multiple: true, openFirst: true }));
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 160)";
+
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 70), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
+
+    examples.append(
+      cell("Default", accordion()),
+      cell("Open", accordion({ openFirst: true })),
+      cell("Disabled item", accordion({ disabledLast: true })),
+      cell("Multiple", accordion({ multiple: true, openFirst: true })),
+    );
+
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Acordeón con items colapsables. Estado inicial por <code>aria-expanded</code>.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "accordion / accordion-item / accordion-trigger / accordion-content", "Estructura.")}
+              ${apiRow("Estado inicial", "aria-expanded=\"true\"", "Abre item al inicializar.")}
+              ${apiRow("Múltiple", "data-multiple", "Permite varios items abiertos.")}
+              ${apiRow("Disabled", "disabled en trigger", "Deshabilita item.")}
+              ${apiRow("JS", "Accordion.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Evento", "accordionchange", "Detail: { item, open }.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
     Accordion.init(root);
     return root;
   },

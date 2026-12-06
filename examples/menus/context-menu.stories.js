@@ -1,233 +1,127 @@
 import { ContextMenu } from "ui-library";
-const checkIcon = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" /></svg>`;
-const dotIcon = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor" /></svg>`;
-const triggerStyle = "display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--u) * 65);min-height:calc(var(--u) * 28);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted-foreground);cursor:context-menu;";
 
-const hostsByStory = new Map();
-
-const findAll = (root, selector) => [
- ...(root.matches?.(selector) ? [root] : []),
- ...root.querySelectorAll(selector),
-];
-
-const openMenus = (root) => {
- findAll(root, ".context-menu").forEach((menu) => {
- const trigger = menu.querySelector(".context-menu-trigger");
- if (!trigger) return;
- const rect = trigger.getBoundingClientRect();
- trigger.dispatchEvent(new MouseEvent("contextmenu", {
- bubbles: true,
- cancelable: true,
- clientX: rect.left + 16,
- clientY: rect.bottom,
- }));
- });
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
 };
 
-const story = (markup, interact = openMenus) => ({
- render: (_args, { id }) => {
- const root = document.createElement("div");
- root.innerHTML = markup;
- hostsByStory.set(id, findAll(root, ".context-menu"));
- ContextMenu.init(root);
- interact(root);
- return root;
- },
-});
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
+
+const triggerStyle =
+  "display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--u) * 60);min-height:calc(var(--u) * 24);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted-foreground);cursor:context-menu;user-select:none;";
+
+const menu = ({ label, content }) => {
+  const root = document.createElement("div");
+  root.className = "context-menu";
+  root.innerHTML = `
+    <div class="context-menu-trigger" style="${triggerStyle}">${label}</div>
+    <div class="context-menu-content">${content}</div>`;
+  return root;
+};
 
 export default {
- title: "Menus/ContextMenu",
- beforeEach: ({ id }) => () => {
- const hosts = hostsByStory.get(id);
- if (!hosts) return;
- hosts.forEach((host) => ContextMenu.destroy(host));
- hostsByStory.delete(id);
- },
+  title: "Menus/ContextMenu",
 };
 
-export const Default = story(`
- <p class="caption">Right-click (or press Enter on) the target. The menu is shown open here for inspection.</p>
- <div class="context-menu">
- <div class="context-menu-trigger" style="${triggerStyle}">Right-click this area</div>
- <div class="context-menu-content">
- <div class="context-menu-label">Document</div>
- <button class="context-menu-item" type="button" data-value="open">Open</button>
- <button class="context-menu-item" type="button" data-value="duplicate">Duplicate</button>
- <div class="context-menu-separator" role="separator"></div>
- <button class="context-menu-item" type="button" data-value="copy-link">Copy link</button>
- </div>
- </div>
-`);
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
 
-export const CheckboxAndRadio = story(`
- <p class="caption">Checkboxes toggle independently; radio items share a <code>.context-menu-radio-group</code>.</p>
- <div class="context-menu">
- <div class="context-menu-trigger" style="${triggerStyle}">Right-click for view options</div>
- <div class="context-menu-content">
- <div class="context-menu-label">Show</div>
- <button class="context-menu-checkbox-item" type="button" aria-checked="true" data-value="grid">
- <span class="context-menu-indicator">${checkIcon}</span>Grid
- </button>
- <button class="context-menu-checkbox-item" type="button" aria-checked="false" data-value="rulers">
- <span class="context-menu-indicator">${checkIcon}</span>Rulers
- </button>
- <div class="context-menu-separator" role="separator"></div>
- <div class="context-menu-label">Zoom</div>
- <div class="context-menu-radio-group" role="group" aria-label="Zoom">
- <button class="context-menu-radio-item" type="button" aria-checked="true" data-value="fit">
- <span class="context-menu-indicator">${dotIcon}</span>Fit to screen
- </button>
- <button class="context-menu-radio-item" type="button" aria-checked="false" data-value="100">
- <span class="context-menu-indicator">${dotIcon}</span>100%
- </button>
- <button class="context-menu-radio-item" type="button" aria-checked="false" data-value="200">
- <span class="context-menu-indicator">${dotIcon}</span>200%
- </button>
- </div>
- </div>
- </div>
-`);
+    const examples = document.createElement("div");
+    examples.style.display = "flex";
+    examples.style.flexWrap = "wrap";
+    examples.style.gap = "calc(var(--u) * 6)";
+    examples.style.alignItems = "flex-start";
 
-export const Disabled = story(`
- <p class="caption">Items carrying <code>disabled</code> are inert and dimmed.</p>
- <div class="context-menu">
- <div class="context-menu-trigger" style="${triggerStyle}">Right-click for permissions</div>
- <div class="context-menu-content">
- <div class="context-menu-label">Access</div>
- <button class="context-menu-item" type="button" data-value="view">View</button>
- <button class="context-menu-item" type="button" disabled data-value="edit">Edit</button>
- <button class="context-menu-checkbox-item" type="button" aria-checked="true" data-value="comments">
- <span class="context-menu-indicator">${checkIcon}</span>Comments
- </button>
- <button class="context-menu-checkbox-item" type="button" disabled aria-checked="false" data-value="download">
- <span class="context-menu-indicator">${checkIcon}</span>Download
- </button>
- <div class="context-menu-separator" role="separator"></div>
- <div class="context-menu-radio-group" role="group" aria-label="Role">
- <button class="context-menu-radio-item" type="button" aria-checked="true" data-value="viewer">
- <span class="context-menu-indicator">${dotIcon}</span>Viewer
- </button>
- <button class="context-menu-radio-item" type="button" disabled aria-checked="false" data-value="admin">
- <span class="context-menu-indicator">${dotIcon}</span>Admin
- </button>
- </div>
- </div>
- </div>
-`);
+    examples.append(
+      cell("Default", menu({
+        label: "Right-click this area",
+        content: `
+          <div class="context-menu-label">Document</div>
+          <button class="context-menu-item" type="button" data-value="open">Open</button>
+          <button class="context-menu-item" type="button" data-value="duplicate">Duplicate</button>
+          <div class="context-menu-separator" role="separator"></div>
+          <button class="context-menu-item" type="button" data-value="copy-link">Copy link</button>`,
+      })),
+      cell("Checkbox / radio", menu({
+        label: "Right-click for view options",
+        content: `
+          <button class="context-menu-checkbox-item" type="button" aria-checked="true" data-value="grid">Grid</button>
+          <button class="context-menu-checkbox-item" type="button" data-value="rulers">Rulers</button>
+          <div class="context-menu-separator" role="separator"></div>
+          <div class="context-menu-radio-group" role="group" aria-label="Zoom">
+            <button class="context-menu-radio-item" type="button" aria-checked="true" data-value="fit">Fit to screen</button>
+            <button class="context-menu-radio-item" type="button" data-value="100">100%</button>
+          </div>`,
+      })),
+      cell("Destructive / shortcuts", menu({
+        label: "Right-click a file",
+        content: `
+          <button class="context-menu-item" type="button" data-value="rename">Rename</button>
+          <button class="context-menu-item" type="button" data-value="archive">Archive</button>
+          <div class="context-menu-separator" role="separator"></div>
+          <button class="context-menu-item context-menu-item-destructive" type="button" data-value="delete">Delete</button>
+          <button class="context-menu-item" type="button" data-value="undo">Undo <span class="context-menu-shortcut">⌘Z</span></button>`,
+      })),
+      cell("Submenu", menu({
+        label: "Right-click for share options",
+        content: `
+          <div class="context-menu-sub">
+            <button class="context-menu-sub-trigger" type="button">Invite people</button>
+            <div class="context-menu-sub-content">
+              <button class="context-menu-item" type="button" data-value="email">By email</button>
+              <button class="context-menu-item" type="button" data-value="link">Create link</button>
+            </div>
+          </div>
+          <button class="context-menu-item" type="button" data-value="copy">Copy link <span class="context-menu-shortcut">⌘L</span></button>`,
+      })),
+    );
 
-export const Destructive = story(`
- <p class="caption"><code>.context-menu-item-destructive</code> marks irreversible actions.</p>
- <div class="context-menu">
- <div class="context-menu-trigger" style="${triggerStyle}">Right-click a file</div>
- <div class="context-menu-content">
- <button class="context-menu-item" type="button" data-value="rename">Rename</button>
- <button class="context-menu-item" type="button" data-value="archive">Archive</button>
- <div class="context-menu-separator" role="separator"></div>
- <button class="context-menu-item context-menu-item-destructive" type="button" data-value="delete">Delete</button>
- <button class="context-menu-item context-menu-item-destructive" type="button" data-value="purge">
- Empty trash <span class="context-menu-shortcut">⌫</span>
- </button>
- </div>
- </div>
-`);
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Menú contextual (click derecho / Enter / Space sobre el trigger). El estado abierto lo controla JS.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "context-menu + trigger + content", "Estructura.")}
+              ${apiRow("Items", "context-menu-item", "Acción normal.")}
+              ${apiRow("Checkbox", "context-menu-checkbox-item[aria-checked]", "Toggle independiente; indicador auto.")}
+              ${apiRow("Radio", "context-menu-radio-group + radio-item", "Selección única; indicador auto.")}
+              ${apiRow("Submenú", "context-menu-sub / sub-trigger / sub-content", "Anidado.")}
+              ${apiRow("Runtime", "data-open / data-highlighted", "Estado controlado por JS.")}
+              ${apiRow("Evento", "contextmenuaction { value, checked? }", "Acción o cambio de selección.")}
+              ${apiRow("JS", "ContextMenu.init/of/destroy", "Ciclo de vida.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
 
-export const Submenu = story(`
- <p class="caption">Hover or click the sub-trigger to reveal the nested menu.</p>
- <div class="context-menu">
- <div class="context-menu-trigger" style="${triggerStyle}">Right-click for share options</div>
- <div class="context-menu-content">
- <div class="context-menu-label">Share</div>
- <div class="context-menu-sub">
- <button class="context-menu-sub-trigger" type="button">Invite people</button>
- <div class="context-menu-sub-content">
- <button class="context-menu-item" type="button" data-value="email">By email</button>
- <button class="context-menu-item" type="button" data-value="link">Create link</button>
- <div class="context-menu-separator" role="separator"></div>
- <button class="context-menu-item" type="button" disabled data-value="contacts">Import contacts</button>
- </div>
- </div>
- <button class="context-menu-item" type="button" data-value="copy">
- Copy link <span class="context-menu-shortcut">⌘L</span>
- </button>
- </div>
- </div>
-`, (root) => {
- openMenus(root);
- root.querySelectorAll(".context-menu-sub-trigger").forEach((trigger) => trigger.click());
-});
-
-export const Shortcuts = story(`
- <p class="caption"><code>.context-menu-shortcut</code> aligns key hints to the end of a row.</p>
- <div class="context-menu">
- <div class="context-menu-trigger" style="${triggerStyle}">Right-click for edit actions</div>
- <div class="context-menu-content">
- <button class="context-menu-item" type="button" data-value="undo">Undo <span class="context-menu-shortcut">⌘Z</span></button>
- <button class="context-menu-item" type="button" data-value="redo">Redo <span class="context-menu-shortcut">⇧⌘Z</span></button>
- <div class="context-menu-separator" role="separator"></div>
- <button class="context-menu-checkbox-item" type="button" aria-checked="true" data-value="wrap">
- <span class="context-menu-indicator">${checkIcon}</span>Wrap lines <span class="context-menu-shortcut">⌘W</span>
- </button>
- <button class="context-menu-radio-item" type="button" aria-checked="true" data-value="soft">
- <span class="context-menu-indicator">${dotIcon}</span>Soft wrap <span class="context-menu-shortcut">⌥⌘W</span>
- </button>
- </div>
- </div>
-`);
-
-const specimenStyle = "display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--u) * 50);min-height:calc(var(--u) * 18);border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted-foreground);cursor:context-menu;";
-
-const specimen = (label, content) => `
- <section class="stack">
- <h3 class="caption" style="margin:0;">${label}</h3>
- <div class="context-menu">
- <div class="context-menu-trigger" style="${specimenStyle}">Right-click here</div>
- <div class="context-menu-content">${content}</div>
- </div>
- </section>
-`;
-
-const basicContent = `
- <button class="context-menu-item" type="button">First action</button>
- <button class="context-menu-item" type="button">Second action</button>
-`;
-
-export const Gallery = story(`
- <p class="caption">Each target's menu is opened at its own coordinates on render.</p>
- <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(var(--u) * 55),1fr));gap:calc(var(--u) * 12) calc(var(--u) * 6);align-items:start;">
- ${specimen("Default", basicContent)}
- ${specimen("Checked", `
- <button class="context-menu-checkbox-item" type="button" aria-checked="true">
- <span class="context-menu-indicator">${checkIcon}</span>Enabled
- </button>
- <div class="context-menu-radio-group" role="group" aria-label="Mode">
- <button class="context-menu-radio-item" type="button" aria-checked="true">
- <span class="context-menu-indicator">${dotIcon}</span>Auto
- </button>
- <button class="context-menu-radio-item" type="button" aria-checked="false">
- <span class="context-menu-indicator">${dotIcon}</span>Manual
- </button>
- </div>
- `)}
- ${specimen("Disabled", `
- <button class="context-menu-item" type="button" disabled>Unavailable</button>
- <button class="context-menu-checkbox-item" type="button" disabled aria-checked="false">
- <span class="context-menu-indicator">${checkIcon}</span>Disabled
- </button>
- <button class="context-menu-radio-item" type="button" disabled aria-checked="false">
- <span class="context-menu-indicator">${dotIcon}</span>Disabled
- </button>
- `)}
- ${specimen("Destructive", `
- <button class="context-menu-item context-menu-item-destructive" type="button">Delete</button>
- <button class="context-menu-item context-menu-item-destructive" type="button">Revoke</button>
- `)}
- ${specimen("Shortcuts", `
- <button class="context-menu-item" type="button">Save <span class="context-menu-shortcut">⌘S</span></button>
- <button class="context-menu-item" type="button">Open <span class="context-menu-shortcut">⌘O</span></button>
- `)}
- ${specimen("Highlighted", `
- <button class="context-menu-item" type="button" data-highlighted>Highlighted item</button>
- <button class="context-menu-item" type="button">Idle item</button>
- `)}
- </div>
-`);
+    root.append(examples, api);
+    ContextMenu.init(root);
+    return root;
+  },
+};

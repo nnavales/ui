@@ -24,8 +24,8 @@ export const GROUPS = [
     id: "controls",
     label: "3 · Controles hoja",
     components: [
-      "Input", "InputGroup", "Checkbox", "Radio", "Switch", "Slider", "Textarea",
-      "Progress", "ButtonGroup", "NativeSelect", "Badge", "Avatar", "Alert",
+      "Input", "Checkbox", "Radio", "Switch", "Slider", "Textarea",
+      "Progress", "ToggleGroup", "NativeSelect", "Badge", "Avatar",
       "MetricCard", "Skeleton", "Spinner", "Attachment", "Toast", "Table", "CodeBlock",
     ],
   },
@@ -33,15 +33,15 @@ export const GROUPS = [
     id: "structure",
     label: "4 · Estructura y overlays",
     components: [
-      "Accordion", "Collapsible", "Tabs", "Pagination", "Dialog", "Sheet",
+      "Accordion", "Tabs", "Pagination", "Dialog", "Sheet",
       "Tooltip", "HoverCard", "Carousel", "Resizable", "Sidebar", "Combobox",
-      "Command", "DropdownMenu", "ContextMenu", "Menubar", "NavigationMenu",
+      "Command", "DropdownMenu", "ContextMenu", "NavigationMenu",
     ],
   },
   {
     id: "composed",
     label: "5 · Compuestos",
-    components: ["Chart", "ChartCatalog", "DatePicker", "AmbientBackground"],
+    components: ["Chart", "DatePicker", "AmbientBackground"],
   },
 ];
 

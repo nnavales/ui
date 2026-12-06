@@ -1,4 +1,4 @@
-.chart {
+:where(.chart, .chart-canvas) {
     --width: 100%;
     --height: calc(var(--u) * 115);
     inline-size: var(--width);
@@ -193,10 +193,19 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             "title"
-            "action"
             "desc"
             "legend"
             "controls";
+    }
+    .chart-card-expand,
+    .chart-card-header > .btn {
+        position: static;
+        justify-self: end;
+        grid-area: title;
+        align-self: start;
+    }
+    .chart-card-header:has(> .btn) .chart-card-title {
+        padding-inline-end: 0;
     }
 
     .chart-card-canvas {

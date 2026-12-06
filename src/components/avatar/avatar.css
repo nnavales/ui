@@ -1,15 +1,16 @@
-.avatar {
-    --width: calc(var(--u) * 8);
-    --height: calc(var(--u) * 8);
+.avatar,
+.avatar-more {
+    --size: calc(var(--u) * 8);
     position: relative;
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
-    width: var(--width);
-    height: var(--height);
+    width: var(--size);
+    height: var(--size);
     border-radius: var(--radius-full);
     background: var(--surface);
-    font-size: calc(var(--width) * 0.375);
+    box-shadow: var(--edge);
+    font-size: calc(var(--size) * 0.375);
     font-weight: var(--font-medium);
     color: var(--muted-foreground);
 }
@@ -25,9 +26,8 @@
     position: absolute;
     inset-block-end: 0;
     inset-inline-end: 0;
-    width: calc(var(--u) * 2.5);
-    height: calc(var(--u) * 2.5);
-    /* Ring uses the tone opposite the surface avatar so the dot stays legible. */
+    width: calc(var(--u) * 3);
+    height: calc(var(--u) * 3);
     border: calc(var(--u) * 0.5) solid var(--bg);
     border-radius: var(--radius-full);
     background: currentColor;
@@ -40,21 +40,4 @@
 
 .avatar-group > * + * {
     margin-inline-start: calc(-1 * var(--spacing-2));
-}
-
-.avatar-more {
-    --width: calc(var(--u) * 8);
-    --height: calc(var(--u) * 8);
-
-    width: var(--width);
-    height: var(--height);
-
-    display: inline-grid;
-    place-items: center;
-    flex-shrink: 0;
-    border-radius: var(--radius-full);
-    background: var(--surface);
-    font-size: calc(var(--width) * 0.375);
-    font-weight: var(--font-medium);
-    color: var(--muted-foreground);
 }

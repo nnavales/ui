@@ -4,6 +4,10 @@ import { Modal, type ModalChangeDetail } from "../modal/modal.js";
 
 export type CommandController = ComponentController;
 
+export type CommandActionDetail = {
+  value: string;
+};
+
 type CommandItem = HTMLElement & { dataset: DOMStringMap & { value?: string } };
 
 let uid = 0;
@@ -11,8 +15,37 @@ let uid = 0;
 function mount(command: HTMLElement): CommandController {
  const noop: CommandController = { destroy(): void {} };
 
- const input = command.querySelector<HTMLInputElement>(".command-input");
+ let input = command.querySelector<HTMLInputElement>(".command-input");
  if (!input) return noop;
+
+ let search = command.querySelector<HTMLElement>(".command-search");
+ if (!search) {
+  search = document.createElement("div");
+  search.className = "command-search";
+  input.parentNode?.insertBefore(search, input);
+  search.append(input);
+ }
+ if (!input.classList.contains("input")) input.classList.add("input");
+ if (!search.querySelector(".command-search-icon")) {
+  const icon = document.createElement("span");
+  icon.className = "command-search-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>';
+  search.insertBefore(icon, search.firstChild);
+ }
+
+ let list = command.querySelector<HTMLElement>(".command-list");
+ if (!list) {
+  list = document.createElement("div");
+  list.className = "command-list";
+  const nodes = Array.from(command.children).filter((el) =>
+    el instanceof HTMLElement &&
+    (el.classList.contains("command-item") || el.classList.contains("command-group") || el.classList.contains("command-empty"))
+  );
+  const anchor = command.querySelector(".command-footer") ?? null;
+  command.insertBefore(list, anchor);
+  nodes.forEach((n) => list!.append(n));
+ }
 
  const items = Array.from(command.querySelectorAll<CommandItem>(".command-item"));
  const groups = Array.from(command.querySelectorAll<HTMLElement>(".command-group"));
@@ -24,10 +57,9 @@ function mount(command: HTMLElement): CommandController {
  if (!item.id) item.id = `${uidPrefix}-option-${index}`;
  item.setAttribute("role", "option");
  });
- const list = command.querySelector<HTMLElement>(".command-list");
  if (list) {
- list.setAttribute("role", "listbox");
- input.setAttribute("aria-controls", list.id || (list.id = `command-list-${uid}`));
+  list.setAttribute("role", "listbox");
+  input.setAttribute("aria-controls", list.id || (list.id = `command-list-${uid}`));
  }
  input.setAttribute("role", "combobox");
  input.setAttribute("aria-expanded", "true");
@@ -62,7 +94,7 @@ function mount(command: HTMLElement): CommandController {
 
  const choose = (item: CommandItem | null): void => {
  if (!item || isDisabled(item)) return;
- emit(command, "commandaction", { value: item.dataset.value || (item.textContent ?? "").trim() });
+ emit(command, "commandaction", { value: item.dataset.value || (item.textContent ?? "").trim() } satisfies CommandActionDetail);
  const modal = command.closest<HTMLElement>(".modal");
  if (modal) Modal.close(modal);
  };

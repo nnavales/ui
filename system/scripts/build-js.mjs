@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Standalone Classic bundle for plain HTML. Built from the same ES modules as
-// system/dist/esm, with one explicit global (`window.UI`). SimpleBar is bundled;
+// system/dist/esm, with one explicit global (`window.UI`).
 // Prism and ECharts remain separate peer scripts.
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
@@ -20,9 +20,7 @@ await build({
   minify: false,
   charset: "utf8",
   legalComments: "none",
-  // SimpleBar is a classic UMD script; keeping it outside the IIFE makes it
-  // set window.SimpleBar exactly like the standalone system/dist/vendor copy.
-  banner: { js: HEADER + readFileSync(resolve(ROOT, "vendor/simplebar/simplebar.min.js"), "utf8") + "\n" },
+  banner: { js: HEADER },
   logLevel: "warning",
 });
 

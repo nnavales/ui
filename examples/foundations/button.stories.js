@@ -1,7 +1,7 @@
 import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
+import { icon as svgIcon } from "../icons.js";
 
-const icon = (name) => Icons.create(name).outerHTML;
+const icon = (name) => svgIcon(name).outerHTML;
 
 const cell = (label, markup, style = "") =>
   `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);${style}">` +
@@ -51,17 +51,17 @@ export const Overview = {
             `<div>${button({ label: variant.label, cls: variant.cls, attrs: state.attrs })}</div>`,
           )
           .join("");
-        const withIcon = `<div>${button({ cls: variant.cls, body: `${icon("search")}<span>${variant.label}</span>` })}</div>`;
-        const iconOnly = `<div>${button({ cls: [variant.cls, "btn-icon"].filter(Boolean).join(" "), attrs: 'aria-label="Search"', body: icon("search") })}</div>`;
+        const withIcon = `<div>${button({ cls: variant.cls, body: `${icon("demo")}<span>${variant.label}</span>` })}</div>`;
+        const iconOnly = `<div>${button({ cls: [variant.cls, "btn-icon"].filter(Boolean).join(" "), attrs: 'aria-label="Search"', body: icon("demo") })}</div>`;
         return `<strong style="font-size:var(--text-xs);align-self:center">${variant.label}</strong>${cells}${withIcon}${iconOnly}`;
       })
       .join("");
 
     const layouts = [
-      cell("Icon right", button({ body: `<span>Next</span>${icon("chevronRight")}` })),
+      cell("Icon right", button({ body: `<span>Next</span>${icon("demo")}` })),
       cell("Full width (block)", button({ label: "Block button", cls: "btn-block" }), "width:min(100%, calc(var(--u) * 90))"),
-      cell("Space between", button({ cls: "btn-between", attrs: 'style="width:calc(var(--u) * 56)"', body: `<span>Label</span>${icon("chevronDown")}` })),
-      cell("Align start", button({ cls: "btn-start", attrs: 'style="width:calc(var(--u) * 56)"', body: `${icon("chevronLeft")}<span>Back</span>` })),
+      cell("Space between", button({ cls: "btn-between", attrs: 'style="width:calc(var(--u) * 56)"', body: `<span>Label</span>${icon("demo")}` })),
+      cell("Align start", button({ cls: "btn-start", attrs: 'style="width:calc(var(--u) * 56)"', body: `${icon("demo")}<span>Back</span>` })),
     ].join("");
 
     const api = `

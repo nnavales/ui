@@ -1,5 +1,6 @@
 import { createComponent, type ComponentApi } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
+import { resolveLocale } from "../../internal/locale.js";
 import { Icons } from "../icon/icons.js";
 
 export type SelectChangeDetail = { value: string };
@@ -87,7 +88,7 @@ export const Select: SelectApi = createComponent<HTMLElement, SelectController>(
     if (child !== search) scroll.appendChild(child);
   });
   content.appendChild(scroll);
-  const scrollEl = (): HTMLElement => content.querySelector<HTMLElement>(".simplebar-content-wrapper") || scroll;
+  const scrollEl = (): HTMLElement => scroll;
   let pointerHighlight = false;
 
   const requestFrame = (callback: () => void): void => {
@@ -163,7 +164,8 @@ export const Select: SelectApi = createComponent<HTMLElement, SelectController>(
         empty.className = "select-empty";
         scroll.appendChild(empty);
       }
-      empty.textContent = "No results found.";
+      const lang = resolveLocale(select).language;
+      empty.textContent = lang === "es" ? "No se encontraron resultados." : "No results found.";
       empty.hidden = false;
     } else if (empty) {
       empty.hidden = true;

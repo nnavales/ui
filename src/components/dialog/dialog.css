@@ -28,7 +28,7 @@
 }
 
 .dialog-title {
-    font-size: var(--text-lg);
+    font-size: var(--text-md);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
     color: var(--foreground);
@@ -97,7 +97,12 @@
     color: var(--foreground);
 }
 
+.dialog-icon > span {
+    display: inline-flex;
+}
+
 .dialog-icon svg {
+    display: block;
     width: calc(var(--u) * 4.5);
     height: calc(var(--u) * 4.5);
 }

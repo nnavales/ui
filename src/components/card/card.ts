@@ -9,9 +9,7 @@ type ContentValue = string | TrustedContent | null | undefined;
 
 export type CardOptions = {
  className?: string;
- title?: string;
- description?: string;
- action?: ContentValue;
+ header?: ContentValue;
  content?: ContentValue;
  footer?: ContentValue;
 };
@@ -42,13 +40,7 @@ export function render(el: HTMLElement | null, options: CardOptions = {}): HTMLE
  }
 
  let html = "";
- if (options.title || options.description || options.action) {
- html += '<div class="card-header">';
- if (options.title) html += '<h3 class="card-title">' + escapeHtml(options.title) + "</h3>";
- if (options.description) html += '<p class="card-description">' + escapeHtml(options.description) + "</p>";
- if (options.action) html += '<div class="card-action">' + content(options.action) + "</div>";
- html += "</div>";
- }
+ if (options.header) html += '<div class="card-header">' + content(options.header) + "</div>";
  if (options.content) html += '<div class="card-content">' + content(options.content) + "</div>";
  if (options.footer) html += '<div class="card-footer">' + content(options.footer) + "</div>";
 

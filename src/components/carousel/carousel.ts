@@ -1,5 +1,6 @@
 import { createComponent, type ComponentController } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
+import { resolveLocale } from "../../internal/locale.js";
 import { Icons } from "../icon/icons.js";
 
 export type DragAxis = "x" | "y";
@@ -12,6 +13,8 @@ export type CarouselController = ComponentController & {
  getIndex: () => number;
  getCount: () => number;
 };
+
+export type CarouselChangeDetail = { index: number; count: number };
 
 type CarouselState = {
  index: number;
@@ -58,6 +61,7 @@ function mount(host: HTMLElement): CarouselController {
  );
  const spacing = Math.max(0, parseFloat(getComputedStyle(content).columnGap) || 0);
  const listeners: Array<() => void> = [];
+ const lang = resolveLocale(host).language;
 
  const applySizing = (): void => {
  if (perView <= 1) {
@@ -71,11 +75,11 @@ function mount(host: HTMLElement): CarouselController {
  viewport.tabIndex = 0;
  viewport.setAttribute("role", "region");
  viewport.setAttribute("aria-roledescription", "carousel");
- viewport.setAttribute("aria-label", host.getAttribute("aria-label") || "Carousel");
+ viewport.setAttribute("aria-label", host.getAttribute("aria-label") || (lang === "es" ? "Carrusel" : "Carousel"));
  items.forEach((item, index) => {
  item.setAttribute("role", "group");
  item.setAttribute("aria-roledescription", "slide");
- item.setAttribute("aria-label", `${index + 1} of ${items.length}`);
+ item.setAttribute("aria-label", lang === "es" ? `${index + 1} de ${items.length}` : `${index + 1} of ${items.length}`);
  });
 
  const live = document.createElement("span");
@@ -131,9 +135,14 @@ function mount(host: HTMLElement): CarouselController {
  dot.setAttribute("aria-current", index === state.index ? "true" : "false");
  });
  const visible = visibleSlides();
+ const last = Math.min(state.index + visible, items.length);
  live.textContent = visible > 1
- ? `Slides ${state.index + 1}–${Math.min(state.index + visible, items.length)} of ${items.length}`
- : `Slide ${state.index + 1} of ${items.length}`;
+ ? (lang === "es"
+  ? `Diapositivas ${state.index + 1}–${last} de ${items.length}`
+  : `Slides ${state.index + 1}–${last} of ${items.length}`)
+ : (lang === "es"
+  ? `Diapositiva ${state.index + 1} de ${items.length}`
+  : `Slide ${state.index + 1} of ${items.length}`);
  };
 
  const goTo = (index: number): void => {
@@ -141,7 +150,7 @@ function mount(host: HTMLElement): CarouselController {
  if (target === state.index) return;
  state.index = target;
  render();
- emit(host, "carouselchange", { index: state.index, count: items.length });
+ emit(host, "carouselchange", { index: state.index, count: items.length } satisfies CarouselChangeDetail);
  };
 
  const nextSlide = (): void => goTo(state.index + 1);
@@ -153,10 +162,11 @@ function mount(host: HTMLElement): CarouselController {
  if (count === dotCount) return;
  dotCount = count;
  const grouped = visibleSlides() > 1;
- dotsSlot.innerHTML = Array.from({ length: count }, (_, index) =>
- `<button class="carousel-dot" type="button" data-goto="${index}" ` +
- `aria-label="Go to ${grouped ? "group" : "slide"} ${index + 1}"></button>`
- ).join("");
+ dotsSlot.innerHTML = Array.from({ length: count }, (_, index) => {
+ const target = grouped ? (lang === "es" ? "grupo" : "group") : (lang === "es" ? "diapositiva" : "slide");
+ const label = lang === "es" ? `Ir al ${target} ${index + 1}` : `Go to ${target} ${index + 1}`;
+ return `<button class="carousel-dot" type="button" data-goto="${index}" aria-label="${label}"></button>`;
+ }).join("");
  dots = Array.from(dotsSlot.querySelectorAll<HTMLButtonElement>("[data-goto]"));
  };
 

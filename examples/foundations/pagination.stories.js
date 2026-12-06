@@ -1,54 +1,127 @@
-import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
-// Foundations/Pagination — CSS-only pager; active/disabled are data attributes.
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
+};
 
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
-const icon = (name) => Icons.create(name).outerHTML;
+const navBtn = (cls, label, disabled = false) => {
+  const li = document.createElement("li");
+  li.className = "pagination-item";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = cls;
+  btn.setAttribute("aria-label", label);
+  if (disabled) btn.disabled = true;
+  li.append(btn);
+  return li;
+};
 
-const cell = (label, markup) =>
- `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 80)">` +
- `<span class="caption">${label}</span>${markup}</div>`;
+const pageLink = (n, current = false, disabled = false) => {
+  const li = document.createElement("li");
+  li.className = "pagination-item";
+  const a = document.createElement("a");
+  a.className = "pagination-link";
+  a.href = "#";
+  a.textContent = String(n);
+  if (current) a.setAttribute("aria-current", "page");
+  if (disabled) a.setAttribute("aria-disabled", "true");
+  a.addEventListener("click", (e) => e.preventDefault());
+  li.append(a);
+  return li;
+};
 
-const item = (content) => `<li class="pagination-item">${content}</li>`;
-
-const pager = ({ icons = false, rows = false } = {}) => {
- const previous = `<button class="pagination-previous" type="button"${icons ? "" : " disabled"}>${icon("chevronLeft")}<span class="pagination-label">Previous</span></button>`;
- const next = `<button class="pagination-next" type="button">${icon("chevronRight")}<span class="pagination-label">Next</span></button>`;
- const links = [1, 2, 3]
- .map((page) => `<a class="pagination-link" href="#"${page === 2 ? ' aria-current="page"' : ""}>${page}</a>`)
- .map((link) => item(link))
- .join("");
- const ellipsis = item(`<span class="pagination-ellipsis" aria-hidden="true">…</span>`);
- const last = item(`<a class="pagination-link" href="#" aria-disabled="true">12</a>`);
- const list =
- `<nav class="pagination${icons ?" pagination-icons" : ""}" aria-label="Pagination">` +
- `<ul class="pagination-content">${item(previous)}${links}${ellipsis}${last}${item(next)}</ul></nav>`;
- const rowsMarkup = rows
- ? `<div class="pagination-rows"><span class="pagination-rows-per-page"><span class="input-group-text">Rows per page</span><select class="native-select" style="width:calc(var(--u) * 20)"><option>10</option><option>25</option></select></span><span class="input-group-text">1–10 of 120</span></div>`
- : "";
- return list + rowsMarkup;
+const pager = () => {
+  const nav = document.createElement("nav");
+  nav.className = "pagination";
+  nav.setAttribute("aria-label", "Pagination");
+  const ul = document.createElement("ul");
+  ul.className = "pagination-content";
+  const ellipsis = document.createElement("li");
+  ellipsis.className = "pagination-item";
+  ellipsis.innerHTML = `<span class="pagination-ellipsis" aria-hidden="true">…</span>`;
+  ul.append(
+    navBtn("pagination-previous", "Previous", true),
+    pageLink(1), pageLink(2, true), pageLink(3),
+    ellipsis,
+    pageLink(12),
+    navBtn("pagination-next", "Next"),
+  );
+  nav.append(ul);
+  return nav;
 };
 
 export default {
- title: "Foundations/Pagination",
+  title: "Foundations/Pagination",
 };
 
-export const Default = { render: () => view(pager()) };
-export const WithIcons = { render: () => view(pager({ icons: true })) };
-export const WithRows = { render: () => view(pager({ rows: true })) };
-export const DisabledItem = {
- render: () =>
- view(`<nav class="pagination" aria-label="Pagination"><ul class="pagination-content"><li class="pagination-item"><button class="pagination-previous" type="button" disabled>${icon("chevronLeft")}<span class="pagination-label">Previous</span></button></li><li class="pagination-item"><a class="pagination-link" href="#">1</a></li><li class="pagination-item"><button class="pagination-next" type="button" disabled>${icon("chevronRight")}<span class="pagination-label">Next</span></button></li></ul></nav>`),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 140)";
 
-export const Gallery = {
- render: () =>
- view(
- [
- cell("Default (items, active, ellipsis, disabled)", pager()),
- cell("Icons (labels hidden)", pager({ icons: true })),
- cell("Rows per page", pager({ rows: true })),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
- ),
+    const examples = document.createElement("div");
+    examples.style.display = "flex";
+    examples.style.flexDirection = "column";
+    examples.style.gap = "calc(var(--u) * 4)";
+
+    const rows = document.createElement("div");
+    rows.className = "pagination-rows";
+    rows.innerHTML = `<span class="pagination-rows-per-page"><span class="caption">Rows per page</span><select class="native-select" style="width:calc(var(--u) * 20)"><option>10</option><option>25</option></select></span><span class="caption">1–10 of 120</span>`;
+
+    const simple = document.createElement("nav");
+    simple.className = "pagination";
+    simple.setAttribute("aria-label", "Pagination");
+    const sul = document.createElement("ul");
+    sul.className = "pagination-content";
+    sul.append(navBtn("pagination-previous", "Previous", true), navBtn("pagination-next", "Next"));
+    simple.append(sul);
+
+    examples.append(
+      cell("Default", pager()),
+      cell("Simple", simple),
+      cell("Rows per page", rows),
+    );
+
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Paginación CSS-only. Estado activo por <code>aria-current</code>, disabled por <code>disabled</code>/<code>aria-disabled</code>.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "pagination / pagination-content / pagination-item", "Estructura.")}
+              ${apiRow("Controles", "pagination-link / pagination-previous / pagination-next / pagination-ellipsis", "Items interactivos; prev/next tienen chevron fijo.")}
+              ${apiRow("Layout", "pagination-rows / pagination-rows-per-page", "Composición opcional para filas por página.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    return root;
+  },
 };

@@ -1,11 +1,11 @@
 import { createComponent, type ComponentApi } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
-import { resolveLocale, type Locale } from "../../internal/locale.js";
+import { resolveLocale, type Language } from "../../internal/locale.js";
 import { Calendar } from "../calendar/calendar.js";
 import { Icons } from "../icon/icons.js";
 import { Popover } from "../popover/popover.js";
 
-export type { Locale };
+export type { Language };
 type DateInput = string | Date | null | undefined;
 
 type CalendarDate = {
@@ -40,7 +40,7 @@ type PickerState = {
  trigger: HTMLElement;
  content: HTMLElement;
  valueElement: Element | null;
- locale: Locale;
+ locale: Language;
  mode: "single" | "range";
  format: string;
  start: Date | null;
@@ -80,7 +80,7 @@ function stateOf(host: HTMLElement): PickerState {
 }
 
 let date: CalendarDate;
-let months: Record<Locale, string[]>;
+let months: Record<Language, string[]>;
 let uid = 0;
 
 function ensureCalendar(): boolean {
@@ -122,7 +122,7 @@ const ordinal = (value: number): string => {
  return `${value}th`;
 };
 
-function format(value: Date | null | undefined, pattern: string, locale: Locale): string {
+function format(value: Date | null | undefined, pattern: string, locale: Language): string {
  if (!value) return "";
  const names = months[locale] || months.en;
  const day = value.getDate();
@@ -201,7 +201,7 @@ function render(host: HTMLElement): void {
  const text = display(host);
 
  if (state.valueElement) state.valueElement.textContent = text;
- const baseLabel = host.getAttribute("aria-label") || "Choose a date";
+ const baseLabel = host.getAttribute("aria-label") || (state.locale === "es" ? "Elige una fecha" : "Choose a date");
  state.trigger.setAttribute("aria-label", text ? `${baseLabel}: ${text}` : baseLabel);
 
  state.calendar?.render({
@@ -281,7 +281,7 @@ export type DatePickerApi = ComponentApi<HTMLElement, DatePickerController> & {
  close(host: HTMLElement | null | undefined): void;
  getValue(host: HTMLElement): PickerValue;
  setValue(host: HTMLElement, input: ValueInput): void;
- format(value: Date | null | undefined, pattern: string, locale: Locale): string;
+ format(value: Date | null | undefined, pattern: string, locale: Language): string;
 };
 
 const component = createComponent<HTMLElement, DatePickerController>(".date-picker", (host) => {
@@ -320,7 +320,8 @@ const component = createComponent<HTMLElement, DatePickerController>(".date-pick
 
  if (!host.id) host.id = `date-picker-${++uid}`;
 
- const locale: Locale = resolveLocale(host);
+ const resolved = resolveLocale(host);
+ const locale = resolved.language;
  const mode: "single" | "range" = host.dataset.mode === "range" ? "range" : "single";
  const min = date.parseKey(host.dataset.min);
  const max = date.parseKey(host.dataset.max);
@@ -353,13 +354,16 @@ const component = createComponent<HTMLElement, DatePickerController>(".date-pick
  if (mode === "single") state.end = state.start;
  states.set(host, state);
 
+ const strings = locale === "es"
+  ? { calendar: "Calendario", chooseDate: "Elige una fecha" }
+  : { calendar: "Calendar", chooseDate: "Choose a date" };
+
  state.calendar = Calendar.mount(calendarSlot, {
  locale,
  mode,
  min,
  max,
- weekStart: Number(host.dataset.weekStart ?? 0),
- label: locale === "es" ? "Calendario" : "Calendar",
+ label: strings.calendar,
  onSelect: (value) => { if (value) select(host, value); },
  onNavigate: (view) => {
  state.view = view;

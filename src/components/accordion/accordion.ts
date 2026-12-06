@@ -67,7 +67,7 @@ function mount(accordion: HTMLElement): AccordionController {
     const content = item.querySelector<HTMLElement>(".accordion-content");
     if (!trigger) return;
 
-    const disabled = item.getAttribute("aria-disabled") === "true" || trigger.disabled;
+    const disabled = trigger.disabled;
     const open = trigger.getAttribute("aria-expanded") === "true";
     trigger.setAttribute("aria-expanded", String(open));
     if (open) item.setAttribute("data-open", "");
@@ -90,10 +90,7 @@ function mount(accordion: HTMLElement): AccordionController {
       }
     }
 
-    if (disabled) {
-      trigger.disabled = true;
-      return;
-    }
+    if (disabled) return;
 
     const onClick = (): void => {
       const nextOpen = !item.hasAttribute("data-open");

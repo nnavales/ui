@@ -1,40 +1,93 @@
-import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
-// Foundations/NativeSelect — CSS-only author markup: the wrapper and chevron
-// are authored directly, so this component has no controller.
+import { NativeSelect } from "ui-library";
 
-
-const cell = (label, markup) =>
- `<div class="stack" style="padding:calc(var(--u) * 3);border:1px solid var(--border);border-radius:var(--radius);width:calc(var(--u) * 65)">` +
- `<span class="caption">${label}</span>${markup}</div>`;
-
-const options = ["Choose a framework", "Vanilla JS", "TypeScript", "Web Components"]
- .map((label, index) => `<option${index === 0 ? " selected disabled" : ""}>${label}</option>`)
- .join("");
-
-const select = ({ cls = "", attrs = "" }) =>
- `<div class="native-select-wrapper"><select class="native-select${cls ?" " + cls : ""}" ${attrs}>${options}</select>` +
- `${Icons.create("chevronDown", "native-select-icon").outerHTML}</div>`;
-
-export default {
- title: "Foundations/NativeSelect",
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
 };
 
-export const Default = { render: () => view(select({}), "width:calc(var(--u) * 80)") };
-export const Gallery = {
- render: () => {
- const variants = [
- { label: "Default",  },
- { label: "Large",  },
- { label: "Secondary", cls: "native-select-secondary" },
- { label: "Invalid", attrs: 'aria-invalid="true"' },
- { label: "Disabled", attrs: "disabled" },
- ];
- return view(
- `<div class="cluster" style="gap:var(--spacing-4)">${variants
- .map((variant) => cell(variant.label, select(variant)))
- .join("")}${cell("Secondary + invalid", select({ cls: "native-select-secondary", attrs: 'aria-invalid="true"' }))}</div>`,
- "padding:calc(var(--u) * 4)",
- );
- },
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
+
+const nativeSelect = ({ disabled = false, invalid = false } = {}) => {
+  const select = document.createElement("select");
+  select.className = "native-select";
+  if (disabled) select.disabled = true;
+  if (invalid) select.setAttribute("aria-invalid", "true");
+
+  ["Choose a framework", "Vanilla JS", "TypeScript", "Web Components"].forEach((label, index) => {
+    const opt = document.createElement("option");
+    opt.textContent = label;
+    if (index === 0) {
+      opt.selected = true;
+      opt.disabled = true;
+    }
+    select.append(opt);
+  });
+
+  return select;
+};
+
+export default {
+  title: "Foundations/NativeSelect",
+};
+
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
+
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 60), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
+
+    examples.append(
+      cell("Default", nativeSelect({})),
+      cell("Invalid", nativeSelect({ invalid: true })),
+      cell("Disabled", nativeSelect({ disabled: true })),
+    );
+
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Native select estilado. <code>NativeSelect.init()</code> auto-envuelve el select para el chevron por defecto.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", ".native-select", "Select nativo; init auto-envuelve si falta wrapper.")}
+              ${apiRow("JS", "NativeSelect.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Estado", 'aria-invalid="true"', "Inválido; usa <code>--edge-destructive</code>.")}
+              ${apiRow("Estado", "disabled", "Deshabilitado.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    NativeSelect.init(root);
+    return root;
+  },
 };

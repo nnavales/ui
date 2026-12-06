@@ -5,6 +5,7 @@
  import { type ComponentApi, createComponent } from "../../internal/component.js";
  import { findAll } from "../../internal/dom.js";
  import { resolveToken } from "../../internal/environments.js";
+ import { resolveLocale } from "../../internal/locale.js";
 
  type UniformValue = number | number[];
  type Uniforms = Record<string, UniformValue>;
@@ -355,14 +356,15 @@ const component = createComponent<AmbientHost, AmbientComponent>(SELECTOR, (elem
 
  if (!element.classList.contains('hero')) element.classList.add('hero');
  element.classList.add('ambient-background');
- element.setAttribute('aria-label', 'Ambient background');
+ const lang = resolveLocale(element).language;
+ element.setAttribute('aria-label', lang === 'es' ? 'Fondo ambiental' : 'Ambient background');
 
  let layers = element.querySelectorAll(':scope > .layer');
  if (!layers.length) {
  element.innerHTML =
  '<div class="layer layer-shader"><canvas aria-hidden="true"></canvas></div>' +
  '<div class="layer layer-grid"><canvas aria-hidden="true"></canvas></div>' +
- (element.innerHTML || '<div class="content"><h1>Tu contenido aquí</h1></div>');
+ (element.innerHTML || '<div class="ambient-background-content"><h1>Tu contenido aquí</h1></div>');
  layers = element.querySelectorAll(':scope > .layer');
  }
 
@@ -419,7 +421,7 @@ function render(element: AmbientHost | null): AmbientHost | null {
  element.innerHTML =
  '<div class="layer layer-shader"><canvas aria-hidden="true"></canvas></div>' +
  '<div class="layer layer-grid"><canvas aria-hidden="true"></canvas></div>' +
- (element.innerHTML || '<div class="content"><h1>Tu contenido aquí</h1></div>');
+ (element.innerHTML || '<div class="ambient-background-content"><h1>Tu contenido aquí</h1></div>');
  }
  return element;
 }
@@ -457,7 +459,7 @@ function setFullscreen(element: HTMLElement | null, active?: boolean): boolean {
  control.type = 'button';
  control.className = 'btn btn-icon hero-exit';
  control.textContent = '✕';
- control.setAttribute('aria-label', 'Exit fullscreen');
+ control.setAttribute('aria-label', resolveLocale(element).language === 'es' ? 'Salir de pantalla completa' : 'Exit fullscreen');
  control.addEventListener('click', () => setFullscreen(element, false));
  element.appendChild(control);
  } else if (!next && control) {

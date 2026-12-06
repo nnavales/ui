@@ -1,13 +1,11 @@
 .table {
-    display: block;
     width: 100%;
-    overflow-x: auto;
     border-collapse: collapse;
     font-size: var(--text-sm);
     color: var(--foreground);
 }
 
-.table-caption {
+.table caption {
     padding-block-end: var(--spacing-3);
     color: var(--muted-foreground);
     text-align: start;

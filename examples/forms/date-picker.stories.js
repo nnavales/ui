@@ -1,5 +1,5 @@
 import { DatePicker } from "ui-library";
-import { Icons } from "../../src/components/icon/icons.js";
+import { icon as svgIcon, hydrateIcons } from "../icons.js";
 const datePicker = ({ mode = "single", presets = false, secondary = false, locale = "en" } = {}) => {
  const root = document.createElement("div");
  root.className = "field";
@@ -38,7 +38,7 @@ const openOnPlay = ({ canvasElement }) => {
 
 const renderDatePicker = (options) => () => {
  const root = datePicker(options);
- Icons.hydrate(root);
+ hydrateIcons(root);
  DatePicker.init(root);
  return root;
 };
@@ -91,7 +91,7 @@ export const Gallery = {
  root.querySelectorAll(".specimen").forEach((host, index) => {
  host.append(datePicker(variants[index][1]));
  });
- Icons.hydrate(root);
+ hydrateIcons(root);
  DatePicker.init(root);
  return root;
  },

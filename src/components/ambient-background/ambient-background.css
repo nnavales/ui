@@ -34,14 +34,14 @@
 .layer-shader { z-index: var(--z-base); overflow: hidden; }
 .layer-grid { z-index: var(--z-sticky); }
 
-.content {
+.ambient-background-content {
   position: relative;
   z-index: var(--z-floating);
   text-align: center;
   color: var(--foreground);
 }
 
-.content h1 {
+.ambient-background-content h1 {
   margin: 0;
   font-size: var(--text-xl);
   font-weight: var(--font-semibold);

@@ -1,4 +1,5 @@
 import { createComponent, type ComponentApi, type ComponentController } from "../../internal/component.js";
+import { resolveLocale } from "../../internal/locale.js";
 import { Icons } from "../icon/icons.js";
 import { getPeer } from "../../internal/environments.js";
 
@@ -24,6 +25,10 @@ function mount(block: HTMLElement): CodeBlockController {
  const prism = getPeer<PrismLike>("Prism");
  const listeners: Array<() => void> = [];
  let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
+ const lang = resolveLocale(block).language;
+ const strings = lang === "es"
+  ? { showMore: "Mostrar más", showLess: "Mostrar menos", copyCode: "Copiar código", copied: "Copiado" }
+  : { showMore: "Show more", showLess: "Show less", copyCode: "Copy code", copied: "Copied" };
 
  const code = block.querySelector("code[class*='language-']");
  if (code && prism) prism.highlightElement(code);
@@ -63,18 +68,18 @@ function mount(block: HTMLElement): CodeBlockController {
  const button = document.createElement("button");
  button.className = "code-block-show-more";
  button.type = "button";
- button.textContent = "Show more";
+ button.textContent = strings.showMore;
  button.setAttribute("aria-controls", content.id);
  button.setAttribute("aria-expanded", "false");
  const onClick = (): void => {
  const expanded = button.getAttribute("aria-expanded") === "true";
  if (expanded) {
  content.style.maxHeight = `${collapsedHeight}px`;
- button.textContent = "Show more";
+ button.textContent = strings.showMore;
  button.setAttribute("aria-expanded", "false");
  } else {
  content.style.maxHeight = "";
- button.textContent = "Show less";
+ button.textContent = strings.showLess;
  button.setAttribute("aria-expanded", "true");
  }
  };
@@ -88,7 +93,7 @@ function mount(block: HTMLElement): CodeBlockController {
  copy.classList.add("btn-icon");
  const icon = copyIcon();
  if (icon) copy.replaceChildren(icon);
- const defaultLabel = copy.getAttribute("aria-label") || "Copy code";
+ const defaultLabel = copy.getAttribute("aria-label") || strings.copyCode;
  copy.setAttribute("aria-label", defaultLabel);
  const feedback = (message: string): void => {
  clearTimeout(feedbackTimer);
@@ -102,7 +107,7 @@ function mount(block: HTMLElement): CodeBlockController {
  if (!code) return;
  try {
  await navigator.clipboard.writeText(code.textContent ?? "");
- feedback("Copied");
+ feedback(strings.copied);
  } catch (error) {
  // Clipboard access can be denied by the browser; report
  // the failure in the accessible label and the console.

@@ -1,89 +1,92 @@
-import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
-// Foundations/Badge — CSS-only.
+import { icon as svgIcon } from "../icons.js";
 
+const icon = (name) => svgIcon(name).outerHTML;
 
-const icon = (name) => Icons.create(name).outerHTML;
+const cell = (title, node) => {
+  const wrap = document.createElement("div");
+  wrap.className = "stack";
+  wrap.style.gap = "var(--spacing-2)";
+  wrap.style.alignItems = "flex-start";
+  const label = document.createElement("span");
+  label.className = "caption";
+  label.textContent = title;
+  wrap.append(label, node);
+  return wrap;
+};
 
-const cell = (label, markup) =>
- `<div class="stack" style="padding:calc(var(--u) * 2.5);border:1px solid var(--border);border-radius:var(--radius);align-items:flex-start">` +
- `<span class="caption">${label}</span>${markup}</div>`;
+const apiRow = (type, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
-const badge = ({ label, cls = "", style = "", body }) =>
- `<span class="badge${cls ?" " + cls : ""}"${style ? ` style="${style}"` : ""}>${body ?? label}</span>`;
+const badge = ({ label = "Badge", cls = "", style = "", html = "" } = {}) => {
+  const el = document.createElement("span");
+  el.className = `badge${cls ? " " + cls : ""}`;
+  if (style) el.setAttribute("style", style);
+  if (html) el.innerHTML = html;
+  else el.textContent = label;
+  return el;
+};
 
 export default {
- title: "Foundations/Badge",
+  title: "Foundations/Badge",
 };
 
-export const Default = { render: () => view(badge({ label: "Badge" })) };
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
+    root.style.maxWidth = "calc(var(--u) * 120)";
 
-export const Variants = {
- render: () =>
- view(
- [
- badge({ label: "Default" }),
- badge({ label: "Large",  }),
- badge({ label: "Destructive", cls: "badge-destructive" }),
- badge({ label: "Secondary", cls: "badge-secondary" }),
- badge({ label: "Custom", style: "color:var(--success)" }),
- badge({ label: "Rounded", cls: "badge-rounded" }),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center",
- ),
-};
+    const examples = document.createElement("div");
+    examples.style.display = "grid";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 40), 1fr))";
+    examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.alignItems = "start";
 
-export const WithIcon = {
- render: () =>
- view(
- [
- badge({ label: "Verified", body: `${icon("checkCircle")}<span>Verified</span>` }),
- badge({ cls: "badge-icon badge-rounded", body: icon("check") }),
- badge({ cls: "badge-icon badge-icon-end", body: icon("chevronRight") }),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 2);align-items:center",
- ),
-};
+    const link = document.createElement("a");
+    link.className = "badge";
+    link.href = "#";
+    link.textContent = "Hoverable badge";
 
-export const AnchorHover = {
- render: () =>
- view(
- `<a class="badge" href="#">Hoverable badge</a>` +
- `<span class="caption">a.badge (non-destructive, non-custom) gets a hover background.</span>`,
- "display:flex;flex-direction:column;gap:calc(var(--u) * 2);align-items:flex-start",
- ),
-};
+    examples.append(
+      cell("Default", badge({ label: "Badge" })),
+      cell("Custom", badge({ label: "Custom", cls: "badge-custom", style: "color:var(--success)" })),
+      cell("With icon", badge({ html: `${icon("demo")}<span>Verified</span>` })),
+      cell("Icon end", badge({ html: `<span>Next</span>${icon("demo")}` })),
+      cell("Icon only", badge({ html: icon("demo") })),
+      cell("Anchor hover", link),
+    );
 
-export const Gallery = {
- render: () => {
- const variants = [
- { label: "Default",  },
- { label: "Large",  },
- { label: "Destructive", cls: "badge-destructive" },
- { label: "Secondary", cls: "badge-secondary" },
- { label: "Custom", style: "color:var(--warning)" },
- { label: "Rounded", cls: "badge-rounded" },
- ];
- const specimens = [
- { label: "Text", body: undefined },
- { label: "With icon", body: `${icon("infoCircle")}<span>With icon</span>` },
- { label: "Icon only", body: icon("check") },
- ];
- const matrix = variants
- .map((variant) => {
- const cells = specimens
- .map((specimen) => {
- const merged = { ...variant, ...specimen };
- const cls = specimen.label === "Icon only" ? `${merged.cls} badge-icon`.trim() : merged.cls;
- return cell(specimen.label, badge({ ...merged, cls }));
- })
- .join("");
- return `<div class="cluster"><strong style="width:calc(var(--u) * 22.5);font-size:var(--text-xs)">${variant.label}</strong>${cells}</div>`;
- })
- .join("");
- return view(
- `<div class="stack" style="gap:var(--spacing-3)">${matrix}${cell("Icon at end", badge({ cls: "badge-icon badge-icon-end", body: icon("chevronRight") }))}${cell("Anchor hover", `<a class="badge" href="#">Badge link</a>`)}</div>`,
- "padding:calc(var(--u) * 4)",
- );
- },
+    const api = document.createElement("div");
+    api.innerHTML = `
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Badge es CSS-only. Usa <code>var(--edge)</code> como borde.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "badge", "Etiqueta base.")}
+              ${apiRow("Variante", "badge-custom", "Usa <code>currentColor</code> para color custom.")}
+              ${apiRow("Layout", "svg + contenido", "Icono al inicio/final según orden en markup.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    root.append(examples, api);
+    return root;
+  },
 };

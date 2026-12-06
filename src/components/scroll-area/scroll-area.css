@@ -1,106 +1,43 @@
-/* Scrollbar skin shared by every scrollable container in the library.
-   SimpleBar draws the bars; these tokens style it and the native scrollbar. */
-:root {
-}
+/* Native scrollbar skin shared by scrollable containers. */
 
-/* SimpleBar draws every library scrollbar; use the same token as the native
-   one instead of its default black thumb. */
-.simplebar-scrollbar:before {
-    background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
-}
-
-/* Firefox: use the standard properties. An opaque track keeps the thumb visible
-   where overlay scrollbars would otherwise hide it completely. */
-@supports (-moz-orient: vertical) {
+/* Firefox */
+@supports (-moz-appearance: none) {
     * {
         scrollbar-width: thin;
-        scrollbar-color: var(--muted-foreground) var(--surface);
+        scrollbar-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent) transparent;
     }
 }
 
-::-webkit-scrollbar {
-    inline-size: calc(var(--u) * 2.25);
-    block-size: calc(var(--u) * 2.25);
-}
+/* Chromium / WebKit */
+@supports not (-moz-appearance: none) {
+    * {
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
 
-::-webkit-scrollbar-track {
-    background: transparent;
-}
+    ::-webkit-scrollbar {
+        inline-size: calc(var(--u) * 2.25);
+        block-size: calc(var(--u) * 2.25);
+    }
 
-::-webkit-scrollbar-button,
-::-webkit-scrollbar-corner {
-    display: none;
-}
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
 
-::-webkit-scrollbar-thumb {
-    /* Transparent border insets the calc(var(--u) * 0.75) thumb from the rounded container edge. */
-    border: calc(var(--u) * 0.75) solid transparent;
-    border-radius: var(--radius-full);
-    background-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
-    background-clip: padding-box;
+    ::-webkit-scrollbar-button,
+    ::-webkit-scrollbar-corner {
+        display: none;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border: calc(var(--u) * 0.75) solid transparent;
+        border-radius: var(--radius-full);
+        background-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+        background-clip: padding-box;
+    }
 }
 
 .scroll-area {
-    --width: none;
-    --height: none;
     position: relative;
-    display: flex;
-    max-block-size: var(--height);
-    max-inline-size: var(--width);
-    overflow: hidden;
-}
-
-/* Unlayered so it beats component-level overflow rules: SimpleBar needs the
-   host clipped and the wrapper to own the scroll (otherwise two bars show). */
-[data-simplebar] {
-    overflow: hidden;
-}
-
-/* SimpleBar uses the same tokens as the native/JS scrollbar. */
-.simplebar-track.simplebar-vertical {
-    inline-size: calc(var(--u) * 2.25);
-}
-
-.simplebar-track.simplebar-horizontal {
-    block-size: calc(var(--u) * 2.25);
-}
-
-.simplebar-scrollbar::before,
-.simplebar-scrollbar.simplebar-visible::before {
-    background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
-    border-radius: var(--radius-full);
-    opacity: 1;
-}
-
-/* Preserve the original flex layout inside SimpleBar's generated wrappers. */
-[data-simplebar].sheet .simplebar-content-wrapper,
-[data-simplebar].sheet .simplebar-content,
-[data-simplebar].hover-card-content .simplebar-content-wrapper,
-[data-simplebar].hover-card-content .simplebar-content {
-    display: flex;
-    flex-direction: column;
-    block-size: 100%;
-}
-
-[data-simplebar].sheet .simplebar-wrapper {
-    display: flex;
-    flex: 1 1 auto;
-    min-block-size: 0;
-}
-
-[data-simplebar].sheet .simplebar-content {
-    gap: var(--spacing-4);
-}
-
-[data-simplebar].hover-card-content .simplebar-content {
-    gap: var(--spacing-3);
-}
-
-[data-simplebar].attachment-group .simplebar-content {
-    display: flex;
-    gap: var(--spacing-2);
-}
-
-[data-simplebar].attachment-group .simplebar-content-wrapper {
-    scroll-snap-type: x mandatory;
+    overflow: auto;
 }

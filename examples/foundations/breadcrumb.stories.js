@@ -1,7 +1,7 @@
 import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
+import { icon as svgIcon } from "../icons.js";
 
-const icon = (name) => Icons.create(name).outerHTML;
+const icon = (name) => svgIcon(name).outerHTML;
 
 const crumb = (label, { current = false, glyph = "", href = "#" } = {}) => {
   const body = glyph ? `${icon(glyph)}<span>${label}</span>` : label;

@@ -135,9 +135,3 @@
 .date-picker-secondary .date-picker-trigger[aria-expanded="true"] {
     background: var(--bg);
 }
-
-/* Reverse the caption selectors against the secondary (bg) panel. */
-.date-picker-secondary .calendar-basic .select-trigger,
-.date-picker-secondary .calendar-basic-secondary .select-trigger {
-    background: var(--surface);
-}

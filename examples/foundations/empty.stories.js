@@ -1,7 +1,7 @@
 import { view } from "../view.js";
-import { Icons } from "../../src/components/icon/icons.js";
+import { icon as svgIcon } from "../icons.js";
 
-const icon = (name) => Icons.create(name).outerHTML;
+const icon = (name) => svgIcon(name).outerHTML;
 
 const empty = ({ glyph = "search", title = "No results", description = "Try adjusting your search or filters to find what you need.", action = false } = {}) =>
   `<div class="empty">` +

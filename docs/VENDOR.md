@@ -48,9 +48,7 @@ A curated set of PrismJS 1.29.0 components is kept; load order is in `vendor/pri
 | `vendor/prism/prism-uri.min.js` |
 | `vendor/prism/prism-xml-doc.min.js` |
 | `vendor/prism/prism-yaml.min.js` |
-| `vendor/simplebar/simplebar.css` |
-| `vendor/simplebar/simplebar.min.js` |
 
-Total: 41 files.
+Total: 39 files.
 
 Licenses and notices live in `docs/licenses/` and `docs/THIRD_PARTY_NOTICES.md`.

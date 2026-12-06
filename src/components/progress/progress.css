@@ -32,6 +32,7 @@
     border: 0;
     border-radius: var(--radius-full);
     background: var(--surface);
+    box-shadow: var(--edge);
     overflow: hidden;
 }
 
@@ -48,11 +49,4 @@
 .progress::-moz-progress-bar {
     background: var(--foreground);
     border-radius: var(--radius-full);
-}
-.progress-secondary {
-    background: var(--bg);
-}
-
-.progress-secondary::-webkit-progress-bar {
-    background: var(--bg);
 }

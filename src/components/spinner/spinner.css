@@ -17,11 +17,6 @@
     }
 }
 
-.spinner-destructive {
-    border-color: color-mix(in srgb, var(--destructive) 20%, var(--surface));
-    border-top-color: var(--destructive);
-}
-
 .spinner-custom {
     border-color: color-mix(in srgb, currentColor 20%, var(--surface));
     border-top-color: currentColor;

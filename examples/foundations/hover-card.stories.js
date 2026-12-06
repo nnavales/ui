@@ -1,42 +1,66 @@
-import { view } from "../view.js";
-// Foundations/HoverCard — CSS-only. Open state is authored with data-open;
-// content is position:fixed by default, pinned here with an inline style for
-// static previews.
-
+import { Popover } from "ui-library";
 
 const cell = (label, markup) =>
- `<div class="stack" style="padding:calc(var(--u) * 8);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 65)">` +
- `<span class="caption">${label}</span>${markup}</div>`;
+  `<div class="stack" style="gap:var(--spacing-2);padding:calc(var(--u) * 8);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 65)">` +
+  `<span class="caption">${label}</span>${markup}</div>`;
 
-const hoverCard = ({ open = false, rich = false } = {}) =>
- `<span class="hover-card"${open ? " data-open" : ""}><button class="btn">Hover card</button>` +
- `<span class="hover-card-content" style="position:absolute;inset-block-start:calc(100% + calc(var(--u) * 1.5));inset-inline-start:0">` +
- (rich
- ? `<span class="item"><span class="avatar">JD</span><span class="item-content"><span class="item-title">Jamie Doe</span><span class="field-description">Product designer · joined 2024</span></span></span>` +
- `<span class="field-description">Worked on the design system and component library.</span>` +
- `<span class="cluster"><button class="btn btn-action">Follow</button><button class="btn btn-ghost">Message</button></span>`
- : `<strong>Card title</strong><span class="field-description">A short description shown on hover.</span>`) +
- `</span></span>`;
+const hoverCard = ({ rich = false } = {}) =>
+  `<span class="hover-card"><button class="btn">${rich ? "Rich card" : "Hover card"}</button>` +
+  `<span class="hover-card-content">` +
+  (rich
+    ? `<span class="stack" style="gap:var(--spacing-1)"><strong>Jamie Doe</strong><span class="caption">Product designer · joined 2024</span></span>` +
+      `<span class="caption">Worked on the design system and component library.</span>`
+    : `<strong>Card title</strong><span class="caption">A short description shown on hover.</span>`) +
+  `</span></span>`;
+
+const apiRow = (name, value, description) =>
+  `<tr>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${name}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border)"><code>${value}</code></td>
+    <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
+  </tr>`;
 
 export default {
- title: "Foundations/HoverCard",
+  title: "Foundations/HoverCard",
 };
 
-export const Default = { render: () => view(hoverCard(), "padding:calc(var(--u) * 12)") };
-export const Open = { render: () => view(hoverCard({ open: true }), "padding:calc(var(--u) * 12)") };
-export const RichContent = { render: () => view(hoverCard({ open: true, rich: true }), "padding:calc(var(--u) * 12)") };
-export const InsideCard = {
- render: () => view(`<div class="card" style="padding:calc(var(--u) * 12);width:calc(var(--u) * 90)">${hoverCard({ open: true })}</div>`),
-};
+export const Overview = {
+  render: () => {
+    const root = document.createElement("div");
+    root.style.display = "flex";
+    root.style.flexDirection = "column";
+    root.style.gap = "calc(var(--u) * 4)";
+    root.style.padding = "calc(var(--u) * 4)";
 
-export const Gallery = {
- render: () =>
- view(
- [
- cell("Closed", hoverCard()),
- cell("Open (data-open)", hoverCard({ open: true })),
- cell("Rich content", hoverCard({ open: true, rich: true })),
- ].join(""),
- "display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4);padding:calc(var(--u) * 4)",
- ),
+    root.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:calc(var(--u) * 4)">
+        ${cell("Default", hoverCard())}
+        ${cell("Rich content", hoverCard({ rich: true }))}
+      </div>
+      <div class="stack" style="gap:var(--spacing-3)">
+        <p class="detail">API</p>
+        <p class="caption">Hover card es hover/focus-driven. El JS compartido es <code>Popover</code>; <code>data-open</code> y <code>data-placement</code> son runtime-owned.</p>
+        <div style="overflow:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Tipo</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Valor</th>
+                <th style="text-align:left;padding:var(--spacing-2);border-block-end:1px solid var(--border)">Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${apiRow("Base", "hover-card", "Contenedor raíz.")}
+              ${apiRow("Contenido", "hover-card-content", "Panel flotante mostrado en hover/focus.")}
+              ${apiRow("Estado", "data-open / data-placement", "Runtime-owned.")}
+              ${apiRow("A11y", "aria-describedby", "JS lo cablea entre trigger y contenido.")}
+              ${apiRow("JS API", "Popover.init/of/destroy", "Ciclo de vida compartido con popover/tooltip.")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+
+    Popover.init(root);
+    return root;
+  },
 };

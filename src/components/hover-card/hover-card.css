@@ -21,14 +21,14 @@
     color: var(--foreground);
     background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge), var(--shadow);
     pointer-events: auto;
 }
 
 /* A card raised from a surface parent takes the opposite tone. */
 :is(.card, .dialog, .sheet, .popover-content, .dropdown-menu-content,
     .context-menu-content, .select-content, .combobox-content, .command,
-    .menubar, .navigation-menu-content, .chart-card, .metric-card,
+    .navigation-menu-content, .chart-card, .metric-card,
     .tabs-list, .alert, .empty, .resizable-group)
 .hover-card-content {
     background: var(--bg);
