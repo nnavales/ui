@@ -1,0 +1,343 @@
+import { describe, it, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { launchBrowser, loadCatalog, storyBodyOverflow } from "./helpers/catalog.mjs";
+
+const DESKTOP = { width: 1280, height: 800 };
+const MOBILE = { width: 390, height: 844 };
+
+function assertNoErrors(errors, label) {
+  assert.deepEqual(errors, [], `${label}: expected no pageerrors/console.errors, got ${JSON.stringify(errors)}`);
+}
+
+function assertStoryOverflow(overflows, label) {
+  assert.ok(
+    Array.isArray(overflows) && overflows.length >= 1,
+    `${label}: expected at least one .story-body, got ${JSON.stringify(overflows)}`,
+  );
+  for (const overflow of overflows) {
+    assert.ok(overflow <= 1, `${label}: .story-body overflow ${overflow}px > 1px (${JSON.stringify(overflows)})`);
+  }
+}
+
+async function assertBoxPositive(locator, label) {
+  const box = await locator.boundingBox();
+  assert.ok(box, `${label}: expected a bounding box`);
+  assert.ok(box.width > 0, `${label}: expected width > 0, got ${box.width}`);
+  assert.ok(box.height > 0, `${label}: expected height > 0, got ${box.height}`);
+  return box;
+}
+
+describe("composed catalog entries", { concurrency: false }, () => {
+  let browser;
+
+  before(async () => {
+    browser = await launchBrowser();
+  });
+
+  after(async () => {
+    await browser?.close();
+  });
+
+  describe("Introduction", () => {
+    it("renders heading and text at 390px with no overflow or errors", async () => {
+      const loaded = await loadCatalog(browser, { only: "introduction", viewport: MOBILE });
+      try {
+        const { page, errors } = loaded;
+        const heading = page.locator(".story-body h1").first();
+        assert.equal((await heading.innerText()).trim(), "UI Library");
+
+        const bodyText = await page.locator(".story-body").first().innerText();
+        assert.match(bodyText, /All examples come from/);
+        assert.match(bodyText, /examples\//);
+
+        assertStoryOverflow(await storyBodyOverflow(page), "introduction@390");
+        assertNoErrors(errors, "introduction");
+      } finally {
+        await loaded.close();
+      }
+    });
+  });
+
+  describe("AmbientBackground", () => {
+    it("creates a sized canvas in the hero and rebuilds it on theme toggle", async () => {
+      const loaded = await loadCatalog(browser, { only: "ambientbackground", viewport: DESKTOP });
+      try {
+        const { page, errors } = loaded;
+        const hero = page.locator(".story-body .ambient.hero").first();
+        assert.equal(await hero.count(), 1, "expected the story ambient hero host");
+
+        const canvases = hero.locator("canvas");
+        assert.ok((await canvases.count()) >= 1, "expected at least one canvas inside the hero");
+        await assertBoxPositive(canvases.first(), "ambient canvas before theme toggle");
+
+        const themeBefore = await page.evaluate(() => document.documentElement.dataset.theme);
+        const themeAfter = themeBefore === "dark" ? "light" : "dark";
+        await page.locator("#theme").click();
+        await page.waitForFunction(
+          (expected) => document.documentElement.dataset.theme === expected,
+          themeAfter,
+          { timeout: 5000 },
+        );
+        await page.waitForTimeout(500);
+
+        assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), themeAfter);
+        assert.ok((await canvases.count()) >= 1, "expected canvas to still be present after theme toggle");
+        await assertBoxPositive(canvases.first(), "ambient canvas after theme toggle");
+        assertNoErrors(errors, "ambientbackground theme toggle");
+      } finally {
+        await loaded.close();
+      }
+    });
+
+    it("has no story-body overflow at 390px", async () => {
+      const loaded = await loadCatalog(browser, { only: "ambientbackground", viewport: MOBILE });
+      try {
+        const { page, errors } = loaded;
+        assert.ok(
+          (await page.locator(".story-body .ambient.hero canvas").count()) >= 1,
+          "expected a canvas inside the hero at mobile width",
+        );
+        assertStoryOverflow(await storyBodyOverflow(page), "ambientbackground@390");
+        assertNoErrors(errors, "ambientbackground@390");
+      } finally {
+        await loaded.close();
+      }
+    });
+  });
+
+  describe("Chart", () => {
+    const chartSvg = ".story-body .chart-card-canvas svg";
+
+    it("renders chart cards with svg and tracks container resize to 320px", { timeout: 60000 }, async () => {
+      const loaded = await loadCatalog(browser, { only: "chart", viewport: DESKTOP });
+      try {
+        const { page, errors } = loaded;
+        await page.waitForSelector(chartSvg, { state: "attached", timeout: 20000 });
+
+        const cards = page.locator(".story-body .chart-card");
+        assert.ok((await cards.count()) >= 1, "expected at least one .chart-card");
+
+        const firstCard = cards.first();
+        const svg = firstCard.locator(".chart-card-canvas svg").first();
+        await svg.waitFor({ state: "attached", timeout: 20000 });
+        const before = await assertBoxPositive(svg, "chart svg before resize");
+
+        try {
+          await firstCard.evaluate((el) => {
+            el.style.width = "320px";
+            el.style.maxWidth = "100%";
+          });
+          await page.waitForTimeout(400);
+          await page.waitForFunction(
+            (beforeWidth) => {
+              const el = document.querySelector(".story-body .chart-card .chart-card-canvas svg");
+              return !!el && el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().width < beforeWidth;
+            },
+            before.width,
+            { timeout: 5000 },
+          );
+          const after = await assertBoxPositive(svg, "chart svg after resize to 320px");
+          assert.ok(
+            after.width < before.width,
+            `expected svg width to shrink after resize: before=${before.width} after=${after.width}`,
+          );
+        } finally {
+          await firstCard.evaluate((el) => {
+            el.style.width = "";
+            el.style.maxWidth = "";
+          }).catch(() => {});
+          await page.waitForTimeout(400);
+        }
+
+        assertNoErrors(errors, "chart render/resize");
+      } finally {
+        await loaded.close();
+      }
+    });
+
+    it("has a named legend toggle and expand button that opens the modal", { timeout: 60000 }, async () => {
+      const loaded = await loadCatalog(browser, { only: "chart", viewport: DESKTOP });
+      try {
+        const { page, errors } = loaded;
+        await page.waitForSelector(chartSvg, { state: "attached", timeout: 20000 });
+
+        const firstCard = page.locator(".story-body .chart-card").first();
+        const title = (await firstCard.locator(".chart-card-title").innerText()).trim();
+
+        const legendItems = firstCard.locator(".chart-card-legend-item");
+        assert.ok((await legendItems.count()) >= 1, "expected at least one legend item in the first chart card");
+        const firstLegend = legendItems.first();
+        assert.ok(((await firstLegend.innerText()) || "").trim().length > 0, "expected legend item text");
+        assert.equal(await firstLegend.getAttribute("aria-pressed"), "true");
+        await firstLegend.click();
+        await page.waitForTimeout(200);
+        assert.equal(
+          await firstLegend.getAttribute("aria-pressed"),
+          "false",
+          "expected legend toggle to flip aria-pressed to false",
+        );
+        await firstLegend.click();
+        await page.waitForTimeout(200);
+        assert.equal(await firstLegend.getAttribute("aria-pressed"), "true");
+
+        const expand = firstCard.getByRole("button", { name: /expand/i });
+        assert.equal(await expand.count(), 1, "expected one expand button with accessible name /expand/i");
+        assert.match(await expand.getAttribute("aria-label"), /expand/i);
+
+        await expand.click();
+        const modal = page.locator("#chart-card-modal");
+        await modal.waitFor({ state: "visible", timeout: 5000 });
+        assert.equal(await modal.getAttribute("hidden"), null, "expected modal hidden attribute to be removed");
+        const panel = page.locator("#chart-card-modal .chart-card-modal-panel[role='dialog']");
+        assert.equal(await panel.count(), 1, "expected a dialog panel inside the chart modal");
+        assert.equal(((await page.locator("#chart-card-modal .chart-card-title").innerText()) || "").trim(), title);
+        await assertBoxPositive(
+          page.locator("#chart-card-modal .chart-card-canvas svg").first(),
+          "chart svg inside expanded modal",
+        );
+
+        await page.keyboard.press("Escape");
+        await modal.waitFor({ state: "hidden", timeout: 5000 });
+
+        assertNoErrors(errors, "chart legend/expand");
+      } finally {
+        await loaded.close();
+      }
+    });
+
+    it("has no story-body overflow at 390px", { timeout: 60000 }, async () => {
+      const loaded = await loadCatalog(browser, { only: "chart", viewport: MOBILE });
+      try {
+        const { page, errors } = loaded;
+        await page.waitForSelector(chartSvg, { state: "attached", timeout: 20000 });
+        await assertBoxPositive(
+          page.locator(".story-body .chart-card .chart-card-canvas svg").first(),
+          "chart svg at 390px",
+        );
+        assertStoryOverflow(await storyBodyOverflow(page), "chart@390");
+        assertNoErrors(errors, "chart@390");
+      } finally {
+        await loaded.close();
+      }
+    });
+  });
+
+  describe("DatePicker", () => {
+    it("renders single/range/es triggers, opens, selects a day, and shows presets", { timeout: 60000 }, async () => {
+      const loaded = await loadCatalog(browser, { only: "datepicker", viewport: DESKTOP });
+      try {
+        const { page, errors } = loaded;
+        const pickers = page.locator(".story-body .date-picker");
+        const triggers = page.locator(".story-body .date-picker-trigger");
+        assert.equal(await triggers.count(), 4, "expected 4 date-picker examples from the story");
+
+        const hosts = await pickers.evaluateAll((els) =>
+          els.map((el) => ({ mode: el.dataset.mode, lang: el.getAttribute("lang") })),
+        );
+        assert.deepEqual(hosts.map((h) => h.mode), ["single", "range", "range", "single"]);
+        assert.equal(hosts.at(-1).lang, "es");
+
+        const initialTexts = (await triggers.allInnerTexts()).map((t) => t.trim());
+        assert.match(initialTexts[0], /November 15th, 2026/);
+        assert.match(initialTexts[1], /November 10th, 2026 - November 16th, 2026/);
+        assert.match(initialTexts[3], /15 de Noviembre de 2026/);
+        assert.notEqual(initialTexts[0], initialTexts[3], "expected en and es formats for the same date to differ");
+
+        const firstPicker = pickers.first();
+        const firstTrigger = triggers.first();
+        const beforeText = initialTexts[0];
+        await firstTrigger.click();
+        await page.waitForFunction(
+          () => document.querySelector(".story-body .date-picker")?.hasAttribute("data-open"),
+          null,
+          { timeout: 5000 },
+        );
+        assert.equal(await firstTrigger.getAttribute("aria-expanded"), "true");
+        await firstPicker.locator(".date-picker-content").waitFor({ state: "visible", timeout: 5000 });
+        await firstPicker.locator(".calendar-basic").waitFor({ state: "visible", timeout: 5000 });
+
+        const day = firstPicker.getByRole("button", { name: "November 20, 2026", exact: true });
+        assert.equal(await day.count(), 1, "expected the November 20, 2026 day button");
+        assert.ok(await day.isEnabled(), "expected the November 20 day button to be enabled");
+        await day.click();
+        await page.waitForFunction(
+          () => !document.querySelector(".story-body .date-picker")?.hasAttribute("data-open"),
+          null,
+          { timeout: 5000 },
+        );
+
+        const afterText = (await firstTrigger.innerText()).trim();
+        assert.notEqual(afterText, beforeText, "expected trigger text to change after selecting a day");
+        assert.match(afterText, /November 20th, 2026/);
+        assert.match(afterText, /\b2026\b/);
+        assert.equal(await firstTrigger.getAttribute("aria-expanded"), "false");
+        assert.equal(
+          (await firstPicker.locator(".date-picker-value").innerText()).trim(),
+          afterText,
+          "expected .date-picker-value (the real value contract; the story has no hidden input) to match the trigger",
+        );
+        assert.equal(await firstPicker.locator(".date-picker-content").isVisible(), false);
+
+        await triggers.nth(2).click();
+        await page.waitForTimeout(300);
+        const presets = pickers.nth(2).locator(".date-picker-preset");
+        const presetCount = await presets.count();
+        assert.ok(presetCount >= 1, "expected preset buttons in the presets example");
+        const presetTexts = (await presets.allInnerTexts()).map((t) => t.trim());
+        for (const label of ["Today", "Yesterday", "Last 7 days", "Last 30 days", "This month", "Last month"]) {
+          assert.ok(presetTexts.includes(label), `expected preset "${label}", got ${JSON.stringify(presetTexts)}`);
+        }
+        assert.ok(await presets.first().isVisible(), "expected preset buttons to be visible after opening");
+
+        assertNoErrors(errors, "datepicker main flow");
+      } finally {
+        await loaded.close();
+      }
+    });
+
+    it("closes on Escape on a fresh load", async () => {
+      const loaded = await loadCatalog(browser, { only: "datepicker", viewport: DESKTOP });
+      try {
+        const { page, errors } = loaded;
+        const trigger = page.locator(".story-body .date-picker-trigger").first();
+        await trigger.click();
+        await page.waitForFunction(
+          () => document.querySelector(".story-body .date-picker")?.hasAttribute("data-open"),
+          null,
+          { timeout: 5000 },
+        );
+        assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(
+          () => !document.querySelector(".story-body .date-picker")?.hasAttribute("data-open"),
+          null,
+          { timeout: 5000 },
+        );
+        assert.equal(await trigger.getAttribute("aria-expanded"), "false");
+        assert.equal(
+          await page.locator(".story-body .date-picker-content").first().isVisible(),
+          false,
+        );
+        assertNoErrors(errors, "datepicker Escape");
+      } finally {
+        await loaded.close();
+      }
+    });
+
+    it("has no story-body overflow at 390px", async () => {
+      const loaded = await loadCatalog(browser, { only: "datepicker", viewport: MOBILE });
+      try {
+        const { page, errors } = loaded;
+        assert.ok(
+          (await page.locator(".story-body .date-picker-trigger").count()) >= 3,
+          "expected at least 3 date-picker triggers at mobile width",
+        );
+        assertStoryOverflow(await storyBodyOverflow(page), "datepicker@390");
+        assertNoErrors(errors, "datepicker@390");
+      } finally {
+        await loaded.close();
+      }
+    });
+  });
+});

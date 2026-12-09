@@ -218,7 +218,7 @@ document.getElementById("theme").onclick = () => {
     .forEach((host) => AmbientBackground.destroy(host));
   AmbientBackground.init(document);
 };
-document.getElementById("density").onclick = () => {
+document.getElementById("density-toggle").onclick = () => {
   root.style.removeProperty("--u");
   if (root.dataset.density === "compact") delete root.dataset.density;
   else root.dataset.density = "compact";

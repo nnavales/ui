@@ -36,10 +36,10 @@ if (await page.$("[data-icon] svg")) {
   check(Math.abs(await px("[data-icon] svg", "width") - 14) < 0.5, "icon box is not 14px");
 }
 
-await page.click("#density");
+await page.click("#density-toggle");
 check(Math.abs(await unit() - 3.5) < 0.01, "compact --u is not 3.5px");
 if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - (await unit() * 6)) < 0.6, "compact button did not scale with --u");
-await page.click("#density");
+await page.click("#density-toggle");
 
 await page.click("#touch");
 if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - 44) < 0.6, "touch button is not 44px");
