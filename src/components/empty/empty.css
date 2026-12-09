@@ -21,8 +21,15 @@
 }
 
 .empty-media svg {
+    display: block;
     width: calc(var(--u) * 4.5);
     height: calc(var(--u) * 4.5);
+}
+
+.empty-media > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .empty-title,
