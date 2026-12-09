@@ -1,7 +1,7 @@
 import { Popover } from "ui-library";
 
 const cell = (label, markup) =>
-  `<div class="stack" style="gap:var(--spacing-2);padding:calc(var(--u) * 8);border:1px solid var(--border);border-radius:var(--radius);min-width:calc(var(--u) * 65)">` +
+  `<div class="stack" style="gap:var(--spacing-2);padding:calc(var(--u) * 8);border:1px solid var(--border);border-radius:var(--radius);min-width:min(calc(var(--u) * 65),100%)">` +
   `<span class="caption">${label}</span>${markup}</div>`;
 
 const hoverCard = ({ rich = false } = {}) =>

@@ -73,7 +73,7 @@ export const Overview = {
 
     const examples = document.createElement("div");
     examples.style.display = "grid";
-    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(calc(var(--u) * 65), 1fr))";
+    examples.style.gridTemplateColumns = "repeat(auto-fit, minmax(min(calc(var(--u) * 65), 100%), 1fr))";
     examples.style.gap = "calc(var(--u) * 4)";
     examples.style.alignItems = "start";
 

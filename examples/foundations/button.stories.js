@@ -98,7 +98,7 @@ export const Overview = {
 
     return view(
       [
-        `<div style="display:grid;grid-template-columns:calc(var(--u) * 24) repeat(5, max-content);gap:var(--spacing-3) var(--spacing-4);align-items:center">${head}${rows}</div>`,
+        `<div class="table-scroll" tabindex="0" role="region" aria-label="Button variants"><div style="display:grid;grid-template-columns:calc(var(--u) * 24) repeat(5, max-content);gap:var(--spacing-3) var(--spacing-4);align-items:center">${head}${rows}</div></div>`,
         `<div class="stack" style="gap:var(--spacing-2)"><p class="field-title">Layouts</p><div class="cluster" style="align-items:flex-end">${layouts}</div></div>`,
         api,
       ].join(""),

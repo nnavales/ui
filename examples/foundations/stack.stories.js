@@ -25,8 +25,8 @@ export default {
 export const Overview = {
   render: () => {
     const examples = [
-      cell("Default gap", `<div class="stack" style="width:calc(var(--u) * 70)">${rows(3)}</div>`),
-      cell("Custom gap", `<div class="stack" style="width:calc(var(--u) * 70);gap:var(--spacing-6)">${rows(3)}</div>`),
+      cell("Default gap", `<div class="stack" style="width:min(calc(var(--u) * 70),100%)">${rows(3)}</div>`),
+      cell("Custom gap", `<div class="stack" style="width:min(calc(var(--u) * 70),100%);gap:var(--spacing-6)">${rows(3)}</div>`),
     ].join("");
 
     const api = `
