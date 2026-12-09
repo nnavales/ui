@@ -34,30 +34,32 @@
                 min-width: 0;
                 width: 100%;
             }
-            body[data-sidebar-collapsed] .layout {
-                grid-template-columns: auto 1fr;
-            }
-            body[data-sidebar-collapsed] .layout > .sidebar {
-                width: calc(var(--u) * 14);
-            }
-            body[data-sidebar-collapsed] .sidebar-title,
-            body[data-sidebar-collapsed] .sidebar-footer,
-            body[data-sidebar-collapsed] .sidebar-nav > .sidebar-group:not(#sidebar-actions) {
-                display: none;
-            }
-            body[data-sidebar-collapsed] #sidebar-actions .sidebar-link span {
-                display: none;
-            }
-            body[data-sidebar-collapsed] #sidebar-actions .sidebar-link {
-                justify-content: center;
-                padding-inline: 0;
-            }
-            body[data-sidebar-collapsed] .sidebar-header {
-                justify-content: center;
-                padding-inline: 0;
-            }
-            body[data-sidebar-collapsed] #sidebar-toggle {
-                display: none;
+            @media (min-width: 901px) {
+                body[data-sidebar-collapsed] .layout {
+                    grid-template-columns: auto 1fr;
+                }
+                body[data-sidebar-collapsed] .layout > .sidebar {
+                    width: calc(var(--u) * 14);
+                }
+                body[data-sidebar-collapsed] .sidebar-title,
+                body[data-sidebar-collapsed] .sidebar-footer,
+                body[data-sidebar-collapsed] .sidebar-nav > .sidebar-group:not(#sidebar-actions) {
+                    display: none;
+                }
+                body[data-sidebar-collapsed] #sidebar-actions .sidebar-link span {
+                    display: none;
+                }
+                body[data-sidebar-collapsed] #sidebar-actions .sidebar-link {
+                    justify-content: center;
+                    padding-inline: 0;
+                }
+                body[data-sidebar-collapsed] .sidebar-header {
+                    justify-content: center;
+                    padding-inline: 0;
+                }
+                body[data-sidebar-collapsed] #sidebar-toggle {
+                    display: none;
+                }
             }
             .catalog-group {
                 margin-block-end: calc(var(--u) * 14);
