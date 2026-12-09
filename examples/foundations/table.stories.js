@@ -67,10 +67,18 @@ export const Overview = {
     examples.style.flexDirection = "column";
     examples.style.gap = "calc(var(--u) * 4)";
 
+    const responsiveTable = document.createElement("div");
+    responsiveTable.className = "table-scroll";
+    responsiveTable.tabIndex = 0;
+    responsiveTable.setAttribute("role", "region");
+    responsiveTable.setAttribute("aria-label", "Responsive table");
+    responsiveTable.append(makeTable({ caption: "Recent invoices" }));
+
     examples.append(
       cell("Default", makeTable()),
       cell("Caption", makeTable({ caption: "Recent invoices" })),
       cell("Footer", makeTable({ caption: "Recent invoices", footer: true })),
+      cell("Horizontal scroll", responsiveTable),
     );
 
     const api = document.createElement("div");
@@ -90,6 +98,7 @@ export const Overview = {
             <tbody>
               ${apiRow("Base", "table", "Tabla principal.")}
               ${apiRow("Hijos", "caption/header/footer/row/head/cell", "Estructura interna; caption nativa.")}
+              ${apiRow("Responsive", "table-scroll", "Wrapper con scroll horizontal local. Agregar <code>tabindex=\"0\"</code> y nombre accesible.")}
             </tbody>
           </table>
         </div>

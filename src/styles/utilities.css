@@ -65,9 +65,36 @@
 /* Grid: intrinsic, responsive columns. */
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--u) * 60), 100%), 1fr));
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(var(--grid-min, calc(var(--u) * 60)), 100%), 1fr)
+        );
     gap: var(--spacing-4);
     min-width: 0;
+}
+
+/* Auto-fit grid, with at most four columns. */
+.grid-cards {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(
+                min(100%, max(var(--grid-min, calc(var(--u) * 60)), calc((100% - (var(--spacing-4) * 3)) / 4))),
+                1fr
+            )
+        );
+    gap: var(--spacing-4);
+    min-width: 0;
+}
+
+/* Local horizontal scrolling for wide content. */
+.table-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    min-width: 0;
+    max-width: 100%;
 }
 
 /* Container: constrains width and centers horizontally. */

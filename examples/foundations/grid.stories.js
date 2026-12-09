@@ -26,6 +26,8 @@ export const Overview = {
   render: () => {
     const examples = [
       cell("Wide (auto-fit columns)", `<div class="grid">${tiles(6)}</div>`),
+      cell("Custom minimum", `<div class="grid" style="--grid-min:calc(var(--u) * 80)">${tiles(4)}</div>`),
+      cell("Cards (maximum four columns)", `<div class="grid-cards">${tiles(8)}</div>`),
       cell("Narrow (single column)", `<div style="width:calc(var(--u) * 75);max-width:100%"><div class="grid">${tiles(3)}</div></div>`),
     ].join("");
 
@@ -43,7 +45,9 @@ export const Overview = {
               </tr>
             </thead>
             <tbody>
-              ${apiRow("Base", "grid", "Grid con <code>auto-fit</code> y <code>minmax(min(calc(var(--u) * 60), 100%), 1fr)</code>.")}
+              ${apiRow("Base", "grid", "Grid con <code>auto-fit</code> y <code>minmax(min(var(--grid-min, calc(var(--u) * 60)), 100%), 1fr)</code>.")}
+              ${apiRow("Cards", "grid-cards", "Grid responsive con máximo 4 columnas.")}
+              ${apiRow("Prop", "--grid-min", "Ancho mínimo por track. Default <code>calc(var(--u) * 60)</code>.")}
               ${apiRow("Gap", "gap: var(--spacing-4)", "Gap por defecto. Se puede sobrescribir con <code>gap</code> o tokens de spacing.")}
               ${apiRow("Layout", "min-width: 0", "Evita overflow por contenido largo en contenedores flex/grid.")}
             </tbody>

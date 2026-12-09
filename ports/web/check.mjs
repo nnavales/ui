@@ -64,6 +64,82 @@ check(!jsTokens.radius.includes("var(") && jsTokens.radius.endsWith("px"),
 check(!jsTokens.shadow.includes("var(") && jsTokens.shadow.length > 0,
   `JS token resolution failed for --shadow-md: ${jsTokens.shadow}`);
 
+// Responsive contracts: intrinsic grids, container widths, viewport reflow.
+const renderedTracks = async (className, width, customProperties = {}) =>
+  page.evaluate(
+    ({ className, width, customProperties }) => {
+      const el = document.createElement("div");
+      el.className = className;
+      el.style.position = "absolute";
+      el.style.visibility = "hidden";
+      el.style.width = `${width}px`;
+      for (const [name, value] of Object.entries(customProperties)) el.style.setProperty(name, value);
+      for (let index = 0; index < 8; index += 1) el.append(document.createElement("div"));
+      document.body.append(el);
+      const tracks = getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).filter(Boolean);
+      el.remove();
+      return tracks.length;
+    },
+    { className, width, customProperties },
+  );
+
+check(await renderedTracks("grid", 496, { "--grid-min": "240px" }) === 2, ".grid did not honor --grid-min");
+check(await renderedTracks("grid", 496, { "--grid-min": "320px" }) === 1, ".grid used a fixed track width instead of --grid-min");
+
+const gridCardsWidths = [240, 496, 768, 1024, 1200];
+const gridCardsCounts = [];
+for (const width of gridCardsWidths) gridCardsCounts.push(await renderedTracks("grid-cards", width));
+check(
+  JSON.stringify(gridCardsCounts) === JSON.stringify([1, 2, 3, 4, 4]),
+  `.grid-cards tracks at ${gridCardsWidths.join(", ")}px are ${gridCardsCounts.join(", ")}`,
+);
+check(await renderedTracks("grid-cards", 1536) === 4, ".grid-cards rendered more than four columns");
+
+const tableScroll = await page.evaluate(() => {
+  const scroll = document.createElement("div");
+  scroll.className = "table-scroll";
+  scroll.style.position = "absolute";
+  scroll.style.visibility = "hidden";
+  scroll.style.width = "240px";
+  scroll.style.maxWidth = "100%";
+
+  const table = document.createElement("table");
+  table.className = "table";
+  table.style.minWidth = "800px";
+  table.innerHTML = `<tbody><tr><td class="table-cell">Wide content</td><td class="table-cell">More content</td></tr></tbody>`;
+  scroll.append(table);
+  document.body.append(scroll);
+
+  const result = {
+    overflowX: getComputedStyle(scroll).overflowX,
+    clientWidth: scroll.clientWidth,
+    scrollWidth: scroll.scrollWidth,
+    minWidth: getComputedStyle(scroll).minWidth,
+  };
+  scroll.remove();
+  return result;
+});
+check(tableScroll.overflowX === "auto", `.table-scroll overflow-x is ${tableScroll.overflowX}`);
+check(tableScroll.scrollWidth > tableScroll.clientWidth, `.table-scroll has no local horizontal overflow: ${JSON.stringify(tableScroll)}`);
+
+if (await page.evaluate(() => document.documentElement.dataset.input === "touch")) {
+  await page.click("#touch");
+}
+for (const width of [320, 390, 768, 1024, 1440]) {
+  await page.setViewportSize({ width, height: 800 });
+  await page.waitForTimeout(60);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check(overflow <= 1, `horizontal page overflow at ${width}px viewport: ${overflow}px`);
+}
+
+const layoutColumnsAt = async (width) => {
+  await page.setViewportSize({ width, height: 800 });
+  await page.waitForTimeout(60);
+  return page.$eval(".layout", (el) => getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length);
+};
+check(await layoutColumnsAt(900) === 1, ".layout did not collapse at max-width: 900px");
+check(await layoutColumnsAt(901) === 2, ".layout did not restore two columns above 900px");
+
 const unresolved = await page.evaluate(() => {
   const found = [];
   for (const element of document.querySelectorAll("body *")) {
@@ -84,4 +160,7 @@ if (errors.length) {
   errors.forEach((message) => console.error(`  ${message}`));
   process.exit(1);
 }
-console.log(`check-web: ok${only ? ` (only=${only})` : ""} (default, compact and touch contexts all resolve)`);
+console.log(
+  `check-web: ok${only ? ` (only=${only})` : ""} ` +
+  `(default, compact and touch contexts; responsive grids, containers, viewports and reflow)`,
+);

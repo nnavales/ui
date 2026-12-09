@@ -47,13 +47,19 @@ metric-card, avatar, chart and scroll-area.
 }
 ```
 
-No other named size property exists. Spacing, typography, control sizes and
-colors use global tokens directly: `--spacing-*`, `--text-*`, `--control-*`,
-semantic colors or variant classes.
+No other named size property exists on components. Spacing, typography,
+control sizes and colors use global tokens directly: `--spacing-*`, `--text-*`,
+`--control-*`, semantic colors or variant classes.
 
-There are no size variants. A component has one size; it changes through a
-context (`compact`, `touch`, `print`) or through `--width`/`--height`. Classes
-like `btn-sm` or `input-lg` do not exist.
+Responsive layout utilities are separate. `.container` uses `--width`, `.page`
+uses `--page-width`, and `.grid` uses `--grid-min`. `.page-*`, `.grid-cards`
+and `.table-scroll` add no component size variants. Component `--width` and
+`--height` still work as described above.
+
+There are no component size variants. A component has one size; it changes
+through a context (`compact`, `touch`, `print`) or through `--width`/`--height`.
+Classes like `btn-sm` or `input-lg` do not exist. `.page-*` only changes page
+max-width. `.grid-cards` caps grid columns; `.table-scroll` contains overflow.
 
 ## 4. Surface edge and focus
 
@@ -80,7 +86,7 @@ These keep literal values:
 
 `npm run check` rejects any other literal size in a component.
 
-## 6. One layout utility
+## 6. Layout widths
 
 `.container` constrains internal content. `.page` constrains and centers a
 full page. `.page-xs`, `.page-sm`, `.page-md`, `.page-lg`, `.page-xl`,
