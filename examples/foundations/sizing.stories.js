@@ -51,7 +51,7 @@ export const Overview = {
   render: () =>
     view(
       [
-        `<div class="stack" style="gap:var(--spacing-3);width:100%"><h2 class="heading-1">Size system</h2><p class="body" style="margin:0">Four layers, from general to specific. <strong>Explicit per-control <code>size</code> is the last tool.</strong> First use scale, device, and density.</p></div>`,
+        `<div class="stack" style="gap:var(--spacing-3);width:100%"><h2 class="heading-1">Size system</h2><p class="body" style="margin:0">Three layers, from general to specific. <strong>Explicit per-control <code>size</code> is the last tool.</strong> First use scale and context. Default size does not change based on the device.</p></div>`,
         layer(
           "1. Scale",
           `<p class="detail" style="margin:0">Every default control starts at <code>md</code>. Shared tokens are <code>--control-height-sm</code>, <code>--control-height-md</code>, <code>--control-height-lg</code>; <code>--control-height</code> aliases <code>md</code>. Components read <code>var(--control-h, var(--control-height-md))</code> when they use shared height, unless their own size table says otherwise.</p>` +
@@ -66,19 +66,7 @@ export const Overview = {
             ),
         ),
         layer(
-          "2. Device, automatic",
-          `<p class="detail" style="margin:0"><code>@media (pointer: coarse)</code> raises shared sizes. No <code>[data-input]</code> required.</p>` +
-            table(
-              ["Level", "Coarse pointer", "Fine pointer default"],
-              [
-                ["<code>sm</code>", "<code>calc(var(--u) * 10)</code>; 40px at base", "24px at base"],
-                ["<code>md</code>", "<code>calc(var(--u) * 11)</code>; 44px at base", "28px at base; target touch size on coarse"],
-                ["<code>lg</code>", "<code>calc(var(--u) * 12)</code>; 48px at base", "32px at base"],
-              ],
-            ),
-        ),
-        layer(
-          "3. Context, density",
+          "2. Context, density and touch",
           `<p class="detail" style="margin:0"><code>[data-density="compact"]</code> on a container. On <code>@media (pointer: fine)</code>, <code>sm</code>, <code>md</code>, <code>lg</code> lower one multiplier. Compact also reduces inherited <code>--u</code>. <code>[data-input="touch"]</code> remains supported; it sets <code>md</code>, legacy <code>--control-height</code>, <code>--control-box</code>; touch <code>md</code> is restored inside compact when both attributes are used.</p>` +
             table(
               ["Level", "Compact + fine", "Explicit always wins"],
@@ -88,11 +76,11 @@ export const Overview = {
                 ["<code>lg</code>", "<code>calc(var(--u) * 7);</code>", "<code>.component-lg</code> selects <code>lg</code>; explicit <code>--control-h</code> wins."],
               ],
             ) +
-            `<p class="caption">Concrete rendered check at base <code>U=4px</code>: compact <code>sm/md/lg</code> =17.5 / 21 / 24.5px; coarse =40 / 44 / 48px. Inside compact, chosen <code>sm</code> means compact <code>sm</code>, not frozen base <code>sm</code>.</p>`,
+            `<p class="caption">Concrete rendered check at base <code>U=4px</code>: compact <code>sm/md/lg</code> =17.5 / 21 / 24.5px. Inside compact, chosen <code>sm</code> means compact <code>sm</code>, not frozen base <code>sm</code>.</p>`,
         ),
         layer(
-          "4. Exception, per-control size",
-          `<p class="detail" style="margin:0">Use <code>size=sm</code> shorthand conceptually as classes. Real classes are <code>.component-sm</code> / <code>.component-lg</code>, plus no class for <code>md</code>. Classes set <code>--control-h</code> on the control itself. <code>--control-h</code> has highest priority over <code>md</code>, context, and device. It can reference <code>sm</code> / <code>md</code> / <code>lg</code>, which themselves may respond to context. No <code>xs</code>, <code>xl</code>, responsive <code>md:</code>, <code>lg:</code>, or <code>size</code> on unlisted components.</p>` +
+          "3. Exception, per-control size",
+          `<p class="detail" style="margin:0">Use <code>size=sm</code> shorthand conceptually as classes. Real classes are <code>.component-sm</code> / <code>.component-lg</code>, plus no class for <code>md</code>. Classes set <code>--control-h</code> on the control itself. <code>--control-h</code> has highest priority over <code>md</code> and context. It can reference <code>sm</code> / <code>md</code> / <code>lg</code>, which themselves may respond to context. No <code>xs</code>, <code>xl</code>, responsive <code>md:</code>, <code>lg:</code>, or <code>size</code> on unlisted components.</p>` +
             `<pre style="margin:0;padding:var(--spacing-3);overflow-x:auto"><code>&lt;button class="btn btn-lg"&gt;Save&lt;/button&gt;
 &lt;input class="input input-sm"&gt;
 &lt;div class="select select-lg"&gt;...&lt;/div&gt;</code></pre>`,
@@ -108,11 +96,10 @@ export const Overview = {
           "When to use which",
           `<ol class="stack" style="gap:var(--spacing-2);margin:0">
             <li><strong>Scale:</strong> adjust global <code>--u</code>, contexts, or shared <code>--control-height-*</code>; no per-control class.</li>
-            <li><strong>Device:</strong> rely on <code>pointer: coarse</code>; explicitly choose <code>[data-input="touch"]</code> only when needed.</li>
-            <li><strong>Density:</strong> apply <code>[data-density="compact"]</code> to a container.</li>
+            <li><strong>Context:</strong> apply <code>[data-density="compact"]</code> or <code>[data-input="touch"]</code> to a container when every control in it needs a different size.</li>
             <li><strong>Exception:</strong> add <code>.component-sm</code> / <code>.component-lg</code>, or set <code>--control-h</code> on the control itself. Not wrappers.</li>
           </ol>` +
-            `<p class="detail" style="margin:0">Also see <code>Sizes</code>, <code>Density</code>, <code>docs/RULES.md</code>, and <code>docs/RESPONSIVE.md</code>. Size explicitly only when shared scale, device, and density do not produce the intended result.</p>`,
+            `<p class="detail" style="margin:0">Also see <code>Sizes</code>, <code>Density</code>, <code>docs/RULES.md</code>, and <code>docs/RESPONSIVE.md</code>. Size explicitly only when shared scale and context do not produce the intended result.</p>`,
         ),
       ].join(""),
       "display:flex;flex-direction:column;gap:calc(var(--u) * 8);width:100%",

@@ -28,12 +28,3 @@
         --control-height-md: calc(var(--u) * 11);
     }
 }
-
-/* Automatic touch targets on coarse-pointer devices. */
-@media (pointer: coarse) {
-    :root {
-        --control-height-sm: calc(var(--u) * 10);
-        --control-height-md: calc(var(--u) * 11);
-        --control-height-lg: calc(var(--u) * 12);
-    }
-}
