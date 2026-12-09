@@ -63,6 +63,10 @@ sidebarToggle?.addEventListener("click", () => {
   document.body.toggleAttribute("data-sidebar-collapsed");
 });
 sidebarCollapse?.addEventListener("click", () => {
+  if (mobile()) {
+    closeSidebar();
+    return;
+  }
   document.body.toggleAttribute("data-sidebar-collapsed");
 });
 sidebarBackdrop?.addEventListener("click", closeSidebar);
