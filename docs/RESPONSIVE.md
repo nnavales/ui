@@ -17,7 +17,7 @@ Start with `.grid`. Add a breakpoint only when a layout needs a specific change 
 | Sidebar + content | `.page page-full`, sidebar component, app grid | Add a responsive app layout. Extract `.page-split` only after the pattern repeats. |
 | Form | `.field`, `.field-group`, `.field-horizontal`, `.cluster`, `.grid` | Keep controls readable. Add app breakpoints for exact form reflow. |
 | Container-specific layout | App `@container` query | Query a named or nearest inline-size container. `.grid` already handles intrinsic auto-fit. |
-| Exact responsive columns | App `@media` or generated responsive variant | No built-in `sm/md/lg`, `.grid-md-*`, or `.page-*` breakpoint variants. |
+| Exact responsive columns | App `@media` or generated responsive variant | No built-in responsive `md:` or `lg:` variants. Component `sm` / `lg`, `.page-*`, and `.grid-cards` do not create breakpoints. |
 | Print | `@media print` in app, `.page-full`, print context | Use `@page` and `@media print`. |
 
 ## Flexible cards
@@ -91,7 +91,7 @@ Apps own exact layout breakpoints. Use `@media` for viewport layout or `@contain
 }
 ```
 
-The library ships intrinsic responsiveness first. It does not ship a complete `sm`, `md`, `lg`, `xl` variant framework.
+The library ships intrinsic responsiveness first. It does not ship a responsive breakpoint `md:`, `lg:`, `xl:` framework. Component `sm`, `lg`, plus default `md`, exist; `xs`, `xl`, and responsive variants are not shipped.
 
 ## Test and check
 

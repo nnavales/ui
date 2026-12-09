@@ -56,10 +56,15 @@ uses `--page-width`, and `.grid` uses `--grid-min`. `.page-*`, `.grid-cards`
 and `.table-scroll` add no component size variants. Component `--width` and
 `--height` still work as described above.
 
-There are no component size variants. A component has one size; it changes
-through a context (`compact`, `touch`, `print`) or through `--width`/`--height`.
-Classes like `btn-sm` or `input-lg` do not exist. `.page-*` only changes page
-max-width. `.grid-cards` caps grid columns; `.table-scroll` contains overflow.
+Only components with `size` have `.component-sm`, `.component-lg`, and default
+`md`. `size` classes are `.btn-sm`, `.btn-lg`, `.input-sm`, `.input-lg`,
+`.native-select-sm`, `.native-select-lg`, `.select-sm`, `.select-lg`,
+`.combobox-sm`, `.combobox-lg`, `.date-picker-sm`, `.date-picker-lg`,
+`.toggle-group-sm`, `.toggle-group-lg`, `.textarea-sm`, `.textarea-lg`,
+`.tabs-sm`, `.tabs-lg`, `.avatar-sm`, `.avatar-lg`, `.spinner-sm`, `.spinner-lg`.
+No `xs`, `xl`, `md`, responsive `md:` or `lg:`, or `size` on other components.
+Dialog, Modal and Sheet receive no `size`. `.page-*`, `.grid-cards`, `.table-scroll`
+remain layout utilities. See `Sizing`.
 
 ## 4. Surface edge and focus
 
