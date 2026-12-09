@@ -60,7 +60,7 @@ export const Overview = {
               [
                 ["<code>sm</code> / <code>--control-height-sm</code>", "<code>calc(var(--u) * 6)</code>; 24px at base", "Smaller per-control height."],
                 ["<code>md</code> / <code>--control-height-md</code>", "<code>calc(var(--u) * 7)</code>; 28px at base", "Default shared control height. No <code>.component-md</code>; use no size class."],
-                ["<code>lg</code> / <code>--control-height-lg</code>", "<code>calc(var(--u) * 8)</code>; 32px at base", "Larger per-control height."],
+                ["<code>lg</code> / <code>--control-height-lg</code>", "<code>calc(var(--u) * 8.5)</code>; 34px at base", "Larger per-control height."],
                 ["<code>--u</code>", "<code>0.25rem</code>", "Global scale. Changes scale; not a per-device responsive framework."],
               ],
             ),
