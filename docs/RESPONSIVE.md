@@ -95,6 +95,8 @@ The library ships intrinsic responsiveness first. It does not ship a responsive 
 
 ## Test and check
 
+The **Responsive** story renders the same layout in real iframes at `390`, `768`, `1024`, and `1440px`. It includes `.page`, `.grid-cards`, `.cluster`, `.container`, `.table-scroll`, `.code-block`, controls, cards, and tables. Code scrolls horizontally; it does not wrap. Use browser viewport, zoom, keyboard, touch, and component-width checks in addition to the previews.
+
 `npm run build` runs `check-web`, including responsive checks. `npm run check` runs token, locale and type checks. `npx tsc --noEmit` runs typechecking.
 
 Automated checks cover `.grid`, `.grid` with `--grid-min`, `.grid-cards`, `.table-scroll`, container widths, viewport widths `320`, `390`, `768`, `1024`, `1440`, layout collapse at `900px`, and horizontal page overflow.
