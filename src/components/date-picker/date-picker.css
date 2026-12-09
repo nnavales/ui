@@ -73,7 +73,7 @@
 .date-picker-preset {
     display: flex;
     align-items: center;
-    height: var(--control-height);
+    height: var(--control-h, var(--control-height-md));
     padding: 0 var(--spacing-2);
     font-size: var(--text-xs);
     color: var(--muted-foreground);

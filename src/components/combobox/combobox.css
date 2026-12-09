@@ -37,7 +37,7 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-2);
-    min-height: var(--control-height);
+    min-height: var(--control-h, var(--control-height-md));
     padding: var(--spacing-1) var(--spacing-2);
     border-radius: var(--radius);
     font-size: var(--text-sm);
@@ -94,7 +94,7 @@
 .combobox-clear {
     position: absolute;
     inset-inline-end: var(--spacing-2);
-    inset-block-start: calc(var(--control-height) / 2);
+    inset-block-start: calc(var(--control-h, var(--control-height-md)) / 2);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -160,7 +160,7 @@
     inset-block-end: 0;
     display: grid;
     place-items: center;
-    min-height: var(--control-height);
+    min-height: var(--control-h, var(--control-height-md));
     background: var(--surface);
 }
 
@@ -193,7 +193,7 @@
     align-items: center;
     gap: calc(var(--u) * 1.5);
     width: 100%;
-    min-height: var(--control-height);
+    min-height: var(--control-h, var(--control-height-md));
     padding: calc(var(--spacing-1) / 2) var(--spacing-2);
     background: var(--surface);
     border-radius: var(--radius);
