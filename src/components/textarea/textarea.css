@@ -36,7 +36,7 @@
 .textarea {
     display: block;
     width: 100%;
-    min-height: calc(var(--spacing-8) * 2 + var(--spacing-4));
+    min-height: var(--control-h, calc(var(--spacing-8) * 2 + var(--spacing-4)));
     padding: var(--spacing-2);
     font-size: var(--text-sm);
     font-weight: var(--font-normal);

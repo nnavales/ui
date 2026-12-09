@@ -17,7 +17,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-2);
-    height: calc(var(--u) * 8);
+    height: var(--control-h, calc(var(--u) * 8));
     padding: 0;
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
@@ -74,7 +74,7 @@
 }
 
 .tabs-line .tabs-trigger {
-    height: calc(var(--u) * 8);
+    height: var(--control-h, calc(var(--u) * 8));
     padding-inline: 0;
     border-radius: 0;
     background: transparent;
