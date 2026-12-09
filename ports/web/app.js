@@ -24,6 +24,19 @@ const entries = Object.entries(modules)
 
 const catalog = document.getElementById("catalog");
 const nav = document.getElementById("nav");
+
+const pageLayouts = ["page-xs", "page-sm", "page-md", "page-lg", "page-xl", "page-2xl", "page-full"];
+const pageLayoutSelect = document.getElementById("page-layout");
+const setPageLayout = (layout) => {
+  const selected = pageLayouts.includes(layout) ? layout : "page-lg";
+  catalog?.classList.remove(...pageLayouts);
+  catalog?.classList.add(selected);
+  if (pageLayoutSelect) pageLayoutSelect.value = selected;
+};
+pageLayoutSelect?.addEventListener("change", () => {
+  setPageLayout(pageLayoutSelect.value);
+});
+setPageLayout(pageLayoutSelect?.value || "page-lg");
 const navGroups = document.getElementById("nav-groups");
 const groups = new Map();
 

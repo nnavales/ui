@@ -33,8 +33,6 @@
                 padding: clamp(var(--spacing-4), 3vw, var(--spacing-8));
                 min-width: 0;
                 width: 100%;
-                max-width: calc(var(--u) * 380);
-                margin-inline: auto;
             }
             body[data-sidebar-collapsed] .layout {
                 grid-template-columns: auto 1fr;
@@ -62,9 +60,8 @@
                 display: none;
             }
             .catalog-group {
-                max-width: calc(var(--u) * 250);
-                margin-inline: auto;
                 margin-block-end: calc(var(--u) * 14);
+                min-width: 0;
             }
             .catalog-group > h2 {
                 padding-bottom: var(--spacing-3);
@@ -312,6 +309,25 @@
                         class="detail"
                         style="display: flex; align-items: center; gap: var(--spacing-1)"
                     >
+                        Layout
+                        <select
+                            id="page-layout"
+                            class="input"
+                            style="height: calc(var(--u) * 7); width: calc(var(--u) * 32)"
+                        >
+                            <option value="page-xs">XS · 480px</option>
+                            <option value="page-sm">SM · 640px</option>
+                            <option value="page-md">MD · 768px</option>
+                            <option value="page-lg" selected>LG · 1024px</option>
+                            <option value="page-xl">XL · 1280px</option>
+                            <option value="page-2xl">2XL · 1536px</option>
+                            <option value="page-full">Full · no max</option>
+                        </select>
+                    </label>
+                    <label
+                        class="detail"
+                        style="display: flex; align-items: center; gap: var(--spacing-1)"
+                    >
                         lang
                         <select
                             id="lang-select"
@@ -343,7 +359,7 @@
                     </label>
                     <span class="badge" id="readout"></span>
                 </div>
-                <main id="catalog"></main>
+                <main id="catalog" class="page page-lg"></main>
             </div>
         </div>
         <script type="module" src="./app.js"></script>
