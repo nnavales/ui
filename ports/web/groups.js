@@ -11,7 +11,7 @@ export const GROUPS = [
     id: "base",
     label: "1 · Base transversal",
     components: [
-      "Button", "Icons", "Label", "Stack", "Center", "Grid", "Container",
+      "Button", "Icons", "Label", "Stack", "Center", "Grid", "Sizes", "Container",
       "Cluster", "Item", "Spacer", "Separator", "Field", "Kbd", "Empty", "Breadcrumb",
     ],
   },

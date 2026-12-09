@@ -307,3 +307,29 @@
 
 
 
+/* Size. Set on .combobox; inner menu items are unaffected. */
+.combobox-sm .combobox-input,
+.combobox-sm .combobox-chips,
+.combobox-sm .combobox-clear,
+.combobox-input.combobox-sm,
+.combobox-chips.combobox-sm,
+.combobox-clear.combobox-sm { --control-h: var(--control-height-sm); }
+.combobox-lg .combobox-input,
+.combobox-lg .combobox-chips,
+.combobox-lg .combobox-clear,
+.combobox-input.combobox-lg,
+.combobox-chips.combobox-lg,
+.combobox-clear.combobox-lg { --control-h: var(--control-height-lg); }
+.combobox-lg .combobox-input,
+.combobox-lg .combobox-chips-input,
+.combobox-lg .combobox-chips,
+.combobox-input.combobox-lg,
+.combobox-chips.combobox-lg {
+    font-size: var(--text-md);
+}
+.combobox-lg .combobox-input,
+.combobox-lg .combobox-chips,
+.combobox-input.combobox-lg,
+.combobox-chips.combobox-lg {
+    padding-inline: var(--spacing-3);
+}

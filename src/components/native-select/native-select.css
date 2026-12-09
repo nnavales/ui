@@ -45,3 +45,11 @@
 .native-select[aria-invalid="true"] {
     box-shadow: var(--edge-destructive);
 }
+
+.native-select-sm { --control-h: var(--control-height-sm); }
+.native-select-lg {
+    --control-h: var(--control-height-lg);
+    padding-inline-start: var(--spacing-3);
+    padding-inline-end: calc(var(--spacing-3) + var(--spacing-4));
+    font-size: var(--text-md);
+}

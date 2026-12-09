@@ -41,3 +41,6 @@
 .avatar-group > * + * {
     margin-inline-start: calc(-1 * var(--spacing-2));
 }
+
+.avatar-sm { --size: calc(var(--u) * 6); }
+.avatar-lg { --size: calc(var(--u) * 10); }

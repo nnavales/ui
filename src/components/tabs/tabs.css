@@ -92,3 +92,10 @@
     display: flex;
     width: 100%;
 }
+
+.tabs-sm .tabs-trigger { --control-h: var(--control-height-sm); }
+.tabs-lg .tabs-trigger { --control-h: calc(var(--u) * 9); }
+.tabs-lg .tabs-trigger {
+    padding-inline: var(--spacing-3);
+    font-size: var(--text-md);
+}

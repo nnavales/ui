@@ -45,3 +45,9 @@
     margin: 0 var(--spacing-2) 0 0;
 }
 
+.input-sm { --control-h: var(--control-height-sm); }
+.input-lg {
+    --control-h: var(--control-height-lg);
+    padding-inline: var(--spacing-3);
+    font-size: var(--text-md);
+}

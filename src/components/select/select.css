@@ -221,3 +221,13 @@
     block-size: calc(var(--u) * 4);
 }
 
+/* Size. Set on .select; only the trigger reads --control-h. */
+.select-sm > .select-trigger,
+.select-trigger.select-sm { --control-h: var(--control-height-sm); }
+.select-lg > .select-trigger,
+.select-trigger.select-lg { --control-h: var(--control-height-lg); }
+.select-lg > .select-trigger,
+.select-trigger.select-lg {
+    padding-inline: var(--spacing-3);
+    font-size: var(--text-md);
+}

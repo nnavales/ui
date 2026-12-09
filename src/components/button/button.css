@@ -165,3 +165,13 @@
 .btn-start {
     justify-content: flex-start;
 }
+
+/* Explicit per-control size wins over shared and contextual sizes. */
+.btn-sm { --control-h: var(--control-height-sm); }
+.btn-lg {
+    --control-h: var(--control-height-lg);
+    padding-inline: var(--spacing-3);
+    font-size: var(--text-md);
+}
+.btn-lg.btn-icon { padding-inline: 0; }
+.btn-lg.btn-link { padding-inline: 0; }

@@ -21,3 +21,12 @@
     border-color: color-mix(in srgb, currentColor 20%, var(--surface));
     border-top-color: currentColor;
 }
+
+.spinner-sm {
+    width: calc(var(--u) * 3);
+    height: calc(var(--u) * 3);
+}
+.spinner-lg {
+    width: calc(var(--u) * 5);
+    height: calc(var(--u) * 5);
+}

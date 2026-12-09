@@ -128,3 +128,14 @@
         padding-inline: calc(var(--u) * 1.5);
     }
 }
+
+/* Size. Set on .date-picker; only the trigger is affected. */
+.date-picker-sm > .date-picker-trigger,
+.date-picker-trigger.date-picker-sm { --control-h: var(--control-height-sm); }
+.date-picker-lg > .date-picker-trigger,
+.date-picker-trigger.date-picker-lg { --control-h: var(--control-height-lg); }
+.date-picker-lg > .date-picker-trigger,
+.date-picker-trigger.date-picker-lg {
+    padding-inline: var(--spacing-3);
+    font-size: var(--text-md);
+}

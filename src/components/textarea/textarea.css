@@ -64,3 +64,10 @@
 .textarea:user-invalid {
     box-shadow: var(--edge-destructive);
 }
+
+.textarea-sm { --control-h: calc(var(--u) * 16); }
+.textarea-lg {
+    --control-h: calc(var(--u) * 24);
+    padding-inline: var(--spacing-3);
+    font-size: var(--text-md);
+}

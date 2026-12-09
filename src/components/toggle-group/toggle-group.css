@@ -67,3 +67,10 @@
     flex-direction: column;
     align-items: stretch;
 }
+
+.toggle-group-sm .toggle-group-item { --control-h: var(--control-height-sm); }
+.toggle-group-lg .toggle-group-item { --control-h: var(--control-height-lg); }
+.toggle-group-lg .toggle-group-item {
+    padding-inline: var(--spacing-3);
+    font-size: var(--text-md);
+}
