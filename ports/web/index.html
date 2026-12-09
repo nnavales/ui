@@ -173,6 +173,7 @@
                     transform: translateY(0);
                 }
             }
+            .toolbar,
             #sidebar-toggle {
                 display: none;
             }
@@ -180,12 +181,18 @@
                 .layout {
                     grid-template-columns: minmax(0, 1fr);
                 }
+                .toolbar {
+                    display: flex;
+                    align-items: center;
+                    position: sticky;
+                    top: 0;
+                    z-index: var(--z-sticky);
+                    padding: var(--spacing-3) var(--spacing-4);
+                    background: var(--bg);
+                    border-bottom: 1px solid var(--border);
+                }
                 #sidebar-toggle {
                     display: inline-flex;
-                    position: sticky;
-                    top: var(--spacing-3);
-                    z-index: var(--z-sticky);
-                    margin: var(--spacing-3) 0 0 var(--spacing-3);
                 }
             }
         </style>
@@ -318,25 +325,27 @@
             </aside>
             <div class="sidebar-backdrop no-print" id="sidebar-backdrop"></div>
             <div class="catalog-content">
-                <button
-                    class="btn btn-icon btn-ghost"
-                    id="sidebar-toggle"
-                    type="button"
-                    aria-label="Open menu"
-                    aria-controls="nav"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
+                <div class="toolbar no-print">
+                    <button
+                        class="btn btn-icon btn-ghost"
+                        id="sidebar-toggle"
+                        type="button"
+                        aria-label="Open menu"
+                        aria-controls="nav"
                     >
-                        <path d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
                 <main id="catalog" class="page page-lg"></main>
             </div>
         </div>
