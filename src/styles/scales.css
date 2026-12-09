@@ -13,3 +13,18 @@
     --control-height: calc(var(--u) * 11);
     --control-box: calc(var(--u) * 6);
 }
+
+/* Compact density lowers shared control sizes; explicit per-control size still wins. */
+@media (pointer: fine) {
+    [data-density="compact"] {
+        --control-height-sm: calc(var(--u) * 5);
+        --control-height-md: calc(var(--u) * 6);
+        --control-height-lg: calc(var(--u) * 7);
+    }
+
+    /* Preserve explicitly enabled touch sizing. */
+    [data-input="touch"][data-density="compact"],
+    [data-input="touch"] [data-density="compact"] {
+        --control-height-md: calc(var(--u) * 11);
+    }
+}

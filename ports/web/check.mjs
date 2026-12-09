@@ -38,7 +38,7 @@ if (await page.$("[data-icon] svg")) {
 
 await page.click("#density");
 check(Math.abs(await unit() - 3.5) < 0.01, "compact --u is not 3.5px");
-if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - 24.5) < 0.6, "compact button did not scale with --u");
+if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - (await unit() * 6)) < 0.6, "compact button did not scale with --u");
 await page.click("#density");
 
 await page.click("#touch");
