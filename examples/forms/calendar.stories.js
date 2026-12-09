@@ -54,7 +54,7 @@ export const Overview = {
     api.innerHTML = `
       <div class="stack" style="gap:var(--spacing-3)">
         <p class="detail">API</p>
-        <p class="caption">Calendar JS. El host recibe el calendario renderizado; locale desde <code>lang</code>/<code>data-timezone</code> (default <code>en-US</code>, timezone del sistema). Semana empieza en lunes.</p>
+        <p class="caption">Calendar JS. El host recibe el calendario renderizado; locale desde <code>lang</code> (default <code>en-US</code>). Semana empieza en lunes.</p>
         <div style="overflow:auto">
           <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
             <thead>
@@ -68,9 +68,12 @@ export const Overview = {
               ${apiRow("Host", "data-calendar / calendar-basic", "Contenedor que Calendar inicializa.")}
               ${apiRow("Input", "data-value", "Fecha seleccionada inicial (YYYY-MM-DD).")}
               ${apiRow("Input", "data-min / data-max", "Rango permitido.")}
-              ${apiRow("Evento", "calendarchange", "Detalle: <code>{ value: string }</code> (YYYY-MM-DD).")}
-              ${apiRow("JS API", "Calendar.init/of/destroy", "Ciclo de vida.")}
-              ${apiRow("Controller", "value / setValue / destroy", "Lee/escribe la fecha seleccionada o destruye la instancia.")}
+              ${apiRow("Evento", "calendarchange", "Selección. Detalle: <code>{ value: string }</code> (YYYY-MM-DD).")}
+              ${apiRow("Evento", "calendarnavigate", "Cambio de mes/año. Detalle: <code>{ view: Date }</code>.")}
+              ${apiRow("Evento", "calendarhover", "Hover sobre un día. Detalle: <code>{ value: Date | null }</code>.")}
+              ${apiRow("Evento", "calendarfocusmove", "Navegación por teclado. Detalle: <code>{ value: Date }</code>.")}
+              ${apiRow("JS API", "Calendar.init/of/destroy", "Ciclo de vida. La inicialización es explícita.")}
+              ${apiRow("Controller", "getValue / setValue / destroy", "Lee/escribe la fecha seleccionada o destruye la instancia.")}
             </tbody>
           </table>
         </div>

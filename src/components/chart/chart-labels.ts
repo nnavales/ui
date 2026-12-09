@@ -1,28 +1,28 @@
-const LABELS = {
-  en: {
-    cumulative: "Cumulative",
-    flow: "Flow",
-    total: "Total",
-    quantity: "Quantity",
-    value: "Value",
-    correlation: "Correlation",
-    amount: "Amount",
-    share: "Share",
-  },
-  es: {
-    cumulative: "Acumulado",
-    flow: "Flujo",
-    total: "Total",
-    quantity: "Cantidad",
-    value: "Valor",
-    correlation: "Correlación",
-    amount: "Monto",
-    share: "Participación",
-  },
+import { t } from "../../internal/i18n.js";
+import type { Language } from "../../internal/i18n.js";
+
+export type ChartLabels = {
+  cumulative: string;
+  flow: string;
+  total: string;
+  quantity: string;
+  value: string;
+  correlation: string;
+  amount: string;
+  share: string;
 };
 
-export type ChartLabels = typeof LABELS.en;
-
-export function chartLabels(lang: string, overrides?: Partial<ChartLabels>): ChartLabels {
-  return { ...(lang === "es" ? LABELS.es : LABELS.en), ...overrides };
+export function chartLabels(lang: Language | string, overrides?: Partial<ChartLabels>): ChartLabels {
+  const l = (lang === "es" ? "es" : "en") as Language;
+  const base: ChartLabels = {
+    cumulative: t("chartLabel.Cumulative", l),
+    flow: t("chartLabel.Flow", l),
+    total: t("chartLabel.Total", l),
+    quantity: t("chartLabel.Quantity", l),
+    value: t("chartLabel.Value", l),
+    correlation: t("chartLabel.Correlation", l),
+    amount: t("chartLabel.Amount", l),
+    share: t("chartLabel.Share", l),
+  };
+  return { ...base, ...overrides };
 }

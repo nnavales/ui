@@ -109,7 +109,7 @@ export const Overview = {
               ${apiRow("Atributo", 'aria-orientation="vertical"', "Orientación vertical.")}
               ${apiRow("Atributo", 'aria-disabled="true"', "Deshabilita interacción.")}
               ${apiRow("JS", "Slider.init/of/destroy", "Ciclo de vida.")}
-              ${apiRow("Controller", "getValues() / setValues(next)", "Lee/escribe valores.")}
+              ${apiRow("Controller", "getValue() / setValue(next)", "Lee/escribe valores. <code>getValues/setValues</code> quedan como alias.")}
               ${apiRow("Evento", "sliderchange", "Detail: <code>{ values: number[] }</code>.")}
             </tbody>
           </table>

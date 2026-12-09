@@ -1,9 +1,9 @@
-import type { ChartApi } from "./chart.js";
+import type { ChartInternalApi } from "./chart.js";
 import { catalog } from "./catalog-registry.js";
 
-export function register(api: ChartApi): void {
+export function register(api: ChartInternalApi): void {
 
-type ChartOption = NonNullable<Parameters<ChartApi["render"]>[1]>;
+type ChartOption = NonNullable<Parameters<ChartInternalApi["render"]>[1]>;
 
 type ChartTokens = Record<string, string>;
 
@@ -135,7 +135,7 @@ Object.assign(catalog, {
  value: item.value,
  itemStyle: {
  color: palette[i % palette.length],
- borderColor: t.surface,
+ borderColor: t.border,
  borderWidth: 2,
  },
  }));
@@ -214,7 +214,6 @@ Object.assign(catalog, {
  group: "core",
  dataKeys: ["labels", "groups", "amountLabel", "frequencyLabel", "ticketLabel"],
  render(el: HTMLElement, data: BubbleData): ChartController | null {
- const t = tokens();
  const u = ui();
  const { labels, groups, amountLabel, frequencyLabel, ticketLabel } = data;
  const palette = api.ui.palette() || api.ui.charts(9);
@@ -288,7 +287,7 @@ Object.assign(catalog, {
  name: frequencyLabel,
  type: "custom",
  encode: { x: 0, y: 1 },
- renderItem: (params: unknown, api: CustomRenderAPI): ChartOption => {
+ renderItem: (_params: unknown, api: CustomRenderAPI): ChartOption => {
  const start = api.coord([api.value(0), 0]);
  const end = api.coord([api.value(0) + binWidth, api.value(1)]);
  return {
@@ -394,7 +393,7 @@ Object.assign(catalog, {
  const u = ui();
  const {
  categories, months, matrix, seriesName, amountLabel,
- visualMin, visualMax, highLabel, lowLabel,
+ visualMin, visualMax,
  } = data;
  const palette = Array.isArray(data.colors) && data.colors.length
  ? data.colors
@@ -434,7 +433,7 @@ Object.assign(catalog, {
  fontWeight: "bold",
  formatter: (p: HeatmapLabelParam): string => p.value[2] == null ? "" : String(p.value[2]),
  },
- itemStyle: { borderColor: t.surface, borderWidth: 2, borderRadius: 2 },
+ itemStyle: { borderColor: t.border, borderWidth: 2, borderRadius: 2 },
  emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
  }],
  });

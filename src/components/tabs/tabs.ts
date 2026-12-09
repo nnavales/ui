@@ -1,8 +1,23 @@
-import { createComponent, type ComponentController } from "../../internal/component.js";
+import { createComponent, type ComponentApi, type ComponentController, type ElementController, type ValueController } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
 import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 
-export type TabsController = ComponentController;
+export type TabsItemOptions = {
+ value: string;
+ label: string;
+ content?: string | Node;
+ disabled?: boolean;
+};
+
+export type TabsOptions = {
+ items?: TabsItemOptions[];
+ value?: string;
+ label?: string;
+ className?: string;
+};
+
+export type TabsController = ComponentController & ValueController<string>;
 export type TabsChangeDetail = { value: string };
 
 let uid = 0;
@@ -47,7 +62,7 @@ function mount(tabs: HTMLElement): TabsController {
 
   if (list) {
     list.setAttribute("role", "tablist");
-    const label = list.getAttribute("aria-label") || tabs.getAttribute("aria-label") || (resolveLocale(tabs).language === "es" ? "Pestañas" : "Tabs");
+    const label = list.getAttribute("aria-label") || tabs.getAttribute("aria-label") || t("tabs.label", resolveLocale(tabs).language);
     list.setAttribute("aria-label", label);
     list.removeAttribute("aria-orientation");
   }
@@ -125,7 +140,16 @@ function mount(tabs: HTMLElement): TabsController {
   const fallbackValue = fallback ? triggerValue(fallback) : undefined;
   activate(initialValue ?? fallbackValue, false);
 
+  const activeValue = (): string => {
+    const active = triggers.find((trigger) => trigger.getAttribute("aria-selected") === "true");
+    return active ? triggerValue(active) ?? "" : "";
+  };
+
   return {
+    getValue: activeValue,
+    setValue(value: string): void {
+      activate(value);
+    },
     destroy(): void {
       for (const remove of listeners) remove();
       listeners.length = 0;
@@ -133,4 +157,54 @@ function mount(tabs: HTMLElement): TabsController {
   };
 }
 
-export const Tabs = createComponent<HTMLElement, TabsController>(".tabs", mount);
+const component = createComponent<HTMLElement, TabsController>(".tabs", mount);
+
+export type TabsApi = ComponentApi<HTMLElement, TabsController> & {
+  create(options?: TabsOptions): HTMLElement;
+  mount(container: HTMLElement | null, options?: TabsOptions): ElementController<TabsController> | null;
+};
+
+function create(options: TabsOptions = {}): HTMLElement {
+  const root = document.createElement("div");
+  root.className = "tabs" + (options.className ? ` ${options.className}` : "");
+  if (options.label) root.setAttribute("aria-label", options.label);
+  const list = document.createElement("div");
+  list.className = "tabs-list";
+  const items = options.items ?? [];
+  const initial = options.value ?? items.find((item) => !item.disabled)?.value;
+  for (const entry of items) {
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "tabs-trigger";
+    trigger.dataset.value = entry.value;
+    trigger.textContent = entry.label;
+    trigger.disabled = Boolean(entry.disabled);
+    trigger.setAttribute("aria-selected", String(entry.value === initial));
+    list.append(trigger);
+
+    const panel = document.createElement("div");
+    panel.className = "tabs-content";
+    panel.dataset.value = entry.value;
+    panel.hidden = entry.value !== initial;
+    if (entry.content instanceof Node) panel.append(entry.content);
+    else if (entry.content) panel.textContent = entry.content;
+    root.append(panel);
+  }
+  root.prepend(list);
+  return root;
+}
+
+function mountElement(container: HTMLElement | null, options: TabsOptions = {}): ElementController<TabsController> | null {
+  if (!container) return null;
+  const el = create(options);
+  container.appendChild(el);
+  return component.init(el)[0] ?? null;
+}
+
+export const Tabs: TabsApi = {
+  init: component.init,
+  of: component.of,
+  destroy: component.destroy,
+  create,
+  mount: mountElement,
+};

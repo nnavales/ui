@@ -121,10 +121,11 @@ export const Overview = {
               ${apiRow("Grupos", "command-group / command-label", "Agrupación opcional.")}
               ${apiRow("Estado", "command-empty / aria-disabled", "Sin resultados o item deshabilitado.")}
               ${apiRow("Runtime", "data-highlighted", "Highlight controlado por JS.")}
-              ${apiRow("Evento", "commandaction { value }", "Al elegir un item.")}
               ${apiRow("Inline", ".command", "Uso directo en página/panel.")}
               ${apiRow("Dialog", "dialog.command-dialog (host de Modal)", "Patrón command palette en modal; cierra y resetea al cerrarse.")}
               ${apiRow("JS", "Command.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Controller", "open/close/toggle/isOpen", "Control de visibilidad cuando se usa como palette.")}
+              ${apiRow("Evento", "commandaction", "Detail: <code>{ value }</code>.")}
             </tbody>
           </table>
         </div>

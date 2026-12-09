@@ -18,19 +18,23 @@
                 gap: var(--spacing-2);
                 align-items: center;
                 padding: var(--spacing-3) var(--spacing-4);
-                background: transparent;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
             }
             .layout {
                 display: grid;
-                grid-template-columns: auto 1fr;
+                grid-template-columns: auto minmax(0, 1fr);
                 min-height: 100dvh;
             }
             .content {
                 min-width: 0;
             }
             main {
-                padding: var(--spacing-4);
+                padding: clamp(var(--spacing-4), 3vw, var(--spacing-8));
                 min-width: 0;
+                width: 100%;
+                max-width: calc(var(--u) * 380);
+                margin-inline: auto;
             }
             body[data-sidebar-collapsed] .layout {
                 grid-template-columns: auto 1fr;
@@ -58,30 +62,136 @@
                 display: none;
             }
             .catalog-group {
-                margin-block-end: calc(var(--u) * 12);
+                max-width: calc(var(--u) * 250);
+                margin-inline: auto;
+                margin-block-end: calc(var(--u) * 14);
+            }
+            .catalog-group > h2 {
+                padding-bottom: var(--spacing-3);
+                border-bottom: 1px solid var(--border);
+                margin-bottom: var(--spacing-6);
             }
             .catalog-component {
-                margin-block-start: calc(var(--u) * 8);
+                margin-block-start: calc(var(--u) * 10);
             }
-            .catalog-component > h3 {
-                margin-block-end: var(--spacing-1);
+            .catalog-component > h2 {
+                letter-spacing: -0.01em;
             }
             .story {
-                padding: var(--spacing-3);
-                margin-block-start: var(--spacing-3);
+                margin-block-start: calc(var(--u) * 5);
+                border: 1px solid var(--border);
+                border-radius: calc(var(--radius) + 2px);
+                background: var(--surface);
+                overflow: hidden;
+            }
+            .story-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--spacing-3);
+                padding: var(--spacing-3) var(--spacing-4);
+                border-block-end: 1px solid var(--border);
+                background: color-mix(in srgb, var(--foreground) 3%, var(--surface));
+            }
+            .story-title {
+                margin: 0;
+                color: var(--muted-foreground);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+            .story-body {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: calc(var(--u) * 4);
+                min-width: 0;
+                padding: clamp(var(--spacing-4), 4vw, var(--spacing-8));
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+            }
+            .story-body > * {
+                min-width: 0;
+                max-width: 100%;
+            }
+            .story-api-toggle {
+                display: inline-flex;
+                flex-shrink: 0;
+                align-items: center;
+                gap: var(--spacing-1);
+                padding: var(--spacing-1) var(--spacing-2);
                 border: 1px solid var(--border);
                 border-radius: var(--radius);
-                background: var(--bg);
+                background: var(--surface);
+                box-shadow: var(--edge);
+                font-family: inherit;
+                font-size: var(--text-xs);
+                font-weight: var(--font-medium);
+                line-height: normal;
+                color: var(--muted-foreground);
+                cursor: pointer;
+                user-select: none;
+                transition:
+                    background-color var(--duration-fast) var(--ease-out),
+                    color var(--duration-fast) var(--ease-out),
+                    box-shadow var(--duration-fast) var(--ease-out);
             }
-            .story h4 {
-                margin-block-end: var(--spacing-2);
+            .story-api-toggle:hover,
+            .story-api-toggle[aria-expanded="true"] {
+                background: var(--hover);
+                color: var(--foreground);
+            }
+            .story-api-toggle:focus-visible {
+                outline: 2px solid var(--ring, var(--foreground));
+                outline-offset: 2px;
+            }
+            .story-api-icon,
+            .story-api-chevron {
+                inline-size: calc(var(--u) * 2.5);
+                block-size: calc(var(--u) * 2.5);
+                flex-shrink: 0;
+                display: block;
+            }
+            .story-api-chevron {
+                transition: transform var(--duration-fast) var(--ease-out);
+            }
+            .story-api-toggle[aria-expanded="true"] .story-api-chevron {
+                transform: rotate(180deg);
+            }
+            .story-api-panel {
+                padding: clamp(var(--spacing-4), 4vw, var(--spacing-8));
+                border-block-end: 1px solid var(--border);
+                background: color-mix(in srgb, var(--foreground) 3%, var(--surface));
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                animation: story-api-in var(--duration-fast) var(--ease-out);
+            }
+            .story-api-panel[hidden] {
+                display: none;
+            }
+            .story-api-panel p.story-api-heading {
+                margin: 0;
+                font-size: var(--text-xs);
+                font-weight: var(--font-semibold);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--foreground);
+            }
+            @keyframes story-api-in {
+                from {
+                    opacity: 0;
+                    transform: translateY(calc(var(--u) * -1));
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
             }
             #sidebar-toggle {
                 display: none;
             }
             @media (max-width: 900px) {
                 .layout {
-                    grid-template-columns: 1fr;
+                    grid-template-columns: minmax(0, 1fr);
                 }
                 #sidebar-toggle {
                     display: inline-flex;
@@ -93,7 +203,7 @@
         <div class="layout">
             <aside class="sidebar no-print" id="nav" aria-label="Catalog">
                 <div class="sidebar-header">
-                    <span class="sidebar-title">UI Library</span>
+                    <span class="sidebar-title heading-2">UI Library</span>
                 </div>
                 <nav class="sidebar-nav" id="nav-groups" aria-label="Components">
                     <div class="sidebar-group" id="sidebar-actions">
@@ -114,6 +224,23 @@
                                 <circle cx="12" cy="12" r="9" />
                             </svg>
                             <span>Theme</span>
+                        </button>
+                        <button class="sidebar-link" id="search-cmd" type="button">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="16"
+                                height="16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </svg>
+                            <span>Search</span>
                         </button>
                         <button class="sidebar-link" id="density" type="button">
                             <svg
@@ -196,34 +323,6 @@
                             <option value="es">es</option>
                             <option value="es-AR">es-AR</option>
                             <option value="es-ES">es-ES</option>
-                        </select>
-                    </label>
-                    <label
-                        class="detail"
-                        style="display: flex; align-items: center; gap: var(--spacing-1)"
-                    >
-                        tz
-                        <select
-                            id="tz-select"
-                            class="input"
-                            style="height: calc(var(--u) * 7); width: calc(var(--u) * 52)"
-                        >
-                            <option value="">system</option>
-                            <option value="UTC">UTC</option>
-                            <option value="America/New_York">America/New_York</option>
-                            <option value="America/Chicago">America/Chicago</option>
-                            <option value="America/Denver">America/Denver</option>
-                            <option value="America/Los_Angeles">America/Los_Angeles</option>
-                            <option value="America/Argentina/Buenos_Aires">
-                                America/Argentina/Buenos_Aires
-                            </option>
-                            <option value="America/Mexico_City">America/Mexico_City</option>
-                            <option value="America/Sao_Paulo">America/Sao_Paulo</option>
-                            <option value="Europe/London">Europe/London</option>
-                            <option value="Europe/Madrid">Europe/Madrid</option>
-                            <option value="Europe/Berlin">Europe/Berlin</option>
-                            <option value="Asia/Tokyo">Asia/Tokyo</option>
-                            <option value="Australia/Sydney">Australia/Sydney</option>
                         </select>
                     </label>
                     <label

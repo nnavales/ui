@@ -80,8 +80,9 @@ export const Overview = {
               ${apiRow("Input", "data-align", "Alineación: <code>start|center|end</code>.")}
               ${apiRow("Estado", "data-open / data-placement", "Runtime-owned.")}
               ${apiRow("Evento", "popoverchange", "Detalle: <code>{ open: boolean }</code>.")}
-              ${apiRow("JS API", "Popover.init/of/destroy", "Ciclo de vida.")}
-              ${apiRow("Controller", "open/close/destroy", "Control programático.")}
+              ${apiRow("JS", "Popover.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("JS", "Popover.create/mount", "Crea o monta un popover desde opciones.")}
+              ${apiRow("Controller", "open/close/toggle/isOpen", "Control programático.")}
             </tbody>
           </table>
         </div>

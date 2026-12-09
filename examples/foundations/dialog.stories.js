@@ -40,7 +40,7 @@ export const Overview = {
       d.innerHTML = `
         <div class="dialog-header">${withIcon ? `<span class="dialog-icon">${icon().outerHTML}</span>` : ""}
           <h2 class="dialog-title" id="${id}-title">${destructive ? "Delete project" : "Dialog title"}</h2>
-          <p class="dialog-description">A short description of the action and its consequences.</p>
+          <p class="dialog-description detail">A short description of the action and its consequences.</p>
         </div>
         <div class="dialog-content">Dialog body content goes here.</div>
         <div class="dialog-footer">
@@ -84,7 +84,7 @@ export const Overview = {
               ${apiRow("Ícono", "dialog-icon", "Ícono opcional en el header.")}
               ${apiRow("Layout", "dialog-centered", "Centra header, contenido y acciones.")}
               ${apiRow("Variante", "dialog-destructive", "Tono destructivo para el ícono/acción.")}
-              ${apiRow("Comportamiento", "Modal", "Dialog consume Modal. Usá <code>Modal.init/open/close</code>; <code>.dialog</code> actúa como host.")}
+              ${apiRow("Comportamiento", "Modal", "Dialog consume Modal. <code>.dialog</code> actúa como host; el controller expone <code>open/close/toggle/isOpen</code>.")}
             </tbody>
           </table>
         </div>

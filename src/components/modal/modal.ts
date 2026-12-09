@@ -1,13 +1,18 @@
-import { createComponent, type ComponentApi } from "../../internal/component.js";
+import { createComponent, type ComponentApi, type ComponentController, type ElementController, type OpenableController } from "../../internal/component.js";
 import { emit, findAll } from "../../internal/dom.js";
 
 export type ModalHost = HTMLElement;
 
 export type ModalChangeDetail = { open: boolean };
 
-export type ModalController = {
- destroy(): void;
+export type ModalOptions = {
+  id?: string;
+  label?: string;
+  className?: string;
+  content?: string | Node;
 };
+
+export type ModalController = OpenableController & ComponentController;
 
 type ModalState = {
  overlay: HTMLDivElement | null;
@@ -221,11 +226,17 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
 export type ModalApi = ComponentApi<ModalHost, ModalController> & {
  open(host: HTMLElement | null | undefined, trigger?: HTMLElement | null): void;
  close(host: HTMLElement | null | undefined): void;
+ create(options?: ModalOptions): HTMLElement;
+ mount(container: HTMLElement | null, options?: ModalOptions): ElementController<ModalController> | null;
 };
 
 const modal = createComponent<ModalHost, ModalController>(".modal, .dialog", (host) => {
  host.hidden = true;
  return {
+ open: (): void => open(host),
+ close: (): void => close(host),
+ toggle: (): void => { if (stack.includes(host)) close(host); else open(host); },
+ isOpen: (): boolean => stack.includes(host),
  destroy: (): void => destroyHost(host),
  };
 });
@@ -266,7 +277,7 @@ const bindCloseButtons = (root: ParentNode): void => {
  });
 };
 
-const init = (root: ParentNode = document): ModalController[] => {
+const init = (root: ParentNode = document): ElementController<ModalController>[] => {
  const controllers = modal.init(root);
  bindTriggers(root);
  bindCloseButtons(root);
@@ -288,4 +299,36 @@ const destroy = (root: ParentNode = document): void => {
  modal.destroy(root);
 };
 
-export const Modal: ModalApi = { open, close, init, destroy, of: modal.of };
+function create(options: ModalOptions = {}): HTMLElement {
+ const host = document.createElement("div");
+ host.className = "modal" + (options.className ? ` ${options.className}` : "");
+ if (options.id) host.id = options.id;
+ host.hidden = true;
+ host.setAttribute("role", "dialog");
+ host.setAttribute("aria-modal", "true");
+ if (options.label) host.setAttribute("aria-label", options.label);
+ const content = document.createElement("div");
+ content.className = "stack";
+ content.style.gap = "var(--spacing-3)";
+ if (options.content instanceof Node) content.append(options.content);
+ else if (options.content) content.textContent = options.content;
+ host.append(content);
+ return host;
+}
+
+function mountElement(container: HTMLElement | null, options: ModalOptions = {}): ElementController<ModalController> | null {
+ if (!container) return null;
+ const host = create(options);
+ container.appendChild(host);
+ return init(host)[0] ?? null;
+}
+
+export const Modal: ModalApi = {
+ open,
+ close,
+ init,
+ destroy,
+ of: modal.of,
+ create,
+ mount: mountElement,
+};

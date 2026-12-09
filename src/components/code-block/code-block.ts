@@ -1,5 +1,6 @@
-import { createComponent, type ComponentApi, type ComponentController } from "../../internal/component.js";
+import { createComponent, type ComponentApi, type ComponentController, type ElementController } from "../../internal/component.js";
 import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 import { Icons } from "../icon/icons.js";
 import { getPeer } from "../../internal/environments.js";
 
@@ -26,9 +27,12 @@ function mount(block: HTMLElement): CodeBlockController {
  const listeners: Array<() => void> = [];
  let feedbackTimer: ReturnType<typeof setTimeout> | undefined;
  const lang = resolveLocale(block).language;
- const strings = lang === "es"
-  ? { showMore: "Mostrar más", showLess: "Mostrar menos", copyCode: "Copiar código", copied: "Copiado" }
-  : { showMore: "Show more", showLess: "Show less", copyCode: "Copy code", copied: "Copied" };
+ const strings = {
+  showMore: t("codeBlock.showMore", lang),
+  showLess: t("codeBlock.showLess", lang),
+  copyCode: t("codeBlock.copyCode", lang),
+  copied: t("codeBlock.copied", lang),
+ };
 
  const code = block.querySelector("code[class*='language-']");
  if (code && prism) prism.highlightElement(code);
@@ -133,7 +137,7 @@ const component = createComponent<HTMLElement, CodeBlockController>(".code-block
 
 export type CodeBlockApi = ComponentApi<HTMLElement, CodeBlockController>;
 
-function init(root: ParentNode = document): CodeBlockController[] {
+function init(root: ParentNode = document): ElementController<CodeBlockController>[] {
  const prism = getPeer<PrismLike>("Prism");
  if (!prism) {
  if (!loadListenerRegistered) {

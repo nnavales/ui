@@ -1,6 +1,7 @@
-import { type ComponentApi } from "../../internal/component.js";
+import { type ComponentApi, type ValueController } from "../../internal/component.js";
 import { emit, findAll } from "../../internal/dom.js";
 import { resolveLocale, type Language } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 import { Icons } from "../icon/icons.js";
 import { Select } from "../select/select.js";
 
@@ -19,19 +20,16 @@ export type CalendarSettings = {
  min?: DateInput;
  max?: DateInput;
  label?: string;
- onSelect?: (value: Date | null) => void;
- onNavigate?: (view: Date) => void;
- onHover?: (value: Date | null) => void;
- onFocusMove?: (value: Date) => void;
 };
 export type CalendarChangeDetail = { value: string };
+export type CalendarNavigateDetail = { view: Date };
+export type CalendarHoverDetail = { value: Date | null };
+export type CalendarFocusMoveDetail = { value: Date };
 
-export type CalendarController = {
+export type CalendarController = ValueController<string | null> & {
  element: HTMLDivElement;
- /** Selected date as YYYY-MM-DD, or null. */
+ /** @deprecated use getValue() */
  value(): string | null;
- /** Set selected date (YYYY-MM-DD) or clear with null. */
- setValue(value: string | null): void;
  render(props?: Partial<CalendarState>): void;
  preview(props: Partial<CalendarState>): void;
  moveFocus(value: Date): void;
@@ -124,25 +122,15 @@ function unregister(controller: CalendarController): void {
  }
 }
 
-const STRINGS = {
- en: { calendar: "Calendar", previousMonth: "Previous month", nextMonth: "Next month", month: "Month", year: "Year" },
- es: { calendar: "Calendario", previousMonth: "Mes anterior", nextMonth: "Mes siguiente", month: "Mes", year: "Año" },
-} as const;
-
 function mount(container: HTMLElement, settings?: CalendarSettings): CalendarController {
  const resolved = resolveLocale(container);
  const language = settings?.locale ?? resolved.language;
  const weekStart = resolved.weekStart;
- const strings = STRINGS[language];
 
  const options = {
  min: settings?.min ?? null,
  max: settings?.max ?? null,
- label: settings?.label ?? strings.calendar,
- onSelect: settings?.onSelect ?? (() => {}),
- onNavigate: settings?.onNavigate ?? (() => {}),
- onHover: settings?.onHover ?? (() => {}),
- onFocusMove: settings?.onFocusMove ?? (() => {}),
+ label: settings?.label ?? t("calendar.label", language),
  locale: language,
  mode: settings?.mode ?? readMode(container),
  };
@@ -172,13 +160,29 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  const nav = target.closest<HTMLElement>(".calendar-nav-previous, .calendar-nav-next");
  if (nav) {
  const step = nav.classList.contains("calendar-nav-next") ? 1 : -1;
- options.onNavigate(date.addMonths(state.view, step));
+ const view = date.addMonths(state.view, step);
+ render({ view });
+ emit(container, "calendarnavigate", { view } satisfies CalendarNavigateDetail);
  return;
  }
  const day = target.closest<HTMLButtonElement>(".calendar-day");
  if (!day || day.disabled) return;
  const selected = cellDates.get(day);
- if (selected) options.onSelect(selected);
+ if (!selected) return;
+ const view = new Date(selected.getFullYear(), selected.getMonth(), 1);
+ if (options.mode === "range") {
+ const { start, end } = state.selected;
+ if (!start || end) {
+ render({ view, selected: { start: selected, end: null }, hover: null, focusDate: selected });
+ } else if (date.compare(selected, start) < 0) {
+ render({ view, selected: { start: selected, end: start }, focusDate: selected });
+ } else {
+ render({ view, selected: { start, end: selected }, focusDate: selected });
+ }
+ } else {
+ render({ view, selected: { start: selected, end: selected }, focusDate: selected });
+ }
+ emit(container, "calendarchange", { value: date.key(selected) } satisfies CalendarChangeDetail);
  };
  element.addEventListener("click", onClick);
 
@@ -192,11 +196,11 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  const raw = detail.value;
  const value = typeof raw === "number" ? raw : typeof raw === "string" ? Number(raw) : NaN;
  if (Number.isNaN(value)) return;
- if (select.classList.contains("calendar-caption-month")) {
- options.onNavigate(new Date(state.view.getFullYear(), value, 1));
- } else {
- options.onNavigate(new Date(value, state.view.getMonth(), 1));
- }
+ const view = select.classList.contains("calendar-caption-month")
+ ? new Date(state.view.getFullYear(), value, 1)
+ : new Date(value, state.view.getMonth(), 1);
+ render({ view });
+ emit(container, "calendarnavigate", { view } satisfies CalendarNavigateDetail);
  };
  element.addEventListener("selectchange", onSelectChange);
 
@@ -206,11 +210,16 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  const day = target.closest<HTMLButtonElement>(".calendar-day");
  if (!day || day.disabled) return;
  const hovered = cellDates.get(day);
- if (hovered) options.onHover(hovered);
+ if (!hovered) return;
+ preview({ hover: hovered });
+ emit(container, "calendarhover", { value: hovered } satisfies CalendarHoverDetail);
  };
  element.addEventListener("pointerover", onPointerOver);
 
- const onPointerLeave = (): void => options.onHover(null);
+ const onPointerLeave = (): void => {
+ preview({ hover: null });
+ emit(container, "calendarhover", { value: null } satisfies CalendarHoverDetail);
+ };
  element.addEventListener("pointerleave", onPointerLeave);
 
  const onKeydown = (event: KeyboardEvent): void => {
@@ -234,7 +243,13 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  else return;
 
  event.preventDefault();
- options.onFocusMove(next);
+ const view = state.view;
+ if (next.getMonth() !== view.getMonth() || next.getFullYear() !== view.getFullYear()) {
+ render({ view: new Date(next.getFullYear(), next.getMonth(), 1), focusDate: next });
+ } else {
+ moveFocus(next);
+ }
+ emit(container, "calendarfocusmove", { value: next } satisfies CalendarFocusMoveDetail);
  };
  element.addEventListener("keydown", onKeydown);
 
@@ -304,8 +319,8 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
 
  const caption = renderCaption(year, month, months, locale);
  const navigation = `<div class="calendar-nav">
- <button class="btn btn-icon calendar-nav-previous" type="button" aria-label="${strings.previousMonth}">${ICONS.previous}</button>
- <button class="btn btn-icon calendar-nav-next" type="button" aria-label="${strings.nextMonth}">${ICONS.next}</button>
+ <button class="btn btn-icon calendar-nav-previous" type="button" aria-label="${t('calendar.prevMonth', language)}">${ICONS.previous}</button>
+ <button class="btn btn-icon calendar-nav-next" type="button" aria-label="${t('calendar.nextMonth', language)}">${ICONS.next}</button>
  </div>`;
 
  const first = new Date(year, month, 1);
@@ -381,13 +396,13 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  });
  return `<div class="calendar-caption">
  <div class="select calendar-caption-month">
- <button class="${triggerClass}" type="button" aria-label="${strings.month}">
+ <button class="${triggerClass}" type="button" aria-label="${t('calendar.month', language)}">
  <span class="select-value">${escapeHtml(months[month])}</span>
  </button>
  <div class="select-content"><div class="select-group">${monthOptions}</div></div>
  </div>
  <div class="select calendar-caption-year">
- <button class="${triggerClass}" type="button" aria-label="${strings.year}">
+ <button class="${triggerClass}" type="button" aria-label="${t('calendar.year', language)}">
  <span class="select-value">${year}</span>
  </button>
  <div class="select-content"><div class="select-group">${years}</div></div>
@@ -410,6 +425,9 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  const controller: CalendarController = {
  element,
  value() {
+ return state.selected.start ? date.key(state.selected.start) : null;
+ },
+ getValue() {
  return state.selected.start ? date.key(state.selected.start) : null;
  },
  setValue(value) {
@@ -443,30 +461,6 @@ function initHost(host: HTMLElement): CalendarController {
  const controller = mount(host, {
  min: host.dataset.min,
  max: host.dataset.max,
- onNavigate(view) {
- controller.render({ view });
- },
- onFocusMove(next) {
- const view = controller.getView();
- if (next.getMonth() !== view.getMonth() ||
- next.getFullYear() !== view.getFullYear()) {
- controller.render({
- view: new Date(next.getFullYear(), next.getMonth(), 1),
- focusDate: next,
- });
- } else {
- controller.moveFocus(next);
- }
- },
- onSelect(selected) {
- if (!selected) return;
- controller.render({
- view: new Date(selected.getFullYear(), selected.getMonth(), 1),
- selected: { start: selected, end: selected },
- focusDate: selected,
- });
- emit(host, "calendarchange", { value: date.key(selected) } satisfies CalendarChangeDetail);
- },
  });
 
  controller.render({
@@ -496,7 +490,13 @@ function init(root: ParentNode = document): CalendarController[] {
 }
 
 function of(element: Element | null | undefined): CalendarController | undefined {
- return element ? registry.get(element) : undefined;
+ let node: Element | null = element ?? null;
+ while (node) {
+ const controller = registry.get(node);
+ if (controller) return controller;
+ node = node.parentElement;
+ }
+ return undefined;
 }
 
 function destroy(root: ParentNode = document): void {

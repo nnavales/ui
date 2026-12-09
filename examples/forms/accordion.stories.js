@@ -85,7 +85,9 @@ export const Overview = {
               ${apiRow("Estado inicial", "aria-expanded=\"true\"", "Abre item al inicializar.")}
               ${apiRow("Múltiple", "data-multiple", "Permite varios items abiertos.")}
               ${apiRow("Disabled", "disabled en trigger", "Deshabilita item.")}
-              ${apiRow("JS", "Accordion.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("JS", "Accordion.init/of/destroy", "Ciclo de vida. <code>of</code> busca ancestros.")}
+              ${apiRow("JS", "Accordion.create/mount", "Crea desde <code>{ items, multiple, className }</code>.")}
+              ${apiRow("Controller", "open/close/toggle/isOpen/getValue/setValue", "Control por <code>data-value</code> del item.")}
               ${apiRow("Evento", "accordionchange", "Detail: { item, open }.")}
             </tbody>
           </table>

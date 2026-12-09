@@ -1,7 +1,8 @@
-import { createComponent, type ComponentApi } from "../../internal/component.js";
+import { createComponent, type ComponentApi, type ElementController, type OpenableController } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
 import { resolveLocale, type Language } from "../../internal/locale.js";
-import { Calendar } from "../calendar/calendar.js";
+import { t } from "../../internal/i18n.js";
+import { Calendar, type CalendarChangeDetail, type CalendarController, type CalendarFocusMoveDetail, type CalendarHoverDetail, type CalendarNavigateDetail } from "../calendar/calendar.js";
 import { Icons } from "../icon/icons.js";
 import { Popover } from "../popover/popover.js";
 
@@ -18,22 +19,6 @@ type CalendarDate = {
  addMonths(value: Date, amount: number): Date;
  compare(a: Date, b: Date): number;
  daysInMonth(year: number, month: number): number;
-};
-
-type Selection = { start: Date | null; end: Date | null };
-
-type CalendarController = {
- element: HTMLElement;
- render(props: {
- view?: Date;
- selected?: Selection;
- hover?: Date | null;
- focusDate?: Date | null;
- }): void;
- preview(props: { selected?: Selection; hover?: Date | null }): void;
- moveFocus(value: Date): void;
- getView(): Date;
- destroy(): void;
 };
 
 type PickerState = {
@@ -57,8 +42,6 @@ type PickerState = {
 
 type Preset = {
  id: string;
- en: string;
- es: string;
  get(today: Date): [Date, Date];
 };
 
@@ -69,6 +52,22 @@ export type PickerValue = {
  end: string | null;
  value: string;
 };
+
+export type DatePickerOptions = {
+ mode?: "single" | "range";
+ value?: ValueInput;
+ format?: string;
+ min?: DateInput;
+ max?: DateInput;
+ locale?: Language;
+ presets?: boolean;
+ label?: string;
+ /** @deprecated use label */
+ ariaLabel?: string;
+ className?: string;
+};
+
+export type DatePickerChangeDetail = PickerValue;
 
 
 const states = new WeakMap<HTMLElement, PickerState>();
@@ -92,26 +91,30 @@ function ensureCalendar(): boolean {
 }
 
 const PRESETS: Preset[] = [
- { id: "today", en: "Today", es: "Hoy", get: (t) => [t, t] },
- { id: "yesterday", en: "Yesterday", es: "Ayer", get: (t) => [date.addDays(t, -1), date.addDays(t, -1)] },
- { id: "last7", en: "Last 7 days", es: "Últimos 7 días", get: (t) => [date.addDays(t, -6), t] },
- { id: "last30", en: "Last 30 days", es: "Últimos 30 días", get: (t) => [date.addDays(t, -29), t] },
+ { id: "today", get: (t) => [t, t] },
+ { id: "yesterday", get: (t) => [date.addDays(t, -1), date.addDays(t, -1)] },
+ { id: "last7", get: (t) => [date.addDays(t, -6), t] },
+ { id: "last30", get: (t) => [date.addDays(t, -29), t] },
  {
  id: "thismonth",
- en: "This month",
- es: "Este mes",
  get: (t) => [new Date(t.getFullYear(), t.getMonth(), 1), t],
  },
  {
  id: "lastmonth",
- en: "Last month",
- es: "Mes pasado",
  get: (t) => [
  new Date(t.getFullYear(), t.getMonth() - 1, 1),
  new Date(t.getFullYear(), t.getMonth(), 0),
  ],
  },
 ];
+const PRESET_LABEL_KEY: Record<string, string> = {
+ today: "datePicker.preset.today",
+ yesterday: "datePicker.preset.yesterday",
+ last7: "datePicker.preset.last7",
+ last30: "datePicker.preset.last30",
+ thismonth: "datePicker.preset.thisMonth",
+ lastmonth: "datePicker.preset.lastMonth",
+};
 
 const ordinal = (value: number): string => {
  const mod100 = value % 100;
@@ -201,7 +204,7 @@ function render(host: HTMLElement): void {
  const text = display(host);
 
  if (state.valueElement) state.valueElement.textContent = text;
- const baseLabel = host.getAttribute("aria-label") || (state.locale === "es" ? "Elige una fecha" : "Choose a date");
+ const baseLabel = host.getAttribute("aria-label") || t("datePicker.chooseDate", state.locale);
  state.trigger.setAttribute("aria-label", text ? `${baseLabel}: ${text}` : baseLabel);
 
  state.calendar?.render({
@@ -274,14 +277,17 @@ function setValue(host: HTMLElement, input: ValueInput): void {
  change(host);
 }
 
-export type DatePickerController = { destroy(): void };
+export type DatePickerController = OpenableController & {
+ destroy(): void;
+ getValue(): PickerValue;
+ getText(): string;
+ setValue(input: ValueInput): void;
+};
 
 export type DatePickerApi = ComponentApi<HTMLElement, DatePickerController> & {
- open(host: HTMLElement | null | undefined): void;
- close(host: HTMLElement | null | undefined): void;
- getValue(host: HTMLElement): PickerValue;
- setValue(host: HTMLElement, input: ValueInput): void;
  format(value: Date | null | undefined, pattern: string, locale: Language): string;
+ create(options?: DatePickerOptions): HTMLElement;
+ mount(container: HTMLElement | null, options?: DatePickerOptions): ElementController<DatePickerController> | null;
 };
 
 const component = createComponent<HTMLElement, DatePickerController>(".date-picker", (host) => {
@@ -312,11 +318,18 @@ const component = createComponent<HTMLElement, DatePickerController>(".date-pick
  };
 
  if (!trigger || !content || !calendarSlot) {
- return { destroy };
+ return {
+ destroy,
+ open: () => {},
+ close: () => {},
+ toggle: () => {},
+ isOpen: () => false,
+ getValue: () => ({ start: null, end: null, value: '' }),
+ getText: () => "",
+ setValue: () => {},
+ };
  }
 
- const secondary = host.classList.contains("date-picker-secondary");
- if (secondary) calendarSlot.classList.add("calendar-basic-secondary");
 
  if (!host.id) host.id = `date-picker-${++uid}`;
 
@@ -354,9 +367,10 @@ const component = createComponent<HTMLElement, DatePickerController>(".date-pick
  if (mode === "single") state.end = state.start;
  states.set(host, state);
 
- const strings = locale === "es"
-  ? { calendar: "Calendario", chooseDate: "Elige una fecha" }
-  : { calendar: "Calendar", chooseDate: "Choose a date" };
+ const strings = {
+  calendar: t("calendar.label", locale),
+  chooseDate: t("datePicker.chooseDate", locale),
+ };
 
  state.calendar = Calendar.mount(calendarSlot, {
  locale,
@@ -364,20 +378,34 @@ const component = createComponent<HTMLElement, DatePickerController>(".date-pick
  min,
  max,
  label: strings.calendar,
- onSelect: (value) => { if (value) select(host, value); },
- onNavigate: (view) => {
+ });
+
+ calendarSlot.addEventListener("calendarchange", (event) => {
+ const value = (event as CustomEvent<CalendarChangeDetail>).detail?.value;
+ const selected = value ? date.parseKey(value) : null;
+ if (selected) select(host, selected);
+ });
+
+ calendarSlot.addEventListener("calendarnavigate", (event) => {
+ const view = (event as CustomEvent<CalendarNavigateDetail>).detail?.view;
+ if (!view) return;
  state.view = view;
  render(host);
- },
- onHover: (value) => {
+ });
+
+ calendarSlot.addEventListener("calendarhover", (event) => {
+ const value = (event as CustomEvent<CalendarHoverDetail>).detail?.value ?? null;
  if (state.hover === value) return;
  state.hover = value;
  state.calendar?.preview({
  selected: { start: state.start, end: state.end },
  hover: state.hover,
  });
- },
- onFocusMove: (value) => {
+ });
+
+ calendarSlot.addEventListener("calendarfocusmove", (event) => {
+ const value = (event as CustomEvent<CalendarFocusMoveDetail>).detail?.value;
+ if (!value) return;
  state.focusDate = value;
  if (date.compare(value, state.view) < 0 || date.compare(value, date.addMonths(state.view, 1)) >= 0) {
  state.view = new Date(value.getFullYear(), value.getMonth(), 1);
@@ -385,13 +413,12 @@ const component = createComponent<HTMLElement, DatePickerController>(".date-pick
  } else {
  state.calendar?.moveFocus(value);
  }
- },
  });
 
  if (presetsSlot) {
  presetsSlot.innerHTML = PRESETS.map(
  (preset) =>
- `<button class="date-picker-preset" type="button" data-value="${preset.id}">${preset[locale]}</button>`
+ `<button class="date-picker-preset" type="button" data-value="${preset.id}">${t(PRESET_LABEL_KEY[preset.id] || preset.id, locale)}</button>`
  ).join("");
  state.presetButtons = Array.from(presetsSlot.querySelectorAll<HTMLElement>(".date-picker-preset"));
  presetTarget = presetsSlot;
@@ -415,10 +442,19 @@ const component = createComponent<HTMLElement, DatePickerController>(".date-pick
  }
 
  render(host);
- return { destroy };
+ return {
+	destroy,
+	open: () => open(host),
+	close: () => close(host),
+	toggle: () => (host.hasAttribute("data-open") ? close(host) : open(host)),
+	isOpen: () => host.hasAttribute("data-open"),
+	getValue: () => readValue(host),
+	getText: () => display(host),
+	setValue: (input: ValueInput) => setValue(host, input),
+ };
 });
 
-function init(root: ParentNode = document): DatePickerController[] {
+function init(root: ParentNode = document): ElementController<DatePickerController>[] {
  if (!ensureCalendar()) {
  console.warn("DatePicker: Calendar is required; load calendar.js first.");
  return [];
@@ -426,13 +462,70 @@ function init(root: ParentNode = document): DatePickerController[] {
  return component.init(root);
 }
 
+function buildDatePickerElement(options: DatePickerOptions = {}): HTMLElement {
+ if (!ensureCalendar()) {
+ console.warn("DatePicker: Calendar is required; load calendar.js first.");
+ }
+ const el = document.createElement('div');
+ el.className = 'date-picker popover' + (options.className ? ' ' + options.className : '');
+ const mode = options.mode === 'range' ? 'range' : 'single';
+ el.dataset.mode = mode;
+ if (options.format) el.dataset.format = options.format;
+ if (options.min != null) {
+ el.dataset.min = typeof options.min === 'string' ? options.min : (date ? date.key(options.min as Date) : String(options.min));
+ }
+ if (options.max != null) {
+ el.dataset.max = typeof options.max === 'string' ? options.max : (date ? date.key(options.max as Date) : String(options.max));
+ }
+ if (options.value != null) {
+ if (typeof options.value === 'string' || options.value instanceof Date) {
+ el.dataset.value = typeof options.value === 'string' ? options.value : (date ? date.key(options.value) : String(options.value));
+ } else if (typeof options.value === 'object') {
+ const sv = (options.value as { start?: DateInput; end?: DateInput }).start;
+ const ev = (options.value as { start?: DateInput; end?: DateInput }).end;
+ const s = sv != null ? (typeof sv === 'string' ? sv : (date ? date.key(sv as Date) : String(sv))) : '';
+ const e = ev != null ? (typeof ev === 'string' ? ev : (date ? date.key(ev as Date) : String(ev))) : '';
+ if (s) el.dataset.value = mode === 'range' && e ? `${s}/${e}` : s;
+ }
+ }
+ const locale = options.locale || 'en';
+ el.lang = locale;
+ el.setAttribute('aria-label', options.label || options.ariaLabel || t('datePicker.chooseDate', locale));
+ el.innerHTML = `
+  <button class="btn date-picker-trigger" type="button" aria-expanded="false">
+   <span class="date-picker-value"></span>
+  </button>
+  <div class="popover-content date-picker-content">
+   <div class="date-picker-layout">
+    ${options.presets ? '<div class="date-picker-presets"></div>' : ''}
+    <div class="date-picker-main"><div class="calendar-basic date-picker-calendar"></div></div>
+   </div>
+  </div>`;
+ return el;
+}
+
+function create(options?: DatePickerOptions): HTMLElement {
+ const el = buildDatePickerElement(options);
+ // Initialize Popover and DatePicker on this element
+ Popover.init(el);
+ init(el);
+ return el;
+}
+
+function mount(container: HTMLElement | null, options?: DatePickerOptions): ElementController<DatePickerController> | null {
+ if (!container) return null;
+ const el = buildDatePickerElement(options);
+ container.appendChild(el);
+ Popover.init(el);
+ const controllers = init(el);
+ return controllers[0] ?? null;
+}
+
 export const DatePicker: DatePickerApi = {
  init,
  of: component.of,
  destroy: component.destroy,
- open,
- close,
- getValue: readValue,
- setValue,
  format,
+ create,
+ mount,
 };

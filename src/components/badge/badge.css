@@ -4,7 +4,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-1);
-    height: calc(var(--u) * 6);
+    height: calc(var(--u) * 5);
     padding: 0 var(--spacing-2);
     font-size: var(--text-xs);
     font-weight: var(--font-medium);
@@ -33,4 +33,5 @@ a.badge:not(.badge-custom):hover {
     width: 1em;
     height: 1em;
     flex-shrink: 0;
+    display: block;
 }

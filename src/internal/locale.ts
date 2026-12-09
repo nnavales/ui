@@ -5,8 +5,6 @@ export interface ResolvedLocale {
   language: Language;
   /** Region subtag, e.g. "US". */
   region: string;
-  /** IANA timezone, e.g. "America/New_York". */
-  timezone: string;
   /** Week start day: 0=Sunday ... 6=Saturday. Fixed to Monday (1). */
   weekStart: number;
 }
@@ -30,25 +28,9 @@ const parseTag = (value: string | null | undefined): { tag: string; language: La
   return { tag, language, region: region || DEFAULT_REGION };
 };
 
-const systemTimezone = (): string => {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-  } catch {
-    return "UTC";
-  }
-};
-
 const weekStartForRegion = (_language: Language, _region: string): number => 1;
 
-const readTimezone = (element: Element): string => {
-  const local =
-    element.closest("[data-timezone]")?.getAttribute("data-timezone") ||
-    (typeof document !== "undefined" ? document.documentElement.getAttribute("data-timezone") : null);
-  const tz = (local || "").trim();
-  return tz || systemTimezone();
-};
-
-/** Resolve locale config from the closest [lang]/[data-timezone], then <html>, defaulting to en-US and system timezone. */
+/** Resolve locale config from the closest [lang], then <html>, defaulting to en-US. */
 export const resolveLocale = (element: Element): ResolvedLocale => {
   const langAttr =
     element.closest("[lang]")?.getAttribute("lang") ||
@@ -59,7 +41,6 @@ export const resolveLocale = (element: Element): ResolvedLocale => {
     tag,
     language,
     region,
-    timezone: readTimezone(element),
     weekStart: weekStartForRegion(language, region),
   };
 };

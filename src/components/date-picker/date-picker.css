@@ -10,8 +10,8 @@
 }
 
 .date-picker-trigger svg {
-    width: calc(var(--u) * 3.5);
-    height: calc(var(--u) * 3.5);
+    width: var(--icon-size);
+    height: var(--icon-size);
     flex-shrink: 0;
     color: var(--muted-foreground);
 }
@@ -45,12 +45,14 @@
     padding: var(--spacing-3);
 }
 
-/* The panel supplies the same inset a standalone Calendar card does, so the
-   nested calendar must not add a second layer of padding. */
+/* Integrate calendar inside the popover (single container). */
 .date-picker-content .calendar-basic {
-    padding: 0;
-    inline-size: auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
+
 
 .date-picker-layout {
     display: flex;
@@ -71,7 +73,7 @@
 .date-picker-preset {
     display: flex;
     align-items: center;
-    height: calc(var(--u) * 7);
+    height: var(--control-height);
     padding: 0 var(--spacing-2);
     font-size: var(--text-xs);
     color: var(--muted-foreground);
@@ -123,15 +125,6 @@
     }
 
     .date-picker-preset {
-        height: calc(var(--u) * 6);
         padding-inline: calc(var(--u) * 1.5);
     }
-}
-.date-picker-secondary .popover-content.date-picker-content {
-    background: var(--bg);
-}
-
-.date-picker-secondary .date-picker-trigger:hover,
-.date-picker-secondary .date-picker-trigger[aria-expanded="true"] {
-    background: var(--bg);
 }

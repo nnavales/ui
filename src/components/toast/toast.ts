@@ -1,23 +1,26 @@
 import { type ComponentApi, createComponent } from "../../internal/component.js";
 import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 import { Icons } from "../icon/icons.js";
 
 type ToastTarget = string | Element;
 
-type ActionProps = {
+export type ToastActionOptions = {
  children?: string;
  onClick?: () => void;
 };
 
-type ToastOptions = {
- type?: string;
+export type ToastType = "default" | "success" | "info" | "warning" | "error" | "loading";
+
+export type ToastOptions = {
+ type?: ToastType;
  duration?: number | null;
  title?: string;
  description?: string;
- actionProps?: ActionProps;
+ actionProps?: ToastActionOptions;
 };
 
-type PromiseToastOptions = ToastOptions & {
+export type PromiseToastOptions = ToastOptions & {
  success?: ToastOptions;
  error?: ToastOptions;
 };
@@ -29,10 +32,14 @@ type TimerState = {
  paused: number;
 };
 
-type ToastController = { destroy(): void };
+export type ToastController = { destroy(): void };
 
-type ToastAPI = ComponentApi<HTMLElement, ToastController> & {
+export type ToastAPI = ComponentApi<HTMLElement, ToastController> & {
+ show: (options?: ToastOptions) => string;
+ dismiss: (id: ToastTarget) => void;
+ /** @deprecated use show() */
  add: (options?: ToastOptions) => string;
+ /** @deprecated use dismiss() */
  close: (id: ToastTarget) => void;
  promise: <T>(
  promise: PromiseLike<T> | null | undefined,
@@ -202,13 +209,13 @@ const add = (options: ToastOptions = {}): string => {
 
  if (options.title) {
  const title = document.createElement("p");
- title.className = "toast-title";
+ title.className = "toast-title detail";
  title.textContent = options.title;
  content.appendChild(title);
  }
  if (options.description) {
  const description = document.createElement("p");
- description.className = "toast-description";
+ description.className = "toast-description caption";
  description.textContent = options.description;
  content.appendChild(description);
  }
@@ -220,7 +227,7 @@ const add = (options: ToastOptions = {}): string => {
  const button = document.createElement("button");
  button.className = "btn btn-secondary";
  button.type = "button";
- button.textContent = options.actionProps.children || "Action";
+ button.textContent = options.actionProps.children || t("common.action", resolveLocale(host).language);
  const onClick = options.actionProps.onClick;
  if (onClick) {
  button.addEventListener("click", () => {
@@ -235,7 +242,7 @@ const add = (options: ToastOptions = {}): string => {
  const dismiss = document.createElement("button");
  dismiss.className = "btn btn-icon ";
  dismiss.type = "button";
- dismiss.setAttribute("aria-label", resolveLocale(host).language === "es" ? "Cerrar" : "Dismiss");
+ dismiss.setAttribute("aria-label", t("common.dismiss", resolveLocale(host).language));
  dismiss.innerHTML = Icons.x;
  dismiss.addEventListener("click", () => close(id));
  el.appendChild(dismiss);
@@ -284,6 +291,8 @@ export const Toast: ToastAPI = {
  init: component.init,
  of: component.of,
  destroy: component.destroy,
+ show: add,
+ dismiss: close,
  add,
  close,
  promise,

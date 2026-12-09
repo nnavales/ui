@@ -70,8 +70,8 @@
 }
 
 .combobox-check svg {
-    inline-size: calc(var(--u) * 3.5);
-    block-size: calc(var(--u) * 3.5);
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
 }
 
 .combobox-item[aria-selected="true"] .combobox-check {
@@ -147,8 +147,8 @@
 }
 
 .combobox-selected-icon svg {
-    width: calc(var(--u) * 3.5);
-    height: calc(var(--u) * 3.5);
+    width: var(--icon-size);
+    height: var(--icon-size);
 }
 
 .combobox:has(.combobox-selected-icon:not(:empty)) .combobox-input {
@@ -228,8 +228,8 @@
 
 .combobox-chip > svg {
     flex: none;
-    inline-size: calc(var(--u) * 3.5);
-    block-size: calc(var(--u) * 3.5);
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
 }
 
 .combobox-chip-remove {
@@ -238,8 +238,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    inline-size: calc(var(--u) * 3.5);
-    block-size: calc(var(--u) * 3.5);
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
     padding: 0;
     line-height: 1;
     background: transparent;

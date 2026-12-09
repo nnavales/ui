@@ -115,6 +115,7 @@ export const Overview = {
               ${apiRow("Runtime", "data-open / data-highlighted", "Estado controlado por JS.")}
               ${apiRow("Evento", "contextmenuaction { value, checked? }", "Acción o cambio de selección.")}
               ${apiRow("JS", "ContextMenu.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Controller", "open(x?,y?)/close/toggle/isOpen", "Control imperativo del menú contextual.")}
             </tbody>
           </table>
         </div>

@@ -17,8 +17,8 @@
     justify-content: space-between;
     gap: var(--spacing-3);
     width: 100%;
-    min-height: calc(var(--u) * 6);
-    padding: var(--spacing-4) 0 var(--spacing-2);
+    min-height: calc(var(--u) * 11);
+    padding: var(--spacing-2) 0;
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
     color: var(--foreground);

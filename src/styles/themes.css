@@ -30,6 +30,7 @@
     /* Interaction: borders, hover, selection and elevation */
     --border: #363b3e;
     --hover: #32383b;
+    --chart-grid: #4a5558;
     --overlay: rgb(0 0 0 / 0.35);
     --selection: #394b5b;
     --selection-foreground: var(--foreground);
@@ -73,8 +74,9 @@
     --warning: var(--accent-yellow);
 
     /* Interaction: borders, hover, selection and elevation */
-    --border: #dbdedf;
+    --border: #d3d9db;
     --hover: #d8dddd;
+    --chart-grid: #9aa3a6;
     --overlay: rgb(20 24 26 / 0.25);
     --selection: #d2dadd;
     --selection-foreground: var(--foreground);

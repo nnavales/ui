@@ -65,6 +65,8 @@ export const Overview = {
               ${apiRow("Estado", "data-open / hidden", "Runtime-owned. <code>hidden</code> al init, <code>data-open</code> mientras está abierto.")}
               ${apiRow("Evento", "modalchange", "Detalle: <code>{ open: boolean }</code>.")}
               ${apiRow("JS API", "Modal.init/of/destroy", "Ciclo de vida. <code>init</code> bindea triggers/close.")}
+              ${apiRow("JS API", "Modal.create/mount", "Crea desde <code>{ id, label, className, content }</code>.")}
+              ${apiRow("Controller", "open/close/toggle/isOpen", "Control del host.")}
               ${apiRow("JS API", "Modal.open/close", "Control estático por host.")}
             </tbody>
           </table>

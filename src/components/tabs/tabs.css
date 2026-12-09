@@ -48,8 +48,8 @@
 }
 
 .tabs-trigger svg {
-    width: calc(var(--u) * 3.5);
-    height: calc(var(--u) * 3.5);
+    width: var(--icon-size);
+    height: var(--icon-size);
     flex-shrink: 0;
 }
 

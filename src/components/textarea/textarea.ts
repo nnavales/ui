@@ -3,7 +3,7 @@ import { Icons } from "../icon/icons.js";
 
 type TextareaWrapper = HTMLElement;
 
-interface TextareaController {
+export interface TextareaController {
  destroy(): void;
 }
 

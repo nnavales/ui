@@ -53,11 +53,14 @@ for (const dir of componentDirs) {
 
 }
 
-const css = HEADER + inlineGlobal().trim() + "\n\n" +
+const inlined = inlineGlobal().trim() + "\n";
+const coreCss = HEADER + inlined;
+const css = coreCss + "\n" +
   componentFiles.map((file) => read(file).trim()).join("\n\n") + "\n";
 
 if (css.includes(ROOT)) fail("generated CSS contains an absolute build path");
 
+write("system/dist/ui-library-core.css", coreCss);
 write("system/dist/ui-library.css", css);
 
 const fontDir = resolve(ROOT, "src/styles/fonts");
@@ -71,5 +74,5 @@ const urlCount = (css.match(/url\("\.\/fonts\//g) || []).length;
 if (urlCount !== fontCount) fail(`font URL count ${urlCount} does not match font files ${fontCount}`);
 
 console.log(
-  `build-css: wrote system/dist/ui-library.css (${css.length} bytes), ${componentFiles.length} sources, ${fontCount} fonts`,
+  `build-css: wrote system/dist/ui-library-core.css (${coreCss.length} bytes) + ui-library.css (${css.length} bytes), ${componentFiles.length} component sources, ${fontCount} fonts`,
 );

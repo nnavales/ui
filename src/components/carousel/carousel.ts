@@ -1,11 +1,12 @@
-import { createComponent, type ComponentController } from "../../internal/component.js";
+import { createComponent, type ComponentController, type ValueController } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
 import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 import { Icons } from "../icon/icons.js";
 
 export type DragAxis = "x" | "y";
 
-export type CarouselController = ComponentController & {
+export type CarouselController = ComponentController & ValueController<number> & {
  element: HTMLElement;
  next: () => void;
  prev: () => void;
@@ -14,7 +15,7 @@ export type CarouselController = ComponentController & {
  getCount: () => number;
 };
 
-export type CarouselChangeDetail = { index: number; count: number };
+export type CarouselChangeDetail = { value: number; index: number; count: number };
 
 type CarouselState = {
  index: number;
@@ -44,6 +45,8 @@ function mount(host: HTMLElement): CarouselController {
  goTo(): void {},
  getIndex(): number { return 0; },
  getCount(): number { return 0; },
+ getValue(): number { return 0; },
+ setValue(): void {},
  destroy(): void {},
  };
 
@@ -75,11 +78,11 @@ function mount(host: HTMLElement): CarouselController {
  viewport.tabIndex = 0;
  viewport.setAttribute("role", "region");
  viewport.setAttribute("aria-roledescription", "carousel");
- viewport.setAttribute("aria-label", host.getAttribute("aria-label") || (lang === "es" ? "Carrusel" : "Carousel"));
+ viewport.setAttribute("aria-label", host.getAttribute("aria-label") || t("carousel.label", lang));
  items.forEach((item, index) => {
  item.setAttribute("role", "group");
  item.setAttribute("aria-roledescription", "slide");
- item.setAttribute("aria-label", lang === "es" ? `${index + 1} de ${items.length}` : `${index + 1} of ${items.length}`);
+ item.setAttribute("aria-label", t("carousel.itemOf", lang).replace("{current}", String(index + 1)).replace("{total}", String(items.length)));
  });
 
  const live = document.createElement("span");
@@ -137,12 +140,8 @@ function mount(host: HTMLElement): CarouselController {
  const visible = visibleSlides();
  const last = Math.min(state.index + visible, items.length);
  live.textContent = visible > 1
- ? (lang === "es"
-  ? `Diapositivas ${state.index + 1}–${last} de ${items.length}`
-  : `Slides ${state.index + 1}–${last} of ${items.length}`)
- : (lang === "es"
-  ? `Diapositiva ${state.index + 1} de ${items.length}`
-  : `Slide ${state.index + 1} of ${items.length}`);
+ ? t("carousel.slidesOf", lang).replace("{start}", String(state.index + 1)).replace("{end}", String(last)).replace("{total}", String(items.length))
+ : t("carousel.slideOf", lang).replace("{current}", String(state.index + 1)).replace("{total}", String(items.length));
  };
 
  const goTo = (index: number): void => {
@@ -150,7 +149,7 @@ function mount(host: HTMLElement): CarouselController {
  if (target === state.index) return;
  state.index = target;
  render();
- emit(host, "carouselchange", { index: state.index, count: items.length } satisfies CarouselChangeDetail);
+ emit(host, "carouselchange", { value: state.index, index: state.index, count: items.length } satisfies CarouselChangeDetail);
  };
 
  const nextSlide = (): void => goTo(state.index + 1);
@@ -163,8 +162,8 @@ function mount(host: HTMLElement): CarouselController {
  dotCount = count;
  const grouped = visibleSlides() > 1;
  dotsSlot.innerHTML = Array.from({ length: count }, (_, index) => {
- const target = grouped ? (lang === "es" ? "grupo" : "group") : (lang === "es" ? "diapositiva" : "slide");
- const label = lang === "es" ? `Ir al ${target} ${index + 1}` : `Go to ${target} ${index + 1}`;
+ const target = grouped ? t("carousel.target.group", lang) : t("carousel.target.slide", lang);
+ const label = t("carousel.goTo", lang).replace("{target}", target).replace("{index}", String(index + 1));
  return `<button class="carousel-dot" type="button" data-goto="${index}" aria-label="${label}"></button>`;
  }).join("");
  dots = Array.from(dotsSlot.querySelectorAll<HTMLButtonElement>("[data-goto]"));
@@ -297,6 +296,8 @@ function mount(host: HTMLElement): CarouselController {
  goTo,
  getIndex: () => state.index,
  getCount: () => items.length,
+ getValue: () => state.index,
+ setValue: (index: number) => goTo(index),
  destroy(): void {
  for (const remove of listeners) remove();
  listeners.length = 0;

@@ -1,4 +1,4 @@
-import { createComponent, type ComponentApi, type ComponentController } from "../../internal/component.js";
+import { createComponent, type ComponentApi, type ComponentController, type ElementController } from "../../internal/component.js";
 
 type TrustedContent = {
  trustedHtml?: string;
@@ -60,7 +60,7 @@ function mountCardElement(): CardController {
 
 const component = createComponent<HTMLElement, CardController>(".card", mountCardElement);
 
-export function mount(container: HTMLElement | null, options: CardOptions = {}): CardController | null {
+export function mount(container: HTMLElement | null, options: CardOptions = {}): ElementController<CardController> | null {
  if (!container) return null;
  const el = create(options);
  container.appendChild(el);
@@ -70,7 +70,7 @@ export function mount(container: HTMLElement | null, options: CardOptions = {}):
 export type CardApi = ComponentApi<HTMLElement, CardController> & {
  create(options?: CardOptions): HTMLElement;
  render(el: HTMLElement | null, options?: CardOptions): HTMLElement | null;
- mount(container: HTMLElement | null, options?: CardOptions): CardController | null;
+ mount(container: HTMLElement | null, options?: CardOptions): ElementController<CardController> | null;
 };
 
 export const Card: CardApi = {

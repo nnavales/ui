@@ -53,7 +53,7 @@ export const Overview = {
               ${apiRow("Contenido", "tooltip-content", "Texto del tooltip; usar <code>role=\"tooltip\"</code>.")}
               ${apiRow("Estado", "data-open / data-placement", "Runtime-owned.")}
               ${apiRow("A11y", "aria-describedby", "JS lo cablea entre trigger y contenido.")}
-              ${apiRow("JS API", "Popover.init/of/destroy", "Ciclo de vida compartido con popover/hover-card.")}
+              ${apiRow("JS API", "Popover.init/of/destroy", "Ciclo de vida compartido con popover/hover-card. Controller: <code>open/close/toggle/isOpen</code>.")}
             </tbody>
           </table>
         </div>

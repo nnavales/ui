@@ -1,19 +1,30 @@
-import { createComponent, type ComponentApi } from "../../internal/component.js";
+import { createComponent, type ComponentApi, type ComponentController, type ElementController, type OpenableController } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
 
-export type PopoverController = {
- open(): void;
- close(): void;
- destroy(): void;
+export type PopoverVariant = "popover" | "tooltip" | "hover-card";
+
+export type PopoverChangeDetail = { open: boolean };
+
+export type PopoverOptions = {
+  trigger: string | Node;
+  content: string | Node;
+  variant?: PopoverVariant;
+  label?: string;
+  className?: string;
 };
 
-export type PopoverApi = ComponentApi<HTMLElement, PopoverController>;
+export type PopoverController = ComponentController & OpenableController;
+
+export type PopoverApi = ComponentApi<HTMLElement, PopoverController> & {
+  create(options: PopoverOptions): HTMLElement;
+  mount(container: HTMLElement | null, options: PopoverOptions): ElementController<PopoverController> | null;
+};
 
 let uid = 0;
 
 const targetNode = (event: Event): Node | null => (event.target instanceof Node ? event.target : null);
 
-export const Popover: PopoverApi = createComponent<HTMLElement, PopoverController>(
+const component = createComponent<HTMLElement, PopoverController>(
  ".popover, .tooltip, .hover-card",
  (host) => {
  const isTooltip = host.classList.contains("tooltip");
@@ -28,6 +39,8 @@ export const Popover: PopoverApi = createComponent<HTMLElement, PopoverControlle
  if (!trigger) return {
   open() {},
   close() {},
+  toggle() {},
+  isOpen: () => false,
   destroy() {
    host.removeAttribute("data-open");
   },
@@ -129,7 +142,7 @@ export const Popover: PopoverApi = createComponent<HTMLElement, PopoverControlle
  const open = (): void => {
  if (isOpen()) return;
  host.setAttribute("data-open", "");
- emit(host, "popoverchange", { open: true });
+ emit(host, "popoverchange", { open: true } satisfies PopoverChangeDetail);
  if (!hoverDriven) {
  trigger.setAttribute("aria-expanded", "true");
  const target = content.querySelector<HTMLElement>(
@@ -146,7 +159,7 @@ export const Popover: PopoverApi = createComponent<HTMLElement, PopoverControlle
  closeTimer = undefined;
  host.removeAttribute("data-open");
  if (!hoverDriven) trigger.setAttribute("aria-expanded", "false");
- emit(host, "popoverchange", { open: false });
+ emit(host, "popoverchange", { open: false } satisfies PopoverChangeDetail);
  };
 
  const destroy = (): void => {
@@ -201,6 +214,49 @@ export const Popover: PopoverApi = createComponent<HTMLElement, PopoverControlle
  window.addEventListener("resize", () => { if (isOpen()) position(); }, { passive: true, signal });
  window.addEventListener("scroll", () => { if (isOpen()) position(); }, { passive: true, capture: true, signal });
 
- return { open, close, destroy };
+ const toggle = (): void => {
+ if (isOpen()) close();
+ else open();
+ };
+
+ return { open, close, toggle, isOpen, destroy };
  }
 );
+
+function create(options: PopoverOptions): HTMLElement {
+ const variant = options.variant ?? "popover";
+ const root = document.createElement("div");
+ root.className = variant + (options.className ? ` ${options.className}` : "");
+
+ const trigger = options.trigger instanceof Node
+ ? options.trigger
+ : Object.assign(document.createElement("button"), {
+ type: "button",
+ className: `btn ${variant}-trigger`,
+ textContent: options.trigger,
+ });
+ if (options.label && trigger instanceof HTMLElement && !trigger.getAttribute("aria-label")) {
+ trigger.setAttribute("aria-label", options.label);
+ }
+ const content = document.createElement("div");
+ content.className = `${variant}-content`;
+ if (options.content instanceof Node) content.append(options.content);
+ else content.textContent = options.content;
+ root.append(trigger, content);
+ return root;
+}
+
+function mountElement(container: HTMLElement | null, options: PopoverOptions): ElementController<PopoverController> | null {
+ if (!container) return null;
+ const el = create(options);
+ container.appendChild(el);
+ return component.init(el)[0] ?? null;
+}
+
+export const Popover: PopoverApi = {
+ init: component.init,
+ of: component.of,
+ destroy: component.destroy,
+ create,
+ mount: mountElement,
+};

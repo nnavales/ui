@@ -1,14 +1,11 @@
 import { emit } from "../../internal/dom.js";
-import { createComponent, type ComponentController } from "../../internal/component.js";
+import { createComponent, type ComponentController, type ValueController } from "../../internal/component.js";
 
 export interface ProgressChangeDetail {
   value: number;
 }
 
-export type ProgressController = ComponentController & {
-  getValue(): number;
-  setValue(next: number): void;
-};
+export type ProgressController = ComponentController & ValueController<number>;
 
 const initialized = new WeakSet<HTMLElement>();
 

@@ -125,8 +125,8 @@ export const Overview = {
               ${apiRow("Controles", "carousel-prev / carousel-next / carousel-dots", "Navegación opcional.")}
               ${apiRow("CSS vars", "--carousel-per-view, --carousel-spacing", "Slides visibles y separación.")}
               ${apiRow("JS", "Carousel.init/of/destroy", "Ciclo de vida.")}
-              ${apiRow("Controller", "next/prev/goTo/getIndex/getCount", "Control imperativo.")}
-              ${apiRow("Evento", "carouselchange", "Detail: { index, count }.")}
+              ${apiRow("Controller", "next/prev/goTo/getValue/setValue", "Control imperativo. <code>getIndex/getCount</code> siguen disponibles.")}
+              ${apiRow("Evento", "carouselchange", "Detail: <code>{ value, index, count }</code>.")}
             </tbody>
           </table>
         </div>

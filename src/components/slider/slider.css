@@ -44,8 +44,8 @@
 .slider-thumb {
     position: absolute;
     z-index: var(--z-sticky);
-    width: calc(var(--u) * 3.5);
-    height: calc(var(--u) * 3.5);
+    width: var(--icon-size);
+    height: var(--icon-size);
     padding: 0;
     background: var(--foreground);
     border: 0;

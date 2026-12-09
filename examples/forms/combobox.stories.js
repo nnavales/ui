@@ -126,7 +126,9 @@ export const Overview = {
               ${apiRow("Estado", "combobox-empty / data-clearable", "Sin resultados; clear opcional/auto.")}
               ${apiRow("Runtime", "data-open / aria-selected / data-highlighted", "Estado controlado por JS.")}
               ${apiRow("Evento", "comboboxchange { value, values }", "Cambio de selección.")}
-              ${apiRow("JS", "Combobox.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("JS", "Combobox.init/of/destroy", "Ciclo de vida. <code>of</code> busca ancestros.")}
+              ${apiRow("Controller", "open/close/toggle/isOpen", "Control del listbox.")}
+              ${apiRow("Controller", "getValue/getValues/setValue", "Lee/escribe simple o múltiple.")}
             </tbody>
           </table>
         </div>

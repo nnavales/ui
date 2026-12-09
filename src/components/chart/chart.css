@@ -30,7 +30,7 @@
         "controls controls";
     align-items: center;
     column-gap: var(--spacing-3);
-    row-gap: var(--spacing-1);
+    row-gap: calc(var(--spacing-1) * 0.5);
     min-inline-size: 0;
 }
 
@@ -41,6 +41,7 @@
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
     color: var(--foreground);
+    align-self: center;
 }
 
 .chart-card-desc {
@@ -49,6 +50,7 @@
     font-size: var(--text-xs);
     line-height: var(--leading-normal);
     color: var(--muted-foreground);
+    font-family: var(--font-mono);
 }
 
 .chart-card-legend {
@@ -63,17 +65,17 @@
     padding-inline-end: calc(var(--u) * 1.5);
 }
 
-/* The action sits in the title row but is taken out of flow so its height
-   cannot change the gap between title and description. */
+/* The action shares the title row. Both are centered in that row so the
+   button icon lines up with the title text baseline. */
 .chart-card-expand,
 .chart-card-header > .btn {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-end: 0;
+    grid-area: action;
+    justify-self: end;
+    align-self: center;
 }
 
 .chart-card-header:has(> .btn) .chart-card-title {
-    padding-inline-end: calc(calc(var(--u) * 6) + var(--spacing-2));
+    padding-inline-end: 0;
 }
 
 .chart-card-legend-strip {
@@ -91,6 +93,7 @@
     background: transparent;
     border: 0;
     cursor: pointer;
+    font-family: var(--font-mono);
 }
 
 .chart-card-legend-item:hover {
@@ -142,7 +145,11 @@
 }
 
 .chart-card-modal-panel .chart-card-header {
-    row-gap: var(--spacing-2);
+    row-gap: var(--spacing-1);
+}
+
+.chart-card-modal-panel .modal-close {
+    --icon-size: calc(var(--u) * 5);
 }
 
 .chart-card-modal-panel .chart-card-title {
@@ -186,6 +193,7 @@
 .chart-card-control-label {
     font-size: var(--text-xs);
     color: var(--muted-foreground);
+    font-family: var(--font-mono);
 }
 
 @media (max-width: 640px) {
@@ -202,7 +210,7 @@
         position: static;
         justify-self: end;
         grid-area: title;
-        align-self: start;
+        align-self: center;
     }
     .chart-card-header:has(> .btn) .chart-card-title {
         padding-inline-end: 0;

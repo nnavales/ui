@@ -1,0 +1,9 @@
+/* Core design system styles: tokens, scales, themes, fonts, utilities, base, print.
+   Import this before component styles. */
+@import "./tokens.css";
+@import "./scales.css";
+@import "./themes.css";
+@import "./fonts.css";
+@import "./utilities.css";
+@import "./base.css";
+@import "./print.css";

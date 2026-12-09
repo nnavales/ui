@@ -120,15 +120,12 @@
 }
 
 .toast-title {
-    font-size: var(--text-sm);
     font-weight: var(--font-medium);
     color: var(--foreground);
 }
 
 .toast-description {
-    font-size: var(--text-xs);
-    line-height: var(--leading-normal);
-    color: var(--muted-foreground);
+    margin-block: 0;
 }
 
 .toast-actions,

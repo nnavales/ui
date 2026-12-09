@@ -2,6 +2,10 @@ import { createComponent } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
 
 export type ContextMenuController = {
+ open(x?: number, y?: number): void;
+ close(): void;
+ toggle(x?: number, y?: number): void;
+ isOpen(): boolean;
  destroy(): void;
 };
 
@@ -20,7 +24,13 @@ const targetNode = (event: Event): Node | null => (event.target instanceof Node 
 export const ContextMenu = createComponent<HTMLElement, ContextMenuController>(".context-menu", (menu) => {
  const trigger = menu.querySelector<HTMLElement>(".context-menu-trigger");
  const content = menu.querySelector<HTMLElement>(":scope > .context-menu-content");
- if (!trigger || !content) return { destroy() {} };
+ if (!trigger || !content) return {
+ open() {},
+ close() {},
+ toggle() {},
+ isOpen: () => false,
+ destroy() {},
+ };
 
  const controller = new AbortController();
  const { signal } = controller;
@@ -285,5 +295,14 @@ export const ContextMenu = createComponent<HTMLElement, ContextMenuController>("
  menu.removeAttribute("data-open");
  };
 
- return { destroy };
+ return {
+ open: (x?: number, y?: number) => open(x ?? lastX, y ?? lastY),
+ close,
+ toggle: (x?: number, y?: number) => {
+ if (isOpen()) close();
+ else open(x ?? lastX, y ?? lastY);
+ },
+ isOpen,
+ destroy,
+ };
 });

@@ -115,6 +115,7 @@ export const Overview = {
               ${apiRow("Runtime", "data-open / data-highlighted", "Estado controlado por JS.")}
               ${apiRow("Evento", "dropdownmenuaction { value, checked? }", "Acción o cambio de selección.")}
               ${apiRow("JS", "DropdownMenu.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Controller", "open/close/toggle/isOpen", "Control imperativo del menú.")}
             </tbody>
           </table>
         </div>

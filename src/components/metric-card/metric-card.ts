@@ -3,6 +3,13 @@ import { emit } from "../../internal/dom.js";
 
 export type MetricCardController = ComponentController;
 
+export type MetricCardActionDetail = {
+  source: "card" | "action";
+  action: string;
+  button: HTMLElement | null;
+  card: HTMLElement;
+};
+
 function isClickable(card: HTMLElement): boolean {
  return card.hasAttribute("data-action");
 }
@@ -22,7 +29,7 @@ function mount(card: HTMLElement): MetricCardController {
  if (event.key !== "Enter" && event.key !== " ") return;
  if (event.target !== card) return;
  event.preventDefault();
- emit(card, "metriccardaction", { source: "card", action: "", button: null, card });
+ emit<MetricCardActionDetail>(card, "metriccardaction", { source: "card", action: "", button: null, card });
  };
 
  const onClick = (event: MouseEvent): void => {
@@ -32,12 +39,12 @@ function mount(card: HTMLElement): MetricCardController {
 
  const button = target.closest<HTMLElement>("[data-action]");
  if (button && card.contains(button)) {
- emit(card, "metriccardaction", { source: "action", action: button.dataset.action || "", button, card });
+ emit<MetricCardActionDetail>(card, "metriccardaction", { source: "action", action: button.dataset.action || "", button, card });
  return;
  }
  if (isClickable(card) &&
  !target.closest("button, a, input, select, textarea, [data-action]")) {
- emit(card, "metriccardaction", { source: "card", action: card.dataset.action || "", button: null, card });
+ emit<MetricCardActionDetail>(card, "metriccardaction", { source: "card", action: card.dataset.action || "", button: null, card });
  }
  };
 

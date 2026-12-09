@@ -1,8 +1,8 @@
-import { createComponent, type ComponentController } from "../../internal/component.js";
+import { createComponent, type ComponentController, type OpenableController } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
 import { Modal, type ModalChangeDetail } from "../modal/modal.js";
 
-export type CommandController = ComponentController;
+export type CommandController = ComponentController & OpenableController;
 
 export type CommandActionDetail = {
   value: string;
@@ -13,7 +13,13 @@ type CommandItem = HTMLElement & { dataset: DOMStringMap & { value?: string } };
 let uid = 0;
 
 function mount(command: HTMLElement): CommandController {
- const noop: CommandController = { destroy(): void {} };
+ const noop: CommandController = {
+ open(): void {},
+ close(): void {},
+ toggle(): void {},
+ isOpen: (): boolean => false,
+ destroy(): void {},
+ };
 
  let input = command.querySelector<HTMLInputElement>(".command-input");
  if (!input) return noop;
@@ -149,7 +155,16 @@ function mount(command: HTMLElement): CommandController {
 
  filter();
 
+ const modalHost = command.closest<HTMLElement>(".modal");
+ const isOpen = (): boolean => Boolean(modalHost && Modal.of(modalHost));
+ const open = (): void => { if (modalHost) Modal.open(modalHost); };
+ const close = (): void => { if (modalHost) Modal.close(modalHost); };
+
  return {
+ open,
+ close,
+ toggle: (): void => { if (isOpen()) close(); else open(); },
+ isOpen,
  destroy(): void {
  for (const remove of listeners) remove();
  listeners.length = 0;

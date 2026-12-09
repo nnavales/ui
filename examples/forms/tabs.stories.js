@@ -78,7 +78,9 @@ export const Overview = {
               ${apiRow("Vínculo", "data-value", "Conecta trigger con panel.")}
               ${apiRow("Estado inicial", "aria-selected=\"true\"", "Tab activa al inicializar.")}
               ${apiRow("Variantes", "tabs-line, tabs-line-full", "Layout/estilo.")}
-              ${apiRow("JS", "Tabs.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("JS", "Tabs.init/of/destroy", "Ciclo de vida. <code>of</code> busca ancestros.")}
+              ${apiRow("JS", "Tabs.create/mount", "Crea desde <code>{ items, value, label, className }</code>.")}
+              ${apiRow("Controller", "getValue() / setValue(value)", "Lee/activa un tab.")}
               ${apiRow("Evento", "tabschange", "Detail: { value }.")}
             </tbody>
           </table>

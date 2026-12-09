@@ -2,10 +2,10 @@
  soportar varias instancias. Los colores del shader se leen de los tokens
  del tema en cada render; las fases y la velocidad son propias del efecto. */
 
- import { type ComponentApi, createComponent } from "../../internal/component.js";
- import { findAll } from "../../internal/dom.js";
+ import { createComponent } from "../../internal/component.js";
  import { resolveToken } from "../../internal/environments.js";
  import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 
  type UniformValue = number | number[];
  type Uniforms = Record<string, UniformValue>;
@@ -14,36 +14,34 @@
  canvas: HTMLCanvasElement;
  draw(sec: number): void;
  setMotion(): void;
+ setAccent(color: Rgba): void;
  destroy(): void;
  };
+
+ type Rgba = [number, number, number, number];
 
  type GridController = {
  drawGrid(): void;
  destroy(): void;
  };
 
- type AmbientHost = HTMLElement;
+ export type AmbientHost = HTMLElement;
+
+ export type AmbientBackgroundOptions = {
+ accent?: string;
+ className?: string;
+ };
 
 
-
- type AmbientComponent = {
+ export type AmbientComponent = {
  element: AmbientHost;
  ready: Promise<boolean>;
  canvas: HTMLCanvasElement | null;
+ setAccent(hex: string | null): boolean;
  destroy(): void;
  };
 
  type Root = ParentNode & { matches?: (selector: string) => boolean };
-
- type AmbientBackgroundAPI = ComponentApi<AmbientHost, AmbientComponent> & {
- render: (element: AmbientHost | null) => AmbientHost | null;
- create: () => AmbientHost;
- mount: (container: HTMLElement | null) => AmbientComponent | null;
- fullscreen: (element: HTMLElement | null, active?: boolean) => boolean;
- shader: { vertex: string; fragment: string };
- uniforms: Uniforms;
- loops: { L1: number[]; L2: number[]; PHI3: number; SPEED: number; R: number };
- };
 
  /* ================= Shader (GLSL literal del sitio original) ================= */
  const VERT = `#version 300 es
@@ -186,6 +184,23 @@ void main() {
  return [Number(channels[0]) / 255, Number(channels[1]) / 255, Number(channels[2]) / 255, 1];
  };
 
+ /* Parse #rgb, #rgba, #rrggbb or #rrggbbaa into normalized RGBA. */
+ const parseHex = (hex: string): Rgba | null => {
+ const raw = hex.trim().replace(/^#/, "");
+ if (!/^(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(raw)) return null;
+ const parts = raw.length <= 4
+ ? raw.split("").map((c) => c + c)
+ : raw.match(/.{2}/g) ?? [];
+ const [r, g, b, a = "ff"] = parts;
+ return [parseInt(r, 16) / 255, parseInt(g, 16) / 255, parseInt(b, 16) / 255, parseInt(a, 16) / 255];
+ };
+
+ /* Accent comes from data-accent when valid, otherwise from the theme token. */
+ const accentOf = (element: HTMLElement): Rgba => {
+ const custom = element.dataset.accent ? parseHex(element.dataset.accent) : null;
+ return custom ?? tokenRgb("--accent-blue");
+ };
+
  /* ================= Uniforms capturados del sitio ================= */
  const U: Uniforms = {
  u_grain: 0,
@@ -291,6 +306,10 @@ void main() {
  canvas,
  draw,
  setMotion() { reduced() ? (stop(), draw(0)) : start(); },
+ setAccent(color) {
+ set('u_color1', color);
+ if (reduced() || !raf) draw(0);
+ },
  destroy() {
  stop();
  document.removeEventListener('visibilitychange', onVisibility);
@@ -303,7 +322,6 @@ void main() {
 
  /* ================= Cuadrícula (canvas 2D) ================= */
  function mountGrid(host: HTMLElement): GridController {
- const GRID = { color: '60, 100, 160', spacing: 90, lineOpacity: 0.1, dotOpacity: 0.04 };
  const canvases = host.querySelectorAll<HTMLCanvasElement>('canvas');
  const canvas = canvases[canvases.length - 1];
  const rawCtx = canvas.getContext('2d');
@@ -312,10 +330,18 @@ void main() {
 
  function drawGrid(): void {
  const dpr = Math.min(devicePixelRatio || 1, 2);
- const w = canvas.clientWidth, h = canvas.clientHeight, n = GRID.spacing;
+ const w = canvas.clientWidth, h = canvas.clientHeight;
+ const n = 90;
  canvas.width = w * dpr; canvas.height = h * dpr;
  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
  ctx.clearRect(0, 0, w, h);
+
+ // Use theme token for grid color (muted-foreground) for better visibility in both themes
+ const colorValue = resolveToken('--muted-foreground', 'color', host) || 'rgb(128, 128, 128)';
+ const channels = colorValue.match(/\d+(?:\.\d+)?/g);
+ const rgb = channels && channels.length >= 3 ? `${Number(channels[0])}, ${Number(channels[1])}, ${Number(channels[2])}` : '128, 128, 128';
+ const lineOpacity = 0.16;
+ const dotOpacity = 0.07;
 
  const cols = Math.ceil(w / n) + 1, rows = Math.ceil(h / n) + 1;
  const ox = (w - (cols - 1) * n) / 2, oy = (h - (rows - 1) * n) / 2;
@@ -323,7 +349,7 @@ void main() {
  for (let r = 0; r < rows; r++)
  for (let c = 0; c < cols; c++) pts.push({ x: ox + c * n, y: oy + r * n });
 
- ctx.strokeStyle = `rgba(${GRID.color}, ${GRID.lineOpacity})`;
+ ctx.strokeStyle = `rgba(${rgb}, ${lineOpacity})`;
  ctx.lineWidth = 0.5;
  const seg = (a: { x: number; y: number }, b: { x: number; y: number }): void => {
  const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
@@ -336,35 +362,65 @@ void main() {
  for (let c = 0; c < cols; c++)
  for (let r = 0; r < rows - 1; r++) seg(pts[r * cols + c], pts[(r + 1) * cols + c]);
 
- ctx.fillStyle = `rgba(${GRID.color}, ${GRID.dotOpacity})`;
+ ctx.fillStyle = `rgba(${rgb}, ${dotOpacity})`;
  for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); ctx.fill(); }
  }
  const onResize = (): void => drawGrid();
  window.addEventListener('resize', onResize);
  drawGrid();
- return { drawGrid, destroy() { window.removeEventListener('resize', onResize); } };
+ // Ensure grid draws after layout settles (initial mount can have 0 size).
+ let raf = 0;
+ const scheduleDraw = (): void => {
+ if (raf) cancelAnimationFrame(raf);
+ raf = requestAnimationFrame(() => { raf = 0; drawGrid(); });
+ };
+ scheduleDraw();
+ let sizeObserver: ResizeObserver | null = null;
+ if (typeof ResizeObserver !== 'undefined') {
+ sizeObserver = new ResizeObserver(() => drawGrid());
+ sizeObserver.observe(canvas);
+ }
+ // Redraw grid when theme changes
+ let themeObserver: MutationObserver | null = null;
+ if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+ themeObserver = new MutationObserver(() => drawGrid());
+ themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-mode', 'style'] });
+ if (document.body) themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-mode', 'style'] });
+ }
+ return {
+ drawGrid,
+ destroy() {
+ window.removeEventListener('resize', onResize);
+ if (raf) cancelAnimationFrame(raf);
+ if (sizeObserver) sizeObserver.disconnect();
+ if (themeObserver) themeObserver.disconnect();
+ },
+ };
  }
 
  /* ================= Adapter mínimo como componente ================= */
 const SELECTOR = '.hero';
-const TRIGGER_SELECTOR = '[data-ambient-target]';
 
 const component = createComponent<AmbientHost, AmbientComponent>(SELECTOR, (element) => {
- U.u_color1 = tokenRgb('--accent-blue');
+ U.u_color1 = accentOf(element);
  U.u_color2 = tokenRgb('--surface');
  U.u_color3 = tokenRgb('--bg');
 
  if (!element.classList.contains('hero')) element.classList.add('hero');
  element.classList.add('ambient-background');
  const lang = resolveLocale(element).language;
- element.setAttribute('aria-label', lang === 'es' ? 'Fondo ambiental' : 'Ambient background');
+ element.setAttribute('aria-label', t('ambient.label', lang));
 
  let layers = element.querySelectorAll(':scope > .layer');
  if (!layers.length) {
- element.innerHTML =
- '<div class="layer layer-shader"><canvas aria-hidden="true"></canvas></div>' +
- '<div class="layer layer-grid"><canvas aria-hidden="true"></canvas></div>' +
- (element.innerHTML || '<div class="ambient-background-content"><h1>Tu contenido aquí</h1></div>');
+ const shaderLayer = document.createElement('div');
+ shaderLayer.className = 'layer layer-shader';
+ shaderLayer.innerHTML = '<canvas aria-hidden="true"></canvas>';
+ const gridLayer = document.createElement('div');
+ gridLayer.className = 'layer layer-grid';
+ gridLayer.innerHTML = '<canvas aria-hidden="true"></canvas>';
+ element.prepend(gridLayer);
+ element.prepend(shaderLayer);
  layers = element.querySelectorAll(':scope > .layer');
  }
 
@@ -401,10 +457,21 @@ const component = createComponent<AmbientHost, AmbientComponent>(SELECTOR, (elem
  element,
  ready,
  get canvas() { return state.shader ? state.shader.canvas : null; },
+ setAccent(hex: string | null): boolean {
+ if (hex === null) {
+ element.removeAttribute('data-accent');
+ state.shader?.setAccent(tokenRgb('--accent-blue'));
+ return true;
+ }
+ const color = parseHex(hex);
+ if (!color) return false;
+ element.setAttribute('data-accent', hex);
+ state.shader?.setAccent(color);
+ return true;
+ },
  destroy() {
  if (destroyed) return;
  destroyed = true;
- ambientHosts.delete(element);
  if (state.shader) state.shader.destroy();
  if (state.grid) state.grid.destroy();
  if (state.motionQuery) state.motionQuery.removeEventListener?.('change', motionListener);
@@ -414,125 +481,75 @@ const component = createComponent<AmbientHost, AmbientComponent>(SELECTOR, (elem
  return controller;
 });
 
-function render(element: AmbientHost | null): AmbientHost | null {
+function render(element: AmbientHost | null, options: AmbientBackgroundOptions = {}): AmbientHost | null {
  if (!element) return null;
  element.classList.add("hero");
+ if (options.className) {
+ options.className.split(/\s+/).filter(Boolean).forEach((name) => element.classList.add(name));
+ }
+ if (options.accent) element.setAttribute("data-accent", options.accent);
  if (!element.querySelector(":scope > .layer")) {
- element.innerHTML =
- '<div class="layer layer-shader"><canvas aria-hidden="true"></canvas></div>' +
- '<div class="layer layer-grid"><canvas aria-hidden="true"></canvas></div>' +
- (element.innerHTML || '<div class="ambient-background-content"><h1>Tu contenido aquí</h1></div>');
+ const shaderLayer = document.createElement('div');
+ shaderLayer.className = 'layer layer-shader';
+ shaderLayer.innerHTML = '<canvas aria-hidden="true"></canvas>';
+ const gridLayer = document.createElement('div');
+ gridLayer.className = 'layer layer-grid';
+ gridLayer.innerHTML = '<canvas aria-hidden="true"></canvas>';
+ element.prepend(gridLayer);
+ element.prepend(shaderLayer);
  }
  return element;
 }
 
-function create(): AmbientHost {
+function create(options: AmbientBackgroundOptions = {}): AmbientHost {
  const element = document.createElement("section");
- render(element);
+ render(element, options);
  return element;
 }
 
-function mount(container: HTMLElement | null): AmbientComponent | null {
+function mount(container: HTMLElement | null, options: AmbientBackgroundOptions = {}): AmbientComponent | null {
  if (!container) return null;
- const element = create();
+ const element = create(options);
  container.appendChild(element);
  return init(element)[0] ?? null;
 }
 
-const ambientHosts = new Set<AmbientHost>();
-
 function destroy(root: ParentNode = document): void {
- for (const host of findAll<HTMLElement>(root, '.hero--fullscreen')) setFullscreen(host, false);
- component.destroy(root);
- for (const trigger of findAll<HTMLElement>(root, TRIGGER_SELECTOR)) unbindTrigger(trigger);
- if (ambientHosts.size === 0 && boundTriggers.size === 0) unbindEscape();
-}
-
-function setFullscreen(element: HTMLElement | null, active?: boolean): boolean {
- if (!element) return false;
- const next = active === undefined ? !element.classList.contains('hero--fullscreen') : Boolean(active);
- element.classList.toggle('hero--fullscreen', next);
-
- let control = element.querySelector<HTMLButtonElement>('.hero-exit');
- if (next && !control) {
- control = document.createElement('button');
- control.type = 'button';
- control.className = 'btn btn-icon hero-exit';
- control.textContent = '✕';
- control.setAttribute('aria-label', resolveLocale(element).language === 'es' ? 'Salir de pantalla completa' : 'Exit fullscreen');
- control.addEventListener('click', () => setFullscreen(element, false));
- element.appendChild(control);
- } else if (!next && control) {
- control.remove();
- }
- document.querySelectorAll<HTMLElement>('[data-ambient-target]').forEach((trigger) => {
- if (trigger.dataset.ambientTarget === element.id) trigger.setAttribute('aria-pressed', String(next));
- });
- return next;
- }
-
-const boundTriggers = new Map<HTMLElement, EventListener>();
-
-function unbindTrigger(trigger: HTMLElement): void {
- const handler = boundTriggers.get(trigger);
- if (!handler) return;
- trigger.removeEventListener('click', handler);
- boundTriggers.delete(trigger);
-}
-
-function bindTriggers(root: Root = document): void {
- const triggers = findAll<HTMLElement>(root, TRIGGER_SELECTOR);
- triggers.forEach((trigger) => {
- if (boundTriggers.has(trigger)) return;
- trigger.setAttribute('aria-pressed', 'false');
- const onClick: EventListener = () => {
- const id = trigger.dataset.ambientTarget;
- const target = id ? document.getElementById(id) : null;
- if (target) setFullscreen(target);
- };
- boundTriggers.set(trigger, onClick);
- trigger.addEventListener('click', onClick);
- });
- }
-
-let escapeBound = false;
-const onEscape = (event: KeyboardEvent): void => {
- if (event.key !== 'Escape') return;
- const active = document.querySelector<HTMLElement>('.hero--fullscreen');
- if (active) setFullscreen(active, false);
-};
-function bindEscape(): void {
- if (escapeBound) return;
- escapeBound = true;
- document.addEventListener('keydown', onEscape);
-}
-function unbindEscape(): void {
- if (!escapeBound) return;
- escapeBound = false;
- document.removeEventListener('keydown', onEscape);
+  component.destroy(root);
 }
 
 function of(element: Element | null | undefined): AmbientComponent | undefined {
- return component.of(element);
+  return component.of(element);
+}
+
+/* Change the accent of an existing host, or set it for the next init. */
+function setAccent(element: Element | null | undefined, hex: string | null): boolean {
+  const host = element instanceof HTMLElement ? element : null;
+  if (!host) return false;
+  const controller = component.of(host);
+  if (controller) return controller.setAccent(hex);
+  if (hex === null) {
+    host.removeAttribute('data-accent');
+    return true;
+  }
+  if (!parseHex(hex)) return false;
+  host.setAttribute('data-accent', hex);
+  return true;
 }
 
 function init(root: Root = document): AmbientComponent[] {
- const controllers = component.init(root);
- for (const controller of controllers) ambientHosts.add(controller.element);
- bindTriggers(root);
- bindEscape();
- return controllers;
- }
+  return component.init(root);
+}
 
-export const AmbientBackground: AmbientBackgroundAPI = {
- render,
- create,
- mount,
- init,
- of,
- destroy,
- fullscreen: setFullscreen,
- shader: { vertex: VERT, fragment: FRAG },
- uniforms: U,
- loops: { L1, L2, PHI3, SPEED, R },
+export const AmbientBackground = {
+  render,
+  create,
+  mount,
+  init,
+  of,
+  destroy,
+  setAccent,
+  shader: { vertex: VERT, fragment: FRAG },
+  uniforms: U,
+  loops: { L1, L2, PHI3, SPEED, R },
 };

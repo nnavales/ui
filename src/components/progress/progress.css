@@ -19,6 +19,7 @@
 
 .progress-value {
     font-size: var(--text-xs);
+    line-height: var(--leading-normal);
     color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
 }

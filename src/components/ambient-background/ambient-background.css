@@ -4,6 +4,7 @@
 .hero {
   position: relative;
   overflow: hidden;
+  width: 100%;
   min-height: 100dvh;
   display: flex;
   align-items: center;
@@ -37,44 +38,4 @@
 .ambient-background-content {
   position: relative;
   z-index: var(--z-floating);
-  text-align: center;
-  color: var(--foreground);
-}
-
-.ambient-background-content h1 {
-  margin: 0;
-  font-size: var(--text-xl);
-  font-weight: var(--font-semibold);
-  line-height: var(--leading-tight);
-  opacity: 0.92;
-}
-
-.content p {
-  margin: 0;
-  font-size: var(--text-md);
-  color: var(--muted-foreground);
-}
-
-/* Fullscreen preview control. */
-.hero--fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-dialog);
-  min-height: 100dvh;
-  border-radius: 0;
-}
-
-.hero-exit {
-  position: absolute;
-  inset-block-start: var(--spacing-4);
-  inset-inline-end: var(--spacing-4);
-  z-index: var(--z-toast);
-  padding: var(--spacing-2) var(--spacing-4);
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-  background: var(--overlay);
-  color: inherit;
-  font: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
 }

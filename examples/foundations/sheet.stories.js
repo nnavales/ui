@@ -29,7 +29,7 @@ const modalSheet = ({ label, side = "right", floating = false, withFooter = fals
   sheet.innerHTML = `
     <div class="sheet-header">
       <h2 class="sheet-title" id="${id}-title">Sheet title</h2>
-      <p class="sheet-description">A short description of this panel.</p>
+      <p class="sheet-description detail">A short description of this panel.</p>
     </div>
     <div class="sheet-content">Panel content goes here. The sheet is a fixed, scrollable surface.</div>
     ${withFooter ? `<div class="sheet-footer"><button class="btn modal-close" type="button">Cancel</button><button class="btn btn-action modal-close" type="button">Save</button></div>` : ""}`;
@@ -84,7 +84,7 @@ export const Overview = {
               ${apiRow("Hijos", "sheet-header/title/description/content/footer", "Estructura interna.")}
               ${apiRow("Close", "sheet-close (auto)", "Botón X fijo inyectado por <code>Sheet.init</code>.")}
               ${apiRow("JS", "Sheet.init/of/destroy", "Inyecta close y ciclo de vida.")}
-              ${apiRow("Comportamiento", "Modal", "Usá <code>.sheet.modal</code> con <code>Modal.init/open/close</code>.")}
+              ${apiRow("Comportamiento", "Modal", "Usá <code>.sheet.modal</code>. El controller de Sheet expone <code>open/close/toggle/isOpen</code>.")}
             </tbody>
           </table>
         </div>

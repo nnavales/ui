@@ -1,10 +1,11 @@
 import { emit } from "../../internal/dom.js";
 import { createComponent } from "../../internal/component.js";
 import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 import { Icons } from "../icon/icons.js";
 import { Modal } from "../modal/modal.js";
-import { Chart } from "./chart.js";
-import type { ChartCanvas, ChartController, ChartData, EChartsInstance, OptionObject, TokenOverrides } from "./chart.js";
+import { ChartInternal } from "./chart.js";
+import type { ChartCanvas, EChartsInstance, TokenOverrides, ChartOption, CanvasController } from "./chart.js";
 
 type LegendEntry = { name?: string; data?: LegendItem[]; itemStyle?: { color?: string } };
 type LegendItem = string | LegendEntry;
@@ -27,29 +28,33 @@ export type ControlChangeDetail = {
  control: string | undefined;
  value: string | number | undefined;
  source: HTMLElement;
- options: CardOptions;
+ options: ChartCardOptions;
 };
-export type CardOptions = {
+export type ChartCardOptions = {
  title?: string;
  description?: string;
  legend?: boolean;
  expand?: boolean;
  controls?: Control[];
- onControlChange?: (detail: ControlChangeDetail) => Partial<CardOptions> | void;
+ onControlChange?: (detail: ControlChangeDetail) => Partial<ChartCardOptions> | void;
  preset?: string;
+ option?: ChartOption;
  data?: unknown;
  colors?: TokenOverrides | null;
  palette?: unknown;
+ /** Show data labels inside charts when supported (bar/pie). Default false. */
+ showLabels?: boolean;
  card?: boolean;
- header?: CardOptions | boolean | null;
+ className?: string;
+ header?: ChartCardOptions | boolean | null;
  trigger?: HTMLElement | null;
 };
-export type CardController = {
+export type ChartCardController = {
  element: HTMLElement;
  canvas: ChartCanvas;
  chart: EChartsInstance | null | undefined;
  error: unknown;
- update(next: Partial<CardOptions>): void;
+ update(next: Partial<ChartCardOptions>): void;
  resize(): void;
  open(): void;
  close(): void;
@@ -58,6 +63,7 @@ export type CardController = {
 
 const EXPAND_ICON = Icons.expand;
 const CARD_SELECTOR = ".chart-card, .chart-chrome";
+export { CARD_SELECTOR };
 
 const HTML_ESCAPES: Record<string, string> = {
  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -89,13 +95,13 @@ function controlField(control: HTMLElement): HTMLElement {
  return control.querySelector<HTMLElement>("select, button, output, input") || control;
 }
 
-function headerMarkup(options: CardOptions | undefined, buttonClass = "", lang: "en" | "es" = "en"): string {
+function headerMarkup(options: ChartCardOptions | undefined, buttonClass = "", lang: "en" | "es" = "en"): string {
  const h = options || {};
  const title = h.title ? `<h3 class="chart-card-title">${escapeHtml(h.title)}</h3>` : "";
  const description = h.description ? `<p class="chart-card-desc">${escapeHtml(h.description)}</p>` : "";
  const legend = h.legend ? '<div class="chart-card-legend"></div>' : "";
  const expand = h.expand
- ? `<button class="chart-card-expand btn${buttonClass} btn-icon " type="button" aria-label="${lang === "es" ? "Expandir" : "Expand"}">${EXPAND_ICON}</button>`
+ ? `<button class="chart-card-expand btn${buttonClass} btn-icon " type="button" aria-label="${t('chart.expand', lang)}">${EXPAND_ICON}</button>`
  : "";
  if (!title && !description && !legend && !expand) return "";
  return '<header class="chart-card-header">' + title + description + legend + expand + "</header>";
@@ -156,33 +162,50 @@ function fillLegend(root: HTMLElement, chart: EChartsInstance | null | undefined
  const series: SeriesEntry[] = Array.isArray(opt.series)
  ? opt.series.map(toSeriesEntry).filter((entry): entry is SeriesEntry => entry !== null)
  : [];
- const source: LegendItem[] = explicit || series
- .filter((entry): entry is SeriesEntry & { name: string } => Boolean(entry.name))
- .map((entry): LegendItem => {
+ const fallback = getComputedStyle(root).getPropertyValue("--accent-blue").trim() || ChartInternal.tokens.chart1;
+ const colors = new Map<string, string>();
+ series.forEach((entry) => {
+ if (!entry.name) return;
  const datum = Array.isArray(entry.data)
  ? entry.data.find((item): item is DataItem & { itemStyle: { color: string } } =>
  Boolean(item && item.itemStyle && item.itemStyle.color))
  : undefined;
  const color = (entry.itemStyle && entry.itemStyle.color) ||
  (entry.lineStyle && entry.lineStyle.color) ||
- (datum && datum.itemStyle.color) || Chart.tokens.chart1;
- return { name: entry.name, itemStyle: { color } };
+ (datum && datum.itemStyle.color);
+ if (color) colors.set(entry.name, color);
  });
+ const explicitColors = new Map<string, string>();
+ if (explicit) {
+ explicit.forEach((item) => {
+ const name = typeof item === "string" ? item : item.name;
+ if (!name) return;
+ const color = typeof item === "string" ? "" : (item.itemStyle && item.itemStyle.color) || "";
+ explicitColors.set(name, color);
+ });
+ }
+ const names = explicit
+ ? [...explicitColors.keys()]
+ : series.filter((entry): entry is SeriesEntry & { name: string } => Boolean(entry.name)).map((entry) => entry.name);
+ const source: LegendItem[] = names.map((name) => ({
+ name,
+ itemStyle: { color: explicitColors.get(name) || colors.get(name) || fallback },
+ }));
  if (!source.length) {
  slot.innerHTML = "";
  slot.hidden = true;
  return;
  }
  slot.hidden = false;
- slot.innerHTML = source.map((item) => {
- const name = typeof item === "string" ? item : item.name;
+ slot.innerHTML = source.map((item, idx) => {
+ const name = typeof item === "string" ? item : (item.name || `Series ${idx + 1}`);
  const color = (typeof item !== "string" && item.itemStyle && item.itemStyle.color) || "";
  return `<button class="chart-card-legend-item" type="button" name="${escapeHtml(name)}" aria-pressed="true">` +
  `<i style="background:${escapeHtml(color)}"></i>${escapeHtml(name)}</button>`;
  }).join("");
 
- const names = source.map((item) => typeof item === "string" ? item : item.name);
- const legendOption = { show: false, data: names };
+ const legendNames = source.map((item) => typeof item === "string" ? item : item.name);
+ const legendOption = { show: false, data: legendNames };
  chart.setOption({ legend: legendOption });
 
  slot.onclick = (event: MouseEvent) => {
@@ -195,9 +218,9 @@ function fillLegend(root: HTMLElement, chart: EChartsInstance | null | undefined
 }
 
 // --- Modal (chart-card-modal) state, no properties on elements. ---
-const modalOptions = new WeakMap<HTMLElement, CardOptions>();
+const modalOptions = new WeakMap<HTMLElement, ChartCardOptions>();
 
-function renderControls(modal: HTMLElement, controls: Control[] | undefined, options: CardOptions): void {
+function renderControls(modal: HTMLElement, controls: Control[] | undefined, options: ChartCardOptions): void {
  const slot = modal.querySelector<HTMLElement>(".chart-card-controls");
  if (!slot) return;
  slot.innerHTML = "";
@@ -288,20 +311,22 @@ function renderControls(modal: HTMLElement, controls: Control[] | undefined, opt
  };
 }
 
-interface PaintResult { controller: ChartController | null; error: unknown; }
+interface PaintResult { controller: CanvasController | null; error: unknown; }
 
-function paintChart(host: HTMLElement, canvas: ChartCanvas, options: CardOptions): PaintResult {
+function paintChart(host: HTMLElement, canvas: ChartCanvas, options: ChartCardOptions): PaintResult {
  try {
- const controller = (Chart as any).paintPreset(
+ const controller = options.option
+ ? ChartInternal.render(canvas, options.option)
+ : ChartInternal.paintPreset(
  canvas, options.preset, options.data ?? null,
- options.colors, paletteOf(options.palette));
+ options.colors, paletteOf(options.palette), options.showLabels);
  canvas.classList.remove("chart-card-error");
  if (host !== canvas) fillLegend(host, controller && controller.chart);
  return { controller, error: null };
  } catch (error) {
- canvas.textContent = resolveLocale(host).language === "es" ? "No se pudo renderizar" : "Could not render";
+ canvas.textContent = t("chart.renderError", resolveLocale(host).language);
  canvas.classList.add("chart-card-error");
- console.error("Chart:", options.preset, error);
+ console.error("Chart:", options.preset || "option", error);
  return { controller: null, error };
  }
 }
@@ -312,12 +337,12 @@ function paletteOf(value: unknown): string[] | null {
 }
 
 // --- Card component (canonical createComponent). ---
-const pendingCardOptions = new WeakMap<HTMLElement, CardOptions>();
+const pendingCardOptions = new WeakMap<HTMLElement, ChartCardOptions>();
 
 interface CardState { cleanups: (() => void)[]; }
 const cardStates = new WeakMap<HTMLElement, CardState>();
 
-function buildCard(el: HTMLElement, o: CardOptions): CardController {
+function buildCard(el: HTMLElement, o: ChartCardOptions): ChartCardController {
  const canvas = el.querySelector<ChartCanvas>(".chart-card-canvas");
  if (!canvas) throw new Error("chart-card-canvas missing");
  let painted = { ...o };
@@ -327,20 +352,32 @@ function buildCard(el: HTMLElement, o: CardOptions): CardController {
  const paintResult = paintChart(el, canvas, o);
  let currentController = paintResult.controller;
  let currentError = paintResult.error;
+ const onChartRender = (e: Event) => {
+ const ctrl = (e as CustomEvent<CanvasController>).detail;
+ if (ctrl && ctrl.element === canvas) {
+ currentController = ctrl;
+ currentError = null;
+ fillLegend(el, ctrl.chart);
+ }
+ };
+ canvas.addEventListener('chartrender', onChartRender);
  const expandButton = el.querySelector<HTMLButtonElement>(".chart-card-expand");
 
- const openOptions = (): CardOptions => ({
+ const openOptions = (): ChartCardOptions => ({
  preset: painted.preset,
+ option: painted.option,
  data: painted.data,
  title: painted.title,
  description: painted.description,
  colors: painted.colors,
  palette: painted.palette,
+ showLabels: painted.showLabels,
  controls: painted.controls,
  onControlChange: painted.onControlChange,
  trigger: expandButton || el,
  });
 
+ state.cleanups.push(() => canvas.removeEventListener('chartrender', onChartRender));
  if (expandButton) {
  const onExpand = (): void => { open(openOptions()); };
  expandButton.addEventListener("click", onExpand);
@@ -354,7 +391,7 @@ function buildCard(el: HTMLElement, o: CardOptions): CardController {
  canvas,
  get chart() { return currentController?.chart ?? null; },
  get error() { return currentError; },
- update(next: Partial<CardOptions>) {
+ update(next: Partial<ChartCardOptions>) {
  painted = { ...painted, ...next };
  const title = el.querySelector<HTMLElement>(".chart-card-title");
  if (title) title.textContent = painted.title || "";
@@ -374,22 +411,22 @@ function buildCard(el: HTMLElement, o: CardOptions): CardController {
  const legend = el.querySelector<HTMLElement>(".chart-card-legend");
  if (legend) legend.onclick = null;
  cardStates.delete(el);
- Chart.destroy(canvas);
+ ChartInternal.destroy(canvas);
  },
  };
 }
 
-function mountCardElement(el: HTMLElement): CardController {
+function mountCardElement(el: HTMLElement): ChartCardController {
  const raw = pendingCardOptions.get(el) || {};
  pendingCardOptions.delete(el);
- const o: CardOptions = { ...raw };
+ const o: ChartCardOptions = { ...raw };
  if (typeof raw.header === "object" && raw.header !== null) {
  o.title = o.title ?? raw.header.title;
  o.description = o.description ?? raw.header.description;
  o.legend = o.legend ?? raw.header.legend;
  o.expand = o.expand ?? raw.header.expand;
  }
- const h: CardOptions = (typeof raw.header === "object" && raw.header !== null) ? { ...raw.header, title: o.title, description: o.description, legend: o.legend, expand: o.expand } : o;
+ const h: ChartCardOptions = (typeof raw.header === "object" && raw.header !== null) ? { ...raw.header, title: o.title, description: o.description, legend: o.legend, expand: o.expand } : o;
  const hasCard = o.card !== false;
  const showHeader = raw.header !== false && raw.header !== null;
  const lang = resolveLocale(el).language;
@@ -399,10 +436,13 @@ function mountCardElement(el: HTMLElement): CardController {
  : "";
  const header = fullHeader || legendStrip;
  el.className = (hasCard ? "chart-card" : "chart-chrome") + (header ? " chart-card--header" : "");
+ if (o.className) {
+ o.className.split(/\s+/).filter(Boolean).forEach((name) => el.classList.add(name));
+ }
  // Replacing innerHTML detaches the old canvas; without an explicit
  // teardown its ECharts instance and ResizeObserver stay alive.
  const previousCanvas = el.querySelector<ChartCanvas>(".chart-card-canvas");
- if (previousCanvas) Chart.destroy(previousCanvas);
+ if (previousCanvas) ChartInternal.destroy(previousCanvas);
  el.innerHTML = (header || "") + '<div class="chart-card-canvas"></div>';
 
  const canvas = query<ChartCanvas>(el, ".chart-card-canvas");
@@ -414,9 +454,10 @@ function mountCardElement(el: HTMLElement): CardController {
  return buildCard(el, o);
 }
 
-const cardComponent = createComponent<HTMLElement, CardController>(CARD_SELECTOR, mountCardElement);
+const cardComponent = createComponent<HTMLElement, ChartCardController>(CARD_SELECTOR, mountCardElement);
+export { cardComponent };
 
-export function renderCard(el: HTMLElement | null | undefined, options?: CardOptions): CardController | null {
+export function renderCard(el: HTMLElement | null | undefined, options?: ChartCardOptions): ChartCardController | null {
  if (!el) return null;
  cardComponent.destroy(el);
  pendingCardOptions.set(el, options || {});
@@ -424,17 +465,19 @@ export function renderCard(el: HTMLElement | null | undefined, options?: CardOpt
  return cardComponent.init(el)[0] ?? null;
 }
 
-export function createCard(options?: CardOptions): HTMLElement {
+export function createCard(options?: ChartCardOptions): HTMLElement {
  const el = document.createElement("div");
  renderCard(el, options);
  return el;
 }
 
-export function mountCard(container: HTMLElement | null, options?: CardOptions): CardController | null {
+export function mountCard(container: HTMLElement | null, options?: ChartCardOptions): ChartCardController | null {
  if (!container) return null;
- const el = createCard(options);
+ const el = document.createElement("div");
+ // Attach first so the card and its canvas inherit the container theme.
  container.appendChild(el);
- return cardComponent.of(el) ?? renderCard(el, options);
+ renderCard(el, options);
+ return cardComponent.of(el) ?? null;
 }
 
 function getModal(): HTMLElement {
@@ -455,18 +498,25 @@ function getModal(): HTMLElement {
  const header = query<HTMLElement>(created, ".chart-card-header");
  header?.insertAdjacentHTML(
  "beforeend",
- `<button class="btn btn-icon modal-close" type="button" aria-label="${resolveLocale(document.documentElement).language === "es" ? "Cerrar" : "Close"}"><span data-icon="x"></span></button>`
+ `<button class="btn btn-icon modal-close" type="button" aria-label="${t('common.close', resolveLocale(document.documentElement).language)}"><span data-icon="x"></span></button>`
  );
  document.body.appendChild(created);
  Icons.hydrate(created);
  Modal.init(created);
+ const modalCanvas = created.querySelector('.chart-card-canvas');
+ if (modalCanvas) {
+ modalCanvas.addEventListener('chartrender', (e: Event) => {
+ const ctrl = (e as CustomEvent<CanvasController>).detail;
+ if (ctrl && ctrl.element === modalCanvas) fillLegend(created, ctrl.chart);
+ });
+ }
  created.hidden = true;
  }
  return modal;
 }
 
-export function open(options?: CardOptions): void {
- const o: CardOptions = Object.assign({}, options || {});
+export function open(options?: ChartCardOptions): void {
+ const o: ChartCardOptions = Object.assign({}, options || {});
  const modal = getModal();
  close();
  modalOptions.set(modal, o);
@@ -482,10 +532,10 @@ export function open(options?: CardOptions): void {
  renderControls(modal, o.controls, o);
 }
 
-export function update(patch: Partial<CardOptions> | undefined): void {
+export function update(patch: Partial<ChartCardOptions> | undefined): void {
  const modal = document.getElementById("chart-card-modal");
  if (!modal || modal.hidden || !patch) return;
- const next: CardOptions = Object.assign({}, modalOptions.get(modal) || {}, patch);
+ const next: ChartCardOptions = Object.assign({}, modalOptions.get(modal) || {}, patch);
  modalOptions.set(modal, next);
  const title = query<HTMLElement>(modal, ".chart-card-title");
  if (title) title.textContent = next.title || "";
@@ -494,7 +544,7 @@ export function update(patch: Partial<CardOptions> | undefined): void {
 
  const canvas = query<ChartCanvas>(modal, ".chart-card-canvas");
  if (!canvas) return;
- Chart.destroy(canvas);
+ ChartInternal.destroy(canvas);
  canvas.classList.remove("chart-card-error");
  paintChart(modal, canvas, next);
  if ("controls" in patch) renderControls(modal, next.controls, next);
@@ -503,7 +553,7 @@ export function update(patch: Partial<CardOptions> | undefined): void {
 export function close(): void {
  const modal = document.getElementById("chart-card-modal");
  if (!modal) return;
- Chart.destroy(modal.querySelector(".chart-card-canvas"));
+ ChartInternal.destroy(modal.querySelector(".chart-card-canvas"));
  const slot = modal.querySelector<HTMLElement>(".chart-card-controls");
  if (slot) { slot.onchange = null; slot.onclick = null; }
  const legend = modal.querySelector<HTMLElement>(".chart-card-legend");

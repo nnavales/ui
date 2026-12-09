@@ -1,8 +1,8 @@
-import { type ComponentApi, createComponent } from "../../internal/component.js";
+import { type ComponentApi, type ElementController, createComponent } from "../../internal/component.js";
 import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 
-type ScrollAreaHandle = {
-    update(): void;
+export type ScrollAreaHandle = {
     destroy(): void;
 };
 
@@ -18,20 +18,19 @@ const scrollArea = createComponent<HTMLElement, ScrollAreaHandle>(".scroll-area"
     if (!el.getAttribute("aria-label")) {
         el.setAttribute(
             "aria-label",
-            resolveLocale(el).language === "es" ? "Contenido desplazable" : "Scrollable content"
+            t("scrollArea.label", resolveLocale(el).language)
         );
     }
 
     return {
-        update(): void {},
         destroy(): void {},
     };
 });
 
-type ScrollAreaApi = ComponentApi<HTMLElement, ScrollAreaHandle>;
+export type ScrollAreaApi = ComponentApi<HTMLElement, ScrollAreaHandle>;
 
 export const ScrollArea: ScrollAreaApi = {
-    init(root: ParentNode = document): ScrollAreaHandle[] {
+    init(root: ParentNode = document): ElementController<ScrollAreaHandle>[] {
         return scrollArea.init(root);
     },
     of: scrollArea.of,

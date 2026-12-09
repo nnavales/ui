@@ -134,9 +134,10 @@ export const Overview = {
               ${apiRow("Grupos", "select-group / select-group-label", "Agrupa opciones con etiqueta.")}
               ${apiRow("Búsqueda", "select-search", "Filtro opcional dentro del contenido. El ícono de búsqueda se inyecta por JS.")}
               ${apiRow("Estado", "data-open", "Runtime-owned. Indica que el select está abierto.")}
-              ${apiRow("Evento", "selectchange", "Detalle: <code>{ value: string }</code>.")}
+              ${apiRow("Evento", "selectchange", "Detalle: <code>{ value: string | null }</code>.")}
               ${apiRow("JS API", "Select.init/of/destroy", "Static: <code>init(root?)</code>, <code>of(el)</code>, <code>destroy(root?)</code>.")}
-              ${apiRow("Controller", "open/close/toggle/value/destroy", "Controller devuelto por init/of.")}
+              ${apiRow("JS API", "Select.create/mount", "Crea desde <code>{ items, value, placeholder, label, className }</code>.")}
+              ${apiRow("Controller", "open/close/toggle/isOpen/getValue/setValue", "Controller devuelto por init/of. <code>getValue()</code> devuelve <code>null</code> sin selección; <code>setValue(null)</code> limpia. <code>value</code> queda como alias.")}
             </tbody>
           </table>
         </div>

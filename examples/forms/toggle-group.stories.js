@@ -92,6 +92,7 @@ export const Overview = {
               ${apiRow("Variante", "toggle-group-vertical", "Layout vertical.")}
               ${apiRow("Item", "toggle-group-item[aria-pressed]", "Opción seleccionable.")}
               ${apiRow("JS", "ToggleGroup.init/of/destroy", "Ciclo de vida.")}
+              ${apiRow("Controller", "getValue/setValue", "Lee o activa la opción por su <code>data-value</code>; <code>null</code> deselecciona.")}
               ${apiRow("Evento", "togglegroupchange", "Detail: <code>{ value, button }</code>.")}
             </tbody>
           </table>

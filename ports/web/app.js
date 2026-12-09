@@ -1,16 +1,12 @@
 // The whole "viewer": import the real sources, then print every example.
-import "../../src/styles/index.css";
-import { resolveToken, AmbientBackground, Sidebar } from "ui-library";
+import "../../system/dist/ui-library.css";
+import { resolveToken, AmbientBackground, Sidebar, Command, Modal } from "ui-library";
 import { groupOf, matchesOnly, slug } from "./groups.js";
 import { glyph } from "../../examples/icons.js";
 
 const storedLang = localStorage.getItem("ui-lang");
-const storedTz = localStorage.getItem("ui-tz");
 if (storedLang) document.documentElement.lang = storedLang;
-if (storedTz) document.documentElement.dataset.timezone = storedTz;
-else delete document.documentElement.dataset.timezone;
 
-import.meta.glob("../../src/components/**/*.css", { eager: true });
 const modules = import.meta.glob("../../examples/**/*.stories.js", { eager: true });
 
 const only = new URLSearchParams(location.search).get("only");
@@ -107,7 +103,7 @@ for (const entry of entries) {
     const box = document.createElement("div");
     box.className = "catalog-component";
     box.id = slug(componentName);
-    box.innerHTML = `<h3 class="detail">${componentName}</h3>`;
+    box.innerHTML = `<h2 class="heading-2" style="margin-block-end: var(--spacing-4);">${componentName}</h2>`;
     stored.section.append(box);
 
     const link = document.createElement("a");
@@ -125,14 +121,62 @@ for (const entry of entries) {
 
   const host = document.createElement("article");
   host.className = "story";
-  host.innerHTML = `<h4 class="caption">${entry.name}</h4>`;
+
+  const header = document.createElement("header");
+  header.className = "story-header";
+  header.innerHTML = `<h4 class="caption story-title">${entry.name}</h4>`;
+
+  const body = document.createElement("div");
+  body.className = "story-body";
+
+  host.append(header, body);
   stored.components.get(componentName).append(host);
 
   entry.story.beforeEach?.({ canvasElement: host, id: entry.name });
   const node = entry.story.render?.({ args: {}, globals: {} }, { id: entry.name, canvasElement: host });
-  if (typeof node === "string") host.insertAdjacentHTML("beforeend", node);
-  else if (node) host.append(node);
+  if (typeof node === "string") body.insertAdjacentHTML("beforeend", node);
+  else if (node) body.append(node);
   closeOpenStates(host);
+
+  // Move each API block into a collapsible panel and expose a clear toggle in
+  // the story header. The marker paragraph is redundant in the new layout.
+  const marker = [...host.querySelectorAll("p.detail, p.field-title")]
+    .find((p) => /^\s*api\s*$/i.test(p.textContent || ""));
+  const container = marker?.parentElement;
+  if (container && container !== host) {
+    marker.classList.add("story-api-heading");
+
+    const panel = document.createElement("div");
+    panel.className = "story-api-panel";
+    panel.id = `story-api-${Math.random().toString(36).slice(2, 9)}`;
+    panel.hidden = true;
+
+    container.replaceWith(panel);
+    panel.append(container);
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "story-api-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", panel.id);
+    toggle.innerHTML = `
+      <svg class="story-api-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 18-6-6 6-6"></path><path d="m15 6 6 6-6 6"></path>
+      </svg>
+      <span>API</span>
+      <svg class="story-api-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 9 6 6 6-6"></path>
+      </svg>`;
+
+    toggle.addEventListener("click", () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    header.append(toggle);
+    host.insertBefore(panel, body);
+  }
 }
 
 const root = document.documentElement;
@@ -171,27 +215,10 @@ document.getElementById("touch").onclick = () => {
 };
 
 const langSelect = document.getElementById("lang-select");
-const tzSelect = document.getElementById("tz-select");
 if (langSelect) {
   langSelect.value = document.documentElement.lang || "en-US";
   langSelect.addEventListener("change", () => {
     localStorage.setItem("ui-lang", langSelect.value);
-    location.reload();
-  });
-}
-if (tzSelect) {
-  const currentTz = document.documentElement.dataset.timezone || "";
-  if (currentTz && ![...tzSelect.options].some((o) => o.value === currentTz)) {
-    const opt = document.createElement("option");
-    opt.value = currentTz;
-    opt.textContent = currentTz;
-    tzSelect.appendChild(opt);
-  }
-  tzSelect.value = currentTz;
-  tzSelect.addEventListener("change", () => {
-    const value = tzSelect.value.trim();
-    if (value) localStorage.setItem("ui-tz", value);
-    else localStorage.removeItem("ui-tz");
     location.reload();
   });
 }
@@ -213,3 +240,73 @@ const syncCurrent = () => {
 };
 window.addEventListener('hashchange', syncCurrent);
 syncCurrent();
+
+// Component search command
+(function setupComponentSearch() {
+  const searchBtn = document.getElementById('search-cmd');
+  if (!searchBtn) return;
+
+  const seen = new Set();
+  const components = [];
+  for (const entry of entries) {
+    const name = entry.title.split('/').pop();
+    if (seen.has(name)) continue;
+    seen.add(name);
+    components.push({ name, slug: slug(name), group: entry.group?.label || '' });
+  }
+
+  let dialogEl = null;
+  let commandEl = null;
+
+  function ensureDialog() {
+    if (dialogEl) return;
+    dialogEl = document.createElement('div');
+    dialogEl.className = 'dialog command-dialog';
+    dialogEl.id = 'component-search-dialog';
+    dialogEl.setAttribute('role', 'dialog');
+    dialogEl.setAttribute('aria-modal', 'true');
+    dialogEl.setAttribute('aria-label', 'Search components');
+    dialogEl.innerHTML = `
+      <div class="command">
+        <input class="command-input" type="text" placeholder="Search components..." aria-label="Search components">
+        <div class="command-list"></div>
+        <div class="command-empty">No components found.</div>
+      </div>`;
+    document.body.append(dialogEl);
+    commandEl = dialogEl.querySelector('.command');
+    const list = commandEl.querySelector('.command-list');
+    for (const c of components) {
+      const item = document.createElement('div');
+      item.className = 'command-item';
+      item.dataset.value = c.slug;
+      item.innerHTML = `<span>${c.name}</span><span class="command-shortcut" style="opacity:0.6;font-size:var(--text-xs)">${c.group.replace(/^\d+\s*·\s*/, '')}</span>`;
+      list.append(item);
+    }
+    Modal.init(document);
+    Command.init(commandEl);
+    commandEl.addEventListener('commandaction', (e) => {
+      const val = e.detail?.value;
+      if (!val) return;
+      const target = document.getElementById(val);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#' + val);
+        const links = navGroups.querySelectorAll('.sidebar-link[href^="#"]');
+        links.forEach((l) => l.removeAttribute('aria-current'));
+        const active = navGroups.querySelector('.sidebar-link[href="#' + val + '"]');
+        if (active) active.setAttribute('aria-current', 'page');
+      }
+      Modal.of(dialogEl)?.close();
+      closeSidebar();
+    });
+  }
+
+  searchBtn.addEventListener('click', () => {
+    ensureDialog();
+    Modal.of(dialogEl)?.open();
+    setTimeout(() => {
+      const input = commandEl?.querySelector('.command-input');
+      input?.focus();
+    }, 80);
+  });
+})();

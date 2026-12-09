@@ -14,6 +14,7 @@
       "default": "./system/dist/esm/index.js"
     },
     "./styles.css": "./system/dist/ui-library.css",
+    "./core.css": "./system/dist/ui-library-core.css",
     "./prism.js": "./system/dist/prism.js",
     "./echarts.js": "./system/dist/echarts.js",
     "./package.json": "./package.json",
@@ -43,7 +44,7 @@
     "esbuild@0.28.2": true
   },
   "scripts": {
-    "dev": "node system/scripts/build-vendor.mjs && vite --config ports/web/vite.config.js",
+    "dev": "node system/scripts/run.mjs dist && vite --config ports/web/vite.config.js",
     "check": "node system/scripts/run.mjs check",
     "audit:attributes": "node system/scripts/audit-attributes.mjs",
     "build": "node system/scripts/run.mjs build",

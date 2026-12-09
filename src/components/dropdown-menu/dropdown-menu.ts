@@ -1,9 +1,7 @@
-import { createComponent } from "../../internal/component.js";
+import { createComponent, type ComponentController, type OpenableController } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
 
-export type DropdownMenuController = {
- destroy(): void;
-};
+export type DropdownMenuController = ComponentController & OpenableController;
 
 export type DropdownMenuActionDetail = {
  value: string;
@@ -20,7 +18,13 @@ const targetNode = (event: Event): Node | null => (event.target instanceof Node 
 export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>(".dropdown-menu", (menu) => {
  const trigger = menu.querySelector<HTMLElement>(".dropdown-menu-trigger");
  const content = menu.querySelector<HTMLElement>(":scope > .dropdown-menu-content");
- if (!trigger || !content) return { destroy() {} };
+ if (!trigger || !content) return {
+ open() {},
+ close() {},
+ toggle() {},
+ isOpen: () => false,
+ destroy() {},
+ };
 
  const controller = new AbortController();
  const { signal } = controller;
@@ -285,5 +289,11 @@ export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>
  menu.removeAttribute("data-open");
  };
 
- return { destroy };
+ return {
+ open,
+ close,
+ toggle: () => { if (isOpen()) close(); else open(); },
+ isOpen,
+ destroy,
+ };
 });

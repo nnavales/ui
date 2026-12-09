@@ -1,9 +1,9 @@
-import type { ChartApi } from "./chart.js";
+import type { ChartInternalApi } from "./chart.js";
 import { catalog } from "./catalog-registry.js";
 import { resolveLocale } from "../../internal/locale.js";
 import { chartLabels } from "./chart-labels.js";
 
-export function register(api: ChartApi): void {
+export function register(api: ChartInternalApi): void {
 
 interface Option {
  [key: string]: unknown;
@@ -21,7 +21,7 @@ interface TooltipFormatter {
  (params: TooltipParam[]): string;
 }
 
-type ChartUI = ChartApi["ui"];
+type ChartUI = ChartInternalApi["ui"];
 
 interface SeriesInput {
  name?: string;
@@ -68,10 +68,6 @@ function fade(ui: any, color: string, top: number, bottom: number): Option {
  };
 }
 
-function alpha(ui: any, color: string, a: number): string {
- return ui.withAlpha(color, a);
-}
-
 function seriesColor(ui: ChartUI, series: SeriesInput, index: number, palette: string[]): string {
  const custom = ui.palette && ui.palette();
  return series.color ? ui.resolveColor(series.color) as string
@@ -104,7 +100,6 @@ const CATALOG = {
  group: "core",
  dataKeys: ["labels", "series"],
  render(el: HTMLElement, data: SeriesData) {
- const t = api.tokens;
  const ui = api.ui;
  const s: SeriesInput = data.series[0] || { data: [] };
  const color = seriesColor(ui, s, 0, api.ui.palette() || api.ui.charts(9));
@@ -139,7 +134,6 @@ const CATALOG = {
  group: "core",
  dataKeys: ["labels", "series"],
  render(el: HTMLElement, data: SeriesData) {
- const t = api.tokens;
  const ui = api.ui;
  const s: SeriesInput = data.series[0] || { data: [] };
  const color = seriesColor(ui, s, 0, api.ui.palette() || api.ui.charts(9));
@@ -173,7 +167,6 @@ const CATALOG = {
  group: "core",
  dataKeys: ["labels", "series"],
  render(el: HTMLElement, data: SeriesData) {
- const t = api.tokens;
  const ui = api.ui;
  const colors = api.ui.palette() || api.ui.charts(9);
 
@@ -211,7 +204,6 @@ const CATALOG = {
  group: "core",
  dataKeys: ["labels", "series"],
  render(el: HTMLElement, data: SeriesData) {
- const t = api.tokens;
  const ui = api.ui;
  const r = ui.radius();
  const s: SeriesInput = data.series[0] || { data: [] };
@@ -243,7 +235,6 @@ const CATALOG = {
  group: "core",
  dataKeys: ["labels", "series"],
  render(el: HTMLElement, data: SeriesData) {
- const t = api.tokens;
  const ui = api.ui;
  const r = ui.radius();
  const colors = api.ui.palette() || api.ui.charts(9);
@@ -277,7 +268,6 @@ const CATALOG = {
  group: "core",
  dataKeys: ["labels", "series"],
  render(el: HTMLElement, data: SeriesData) {
- const t = api.tokens;
  const ui = api.ui;
  const r = ui.radius();
  const colors = api.ui.palette() || api.ui.charts(9);
@@ -324,7 +314,7 @@ const CATALOG = {
  yAxis.axisLabel = Object.assign({}, yAxis.axisLabel, { color: t.foreground });
 
  const option = Object.assign(ui.baseOption(), {
- grid: Object.assign({}, ui.baseOption().grid, { top: 28, right: 24 }),
+ grid: Object.assign({}, ui.baseOption().grid, { top: 28 }),
  xAxis: ui.valueAxis(),
  yAxis: yAxis,
  legend: ui.legend(data.series.map((s) => s.name)),

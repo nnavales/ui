@@ -1,7 +1,7 @@
-import type { ChartApi } from "./chart.js";
+import type { ChartInternalApi } from "./chart.js";
 import { catalog } from "./catalog-registry.js";
 
-export function register(api: ChartApi): void {
+export function register(api: ChartInternalApi): void {
 
 type Point = [number, number];
 type Cell = [number, number, number];
@@ -21,26 +21,7 @@ interface TooltipParam {
  data: SankeyEdgeData;
 }
 
-type TooltipOption = {
- [key: string]: unknown;
- formatter?: (param: TooltipParam) => string;
-};
-
-type ChartOption = NonNullable<Parameters<ChartApi["render"]>[1]>;
-
-interface ChartTokens {
- chart1: string;
- chart9: string;
- destructive: string;
- surface: string;
- success: string;
- bg: string;
- foreground: string;
- mutedForeground: string;
- fontFamily: string;
- accent: string;
- border: string;
-}
+type ChartOption = NonNullable<Parameters<ChartInternalApi["render"]>[1]>;
 
 interface RenderResult {
  element: HTMLElement;
@@ -158,7 +139,7 @@ function regression(): Preset {
  : [];
 
  const option = Object.assign(ui.baseOption(), {
- grid: { top: 26, left: 8, right: 18, bottom: 8, containLabel: true },
+ grid: { top: 26, left: 8, right: 8, bottom: 8, containLabel: true },
  xAxis: ui.valueAxis(),
  yAxis: ui.valueAxis(),
  series: [
@@ -198,7 +179,7 @@ function scatterMatrix(): Preset {
  group: "advanced",
  dataKeys: ["points", "dimensions", "pairs"],
  render(el: HTMLElement, data: ChartData) {
- const c = api, t = c.tokens, ui = c.ui;
+ const c = api, ui = c.ui;
  const d = data || {};
  const points = Array.isArray(d.points) ? d.points : [];
  const dimensions = Array.isArray(d.dimensions) ? d.dimensions : [];
@@ -259,7 +240,7 @@ function correlationMatrix(): Preset {
  }));
 
  const option = Object.assign(ui.baseOption(), {
- grid: { top: 26, left: 8, right: 12, bottom: 52, containLabel: true },
+ grid: { top: 26, left: 8, right: 8, bottom: 52, containLabel: true },
  xAxis: ui.categoryAxis(dimensions),
  yAxis: ui.categoryAxis(dimensions),
  visualMap: {
@@ -273,7 +254,7 @@ function correlationMatrix(): Preset {
  show: true, fontSize: 11, fontFamily: t.fontFamily,
  formatter: (p: TooltipParam) => (p.value as Cell)[2],
  },
- itemStyle: { borderColor: t.surface, borderWidth: 2 },
+ itemStyle: { borderColor: t.border, borderWidth: 2 },
  emphasis: { itemStyle: { borderColor: t.foreground, borderWidth: 2 } },
  }],
  });
@@ -318,7 +299,7 @@ function treemap(): Preset {
  breadcrumb: { show: false },
  label: { show: true, color: t.surface, fontSize: 11, fontFamily: t.fontFamily, formatter: "{b}\n{c}" },
  upperLabel: { show: true, height: 20, color: t.surface, fontSize: 11, fontFamily: t.fontFamily },
- itemStyle: { borderColor: t.surface, borderWidth: 2, gapWidth: 2 },
+ itemStyle: { borderColor: t.border, borderWidth: 2, gapWidth: 2 },
  levels: [{}, { itemStyle: { borderWidth: 2, gapWidth: 2 } }, { itemStyle: { borderWidth: 1, gapWidth: 1 } }],
  }],
  });
@@ -354,7 +335,7 @@ function sankey(): Preset {
  const option = Object.assign(ui.baseOption(), {
  series: [{
  type: "sankey", data: nodes, links,
- left: 8, right: 92, top: 18, bottom: 12,
+ left: 56, right: 56, top: 18, bottom: 12,
  nodeWidth: 14, nodeGap: 12, draggable: false, layoutIterations: 32,
  label: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
  lineStyle: { color: "gradient", opacity: 0.35, curveness: 0.5 },
@@ -397,7 +378,7 @@ function funnel(): Preset {
 
  const option = Object.assign(ui.baseOption(), {
  series: [{
- type: "funnel", left: "6%", top: 22, bottom: 12, width: "62%",
+ type: "funnel", left: "19%", top: 22, bottom: 12, width: "62%",
  min: 0, max: max || 1, minSize: "18%", maxSize: "100%",
  sort: "descending", gap: 4, funnelAlign: "center",
  label: {
@@ -405,7 +386,7 @@ function funnel(): Preset {
  fontSize: 11, fontFamily: t.fontFamily, formatter: "{b} {c}",
  },
  labelLine: { length: 14, lineStyle: { color: t.border } },
- itemStyle: { borderColor: t.surface, borderWidth: 2 },
+ itemStyle: { borderColor: t.border, borderWidth: 2 },
  data: steps.map((s, i) => Object.assign({}, s, { itemStyle: { color: palette[i % palette.length] } })),
  }],
  });

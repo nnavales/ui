@@ -40,8 +40,8 @@
 }
 
 .select-chevron svg {
-    inline-size: calc(var(--u) * 3.5);
-    block-size: calc(var(--u) * 3.5);
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
 }
 
 .select[data-open] .select-chevron {
@@ -132,8 +132,8 @@
 }
 
 .select-search-icon svg {
-    width: calc(var(--u) * 3.5);
-    height: calc(var(--u) * 3.5);
+    width: var(--icon-size);
+    height: var(--icon-size);
 }
 
 .select-empty {
@@ -196,8 +196,8 @@
 }
 
 .select-check svg {
-    inline-size: calc(var(--u) * 3.5);
-    block-size: calc(var(--u) * 3.5);
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
 }
 
 .select-item[aria-selected="true"] .select-check {

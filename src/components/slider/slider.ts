@@ -1,7 +1,9 @@
 import { type ComponentApi, createComponent } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
 
-interface SliderController {
+export interface SliderController {
+ getValue(): number[];
+ setValue(next: number[] | number): void;
  getValues(): number[];
  setValues(next: unknown): void;
  destroy(): void;
@@ -286,6 +288,8 @@ export const Slider: SliderApi = createComponent<HTMLElement, SliderController>(
  render();
 
  return {
+ getValue: (): number[] => [...values],
+ setValue: (next: number[] | number): void => setValues(next),
  getValues: (): number[] => [...values],
  setValues,
  destroy,

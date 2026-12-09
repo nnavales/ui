@@ -33,7 +33,7 @@ export const Overview = {
 
     const ids = [];
     const track = (id) => { ids.push(id); return id; };
-    const closeAll = () => { ids.splice(0).forEach((id) => Toast.close(id)); };
+    const closeAll = () => { ids.splice(0).forEach((id) => Toast.dismiss(id)); };
 
     const observer = new MutationObserver(() => {
       if (!root.isConnected) {
@@ -62,18 +62,18 @@ export const Overview = {
     types.className = "cluster";
     types.style.gap = "var(--spacing-2)";
     types.append(
-      mkBtn("Success", () => track(Toast.add({ type: "success", title: "Changes saved", description: "Your profile has been updated." }))),
-      mkBtn("Info", () => track(Toast.add({ type: "info", title: "New version available", description: "Reload to pick up the latest changes." }))),
-      mkBtn("Warning", () => track(Toast.add({ type: "warning", title: "Storage almost full", description: "Remove a few files to free up space." }))),
-      mkBtn("Error", () => track(Toast.add({ type: "error", title: "Upload failed", description: "Check your connection and try again." }))),
+      mkBtn("Success", () => track(Toast.show({ type: "success", title: "Changes saved", description: "Your profile has been updated." }))),
+      mkBtn("Info", () => track(Toast.show({ type: "info", title: "New version available", description: "Reload to pick up the latest changes." }))),
+      mkBtn("Warning", () => track(Toast.show({ type: "warning", title: "Storage almost full", description: "Remove a few files to free up space." }))),
+      mkBtn("Error", () => track(Toast.show({ type: "error", title: "Upload failed", description: "Check your connection and try again." }))),
     );
 
     const actions = document.createElement("div");
     actions.className = "cluster";
     actions.style.gap = "var(--spacing-2)";
     actions.append(
-      mkBtn("With action", () => track(Toast.add({ type: "info", title: "Message archived", description: "It can still be restored.", actionProps: { children: "Undo", onClick: () => {} } }))),
-      mkBtn("Title only", () => track(Toast.add({ type: "success", title: "Saved" }))),
+      mkBtn("With action", () => track(Toast.show({ type: "info", title: "Message archived", description: "It can still be restored.", actionProps: { children: "Undo", onClick: () => {} } }))),
+      mkBtn("Title only", () => track(Toast.show({ type: "success", title: "Saved" }))),
       mkBtn("Close all", closeAll),
     );
 
@@ -95,8 +95,8 @@ export const Overview = {
             </thead>
             <tbody>
               ${apiRow("JS", "Toast.init/of/destroy", "Ciclo de vida de instancias .toast.")}
-              ${apiRow("Crear", "Toast.add(options)", "Crea toast; retorna id.")}
-              ${apiRow("Cerrar", "Toast.close(id|el)", "Cierra con animación.")}
+              ${apiRow("Crear", "Toast.show(options)", "Crea toast; retorna id. <code>add</code> queda como alias.")}
+              ${apiRow("Cerrar", "Toast.dismiss(id|el)", "Cierra con animación. <code>close</code> queda como alias.")}
               ${apiRow("Actualizar", "Toast.update(id|el, options)", "Actualiza tipo/contenido/duración.")}
               ${apiRow("Promise", "Toast.promise(promise, options)", "Loading -> success/error.")}
               ${apiRow("Opciones", "type, title, description, duration, actionProps", "Config del toast.")}

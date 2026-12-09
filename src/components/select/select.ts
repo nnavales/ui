@@ -1,19 +1,36 @@
-import { createComponent, type ComponentApi } from "../../internal/component.js";
+import { createComponent, type ComponentApi, type ElementController, type OpenableController, type ValueController } from "../../internal/component.js";
 import { emit } from "../../internal/dom.js";
 import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 import { Icons } from "../icon/icons.js";
 
-export type SelectChangeDetail = { value: string };
+export type SelectItemOptions = {
+  value: string;
+  label: string;
+  selected?: boolean;
+  disabled?: boolean;
+};
 
-export type SelectController = {
-  open(): void;
-  close(): void;
-  toggle(): void;
-  value(): string;
+export type SelectOptions = {
+  items?: SelectItemOptions[];
+  value?: string;
+  placeholder?: string;
+  label?: string;
+  className?: string;
+};
+
+export type SelectChangeDetail = { value: string | null };
+
+export type SelectController = OpenableController & ValueController<string | null> & {
+  /** @deprecated use getValue() */
+  value(): string | null;
   destroy(): void;
 };
 
-export type SelectApi = ComponentApi<HTMLElement, SelectController>;
+export type SelectApi = ComponentApi<HTMLElement, SelectController> & {
+  create(options?: SelectOptions): HTMLElement;
+  mount(container: HTMLElement | null, options?: SelectOptions): ElementController<SelectController> | null;
+};
 
 const openSelects = new Map<HTMLElement, () => void>();
 
@@ -21,7 +38,7 @@ let uid = 0;
 
 const targetNode = (event: Event): Node | null => (event.target instanceof Node ? event.target : null);
 
-export const Select: SelectApi = createComponent<HTMLElement, SelectController>(".select", (select) => {
+const component = createComponent<HTMLElement, SelectController>(".select", (select) => {
   let trigger = select.querySelector<HTMLElement>(".select-trigger");
   let valueEl = select.querySelector<HTMLElement>(".select-value");
 
@@ -165,7 +182,7 @@ export const Select: SelectApi = createComponent<HTMLElement, SelectController>(
         scroll.appendChild(empty);
       }
       const lang = resolveLocale(select).language;
-      empty.textContent = lang === "es" ? "No se encontraron resultados." : "No results found.";
+      empty.textContent = t("select.noResults", lang);
       empty.hidden = false;
     } else if (empty) {
       empty.hidden = true;
@@ -191,13 +208,48 @@ export const Select: SelectApi = createComponent<HTMLElement, SelectController>(
   const selectedItem = (): HTMLElement | undefined =>
     items.find((item) => item.getAttribute("aria-selected") === "true");
 
-  const currentValue = (): string => {
+  const currentValue = (): string | null => {
     const item = selectedItem();
-    if (!item) return "";
+    if (!item) return null;
     return item.dataset.value ?? (item.textContent ?? "").trim();
   };
 
+  const initialPlaceholder = selectedItem() ? "" : (valueEl.textContent ?? "").trim();
+
   const isOpen = (): boolean => select.hasAttribute("data-open");
+
+  const applySelection = (item: HTMLElement, fireEvent = true): void => {
+    items.forEach((entry) => entry.setAttribute("aria-selected", "false"));
+    item.setAttribute("aria-selected", "true");
+    valueEl.textContent = (item.textContent ?? "").trim();
+    valueEl.removeAttribute("data-placeholder");
+    syncTriggerIcon(item);
+    if (fireEvent) {
+      emit(select, "selectchange", { value: currentValue() } satisfies SelectChangeDetail);
+    }
+  };
+
+  const clearSelection = (): void => {
+    items.forEach((entry) => entry.setAttribute("aria-selected", "false"));
+    valueEl.textContent = initialPlaceholder;
+    valueEl.setAttribute("data-placeholder", "");
+    syncTriggerIcon(undefined);
+    emit(select, "selectchange", { value: null } satisfies SelectChangeDetail);
+  };
+
+  const setValue = (value: string | null): void => {
+    if (value == null) {
+      clearSelection();
+      close();
+      return;
+    }
+    const item = items.find((entry) =>
+      (entry.dataset.value ?? (entry.textContent ?? "").trim()) === value
+    );
+    if (!item) return;
+    applySelection(item);
+    close();
+  };
 
   const highlight = (index: number): void => {
     items.forEach((item, i) => {
@@ -302,12 +354,7 @@ export const Select: SelectApi = createComponent<HTMLElement, SelectController>(
 
   items.forEach((item, index) => {
     item.addEventListener("click", () => {
-      items.forEach((i) => i.setAttribute("aria-selected", "false"));
-      item.setAttribute("aria-selected", "true");
-      valueEl.textContent = (item.textContent ?? "").trim();
-      valueEl.removeAttribute("data-placeholder");
-      syncTriggerIcon(item);
-      emit(select, "selectchange", { value: currentValue() } satisfies SelectChangeDetail);
+      applySelection(item);
       close();
       trigger.focus();
     }, { signal });
@@ -381,5 +428,57 @@ export const Select: SelectApi = createComponent<HTMLElement, SelectController>(
     openSelects.delete(select);
   };
 
-  return { open, close, toggle, value: currentValue, destroy };
+  return { open, close, toggle, isOpen, getValue: currentValue, setValue, value: currentValue, destroy };
 });
+
+function create(options: SelectOptions = {}): HTMLElement {
+  const root = document.createElement("div");
+  root.className = "select" + (options.className ? ` ${options.className}` : "");
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "select-trigger";
+  if (options.label) trigger.setAttribute("aria-label", options.label);
+  const value = document.createElement("span");
+  value.className = "select-value";
+  trigger.append(value);
+  root.append(trigger);
+
+  const content = document.createElement("div");
+  content.className = "select-content";
+  const selectedValue = options.value ?? options.items?.find((item) => item.selected)?.value;
+  for (const entry of options.items ?? []) {
+    const item = document.createElement("div");
+    item.className = "select-item";
+    item.dataset.value = entry.value;
+    item.textContent = entry.label;
+    item.setAttribute("aria-selected", String(entry.value === selectedValue));
+    if (entry.disabled) item.setAttribute("aria-disabled", "true");
+    content.append(item);
+  }
+  root.append(content);
+
+  const selected = (options.items ?? []).find((item) => item.value === selectedValue);
+  if (selected) {
+    value.textContent = selected.label;
+  } else {
+    value.textContent = options.placeholder ?? "";
+    value.setAttribute("data-placeholder", "");
+  }
+  return root;
+}
+
+function mountElement(container: HTMLElement | null, options: SelectOptions = {}): ElementController<SelectController> | null {
+  if (!container) return null;
+  const el = create(options);
+  container.appendChild(el);
+  return component.init(el)[0] ?? null;
+}
+
+export const Select: SelectApi = {
+  init: component.init,
+  of: component.of,
+  destroy: component.destroy,
+  create,
+  mount: mountElement,
+};

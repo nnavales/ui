@@ -1,32 +1,27 @@
 #!/usr/bin/env node
-// Tests the shared locale resolver without a DOM: [lang]/[data-timezone] win, <html> is the default.
+// Tests the shared locale resolver without a DOM: [lang] wins, <html> is the default.
 import assert from "node:assert/strict";
 import { resolveLocale } from "../../src/internal/locale.ts";
 
-const makeElement = ({ lang = null, timezone = null } = {}) => ({
+const makeElement = ({ lang = null } = {}) => ({
   closest: (selector) => {
     if (selector === "[lang]") return lang === null ? null : { getAttribute: () => lang };
-    if (selector === "[data-timezone]") return timezone === null ? null : { getAttribute: () => timezone };
     return null;
   },
 });
 
-const setHtml = ({ lang = "", timezone = null } = {}) => {
+const setHtml = ({ lang = "" } = {}) => {
   globalThis.document = {
-    documentElement: {
-      lang,
-      getAttribute: (name) => (name === "data-timezone" ? timezone : null),
-    },
+    documentElement: { lang },
   };
 };
 
-setHtml({ lang: "es-AR", timezone: "America/Argentina/Buenos_Aires" });
+setHtml({ lang: "es-AR" });
 {
   const loc = resolveLocale(makeElement());
   assert.equal(loc.language, "es");
   assert.equal(loc.region, "AR");
   assert.equal(loc.tag, "es-AR");
-  assert.equal(loc.timezone, "America/Argentina/Buenos_Aires");
 }
 {
   const loc = resolveLocale(makeElement({ lang: "en-US" }));
@@ -49,20 +44,13 @@ setHtml({ lang: "es-AR", timezone: "America/Argentina/Buenos_Aires" });
   assert.equal(loc.language, "en");
   assert.equal(loc.region, "FR");
 }
-{
-  const loc = resolveLocale(makeElement({ timezone: "UTC" }));
-  assert.equal(loc.timezone, "UTC");
-  assert.equal(loc.language, "es"); // inherited from html lang es-AR
-}
 
-setHtml({ lang: "", timezone: null });
+setHtml({ lang: "" });
 {
   const loc = resolveLocale(makeElement());
   assert.equal(loc.language, "en");
   assert.equal(loc.region, "US");
   assert.equal(loc.tag, "en-US");
-  assert.equal(typeof loc.timezone, "string");
-  assert.ok(loc.timezone.length > 0);
 }
 
 console.log("check-locale: ok");

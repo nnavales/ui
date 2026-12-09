@@ -9,13 +9,13 @@
 }
 
 .heading-2 {
-    font-size: var(--text-lg);
-    font-weight: var(--font-medium);
+    font-size: var(--text-md);
+    font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
 }
 
 .body {
-    font-size: var(--text-md);
+    font-size: var(--text-sm);
     line-height: var(--leading-normal);
 }
 

@@ -1,10 +1,18 @@
 import { createComponent } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
 import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 import { Icons } from "../icon/icons.js";
 
 export type ComboboxController = {
  destroy(): void;
+ open(): void;
+ close(): void;
+ toggle(): void;
+ isOpen(): boolean;
+ getValue(): string | null;
+ getValues(): string[];
+ setValue(value: string | string[] | null): void;
 };
 
 export type ComboboxChangeDetail = {
@@ -24,7 +32,16 @@ const targetNode = (event: Event): Node | null => (event.target instanceof Node 
 export const Combobox = createComponent<HTMLElement, ComboboxController>(".combobox", (combobox) => {
  const input = combobox.querySelector<HTMLInputElement>(".combobox-input, .combobox-chips-input");
  const content = combobox.querySelector<HTMLElement>(".combobox-content");
- if (!input || !content) return { destroy() {} };
+ if (!input || !content) return {
+ destroy() {},
+ open() {},
+ close() {},
+ toggle() {},
+ isOpen: () => false,
+ getValue: () => null,
+ getValues: () => [],
+ setValue() {},
+ };
 
  const controller = new AbortController();
  const { signal } = controller;
@@ -53,7 +70,7 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
   clearButton = document.createElement("button");
   clearButton.type = "button";
   clearButton.className = "combobox-clear";
-  clearButton.setAttribute("aria-label", lang === "es" ? "Limpiar" : "Clear");
+  clearButton.setAttribute("aria-label", t("combobox.clear", lang));
   clearButton.hidden = true;
   (chips ?? input).insertAdjacentElement("afterend", clearButton);
  }
@@ -171,7 +188,7 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  const remove = document.createElement("button");
  remove.type = "button";
  remove.className = "combobox-chip-remove";
- remove.setAttribute("aria-label", lang === "es" ? `Quitar ${value}` : `Remove ${value}`);
+ remove.setAttribute("aria-label", t("combobox.remove", lang).replace("{value}", value));
  remove.innerHTML = Icons.x;
  remove.addEventListener("click", () => {
  selected.splice(index, 1);
@@ -234,6 +251,39 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  combobox.removeAttribute("data-open");
  input.setAttribute("aria-expanded", "false");
  highlight(null);
+ };
+
+ const toggle = (): void => {
+ if (isOpen()) close();
+ else open();
+ };
+
+ const getValues = (): string[] => selected.map((entry) => entry.value);
+ const getValue = (): string | null => selected[0]?.value ?? null;
+
+ const setValue = (value: string | string[] | null): void => {
+ const values = value == null ? [] : Array.isArray(value) ? value : [value];
+ selected.length = 0;
+ items.forEach((item) => item.setAttribute("aria-selected", "false"));
+ const matched = items.filter((item) => {
+ const entry = item.dataset.value || (item.textContent ?? "").trim();
+ return values.includes(entry);
+ });
+ matched.forEach((item) => {
+ selected.push({ value: item.dataset.value || (item.textContent ?? "").trim(), item });
+ item.setAttribute("aria-selected", "true");
+ });
+ const first = multiple ? null : matched[0] ?? null;
+ input.value = first ? (first.textContent ?? "").trim() : "";
+ input.placeholder = first ? "" : placeholder;
+ syncSelectedIcon(first);
+ renderChips();
+ filter();
+ syncClear();
+ emit(combobox, "comboboxchange", {
+ value: first ? (first.dataset.value || (first.textContent ?? "").trim()) : null,
+ values: getValues(),
+ } satisfies ComboboxChangeDetail);
  };
 
  input.setAttribute("role", "combobox");
@@ -318,5 +368,5 @@ content.toggleAttribute("aria-multiselectable", multiple);
  controller.abort();
  };
 
- return { destroy };
+ return { destroy, open, close, toggle, isOpen, getValue, getValues, setValue };
 });

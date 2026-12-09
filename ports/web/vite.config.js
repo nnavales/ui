@@ -8,7 +8,7 @@ export default defineConfig({
   root: resolve(ROOT, "ports/web"),
   base: "./",
   resolve: {
-    alias: { "ui-library": resolve(ROOT, "src/index.ts") },
+    alias: { "ui-library": resolve(ROOT, "system/dist/esm/index.js") },
   },
   build: {
     outDir: resolve(ROOT, "ports/web/dist"),
