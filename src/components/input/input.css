@@ -2,7 +2,7 @@
     display: flex;
     align-items: center;
     width: 100%;
-    height: var(--control-height);
+    height: var(--control-h, var(--control-height-md));
     padding: 0 var(--spacing-2);
     font-size: var(--text-sm);
     font-weight: var(--font-normal);

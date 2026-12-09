@@ -9,6 +9,7 @@
 
 /* Touch targets: controls grow, typography stays on the global scale. */
 [data-input="touch"] {
+    --control-height-md: calc(var(--u) * 11);
     --control-height: calc(var(--u) * 11);
     --control-box: calc(var(--u) * 6);
 }

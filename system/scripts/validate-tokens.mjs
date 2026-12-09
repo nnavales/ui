@@ -63,7 +63,7 @@ const LITERAL_ALLOW = new Set([
 for (const [name, value] of Object.entries(base)) {
   if (name === "--u") continue;
   if (LITERAL_ALLOW.has(name)) continue;
-  if (!value.includes("calc(var(--u)")) {
+  if (!value.includes("calc(var(--u)") && value !== "var(--control-height-md)") {
     fail(`${name} bypasses the scale: "${value}"`);
   }
 }

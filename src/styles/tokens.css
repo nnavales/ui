@@ -47,7 +47,10 @@
     --leading-normal: 1.5;
 
     /* Controls */
-    --control-height: calc(var(--u) * 7);
+    --control-height-sm: calc(var(--u) * 6);
+    --control-height-md: calc(var(--u) * 7);
+    --control-height-lg: calc(var(--u) * 8);
+    --control-height: var(--control-height-md);
     --control-box: calc(var(--u) * 4);
     --icon-size: calc(var(--u) * 3.5);
 
