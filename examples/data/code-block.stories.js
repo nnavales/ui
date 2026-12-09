@@ -61,12 +61,16 @@ export const Overview = {
     root.style.flexDirection = "column";
     root.style.gap = "calc(var(--u) * 4)";
     root.style.padding = "calc(var(--u) * 4)";
+    root.style.width = "100%";
+    root.style.minWidth = "0";
+    root.style.boxSizing = "border-box";
     root.style.maxWidth = "calc(var(--u) * 180)";
 
     const examples = document.createElement("div");
     examples.style.display = "flex";
     examples.style.flexDirection = "column";
     examples.style.gap = "calc(var(--u) * 4)";
+    examples.style.minWidth = "0";
 
     examples.append(
       cell("JavaScript", createBlock({
