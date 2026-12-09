@@ -81,6 +81,22 @@
     min-inline-size: 0;
 }
 
+/* Full-page width. Presets only change --page-width. `full` removes the maximum. */
+.page {
+    width: 100%;
+    min-width: 0;
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
+}
+
+.page-xs { --page-width: var(--page-width-xs); }
+.page-sm { --page-width: var(--page-width-sm); }
+.page-md { --page-width: var(--page-width-md); }
+.page-lg { --page-width: var(--page-width-lg); }
+.page-xl { --page-width: var(--page-width-xl); }
+.page-2xl { --page-width: var(--page-width-2xl); }
+.page-full { --page-width: var(--page-width-full); }
+
 /* Spacer: flexible empty space in flex layouts. */
 .spacer {
     flex: 1 1 auto;

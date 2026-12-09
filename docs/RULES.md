@@ -82,8 +82,10 @@ These keep literal values:
 
 ## 6. One layout utility
 
-`.container` is the only centering/max-width utility. `.page` and its width
-presets were removed. Use `--width` to set the limit.
+`.container` constrains internal content. `.page` constrains and centers a
+full page. `.page-xs`, `.page-sm`, `.page-md`, `.page-lg`, `.page-xl`,
+`.page-2xl` and `.page-full` only change `.page`'s `--page-width`.
+Use `--page-width` on `.page` or `--width` on `.container` for custom limits.
 
 ## 7. The browser is the single renderer
 

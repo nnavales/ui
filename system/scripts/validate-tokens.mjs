@@ -52,6 +52,8 @@ else if (!/^(calc\(var\(--u\)|\d)/.test(base["--u"]) && !base["--u"].endsWith("r
 // viewport envelopes and hairlines are not part of the component scale.
 const LITERAL_ALLOW = new Set([
   "--font-sans", "--font-mono", "--font-normal", "--font-medium", "--font-semibold",
+  "--page-width", "--page-width-xs", "--page-width-sm", "--page-width-md",
+  "--page-width-lg", "--page-width-xl", "--page-width-2xl", "--page-width-full",
   "--leading-tight", "--leading-normal", "--tracking-tight", "--tracking-wide",
   "--border-width", "--radius-full",
   "--duration-fast", "--duration-normal", "--duration-slow",

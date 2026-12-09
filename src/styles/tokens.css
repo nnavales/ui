@@ -16,9 +16,19 @@
         "cv05" 1,
         "cv10" 1;
 
-    /* THE SCALE. One decision for the whole design system.
-       Every value derives from --u. Contexts override --u, never its children. */
+    /* THE SCALE. Internal spacing, typography and controls derive from --u.
+       Contexts override --u, never its children. */
     --u: 0.25rem;
+
+    /* Fixed full-page widths. These are layout constraints, not component scaling. */
+    --page-width-xs: 480px;
+    --page-width-sm: 640px;
+    --page-width-md: 768px;
+    --page-width-lg: 1024px;
+    --page-width-xl: 1280px;
+    --page-width-2xl: 1536px;
+    --page-width-full: none;
+    --page-width: var(--page-width-lg);
 
     /* Type: modular scale: 12 / 14 / 16 / 20 / 24 px. */
     --text-xs: calc(var(--u) * 3);
