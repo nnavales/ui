@@ -1,6 +1,6 @@
 // The whole "viewer": import the real sources, then print every example.
 import "../../system/dist/ui-library.css";
-import { resolveToken, AmbientBackground, Sidebar, Command, Modal } from "ui-library";
+import { resolveToken, AmbientBackground, NativeSelect, Sidebar, Command, Modal } from "ui-library";
 import { groupOf, matchesOnly, slug } from "./groups.js";
 import { glyph } from "../../examples/icons.js";
 
@@ -244,6 +244,7 @@ update();
 
 
 Sidebar.init(document);
+NativeSelect.init(document);
 const syncCurrent = () => {
   const id = location.hash.slice(1);
   const links = navGroups.querySelectorAll('.sidebar-link[href^="#"]');

@@ -9,18 +9,6 @@
 
         <style>
             /* Layout for the catalog only. Component sizes come from --u. */
-            .toolbar {
-                position: sticky;
-                top: 0;
-                z-index: var(--z-sticky);
-                display: flex;
-                flex-wrap: wrap;
-                gap: var(--spacing-2);
-                align-items: center;
-                padding: var(--spacing-3) var(--spacing-4);
-                background: var(--bg);
-                border-bottom: 1px solid var(--border);
-            }
             .layout {
                 display: grid;
                 grid-template-columns: auto minmax(0, 1fr);
@@ -33,6 +21,9 @@
                 padding: clamp(var(--spacing-4), 3vw, var(--spacing-8));
                 min-width: 0;
                 width: 100%;
+            }
+            #sidebar-controls .sidebar-group-content {
+                padding-inline: var(--spacing-3);
             }
             @media (min-width: 901px) {
                 body[data-sidebar-collapsed] .layout {
@@ -56,9 +47,6 @@
                 body[data-sidebar-collapsed] .sidebar-header {
                     justify-content: center;
                     padding-inline: 0;
-                }
-                body[data-sidebar-collapsed] #sidebar-toggle {
-                    display: none;
                 }
             }
             .catalog-group {
@@ -194,6 +182,10 @@
                 }
                 #sidebar-toggle {
                     display: inline-flex;
+                    position: sticky;
+                    top: var(--spacing-3);
+                    z-index: var(--z-sticky);
+                    margin: var(--spacing-3) 0 0 var(--spacing-3);
                 }
             }
         </style>
@@ -279,6 +271,46 @@
                             <span>Touch</span>
                         </button>
                     </div>
+                    <div class="sidebar-group" id="sidebar-controls">
+                        <span class="sidebar-group-label">Settings</span>
+                        <div class="sidebar-group-content">
+                            <div class="field-group">
+                                <div class="field">
+                                    <label class="label" for="page-layout">Layout</label>
+                                    <div class="native-select-wrapper">
+                                        <select id="page-layout" class="native-select">
+                                            <option value="page-xs">XS · 480px</option>
+                                            <option value="page-sm">SM · 640px</option>
+                                            <option value="page-md">MD · 768px</option>
+                                            <option value="page-lg" selected>LG · 1024px</option>
+                                            <option value="page-xl">XL · 1280px</option>
+                                            <option value="page-2xl">2XL · 1536px</option>
+                                            <option value="page-full">Full · no max</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label" for="lang-select">Language</label>
+                                    <div class="native-select-wrapper">
+                                        <select id="lang-select" class="native-select">
+                                            <option value="en-US">en-US</option>
+                                            <option value="en">en</option>
+                                            <option value="es">es</option>
+                                            <option value="es-AR">es-AR</option>
+                                            <option value="es-ES">es-ES</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label class="label" for="u-input">Scale (u)</label>
+                                    <input id="u-input" class="input" type="number" min="1" max="12" step="0.25" />
+                                    <div class="cluster">
+                                        <span class="badge" id="readout"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </nav>
                 <div class="sidebar-footer">
                     <span class="caption">Local catalog</span>
@@ -286,81 +318,25 @@
             </aside>
             <div class="sidebar-backdrop no-print" id="sidebar-backdrop"></div>
             <div class="catalog-content">
-                <div class="toolbar no-print">
-                    <button
-                        class="btn btn-icon btn-ghost"
-                        id="sidebar-toggle"
-                        type="button"
-                        aria-label="Open menu"
-                        aria-controls="nav"
+                <button
+                    class="btn btn-icon btn-ghost"
+                    id="sidebar-toggle"
+                    type="button"
+                    aria-label="Open menu"
+                    aria-controls="nav"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
                     >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-                    <span class="spacer"></span>
-                    <label
-                        class="detail"
-                        style="display: flex; align-items: center; gap: var(--spacing-1)"
-                    >
-                        Layout
-                        <select
-                            id="page-layout"
-                            class="input"
-                            style="height: calc(var(--u) * 7); width: calc(var(--u) * 32)"
-                        >
-                            <option value="page-xs">XS · 480px</option>
-                            <option value="page-sm">SM · 640px</option>
-                            <option value="page-md">MD · 768px</option>
-                            <option value="page-lg" selected>LG · 1024px</option>
-                            <option value="page-xl">XL · 1280px</option>
-                            <option value="page-2xl">2XL · 1536px</option>
-                            <option value="page-full">Full · no max</option>
-                        </select>
-                    </label>
-                    <label
-                        class="detail"
-                        style="display: flex; align-items: center; gap: var(--spacing-1)"
-                    >
-                        lang
-                        <select
-                            id="lang-select"
-                            class="input"
-                            style="height: calc(var(--u) * 7); width: calc(var(--u) * 28)"
-                        >
-                            <option value="en-US">en-US</option>
-                            <option value="en">en</option>
-                            <option value="es">es</option>
-                            <option value="es-AR">es-AR</option>
-                            <option value="es-ES">es-ES</option>
-                        </select>
-                    </label>
-                    <label
-                        class="detail"
-                        style="display: flex; align-items: center; gap: var(--spacing-1)"
-                    >
-                        u
-                        <input
-                            id="u-input"
-                            class="input"
-                            type="number"
-                            min="1"
-                            max="12"
-                            step="0.25"
-                            style="width: calc(var(--u) * 20); height: calc(var(--u) * 7)"
-                        />
-                        px
-                    </label>
-                    <span class="badge" id="readout"></span>
-                </div>
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
                 <main id="catalog" class="page page-lg"></main>
             </div>
         </div>
