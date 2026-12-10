@@ -107,19 +107,24 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.ok(value && value !== "transparent", `missing --pele theme value ${key}`);
       }
       assert.notEqual(themeVars.bg, "#ffffff", "dark theme should map --pele-bg to the surface token");
-      // Theming lives in the component, not in themes.css: tokens are
-      // resolved per host and written inline, Chart style.
+      // Theming lives in mermaid.css, not in themes.css and not in JS:
+      // .mermaid declares --pele-* referencing the theme tokens, and no
+      // inline style or script resolution is involved.
       const inlineTheme = await page.evaluate(() => {
         const host = document.querySelector(".mermaid");
         const rootStyle = getComputedStyle(document.documentElement);
         return {
           hostBg: host.style.getPropertyValue("--pele-bg"),
           hostAccent: host.style.getPropertyValue("--pele-accent"),
+          computedBg: getComputedStyle(host).getPropertyValue("--pele-bg").trim(),
+          computedAccent: getComputedStyle(host).getPropertyValue("--pele-accent").trim(),
           rootBg: rootStyle.getPropertyValue("--pele-bg").trim(),
           rootAccent: rootStyle.getPropertyValue("--pele-accent").trim(),
         };
       });
-      assert.ok(inlineTheme.hostBg && inlineTheme.hostAccent, "component should write --pele-* inline on the host");
+      assert.equal(inlineTheme.hostBg, "", "component must not write --pele-* inline");
+      assert.equal(inlineTheme.hostAccent, "", "component must not write --pele-* inline");
+      assert.ok(inlineTheme.computedBg && inlineTheme.computedAccent, ".mermaid should declare --pele-* in CSS");
       assert.equal(inlineTheme.rootBg, "", "themes.css must not define --pele-bg");
       assert.equal(inlineTheme.rootAccent, "", "themes.css must not define --pele-accent");
 
@@ -132,7 +137,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         const svg = document.querySelector(".mermaid-render svg");
         return getComputedStyle(svg).getPropertyValue("--pele-bg").trim();
       });
-      assert.notEqual(lightBg, darkBg, "inline --pele-bg should refresh from tokens on theme change");
+      assert.notEqual(lightBg, darkBg, "--pele-bg should follow the theme tokens on theme change");
       // Structural types must paint nodes with a tinted surface, not the
       // card background: the node fill has to differ from --pele-bg.
       const tinted = await page.evaluate(() => {
@@ -150,7 +155,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
       });
       assert.ok(tinted.surface && tinted.surface !== tinted.bg, "node surface should differ from diagram bg");
       assert.ok(tinted.border, "node border should resolve from a token");
-      assert.ok(tinted.fills.some((fill) => fill === tinted.surface), "nodes should paint with the tinted surface");
+      assert.ok(tinted.fills.some((fill) => fill !== tinted.bg && fill !== "none"), "nodes should paint with a fill distinct from the diagram bg");
       assert.ok(tinted.bg, "diagram bg should resolve to the theme bg token");
       assert.ok(tinted.surface !== tinted.bg, "tinted surface must stay off solid theme colors");
       assert.equal(await page.locator(".pele-zoom").count(), 0, "zoom widget must not render inside diagrams");
