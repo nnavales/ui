@@ -50,6 +50,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     background: var(--bg);
+    border-block-start: 1px solid var(--border);
     border-block-end: 1px solid var(--border);
 }
 
@@ -165,9 +166,9 @@
     border-inline-end: 1px solid var(--border);
 }
 
-.data-table-head-cell:last-child,
-.data-table-cell:last-child {
-    border-inline-end: 0;
+.data-table-head-cell:first-child,
+.data-table-cell:first-child {
+    border-inline-start: 1px solid var(--border);
 }
 
 .data-table-cell:last-child {
