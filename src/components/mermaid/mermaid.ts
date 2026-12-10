@@ -41,15 +41,15 @@ const sourceText = (host: HTMLElement): string => {
 // scoped [data-theme] container keeps working. Structural diagrams use
 // surface and border; series diagrams use the accent palette below.
 const PELE_VARS: Record<string, string> = {
-  "--pele-bg": "--surface",
+  "--pele-bg": "--bg",
   "--pele-fg": "--foreground",
   "--pele-fg-on-light": "--foreground",
   "--pele-fg-on-dark": "--bg",
   "--pele-muted": "--muted-foreground",
   "--pele-line": "--foreground",
-  "--pele-surface": "--surface",
-  "--pele-surface-alt": "--hover",
-  "--pele-border": "--border",
+  "--pele-surface": "color-mix(in srgb, var(--accent-blue) 14%, var(--surface))",
+  "--pele-surface-alt": "color-mix(in srgb, var(--accent-blue) 22%, var(--surface))",
+  "--pele-border": "--muted-foreground",
   "--pele-accent": "--accent-blue",
   "--pele-critical": "--destructive",
   "--pele-error": "--destructive",
@@ -73,6 +73,17 @@ const readToken = (token: string, property: string, host: HTMLElement): string =
   // getComputedStyle on a detached host returns "" for custom properties, so
   // fall back to the document root when the host is not connected yet. Chart's
   // readTokens does the same: scoped first, then the root tokens.
+  if (token.includes("var(")) {
+    // A color-mix expression resolves through the probe itself.
+    const probe = document.createElement("div");
+    probe.style.position = "absolute";
+    probe.style.visibility = "hidden";
+    probe.style.setProperty(property, token);
+    (host.isConnected ? host : document.documentElement).appendChild(probe);
+    const value = getComputedStyle(probe).getPropertyValue(property).trim();
+    probe.remove();
+    return value;
+  }
   const resolved = resolveToken(token, property, host.isConnected ? host : undefined);
   if (resolved) return resolved;
   return resolveToken(token, property);

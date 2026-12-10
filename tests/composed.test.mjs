@@ -133,6 +133,24 @@ describe("composed catalog entries", { concurrency: false }, () => {
         return getComputedStyle(svg).getPropertyValue("--pele-bg").trim();
       });
       assert.notEqual(lightBg, darkBg, "inline --pele-bg should refresh from tokens on theme change");
+      // Structural types must paint nodes with a tinted surface, not the
+      // card background: the node fill has to differ from --pele-bg.
+      const tinted = await page.evaluate(() => {
+        const host = document.querySelector(".mermaid");
+        const svg = host.querySelector("svg");
+        const style = getComputedStyle(svg);
+        const fills = new Set();
+        svg.querySelectorAll('[fill]').forEach((el) => fills.add(getComputedStyle(el).fill));
+        return {
+          bg: style.getPropertyValue("--pele-bg").trim(),
+          surface: style.getPropertyValue("--pele-surface").trim(),
+          border: style.getPropertyValue("--pele-border").trim(),
+          fills: [...fills],
+        };
+      });
+      assert.ok(tinted.surface && tinted.surface !== tinted.bg, "node surface should differ from diagram bg");
+      assert.ok(tinted.border, "node border should resolve from a token");
+      assert.ok(tinted.fills.some((fill) => fill === tinted.surface), "nodes should paint with the tinted surface");
       assertNoErrors(errors, "mermaid theme follow");
     } finally {
       await loaded.close();
