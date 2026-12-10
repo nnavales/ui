@@ -2,7 +2,6 @@
 // Standalone Classic bundle for plain HTML. Built from the same ES modules as
 // system/dist/esm, with one explicit global (`window.UI`).
 // Prism and ECharts remain separate peer scripts.
-import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";

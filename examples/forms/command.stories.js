@@ -1,17 +1,6 @@
 import { Command, Modal } from "ui-library";
 import { hydrateIcons } from "../icons.js";
 
-const cell = (title, node) => {
-  const wrap = document.createElement("div");
-  wrap.className = "stack";
-  wrap.style.gap = "var(--spacing-2)";
-  const label = document.createElement("span");
-  label.className = "caption";
-  label.textContent = title;
-  wrap.append(label, node);
-  return wrap;
-};
-
 const apiRow = (type, value, description) =>
   `<tr>
     <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);white-space:nowrap"><code>${type}</code></td>

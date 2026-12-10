@@ -1,9 +1,7 @@
 import { Select } from "ui-library";
-import { icon as svgIcon, hydrateIcons } from "../icons.js";
+import { hydrateIcons } from "../icons.js";
 
-let uid = 0;
-
-const option = (value, label, selected = false, icon = "infoCircle") =>
+const option = (value, label, selected = false) =>
   `<div class="select-item" data-value="${value}"${selected ? ' aria-selected="true"' : ""}>` +
   `<span data-icon="demo"></span>${label}</div>`;
 

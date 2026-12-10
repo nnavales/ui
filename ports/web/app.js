@@ -23,7 +23,6 @@ const entries = Object.entries(modules)
     a.title.localeCompare(b.title) || a.name.localeCompare(b.name));
 
 const catalog = document.getElementById("catalog");
-const nav = document.getElementById("nav");
 
 const pageLayouts = ["page-xs", "page-sm", "page-md", "page-lg", "page-xl", "page-2xl", "page-full"];
 const pageLayoutSelect = document.getElementById("page-layout");

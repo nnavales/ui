@@ -97,14 +97,12 @@ for (const name of ["--control-height", "--control-box", "--icon-size"]) {
 
 // --- 5. remaining raw px in components ----------------------------------
 const HAIRLINES = new Set([0, 0.5, 1, 1.5, 999]);
-const SKIP_VARS = new Set();
 let rawPx = 0;
 for (const { rel, text } of sources) {
   if (!rel.startsWith("src/components/")) continue;
   text.split("\n").forEach((line, index) => {
     const trimmed = line.trim();
     if (/^@(media|container|supports|layer)\b/.test(trimmed)) return;
-    if ([...SKIP_VARS].some((name) => trimmed.startsWith(`${name}:`))) return;
     for (const match of trimmed.matchAll(/(-?\d+(?:\.\d+)?)px\b/g)) {
       if (HAIRLINES.has(Math.abs(Number(match[1])))) continue;
       rawPx += 1;
