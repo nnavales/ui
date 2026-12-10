@@ -178,6 +178,10 @@ describe("composed catalog entries", { concurrency: false }, () => {
       for (const value of series) assert.ok(value, "every --pele-series-* should resolve");
       assert.ok(!/--pele-(series-\d|critical|accent):\s*var\(--(success|warning|destructive)\)/.test(css), "series and accent must not use semantic tokens");
       assert.ok(css.includes("--pele-border: color-mix(in srgb, var(--foreground)"), "border should follow the edge fg tint");
+      const chartOrder = ["--accent-blue", "--accent-lilac", "--accent-rose", "--accent-red", "--accent-orange", "--accent-yellow", "--accent-green", "--accent-cyan"];
+      for (let i = 0; i < chartOrder.length; i += 1) {
+        assert.ok(css.includes(`--pele-series-${i + 1}: var(${chartOrder[i]})`), `series ${i + 1} should follow Chart order`);
+      }
       assert.equal(await page.locator(".pele-zoom").count(), 0, "zoom widget must not render inside diagrams");
       const timeline = await page.evaluate(() => {
         const host = [...document.querySelectorAll(".mermaid")].find((h) => h.getAttribute("aria-label") === "Timeline");

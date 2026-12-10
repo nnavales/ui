@@ -5,8 +5,9 @@
    same paper as the page, so node fills can reuse --surface directly
    and subgraphs --hover. No invented tints for surfaces. The border
    keeps one fg tint because --border is too faint to read as an SVG
-   stroke in either theme. Series and accent use only the accent
-   palette. */
+   stroke in either theme. Series follow Chart order exactly: blue,
+   lilac, rose, red, orange, yellow, green, cyan. Accent uses only the
+   accent palette, never the semantic tokens. */
 .mermaid {
     --pele-bg: var(--bg);
     --pele-fg: var(--foreground);
@@ -24,13 +25,13 @@
     --pele-font-mono: var(--font-mono);
     --pele-radius: var(--radius);
     --pele-series-1: var(--accent-blue);
-    --pele-series-2: var(--accent-orange);
-    --pele-series-3: var(--accent-green);
+    --pele-series-2: var(--accent-lilac);
+    --pele-series-3: var(--accent-rose);
     --pele-series-4: var(--accent-red);
-    --pele-series-5: var(--accent-cyan);
+    --pele-series-5: var(--accent-orange);
     --pele-series-6: var(--accent-yellow);
-    --pele-series-7: var(--accent-lilac);
-    --pele-series-8: var(--accent-rose);
+    --pele-series-7: var(--accent-green);
+    --pele-series-8: var(--accent-cyan);
     --pele-zoom-top: var(--spacing-2);
     --pele-zoom-right: var(--spacing-2);
     --pele-zoom-bottom: var(--spacing-2);
