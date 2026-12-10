@@ -286,7 +286,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(metrics.headPosition, "sticky");
         assert.equal(metrics.headBorderBottom, "1px");
         assert.equal(metrics.tableLayout, "fixed");
-        assert.ok(Math.abs(metrics.firstRowHeight - 28) <= 1, `rows are control-height tall (28px), got ${metrics.firstRowHeight}px`);
+        assert.equal(metrics.firstRowHeight, 28, `rows total exactly one control height including border, got ${metrics.firstRowHeight}px`);
         assert.ok(
           Math.abs(metrics.widths.cellsSum - metrics.widths.tableW) <= 2,
           `columns span the full table width: ${JSON.stringify(metrics.widths)}`,

@@ -122,14 +122,13 @@
 }
 
 /* Rows and cells */
+/* Row box totals one control height including its bottom border, and
+   controls inside the row (buttons, inputs, selects) inherit that height. */
 .data-table-row {
-    height: var(--control-height-md);
+    --control-h: calc(var(--control-height-md) - var(--border-width));
+    height: var(--control-h);
     border-block-end: 1px solid var(--border);
     transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.data-table-row:last-child {
-    border-block-end: 0;
 }
 
 .data-table-row:hover {
@@ -241,7 +240,7 @@
 }
 
 .data-table-skeleton-row {
-    height: var(--control-height-md);
+    height: calc(var(--control-height-md) - var(--border-width));
 }
 
 .data-table-skeleton-row .skeleton {
