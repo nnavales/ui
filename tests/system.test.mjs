@@ -30,7 +30,7 @@ describe("system: package and artifacts", () => {
       pkg.exports["./styles.css"],
       pkg.exports["./core.css"],
       pkg.exports["./bundle.js"],
-      pkg.exports["./mermaid.js"],
+      pkg.exports["./pele.js"],
     ]) {
       assert.ok(existsSync(resolve(ROOT, target)), `missing export target ${target}`);
     }

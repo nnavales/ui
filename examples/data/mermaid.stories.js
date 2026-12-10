@@ -93,7 +93,7 @@ export const Overview = {
     api.innerHTML = `
       <div class="stack" style="gap:var(--spacing-3)">
         <p class="detail">API</p>
-        <p class="caption">Diagramas Mermaid renderizados como SVG. Requiere el peer opcional <code>mermaid.js</code>; sin el peer, la fuente queda visible como texto.</p>
+        <p class="caption">Diagramas Mermaid renderizados como SVG con Pele. Requiere el peer opcional <code>pele.js</code>; sin el peer, la fuente queda visible como texto.</p>
         <div style="overflow:auto">
           <table style="width:100%;border-collapse:collapse;font-size:var(--text-xs)">
             <thead>
@@ -108,7 +108,7 @@ export const Overview = {
               ${apiRow("Hijos", "mermaid-source / mermaid-render", "Fuente del diagrama y salida SVG.")}
               ${apiRow("JS", "Mermaid.init/of/destroy", "Ciclo de vida.")}
               ${apiRow("Controller", "render/source", "Re-renderiza con el tema actual y lee la fuente.")}
-              ${apiRow("Seguridad", "securityLevel strict", "Fijo. HTML en labels queda deshabilitado.")}
+              ${apiRow("Motor", "Pele", "Todo diagrama Mermaid se renderiza con Pele, cambie el tema solo.")}
             </tbody>
           </table>
         </div>

@@ -10,7 +10,7 @@ A curated set of PrismJS 1.29.0 components is kept; load order is in `vendor/pri
 | File |
 |---|
 | `vendor/echarts/echarts.min.js` |
-| `vendor/mermaid/mermaid.min.js` |
+| `vendor/pele/pele.global.js` |
 | `vendor/prism/load-order.json` |
 | `vendor/prism/prism-bash.min.js` |
 | `vendor/prism/prism-c.min.js` |

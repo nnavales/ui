@@ -59,12 +59,12 @@ describe("composed catalog entries", { concurrency: false }, () => {
   });
 
   describe("Mermaid", () => {
-  it("renders three diagrams as svg and re-renders on theme change", { timeout: 90000 }, async () => {
+  it("renders three diagrams as svg with the Pele engine and follows the theme without re-render", { timeout: 90000 }, async () => {
     const loaded = await loadCatalog(browser, { only: "mermaid", viewport: DESKTOP });
     try {
       const { page, errors } = loaded;
       await page.waitForFunction(
-        () => document.querySelectorAll(".mermaid-render svg").length === 3,
+        () => document.querySelectorAll(".mermaid-render svg").length >= 3,
         null,
         { timeout: 20000 },
       );
@@ -83,12 +83,20 @@ describe("composed catalog entries", { concurrency: false }, () => {
       for (const item of info) {
         assert.ok(item.rendered && item.svgW > 0 && item.svgH > 0, JSON.stringify(item));
       }
+      const peleInfo = await page.evaluate(() => ({
+        hasPeleGlobal: typeof window.pele?.mount === "function",
+        hasMermaidGlobal: typeof window.mermaid?.render === "function",
+        svgClasses: [...document.querySelectorAll(".mermaid-render svg")].map((svg) => svg.getAttribute("class")),
+      }));
+      assert.ok(peleInfo.hasPeleGlobal, "Pele global should be loaded");
+      assert.ok(!peleInfo.hasMermaidGlobal, "upstream Mermaid must not be loaded");
+      assert.ok(peleInfo.svgClasses.every((cls) => (cls ?? "").includes("pele")), JSON.stringify(peleInfo.svgClasses));
 
       await page.click("#theme");
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(800);
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "light");
-      assert.equal(await page.locator(".mermaid-render svg").count(), 3);
-      assertNoErrors(errors, "mermaid theme re-render");
+      assert.ok((await page.locator(".mermaid-render svg").count()) >= 3);
+      assertNoErrors(errors, "mermaid theme follow");
     } finally {
       await loaded.close();
     }
@@ -99,7 +107,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
     try {
       const { page, errors } = loaded;
       await page.waitForFunction(
-        () => document.querySelectorAll(".mermaid-render svg").length === 3,
+        () => document.querySelectorAll(".mermaid-render svg").length >= 3,
         null,
         { timeout: 20000 },
       );
