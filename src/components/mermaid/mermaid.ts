@@ -1,10 +1,9 @@
 import { createComponent, type ComponentApi, type ComponentController, type ElementController } from "../../internal/component.js";
 import { resolveLocale } from "../../internal/locale.js";
 import { t } from "../../internal/i18n.js";
-import { getPeer } from "../../internal/environments.js";
 
 export type MermaidController = ComponentController & {
-  render(): void;
+  render(): Promise<void>;
   source(): string;
 };
 
@@ -17,17 +16,21 @@ type PeleMounted = {
 };
 
 interface PeleLike {
-  mount(
+  mountAsync(
     element: HTMLElement,
     text: string,
-    options?: {
-      links?: boolean;
-      images?: boolean;
-      onError?: (error: unknown) => void;
-      [key: string]: unknown;
-    },
-  ): PeleMounted;
+    options?: Record<string, unknown>,
+  ): Promise<PeleMounted>;
 }
+
+type PeleModule = {
+  mountAsync: PeleLike["mountAsync"];
+};
+
+// The lazy entry is loaded as a module so each diagram type ships in its
+// own chunk instead of the full global bundle.
+const loadPele = (): Promise<PeleModule> =>
+  import("../../../vendor/pele-esm/lazy.js") as unknown as Promise<PeleModule>;
 
 const sourceText = (host: HTMLElement): string => {
   const source = host.querySelector<HTMLElement>(".mermaid-source");
@@ -37,7 +40,7 @@ const sourceText = (host: HTMLElement): string => {
 
 function mount(host: HTMLElement): MermaidController {
   const lang = resolveLocale(host).language;
-  const pele = getPeer<PeleLike>("pele");
+  let peleModule: PeleModule | null = null;
   let destroyed = false;
   let mounted: PeleMounted | null = null;
 
@@ -64,11 +67,18 @@ function mount(host: HTMLElement): MermaidController {
     if (currentSource) currentSource.hidden = false;
   };
 
-  const render = (): void => {
+  const render = async (): Promise<void> => {
     if (destroyed) return;
     const text = sourceText(host);
     if (!text.trim()) return;
-    if (!pele) {
+    if (!peleModule) {
+      try {
+        peleModule = await loadPele();
+      } catch {
+        peleModule = null;
+      }
+    }
+    if (!peleModule) {
       showSource(t("mermaid.unavailable", lang));
       return;
     }
@@ -79,7 +89,7 @@ function mount(host: HTMLElement): MermaidController {
       return div;
     })();
     if (!mounted) {
-      mounted = pele.mount(target, text, {
+      mounted = await peleModule.mountAsync(target, text, {
         links: false,
         images: false,
         zoom: false,
@@ -97,7 +107,7 @@ function mount(host: HTMLElement): MermaidController {
       mounted.update(text);
     }
     if (destroyed) return;
-    if (mounted.error) {
+    if (!mounted || mounted.error) {
       host.removeAttribute("data-rendered");
       showSource();
       const peleError = target.querySelector<HTMLElement>(".pele-error");
@@ -116,7 +126,7 @@ function mount(host: HTMLElement): MermaidController {
     host.querySelector(".mermaid-error")?.remove();
   };
 
-  render();
+  void render();
 
   return {
     render,

@@ -15,7 +15,8 @@
 - `examples/` imports only the public API (`ui-library`).
 - `ports/` reads `src/` or `system/dist/`; it never re-implements a component.
 - `system/dist/` is disposable and gitignored (`npm run dist` recreates it).
-- `vendor/` is copied verbatim; no local edits.
+- `vendor/` is never edited by hand. Prebuilt files are copied verbatim;
+  modular sources are bundled by `build-vendor.mjs`.
 
 Adding a component means a CSS file, a TS file when it needs behavior, one
 export line in `src/internal/exports.ts`, and a story in `examples/`.
@@ -71,12 +72,18 @@ PrismJS 1.29.0 is a curated set; load order is in
 
 | File |
 |---|
-| `vendor/echarts/echarts.min.js` |
+| `vendor/echarts/echarts.min.js` (reference prebuilt) |
+| `vendor/echarts-src/` + `vendor/zrender/` + `vendor/tslib/` (modular sources) |
 | `vendor/pele/pele.global.js` |
+| `vendor/pele-esm/` (lazy ESM build) |
 | `vendor/prism/load-order.json` |
 | `vendor/prism/prism-*.min.js` (37 files) |
 
-Total: 40 files.
+ECharts ships as a modular bundle from `system/scripts/echarts-entry.js`:
+only the chart types and components Chart paints are registered, with the
+canvas and SVG renderers. Pele ships both the global build and the lazy
+ESM build under `system/dist/pele-esm/`; the component imports the lazy
+entry so each diagram type loads on demand.
 
 ## Scripts
 

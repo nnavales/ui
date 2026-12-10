@@ -54,29 +54,30 @@ Sizes are per control: `sm` / `lg` classes such as `.btn-sm`, `.input-lg`,
 
 ## Optional peers
 
-Three components delegate to a vendored peer script. Each is optional: if
-the script is not loaded, the component degrades instead of breaking.
+Three components delegate to a vendored engine. Each is optional: if it
+cannot load, the component degrades instead of breaking.
 
-| Peer | Loaded by | Used by | Without it |
-|---|---|---|---|
-| `prism.js` | `ui-library/prism.js` | `CodeBlock` | Source stays visible, unhighlighted |
-| `echarts.js` | `ui-library/echarts.js` | `Chart` | Card shows a render error state |
-| `pele.js` | `ui-library/pele.js` | `Mermaid` | Diagram source stays visible as text |
+| Component | Engine | Without it |
+|---|---|---|
+| `CodeBlock` | Prism, classic script `ui-library/prism.js` | Source stays visible, unhighlighted |
+| `Chart` | ECharts, classic script `ui-library/echarts.js` | Card shows a render error state |
+| `Mermaid` | Pele, lazy ESM inside the package | Diagram source stays visible as text |
 
-Load them as classic scripts before the module that initializes the
-component, for example:
+Prism and ECharts load as classic scripts before the module that
+initializes the component:
 
 ```html
-<script src="node_modules/ui-library/pele.js"></script>
+<script src="node_modules/ui-library/echarts.js"></script>
 <script type="module">
-  import { Mermaid } from "ui-library";
-  Mermaid.init(document);
+  import { Chart } from "ui-library";
+  Chart.init(document);
 </script>
 ```
 
-`pele.js` renders every Mermaid definition a user writes, whatever the
-diagram type. `bundle.js` is the classic-script build (`window.UI`) for
-pages that do not use modules.
+Mermaid needs no extra script. The component imports Pele's lazy entry,
+so each diagram type loads on demand. Without it, the definition stays
+visible as text. `bundle.js` is the classic-script build (`window.UI`)
+for pages that do not use modules.
 
 ## Develop
 

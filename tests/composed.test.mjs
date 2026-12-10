@@ -90,7 +90,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         hasMermaidGlobal: typeof window.mermaid?.render === "function",
         svgClasses: [...document.querySelectorAll(".mermaid-render svg.pele")].map((svg) => svg.getAttribute("class")),
       }));
-      assert.ok(peleInfo.hasPeleGlobal, "Pele global should be loaded");
+      assert.ok(!peleInfo.hasPeleGlobal, "Pele global bundle must not be loaded; the lazy ESM entry is used instead");
       assert.ok(!peleInfo.hasMermaidGlobal, "upstream Mermaid must not be loaded");
       assert.ok(peleInfo.svgClasses.every((cls) => (cls ?? "").includes("pele")), JSON.stringify(peleInfo.svgClasses));
       const themeVars = await page.evaluate(() => {

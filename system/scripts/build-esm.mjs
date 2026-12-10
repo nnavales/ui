@@ -64,9 +64,14 @@ if (!existsSync(entry)) fail("no ESM entry generated");
 // at the repository root, three levels up.
 for (const file of walk(OUT).filter((f) => f.endsWith(".js"))) {
   const text = readFileSync(file, "utf8");
+  // Static vendor imports sit two levels up in src/ and three in dist/esm.
+  // Dynamic imports in components sit one level deeper in both trees, so
+  // they need one extra ../ after the move.
   const rewritten = text
     .replaceAll('from "../vendor/', 'from "../../../vendor/')
-    .replaceAll('import "../vendor/', 'import "../../../vendor/');
+    .replaceAll('import "../vendor/', 'import "../../../vendor/')
+    .replaceAll('import("../../../vendor/', 'import("../../../../../vendor/')
+    .replaceAll("import('../../../vendor/", "import('../../../../../vendor/");
   if (rewritten !== text) writeFileSync(file, rewritten, "utf8");
 }
 let entryText = readFileSync(entry, "utf8");
