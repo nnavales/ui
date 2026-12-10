@@ -150,7 +150,10 @@ const sortableHeader = (text, sort, key, numeric = false) => {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "data-table-sort";
-  button.append(`${text} `, iconSpan(ICONS.sort, "data-table-sort-icon"));
+  // Numeric headers put the icon before the label so the label's right
+  // edge aligns with the values below it.
+  if (numeric) button.append(iconSpan(ICONS.sort, "data-table-sort-icon"), text);
+  else button.append(`${text} `, iconSpan(ICONS.sort, "data-table-sort-icon"));
   th.append(button);
   return th;
 };
@@ -459,31 +462,6 @@ function createEmptyDemo() {
   return host;
 }
 
-function createErrorDemo() {
-  const { host, scroll } = createHost({ label: "Transactions" });
-  scroll.append(
-    createMiniTable({
-      rows: [
-        { date: "13 Feb 2026", description: "Interest", amount: "45,00", currency: "USD" },
-        { date: "14 Feb 2026", description: "Bookstore", amount: "24.300", currency: "ARS" },
-      ],
-    }),
-  );
-
-  const retry = document.createElement("button");
-  retry.type = "button";
-  retry.className = "btn btn-sm";
-  retry.textContent = "Retry";
-
-  const error = document.createElement("div");
-  error.className = "data-table-error";
-  error.setAttribute("role", "alert");
-  error.append("Could not load more rows. ", retry);
-
-  host.append(error);
-  return host;
-}
-
 export default {
   title: "Data/DataTable",
 };
@@ -510,7 +488,6 @@ export const Overview = {
       cell("Default", createMainTable()),
       cell("Selection bar", createSelectionDemo()),
       cell("Empty", createEmptyDemo()),
-      cell("Error", createErrorDemo()),
     );
 
     const api = document.createElement("div");
@@ -529,13 +506,13 @@ export const Overview = {
             </thead>
             <tbody>
               ${apiRow("Base", "data-table / data-selectable", "Host; variante seleccionable con <code>data-selectable</code>.")}
-              ${apiRow("Estructura", "data-table-scroll / data-table-head / data-table-body / data-table-row / data-table-cell", "Región con scroll enfocable, thead/tbody y celdas; una línea por fila, sin border en el header.")}
+              ${apiRow("Estructura", "data-table-scroll / data-table-head / data-table-body / data-table-row / data-table-cell", "Región con scroll enfocable, thead/tbody y celdas; una línea por fila, border solo bajo el header.")}
               ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
               ${apiRow("Alineación", "data-table-cell--numeric / data-table-head-cell--numeric", "Columnas numéricas a la derecha en header y celdas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "Fila seleccionada y barra de selección; oculta con <code>hidden</code> hasta seleccionar.")}
               ${apiRow("Orden", 'data-table-sort / aria-sort="ascending|descending|none"', "Botón dentro del <code>th</code>; icono en <code>data-table-sort-icon</code>.")}
               ${apiRow("Edición", 'data-editing="true" / data-table-input / data-table-inline-actions', "Fila editable con inputs y <code>select.native-select</code>; acciones Save/Cancel.")}
-              ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / data-table-error', "Fila destacada, estado vacío con colspan y strip de error con Retry. Sin acentos: selección, destacado y pills en neutros.")}
+              ${apiRow("Estados", 'data-highlighted="true" / data-table-empty', "Fila destacada y estado vacío con colspan. Sin acentos: selección, destacado y pills en neutros.")}
               ${apiRow("JS", "DataTable.init/of/destroy", "Inicializa selección, orden, edición inline, scroll infinito y resaltado.")}
               ${apiRow("Eventos", "datatablesortchange / datatableselectionchange / datatableaction / datatableloadmore / datatablesaved", "Detalle tipado por evento; las mutaciones y confirmaciones las maneja el consumidor.")}
             </tbody>

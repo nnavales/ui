@@ -51,6 +51,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     background: var(--surface);
+    border-block-end: 1px solid var(--border);
 }
 
 .data-table-head-cell:first-child {
@@ -268,7 +269,8 @@
 }
 
 .data-table-actions {
-    display: inline-flex;
+    display: flex;
+    width: 100%;
     align-items: center;
     justify-content: flex-end;
     gap: var(--spacing-1);
@@ -355,21 +357,6 @@
     font-variant-numeric: tabular-nums;
 }
 
-.data-table-error {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-3);
-    padding: var(--spacing-2) var(--spacing-3);
-    font-size: var(--text-sm);
-    color: var(--destructive);
-    background: color-mix(in srgb, var(--destructive) 12%, transparent);
-    border-block-start: 1px solid var(--border);
-}
-
-.data-table-error[hidden] {
-    display: none;
-}
-
 .data-table-to-top {
     position: absolute;
     inset-inline-end: var(--spacing-3);
@@ -404,7 +391,7 @@
     height: calc(var(--u) * 4);
 }
 
-/* Keep the floating button clear of a visible strip below the scrollport. */
-.data-table:has(> .data-table-bar:not([hidden]), > .data-table-error:not([hidden])) .data-table-to-top {
+/* Keep the floating button clear of the selection bar below the scrollport. */
+.data-table:has(> .data-table-bar:not([hidden])) .data-table-to-top {
     inset-block-end: calc(var(--spacing-3) + var(--u) * 11);
 }

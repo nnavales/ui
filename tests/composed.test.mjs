@@ -230,7 +230,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
       try {
         const { page, errors } = loaded;
         const hosts = page.locator(".data-table");
-        assert.ok((await hosts.count()) >= 4, "expected main, selection, empty and error demos");
+        assert.ok((await hosts.count()) >= 3, "expected main, selection and empty demos");
+        assert.equal(await page.locator(".data-table-error").count(), 0, "no error strip anywhere");
 
         const main = hosts.first();
         assert.equal(await main.locator(".data-table-row").count(), 9);
@@ -277,7 +278,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(metrics.maxHeight, "480px");
         assert.equal(metrics.overflowY, "auto");
         assert.equal(metrics.headPosition, "sticky");
-        assert.equal(metrics.headBorderBottom, "0px");
+        assert.equal(metrics.headBorderBottom, "1px");
         assert.equal(metrics.tableLayout, "fixed");
         assert.ok(metrics.firstRowHeight <= 36, `rows are one line tall, got ${metrics.firstRowHeight}px`);
         assert.ok(
@@ -291,8 +292,29 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(metrics.badgeBg.positive, metrics.badgeBg.negative, "badges share one neutral treatment");
         assert.notEqual(metrics.selectedBg, metrics.highlightedBg, "selected and highlighted stay distinct neutrals");
 
+        // Right-aligned columns: header label and values share the right edge.
+        const alignment = await main.evaluate((hostEl) => {
+          const textRight = (el) => {
+            const node = [...el.querySelectorAll("*"), el].map((n) => [...n.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim())).find(Boolean);
+            if (!node) return null;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getBoundingClientRect().right;
+          };
+          const row = hostEl.querySelector(".data-table-row");
+          const montoHead = hostEl.querySelector('th[data-sort-key="amount"] .data-table-sort');
+          const montoCell = row.children[5];
+          const opcionesHead = hostEl.querySelectorAll(".data-table-head-cell")[12];
+          const actions = row.children[12].querySelector(".data-table-actions");
+          return {
+            montoDelta: Math.abs(textRight(montoHead) - textRight(montoCell)),
+            opcionesDelta: Math.abs(textRight(opcionesHead) - actions.getBoundingClientRect().right),
+          };
+        });
+        assert.ok(alignment.montoDelta <= 2, `monto header aligns with values: ${JSON.stringify(alignment)}`);
+        assert.ok(alignment.opcionesDelta <= 2, `opciones actions align with header: ${JSON.stringify(alignment)}`);
+
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
-        assert.equal(await page.locator(".data-table-error[role='alert']").count(), 1);
         assertNoErrors(errors, "datatable structure");
       } finally {
         await loaded.close();
