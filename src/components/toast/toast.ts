@@ -37,10 +37,6 @@ export type ToastController = { destroy(): void };
 export type ToastAPI = ComponentApi<HTMLElement, ToastController> & {
  show: (options?: ToastOptions) => string;
  dismiss: (id: ToastTarget) => void;
- /** @deprecated use show() */
- add: (options?: ToastOptions) => string;
- /** @deprecated use dismiss() */
- close: (id: ToastTarget) => void;
  promise: <T>(
  promise: PromiseLike<T> | null | undefined,
  options?: PromiseToastOptions,
@@ -293,8 +289,6 @@ export const Toast: ToastAPI = {
  destroy: component.destroy,
  show: add,
  dismiss: close,
- add,
- close,
  promise,
  update: elUpdate,
 };

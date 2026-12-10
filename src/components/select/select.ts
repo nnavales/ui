@@ -22,8 +22,6 @@ export type SelectOptions = {
 export type SelectChangeDetail = { value: string | null };
 
 export type SelectController = OpenableController & ValueController<string | null> & {
-  /** @deprecated use getValue() */
-  value(): string | null;
   destroy(): void;
 };
 
@@ -428,7 +426,7 @@ const component = createComponent<HTMLElement, SelectController>(".select", (sel
     openSelects.delete(select);
   };
 
-  return { open, close, toggle, isOpen, getValue: currentValue, setValue, value: currentValue, destroy };
+  return { open, close, toggle, isOpen, getValue: currentValue, setValue, destroy };
 });
 
 function create(options: SelectOptions = {}): HTMLElement {

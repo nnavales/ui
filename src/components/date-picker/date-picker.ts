@@ -61,8 +61,6 @@ export type DatePickerOptions = {
  locale?: Language;
  presets?: boolean;
  label?: string;
- /** @deprecated use label */
- ariaLabel?: string;
  className?: string;
 };
 
@@ -489,7 +487,7 @@ function buildDatePickerElement(options: DatePickerOptions = {}): HTMLElement {
  }
  const locale = options.locale || 'en';
  el.lang = locale;
- el.setAttribute('aria-label', options.label || options.ariaLabel || t('datePicker.chooseDate', locale));
+ el.setAttribute('aria-label', options.label || t('datePicker.chooseDate', locale));
  el.innerHTML = `
   <button class="btn date-picker-trigger" type="button" aria-expanded="false">
    <span class="date-picker-value"></span>

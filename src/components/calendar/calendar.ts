@@ -28,8 +28,6 @@ export type CalendarFocusMoveDetail = { value: Date };
 
 export type CalendarController = ValueController<string | null> & {
  element: HTMLDivElement;
- /** @deprecated use getValue() */
- value(): string | null;
  render(props?: Partial<CalendarState>): void;
  preview(props: Partial<CalendarState>): void;
  moveFocus(value: Date): void;
@@ -435,9 +433,6 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
 
  const controller: CalendarController = {
  element,
- value() {
- return state.selected.start ? date.key(state.selected.start) : null;
- },
  getValue() {
  return state.selected.start ? date.key(state.selected.start) : null;
  },

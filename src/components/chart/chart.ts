@@ -992,8 +992,6 @@ export type ChartApi = {
  init(root?: ParentNode): ChartController[];
  /** Find the controller for a chart root, canvas or any ancestor element. */
  of(element: Element | null | undefined): ChartController | undefined;
- /** @deprecated use of() */
- get(element: Element | null | undefined): ChartController | undefined;
  /** Destroy one chart or every chart inside a root. */
  destroy(root?: ParentNode | null): void;
  /** Check that a preset has all the data keys it requires. */
@@ -1046,7 +1044,6 @@ export const Chart: ChartApi = {
  mount,
  init,
  of: get,
- get,
  destroy: destroyPublic,
  validate,
  refresh: refreshTokens,
