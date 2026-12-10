@@ -29,12 +29,6 @@
     color: var(--muted-foreground);
 }
 
-.truncate {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
 /* Layout primitives */
 .stack {
     display: flex;

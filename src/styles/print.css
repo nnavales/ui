@@ -9,7 +9,7 @@
 }
 
 @media print {
-    :root:not([data-canvas]) {
+    :root {
         --u: 1mm;
         /* A translucent hairline disappears on paper; print a solid one. */
         --edge: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 20%, var(--bg));
@@ -24,7 +24,6 @@
     .card,
     .table tr,
     .code-block,
-    .chart,
     figure,
     blockquote {
         break-inside: avoid;
@@ -37,12 +36,6 @@
     h4 {
         break-after: avoid;
         page-break-after: avoid;
-    }
-
-    /* A chapter starts on a fresh page. */
-    .page-break {
-        break-before: page;
-        page-break-before: always;
     }
 
     a[href^="http"]::after {

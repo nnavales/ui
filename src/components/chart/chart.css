@@ -1,4 +1,4 @@
-:where(.chart, .chart-canvas) {
+:where(.chart-canvas) {
     --width: 100%;
     --height: calc(var(--u) * 115);
     inline-size: var(--width);
