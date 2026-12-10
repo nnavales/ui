@@ -149,6 +149,7 @@ function mount(host: HTMLElement): MermaidController {
       mounted = pele.mount(target, text, {
         links: false,
         images: false,
+        zoom: false,
         onError: () => {
           // Pele already paints its own error inside the container. The host
           // only mirrors the failed state and keeps the source readable.

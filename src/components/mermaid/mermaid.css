@@ -1,8 +1,4 @@
 .mermaid {
-    --pele-zoom-top: var(--spacing-2);
-    --pele-zoom-right: var(--spacing-2);
-    --pele-zoom-bottom: var(--spacing-2);
-    --pele-zoom-left: var(--spacing-2);
     width: 100%;
     min-width: 0;
     margin: 0;
@@ -11,6 +7,10 @@
     background: var(--surface);
     border-radius: var(--radius);
     box-shadow: var(--edge);
+}
+
+.mermaid-render {
+    min-width: calc(var(--u) * 120);
 }
 
 .mermaid-source {

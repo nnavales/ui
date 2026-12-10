@@ -151,6 +151,26 @@ describe("composed catalog entries", { concurrency: false }, () => {
       assert.ok(tinted.surface && tinted.surface !== tinted.bg, "node surface should differ from diagram bg");
       assert.ok(tinted.border, "node border should resolve from a token");
       assert.ok(tinted.fills.some((fill) => fill === tinted.surface), "nodes should paint with the tinted surface");
+      assert.equal(await page.locator(".pele-zoom").count(), 0, "zoom widget must not render inside diagrams");
+      const timeline = await page.evaluate(() => {
+        const host = [...document.querySelectorAll(".mermaid")].find((h) => h.getAttribute("aria-label") === "Timeline");
+        const svg = host.querySelector(".mermaid-render svg");
+        const vb = (svg?.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+        const rect = svg?.getBoundingClientRect();
+        return {
+          texts: svg?.querySelectorAll("text").length || 0,
+          scale: rect && vb[2] ? rect.width / vb[2] : 0,
+          labels: [...svg.querySelectorAll("text")].map((t) => t.textContent.trim()).slice(0, 6),
+        };
+      });
+      assert.ok(timeline.texts >= 5, `timeline should render labels, got ${timeline.texts}`);
+      assert.ok(timeline.scale >= 0.6, `timeline should not shrink below readable scale, got ${timeline.scale}`);
+      const mobileMinWidth = await page.evaluate(() => {
+        const current = document.querySelector(".mermaid");
+        const render = current.querySelector(".mermaid-render");
+        return getComputedStyle(render).minWidth;
+      });
+      assert.ok(mobileMinWidth && mobileMinWidth !== "0px", `render min-width should force a readable floor, got ${mobileMinWidth}`);
       assertNoErrors(errors, "mermaid theme follow");
     } finally {
       await loaded.close();
