@@ -4,7 +4,7 @@ import { t } from "../../internal/i18n.js";
 import { getPeer } from "../../internal/environments.js";
 
 export type MermaidController = ComponentController & {
-  render(): Promise<void>;
+  render(): void;
   source(): string;
 };
 
@@ -40,7 +40,6 @@ function mount(host: HTMLElement): MermaidController {
   const pele = getPeer<PeleLike>("pele");
   let destroyed = false;
   let mounted: PeleMounted | null = null;
-  let renderPromise: Promise<void> | null = null;
 
   const renderContainer = host.querySelector<HTMLElement>(".mermaid-render");
   const sourceEl = host.querySelector<HTMLElement>(".mermaid-source");
@@ -65,7 +64,7 @@ function mount(host: HTMLElement): MermaidController {
     if (currentSource) currentSource.hidden = false;
   };
 
-  const doRender = async (): Promise<void> => {
+  const render = (): void => {
     if (destroyed) return;
     const text = sourceText(host);
     if (!text.trim()) return;
@@ -117,15 +116,7 @@ function mount(host: HTMLElement): MermaidController {
     host.querySelector(".mermaid-error")?.remove();
   };
 
-  const render = (): Promise<void> => {
-    if (renderPromise) return renderPromise;
-    renderPromise = doRender().finally(() => {
-      renderPromise = null;
-    });
-    return renderPromise;
-  };
-
-  void render();
+  render();
 
   return {
     render,
