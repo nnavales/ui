@@ -108,7 +108,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
       for (const [key, value] of Object.entries(themeVars)) {
         assert.ok(value && value !== "transparent", `missing --pele theme value ${key}`);
       }
-      assert.notEqual(themeVars.bg, "#ffffff", "dark theme should map --pele-bg to the surface token");
+      assert.notEqual(themeVars.bg, "#ffffff", "dark theme should map --pele-bg to the bg token");
       // Theming lives in mermaid.css, not in themes.css and not in JS:
       // .mermaid declares --pele-* referencing the theme tokens, and no
       // inline style or script resolution is involved.
@@ -165,6 +165,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
       assert.ok(tinted.fills.some((fill) => fill !== tinted.bg && fill !== "none"), "nodes should paint with a fill distinct from the diagram bg");
       assert.ok(tinted.bg, "diagram bg should resolve to the theme bg token");
       const cssText = readFileSync(resolve("src/components/mermaid/mermaid.css"), "utf8");
+      assert.ok(cssText.includes("--pele-bg: var(--bg)"), "diagram bg should reuse --bg directly");
       assert.ok(cssText.includes("--pele-surface: var(--surface)"), "node surface should reuse --surface directly");
       assert.ok(cssText.includes("--pele-surface-alt: var(--hover)"), "subgraph surface should reuse --hover directly");
       assert.ok(cssText.includes("background: var(--bg)"), "host should sit on --bg like the page");
