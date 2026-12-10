@@ -30,10 +30,11 @@ describe("system: package and artifacts", () => {
       pkg.exports["./styles.css"],
       pkg.exports["./core.css"],
       pkg.exports["./bundle.js"],
-      pkg.exports["./pele.js"],
     ]) {
       assert.ok(existsSync(resolve(ROOT, target)), `missing export target ${target}`);
     }
+    assert.equal(pkg.exports["./pele.js"], undefined, "Pele global bundle must not ship as an export");
+    assert.ok(existsSync(resolve(ROOT, "system/dist/pele-esm/lazy.js")), "missing Pele lazy entry");
     assert.ok(pkg.files.includes("system/dist/"));
     assert.ok(pkg.scripts.test, "package.json must expose a test script");
   });

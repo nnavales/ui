@@ -17,7 +17,6 @@
     "./core.css": "./system/dist/ui-library-core.css",
     "./prism.js": "./system/dist/prism.js",
     "./echarts.js": "./system/dist/echarts.js",
-    "./pele.js": "./system/dist/pele.js",
     "./package.json": "./package.json",
     "./bundle.js": "./system/dist/ui-library.js"
   },

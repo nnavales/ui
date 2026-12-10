@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Standalone Classic bundle for plain HTML. Built from the same ES modules as
 // system/dist/esm, with one explicit global (`window.UI`).
-// Prism and ECharts remain separate peer scripts.
+// Prism and ECharts remain separate peer scripts. Pele stays external too:
+// the dynamic import in the Mermaid component must not inline the lazy
+// engine and its chunks into this bundle.
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -20,6 +22,7 @@ await build({
   charset: "utf8",
   legalComments: "none",
   banner: { js: HEADER },
+  external: ["*/pele-esm/lazy.js"],
   logLevel: "warning",
 });
 

@@ -51,7 +51,8 @@ There is no token generator file. The CSS bundle already contains the tokens
 ## Dependencies
 
 Runtime: none. Third-party code ships vendored as optional peers
-(`prism.js`, `echarts.js`, `pele.js`) with notices in
+(`prism.js`, `echarts.js`) plus Pele's lazy ESM build under
+`system/dist/pele-esm/`, with notices in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Dev only:
@@ -72,18 +73,20 @@ PrismJS 1.29.0 is a curated set; load order is in
 
 | File |
 |---|
-| `vendor/echarts/echarts.min.js` (reference prebuilt) |
-| `vendor/echarts-src/` + `vendor/zrender/` + `vendor/tslib/` (modular sources) |
-| `vendor/pele/pele.global.js` |
-| `vendor/pele-esm/` (lazy ESM build) |
+| `vendor/echarts/echarts.min.js` |
+| `vendor/pele/pele.global.js` (reference; not shipped) |
+| `vendor/pele-esm/` (lazy ESM build, shipped) |
 | `vendor/prism/load-order.json` |
 | `vendor/prism/prism-*.min.js` (37 files) |
 
-ECharts ships as a modular bundle from `system/scripts/echarts-entry.js`:
-only the chart types and components Chart paints are registered, with the
-canvas and SVG renderers. Pele ships both the global build and the lazy
-ESM build under `system/dist/pele-esm/`; the component imports the lazy
-entry so each diagram type loads on demand.
+ECharts ships as the vendored prebuilt copied verbatim. A modular bundle
+was measured and rejected: it weighed the same gzip because Chart paints
+almost every series type and core plus ZRender dominates the weight.
+
+Pele ships only the lazy ESM build under `system/dist/pele-esm/`; the
+component imports the lazy entry so each diagram type loads on demand.
+The global build stays in `vendor/` as the canonical reference and is
+not copied to `dist`.
 
 ## Scripts
 
