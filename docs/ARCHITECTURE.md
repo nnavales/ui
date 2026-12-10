@@ -1,43 +1,57 @@
 # Architecture
 
-Five directories, five responsibilities. Nothing crosses the boundary in the
-wrong direction.
-
-| Directory | Responsibility | Edited by hand? |
+| Directory | What lives there | Hand-edited |
 |---|---|---|
-| `src/` | Sources: tokens, styles, components, public API | Yes |
-| `examples/` | Component examples: variants and states | Yes |
+| `src/` | Tokens, styles, components, public API | Yes |
+| `examples/` | Stories consumed by the catalog | Yes |
 | `ports/` | Delivery targets: web, PDF, PNG | Yes |
-| `system/` | Generated artifacts and the tools that build them | No (only `scripts/`) |
-| `docs/` | Documentation and licenses | Yes |
+| `system/` | Generated artifacts, build scripts | Only `scripts/` |
+| `docs/` | This documentation and license texts | Yes |
 | `vendor/` | Frozen third-party files | No |
 
-## Flow
+## Boundary rules
+
+- A component never imports from `ports/`, `system/` or `docs/`.
+- `examples/` imports only the public API (`ui-library`).
+- `ports/` reads `src/` or `system/dist/`; it never re-implements a component.
+- `system/dist/` is disposable and gitignored (`npm run dist` recreates it).
+- `vendor/` is copied verbatim; no local edits.
+
+Adding a component means a CSS file, a TS file when it needs behavior, one
+export line in `src/internal/exports.ts`, and a story in `examples/`.
+Directories are discovered automatically; no manifest needs editing.
+
+## Build flow
 
 ```
 src/styles/*.css + src/components/**/*.css
-        → system/dist/ui-library.css
-        → ports/web/dist/          ← the shared artifact
-        → PDF, PNG
+        -> system/dist/ui-library.css
+        -> ports/web/dist/          <- the shared artifact
+        -> PDF, PNG
 
-examples/**/*.js → the catalog that renders them in ports/web/
+examples/**/*.js -> the catalog rendered by ports/web/
 ```
 
-`ports/web/dist/` is the only built page. Every port consumes it, so a change
-to a component reaches all media without per-port edits.
+`ports/web/dist/` is the only built page. Every port consumes it, so a
+component change reaches all media without per-port edits.
 
-## Rules of the boundary
+Token sources:
 
-- A component never imports from `ports/`, `system/` or `docs/`.
-- `examples/` imports only the public API (`ui-library`) and tokens.
-- `ports/` reads `src/` or `system/dist/`; it never re-implements a component.
-- `system/dist/` is disposable and gitignored: `npm run dist` recreates it.
-- `vendor/` is copied verbatim; no local edits.
+| File | Role |
+|---|---|
+| `src/styles/tokens.css` | The scale (`--u`) and every derived size token |
+| `src/styles/scales.css` | Context presets: compact, touch |
+| `src/styles/themes.css` | Dark and light color values |
+| `src/styles/print.css` | `@page` rules and print overrides |
+
+There is no token generator file. The CSS bundle already contains the tokens
+(`@import "ui-library/styles.css"`); there is no separate token entry point.
 
 ## Dependencies
 
-Runtime: **none**. The library ships CSS and plain JS; third-party code is
-vendored under `vendor/` with notices in `docs/THIRD_PARTY_NOTICES.md`.
+Runtime: none. Third-party code ships vendored as optional peers
+(`prism.js`, `echarts.js`, `pele.js`) with notices in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Dev only:
 
@@ -46,18 +60,45 @@ Dev only:
 | `typescript` | Typecheck and ESM compilation |
 | `esbuild` | Classic/browser bundles |
 | `vite` | Dev server and the web port build |
-| `playwright-core` | PDF and PNG exports (uses system Chromium) |
+| `playwright-core` | Browser checks, PDF and PNG exports |
 
 `CHROMIUM_PATH` overrides the default `/usr/bin/chromium`.
 
+Vendor sources canonical in `vendor/` (never edited), regenerated into
+`system/dist/` by `npm run build`; do not hand-edit generated files.
+PrismJS 1.29.0 is a curated set; load order is in
+`vendor/prism/load-order.json`.
+
+| File |
+|---|
+| `vendor/echarts/echarts.min.js` |
+| `vendor/pele/pele.global.js` |
+| `vendor/prism/load-order.json` |
+| `vendor/prism/prism-*.min.js` (37 files) |
+
+Total: 40 files.
+
 ## Scripts
 
-`npm run dev` serves the catalog with hot reload; `npm run check` validates the
-token contract and types; `npm run build` regenerates every artifact and asserts
-computed sizes in a browser; `npm run export` produces PDF and PNG. `prepack`
-runs `npm run dist`, which builds **only** publishable artifacts — no browser,
-no catalog, no PDF/PNG. `system/scripts/run.mjs` is the only dispatcher.
+`system/scripts/run.mjs` is the only dispatcher.
 
-The catalog in `ports/web/` renders the examples from `examples/`. The tarball
-contains only `docs/`, `system/dist/` and `vendor/`: `system/dist/` is
-disposable and gitignored; the catalog and exports live under `ports/`.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Serves the catalog with hot reload |
+| `npm run check` | Validates tokens, locale and types |
+| `npm test` | Rebuilds, runs `check-web`, then the browser suite in `tests/` |
+| `npm run build` | Regenerates every artifact and asserts computed sizes in a browser |
+| `npm run export` | Produces PDF and PNG from the built catalog |
+| `npm run dist` | Builds only publishable artifacts (no browser, no catalog) |
+
+PDF and PNG render the same built page with `@media print`, `@page`
+A4 with 15mm margins and `--u: 1mm`. Raster density is an export
+setting (`deviceScaleFactor`), never a token. Override with:
+
+```bash
+node ports/pdf/export.mjs --input ports/web/dist/index.html --out out.pdf --theme light
+node ports/png/export.mjs --width 1920 --scale 3 --out out.png
+```
+
+The tarball contains only `docs/`, `system/dist/` and `vendor/`.
+`system/dist/` is disposable; the catalog and exports live under `ports/`.

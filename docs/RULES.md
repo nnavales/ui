@@ -35,8 +35,8 @@ A component may declare exactly two local custom properties: `--width` and
 internally whether the value drives `width`, `max-inline-size`, `min-inline-size`
 or the equivalent block axis; the consumer only provides a number.
 
-Ten components use them: container, dialog, sidebar, toast, popover, carousel,
-metric-card, avatar, chart and scroll-area.
+Nine components use them: container, dialog, sidebar, toast, popover, carousel,
+metric-card, avatar and chart.
 
 ```css
 .dialog {
@@ -161,5 +161,5 @@ pairs in both themes.
   table; no aliases. Update CSS, JS, internal consumers, examples and ports.
   Prefer semantic attributes, classes and custom properties over duplicate
   `data-*`. Appearance uses classes; component sizing uses `--*`. Locale uses
-  `lang`, not `data-locale`. See `CHANGELOG.md`. Run `npm run check`,
+  `lang`, not `data-locale`. Run `npm run check`,
   `npm run build`, `check-web`.
