@@ -1,7 +1,7 @@
 // Catalog order: impact first, difficulty only as a tiebreaker.
 // Components that others consume (Button, Icons, Select, Modal...) come before
 // the leaves that depend on them.
-export const GROUPS = [
+const GROUPS = [
   {
     id: "intro",
     label: "0 · Introducción",

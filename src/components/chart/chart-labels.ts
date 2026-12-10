@@ -1,7 +1,7 @@
 import { t } from "../../internal/i18n.js";
 import type { Language } from "../../internal/i18n.js";
 
-export type ChartLabels = {
+type ChartLabels = {
   cumulative: string;
   flow: string;
   total: string;

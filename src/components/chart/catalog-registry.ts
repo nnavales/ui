@@ -1,4 +1,4 @@
-export type CatalogPreset = {
+type CatalogPreset = {
  dataKeys?: string[] | null;
  render(el: HTMLElement, data: Record<string, unknown>): unknown;
  [key: string]: unknown;

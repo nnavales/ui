@@ -21,10 +21,10 @@ type IconRegistry = {
  search: string;
 };
 
-export type IconName = keyof IconRegistry;
+type IconName = keyof IconRegistry;
 type Hydrate = (root?: ParentNode) => void;
 type Create = (name: IconName, className?: string) => HTMLElement;
-export type IconsApi = IconRegistry & { hydrate: Hydrate; create: Create };
+type IconsApi = IconRegistry & { hydrate: Hydrate; create: Create };
 
 
 const svg = (body: string): string =>

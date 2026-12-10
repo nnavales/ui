@@ -2,7 +2,7 @@ import type { ChartCardOptions, ChartCardController } from "./chart-chrome.js";
 import { getPeer, resolveToken } from "../../internal/environments.js";
 import { resolveLocale } from "../../internal/locale.js";
 import { t } from "../../internal/i18n.js";
-import { renderCard, cardComponent, CARD_SELECTOR, open as openCard, close as closeCard, update as updateCard } from "./chart-chrome.js";
+import { renderCard, cardComponent, CARD_SELECTOR, open as openCard, close as closeCard } from "./chart-chrome.js";
 import { catalog, type ChartCatalog as RegistryCatalog } from "./catalog-registry.js";
 import { register as registerCore1 } from "./catalog-core-1.js";
 import { register as registerCore2 } from "./catalog-core-2.js";
@@ -15,7 +15,7 @@ type OptionPrimitive = string | number | boolean | null | undefined;
 type OptionFn = (...args: unknown[]) => unknown;
 type OptionValue = OptionPrimitive | OptionValue[] | OptionObject | OptionFn;
 
-export interface OptionObject {
+interface OptionObject {
  [key: string]: OptionValue;
 }
 
@@ -128,7 +128,6 @@ export type ChartCanvas = HTMLElement;
 type ChartUI = {
  baseOption(): ChartOption;
  tooltipBase(): OptionObject;
- axisBase(): OptionObject;
  categoryAxis(data: OptionValue[] | null | undefined): OptionObject;
  valueAxis(max?: number | string | null): OptionObject;
  legend(names: OptionValue[] | null | undefined): OptionObject;
@@ -1014,11 +1013,6 @@ export type ChartInternalApi = ChartApi &
  render: typeof render;
  paintPreset: typeof paintPreset;
  refreshTokens: typeof refreshTokens;
- validate: typeof validate;
- open: typeof openCard;
- close: typeof closeCard;
- update: typeof updateCard;
- catalog: RegistryCatalog;
  tokens: Tokens;
  ui: ChartUI;
  };
@@ -1027,12 +1021,8 @@ const internals = Object.assign(component, {
  render,
  paintPreset,
  refreshTokens,
- validate,
- open: openCard,
- close: closeCard,
- update: updateCard,
  ui: {
- baseOption, tooltipBase, axisBase, categoryAxis, valueAxis,
+ baseOption, tooltipBase, categoryAxis, valueAxis,
  legend, tooltipRow, tooltipRows, resolveColor, radius, withAlpha,
  palette(): string[] | null { return (scopedTokens && scopedTokens.palette) || null; },
  charts(count: number): string[] {
@@ -1044,7 +1034,6 @@ const internals = Object.assign(component, {
 });
 Object.defineProperties(internals, {
  tokens: { get: () => activeTokens(), enumerable: true },
- catalog: { get: () => getCatalog(), enumerable: true },
 });
 
 export const ChartCatalog = catalog;

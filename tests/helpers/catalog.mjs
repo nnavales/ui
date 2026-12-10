@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(HERE, "../..");
-export const CATALOG_URL = `file://${resolve(ROOT, "ports/web/dist/index.html")}`;
+const CATALOG_URL = `file://${resolve(ROOT, "ports/web/dist/index.html")}`;
 
 export async function launchBrowser() {
   return chromium.launch({
@@ -30,7 +30,6 @@ export async function loadCatalog(browser, { only = "", viewport = { width: 1280
   await page.locator(".story").first().waitFor({ state: "attached", timeout: 15000 });
   await page.waitForTimeout(150);
   return {
-    context,
     page,
     errors,
     async close() {
@@ -49,11 +48,4 @@ export async function storyBodyOverflow(page) {
 
 export async function pageHorizontalOverflow(page) {
   return page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-}
-
-export function componentBox(page, name) {
-  // Catalog boxes carry the component name in their heading.
-  return page.locator(".catalog-component", {
-    has: page.locator(`:scope > h2:text-is("${name}")`),
-  });
 }
