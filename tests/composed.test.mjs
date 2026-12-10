@@ -269,6 +269,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
             };
           })(),
           badgeBgs: [...new Set([...el.querySelectorAll(".badge")].map((b) => getComputedStyle(b).backgroundColor))],
+          hostRadius: getComputedStyle(el.closest(".data-table")).borderTopLeftRadius,
+          badgeRadius: getComputedStyle(el.querySelector(".badge")).borderTopLeftRadius,
           selectedBg: getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor,
           highlightedBg: getComputedStyle(el.querySelector('[data-highlighted="true"]')).backgroundColor,
         }));
@@ -287,6 +289,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
           `assigned 10% column holds its share: ${JSON.stringify(metrics.widths)}`,
         );
         assert.deepEqual(metrics.badgeBgs.length, 1, `badges share one neutral treatment: ${JSON.stringify(metrics.badgeBgs)}`);
+        assert.equal(metrics.hostRadius, "0px", "table host is square like .table");
+        assert.equal(metrics.badgeRadius, "4px", "badges use the tighter table radius");
         assert.notEqual(metrics.selectedBg, metrics.highlightedBg, "selected and highlighted stay distinct neutrals");
 
         // Right-aligned columns: header label and values share the right edge.
