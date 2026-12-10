@@ -223,6 +223,145 @@ describe("composed catalog entries", { concurrency: false }, () => {
       await loaded.close();
     }
   });
+
+  describe("DataTable", () => {
+    it("renders structure and states with a sticky header and scrollable body", async () => {
+      const loaded = await loadCatalog(browser, { only: "datatable", viewport: DESKTOP });
+      try {
+        const { page, errors } = loaded;
+        const hosts = page.locator(".data-table");
+        assert.ok((await hosts.count()) >= 4, "expected main, selection, empty and error demos");
+
+        const main = hosts.first();
+        assert.equal(await main.locator(".data-table-row").count(), 9);
+        assert.equal(
+          await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"),
+          "descending",
+        );
+        assert.deepEqual(
+          await main.locator('[data-selected="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
+          ["tx-2"],
+        );
+        assert.deepEqual(
+          await main.locator('[data-highlighted="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
+          ["tx-4"],
+        );
+        const editing = main.locator('[data-editing="true"]');
+        assert.equal(await editing.getAttribute("data-id"), "tx-editing");
+        assert.equal(await editing.locator("[data-action='save-edit']").isDisabled(), true);
+
+        const metrics = await main.locator(".data-table-scroll").first().evaluate((el) => ({
+          maxHeight: getComputedStyle(el).maxHeight,
+          overflowY: getComputedStyle(el).overflowY,
+          headPosition: getComputedStyle(el.querySelector(".data-table-head")).position,
+        }));
+        assert.equal(metrics.maxHeight, "480px");
+        assert.equal(metrics.overflowY, "auto");
+        assert.equal(metrics.headPosition, "sticky");
+
+        assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
+        assert.equal(await page.locator(".data-table-error[role='alert']").count(), 1);
+        assertNoErrors(errors, "datatable structure");
+      } finally {
+        await loaded.close();
+      }
+    });
+
+    it("cycles sort, selects ranges with Shift, edits inline and clears with Escape", async () => {
+      const loaded = await loadCatalog(browser, { only: "datatable", viewport: DESKTOP });
+      try {
+        const { page, errors } = loaded;
+        const main = page.locator(".data-table").first();
+        await main.evaluate((el) => {
+          window.__dtLog = [];
+          el.addEventListener("datatablesortchange", (e) =>
+            window.__dtLog.push(`sort:${e.detail.key}:${e.detail.direction}`),
+          );
+          el.addEventListener("datatablesaved", (e) =>
+            window.__dtLog.push(`saved:${e.detail.id}:${e.detail.values.amount}`),
+          );
+          el.addEventListener("datatableselectionchange", (e) =>
+            window.__dtLog.push(`sel:${e.detail.selectedIds.join(",")}`),
+          );
+        });
+
+        // Inline edit of the pre-rendered editing row: dirty enables Save, Enter saves.
+        const amount = main.locator("[data-edit-field='amount']");
+        await amount.click();
+        await amount.fill("99.999");
+        assert.equal(await main.locator("[data-action='save-edit']").isDisabled(), false);
+        await page.keyboard.press("Enter");
+        await page.waitForFunction(
+          () => document.querySelector(".data-table")?.querySelectorAll('[data-editing="true"]').length === 0,
+          null,
+          { timeout: 5000 },
+        );
+
+        // Sort cycle from the initial descending state: asc -> none -> desc.
+        const dateSort = main.locator('th[data-sort-key="date"] .data-table-sort');
+        await dateSort.click();
+        assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), "ascending");
+        await dateSort.click();
+        assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), null);
+        await dateSort.click();
+        assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), "descending");
+
+        // Shift+click selects the range; the header box goes indeterminate.
+        await main.locator("[data-action='cancel-edit']").click().catch(() => {});
+        const boxes = main.locator('.data-table-row input[type="checkbox"]');
+        await boxes.first().click();
+        await boxes.nth(3).click({ modifiers: ["Shift"] });
+        assert.deepEqual(
+          await main.locator('[data-selected="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
+          ["tx-1", "tx-2", "tx-3", "tx-4"],
+        );
+        assert.equal(
+          await main.locator(".data-table-head input[type='checkbox']").evaluate((el) => el.indeterminate),
+          true,
+        );
+        assert.equal(await main.locator(".data-table-bar").isHidden(), false);
+
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(
+          () => document.querySelector(".data-table")?.querySelectorAll('[data-selected="true"]').length === 0,
+          null,
+          { timeout: 5000 },
+        );
+        assert.equal(await main.locator(".data-table-bar").isHidden(), true);
+
+        // Edit action puts a read row into edit mode; Escape cancels it.
+        await main.locator("[data-action='edit']").first().click();
+        assert.equal(await main.locator('[data-editing="true"]').getAttribute("data-id"), "tx-1");
+        await page.keyboard.press("Escape");
+        assert.equal(await main.locator('[data-editing="true"]').count(), 0);
+
+        const log = await page.evaluate(() => window.__dtLog);
+        assert.ok(log.includes("saved:tx-editing:99.999"), JSON.stringify(log));
+        assert.ok(log.includes("sort:date:ascending"), JSON.stringify(log));
+        assert.ok(log.includes("sort:null:null"), JSON.stringify(log));
+        assert.ok(log.includes("sel:tx-1,tx-2,tx-3,tx-4"), JSON.stringify(log));
+        assertNoErrors(errors, "datatable interactions");
+      } finally {
+        await loaded.close();
+      }
+    });
+
+    it("scrolls wide tables inside the story on mobile without sideways page scroll", async () => {
+      const loaded = await loadCatalog(browser, { only: "datatable", viewport: MOBILE });
+      try {
+        const { page, errors } = loaded;
+        assertStoryOverflow(await storyBodyOverflow(page), "datatable@390");
+        const metrics = await page.locator(".data-table-scroll").first().evaluate((el) => ({
+          scrollWidth: el.scrollWidth,
+          clientWidth: el.clientWidth,
+        }));
+        assert.ok(metrics.scrollWidth > metrics.clientWidth, JSON.stringify(metrics));
+        assertNoErrors(errors, "datatable@390");
+      } finally {
+        await loaded.close();
+      }
+    });
+  });
 });
 
 describe("AmbientBackground", () => {

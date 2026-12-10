@@ -26,7 +26,7 @@ const GROUPS = [
     components: [
       "Input", "Checkbox", "Radio", "Switch", "Slider", "Textarea",
       "Progress", "ToggleGroup", "NativeSelect", "Badge", "Avatar",
-      "MetricCard", "Skeleton", "Spinner", "Attachment", "Toast", "Table", "CodeBlock",
+      "MetricCard", "Skeleton", "Spinner", "Attachment", "Toast", "Table", "DataTable", "CodeBlock",
     ],
   },
   {

@@ -55,6 +55,11 @@ const strings: Dict = {
   "codeBlock.showLess": { en: "Show less", es: "Mostrar menos" },
   "codeBlock.copyCode": { en: "Copy code", es: "Copiar código" },
   "codeBlock.copied": { en: "Copied", es: "Copiado" },
+  // Data table
+  "dataTable.selectedCount": { en: "{count} selected", es: "{count} seleccionadas" },
+  "dataTable.sortAscending": { en: "Sort ascending", es: "Ordenar ascendente" },
+  "dataTable.sortDescending": { en: "Sort descending", es: "Ordenar descendente" },
+  "dataTable.selectAll": { en: "Select all rows", es: "Seleccionar todas las filas" },
   // Mermaid
   "mermaid.unavailable": { en: "Diagram renderer unavailable", es: "Renderizador de diagramas no disponible" },
   "mermaid.error": { en: "Could not render diagram", es: "No se pudo renderizar el diagrama" },

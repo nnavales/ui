@@ -11,6 +11,7 @@ import { CodeBlock } from "../components/code-block/code-block.js";
 import { Combobox } from "../components/combobox/combobox.js";
 import { Command } from "../components/command/command.js";
 import { ContextMenu } from "../components/context-menu/context-menu.js";
+import { DataTable } from "../components/data-table/data-table.js";
 import { DatePicker } from "../components/date-picker/date-picker.js";
 import { DropdownMenu } from "../components/dropdown-menu/dropdown-menu.js";
 import { MetricCard } from "../components/metric-card/metric-card.js";
@@ -31,7 +32,7 @@ import { Textarea } from "../components/textarea/textarea.js";
 import { Toast } from "../components/toast/toast.js";
 
 
-export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DatePicker, DropdownMenu, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup };
+export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DataTable, DatePicker, DropdownMenu, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup };
 export type { AccordionApi, AccordionChangeDetail, AccordionController, AccordionItemOptions, AccordionOptions } from "../components/accordion/accordion.js";
 export type { AmbientBackgroundOptions, AmbientComponent, AmbientHost } from "../components/ambient-background/ambient-background.js";
 export type { CalendarApi, CalendarChangeDetail, CalendarController, CalendarFocusMoveDetail, CalendarHoverDetail, CalendarMode, CalendarNavigateDetail, CalendarSettings, CalendarState, DateInput, DateRange } from "../components/calendar/calendar.js";
@@ -43,6 +44,7 @@ export type { CodeBlockApi, CodeBlockController } from "../components/code-block
 export type { ComboboxChangeDetail, ComboboxController } from "../components/combobox/combobox.js";
 export type { CommandActionDetail, CommandController } from "../components/command/command.js";
 export type { ContextMenuActionDetail, ContextMenuController } from "../components/context-menu/context-menu.js";
+export type { DataTableApi, DataTableController, DataTableLoadMoreDetail, DataTableRowActionDetail, DataTableSavedDetail, DataTableSelectionChangeDetail, DataTableSortChangeDetail, DataTableSortDirection } from "../components/data-table/data-table.js";
 export type { DatePickerApi, DatePickerChangeDetail, DatePickerController, DatePickerOptions, PickerValue, ValueInput } from "../components/date-picker/date-picker.js";
 export type { DropdownMenuActionDetail, DropdownMenuController } from "../components/dropdown-menu/dropdown-menu.js";
 export type { MetricCardActionDetail, MetricCardController } from "../components/metric-card/metric-card.js";
