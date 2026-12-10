@@ -141,6 +141,19 @@ describe("composed catalog entries", { concurrency: false }, () => {
             after.width < before.width,
             `expected svg width to shrink after resize: before=${before.width} after=${after.width}`,
           );
+          // The narrow layout must be container-driven: at a wide viewport a
+          // 320px card reflows its header to the stacked areas and shrinks
+          // the canvas block size, like a small viewport would.
+          const narrow = await firstCard.evaluate((card) => {
+            const header = card.querySelector(".chart-card-header");
+            const canvas = card.querySelector(".chart-card-canvas");
+            return {
+              areas: header ? getComputedStyle(header).gridTemplateAreas : "",
+              canvasHeight: canvas ? canvas.getBoundingClientRect().height : 0,
+            };
+          });
+          assert.match(narrow.areas, /"title"\s+"desc"/, "header stacks at container width 320px");
+          assert.ok(narrow.canvasHeight <= 185, `canvas shrinks at narrow container, got ${narrow.canvasHeight}`);
         } finally {
           await firstCard.evaluate((el) => {
             el.style.width = "";

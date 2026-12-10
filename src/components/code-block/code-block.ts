@@ -63,6 +63,9 @@ function mount(block: HTMLElement): CodeBlockController {
  });
 
  const collapsedHeight =
+ // getComputedStyle returns "" for custom properties on a detached node,
+ // so read the inline declaration first; init may run before insertion.
+ parseFloat(block.style.getPropertyValue("--code-block-collapsed-height")) ||
  parseFloat(getComputedStyle(block).getPropertyValue("--code-block-collapsed-height")) || 0;
  if (content && collapsedHeight > 0) {
  if (!content.id) content.id = `code-block-content-${++uid}`;

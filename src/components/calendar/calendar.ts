@@ -154,6 +154,16 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
 
  const cellDates = new WeakMap<HTMLButtonElement, Date>();
 
+ const syncHostValue = (): void => {
+  const value = state.selected.start ? date.key(state.selected.start) : "";
+  if (value) container.dataset.value = value;
+  else delete container.dataset.value;
+  if (container !== element) {
+   if (value) element.dataset.value = value;
+   else delete element.dataset.value;
+  }
+ };
+
  const onClick = (event: Event): void => {
  const target = eventElement(event);
  if (!target) return;
@@ -183,6 +193,7 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  render({ view, selected: { start: selected, end: selected }, focusDate: selected });
  }
  emit(container, "calendarchange", { value: date.key(selected) } satisfies CalendarChangeDetail);
+ syncHostValue();
  };
  element.addEventListener("click", onClick);
 
@@ -438,6 +449,7 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  focusDate: next,
  });
  if (next) emit(container, "calendarchange", { value: date.key(next) } satisfies CalendarChangeDetail);
+ syncHostValue();
  },
  render,
  preview,

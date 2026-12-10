@@ -196,7 +196,13 @@
     font-family: var(--font-mono);
 }
 
-@media (max-width: 640px) {
+/* Container-driven narrow layout: every chart card is its own container, so a
+   narrow card inside a wide page reflows its header like a small viewport. */
+.chart-card {
+    container-type: inline-size;
+}
+
+@container (max-width: 640px) {
     .chart-card-header {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:

@@ -118,7 +118,10 @@ function mount(nav: HTMLElement): NavigationMenuController {
  const onFocus = (): void => open(item);
  const onClick = (event: MouseEvent): void => {
  event.stopPropagation();
- if (current === item) close();
+ // Hover or focus already opened this panel; a click after that must not
+ // close it. Only a keyboard activation (detail 0) on an already-open
+ // trigger toggles, and a first click on touch opens it.
+ if (event.detail === 0 && current === item) close();
  else open(item);
  };
  trigger.addEventListener("pointerenter", onPointerEnter);

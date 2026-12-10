@@ -70,11 +70,12 @@
         width var(--duration-fast) var(--ease-out);
 }
 
-/* Transparent overlay keeps the calc(var(--u) * 1.5) dot visual while giving it a calc(var(--u) * 6) hit area. */
+/* Transparent overlay keeps the calc(var(--u) * 1.5) dot visual while giving it a calc(var(--u) * 6) hit area. It must stay inside the gap between dots so neighbors never intercept the click. */
 .carousel-dot::before {
     content: "";
     position: absolute;
-    inset: calc(var(--u) * -2.25);
+    inset-block: calc(var(--u) * -2.25);
+    inset-inline: calc(var(--u) * -0.75);
 }
 
 .carousel-dot:hover {

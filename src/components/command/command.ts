@@ -55,7 +55,15 @@ function mount(command: HTMLElement): CommandController {
 
  const items = Array.from(command.querySelectorAll<CommandItem>(".command-item"));
  const groups = Array.from(command.querySelectorAll<HTMLElement>(".command-group"));
- const empty = command.querySelector<HTMLElement>(".command-empty");
+ let empty = command.querySelector<HTMLElement>(".command-empty");
+ if (!empty && list) {
+  empty = document.createElement("div");
+  empty.className = "command-empty";
+  empty.hidden = true;
+  const moreText = (command as HTMLElement).dataset.emptyText;
+  empty.textContent = moreText && moreText.trim() ? moreText : "No results found.";
+  list.append(empty);
+ }
  const listeners: Array<() => void> = [];
 
  const uidPrefix = `command-${++uid}`;
@@ -101,7 +109,7 @@ function mount(command: HTMLElement): CommandController {
  const choose = (item: CommandItem | null): void => {
  if (!item || isDisabled(item)) return;
  emit(command, "commandaction", { value: item.dataset.value || (item.textContent ?? "").trim() } satisfies CommandActionDetail);
- const modal = command.closest<HTMLElement>(".modal");
+ const modal = command.closest<HTMLElement>(".modal, .dialog");
  if (modal) Modal.close(modal);
  };
 

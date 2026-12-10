@@ -167,6 +167,8 @@ describe("Calendar", () => {
       await nov20.click();
       assert.equal(await nov20.getAttribute("aria-pressed"), "true");
       assert.notEqual(await nov15.getAttribute("aria-pressed"), "true");
+      // Selection must stay in sync with the host value contract.
+      assert.equal(await cal.getAttribute("data-value"), "2026-11-20");
       assert.deepEqual(errors, []);
     });
   });
@@ -676,14 +678,24 @@ describe("CodeBlock", () => {
       }
       assert.equal(copiedLabel, "Copied");
 
-      // Collapsed example: the --code-block-collapsed-height variable is
-      // set, but no show-more button is rendered and the content is not
-      // actually collapsed (verified in the built catalog). Assert the
-      // stable parts: filename, the style variable, and all lines present.
       const collapsed = body.locator(".code-block", { hasText: "long-file.js" }).first();
       assert.match(await collapsed.getAttribute("style"), /--code-block-collapsed-height/);
       assert.match(await collapsed.locator(".code-block-content").innerText(), /return fetch/);
       assert.equal(await collapsed.locator(".code-block-copy").getAttribute("aria-label"), "Copy code");
+
+      // The collapsed example must actually collapse at 88px and expand
+      // through its show-more button (mount reads the inline variable even
+      // when init runs on a detached node).
+      const collapsedContent = collapsed.locator(".code-block-content");
+      const collapsedHeight = await collapsedContent.evaluate((el) => el.getBoundingClientRect().height);
+      assert.ok(collapsedHeight <= 90, `collapsed content should be ~88px, got ${collapsedHeight}`);
+      const showMore = collapsed.locator(".code-block-show-more");
+      assert.equal(await showMore.count(), 1);
+      assert.equal(await showMore.getAttribute("aria-expanded"), "false");
+      await showMore.click();
+      assert.equal(await showMore.getAttribute("aria-expanded"), "true");
+      const expandedHeight = await collapsedContent.evaluate((el) => el.getBoundingClientRect().height);
+      assert.ok(expandedHeight > collapsedHeight, "expanding reveals the full content height");
 
       assert.ok((await body.locator(".code-block.line-numbers").count()) >= 1);
       assert.ok((await body.locator(".line-highlight[data-line='2-3']").count()) >= 1);

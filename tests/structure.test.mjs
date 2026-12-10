@@ -302,6 +302,10 @@ describe("Carousel", () => {
       await carousel.locator(".carousel-prev").click();
       await until(async () => (await live.innerText()).includes("Slide 1 of 4"));
       assert.ok(await carousel.locator(".carousel-prev").isDisabled(), "prev disabled again back on first slide");
+
+      // Dots must be clickable on their own: a neighbor must not intercept.
+      await carousel.locator(".carousel-dot").nth(2).click();
+      await until(async () => (await live.innerText()).includes("Slide 3 of 4"));
       assert.deepEqual(errors, []);
     } finally {
       await close();
@@ -453,6 +457,8 @@ describe("Command", () => {
 
       await input.fill("zzzzqq");
       await until(async () => (await command.locator(".command-item:visible").count()) === 0);
+      const empty = command.locator(".command-empty");
+      await until(async () => (await empty.count()) === 1 && (await empty.isVisible()));
       assert.deepEqual(errors, []);
     } finally {
       await close();
@@ -562,10 +568,16 @@ describe("NavigationMenu", () => {
       await until(async () => (await companyItem.getAttribute("data-open")) === null);
       assert.equal(await triggers.nth(1).getAttribute("aria-expanded"), "false");
 
-      // Pointer click-toggle is unreachable here: pointerenter (and focus)
-      // open the panel before the click lands, and the click handler then
-      // toggles it shut. Assert the focus path instead of a pointer click.
-      await triggers.nth(0).focus();
+      // A pointer click after hover must keep the panel open, not toggle it shut.
+      await triggers.nth(0).hover();
+      await until(async () => (await productsItem.getAttribute("data-open")) !== null);
+      await triggers.nth(0).click();
+      assert.equal(await triggers.nth(0).getAttribute("aria-expanded"), "true", "click after hover keeps the panel open");
+      assert.notEqual(await productsItem.getAttribute("data-open"), null, "panel stays open after click");
+      await page.keyboard.press("Escape");
+      await until(async () => (await productsItem.getAttribute("data-open")) === null);
+
+      await triggers.nth(0).click({ force: true });
       await until(async () => (await productsItem.getAttribute("data-open")) !== null);
       assert.equal(await triggers.nth(0).getAttribute("aria-expanded"), "true");
       assert.deepEqual(errors, []);
