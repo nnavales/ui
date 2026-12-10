@@ -30,6 +30,8 @@ const ICONS = {
     '<path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path>',
   ),
   arrowUp: svgIcon('<path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path>'),
+  check: svgIcon('<path d="M20 6 9 17l-5-5"></path>'),
+  x: svgIcon('<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>'),
 };
 
 const iconSpan = (markup, className = "") => {
@@ -94,14 +96,11 @@ const descriptionCell = (primary) => {
   return td;
 };
 
-const badgeCell = (type) => {
-  const td = document.createElement("td");
-  td.className = "data-table-cell";
+const badgeSpan = (type) => {
   const span = document.createElement("span");
   span.className = "badge";
   span.textContent = type;
-  td.append(span);
-  return td;
+  return span;
 };
 
 const rateCell = (rate) => {
@@ -121,13 +120,17 @@ const iconButton = (label, markup, action) => {
   return button;
 };
 
-const actionsCell = (description) => {
-  const td = document.createElement("td");
-  td.className = "data-table-cell";
+const actionsSpan = (description) => {
   const actions = document.createElement("span");
   actions.className = "data-table-actions";
   actions.append(iconButton(`Edit row: ${description}`, ICONS.edit, "edit"), iconButton(`Delete row: ${description}`, ICONS.trash, "delete"));
-  td.append(actions);
+  return actions;
+};
+
+const actionsCell = (description) => {
+  const td = document.createElement("td");
+  td.className = "data-table-cell";
+  td.append(actionsSpan(description));
   return td;
 };
 
@@ -142,6 +145,28 @@ const estadoCell = (status) => {
   button.dataset.action = "toggle-status";
   button.textContent = status;
   td.append(button);
+  return td;
+};
+
+const textSpan = (text, className = "") => {
+  const span = document.createElement("span");
+  if (className) span.className = className;
+  span.textContent = text;
+  return span;
+};
+
+// One cell, two stacked variants: reading and editing. The controller
+// swaps them through the row's data-editing attribute.
+const variantCell = (read, edit, className = "data-table-cell") => {
+  const td = document.createElement("td");
+  td.className = className;
+  const readWrap = document.createElement("span");
+  readWrap.className = "data-table-read";
+  readWrap.append(read);
+  const editWrap = document.createElement("span");
+  editWrap.className = "data-table-edit";
+  editWrap.append(edit);
+  td.append(readWrap, editWrap);
   return td;
 };
 
@@ -254,7 +279,7 @@ function createRow(row, index = 0) {
   tr.dataset.id = row.id || `tx-${index + 1}`;
   if (row.selected) tr.setAttribute("data-selected", "true");
   if (row.highlighted) tr.setAttribute("data-highlighted", "true");
-  tr.replaceChildren(...readCells(row, Boolean(row.selected)));
+  tr.replaceChildren(...dataRowCells(row, Boolean(row.selected)));
   return tr;
 }
 
@@ -285,39 +310,40 @@ const editingSelect = (label, options, selected, field = "") => {
   return wrap;
 };
 
-const editingCell = (node) => {
-  const td = document.createElement("td");
-  td.className = "data-table-cell";
-  td.append(node);
-  return td;
-};
-
-// Save/Cancel take the Estado and Opciones columns in the editing row.
-const editingActionsCell = (node) => {
-  const td = document.createElement("td");
-  td.className = "data-table-cell data-table-cell--numeric";
-  td.colSpan = 2;
-  td.append(node);
-  return td;
-};
-
 const inlineActions = () => {
-  const save = document.createElement("button");
-  save.type = "button";
-  save.className = "btn btn-sm";
-  save.textContent = "Save";
-  save.dataset.action = "save-edit";
-
-  const cancel = document.createElement("button");
-  cancel.type = "button";
-  cancel.className = "btn btn-sm btn-ghost";
-  cancel.textContent = "Cancel";
-  cancel.dataset.action = "cancel-edit";
-
+  const save = iconButton("Save row", ICONS.check, "save-edit");
+  const cancel = iconButton("Cancel editing", ICONS.x, "cancel-edit");
   const span = document.createElement("span");
   span.className = "data-table-inline-actions";
   span.append(save, cancel);
   return span;
+};
+
+// One row builder for both modes: editable cells stack their read and
+// edit variants, and data-editing decides which one shows. Only the
+// select and options columns are defined by the component; every other
+// column here is consumer markup.
+function dataRowCells(data, checked) {
+  return [
+    checkCell({ label: `Select row ${data.description}, ${data.date}`, checked }),
+    variantCell(textSpan(data.date, "data-table-primary"), editingInput("Date", data.date, false, "date")),
+    variantCell(badgeSpan(data.type), editingSelect("Type", ["ING", "EGR", "TRF"], data.type, "type")),
+    variantCell(textSpan(data.description, "data-table-primary data-table-truncate"), editingInput("Description", data.description, false, "description")),
+    variantCell(textSpan(data.accounts), editingInput("Installments", data.accounts, true, "accounts"), "data-table-cell data-table-cell--numeric"),
+    variantCell(textSpan(data.amount), editingInput("Amount", data.amount, true, "amount"), "data-table-cell data-table-cell--numeric"),
+    variantCell(textSpan(data.currency), editingSelect("Currency", ["ARS", "USD"], data.currency, "currency")),
+    rateCell(data.rate),
+    variantCell(textSpan(data.frequency, "data-table-truncate"), editingSelect("Frequency", ["Única", "Mensual", "Semanal"], data.frequency, "frequency")),
+    variantCell(textSpan(data.category, "data-table-truncate"), editingSelect("Category", ["Alimentación", "Vivienda", "Salud", "Transporte", "Entretenimiento", "Educación", "Ingresos", "Ahorro"], data.category, "category")),
+    truncatedCell(data.payment),
+    estadoCell(data.status),
+    variantCell(actionsSpan(data.description), inlineActions(), "data-table-cell data-table-cell--numeric"),
+  ];
+}
+
+const bookstore = {
+  date: "15 Feb 2026", type: "EGR", description: "Bookstore", accounts: "1", amount: "24.300",
+  currency: "ARS", rate: "—", frequency: "Única", category: "Educación", payment: "Tarjeta", status: "Pendiente",
 };
 
 function createEditingRow() {
@@ -325,59 +351,8 @@ function createEditingRow() {
   tr.className = "data-table-row";
   tr.dataset.id = "tx-editing";
   tr.setAttribute("data-editing", "true");
-
-  tr.append(
-    checkCell({ label: "Select row Bookstore, 15 Feb 2026" }),
-    editingCell(editingInput("Date", "15 Feb 2026", false, "date")),
-    editingCell(editingSelect("Type", ["ING", "EGR", "TRF"], "EGR", "type")),
-    editingCell(editingInput("Description", "Bookstore", false, "description")),
-    textCell("1", "data-table-cell data-table-cell--numeric"),
-    editingCell(editingInput("Amount", "24.300", true, "amount")),
-    editingCell(editingSelect("Currency", ["ARS", "USD"], "ARS", "currency")),
-    rateCell("—"),
-    editingCell(editingSelect("Frequency", ["Única", "Mensual", "Semanal"], "Única", "frequency")),
-    editingCell(editingSelect("Category", ["Alimentación", "Vivienda", "Salud", "Transporte", "Entretenimiento", "Educación", "Ingresos", "Ahorro"], "Educación", "category")),
-    truncatedCell("Tarjeta"),
-    editingActionsCell(inlineActions()),
-  );
+  tr.replaceChildren(...dataRowCells(bookstore, false));
   return tr;
-}
-
-// Read-mode and edit-mode cells for a data row. Editing swaps the cells
-// (consumer side) before the controller snapshots the input values.
-function readCells(data, checked) {
-  return [
-    checkCell({ label: `Select row ${data.description}, ${data.date}`, checked }),
-    primaryCell(data.date),
-    badgeCell(data.type),
-    descriptionCell(data.description),
-    textCell(data.accounts, "data-table-cell data-table-cell--numeric"),
-    textCell(data.amount, "data-table-cell data-table-cell--numeric"),
-    textCell(data.currency),
-    rateCell(data.rate),
-    truncatedCell(data.frequency),
-    truncatedCell(data.category),
-    truncatedCell(data.payment),
-    estadoCell(data.status),
-    actionsCell(data.description),
-  ];
-}
-
-function editCells(data, checked) {
-  return [
-    checkCell({ label: `Select row ${data.description}, ${data.date}`, checked }),
-    editingCell(editingInput("Date", data.date, false, "date")),
-    editingCell(editingSelect("Type", ["ING", "EGR", "TRF"], data.type, "type")),
-    editingCell(editingInput("Description", data.description, false, "description")),
-    editingCell(editingInput("Installments", data.accounts, true, "accounts")),
-    editingCell(editingInput("Amount", data.amount, true, "amount")),
-    editingCell(editingSelect("Currency", ["ARS", "USD"], data.currency, "currency")),
-    rateCell(data.rate),
-    editingCell(editingSelect("Frequency", ["Única", "Mensual", "Semanal"], data.frequency, "frequency")),
-    editingCell(editingSelect("Category", ["Alimentación", "Vivienda", "Salud", "Transporte", "Entretenimiento", "Educación", "Ingresos", "Ahorro"], data.category, "category")),
-    truncatedCell(data.payment),
-    editingActionsCell(inlineActions()),
-  ];
 }
 
 function createToTopButton() {
@@ -550,52 +525,20 @@ function createScrollableDemo() {
   return host;
 }
 
-// Makes the Default demo functional the way a consumer page would:
-// edit swaps the row cells, delete removes the row, the selection bar
-// acts on the selection, a clickable value toggles status, and sort
-// reorders with the comparators defined here per column.
+// Makes the Default demo functional the way a consumer page would.
+// Edit needs no wiring: data-action="edit" is handled by the controller
+// through the read/edit variants each cell stacks. Delete removes the
+// row, the selection bar acts on the selection, a clickable value
+// toggles status, and sort reorders per the comparators below.
 function wireMainDemo(host) {
   const tbody = host.querySelector(".data-table-body");
   const byId = new Map(transactions.map((row, index) => [`tx-${index + 1}`, row]));
   const originalOrder = [...tbody.querySelectorAll(".data-table-row[data-id]")].map((r) => r.dataset.id);
-  let editingId = null;
 
   const rowEl = (id) => tbody.querySelector(`.data-table-row[data-id="${id}"]`);
   const checkedOf = (tr) => Boolean(tr?.querySelector("input[type='checkbox']")?.checked);
 
-  const revertEditing = () => {
-    const data = byId.get(editingId);
-    const tr = editingId ? rowEl(editingId) : null;
-    if (data && tr) tr.replaceChildren(...readCells(data, checkedOf(tr)));
-    editingId = null;
-  };
-
-  // Capture phase: swap read cells for inputs, stop the controller's own
-  // edit handling (the clicked button leaves the row), then start the
-  // edit explicitly so the snapshot reads the new inputs.
-  host.addEventListener(
-    "click",
-    (event) => {
-      const editBtn = event.target.closest?.('[data-action="edit"]');
-      const tr = editBtn?.closest(".data-table-row");
-      const data = tr && byId.get(tr.dataset.id);
-      if (!tr || !data) return;
-      event.stopPropagation();
-      editingId = tr.dataset.id;
-      tr.replaceChildren(...editCells(data, checkedOf(tr)));
-      DataTable.of(host)?.startEdit(tr.dataset.id);
-    },
-    true,
-  );
-
-  host.addEventListener("click", (event) => {
-    if (event.target.closest?.('[data-action="cancel-edit"]')) revertEditing();
-  });
-
-  host.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && editingId) revertEditing();
-  });
-
+  // On save the page persists and re-renders from the new values.
   host.addEventListener("datatablesaved", (event) => {
     const { id, values } = event.detail;
     const data = byId.get(id);
@@ -604,8 +547,7 @@ function wireMainDemo(host) {
       if (values[field] != null) data[field] = values[field];
     }
     const tr = rowEl(id);
-    if (tr) tr.replaceChildren(...readCells(data, checkedOf(tr)));
-    editingId = null;
+    if (tr) tr.replaceChildren(...dataRowCells(data, checkedOf(tr)));
   });
 
   host.addEventListener("datatableaction", (event) => {
@@ -613,7 +555,6 @@ function wireMainDemo(host) {
     const ctrl = DataTable.of(host);
     if (action === "delete") {
       rowEl(id)?.remove();
-      if (editingId === id) editingId = null;
       ctrl?.setSelectedIds(ctrl.getSelectedIds());
     } else if (action === "delete-selected") {
       tbody.querySelectorAll('[data-selected="true"]').forEach((r) => r.remove());
@@ -700,14 +641,15 @@ export const Overview = {
               </tr>
             </thead>
             <tbody>
-              ${apiRow("Base", "data-table / data-selectable", "Host; variante seleccionable con <code>data-selectable</code>.")}
+              ${apiRow("Base", "data-table / data-selectable", "Host. Columnas propias: selección (checkbox) y opciones (acciones libres). El resto de las columnas lo define el consumidor.")}
               ${apiRow("Estructura", "data-table-scroll / data-table-head / data-table-body / data-table-row / data-table-cell", "Región con scroll enfocable, thead/tbody y celdas; una línea por fila, border solo bajo el header.")}
               ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
               ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (demo Scrollable).")}
               ${apiRow("Alineación", "data-table-cell--numeric / data-table-head-cell--numeric", "Columnas numéricas a la derecha en header y celdas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "Fila seleccionada y barra de selección; oculta con <code>hidden</code> hasta seleccionar.")}
               ${apiRow("Orden", 'th[data-sort-key] / data-table-sort / aria-sort', "El consumidor pasa el método de orden por columna, un comparador por <code>data-sort-key</code>, y reordena las filas al recibir <code>datatablesortchange</code>.")}
-              ${apiRow("Edición", 'data-editing="true" / input / select.native-select / data-table-inline-actions', "Fila editable con componentes Input y NativeSelect; acciones Save/Cancel.")}
+              ${apiRow("Edición", 'data-editing="true" / data-table-read / data-table-edit', "Cada celda editable apila su variante de lectura y de edición (Input, NativeSelect); <code>data-editing</code> alterna. Enter guarda, Escape cancela y restaura.")}
+              ${apiRow("Acciones", 'data-action="edit" / "save-edit" / "cancel-edit"', "En la columna de opciones, edit entra en edición y save/cancel cierran; cualquier otro <code>data-action</code> emite <code>datatableaction</code>.")}
               ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / badge', "Fila destacada y estado vacío con colspan. Pills con el componente Badge; sin acentos.")}
               ${apiRow("JS", "DataTable.init/of/destroy", "Inicializa selección, orden, edición inline, scroll infinito y resaltado.")}
               ${apiRow("Eventos", "datatablesortchange / datatableselectionchange / datatableaction / datatableloadmore / datatablesaved", "Cualquier elemento con <code>data-action</code> dentro de una fila, incluidos los valores clickeables, emite <code>datatableaction</code>. Las mutaciones las maneja el consumidor.")}

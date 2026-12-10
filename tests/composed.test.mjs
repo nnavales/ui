@@ -360,10 +360,10 @@ describe("composed catalog entries", { concurrency: false }, () => {
         });
 
         // Inline edit of the pre-rendered editing row: dirty enables Save, Enter saves.
-        const amount = main.locator("[data-edit-field='amount']");
+        const amount = main.locator('[data-editing="true"] [data-edit-field="amount"]');
         await amount.click();
         await amount.fill("99.999");
-        assert.equal(await main.locator("[data-action='save-edit']").isDisabled(), false);
+        assert.equal(await main.locator('[data-editing="true"] [data-action="save-edit"]').isDisabled(), false);
         await page.keyboard.press("Enter");
         await page.waitForFunction(
           () => document.querySelector(".data-table")?.querySelectorAll('[data-editing="true"]').length === 0,
@@ -381,7 +381,6 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), "descending");
 
         // Shift+click selects the range; the header box goes indeterminate.
-        await main.locator("[data-action='cancel-edit']").click().catch(() => {});
         const boxes = main.locator('.data-table-row input[type="checkbox"]');
         await boxes.first().click();
         await boxes.nth(3).click({ modifiers: ["Shift"] });

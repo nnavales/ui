@@ -194,6 +194,20 @@
     font-weight: var(--font-medium);
 }
 
+/* Editable cells stack a read variant and an edit variant; the row's
+   data-editing attribute (set by the controller on edit) swaps them. */
+.data-table-edit {
+    display: none;
+}
+
+.data-table-row[data-editing="true"] .data-table-read {
+    display: none;
+}
+
+.data-table-row[data-editing="true"] .data-table-edit {
+    display: block;
+}
+
 /* Badges sit tighter in a data row than the standalone Badge radius. */
 .data-table .badge {
     border-radius: calc(var(--u) * 1);
