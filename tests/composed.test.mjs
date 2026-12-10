@@ -268,10 +268,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
               montoPct: cells[5].getBoundingClientRect().width / tableW,
             };
           })(),
-          badgeBg: {
-            positive: getComputedStyle(el.querySelector(".data-table-badge-positive")).backgroundColor,
-            negative: getComputedStyle(el.querySelector(".data-table-badge-negative")).backgroundColor,
-          },
+          badgeBgs: [...new Set([...el.querySelectorAll(".badge")].map((b) => getComputedStyle(b).backgroundColor))],
           selectedBg: getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor,
           highlightedBg: getComputedStyle(el.querySelector('[data-highlighted="true"]')).backgroundColor,
         }));
@@ -280,7 +277,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(metrics.headPosition, "sticky");
         assert.equal(metrics.headBorderBottom, "1px");
         assert.equal(metrics.tableLayout, "fixed");
-        assert.ok(metrics.firstRowHeight <= 36, `rows are one line tall, got ${metrics.firstRowHeight}px`);
+        assert.ok(Math.abs(metrics.firstRowHeight - 28) <= 1, `rows are control-height tall (28px), got ${metrics.firstRowHeight}px`);
         assert.ok(
           Math.abs(metrics.widths.cellsSum - metrics.widths.tableW) <= 2,
           `columns span the full table width: ${JSON.stringify(metrics.widths)}`,
@@ -289,7 +286,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
           Math.abs(metrics.widths.montoPct - 0.1) <= 0.02,
           `assigned 10% column holds its share: ${JSON.stringify(metrics.widths)}`,
         );
-        assert.equal(metrics.badgeBg.positive, metrics.badgeBg.negative, "badges share one neutral treatment");
+        assert.deepEqual(metrics.badgeBgs.length, 1, `badges share one neutral treatment: ${JSON.stringify(metrics.badgeBgs)}`);
         assert.notEqual(metrics.selectedBg, metrics.highlightedBg, "selected and highlighted stay distinct neutrals");
 
         // Right-aligned columns: header label and values share the right edge.

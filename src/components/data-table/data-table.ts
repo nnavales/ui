@@ -295,7 +295,7 @@ function mount(host: HTMLElement): DataTableController {
   const editableOf = (row: HTMLElement): Array<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement> =>
     findAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
       row,
-      "input.data-table-input, select.data-table-input, textarea.data-table-input, input[data-edit-field], select[data-edit-field], select.native-select",
+      "input.input, textarea.input, select.native-select, input[data-edit-field], select[data-edit-field], textarea[data-edit-field]",
     );
 
   const isDirty = (): boolean => {

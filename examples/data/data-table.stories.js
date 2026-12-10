@@ -94,13 +94,11 @@ const descriptionCell = (primary) => {
   return td;
 };
 
-const badgeVariant = { ING: "positive", EGR: "negative", TRF: "neutral" };
-
 const badgeCell = (type) => {
   const td = document.createElement("td");
   td.className = "data-table-cell";
   const span = document.createElement("span");
-  span.className = `data-table-badge-${badgeVariant[type]}`;
+  span.className = "badge";
   span.textContent = type;
   td.append(span);
   return td;
@@ -116,7 +114,7 @@ const rateCell = (rate) => {
 const iconButton = (label, markup, action) => {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "data-table-icon-btn";
+  button.className = "btn btn-icon";
   button.setAttribute("aria-label", label);
   if (action) button.dataset.action = action;
   button.innerHTML = markup;
@@ -262,7 +260,7 @@ function createRow(row, index = 0) {
 const editingInput = (label, value, numeric = false, field = "") => {
   const input = document.createElement("input");
   input.type = "text";
-  input.className = numeric ? "data-table-input data-table-cell--numeric" : "data-table-input";
+  input.className = numeric ? "input data-table-cell--numeric" : "input";
   input.value = value;
   input.setAttribute("aria-label", label);
   if (field) input.dataset.editField = field;
@@ -273,7 +271,7 @@ const editingSelect = (label, options, selected, field = "") => {
   const wrap = document.createElement("div");
   wrap.className = "native-select-wrapper";
   const select = document.createElement("select");
-  select.className = "native-select data-table-input";
+  select.className = "native-select";
   select.setAttribute("aria-label", label);
   if (field) select.dataset.editField = field;
   options.forEach((text) => {
@@ -344,7 +342,7 @@ function createEditingRow() {
 function createToTopButton() {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "data-table-to-top";
+  button.className = "btn btn-icon btn-default data-table-to-top";
   button.hidden = true;
   button.setAttribute("aria-label", "Back to top");
   button.innerHTML = ICONS.arrowUp;
@@ -511,8 +509,8 @@ export const Overview = {
               ${apiRow("Alineación", "data-table-cell--numeric / data-table-head-cell--numeric", "Columnas numéricas a la derecha en header y celdas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "Fila seleccionada y barra de selección; oculta con <code>hidden</code> hasta seleccionar.")}
               ${apiRow("Orden", 'data-table-sort / aria-sort="ascending|descending|none"', "Botón dentro del <code>th</code>; icono en <code>data-table-sort-icon</code>.")}
-              ${apiRow("Edición", 'data-editing="true" / data-table-input / data-table-inline-actions', "Fila editable con inputs y <code>select.native-select</code>; acciones Save/Cancel.")}
-              ${apiRow("Estados", 'data-highlighted="true" / data-table-empty', "Fila destacada y estado vacío con colspan. Sin acentos: selección, destacado y pills en neutros.")}
+              ${apiRow("Edición", 'data-editing="true" / input / select.native-select / data-table-inline-actions', "Fila editable con componentes Input y NativeSelect; acciones Save/Cancel.")}
+              ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / badge', "Fila destacada y estado vacío con colspan. Pills con el componente Badge; sin acentos.")}
               ${apiRow("JS", "DataTable.init/of/destroy", "Inicializa selección, orden, edición inline, scroll infinito y resaltado.")}
               ${apiRow("Eventos", "datatablesortchange / datatableselectionchange / datatableaction / datatableloadmore / datatablesaved", "Detalle tipado por evento; las mutaciones y confirmaciones las maneja el consumidor.")}
             </tbody>

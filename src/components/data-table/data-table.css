@@ -43,7 +43,7 @@
 }
 
 .data-table-head-cell {
-    padding: var(--spacing-2);
+    padding: var(--spacing-1) var(--spacing-2);
     font-weight: var(--font-medium);
     text-align: start;
     vertical-align: middle;
@@ -124,7 +124,7 @@
 
 /* Rows and cells */
 .data-table-row {
-    height: calc(var(--u) * 8);
+    height: var(--control-height-md);
     border-block-end: 1px solid var(--border);
     transition: background-color var(--duration-fast) var(--ease-out);
 }
@@ -150,7 +150,7 @@
 }
 
 .data-table-cell {
-    padding: var(--spacing-1) var(--spacing-2);
+    padding: 0 var(--spacing-2);
     text-align: start;
     vertical-align: middle;
     white-space: nowrap;
@@ -194,80 +194,8 @@
     white-space: nowrap;
 }
 
-/* Row pills: one neutral treatment for every variant, no accent colors. */
-.data-table-badge-positive,
-.data-table-badge-negative,
-.data-table-badge-neutral {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-1);
-    height: calc(var(--u) * 5);
-    padding: 0 var(--spacing-1);
-    font-size: var(--text-xs);
-    font-weight: var(--font-medium);
-    line-height: 1;
-    white-space: nowrap;
-    color: var(--foreground);
-    background: var(--hover);
-    border-radius: var(--radius-full);
-    user-select: none;
-}
-
-.data-table-badge-positive svg,
-.data-table-badge-negative svg,
-.data-table-badge-neutral svg {
-    display: block;
-    flex-shrink: 0;
-    width: 1em;
-    height: 1em;
-}
-
-.data-table-badge-icon {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-}
-
-.data-table-badge-icon svg {
-    display: block;
-    flex-shrink: 0;
-    width: 1em;
-    height: 1em;
-}
-
-/* Inline editing */
-.data-table-input {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-inline-size: 0;
-    height: var(--control-height-md);
-    padding: 0 var(--spacing-2);
-    font-size: inherit;
-    font-weight: var(--font-normal);
-    line-height: 1;
-    color: var(--foreground);
-    background: var(--surface);
-    border: 0;
-    border-radius: var(--radius);
-    box-shadow: var(--edge);
-    transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.data-table-input::placeholder {
-    color: var(--muted-foreground);
-}
-
-.data-table-input:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.data-table-input--numeric {
-    text-align: end;
-}
-
+/* Row pills, edit inputs and row icon buttons reuse the Badge, Input /
+   NativeSelect and Button components. Only their placement lives here. */
 .data-table-actions {
     display: flex;
     width: 100%;
@@ -282,39 +210,6 @@
     gap: var(--spacing-1);
 }
 
-.data-table-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    align-self: center;
-    aspect-ratio: 1;
-    height: calc(var(--u) * 6);
-    padding: 0;
-    color: var(--muted-foreground);
-    background: transparent;
-    border: 0;
-    border-radius: var(--radius);
-    cursor: pointer;
-}
-
-.data-table-icon-btn:hover {
-    color: var(--foreground);
-    background: var(--hover);
-}
-
-.data-table-icon-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.data-table-icon-btn svg {
-    display: block;
-    flex-shrink: 0;
-    width: calc(var(--u) * 4);
-    height: calc(var(--u) * 4);
-}
-
 /* Empty and loading states */
 .data-table-body .data-table-empty {
     padding: var(--spacing-8);
@@ -324,7 +219,7 @@
 }
 
 .data-table-skeleton-row {
-    height: calc(var(--u) * 8);
+    height: var(--control-height-md);
 }
 
 .data-table-skeleton-row .skeleton {
@@ -333,7 +228,7 @@
     height: calc(var(--u) * 4);
 }
 
-/* Selection bar, load-more error and back-to-top */
+/* Selection bar and back-to-top */
 .data-table-bar {
     display: flex;
     flex-wrap: wrap;
@@ -357,38 +252,16 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Positioning only; the look comes from .btn .btn-icon .btn-default. */
 .data-table-to-top {
     position: absolute;
     inset-inline-end: var(--spacing-3);
     inset-block-end: var(--spacing-3);
     z-index: var(--z-floating);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1;
-    height: var(--control-h, var(--control-height-md));
-    padding: 0;
-    color: var(--foreground);
-    background: var(--surface);
-    border: 0;
-    border-radius: var(--radius);
-    box-shadow: var(--edge);
-    cursor: pointer;
-}
-
-.data-table-to-top:hover {
-    background: var(--hover);
 }
 
 .data-table-to-top[hidden] {
     display: none;
-}
-
-.data-table-to-top svg {
-    display: block;
-    flex-shrink: 0;
-    width: calc(var(--u) * 4);
-    height: calc(var(--u) * 4);
 }
 
 /* Keep the floating button clear of the selection bar below the scrollport. */
