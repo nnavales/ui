@@ -140,26 +140,34 @@ describe("composed catalog entries", { concurrency: false }, () => {
         return getComputedStyle(svg).getPropertyValue("--pele-bg").trim();
       });
       assert.notEqual(lightBg, darkBg, "--pele-bg should follow the theme tokens on theme change");
-      // Structural types must paint nodes with a tinted surface, not the
-      // card background: the node fill has to differ from --pele-bg.
+      // Surface mapping reuses theme tokens directly: bg on the host and
+      // diagram, surface on nodes, hover on subgraphs. Only the border is
+      // an fg tint, because --border is too faint as an SVG stroke.
       const tinted = await page.evaluate(() => {
         const host = document.querySelector(".mermaid");
         const svg = host.querySelector("svg");
         const style = getComputedStyle(svg);
+        const hostStyle = getComputedStyle(host);
         const fills = new Set();
         svg.querySelectorAll('[fill]').forEach((el) => fills.add(getComputedStyle(el).fill));
         return {
           bg: style.getPropertyValue("--pele-bg").trim(),
           surface: style.getPropertyValue("--pele-surface").trim(),
+          surfaceAlt: style.getPropertyValue("--pele-surface-alt").trim(),
           border: style.getPropertyValue("--pele-border").trim(),
+          hostBg: hostStyle.backgroundColor,
           fills: [...fills],
         };
       });
       assert.ok(tinted.surface && tinted.surface !== tinted.bg, "node surface should differ from diagram bg");
+      assert.ok(tinted.surfaceAlt && tinted.surfaceAlt !== tinted.surface, "subgraph surface should differ from node surface");
       assert.ok(tinted.border, "node border should resolve from a token");
       assert.ok(tinted.fills.some((fill) => fill !== tinted.bg && fill !== "none"), "nodes should paint with a fill distinct from the diagram bg");
       assert.ok(tinted.bg, "diagram bg should resolve to the theme bg token");
-      assert.ok(tinted.surface !== tinted.bg, "tinted surface must stay off solid theme colors");
+      const cssText = readFileSync(resolve("src/components/mermaid/mermaid.css"), "utf8");
+      assert.ok(cssText.includes("--pele-surface: var(--surface)"), "node surface should reuse --surface directly");
+      assert.ok(cssText.includes("--pele-surface-alt: var(--hover)"), "subgraph surface should reuse --hover directly");
+      assert.ok(cssText.includes("background: var(--bg)"), "host should sit on --bg like the page");
       const series = await page.evaluate(() => {
         const svg = document.querySelector(".mermaid-render svg");
         const style = getComputedStyle(svg);
