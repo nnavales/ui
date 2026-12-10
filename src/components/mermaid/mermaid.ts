@@ -38,7 +38,8 @@ const sourceText = (host: HTMLElement): string => {
 // Pele theming, Chart style: no --pele-* tokens in themes.css. The component
 // reads the design tokens already defined there and writes the resolved
 // values as inline properties on the host, so svg.pele inherits them and a
-// scoped [data-theme] container keeps working.
+// scoped [data-theme] container keeps working. Structural diagrams use
+// surface and border; series diagrams use the accent palette below.
 const PELE_VARS: Record<string, string> = {
   "--pele-bg": "--surface",
   "--pele-fg": "--foreground",
