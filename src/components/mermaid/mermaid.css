@@ -1,27 +1,4 @@
 .mermaid {
-    --pele-bg: var(--surface);
-    --pele-fg: var(--foreground);
-    --pele-fg-on-light: var(--foreground);
-    --pele-fg-on-dark: var(--bg);
-    --pele-muted: var(--muted-foreground);
-    --pele-line: var(--foreground);
-    --pele-surface: var(--surface);
-    --pele-surface-alt: var(--hover);
-    --pele-border: var(--border);
-    --pele-accent: var(--accent-blue);
-    --pele-critical: var(--destructive);
-    --pele-error: var(--destructive);
-    --pele-font: var(--font-sans);
-    --pele-font-mono: var(--font-mono);
-    --pele-radius: var(--radius);
-    --pele-series-1: var(--accent-blue);
-    --pele-series-2: var(--accent-orange);
-    --pele-series-3: var(--success);
-    --pele-series-4: var(--destructive);
-    --pele-series-5: var(--accent-cyan);
-    --pele-series-6: var(--warning);
-    --pele-series-7: var(--accent-lilac);
-    --pele-series-8: var(--accent-rose);
     --pele-zoom-top: var(--spacing-2);
     --pele-zoom-right: var(--spacing-2);
     --pele-zoom-bottom: var(--spacing-2);
@@ -62,4 +39,11 @@
     border-radius: var(--radius);
     white-space: pre-wrap;
     word-break: break-word;
+}
+
+.mermaid .pele-error {
+    margin: 0;
+    padding: var(--spacing-3);
+    background: color-mix(in srgb, var(--destructive) 8%, transparent);
+    border-radius: var(--radius);
 }

@@ -1,7 +1,7 @@
 import { createComponent, type ComponentApi, type ComponentController, type ElementController } from "../../internal/component.js";
 import { resolveLocale } from "../../internal/locale.js";
 import { t } from "../../internal/i18n.js";
-import { getPeer } from "../../internal/environments.js";
+import { getPeer, resolveToken } from "../../internal/environments.js";
 
 export type MermaidController = ComponentController & {
   render(): Promise<void>;
@@ -17,14 +17,75 @@ type PeleMounted = {
 };
 
 interface PeleLike {
-  mount(element: HTMLElement, text: string, options?: Record<string, unknown>): PeleMounted;
-  render(source: string, options?: Record<string, unknown>): { svg: string };
+  mount(
+    element: HTMLElement,
+    text: string,
+    options?: {
+      links?: boolean;
+      images?: boolean;
+      onError?: (error: unknown) => void;
+      [key: string]: unknown;
+    },
+  ): PeleMounted;
 }
 
 const sourceText = (host: HTMLElement): string => {
   const source = host.querySelector<HTMLElement>(".mermaid-source");
   if (source) return source.textContent ?? "";
   return host.textContent ?? "";
+};
+
+// Pele theming, Chart style: no --pele-* tokens in themes.css. The component
+// reads the design tokens already defined there and writes the resolved
+// values as inline properties on the host, so svg.pele inherits them and a
+// scoped [data-theme] container keeps working.
+const PELE_VARS: Record<string, string> = {
+  "--pele-bg": "--surface",
+  "--pele-fg": "--foreground",
+  "--pele-fg-on-light": "--foreground",
+  "--pele-fg-on-dark": "--bg",
+  "--pele-muted": "--muted-foreground",
+  "--pele-line": "--foreground",
+  "--pele-surface": "--surface",
+  "--pele-surface-alt": "--hover",
+  "--pele-border": "--border",
+  "--pele-accent": "--accent-blue",
+  "--pele-critical": "--destructive",
+  "--pele-error": "--destructive",
+  "--pele-radius": "--radius",
+  "--pele-series-1": "--accent-blue",
+  "--pele-series-2": "--accent-orange",
+  "--pele-series-3": "--success",
+  "--pele-series-4": "--destructive",
+  "--pele-series-5": "--accent-cyan",
+  "--pele-series-6": "--warning",
+  "--pele-series-7": "--accent-lilac",
+  "--pele-series-8": "--accent-rose",
+};
+
+const FONT_VARS: Record<string, string> = {
+  "--pele-font": "--font-sans",
+  "--pele-font-mono": "--font-mono",
+};
+
+const readToken = (token: string, property: string, host: HTMLElement): string => {
+  // getComputedStyle on a detached host returns "" for custom properties, so
+  // fall back to the document root when the host is not connected yet. Chart's
+  // readTokens does the same: scoped first, then the root tokens.
+  const resolved = resolveToken(token, property, host.isConnected ? host : undefined);
+  if (resolved) return resolved;
+  return resolveToken(token, property);
+};
+
+const applyPeleTheme = (host: HTMLElement): void => {
+  for (const [peleVar, token] of Object.entries(PELE_VARS)) {
+    const value = readToken(token, "color", host);
+    if (value) host.style.setProperty(peleVar, value);
+  }
+  for (const [peleVar, token] of Object.entries(FONT_VARS)) {
+    const value = readToken(token, "font-family", host);
+    if (value) host.style.setProperty(peleVar, value);
+  }
 };
 
 function mount(host: HTMLElement): MermaidController {
@@ -38,19 +99,23 @@ function mount(host: HTMLElement): MermaidController {
   const sourceEl = host.querySelector<HTMLElement>(".mermaid-source");
 
   const showSource = (message?: string): void => {
-    if (host.querySelector(".mermaid-render svg")) return;
-    if (!sourceEl) {
+    if (!sourceEl && !host.querySelector(".mermaid-source")) {
       const pre = document.createElement("pre");
       pre.className = "mermaid-source";
       pre.textContent = sourceText(host).trim();
       host.append(pre);
     }
     if (message) {
-      const note = document.createElement("p");
-      note.className = "mermaid-error";
+      let note = host.querySelector<HTMLElement>(".mermaid-error");
+      if (!note) {
+        note = document.createElement("p");
+        note.className = "mermaid-error";
+        host.append(note);
+      }
       note.textContent = message;
-      host.append(note);
     }
+    const currentSource = host.querySelector<HTMLElement>(".mermaid-source");
+    if (currentSource) currentSource.hidden = false;
   };
 
   const doRender = async (): Promise<void> => {
@@ -67,27 +132,42 @@ function mount(host: HTMLElement): MermaidController {
       host.append(div);
       return div;
     })();
-    try {
-      if (mounted) {
-        mounted.update(text);
-      } else {
-        mounted = pele.mount(target, text, { links: false, images: false });
-      }
-      if (destroyed) return;
-      if (mounted.error) throw mounted.error;
-      host.setAttribute("data-rendered", "true");
-      const svgEl = target.querySelector("svg");
-      if (svgEl && !svgEl.getAttribute("role")) svgEl.setAttribute("role", "img");
-      if (svgEl && !svgEl.getAttribute("aria-label")) {
-        const label = host.getAttribute("aria-label");
-        if (label) svgEl.setAttribute("aria-label", label);
-      }
-      if (sourceEl) sourceEl.hidden = true;
-      host.querySelector(".mermaid-error")?.remove();
-    } catch (error) {
-      if (destroyed) return;
-      showSource(`${t("mermaid.error", lang)}: ${error instanceof Error ? error.message : String(error)}`);
+    applyPeleTheme(host);
+    if (!mounted) {
+      mounted = pele.mount(target, text, {
+        links: false,
+        images: false,
+        onError: () => {
+          // Pele already paints its own error inside the container. The host
+          // only mirrors the failed state and keeps the source readable.
+          if (destroyed) return;
+          host.removeAttribute("data-rendered");
+          showSource();
+          const peleError = target.querySelector<HTMLElement>(".pele-error");
+          if (peleError) peleError.setAttribute("role", "alert");
+        },
+      });
+    } else {
+      mounted.update(text);
     }
+    if (destroyed) return;
+    if (mounted.error) {
+      host.removeAttribute("data-rendered");
+      showSource();
+      const peleError = target.querySelector<HTMLElement>(".pele-error");
+      if (peleError) peleError.setAttribute("role", "alert");
+      return;
+    }
+    host.setAttribute("data-rendered", "true");
+    const svgEl = target.querySelector("svg");
+    if (svgEl && !svgEl.getAttribute("role")) svgEl.setAttribute("role", "img");
+    if (svgEl && !svgEl.getAttribute("aria-label")) {
+      const label = host.getAttribute("aria-label");
+      if (label) svgEl.setAttribute("aria-label", label);
+    }
+    const currentSource = host.querySelector<HTMLElement>(".mermaid-source");
+    if (currentSource) currentSource.hidden = true;
+    host.querySelector(".mermaid-error")?.remove();
   };
 
   const render = (): Promise<void> => {
@@ -100,6 +180,18 @@ function mount(host: HTMLElement): MermaidController {
 
   void render();
 
+  // Pele colors come from CSS variables, so a theme flip needs no re-render
+  // of the SVG. It only needs the inline values refreshed from the tokens.
+  const observer = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      if (mutation.attributeName === "data-theme") {
+        applyPeleTheme(host);
+        break;
+      }
+    }
+  });
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
   return {
     render,
     source(): string {
@@ -107,6 +199,7 @@ function mount(host: HTMLElement): MermaidController {
     },
     destroy(): void {
       destroyed = true;
+      observer.disconnect();
       mounted?.destroy();
       mounted = null;
     },

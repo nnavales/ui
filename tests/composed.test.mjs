@@ -91,11 +91,48 @@ describe("composed catalog entries", { concurrency: false }, () => {
       assert.ok(peleInfo.hasPeleGlobal, "Pele global should be loaded");
       assert.ok(!peleInfo.hasMermaidGlobal, "upstream Mermaid must not be loaded");
       assert.ok(peleInfo.svgClasses.every((cls) => (cls ?? "").includes("pele")), JSON.stringify(peleInfo.svgClasses));
+      const themeVars = await page.evaluate(() => {
+        const probe = document.querySelector(".mermaid-render svg");
+        const style = getComputedStyle(probe);
+        return {
+          bg: style.getPropertyValue("--pele-bg").trim(),
+          fg: style.getPropertyValue("--pele-fg").trim(),
+          surface: style.getPropertyValue("--pele-surface").trim(),
+          border: style.getPropertyValue("--pele-border").trim(),
+          accent: style.getPropertyValue("--pele-accent").trim(),
+          font: style.getPropertyValue("--pele-font").trim(),
+        };
+      });
+      for (const [key, value] of Object.entries(themeVars)) {
+        assert.ok(value && value !== "transparent", `missing --pele theme value ${key}`);
+      }
+      assert.notEqual(themeVars.bg, "#ffffff", "dark theme should map --pele-bg to the surface token");
+      // Theming lives in the component, not in themes.css: tokens are
+      // resolved per host and written inline, Chart style.
+      const inlineTheme = await page.evaluate(() => {
+        const host = document.querySelector(".mermaid");
+        const rootStyle = getComputedStyle(document.documentElement);
+        return {
+          hostBg: host.style.getPropertyValue("--pele-bg"),
+          hostAccent: host.style.getPropertyValue("--pele-accent"),
+          rootBg: rootStyle.getPropertyValue("--pele-bg").trim(),
+          rootAccent: rootStyle.getPropertyValue("--pele-accent").trim(),
+        };
+      });
+      assert.ok(inlineTheme.hostBg && inlineTheme.hostAccent, "component should write --pele-* inline on the host");
+      assert.equal(inlineTheme.rootBg, "", "themes.css must not define --pele-bg");
+      assert.equal(inlineTheme.rootAccent, "", "themes.css must not define --pele-accent");
 
+      const darkBg = themeVars.bg;
       await page.click("#theme");
       await page.waitForTimeout(800);
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "light");
       assert.ok((await page.locator(".mermaid-render svg").count()) >= 3);
+      const lightBg = await page.evaluate(() => {
+        const svg = document.querySelector(".mermaid-render svg");
+        return getComputedStyle(svg).getPropertyValue("--pele-bg").trim();
+      });
+      assert.notEqual(lightBg, darkBg, "inline --pele-bg should refresh from tokens on theme change");
       assertNoErrors(errors, "mermaid theme follow");
     } finally {
       await loaded.close();
