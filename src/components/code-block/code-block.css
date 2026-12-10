@@ -1,6 +1,8 @@
 .code-block {
 
     --code-block-collapsed-height: 0px;
+    --code-block-padding: var(--spacing-4);
+    position: relative;
     width: 100%;
     overflow: hidden;
     font-family: var(--font-mono);
@@ -39,10 +41,26 @@
     height: calc(var(--u) * 3);
 }
 
+.code-block.no-header .code-block-header {
+    display: contents;
+}
+
+.code-block.no-header .code-block-filename {
+    display: none;
+}
+
+.code-block.no-header .code-block-copy,
+.code-block > .code-block-copy {
+    position: absolute;
+    inset-block-start: var(--spacing-2);
+    inset-inline-end: var(--spacing-2);
+    z-index: 1;
+}
+
 .code-block-content {
     position: relative;
     margin: 0;
-    padding: var(--spacing-4);
+    padding: var(--code-block-padding);
     overflow-x: auto;
     counter-reset: linenumber;
     color: var(--foreground);
@@ -134,7 +152,7 @@
 .token.italic { font-style: italic; }
 
 .code-block.line-numbers .code-block-content {
-    padding-inline-start: calc(var(--spacing-4) + var(--spacing-3) + 4ch);
+    padding-inline-start: calc(var(--code-block-padding) + var(--spacing-3) + 4ch);
 }
 
 .code-block .line-numbers-rows {
@@ -142,7 +160,7 @@
     inset-block-start: 0;
     inset-inline-start: var(--spacing-3);
     width: 4ch;
-    padding-block: var(--spacing-4);
+    padding-block: var(--code-block-padding);
     user-select: none;
     pointer-events: none;
 }
@@ -162,9 +180,11 @@
 
 .code-block .line-highlight {
     position: absolute;
+    inset-block-start: calc(var(--code-block-padding) + (var(--line-highlight-from, 1) - 1) * 1lh);
     inset-inline: 0;
+    block-size: calc(var(--line-highlight-count, 1) * 1lh);
     margin: 0;
-    padding-inline: var(--spacing-4);
+    padding-inline: var(--code-block-padding);
     max-inline-size: 100%;
     background: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
     border: 0;
@@ -182,8 +202,8 @@
 .code-block code.language-diff .token.deleted,
 .code-block code.language-diff .token.inserted {
     display: block;
-    margin-inline: calc(-1 * var(--spacing-4));
-    padding-inline: var(--spacing-4);
+    margin-inline: calc(-1 * var(--code-block-padding));
+    padding-inline: var(--code-block-padding);
 }
 
 .code-block code.language-diff .token.deleted {

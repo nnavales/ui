@@ -27,11 +27,16 @@ write("system/dist/prism.js", prism);
 copyFileSync(resolve(ROOT, "vendor/echarts/echarts.min.js"), resolve(ROOT, "system/dist/echarts.js"));
 write("system/dist/echarts.js", read("system/dist/echarts.js") + "\n");
 
+// Mermaid is a single canonical file, like ECharts.
+copyFileSync(resolve(ROOT, "vendor/mermaid/mermaid.min.js"), resolve(ROOT, "system/dist/mermaid.js"));
+write("system/dist/mermaid.js", read("system/dist/mermaid.js") + "\n");
+
 // The web port loads peers as classic scripts from its own public directory;
 // as ES imports Vite would tree-shake them and the peer globals would be lost.
 copyTo("system/dist/prism.js", "ports/web/public/prism.js");
 copyTo("system/dist/echarts.js", "ports/web/public/echarts.js");
+copyTo("system/dist/mermaid.js", "ports/web/public/mermaid.js");
 
 console.log(
-  `build-vendor: wrote system/dist/prism.js (${prism.length} bytes, ${prismFiles.length} sources) and system/dist/echarts.js`,
+  `build-vendor: wrote system/dist/prism.js (${prism.length} bytes, ${prismFiles.length} sources), system/dist/echarts.js and system/dist/mermaid.js`,
 );

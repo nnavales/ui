@@ -41,7 +41,7 @@ export const GROUPS = [
   {
     id: "composed",
     label: "5 · Compuestos",
-    components: ["Chart", "DatePicker", "AmbientBackground"],
+    components: ["Chart", "DatePicker", "AmbientBackground", "Mermaid"],
   },
 ];
 

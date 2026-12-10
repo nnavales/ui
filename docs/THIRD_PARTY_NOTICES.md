@@ -9,6 +9,7 @@ to install them. Their full license texts ship in `docs/licenses/`.
 | `chart`      | ZRender                         | 5.x     | BSD-3-Clause (`docs/licenses/BSD-3-Clause-ZRender.txt`) |
 | `chart`      | d3 modules (bundled by ECharts) | 7.x     | BSD-3-Clause (`docs/licenses/BSD-3-Clause-d3.txt`)      |
 | `code-block` | Prism                           | 1.x     | MIT (`docs/licenses/MIT-Prism.txt`)                     |
+| `mermaid`    | Mermaid                         | 11.14.0 | MIT (`docs/licenses/MIT-Mermaid.txt`)                   |
 | `code-block` | Lucide icons (bundled markup)   | —       | ISC (`docs/licenses/ISC-Lucide.txt`)                    |
 | fonts        | Inter                           | —       | OFL (`docs/licenses/OFL-Inter.txt`)                     |
 | fonts        | Ioskeley Mono                   | v2.2.0  | OFL (`docs/licenses/OFL-IoskeleyMono.txt`)              |

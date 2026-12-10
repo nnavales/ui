@@ -646,7 +646,7 @@ describe("CodeBlock", () => {
       await assertCleanRender(page, errors, ".code-block");
       const body = story(page);
       const blocks = body.locator(".code-block");
-      assert.equal(await blocks.count(), 4);
+      assert.equal(await blocks.count(), 5);
 
       const filenames = await blocks.locator(".code-block-filename").evaluateAll((els) =>
         els.map((el) => el.textContent.trim()),
@@ -699,6 +699,51 @@ describe("CodeBlock", () => {
 
       assert.ok((await body.locator(".code-block.line-numbers").count()) >= 1);
       assert.ok((await body.locator(".line-highlight[data-line='2-3']").count()) >= 1);
+
+      // Sin header: no hay fila de archivo y el copy flota en la esquina
+      // superior derecha, clicable por encima del código.
+      const noHeader = body.locator(".code-block.no-header");
+      assert.equal(await noHeader.count(), 1);
+      assert.equal(await noHeader.locator(".code-block-header").count(), 0);
+      assert.equal(await noHeader.locator(".code-block-filename").count(), 0);
+      const floatingCopy = noHeader.locator(".code-block-copy");
+      assert.equal(await floatingCopy.count(), 1);
+      const floatingBox = await floatingCopy.boundingBox();
+      const noHeaderBox = await noHeader.boundingBox();
+      assert.ok(floatingBox && noHeaderBox, "no-header block and copy should have boxes");
+      assert.ok(
+        Math.abs(noHeaderBox.x + noHeaderBox.width - (floatingBox.x + floatingBox.width)) <= 12,
+        `copy should hug the right edge: ${JSON.stringify({ floatingBox, noHeaderBox })}`,
+      );
+      assert.ok(
+        Math.abs(floatingBox.y - noHeaderBox.y) <= 12,
+        `copy should hug the top edge: ${JSON.stringify({ floatingBox, noHeaderBox })}`,
+      );
+      await floatingCopy.click();
+      let floatingLabel = "";
+      for (let attempt = 0; attempt < 40; attempt += 1) {
+        floatingLabel = (await floatingCopy.getAttribute("aria-label")) ?? "";
+        if (floatingLabel === "Copied") break;
+        await page.waitForTimeout(250);
+      }
+      assert.equal(floatingLabel, "Copied");
+
+      // La banda 2-3 tiene que cubrir exactamente las filas 2 y 3: antes el
+      // JS medía el padding sobre el bloque desacoplado (0) y corría todo
+      // el highlight un padding hacia arriba.
+      const alignment = await body
+        .locator(".line-highlight[data-line='2-3']")
+        .first()
+        .evaluate((el) => {
+          const content = el.closest(".code-block-content");
+          const bandRect = el.getBoundingClientRect();
+          const rows = content.querySelectorAll(".line-numbers-rows > span");
+          const row2 = rows[1].getBoundingClientRect();
+          const row3 = rows[2].getBoundingClientRect();
+          return { bandTop: bandRect.top, bandBottom: bandRect.bottom, row2Top: row2.top, row3Bottom: row3.bottom };
+        });
+      assert.ok(Math.abs(alignment.bandTop - alignment.row2Top) <= 2, `highlight top: ${JSON.stringify(alignment)}`);
+      assert.ok(Math.abs(alignment.bandBottom - alignment.row3Bottom) <= 2, `highlight bottom: ${JSON.stringify(alignment)}`);
       assert.deepEqual(errors, []);
     });
   });

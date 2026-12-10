@@ -55,6 +55,10 @@ const strings: Dict = {
   "codeBlock.showLess": { en: "Show less", es: "Mostrar menos" },
   "codeBlock.copyCode": { en: "Copy code", es: "Copiar código" },
   "codeBlock.copied": { en: "Copied", es: "Copiado" },
+  // Mermaid
+  "mermaid.unavailable": { en: "Diagram renderer unavailable", es: "Renderizador de diagramas no disponible" },
+  "mermaid.error": { en: "Could not render diagram", es: "No se pudo renderizar el diagrama" },
+  "mermaid.theme": { en: "Diagram theme", es: "Tema del diagrama" },
   // Chart labels (for chart-labels.ts)
   "chartLabel.Cumulative": { en: "Cumulative", es: "Acumulado" },
   "chartLabel.Flow": { en: "Flow", es: "Flujo" },

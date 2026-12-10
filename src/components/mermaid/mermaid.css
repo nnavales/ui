@@ -1,0 +1,38 @@
+.mermaid {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: var(--spacing-4);
+    overflow-x: auto;
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--edge);
+}
+
+.mermaid-source {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--muted-foreground);
+}
+
+.mermaid-render svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+
+.mermaid-error {
+    margin: 0;
+    padding: var(--spacing-3);
+    font-size: var(--text-sm);
+    color: var(--destructive);
+    background: color-mix(in srgb, var(--destructive) 12%, transparent);
+    border-radius: var(--radius);
+    white-space: pre-wrap;
+    word-break: break-word;
+}

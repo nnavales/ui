@@ -50,16 +50,13 @@ function mount(block: HTMLElement): CodeBlockController {
  }
  }
  block.querySelectorAll<HTMLElement>(".line-highlight[data-line]").forEach((band) => {
- const target = band.closest(".code-block-content") || content;
- if (!target) return;
- const style = getComputedStyle(target);
- const lineHeight = parseFloat(style.lineHeight) || 21;
- const paddingTop = parseFloat(style.paddingTop) || 0;
  const [from, rawTo] = String(band.dataset.line).split("-").map(Number);
- const to = Number.isFinite(rawTo) ? rawTo : from;
  if (!Number.isFinite(from)) return;
- band.style.insetBlockStart = `${paddingTop + Math.max(0, from - 1) * lineHeight}px`;
- band.style.blockSize = `${Math.max(1, to - from + 1) * lineHeight}px`;
+ const to = Number.isFinite(rawTo) ? rawTo : from;
+ const start = Math.max(1, Math.trunc(from));
+ const count = Math.max(1, Math.trunc(to) - start + 1);
+ band.style.setProperty("--line-highlight-from", String(start));
+ band.style.setProperty("--line-highlight-count", String(count));
  });
 
  const collapsedHeight =

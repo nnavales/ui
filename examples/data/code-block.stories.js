@@ -18,20 +18,15 @@ const apiRow = (type, value, description) =>
     <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
   </tr>`;
 
-function createBlock({ filename, language, lines, collapsedHeight, lineNumbers = false, highlight = "" }) {
+function createBlock({ filename, language, lines, collapsedHeight, lineNumbers = false, noHeader = false, highlight = "" }) {
   const block = document.createElement("div");
-  block.className = "code-block" + (lineNumbers ? " line-numbers" : "");
+  block.className =
+    "code-block" + (lineNumbers ? " line-numbers" : "") + (noHeader ? " no-header" : "");
   if (collapsedHeight) block.style.setProperty("--code-block-collapsed-height", `${collapsedHeight}px`);
 
-  const header = document.createElement("div");
-  header.className = "code-block-header";
-  const name = document.createElement("span");
-  name.className = "code-block-filename";
-  name.textContent = filename;
   const copy = document.createElement("button");
   copy.className = "code-block-copy";
   copy.type = "button";
-  header.append(name, copy);
 
   const pre = document.createElement("pre");
   pre.className = "code-block-content";
@@ -46,6 +41,17 @@ function createBlock({ filename, language, lines, collapsedHeight, lineNumbers =
     pre.insertBefore(band, code);
   }
 
+  if (noHeader) {
+    block.append(copy, pre);
+    return block;
+  }
+
+  const header = document.createElement("div");
+  header.className = "code-block-header";
+  const name = document.createElement("span");
+  name.className = "code-block-filename";
+  name.textContent = filename;
+  header.append(name, copy);
   block.append(header, pre);
   return block;
 }
@@ -77,6 +83,11 @@ export const Overview = {
         filename: "totals.js",
         language: "js",
         lines: ["const prices = [12, 19, 14, 23];", "const total = prices.reduce((sum, n) => sum + n, 0);", 'console.log("Total:", total);'],
+      })),
+      cell("No header", createBlock({
+        language: "js",
+        noHeader: true,
+        lines: ["window.MathJax = {", "  loader: { load: ['ui/safe'] },", "  svg: { fontCache: 'none' },", "};"],
       })),
       cell("Diff", createBlock({
         filename: "fix.patch",
@@ -115,7 +126,7 @@ export const Overview = {
             <tbody>
               ${apiRow("Base", "code-block", "Contenedor.")}
               ${apiRow("Hijos", "code-block-header/filename/copy/content", "Estructura interna.")}
-              ${apiRow("Opciones", "line-numbers, --code-block-collapsed-height, .line-highlight[data-line]", "Números, colapso y highlight.")}
+              ${apiRow("Opciones", "line-numbers, no-header, --code-block-collapsed-height, .line-highlight[data-line]", "Números, sin header (copy flotante), colapso y highlight.")}
               ${apiRow("JS", "CodeBlock.init/of/destroy", "Resalta, copy, líneas y colapso.")}
             </tbody>
           </table>

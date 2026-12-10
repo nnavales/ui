@@ -30,6 +30,7 @@ describe("system: package and artifacts", () => {
       pkg.exports["./styles.css"],
       pkg.exports["./core.css"],
       pkg.exports["./bundle.js"],
+      pkg.exports["./mermaid.js"],
     ]) {
       assert.ok(existsSync(resolve(ROOT, target)), `missing export target ${target}`);
     }
@@ -40,7 +41,7 @@ describe("system: package and artifacts", () => {
   it("dist CSS bundles contain the core components and core.css carries only the foundation", () => {
     const full = read("system/dist/ui-library.css");
     const core = read("system/dist/ui-library-core.css");
-    for (const needle of [".btn", ".input", ".code-block", ".sidebar"]) {
+    for (const needle of [".btn", ".input", ".code-block", ".sidebar", ".mermaid"]) {
       assert.ok(full.includes(needle), `full CSS missing ${needle}`);
     }
     assert.ok(core.length < full.length, "core.css should be smaller than the full bundle");
@@ -129,7 +130,7 @@ describe("system: catalog integration", () => {
       const loaded = await loadCatalog(browser, { viewport });
       try {
         const count = await loaded.page.locator(".story").count();
-        assert.ok(count >= 60, `expected at least 60 stories at ${viewport.width}px, got ${count}`);
+        assert.ok(count >= 61, `expected at least 61 stories at ${viewport.width}px, got ${count}`);
         assert.deepEqual(loaded.errors, []);
         assert.equal(await pageHorizontalOverflow(loaded.page), 0);
         const overflows = await storyBodyOverflow(loaded.page);

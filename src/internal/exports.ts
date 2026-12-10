@@ -14,6 +14,7 @@ import { ContextMenu } from "../components/context-menu/context-menu.js";
 import { DatePicker } from "../components/date-picker/date-picker.js";
 import { DropdownMenu } from "../components/dropdown-menu/dropdown-menu.js";
 import { MetricCard } from "../components/metric-card/metric-card.js";
+import { Mermaid } from "../components/mermaid/mermaid.js";
 import { Modal } from "../components/modal/modal.js";
 import { NativeSelect } from "../components/native-select/native-select.js";
 import { NavigationMenu } from "../components/navigation-menu/navigation-menu.js";
@@ -30,7 +31,7 @@ import { Textarea } from "../components/textarea/textarea.js";
 import { Toast } from "../components/toast/toast.js";
 
 
-export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DatePicker, DropdownMenu, MetricCard, Modal, NativeSelect, NavigationMenu, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup };
+export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DatePicker, DropdownMenu, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup };
 export type { AccordionApi, AccordionChangeDetail, AccordionController, AccordionItemOptions, AccordionOptions } from "../components/accordion/accordion.js";
 export type { AmbientBackgroundOptions, AmbientComponent, AmbientHost } from "../components/ambient-background/ambient-background.js";
 export type { CalendarApi, CalendarChangeDetail, CalendarController, CalendarFocusMoveDetail, CalendarHoverDetail, CalendarMode, CalendarNavigateDetail, CalendarSettings, CalendarState, DateInput, DateRange } from "../components/calendar/calendar.js";
@@ -45,6 +46,7 @@ export type { ContextMenuActionDetail, ContextMenuController } from "../componen
 export type { DatePickerApi, DatePickerChangeDetail, DatePickerController, DatePickerOptions, PickerValue, ValueInput } from "../components/date-picker/date-picker.js";
 export type { DropdownMenuActionDetail, DropdownMenuController } from "../components/dropdown-menu/dropdown-menu.js";
 export type { MetricCardActionDetail, MetricCardController } from "../components/metric-card/metric-card.js";
+export type { MermaidApi, MermaidController } from "../components/mermaid/mermaid.js";
 export type { ModalApi, ModalChangeDetail, ModalController, ModalHost, ModalOptions } from "../components/modal/modal.js";
 export type { NavigationMenuChangeDetail, NavigationMenuController } from "../components/navigation-menu/navigation-menu.js";
 export type { PopoverApi, PopoverChangeDetail, PopoverController, PopoverOptions, PopoverVariant } from "../components/popover/popover.js";

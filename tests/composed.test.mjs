@@ -58,7 +58,60 @@ describe("composed catalog entries", { concurrency: false }, () => {
     });
   });
 
-  describe("AmbientBackground", () => {
+  describe("Mermaid", () => {
+  it("renders three diagrams as svg and re-renders on theme change", { timeout: 90000 }, async () => {
+    const loaded = await loadCatalog(browser, { only: "mermaid", viewport: DESKTOP });
+    try {
+      const { page, errors } = loaded;
+      await page.waitForFunction(
+        () => document.querySelectorAll(".mermaid-render svg").length === 3,
+        null,
+        { timeout: 20000 },
+      );
+      const info = await page.evaluate(() =>
+        [...document.querySelectorAll(".mermaid")].map((host) => {
+          const svg = host.querySelector(".mermaid-render svg");
+          const rect = svg?.getBoundingClientRect();
+          return {
+            rendered: host.hasAttribute("data-rendered"),
+            svgW: rect ? Math.round(rect.width) : 0,
+            svgH: rect ? Math.round(rect.height) : 0,
+          };
+        }),
+      );
+      assert.equal(info.length, 3);
+      for (const item of info) {
+        assert.ok(item.rendered && item.svgW > 0 && item.svgH > 0, JSON.stringify(item));
+      }
+
+      await page.click("#theme");
+      await page.waitForTimeout(1200);
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "light");
+      assert.equal(await page.locator(".mermaid-render svg").count(), 3);
+      assertNoErrors(errors, "mermaid theme re-render");
+    } finally {
+      await loaded.close();
+    }
+  });
+
+  it("has no sideways story scroll on mobile", { timeout: 90000 }, async () => {
+    const loaded = await loadCatalog(browser, { only: "mermaid", viewport: { width: 390, height: 844 } });
+    try {
+      const { page, errors } = loaded;
+      await page.waitForFunction(
+        () => document.querySelectorAll(".mermaid-render svg").length === 3,
+        null,
+        { timeout: 20000 },
+      );
+      assert.ok((await storyBodyOverflow(page)).every((value) => value <= 1));
+      assertNoErrors(errors, "mermaid mobile");
+    } finally {
+      await loaded.close();
+    }
+  });
+});
+
+describe("AmbientBackground", () => {
     it("creates a sized canvas in the hero and rebuilds it on theme toggle", async () => {
       const loaded = await loadCatalog(browser, { only: "ambientbackground", viewport: DESKTOP });
       try {

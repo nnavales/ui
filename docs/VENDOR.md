@@ -10,6 +10,7 @@ A curated set of PrismJS 1.29.0 components is kept; load order is in `vendor/pri
 | File |
 |---|
 | `vendor/echarts/echarts.min.js` |
+| `vendor/mermaid/mermaid.min.js` |
 | `vendor/prism/load-order.json` |
 | `vendor/prism/prism-bash.min.js` |
 | `vendor/prism/prism-c.min.js` |
@@ -49,6 +50,6 @@ A curated set of PrismJS 1.29.0 components is kept; load order is in `vendor/pri
 | `vendor/prism/prism-xml-doc.min.js` |
 | `vendor/prism/prism-yaml.min.js` |
 
-Total: 39 files.
+Total: 40 files.
 
 Licenses and notices live in `docs/licenses/` and `docs/THIRD_PARTY_NOTICES.md`.
