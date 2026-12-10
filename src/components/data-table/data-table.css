@@ -161,6 +161,16 @@
     padding-inline-start: var(--spacing-3);
 }
 
+.data-table-head-cell,
+.data-table-cell {
+    border-inline-end: 1px solid var(--border);
+}
+
+.data-table-head-cell:last-child,
+.data-table-cell:last-child {
+    border-inline-end: 0;
+}
+
 .data-table-cell:last-child {
     padding-inline-end: var(--spacing-3);
 }

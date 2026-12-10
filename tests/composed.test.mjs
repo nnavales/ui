@@ -269,6 +269,13 @@ describe("composed catalog entries", { concurrency: false }, () => {
             };
           })(),
           badgeBgs: [...new Set([...el.querySelectorAll(".badge")].map((b) => getComputedStyle(b).backgroundColor))],
+          cellBorders: (() => {
+            const cells = el.querySelectorAll(".data-table-row")[0].children;
+            return {
+              middle: getComputedStyle(cells[3]).borderRightWidth,
+              last: getComputedStyle(cells[cells.length - 1]).borderRightWidth,
+            };
+          })(),
           hostRadius: getComputedStyle(el.closest(".data-table")).borderTopLeftRadius,
           badgeRadius: getComputedStyle(el.querySelector(".badge")).borderTopLeftRadius,
           selectedBg: getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor,
@@ -290,6 +297,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
         );
         assert.deepEqual(metrics.badgeBgs.length, 1, `badges share one neutral treatment: ${JSON.stringify(metrics.badgeBgs)}`);
         assert.equal(metrics.hostRadius, "0px", "table host is square like .table");
+        assert.equal(metrics.cellBorders.middle, "1px", "cells have vertical borders");
+        assert.equal(metrics.cellBorders.last, "0px", "last column has no trailing border");
         assert.equal(metrics.badgeRadius, "4px", "badges use the tighter table radius");
         assert.notEqual(metrics.selectedBg, metrics.highlightedBg, "selected and highlighted stay distinct neutrals");
 
