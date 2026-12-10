@@ -131,6 +131,20 @@ const actionsCell = (description) => {
   return td;
 };
 
+// A clickable cell value: any [data-action] inside a row emits
+// datatableaction with the row id; the consumer decides what it does.
+const estadoCell = (status) => {
+  const td = document.createElement("td");
+  td.className = "data-table-cell";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn btn-link";
+  button.dataset.action = "toggle-status";
+  button.textContent = status;
+  td.append(button);
+  return td;
+};
+
 const plainHeader = (text, numeric = false) => {
   const th = document.createElement("th");
   th.className = numeric ? "data-table-head-cell data-table-head-cell--numeric" : "data-table-head-cell";
@@ -195,11 +209,13 @@ function createBar({ count, total, hidden = false }) {
   const remove = document.createElement("button");
   remove.type = "button";
   remove.className = "btn btn-sm btn-destructive";
+  remove.dataset.action = "delete-selected";
   remove.textContent = "Delete selected";
 
   const clear = document.createElement("button");
   clear.type = "button";
   clear.className = "btn btn-sm btn-ghost";
+  clear.dataset.action = "clear-selection";
   clear.textContent = "Clear";
 
   bar.append(countSpan, totalSpan, spacer, remove, clear);
@@ -238,22 +254,7 @@ function createRow(row, index = 0) {
   tr.dataset.id = row.id || `tx-${index + 1}`;
   if (row.selected) tr.setAttribute("data-selected", "true");
   if (row.highlighted) tr.setAttribute("data-highlighted", "true");
-
-  tr.append(
-    checkCell({ label: `Select row ${row.description}, ${row.date}`, checked: Boolean(row.selected) }),
-    primaryCell(row.date),
-    badgeCell(row.type),
-    descriptionCell(row.description),
-    textCell(row.accounts, "data-table-cell data-table-cell--numeric"),
-    textCell(row.amount, "data-table-cell data-table-cell--numeric"),
-    textCell(row.currency),
-    rateCell(row.rate),
-    truncatedCell(row.frequency),
-    truncatedCell(row.category),
-    truncatedCell(row.payment),
-    truncatedCell(row.status),
-    actionsCell(row.description),
-  );
+  tr.replaceChildren(...readCells(row, Boolean(row.selected)));
   return tr;
 }
 
@@ -300,12 +301,7 @@ const editingActionsCell = (node) => {
   return td;
 };
 
-function createEditingRow() {
-  const tr = document.createElement("tr");
-  tr.className = "data-table-row";
-  tr.dataset.id = "tx-editing";
-  tr.setAttribute("data-editing", "true");
-
+const inlineActions = () => {
   const save = document.createElement("button");
   save.type = "button";
   save.className = "btn btn-sm";
@@ -318,9 +314,17 @@ function createEditingRow() {
   cancel.textContent = "Cancel";
   cancel.dataset.action = "cancel-edit";
 
-  const inlineActions = document.createElement("span");
-  inlineActions.className = "data-table-inline-actions";
-  inlineActions.append(save, cancel);
+  const span = document.createElement("span");
+  span.className = "data-table-inline-actions";
+  span.append(save, cancel);
+  return span;
+};
+
+function createEditingRow() {
+  const tr = document.createElement("tr");
+  tr.className = "data-table-row";
+  tr.dataset.id = "tx-editing";
+  tr.setAttribute("data-editing", "true");
 
   tr.append(
     checkCell({ label: "Select row Bookstore, 15 Feb 2026" }),
@@ -334,9 +338,46 @@ function createEditingRow() {
     editingCell(editingSelect("Frequency", ["Única", "Mensual", "Semanal"], "Única", "frequency")),
     editingCell(editingSelect("Category", ["Alimentación", "Vivienda", "Salud", "Transporte", "Entretenimiento", "Educación", "Ingresos", "Ahorro"], "Educación", "category")),
     truncatedCell("Tarjeta"),
-    editingActionsCell(inlineActions),
+    editingActionsCell(inlineActions()),
   );
   return tr;
+}
+
+// Read-mode and edit-mode cells for a data row. Editing swaps the cells
+// (consumer side) before the controller snapshots the input values.
+function readCells(data, checked) {
+  return [
+    checkCell({ label: `Select row ${data.description}, ${data.date}`, checked }),
+    primaryCell(data.date),
+    badgeCell(data.type),
+    descriptionCell(data.description),
+    textCell(data.accounts, "data-table-cell data-table-cell--numeric"),
+    textCell(data.amount, "data-table-cell data-table-cell--numeric"),
+    textCell(data.currency),
+    rateCell(data.rate),
+    truncatedCell(data.frequency),
+    truncatedCell(data.category),
+    truncatedCell(data.payment),
+    estadoCell(data.status),
+    actionsCell(data.description),
+  ];
+}
+
+function editCells(data, checked) {
+  return [
+    checkCell({ label: `Select row ${data.description}, ${data.date}`, checked }),
+    editingCell(editingInput("Date", data.date, false, "date")),
+    editingCell(editingSelect("Type", ["ING", "EGR", "TRF"], data.type, "type")),
+    editingCell(editingInput("Description", data.description, false, "description")),
+    editingCell(editingInput("Installments", data.accounts, true, "accounts")),
+    editingCell(editingInput("Amount", data.amount, true, "amount")),
+    editingCell(editingSelect("Currency", ["ARS", "USD"], data.currency, "currency")),
+    rateCell(data.rate),
+    editingCell(editingSelect("Frequency", ["Única", "Mensual", "Semanal"], data.frequency, "frequency")),
+    editingCell(editingSelect("Category", ["Alimentación", "Vivienda", "Salud", "Transporte", "Entretenimiento", "Educación", "Ingresos", "Ahorro"], data.category, "category")),
+    truncatedCell(data.payment),
+    editingActionsCell(inlineActions()),
+  ];
 }
 
 function createToTopButton() {
@@ -460,6 +501,159 @@ function createEmptyDemo() {
   return host;
 }
 
+function createSimpleDemo() {
+  const { host, scroll } = createHost({ label: "Invoices" });
+  const table = document.createElement("table");
+  table.className = "table data-table-table";
+
+  const thead = document.createElement("thead");
+  thead.className = "data-table-head";
+  const headRow = document.createElement("tr");
+  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", true));
+  thead.append(headRow);
+
+  const tbody = document.createElement("tbody");
+  tbody.className = "data-table-body";
+  [
+    { date: "01 Feb 2026", description: "Invoice 1040", amount: "120.500" },
+    { date: "03 Feb 2026", description: "Invoice 1041", amount: "98.200" },
+    { date: "06 Feb 2026", description: "Invoice 1042", amount: "210.000" },
+    { date: "10 Feb 2026", description: "Invoice 1043", amount: "45,00" },
+  ].forEach((row, index) => {
+    const tr = document.createElement("tr");
+    tr.className = "data-table-row";
+    tr.dataset.id = `simple-${index + 1}`;
+    tr.append(primaryCell(row.date), descriptionCell(row.description), textCell(row.amount, "data-table-cell data-table-cell--numeric"));
+    tbody.append(tr);
+  });
+
+  table.append(thead, tbody);
+  scroll.append(table);
+  return host;
+}
+
+function createScrollableDemo() {
+  const { host, scroll } = createHost({ label: "Transactions, all months" });
+  // Bounded height keeps the scroll inside the table; without --height
+  // the table grows with its rows and the page scrolls instead.
+  host.style.setProperty("--height", "calc(var(--u) * 90)");
+
+  const descriptions = ["Grocery store", "Salary", "Rent", "Pharmacy", "Interest", "Bookstore"];
+  const amounts = ["32.450", "854.200", "385.000", "18.750", "45,00", "24.300"];
+  const rows = Array.from({ length: 36 }, (_, index) => ({
+    date: `${String((index % 28) + 1).padStart(2, "0")} Feb 2026`,
+    description: descriptions[index % descriptions.length],
+    amount: amounts[index % amounts.length],
+    currency: index % 3 === 2 ? "USD" : "ARS",
+  }));
+  scroll.append(createMiniTable({ rows }));
+  return host;
+}
+
+// Makes the Default demo functional the way a consumer page would:
+// edit swaps the row cells, delete removes the row, the selection bar
+// acts on the selection, a clickable value toggles status, and sort
+// reorders with the comparators defined here per column.
+function wireMainDemo(host) {
+  const tbody = host.querySelector(".data-table-body");
+  const byId = new Map(transactions.map((row, index) => [`tx-${index + 1}`, row]));
+  const originalOrder = [...tbody.querySelectorAll(".data-table-row[data-id]")].map((r) => r.dataset.id);
+  let editingId = null;
+
+  const rowEl = (id) => tbody.querySelector(`.data-table-row[data-id="${id}"]`);
+  const checkedOf = (tr) => Boolean(tr?.querySelector("input[type='checkbox']")?.checked);
+
+  const revertEditing = () => {
+    const data = byId.get(editingId);
+    const tr = editingId ? rowEl(editingId) : null;
+    if (data && tr) tr.replaceChildren(...readCells(data, checkedOf(tr)));
+    editingId = null;
+  };
+
+  // Capture phase: swap read cells for inputs, stop the controller's own
+  // edit handling (the clicked button leaves the row), then start the
+  // edit explicitly so the snapshot reads the new inputs.
+  host.addEventListener(
+    "click",
+    (event) => {
+      const editBtn = event.target.closest?.('[data-action="edit"]');
+      const tr = editBtn?.closest(".data-table-row");
+      const data = tr && byId.get(tr.dataset.id);
+      if (!tr || !data) return;
+      event.stopPropagation();
+      editingId = tr.dataset.id;
+      tr.replaceChildren(...editCells(data, checkedOf(tr)));
+      DataTable.of(host)?.startEdit(tr.dataset.id);
+    },
+    true,
+  );
+
+  host.addEventListener("click", (event) => {
+    if (event.target.closest?.('[data-action="cancel-edit"]')) revertEditing();
+  });
+
+  host.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && editingId) revertEditing();
+  });
+
+  host.addEventListener("datatablesaved", (event) => {
+    const { id, values } = event.detail;
+    const data = byId.get(id);
+    if (!data) return;
+    for (const field of ["date", "type", "description", "accounts", "amount", "currency", "frequency", "category"]) {
+      if (values[field] != null) data[field] = values[field];
+    }
+    const tr = rowEl(id);
+    if (tr) tr.replaceChildren(...readCells(data, checkedOf(tr)));
+    editingId = null;
+  });
+
+  host.addEventListener("datatableaction", (event) => {
+    const { action, id } = event.detail;
+    const ctrl = DataTable.of(host);
+    if (action === "delete") {
+      rowEl(id)?.remove();
+      if (editingId === id) editingId = null;
+      ctrl?.setSelectedIds(ctrl.getSelectedIds());
+    } else if (action === "delete-selected") {
+      tbody.querySelectorAll('[data-selected="true"]').forEach((r) => r.remove());
+      ctrl?.clearSelection();
+    } else if (action === "clear-selection") {
+      ctrl?.clearSelection();
+    } else if (action === "toggle-status") {
+      const data = byId.get(id);
+      if (!data) return;
+      data.status = data.status === "Confirmado" ? "Pendiente" : "Confirmado";
+      const btn = rowEl(id)?.querySelector('[data-action="toggle-status"]');
+      if (btn) btn.textContent = data.status;
+    }
+  });
+
+  // The consumer owns the sort method per column and reorders the rows.
+  const parseAmount = (value) => Number(value.replace(/\./g, "").replace(",", "."));
+  const comparators = {
+    date: (a, b) => Date.parse(a.date) - Date.parse(b.date),
+    amount: (a, b) => parseAmount(a.amount) - parseAmount(b.amount),
+  };
+  host.addEventListener("datatablesortchange", (event) => {
+    const { key, direction } = event.detail;
+    const ids = originalOrder.filter((rowId) => byId.has(rowId));
+    const ordered =
+      direction && comparators[key]
+        ? ids
+            .map((rowId) => ({ rowId, data: byId.get(rowId) }))
+            .sort((x, y) => comparators[key](x.data, y.data) * (direction === "descending" ? -1 : 1))
+            .map((entry) => entry.rowId)
+        : ids;
+    for (const rowId of ordered) {
+      const tr = rowEl(rowId);
+      if (tr) tbody.append(tr);
+    }
+    const editingRow = tbody.querySelector('[data-id="tx-editing"]');
+    if (editingRow) tbody.append(editingRow);
+  });
+}
+
 export default {
   title: "Data/DataTable",
 };
@@ -482,10 +676,13 @@ export const Overview = {
     examples.style.gap = "calc(var(--u) * 6)";
     examples.style.minWidth = "0";
 
+    const mainDemo = createMainTable();
     examples.append(
-      cell("Default", createMainTable()),
+      cell("Default", mainDemo),
       cell("Selection bar", createSelectionDemo()),
       cell("Empty", createEmptyDemo()),
+      cell("Simple", createSimpleDemo()),
+      cell("Scrollable", createScrollableDemo()),
     );
 
     const api = document.createElement("div");
@@ -506,19 +703,21 @@ export const Overview = {
               ${apiRow("Base", "data-table / data-selectable", "Host; variante seleccionable con <code>data-selectable</code>.")}
               ${apiRow("Estructura", "data-table-scroll / data-table-head / data-table-body / data-table-row / data-table-cell", "Región con scroll enfocable, thead/tbody y celdas; una línea por fila, border solo bajo el header.")}
               ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
+              ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (demo Scrollable).")}
               ${apiRow("Alineación", "data-table-cell--numeric / data-table-head-cell--numeric", "Columnas numéricas a la derecha en header y celdas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "Fila seleccionada y barra de selección; oculta con <code>hidden</code> hasta seleccionar.")}
-              ${apiRow("Orden", 'data-table-sort / aria-sort="ascending|descending|none"', "Botón dentro del <code>th</code>; icono en <code>data-table-sort-icon</code>.")}
+              ${apiRow("Orden", 'th[data-sort-key] / data-table-sort / aria-sort', "El consumidor pasa el método de orden por columna, un comparador por <code>data-sort-key</code>, y reordena las filas al recibir <code>datatablesortchange</code>.")}
               ${apiRow("Edición", 'data-editing="true" / input / select.native-select / data-table-inline-actions', "Fila editable con componentes Input y NativeSelect; acciones Save/Cancel.")}
               ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / badge', "Fila destacada y estado vacío con colspan. Pills con el componente Badge; sin acentos.")}
               ${apiRow("JS", "DataTable.init/of/destroy", "Inicializa selección, orden, edición inline, scroll infinito y resaltado.")}
-              ${apiRow("Eventos", "datatablesortchange / datatableselectionchange / datatableaction / datatableloadmore / datatablesaved", "Detalle tipado por evento; las mutaciones y confirmaciones las maneja el consumidor.")}
+              ${apiRow("Eventos", "datatablesortchange / datatableselectionchange / datatableaction / datatableloadmore / datatablesaved", "Cualquier elemento con <code>data-action</code> dentro de una fila, incluidos los valores clickeables, emite <code>datatableaction</code>. Las mutaciones las maneja el consumidor.")}
             </tbody>
           </table>
         </div>
       </div>`;
 
     root.append(examples, api);
+    wireMainDemo(mainDemo);
     DataTable.init(root);
     return root;
   },

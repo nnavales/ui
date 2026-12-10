@@ -230,7 +230,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
       try {
         const { page, errors } = loaded;
         const hosts = page.locator(".data-table");
-        assert.ok((await hosts.count()) >= 3, "expected main, selection and empty demos");
+        assert.equal(await hosts.count(), 5, "expected main, selection, empty, simple and scrollable demos");
         assert.equal(await page.locator(".data-table-error").count(), 0, "no error strip anywhere");
 
         const main = hosts.first();
@@ -272,7 +272,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
           selectedBg: getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor,
           highlightedBg: getComputedStyle(el.querySelector('[data-highlighted="true"]')).backgroundColor,
         }));
-        assert.equal(metrics.maxHeight, "480px");
+        assert.equal(metrics.maxHeight, "none", "no bounded height by default: the page scrolls");
         assert.equal(metrics.overflowY, "auto");
         assert.equal(metrics.headPosition, "sticky");
         assert.equal(metrics.headBorderBottom, "1px");
@@ -312,6 +312,16 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.ok(alignment.opcionesDelta <= 2, `opciones actions align with header: ${JSON.stringify(alignment)}`);
 
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
+
+        const scrollable = hosts.nth(4);
+        assert.equal(await scrollable.locator(".data-table-row").count(), 36);
+        const scrollMetrics = await scrollable.locator(".data-table-scroll").evaluate((el) => ({
+          maxHeight: getComputedStyle(el).maxHeight,
+          scrollHeight: el.scrollHeight,
+          clientHeight: el.clientHeight,
+        }));
+        assert.equal(scrollMetrics.maxHeight, "360px");
+        assert.ok(scrollMetrics.scrollHeight > scrollMetrics.clientHeight, JSON.stringify(scrollMetrics));
         assertNoErrors(errors, "datatable structure");
       } finally {
         await loaded.close();
@@ -362,9 +372,11 @@ describe("composed catalog entries", { concurrency: false }, () => {
         const boxes = main.locator('.data-table-row input[type="checkbox"]');
         await boxes.first().click();
         await boxes.nth(3).click({ modifiers: ["Shift"] });
+        // After the descending date sort the DOM order is reversed, so the
+        // Shift range from the first row lands on tx-8..tx-5 (+ tx-2 preset).
         assert.deepEqual(
           await main.locator('[data-selected="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
-          ["tx-1", "tx-2", "tx-3", "tx-4"],
+          ["tx-8", "tx-7", "tx-6", "tx-5", "tx-2"],
         );
         assert.equal(
           await main.locator(".data-table-head input[type='checkbox']").evaluate((el) => el.indeterminate),
@@ -382,7 +394,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
 
         // Edit action puts a read row into edit mode; Escape cancels it.
         await main.locator("[data-action='edit']").first().click();
-        assert.equal(await main.locator('[data-editing="true"]').getAttribute("data-id"), "tx-1");
+        assert.equal(await main.locator('[data-editing="true"]').getAttribute("data-id"), "tx-8");
         await page.keyboard.press("Escape");
         assert.equal(await main.locator('[data-editing="true"]').count(), 0);
 
@@ -390,8 +402,52 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.ok(log.includes("saved:tx-editing:99.999"), JSON.stringify(log));
         assert.ok(log.includes("sort:date:ascending"), JSON.stringify(log));
         assert.ok(log.includes("sort:null:null"), JSON.stringify(log));
-        assert.ok(log.includes("sel:tx-1,tx-2,tx-3,tx-4"), JSON.stringify(log));
+        assert.ok(log.includes("sel:tx-8,tx-7,tx-6,tx-5,tx-2"), JSON.stringify(log));
         assertNoErrors(errors, "datatable interactions");
+      } finally {
+        await loaded.close();
+      }
+    });
+
+    it("story demo edits, deletes, toggles status and sorts for real", async () => {
+      const loaded = await loadCatalog(browser, { only: "datatable", viewport: DESKTOP });
+      try {
+        const { page, errors } = loaded;
+        const main = page.locator(".data-table").first();
+        const rowById = (id) => main.locator(`.data-table-row[data-id="${id}"]`);
+
+        // Edit: read cells swap to inputs, Enter saves and read mode returns.
+        await rowById("tx-2").locator("[data-action='edit']").click();
+        assert.equal(await rowById("tx-2").getAttribute("data-editing"), "true");
+        const description = rowById("tx-2").locator("[data-edit-field='description']");
+        assert.equal(await description.count(), 1);
+        await description.fill("Groceries");
+        await page.keyboard.press("Enter");
+        await page.waitForFunction(
+          (id) => !document.querySelector(`.data-table-row[data-id="${id}"]`)?.hasAttribute("data-editing"),
+          "tx-2",
+          { timeout: 5000 },
+        );
+        assert.match(await rowById("tx-2").innerText(), /Groceries/);
+
+        // Delete: the row leaves the DOM.
+        await rowById("tx-3").locator("[data-action='delete']").click();
+        assert.equal(await rowById("tx-3").count(), 0);
+
+        // Clickable value: the status button toggles Confirmado/Pendiente.
+        const status = rowById("tx-4").locator("[data-action='toggle-status']");
+        assert.equal((await status.innerText()).trim(), "Confirmado");
+        await status.click();
+        assert.equal((await rowById("tx-4").locator("[data-action='toggle-status']").innerText()).trim(), "Pendiente");
+
+        // Sort: the consumer comparator reorders rows by amount.
+        const firstDataId = () =>
+          main.locator(".data-table-row[data-id^='tx-']").first().getAttribute("data-id");
+        await main.locator('th[data-sort-key="amount"] .data-table-sort').click();
+        assert.equal(await firstDataId(), "tx-1", "descending by amount starts at the largest");
+        await main.locator('th[data-sort-key="amount"] .data-table-sort').click();
+        assert.equal(await firstDataId(), "tx-8", "ascending by amount starts at the smallest");
+        assertNoErrors(errors, "datatable story actions");
       } finally {
         await loaded.close();
       }
