@@ -1,7 +1,11 @@
-/* Pele theming: Pele reads --pele-* from any ancestor of svg.pele. Chart
-   style, no --pele-* tokens in themes.css: the values below reference the
-   tokens already defined there, so both themes and scoped [data-theme]
-   containers resolve without re-rendering. */
+/* Pele theming: Pele reads --pele-* from any ancestor of svg.pele. No
+   --pele-* tokens in themes.css: the values below reference the tokens
+   already defined there, so both themes and scoped [data-theme]
+   containers resolve without re-rendering. Surfaces stay on the bg/fg
+   scale with no solid fills. Node borders follow the --edge hairline
+   idea: the same fg tint family Chart uses, just stronger so SVG strokes
+   survive. Series and accent use only the accent palette, never the
+   semantic success/warning/destructive tokens. */
 .mermaid {
     --pele-bg: var(--bg);
     --pele-fg: var(--foreground);
@@ -11,19 +15,19 @@
     --pele-line: var(--foreground);
     --pele-surface: color-mix(in srgb, var(--foreground) 6%, var(--bg));
     --pele-surface-alt: color-mix(in srgb, var(--foreground) 12%, var(--bg));
-    --pele-border: color-mix(in srgb, var(--foreground) 35%, var(--bg));
+    --pele-border: color-mix(in srgb, var(--foreground) 55%, var(--bg));
     --pele-accent: var(--accent-blue);
-    --pele-critical: var(--destructive);
+    --pele-critical: var(--accent-red);
     --pele-error: var(--destructive);
     --pele-font: var(--font-sans);
     --pele-font-mono: var(--font-mono);
     --pele-radius: var(--radius);
     --pele-series-1: var(--accent-blue);
     --pele-series-2: var(--accent-orange);
-    --pele-series-3: var(--success);
-    --pele-series-4: var(--destructive);
+    --pele-series-3: var(--accent-green);
+    --pele-series-4: var(--accent-red);
     --pele-series-5: var(--accent-cyan);
-    --pele-series-6: var(--warning);
+    --pele-series-6: var(--accent-yellow);
     --pele-series-7: var(--accent-lilac);
     --pele-series-8: var(--accent-rose);
     --pele-zoom-top: var(--spacing-2);

@@ -1,5 +1,7 @@
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { launchBrowser, loadCatalog, storyBodyOverflow } from "./helpers/catalog.mjs";
 
 const DESKTOP = { width: 1280, height: 800 };
@@ -158,6 +160,15 @@ describe("composed catalog entries", { concurrency: false }, () => {
       assert.ok(tinted.fills.some((fill) => fill !== tinted.bg && fill !== "none"), "nodes should paint with a fill distinct from the diagram bg");
       assert.ok(tinted.bg, "diagram bg should resolve to the theme bg token");
       assert.ok(tinted.surface !== tinted.bg, "tinted surface must stay off solid theme colors");
+      const series = await page.evaluate(() => {
+        const svg = document.querySelector(".mermaid-render svg");
+        const style = getComputedStyle(svg);
+        return [1, 2, 3, 4, 5, 6, 7, 8].map((n) => style.getPropertyValue(`--pele-series-${n}`).trim());
+      });
+      const css = readFileSync(resolve("src/components/mermaid/mermaid.css"), "utf8");
+      for (const value of series) assert.ok(value, "every --pele-series-* should resolve");
+      assert.ok(!/--pele-(series-\d|critical|accent):\s*var\(--(success|warning|destructive)\)/.test(css), "series and accent must not use semantic tokens");
+      assert.ok(css.includes("--pele-border: color-mix(in srgb, var(--foreground)"), "border should follow the edge fg tint");
       assert.equal(await page.locator(".pele-zoom").count(), 0, "zoom widget must not render inside diagrams");
       const timeline = await page.evaluate(() => {
         const host = [...document.querySelectorAll(".mermaid")].find((h) => h.getAttribute("aria-label") === "Timeline");
