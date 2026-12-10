@@ -254,10 +254,42 @@ describe("composed catalog entries", { concurrency: false }, () => {
           maxHeight: getComputedStyle(el).maxHeight,
           overflowY: getComputedStyle(el).overflowY,
           headPosition: getComputedStyle(el.querySelector(".data-table-head")).position,
+          headBorderBottom: getComputedStyle(el.querySelector(".data-table-head-cell")).borderBottomWidth,
+          tableLayout: getComputedStyle(el.querySelector(".data-table-table")).tableLayout,
+          firstRowHeight: el.querySelector(".data-table-row").getBoundingClientRect().height,
+          widths: (() => {
+            const table = el.querySelector(".data-table-table");
+            const tableW = table.getBoundingClientRect().width;
+            const cells = [...el.querySelectorAll(".data-table-row")[0].children];
+            return {
+              tableW,
+              cellsSum: cells.reduce((sum, cell) => sum + cell.getBoundingClientRect().width, 0),
+              montoPct: cells[5].getBoundingClientRect().width / tableW,
+            };
+          })(),
+          badgeBg: {
+            positive: getComputedStyle(el.querySelector(".data-table-badge-positive")).backgroundColor,
+            negative: getComputedStyle(el.querySelector(".data-table-badge-negative")).backgroundColor,
+          },
+          selectedBg: getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor,
+          highlightedBg: getComputedStyle(el.querySelector('[data-highlighted="true"]')).backgroundColor,
         }));
         assert.equal(metrics.maxHeight, "480px");
         assert.equal(metrics.overflowY, "auto");
         assert.equal(metrics.headPosition, "sticky");
+        assert.equal(metrics.headBorderBottom, "0px");
+        assert.equal(metrics.tableLayout, "fixed");
+        assert.ok(metrics.firstRowHeight <= 36, `rows are one line tall, got ${metrics.firstRowHeight}px`);
+        assert.ok(
+          Math.abs(metrics.widths.cellsSum - metrics.widths.tableW) <= 2,
+          `columns span the full table width: ${JSON.stringify(metrics.widths)}`,
+        );
+        assert.ok(
+          Math.abs(metrics.widths.montoPct - 0.1) <= 0.02,
+          `assigned 10% column holds its share: ${JSON.stringify(metrics.widths)}`,
+        );
+        assert.equal(metrics.badgeBg.positive, metrics.badgeBg.negative, "badges share one neutral treatment");
+        assert.notEqual(metrics.selectedBg, metrics.highlightedBg, "selected and highlighted stay distinct neutrals");
 
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
         assert.equal(await page.locator(".data-table-error[role='alert']").count(), 1);

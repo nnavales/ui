@@ -74,20 +74,23 @@ const primaryCell = (text) => {
   return td;
 };
 
-const descriptionCell = (primary, hint) => {
+const truncatedCell = (text, className = "data-table-cell") => {
+  const td = document.createElement("td");
+  td.className = className;
+  const span = document.createElement("span");
+  span.className = "data-table-truncate";
+  span.textContent = text;
+  td.append(span);
+  return td;
+};
+
+const descriptionCell = (primary) => {
   const td = document.createElement("td");
   td.className = "data-table-cell";
   const primarySpan = document.createElement("span");
-  primarySpan.className = "data-table-primary";
+  primarySpan.className = "data-table-primary data-table-truncate";
   primarySpan.textContent = primary;
-  if (hint) {
-    const hintSpan = document.createElement("span");
-    hintSpan.className = "data-table-hint";
-    hintSpan.textContent = hint;
-    td.append(primarySpan, document.createTextNode(" "), hintSpan);
-  } else {
-    td.append(primarySpan);
-  }
+  td.append(primarySpan);
   return td;
 };
 
@@ -106,10 +109,7 @@ const badgeCell = (type) => {
 const rateCell = (rate) => {
   const td = document.createElement("td");
   td.className = "data-table-cell data-table-cell--numeric";
-  const span = document.createElement("span");
-  span.className = "data-table-hint";
-  span.textContent = rate;
-  td.append(span);
+  td.textContent = rate;
   return td;
 };
 
@@ -133,17 +133,17 @@ const actionsCell = (description) => {
   return td;
 };
 
-const plainHeader = (text) => {
+const plainHeader = (text, numeric = false) => {
   const th = document.createElement("th");
-  th.className = "data-table-head-cell";
+  th.className = numeric ? "data-table-head-cell data-table-head-cell--numeric" : "data-table-head-cell";
   th.scope = "col";
   th.textContent = text;
   return th;
 };
 
-const sortableHeader = (text, sort, key) => {
+const sortableHeader = (text, sort, key, numeric = false) => {
   const th = document.createElement("th");
-  th.className = "data-table-head-cell";
+  th.className = numeric ? "data-table-head-cell data-table-head-cell--numeric" : "data-table-head-cell";
   th.scope = "col";
   if (key) th.dataset.sortKey = key;
   th.setAttribute("aria-sort", sort);
@@ -161,6 +161,18 @@ const selectAllHeader = (id) => {
   th.scope = "col";
   th.append(checkbox({ label: "Select all rows", id }));
   return th;
+};
+
+// Column widths: a col with a percentage keeps it; a col without one
+// shares whatever space is left with the other unassigned cols equally.
+const colgroup = (widths) => {
+  const group = document.createElement("colgroup");
+  for (const width of widths) {
+    const col = document.createElement("col");
+    if (width) col.style.width = `${width}%`;
+    group.append(col);
+  }
+  return group;
 };
 
 function createBar({ count, total, hidden = false }) {
@@ -209,14 +221,14 @@ function createHost({ label, selectable = false }) {
 }
 
 const transactions = [
-  { date: "01 Feb 2026", type: "ING", description: "Salary", hint: "February payroll", accounts: "1", amount: "854.200", currency: "ARS", rate: "—", frequency: "Mensual", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
-  { date: "02 Feb 2026", type: "EGR", description: "Grocery store", hint: "Weekly shopping", accounts: "2", amount: "32.450", currency: "ARS", rate: "—", frequency: "Única", category: "Alimentación", payment: "Tarjeta", status: "Confirmado", selected: true },
-  { date: "03 Feb 2026", type: "ING", description: "Freelance project", hint: "Invoice 1042", accounts: "1", amount: "210.000", currency: "ARS", rate: "—", frequency: "Única", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
-  { date: "05 Feb 2026", type: "EGR", description: "Rent", hint: "February rent", accounts: "1", amount: "385.000", currency: "ARS", rate: "—", frequency: "Mensual", category: "Vivienda", payment: "Transferencia", status: "Confirmado", highlighted: true },
-  { date: "07 Feb 2026", type: "TRF", description: "Savings transfer", hint: "To savings account", accounts: "2", amount: "120,50", currency: "USD", rate: "1.045,00", frequency: "Única", category: "Ahorro", payment: "Transferencia", status: "Pendiente" },
-  { date: "09 Feb 2026", type: "EGR", description: "Pharmacy", hint: "Prescription medication", accounts: "1", amount: "18.750", currency: "ARS", rate: "—", frequency: "Única", category: "Salud", payment: "Tarjeta", status: "Confirmado" },
-  { date: "11 Feb 2026", type: "EGR", description: "Streaming subscription", hint: "Monthly plan", accounts: "1", amount: "12.999", currency: "ARS", rate: "—", frequency: "Mensual", category: "Entretenimiento", payment: "Tarjeta", status: "Confirmado" },
-  { date: "13 Feb 2026", type: "ING", description: "Interest", hint: "Savings account", accounts: "1", amount: "45,00", currency: "USD", rate: "1.045,00", frequency: "Mensual", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
+  { date: "01 Feb 2026", type: "ING", description: "Salary", accounts: "1", amount: "854.200", currency: "ARS", rate: "—", frequency: "Mensual", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
+  { date: "02 Feb 2026", type: "EGR", description: "Grocery store", accounts: "2", amount: "32.450", currency: "ARS", rate: "—", frequency: "Única", category: "Alimentación", payment: "Tarjeta", status: "Confirmado", selected: true },
+  { date: "03 Feb 2026", type: "ING", description: "Freelance project", accounts: "1", amount: "210.000", currency: "ARS", rate: "—", frequency: "Única", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
+  { date: "05 Feb 2026", type: "EGR", description: "Rent", accounts: "1", amount: "385.000", currency: "ARS", rate: "—", frequency: "Mensual", category: "Vivienda", payment: "Transferencia", status: "Confirmado", highlighted: true },
+  { date: "07 Feb 2026", type: "TRF", description: "Savings transfer", accounts: "2", amount: "120,50", currency: "USD", rate: "1.045,00", frequency: "Única", category: "Ahorro", payment: "Transferencia", status: "Pendiente" },
+  { date: "09 Feb 2026", type: "EGR", description: "Pharmacy", accounts: "1", amount: "18.750", currency: "ARS", rate: "—", frequency: "Única", category: "Salud", payment: "Tarjeta", status: "Confirmado" },
+  { date: "11 Feb 2026", type: "EGR", description: "Streaming subscription", accounts: "1", amount: "12.999", currency: "ARS", rate: "—", frequency: "Mensual", category: "Entretenimiento", payment: "Tarjeta", status: "Confirmado" },
+  { date: "13 Feb 2026", type: "ING", description: "Interest", accounts: "1", amount: "45,00", currency: "USD", rate: "1.045,00", frequency: "Mensual", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
 ];
 
 function createRow(row, index = 0) {
@@ -230,15 +242,15 @@ function createRow(row, index = 0) {
     checkCell({ label: `Select row ${row.description}, ${row.date}`, checked: Boolean(row.selected) }),
     primaryCell(row.date),
     badgeCell(row.type),
-    descriptionCell(row.description, row.hint),
-    textCell(row.accounts),
+    descriptionCell(row.description),
+    textCell(row.accounts, "data-table-cell data-table-cell--numeric"),
     textCell(row.amount, "data-table-cell data-table-cell--numeric"),
     textCell(row.currency),
     rateCell(row.rate),
-    textCell(row.frequency),
-    textCell(row.category),
-    textCell(row.payment),
-    textCell(row.status),
+    truncatedCell(row.frequency),
+    truncatedCell(row.category),
+    truncatedCell(row.payment),
+    truncatedCell(row.status),
     actionsCell(row.description),
   );
   return tr;
@@ -278,6 +290,15 @@ const editingCell = (node) => {
   return td;
 };
 
+// Save/Cancel take the Estado and Opciones columns in the editing row.
+const editingActionsCell = (node) => {
+  const td = document.createElement("td");
+  td.className = "data-table-cell data-table-cell--numeric";
+  td.colSpan = 2;
+  td.append(node);
+  return td;
+};
+
 function createEditingRow() {
   const tr = document.createElement("tr");
   tr.className = "data-table-row";
@@ -305,15 +326,14 @@ function createEditingRow() {
     editingCell(editingInput("Date", "15 Feb 2026", false, "date")),
     editingCell(editingSelect("Type", ["ING", "EGR", "TRF"], "EGR", "type")),
     editingCell(editingInput("Description", "Bookstore", false, "description")),
-    textCell("1"),
+    textCell("1", "data-table-cell data-table-cell--numeric"),
     editingCell(editingInput("Amount", "24.300", true, "amount")),
     editingCell(editingSelect("Currency", ["ARS", "USD"], "ARS", "currency")),
     rateCell("—"),
     editingCell(editingSelect("Frequency", ["Única", "Mensual", "Semanal"], "Única", "frequency")),
     editingCell(editingSelect("Category", ["Alimentación", "Vivienda", "Salud", "Transporte", "Entretenimiento", "Educación", "Ingresos", "Ahorro"], "Educación", "category")),
-    textCell("Tarjeta"),
-    textCell("Pendiente"),
-    editingCell(inlineActions),
+    truncatedCell("Tarjeta"),
+    editingActionsCell(inlineActions),
   );
   return tr;
 }
@@ -341,16 +361,16 @@ function createMainTable() {
     selectAllHeader("dt-select-all"),
     sortableHeader("Fecha", "descending", "date"),
     plainHeader("Tipo"),
-    plainHeader("Descripción"),
-    plainHeader("Ctas."),
-    sortableHeader("Monto", "none", "amount"),
+    plainHeader("Desc."),
+    plainHeader("Ctas.", true),
+    sortableHeader("Monto", "none", "amount", true),
     plainHeader("Mon."),
-    plainHeader("T.C."),
+    plainHeader("T.C.", true),
     plainHeader("Frec."),
-    plainHeader("Categoría"),
-    plainHeader("Método de pago"),
+    plainHeader("Categ."),
+    plainHeader("Método"),
     plainHeader("Est."),
-    plainHeader("Opciones"),
+    plainHeader("Opciones", true),
   );
   thead.append(headRow);
 
@@ -359,7 +379,7 @@ function createMainTable() {
   transactions.forEach((row, index) => tbody.append(createRow(row, index)));
   tbody.append(createEditingRow());
 
-  table.append(thead, tbody);
+  table.append(colgroup([5, 11, 6, 7, 6, 10, 6, 8, 8, 7, 8, 9, 10]), thead, tbody);
   scroll.append(table);
   host.append(
     createBar({ count: "3 selected", total: "ARS 12.340 · USD 10,20", hidden: true }),
@@ -379,7 +399,7 @@ function createMiniRow(row, selectable, index = 0) {
   }
   tr.append(
     primaryCell(row.date),
-    descriptionCell(row.description, row.hint),
+    descriptionCell(row.description),
     textCell(row.amount, "data-table-cell data-table-cell--numeric"),
     textCell(row.currency),
     actionsCell(row.description),
@@ -395,7 +415,7 @@ function createMiniTable({ selectable = false, selectAllId = "", rows = [], empt
   thead.className = "data-table-head";
   const headRow = document.createElement("tr");
   if (selectable) headRow.append(selectAllHeader(selectAllId));
-  headRow.append(plainHeader("Fecha"), plainHeader("Descripción"), plainHeader("Monto"), plainHeader("Mon."), plainHeader("Opciones"));
+  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", true), plainHeader("Mon."), plainHeader("Opciones", true));
   thead.append(headRow);
 
   const tbody = document.createElement("tbody");
@@ -423,9 +443,9 @@ function createSelectionDemo() {
       selectable: true,
       selectAllId: "dt-select-all-selection",
       rows: [
-        { date: "02 Feb 2026", description: "Grocery store", hint: "Weekly shopping", amount: "32.450", currency: "ARS", selected: true },
-        { date: "07 Feb 2026", description: "Savings transfer", hint: "To savings account", amount: "120,50", currency: "USD", selected: true },
-        { date: "09 Feb 2026", description: "Pharmacy", hint: "Prescription medication", amount: "18.750", currency: "ARS" },
+        { date: "02 Feb 2026", description: "Grocery store", amount: "32.450", currency: "ARS", selected: true },
+        { date: "07 Feb 2026", description: "Savings transfer", amount: "120,50", currency: "USD", selected: true },
+        { date: "09 Feb 2026", description: "Pharmacy", amount: "18.750", currency: "ARS" },
       ],
     }),
   );
@@ -444,8 +464,8 @@ function createErrorDemo() {
   scroll.append(
     createMiniTable({
       rows: [
-        { date: "13 Feb 2026", description: "Interest", hint: "Savings account", amount: "45,00", currency: "USD" },
-        { date: "14 Feb 2026", description: "Bookstore", hint: "Paperback novel", amount: "24.300", currency: "ARS" },
+        { date: "13 Feb 2026", description: "Interest", amount: "45,00", currency: "USD" },
+        { date: "14 Feb 2026", description: "Bookstore", amount: "24.300", currency: "ARS" },
       ],
     }),
   );
@@ -509,11 +529,13 @@ export const Overview = {
             </thead>
             <tbody>
               ${apiRow("Base", "data-table / data-selectable", "Host; variante seleccionable con <code>data-selectable</code>.")}
-              ${apiRow("Estructura", "data-table-scroll / data-table-head / data-table-body / data-table-row / data-table-cell", "Región con scroll enfocable, thead/tbody y celdas; <code>--numeric</code> para números.")}
+              ${apiRow("Estructura", "data-table-scroll / data-table-head / data-table-body / data-table-row / data-table-cell", "Región con scroll enfocable, thead/tbody y celdas; una línea por fila, sin border en el header.")}
+              ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
+              ${apiRow("Alineación", "data-table-cell--numeric / data-table-head-cell--numeric", "Columnas numéricas a la derecha en header y celdas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "Fila seleccionada y barra de selección; oculta con <code>hidden</code> hasta seleccionar.")}
               ${apiRow("Orden", 'data-table-sort / aria-sort="ascending|descending|none"', "Botón dentro del <code>th</code>; icono en <code>data-table-sort-icon</code>.")}
               ${apiRow("Edición", 'data-editing="true" / data-table-input / data-table-inline-actions', "Fila editable con inputs y <code>select.native-select</code>; acciones Save/Cancel.")}
-              ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / data-table-error', "Fila destacada, estado vacío con colspan y strip de error con Retry.")}
+              ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / data-table-error', "Fila destacada, estado vacío con colspan y strip de error con Retry. Sin acentos: selección, destacado y pills en neutros.")}
               ${apiRow("JS", "DataTable.init/of/destroy", "Inicializa selección, orden, edición inline, scroll infinito y resaltado.")}
               ${apiRow("Eventos", "datatablesortchange / datatableselectionchange / datatableaction / datatableloadmore / datatablesaved", "Detalle tipado por evento; las mutaciones y confirmaciones las maneja el consumidor.")}
             </tbody>
