@@ -6,7 +6,6 @@ import { Calendar, type CalendarChangeDetail, type CalendarController, type Cale
 import { Icons } from "../icon/icons.js";
 import { Popover } from "../popover/popover.js";
 
-export type { Language };
 type DateInput = string | Date | null | undefined;
 
 type CalendarDate = {

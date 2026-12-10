@@ -465,21 +465,6 @@ export function renderCard(el: HTMLElement | null | undefined, options?: ChartCa
  return cardComponent.init(el)[0] ?? null;
 }
 
-export function createCard(options?: ChartCardOptions): HTMLElement {
- const el = document.createElement("div");
- renderCard(el, options);
- return el;
-}
-
-export function mountCard(container: HTMLElement | null, options?: ChartCardOptions): ChartCardController | null {
- if (!container) return null;
- const el = document.createElement("div");
- // Attach first so the card and its canvas inherit the container theme.
- container.appendChild(el);
- renderCard(el, options);
- return cardComponent.of(el) ?? null;
-}
-
 function getModal(): HTMLElement {
  let modal = document.getElementById("chart-card-modal");
  if (!modal) {

@@ -682,8 +682,6 @@ function paintPreset(
  if (st && id) {
  st.preset = { id: String(id), data: isRecord(data) ? data : (data ?? null), colors: colors ?? null, palette: palette ?? null };
  st.showLabels = !!showLabels;
- } else if (st) {
- st.showLabels = !!showLabels;
  }
  return isChartController(result) ? result : null;
  } finally {

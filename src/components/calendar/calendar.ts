@@ -526,8 +526,6 @@ export type CalendarApi = ComponentApi<HTMLElement, CalendarController> & {
  weekdays: typeof WEEKDAYS;
 };
 
-export type { ComponentApi };
-
 export const Calendar: CalendarApi = {
  date,
  mount,
