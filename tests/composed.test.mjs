@@ -151,6 +151,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
       assert.ok(tinted.surface && tinted.surface !== tinted.bg, "node surface should differ from diagram bg");
       assert.ok(tinted.border, "node border should resolve from a token");
       assert.ok(tinted.fills.some((fill) => fill === tinted.surface), "nodes should paint with the tinted surface");
+      assert.ok(tinted.bg, "diagram bg should resolve to the theme bg token");
+      assert.ok(tinted.surface !== tinted.bg, "tinted surface must stay off solid theme colors");
       assert.equal(await page.locator(".pele-zoom").count(), 0, "zoom widget must not render inside diagrams");
       const timeline = await page.evaluate(() => {
         const host = [...document.querySelectorAll(".mermaid")].find((h) => h.getAttribute("aria-label") === "Timeline");

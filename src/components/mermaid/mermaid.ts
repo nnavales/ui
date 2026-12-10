@@ -38,8 +38,10 @@ const sourceText = (host: HTMLElement): string => {
 // Pele theming, Chart style: no --pele-* tokens in themes.css. The component
 // reads the design tokens already defined there and writes the resolved
 // values as inline properties on the host, so svg.pele inherits them and a
-// scoped [data-theme] container keeps working. Structural diagrams use
-// surface and border; series diagrams use the accent palette below.
+// scoped [data-theme] container keeps working. Defaults stay on the theme
+// bg/fg scale: background is --bg, text and lines are --foreground, node
+// fills are a faint fg tint over bg, and borders a stronger fg tint. No
+// solid accent fills by default. Series diagrams use the accent palette.
 const PELE_VARS: Record<string, string> = {
   "--pele-bg": "--bg",
   "--pele-fg": "--foreground",
@@ -47,9 +49,9 @@ const PELE_VARS: Record<string, string> = {
   "--pele-fg-on-dark": "--bg",
   "--pele-muted": "--muted-foreground",
   "--pele-line": "--foreground",
-  "--pele-surface": "color-mix(in srgb, var(--accent-blue) 14%, var(--surface))",
-  "--pele-surface-alt": "color-mix(in srgb, var(--accent-blue) 22%, var(--surface))",
-  "--pele-border": "--muted-foreground",
+  "--pele-surface": "color-mix(in srgb, var(--foreground) 6%, var(--bg))",
+  "--pele-surface-alt": "color-mix(in srgb, var(--foreground) 12%, var(--bg))",
+  "--pele-border": "color-mix(in srgb, var(--foreground) 35%, var(--bg))",
   "--pele-accent": "--accent-blue",
   "--pele-critical": "--destructive",
   "--pele-error": "--destructive",
