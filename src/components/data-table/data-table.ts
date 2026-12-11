@@ -395,6 +395,12 @@ function mount(host: HTMLElement): DataTableController {
     }, HIGHLIGHT_MS);
   };
 
+  // The checkbox is the source of truth for selection; data-selected is
+  // styling this controller keeps in sync with it.
+  for (const row of rows()) {
+    const box = rowCheckbox(row);
+    if (box) setRowSelected(row, box.checked);
+  }
   syncBar();
 
   return {

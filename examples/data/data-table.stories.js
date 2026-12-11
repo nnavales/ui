@@ -243,7 +243,7 @@ function createHost({ label }) {
 
 const transactions = [
   { date: "01 Feb 2026", type: "ING", description: "Salary", accounts: "1", amount: "854.200", currency: "ARS", rate: "—", frequency: "Mensual", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
-  { date: "02 Feb 2026", type: "EGR", description: "Grocery store", accounts: "2", amount: "32.450", currency: "ARS", rate: "—", frequency: "Única", category: "Alimentación", payment: "Tarjeta", status: "Confirmado", selected: true },
+  { date: "02 Feb 2026", type: "EGR", description: "Grocery store", accounts: "2", amount: "32.450", currency: "ARS", rate: "—", frequency: "Única", category: "Alimentación", payment: "Tarjeta", status: "Confirmado" },
   { date: "03 Feb 2026", type: "ING", description: "Freelance project", accounts: "1", amount: "210.000", currency: "ARS", rate: "—", frequency: "Única", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
   { date: "05 Feb 2026", type: "EGR", description: "Rent", accounts: "1", amount: "385.000", currency: "ARS", rate: "—", frequency: "Mensual", category: "Vivienda", payment: "Transferencia", status: "Confirmado", highlighted: true },
   { date: "07 Feb 2026", type: "TRF", description: "Savings transfer", accounts: "2", amount: "120,50", currency: "USD", rate: "1.045,00", frequency: "Única", category: "Ahorro", payment: "Transferencia", status: "Pendiente" },
@@ -277,9 +277,8 @@ const allTransactions = [...transactions, ...generatedTransactions];
 function createRow(row, index = 0) {
   const tr = document.createElement("tr");
   tr.dataset.id = row.id || `tx-${index + 1}`;
-  if (row.selected) tr.setAttribute("data-selected", "true");
   if (row.highlighted) tr.setAttribute("data-highlighted", "true");
-  tr.replaceChildren(...dataRowCells(row, Boolean(row.selected)));
+  tr.replaceChildren(...dataRowCells(row, false));
   return tr;
 }
 
@@ -544,7 +543,7 @@ function buildStory(wide) {
               ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
               ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (esta demo).")}
               ${apiRow("Alineación", "td/th[data-numeric]", "Columnas numéricas a la derecha en header y celdas; selección y opciones centradas; el resto a la izquierda.")}
-              ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "Fila seleccionada y barra de selección; oculta con <code>hidden</code> hasta seleccionar.")}
+              ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "El checkbox es la fuente de verdad: el estado inicial es su checked y <code>data-selected</code> lo sincroniza el controller. Barra oculta hasta seleccionar.")}
               ${apiRow("Orden", 'th[data-sort-key] / data-table-sort / aria-sort', "El consumidor pasa el método de orden por columna, un comparador por <code>data-sort-key</code>, y reordena las filas al recibir <code>datatablesortchange</code>.")}
               ${apiRow("Edición", 'data-editing="true" / data-table-read / data-table-edit', "Cada celda editable apila su variante de lectura y de edición (Input, NativeSelect); <code>data-editing</code> alterna. Enter guarda, Escape cancela y restaura.")}
               ${apiRow("Acciones", 'data-action="edit" / "save-edit" / "cancel-edit"', "En la columna de opciones, edit entra en edición y save/cancel cierran; cualquier otro <code>data-action</code> emite <code>datatableaction</code>.")}

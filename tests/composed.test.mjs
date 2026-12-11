@@ -241,7 +241,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
         );
         assert.deepEqual(
           await main.locator('[data-selected="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
-          ["tx-2"],
+          [],
+          "no row starts selected",
         );
         assert.deepEqual(
           await main.locator('[data-highlighted="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
@@ -281,7 +282,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
           })(),
           hostRadius: getComputedStyle(el.closest(".data-table")).borderTopLeftRadius,
           badgeRadius: getComputedStyle(el.querySelector(".badge")).borderTopLeftRadius,
-          selectedBg: getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor,
+          selectedBg: el.querySelector('[data-selected="true"]') ? getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor : null,
           highlightedBg: getComputedStyle(el.querySelector('[data-highlighted="true"]')).backgroundColor,
         }));
         assert.equal(metrics.maxHeight, "360px", "bounded height keeps the scroll inside the table");
@@ -305,7 +306,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(metrics.cellBorders.last, "1px", "last column closes the right edge");
         assert.equal(metrics.cellBorders.headTop, "1px", "header row has a top border");
         assert.equal(metrics.badgeRadius, "4px", "badges use the tighter table radius");
-        assert.notEqual(metrics.selectedBg, metrics.highlightedBg, "selected and highlighted stay distinct neutrals");
+        assert.equal(metrics.selectedBg, null, "no preset selection");
+        assert.ok(metrics.highlightedBg, "highlighted row paints");
 
         // Numeric columns share the right edge; the component-defined
         // select and options columns share the center.
@@ -394,10 +396,10 @@ describe("composed catalog entries", { concurrency: false }, () => {
         await boxes.first().click();
         await boxes.nth(3).click({ modifiers: ["Shift"] });
         // After the descending date sort the DOM order is reversed, so the
-        // Shift range from the first row lands on tx-8..tx-5 (+ tx-2 preset).
+        // Shift range from the first row lands on tx-8..tx-5.
         assert.deepEqual(
           await main.locator('[data-selected="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
-          ["tx-8", "tx-7", "tx-6", "tx-5", "tx-2"],
+          ["tx-8", "tx-7", "tx-6", "tx-5"],
         );
         assert.equal(
           await main.locator("thead th[data-check] input").evaluate((el) => el.indeterminate),
@@ -423,7 +425,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.ok(log.includes("saved:tx-editing:99.999"), JSON.stringify(log));
         assert.ok(log.includes("sort:date:ascending"), JSON.stringify(log));
         assert.ok(log.includes("sort:null:null"), JSON.stringify(log));
-        assert.ok(log.includes("sel:tx-8,tx-7,tx-6,tx-5,tx-2"), JSON.stringify(log));
+        assert.ok(log.includes("sel:tx-8,tx-7,tx-6,tx-5"), JSON.stringify(log));
         assertNoErrors(errors, "datatable interactions");
       } finally {
         await loaded.close();
