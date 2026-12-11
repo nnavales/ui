@@ -11,6 +11,14 @@
 @media print {
     :root {
         --u: 1mm;
+        /* Paper type scale, the only four text sizes on a printed page:
+           principal once per document, section, body and caption. */
+        --text-xl: 48px;
+        --text-md: 20px;
+        --text-lg: 20px;
+        --text-sm: 15px;
+        --text-table: 15px;
+        --text-xs: 11px;
         color-scheme: light;
         /* Paper is white whatever the screen theme was: force the light
            token set so documents never print a gray wash or light text. */
