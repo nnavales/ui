@@ -1,5 +1,8 @@
-/* DataTable: .table visuals with a sticky header in a scrollable body,
-   row selection and highlighting, inline editing and load-more states. */
+/* DataTable: the Table component's table split into a fixed header table
+   and a separately scrolling body table, with selection, sorting and
+   inline editing. Column alignment is by attribute: data-numeric aligns
+   right, and the component-defined data-check / data-options columns are
+   always centered. */
 
 .data-table {
     --width: calc(var(--u) * 180);
@@ -8,44 +11,29 @@
     overflow: hidden;
     color: var(--foreground);
     background: var(--surface);
-    border-radius: 0;
     box-shadow: var(--edge);
 }
 
 /* No height by default: the table grows with its rows and the page
-   scrolls. Set --height on the host to keep the scroll inside the table. */
+   scrolls. Set --height on the host to keep the scroll inside the body. */
 .data-table-scroll {
     position: relative;
     max-height: var(--height);
     overflow: auto;
 }
 
-/* Sticky header: border-collapse keeps row borders single, and the solid
-   header cell background keeps the header opaque over scrolling rows. */
-/* Fixed layout: column widths come from the colgroup. A col with a width
-   keeps it; cols without one share the remaining space equally, so the
-   table always spans 100% of its scrollport. --width sets the minimum the
-   table keeps before the scrollport scrolls it horizontally. */
-.data-table .data-table-table {
-    width: 100%;
+/* Separate model (not collapse): the scroll area only ever holds the
+   body, and cell borders stay single with zero spacing. */
+.data-table .table {
     min-inline-size: var(--width);
-    /* Separate model: sticky header cells only stick reliably with it
-       (collapse breaks sticky th in some browsers). */
     border-collapse: separate;
     border-spacing: 0;
     table-layout: fixed;
-    font-size: var(--text-sm);
-    color: var(--foreground);
 }
 
-/* The header table sits outside the scroll area and never moves;
-   only the body table scrolls. */
-.data-table-head-cell {
+.data-table-head .table-head {
     padding: var(--spacing-1) var(--spacing-2);
-    font-weight: var(--font-medium);
-    text-align: start;
     vertical-align: middle;
-    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     background: var(--bg);
@@ -53,18 +41,16 @@
     border-block-end: 1px solid var(--border);
 }
 
-
-
-.data-table-head-cell:first-child {
+.data-table-head .table-head:first-child {
     padding-inline-start: var(--spacing-3);
 }
 
-.data-table-head-cell:last-child {
+.data-table-head .table-head:last-child {
     padding-inline-end: var(--spacing-3);
 }
 
-.data-table-head-cell--numeric {
-    text-align: end;
+.data-table-head th[data-check] {
+    width: calc(var(--u) * 10);
 }
 
 .data-table-sort {
@@ -104,93 +90,77 @@
     opacity: 1;
 }
 
-.data-table-head-cell[aria-sort="ascending"] .data-table-sort-icon,
-.data-table-head-cell[aria-sort="descending"] .data-table-sort-icon {
+.data-table-head th[aria-sort="ascending"] .data-table-sort-icon,
+.data-table-head th[aria-sort="descending"] .data-table-sort-icon {
     opacity: 1;
 }
 
-.data-table-head-cell[aria-sort="descending"] .data-table-sort-icon {
+.data-table-head th[aria-sort="descending"] .data-table-sort-icon {
     transform: rotate(180deg);
 }
 
-.data-table-cell--numeric .data-table-sort,
-.data-table-head-cell--numeric .data-table-sort {
+.data-table [data-numeric] .data-table-sort {
     justify-content: flex-end;
 }
 
-.data-table-head-cell--check {
-    width: calc(var(--u) * 10);
-}
-
-/* Rows and cells */
 /* Row box totals one control height including its bottom border, and
    controls inside the row (buttons, inputs, selects) inherit that height. */
-.data-table-row {
+.data-table tbody tr {
     --control-h: calc(var(--control-height-md) - var(--border-width));
     height: var(--control-h);
     transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.data-table-row:hover {
+.data-table tbody tr:hover {
     background: var(--hover);
 }
 
-.data-table-row[data-selected="true"] {
+.data-table tbody tr[data-selected="true"] {
     background: color-mix(in srgb, var(--foreground) 10%, var(--surface));
 }
 
-.data-table-row[data-highlighted="true"] {
+.data-table tbody tr[data-highlighted="true"] {
     background: color-mix(in srgb, var(--foreground) 18%, var(--surface));
 }
 
-.data-table-row[data-editing="true"] {
+.data-table tbody tr[data-editing="true"] {
     background: var(--hover);
 }
 
-.data-table-cell {
+.data-table .table-cell {
     border-block-end: 1px solid var(--border);
     padding: 0 var(--spacing-2);
-    text-align: start;
     vertical-align: middle;
-    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.data-table-cell:first-child {
+.data-table .table-cell:first-child {
     padding-inline-start: var(--spacing-3);
 }
 
-.data-table-head-cell,
-.data-table-cell {
-    border-inline-end: 1px solid var(--border);
-}
-
-.data-table-head-cell:first-child,
-.data-table-cell:first-child {
-    border-inline-start: 1px solid var(--border);
-}
-
-.data-table-cell:last-child {
+.data-table .table-cell:last-child {
     padding-inline-end: var(--spacing-3);
 }
 
-.data-table-cell--numeric {
+.data-table .table-head,
+.data-table .table-cell {
+    border-inline-end: 1px solid var(--border);
+}
+
+.data-table .table-head:first-child,
+.data-table .table-cell:first-child {
+    border-inline-start: 1px solid var(--border);
+}
+
+.data-table [data-numeric] {
     text-align: end;
     font-variant-numeric: tabular-nums;
 }
 
-/* The two columns the component defines, select and options, are
-   always centered, header cell and row cells alike. */
-.data-table-head-cell--check,
-.data-table-cell--check,
-.data-table-head-cell--options,
-.data-table-cell--options {
+.data-table [data-check],
+.data-table [data-options] {
     text-align: center;
-}
-
-.data-table-cell--muted {
-    color: var(--muted-foreground);
 }
 
 .data-table-primary {
@@ -203,11 +173,11 @@
     display: none;
 }
 
-.data-table-row[data-editing="true"] .data-table-read {
+.data-table tbody tr[data-editing="true"] .data-table-read {
     display: none;
 }
 
-.data-table-row[data-editing="true"] .data-table-edit {
+.data-table tbody tr[data-editing="true"] .data-table-edit {
     display: block;
 }
 
@@ -217,7 +187,7 @@
 }
 
 /* Clickable values inside cells (Button btn-link) ellipsize with the cell. */
-.data-table-cell .btn {
+.data-table .table-cell .btn {
     max-inline-size: 100%;
     justify-content: flex-start;
     overflow: hidden;
@@ -232,8 +202,8 @@
     white-space: nowrap;
 }
 
-/* Row pills, edit inputs and row icon buttons reuse the Badge, Input /
-   NativeSelect and Button components. Only their placement lives here. */
+/* Edit and delete icon buttons reuse the Button component; only their
+   centered placement in options cells lives here. */
 .data-table-actions {
     display: flex;
     width: 100%;
@@ -242,29 +212,12 @@
     gap: var(--spacing-1);
 }
 
-.data-table-inline-actions {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-1);
-}
-
-/* Empty and loading states */
-.data-table-body .data-table-empty {
+.data-table tbody .data-table-empty {
     border-block-end: 1px solid var(--border);
     padding: var(--spacing-8);
     color: var(--muted-foreground);
     text-align: center;
     white-space: normal;
-}
-
-.data-table-skeleton-row {
-    height: calc(var(--control-height-md) - var(--border-width));
-}
-
-.data-table-skeleton-row .skeleton {
-    display: block;
-    width: 100%;
-    height: calc(var(--u) * 4);
 }
 
 /* Selection bar and back-to-top */

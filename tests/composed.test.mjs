@@ -234,7 +234,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(await page.locator(".data-table-error").count(), 0, "no error strip anywhere");
 
         const main = hosts.first();
-        assert.equal(await main.locator(".data-table-row").count(), 9);
+        assert.equal(await main.locator("tbody tr").count(), 9);
         assert.equal(
           await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"),
           "descending",
@@ -255,13 +255,13 @@ describe("composed catalog entries", { concurrency: false }, () => {
           maxHeight: getComputedStyle(el).maxHeight,
           overflowY: getComputedStyle(el).overflowY,
           headInScroll: el.contains(el.closest(".data-table").querySelector(".data-table-head")),
-          headBorderBottom: getComputedStyle(el.closest(".data-table").querySelector(".data-table-head-cell")).borderBottomWidth,
-          tableLayout: getComputedStyle(el.querySelector(".data-table-table")).tableLayout,
-          firstRowHeight: el.querySelector(".data-table-row").getBoundingClientRect().height,
+          headBorderBottom: getComputedStyle(el.closest(".data-table").querySelector(".data-table-head th")).borderBottomWidth,
+          tableLayout: getComputedStyle(el.querySelector("table")).tableLayout,
+          firstRowHeight: el.querySelector("tbody tr").getBoundingClientRect().height,
           widths: (() => {
-            const table = el.querySelector(".data-table-table");
+            const table = el.querySelector("table");
             const tableW = table.getBoundingClientRect().width;
-            const cells = [...el.querySelectorAll(".data-table-row")[0].children];
+            const cells = [...el.querySelectorAll("tbody tr")[0].children];
             return {
               tableW,
               cellsSum: cells.reduce((sum, cell) => sum + cell.getBoundingClientRect().width, 0),
@@ -270,12 +270,12 @@ describe("composed catalog entries", { concurrency: false }, () => {
           })(),
           badgeBgs: [...new Set([...el.querySelectorAll(".badge")].map((b) => getComputedStyle(b).backgroundColor))],
           cellBorders: (() => {
-            const cells = el.querySelectorAll(".data-table-row")[0].children;
+            const cells = el.querySelectorAll("tbody tr")[0].children;
             return {
               middle: getComputedStyle(cells[3]).borderRightWidth,
               first: getComputedStyle(cells[0]).borderLeftWidth,
               last: getComputedStyle(cells[cells.length - 1]).borderRightWidth,
-              headTop: getComputedStyle(el.closest(".data-table").querySelector(".data-table-head-cell")).borderTopWidth,
+              headTop: getComputedStyle(el.closest(".data-table").querySelector(".data-table-head th")).borderTopWidth,
             };
           })(),
           hostRadius: getComputedStyle(el.closest(".data-table")).borderTopLeftRadius,
@@ -317,12 +317,12 @@ describe("composed catalog entries", { concurrency: false }, () => {
             return range.getBoundingClientRect();
           };
           const center = (r) => (r.left + r.right) / 2;
-          const row = hostEl.querySelector(".data-table-row");
+          const row = hostEl.querySelector("tbody tr");
           const montoHead = hostEl.querySelector('th[data-sort-key="amount"] .data-table-sort');
           const montoCell = row.children[5];
-          const opcionesHead = hostEl.querySelectorAll(".data-table-head-cell")[12];
+          const opcionesHead = hostEl.querySelectorAll(".data-table-head th")[12];
           const actions = row.children[12].querySelector(".data-table-actions");
-          const selectHead = hostEl.querySelector(".data-table-head-cell--check input");
+          const selectHead = hostEl.querySelector(".data-table-head th[data-check] input");
           const selectCell = row.children[0].querySelector("input[type='checkbox']");
           return {
             montoDelta: Math.abs(textRect(montoHead).right - textRect(montoCell).right),
@@ -337,7 +337,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 
         const scrollable = hosts.nth(4);
-        assert.equal(await scrollable.locator(".data-table-row").count(), 36);
+        assert.equal(await scrollable.locator("tbody tr").count(), 36);
         const scrollMetrics = await scrollable.locator(".data-table-scroll").evaluate((el) => ({
           maxHeight: getComputedStyle(el).maxHeight,
           scrollHeight: el.scrollHeight,
@@ -391,7 +391,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), "descending");
 
         // Shift+click selects the range; the header box goes indeterminate.
-        const boxes = main.locator('.data-table-row input[type="checkbox"]');
+        const boxes = main.locator('tbody tr input[type="checkbox"]');
         await boxes.first().click();
         await boxes.nth(3).click({ modifiers: ["Shift"] });
         // After the descending date sort the DOM order is reversed, so the
@@ -436,7 +436,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
       try {
         const { page, errors } = loaded;
         const main = page.locator(".data-table").first();
-        const rowById = (id) => main.locator(`.data-table-row[data-id="${id}"]`);
+        const rowById = (id) => main.locator(`tr[data-id="${id}"]`);
 
         // Edit: read cells swap to inputs, Enter saves and read mode returns.
         await rowById("tx-2").locator("[data-action='edit']").click();
@@ -446,7 +446,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         await description.fill("Groceries");
         await page.keyboard.press("Enter");
         await page.waitForFunction(
-          (id) => !document.querySelector(`.data-table-row[data-id="${id}"]`)?.hasAttribute("data-editing"),
+          (id) => !document.querySelector(`tr[data-id="${id}"]`)?.hasAttribute("data-editing"),
           "tx-2",
           { timeout: 5000 },
         );
@@ -464,7 +464,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
 
         // Sort: the consumer comparator reorders rows by amount.
         const firstDataId = () =>
-          main.locator(".data-table-row[data-id^='tx-']").first().getAttribute("data-id");
+          main.locator("tbody tr[data-id^='tx-']").first().getAttribute("data-id");
         await main.locator('th[data-sort-key="amount"] .data-table-sort').click();
         assert.equal(await firstDataId(), "tx-1", "descending by amount starts at the largest");
         await main.locator('th[data-sort-key="amount"] .data-table-sort').click();

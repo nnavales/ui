@@ -54,21 +54,23 @@ const checkbox = ({ label, id = "", checked = false }) => {
 
 const checkCell = ({ label, id = "", checked = false }) => {
   const td = document.createElement("td");
-  td.className = "data-table-cell data-table-cell--check";
+  td.className = "table-cell";
+  td.dataset.check = "";
   td.append(checkbox({ label, id, checked }));
   return td;
 };
 
-const textCell = (text, className = "data-table-cell") => {
+const textCell = (text, numeric = false) => {
   const td = document.createElement("td");
-  td.className = className;
+  td.className = "table-cell";
+  if (numeric) td.dataset.numeric = "";
   td.textContent = text;
   return td;
 };
 
 const primaryCell = (text) => {
   const td = document.createElement("td");
-  td.className = "data-table-cell";
+  td.className = "table-cell";
   const span = document.createElement("span");
   span.className = "data-table-primary";
   span.textContent = text;
@@ -76,9 +78,9 @@ const primaryCell = (text) => {
   return td;
 };
 
-const truncatedCell = (text, className = "data-table-cell") => {
+const truncatedCell = (text) => {
   const td = document.createElement("td");
-  td.className = className;
+  td.className = "table-cell";
   const span = document.createElement("span");
   span.className = "data-table-truncate";
   span.textContent = text;
@@ -88,7 +90,7 @@ const truncatedCell = (text, className = "data-table-cell") => {
 
 const descriptionCell = (primary) => {
   const td = document.createElement("td");
-  td.className = "data-table-cell";
+  td.className = "table-cell";
   const primarySpan = document.createElement("span");
   primarySpan.className = "data-table-primary data-table-truncate";
   primarySpan.textContent = primary;
@@ -105,7 +107,8 @@ const badgeSpan = (type) => {
 
 const rateCell = (rate) => {
   const td = document.createElement("td");
-  td.className = "data-table-cell data-table-cell--numeric";
+  td.className = "table-cell";
+  td.dataset.numeric = "";
   td.textContent = rate;
   return td;
 };
@@ -129,7 +132,8 @@ const actionsSpan = (description) => {
 
 const actionsCell = (description) => {
   const td = document.createElement("td");
-  td.className = "data-table-cell data-table-cell--options";
+  td.className = "table-cell";
+  td.dataset.options = "";
   td.append(actionsSpan(description));
   return td;
 };
@@ -138,7 +142,7 @@ const actionsCell = (description) => {
 // datatableaction with the row id; the consumer decides what it does.
 const estadoCell = (status) => {
   const td = document.createElement("td");
-  td.className = "data-table-cell";
+  td.className = "table-cell";
   const button = document.createElement("button");
   button.type = "button";
   button.className = "btn btn-link";
@@ -157,9 +161,10 @@ const textSpan = (text, className = "") => {
 
 // One cell, two stacked variants: reading and editing. The controller
 // swaps them through the row's data-editing attribute.
-const variantCell = (read, edit, className = "data-table-cell") => {
+const variantCell = (read, edit, attr = "") => {
   const td = document.createElement("td");
-  td.className = className;
+  td.className = "table-cell";
+  if (attr) td.dataset[attr] = "";
   const readWrap = document.createElement("span");
   readWrap.className = "data-table-read";
   readWrap.append(read);
@@ -172,7 +177,8 @@ const variantCell = (read, edit, className = "data-table-cell") => {
 
 const plainHeader = (text, kind = "") => {
   const th = document.createElement("th");
-  th.className = kind ? `data-table-head-cell data-table-head-cell--${kind}` : "data-table-head-cell";
+  th.className = "table-head";
+  if (kind) th.dataset[kind] = "";
   th.scope = "col";
   th.textContent = text;
   return th;
@@ -180,7 +186,8 @@ const plainHeader = (text, kind = "") => {
 
 const sortableHeader = (text, sort, key, numeric = false) => {
   const th = document.createElement("th");
-  th.className = numeric ? "data-table-head-cell data-table-head-cell--numeric" : "data-table-head-cell";
+  th.className = "table-head";
+  if (numeric) th.dataset.numeric = "";
   th.scope = "col";
   if (key) th.dataset.sortKey = key;
   th.setAttribute("aria-sort", sort);
@@ -197,7 +204,8 @@ const sortableHeader = (text, sort, key, numeric = false) => {
 
 const selectAllHeader = (id) => {
   const th = document.createElement("th");
-  th.className = "data-table-head-cell data-table-head-cell--check";
+  th.className = "table-head";
+  th.dataset.check = "";
   th.scope = "col";
   th.append(checkbox({ label: "Select all rows", id }));
   return th;
@@ -221,7 +229,7 @@ const buildHeadWrap = (headCells, widths) => {
   const wrap = document.createElement("div");
   wrap.className = "data-table-head";
   const table = document.createElement("table");
-  table.className = "table data-table-table";
+  table.className = "table";
   if (widths) table.append(colgroup(widths));
   const thead = document.createElement("thead");
   const tr = document.createElement("tr");
@@ -264,10 +272,9 @@ function createBar({ count, total, hidden = false }) {
   return bar;
 }
 
-function createHost({ label, selectable = false }) {
+function createHost({ label }) {
   const host = document.createElement("div");
   host.className = "data-table";
-  if (selectable) host.setAttribute("data-selectable", "");
 
   const scroll = document.createElement("div");
   scroll.className = "data-table-scroll";
@@ -291,7 +298,6 @@ const transactions = [
 
 function createRow(row, index = 0) {
   const tr = document.createElement("tr");
-  tr.className = "data-table-row";
   tr.dataset.id = row.id || `tx-${index + 1}`;
   if (row.selected) tr.setAttribute("data-selected", "true");
   if (row.highlighted) tr.setAttribute("data-highlighted", "true");
@@ -302,7 +308,8 @@ function createRow(row, index = 0) {
 const editingInput = (label, value, numeric = false, field = "") => {
   const input = document.createElement("input");
   input.type = "text";
-  input.className = numeric ? "input data-table-cell--numeric" : "input";
+  input.className = "input";
+  if (numeric) input.dataset.numeric = "";
   input.value = value;
   input.setAttribute("aria-label", label);
   if (field) input.dataset.editField = field;
@@ -330,7 +337,7 @@ const inlineActions = () => {
   const save = iconButton("Save row", ICONS.check, "save-edit");
   const cancel = iconButton("Cancel editing", ICONS.x, "cancel-edit");
   const span = document.createElement("span");
-  span.className = "data-table-inline-actions";
+  span.className = "data-table-actions";
   span.append(save, cancel);
   return span;
 };
@@ -345,15 +352,15 @@ function dataRowCells(data, checked) {
     variantCell(textSpan(data.date, "data-table-primary"), editingInput("Date", data.date, false, "date")),
     variantCell(badgeSpan(data.type), editingSelect("Type", ["ING", "EGR", "TRF"], data.type, "type")),
     variantCell(textSpan(data.description, "data-table-primary data-table-truncate"), editingInput("Description", data.description, false, "description")),
-    variantCell(textSpan(data.accounts), editingInput("Installments", data.accounts, true, "accounts"), "data-table-cell data-table-cell--numeric"),
-    variantCell(textSpan(data.amount), editingInput("Amount", data.amount, true, "amount"), "data-table-cell data-table-cell--numeric"),
+    variantCell(textSpan(data.accounts), editingInput("Installments", data.accounts, true, "accounts"), "numeric"),
+    variantCell(textSpan(data.amount), editingInput("Amount", data.amount, true, "amount"), "numeric"),
     variantCell(textSpan(data.currency), editingSelect("Currency", ["ARS", "USD"], data.currency, "currency")),
     rateCell(data.rate),
     variantCell(textSpan(data.frequency, "data-table-truncate"), editingSelect("Frequency", ["Única", "Mensual", "Semanal"], data.frequency, "frequency")),
     variantCell(textSpan(data.category, "data-table-truncate"), editingSelect("Category", ["Alimentación", "Vivienda", "Salud", "Transporte", "Entretenimiento", "Educación", "Ingresos", "Ahorro"], data.category, "category")),
     truncatedCell(data.payment),
     estadoCell(data.status),
-    variantCell(actionsSpan(data.description), inlineActions(), "data-table-cell data-table-cell--options"),
+    variantCell(actionsSpan(data.description), inlineActions(), "options"),
   ];
 }
 
@@ -364,7 +371,6 @@ const bookstore = {
 
 function createEditingRow() {
   const tr = document.createElement("tr");
-  tr.className = "data-table-row";
   tr.dataset.id = "tx-editing";
   tr.setAttribute("data-editing", "true");
   tr.replaceChildren(...dataRowCells(bookstore, false));
@@ -382,7 +388,7 @@ function createToTopButton() {
 }
 
 function createMainTable() {
-  const { host, scroll } = createHost({ label: "Transactions, February 2026", selectable: true });
+  const { host, scroll } = createHost({ label: "Transactions, February 2026" });
   const widths = [5, 11, 6, 7, 6, 10, 6, 8, 8, 7, 8, 9, 10];
 
   const headWrap = buildHeadWrap(
@@ -405,9 +411,8 @@ function createMainTable() {
   );
 
   const table = document.createElement("table");
-  table.className = "table data-table-table";
+  table.className = "table";
   const tbody = document.createElement("tbody");
-  tbody.className = "data-table-body";
   transactions.forEach((row, index) => tbody.append(createRow(row, index)));
   tbody.append(createEditingRow());
 
@@ -424,7 +429,6 @@ function createMainTable() {
 
 function createMiniRow(row, selectable, index = 0) {
   const tr = document.createElement("tr");
-  tr.className = "data-table-row";
   tr.dataset.id = row.id || `mini-${index + 1}`;
   if (row.selected) tr.setAttribute("data-selected", "true");
 
@@ -434,7 +438,7 @@ function createMiniRow(row, selectable, index = 0) {
   tr.append(
     primaryCell(row.date),
     descriptionCell(row.description),
-    textCell(row.amount, "data-table-cell data-table-cell--numeric"),
+    textCell(row.amount, true),
     textCell(row.currency),
     actionsCell(row.description),
   );
@@ -448,10 +452,9 @@ function createMiniTable({ selectable = false, selectAllId = "", rows = [], empt
   const headWrap = buildHeadWrap(headCells);
 
   const table = document.createElement("table");
-  table.className = "table data-table-table";
+  table.className = "table";
 
   const tbody = document.createElement("tbody");
-  tbody.className = "data-table-body";
   if (empty) {
     const tr = document.createElement("tr");
     const td = document.createElement("td");
@@ -469,7 +472,7 @@ function createMiniTable({ selectable = false, selectAllId = "", rows = [], empt
 }
 
 function createSelectionDemo() {
-  const { host, scroll } = createHost({ label: "Transactions with selection", selectable: true });
+  const { host, scroll } = createHost({ label: "Transactions with selection" });
   const { headWrap, table } = createMiniTable({
     selectable: true,
     selectAllId: "dt-select-all-selection",
@@ -497,10 +500,9 @@ function createSimpleDemo() {
   const headWrap = buildHeadWrap([plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric")]);
 
   const table = document.createElement("table");
-  table.className = "table data-table-table";
+  table.className = "table";
 
   const tbody = document.createElement("tbody");
-  tbody.className = "data-table-body";
   [
     { date: "01 Feb 2026", description: "Invoice 1040", amount: "120.500" },
     { date: "03 Feb 2026", description: "Invoice 1041", amount: "98.200" },
@@ -508,9 +510,8 @@ function createSimpleDemo() {
     { date: "10 Feb 2026", description: "Invoice 1043", amount: "45,00" },
   ].forEach((row, index) => {
     const tr = document.createElement("tr");
-    tr.className = "data-table-row";
-    tr.dataset.id = `simple-${index + 1}`;
-    tr.append(primaryCell(row.date), descriptionCell(row.description), textCell(row.amount, "data-table-cell data-table-cell--numeric"));
+      tr.dataset.id = `simple-${index + 1}`;
+    tr.append(primaryCell(row.date), descriptionCell(row.description), textCell(row.amount, true));
     tbody.append(tr);
   });
 
@@ -546,11 +547,11 @@ function createScrollableDemo() {
 // row, the selection bar acts on the selection, a clickable value
 // toggles status, and sort reorders per the comparators below.
 function wireMainDemo(host) {
-  const tbody = host.querySelector(".data-table-body");
+  const tbody = host.querySelector("tbody");
   const byId = new Map(transactions.map((row, index) => [`tx-${index + 1}`, row]));
-  const originalOrder = [...tbody.querySelectorAll(".data-table-row[data-id]")].map((r) => r.dataset.id);
+  const originalOrder = [...tbody.querySelectorAll("tr[data-id]")].map((r) => r.dataset.id);
 
-  const rowEl = (id) => tbody.querySelector(`.data-table-row[data-id="${id}"]`);
+  const rowEl = (id) => tbody.querySelector(`tr[data-id="${id}"]`);
   const checkedOf = (tr) => Boolean(tr?.querySelector("input[type='checkbox']")?.checked);
 
   // On save the page persists and re-renders from the new values.
@@ -656,11 +657,11 @@ export const Overview = {
               </tr>
             </thead>
             <tbody>
-              ${apiRow("Base", "data-table / data-selectable", "Host. Columnas propias: selección (checkbox) y opciones (acciones libres). El resto de las columnas lo define el consumidor.")}
+              ${apiRow("Base", "data-table", "Host. Columnas propias: selección y opciones, centradas por defecto. El resto de las columnas lo define el consumidor.")}
               ${apiRow("Estructura", "data-table-head (tabla de header) / data-table-scroll (tabla de cuerpo)", "El header vive fuera del área scrolleable y no se mueve; el scroll queda solo sobre las filas. Selección y opciones van centradas.")}
               ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
               ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (demo Scrollable).")}
-              ${apiRow("Alineación", "data-table-cell--numeric / data-table-head-cell--numeric", "Columnas numéricas a la derecha en header y celdas; el resto a la izquierda.")}
+              ${apiRow("Alineación", "td/th[data-numeric]", "Columnas numéricas a la derecha en header y celdas; selección y opciones centradas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "Fila seleccionada y barra de selección; oculta con <code>hidden</code> hasta seleccionar.")}
               ${apiRow("Orden", 'th[data-sort-key] / data-table-sort / aria-sort', "El consumidor pasa el método de orden por columna, un comparador por <code>data-sort-key</code>, y reordena las filas al recibir <code>datatablesortchange</code>.")}
               ${apiRow("Edición", 'data-editing="true" / data-table-read / data-table-edit', "Cada celda editable apila su variante de lectura y de edición (Input, NativeSelect); <code>data-editing</code> alterna. Enter guarda, Escape cancela y restaura.")}

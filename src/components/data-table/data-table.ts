@@ -54,7 +54,7 @@ function mount(host: HTMLElement): DataTableController {
 
   const scrollBox = host.querySelector<HTMLElement>(".data-table-scroll");
   const head = host.querySelector<HTMLElement>(".data-table-head");
-  const body = host.querySelector<HTMLElement>(".data-table-body");
+  const body = host.querySelector<HTMLElement>("tbody");
   const bar = host.querySelector<HTMLElement>(".data-table-bar");
   const toTop = host.querySelector<HTMLElement>(".data-table-to-top");
   const selectAll = head?.querySelector<HTMLInputElement>("input[type='checkbox']") ?? null;
@@ -62,7 +62,7 @@ function mount(host: HTMLElement): DataTableController {
   const rowId = (row: HTMLElement): string => row.dataset.id ?? "";
 
   const rows = (): HTMLElement[] =>
-    body ? findAll<HTMLElement>(body, ".data-table-row") : [];
+    body ? findAll<HTMLElement>(body, "tr") : [];
 
   const rowCheckbox = (row: HTMLElement): HTMLInputElement | null =>
     row.querySelector<HTMLInputElement>("input[type='checkbox']");
@@ -112,10 +112,7 @@ function mount(host: HTMLElement): DataTableController {
   };
 
   // --- Sorting: desc -> asc -> none, one active column -------------------
-  const sortKeyOf = (button: HTMLElement): string | null => {
-    const th = button.closest<HTMLElement>("th");
-    return th?.dataset.sortKey ?? button.dataset.sortKey ?? th?.dataset.key ?? null;
-  };
+  const sortKeyOf = (th: HTMLElement): string | null => th.dataset.sortKey ?? null;
 
   const setSort = (key: string | null, direction: DataTableSortDirection): void => {
     for (const th of findAll<HTMLElement>(head ?? host, "th[data-sort-key]")) {
@@ -140,9 +137,9 @@ function mount(host: HTMLElement): DataTableController {
   };
 
   const onSortClick = (event: MouseEvent): void => {
-    const button = (event.target as Element | null)?.closest<HTMLElement>(".data-table-sort");
-    if (!button) return;
-    const key = sortKeyOf(button);
+    const th = (event.target as Element | null)?.closest<HTMLElement>("th[data-sort-key]");
+    if (!th) return;
+    const key = sortKeyOf(th);
     if (!key) return;
     const current = getSort();
     if (current.key !== key) setSort(key, "descending");
@@ -157,7 +154,7 @@ function mount(host: HTMLElement): DataTableController {
   const onBodyChange = (event: Event): void => {
     const target = event.target;
     if (!(target instanceof HTMLInputElement) || target.type !== "checkbox") return;
-    const row = target.closest<HTMLElement>(".data-table-row");
+    const row = target.closest<HTMLElement>("tr");
     if (!row) return;
     if (pendingShift && lastCheckedRow && lastCheckedRow !== row) {
       const rangeRows = (() => {
@@ -217,7 +214,7 @@ function mount(host: HTMLElement): DataTableController {
     }
     if (editingRow && event.key === "Enter") {
       const target = event.target;
-      if (target instanceof HTMLElement && target.closest(".data-table-row[data-editing]")) {
+      if (target instanceof HTMLElement && target.closest("tr[data-editing]")) {
         event.preventDefault();
         saveEdit();
       }
@@ -230,7 +227,7 @@ function mount(host: HTMLElement): DataTableController {
   const onActionClick = (event: MouseEvent): void => {
     const button = (event.target as Element | null)?.closest<HTMLElement>("[data-action]");
     if (!button) return;
-    const row = button.closest<HTMLElement>(".data-table-row");
+    const row = button.closest<HTMLElement>("tr");
     const id = row ? rowId(row) : "";
     const action = button.dataset.action ?? "";
     if (action === "edit") {
@@ -295,7 +292,7 @@ function mount(host: HTMLElement): DataTableController {
   const editableOf = (row: HTMLElement): Array<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement> =>
     findAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
       row,
-      "input.input, textarea.input, select.native-select, input[data-edit-field], select[data-edit-field], textarea[data-edit-field]",
+      "[data-edit-field], input.input, textarea.input, select.native-select",
     );
 
   const isDirty = (): boolean => {

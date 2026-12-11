@@ -83,7 +83,7 @@ const closeOpenStates = (rootNode) => {
       el.setAttribute("aria-expanded", "false");
     }
   });
-  rootNode.querySelectorAll("[data-highlighted]:not(.data-table-row)").forEach((el) => el.removeAttribute("data-highlighted"));
+  rootNode.querySelectorAll("[data-highlighted]:not(tr[data-id])").forEach((el) => el.removeAttribute("data-highlighted"));
 };
 
 for (const entry of entries) {
