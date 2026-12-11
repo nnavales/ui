@@ -223,23 +223,6 @@ const colgroup = (widths) => {
   return group;
 };
 
-// The header lives in its own table outside the scroll area; the body
-// table scrolls beneath it. Both share the same colgroup percentages.
-const buildHeadWrap = (headCells, widths) => {
-  const wrap = document.createElement("div");
-  wrap.className = "data-table-head";
-  const table = document.createElement("table");
-  table.className = "table";
-  if (widths) table.append(colgroup(widths));
-  const thead = document.createElement("thead");
-  const tr = document.createElement("tr");
-  tr.append(...headCells);
-  thead.append(tr);
-  table.append(thead);
-  wrap.append(table);
-  return wrap;
-};
-
 function createBar({ count, total, hidden = false }) {
   const bar = document.createElement("div");
   bar.className = "data-table-bar";
@@ -282,6 +265,7 @@ function createHost({ label }) {
   scroll.setAttribute("role", "region");
   scroll.setAttribute("aria-label", label);
 
+  host.append(scroll);
   return { host, scroll };
 }
 
@@ -391,24 +375,24 @@ function createMainTable() {
   const { host, scroll } = createHost({ label: "Transactions, February 2026" });
   const widths = [5, 11, 6, 7, 6, 10, 6, 8, 8, 7, 8, 9, 10];
 
-  const headWrap = buildHeadWrap(
-    [
-      selectAllHeader("dt-select-all"),
-      sortableHeader("Fecha", "descending", "date"),
-      plainHeader("Tipo"),
-      plainHeader("Desc."),
-      plainHeader("Ctas.", "numeric"),
-      sortableHeader("Monto", "none", "amount", true),
-      plainHeader("Mon."),
-      plainHeader("T.C.", "numeric"),
-      plainHeader("Frec."),
-      plainHeader("Categ."),
-      plainHeader("Método"),
-      plainHeader("Est."),
-      plainHeader("Opciones", "options"),
-    ],
-    widths,
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  headRow.append(
+    selectAllHeader("dt-select-all"),
+    sortableHeader("Fecha", "descending", "date"),
+    plainHeader("Tipo"),
+    plainHeader("Desc."),
+    plainHeader("Ctas.", "numeric"),
+    sortableHeader("Monto", "none", "amount", true),
+    plainHeader("Mon."),
+    plainHeader("T.C.", "numeric"),
+    plainHeader("Frec."),
+    plainHeader("Categ."),
+    plainHeader("Método"),
+    plainHeader("Est."),
+    plainHeader("Opciones", "options"),
   );
+  thead.append(headRow);
 
   const table = document.createElement("table");
   table.className = "table";
@@ -416,11 +400,9 @@ function createMainTable() {
   transactions.forEach((row, index) => tbody.append(createRow(row, index)));
   tbody.append(createEditingRow());
 
-  table.append(colgroup(widths), tbody);
+  table.append(colgroup(widths), thead, tbody);
   scroll.append(table);
   host.append(
-    headWrap,
-    scroll,
     createBar({ count: "3 selected", total: "ARS 12.340 · USD 10,20", hidden: true }),
     createToTopButton(),
   );
@@ -446,12 +428,12 @@ function createMiniRow(row, selectable, index = 0) {
 }
 
 function createMiniTable({ selectable = false, selectAllId = "", rows = [], empty = false } = {}) {
-  const headCells = [];
-  if (selectable) headCells.push(selectAllHeader(selectAllId));
-  headCells.push(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric"), plainHeader("Mon."), plainHeader("Opciones", "options"));
-  const headWrap = buildHeadWrap(headCells);
-
   const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  if (selectable) headRow.append(selectAllHeader(selectAllId));
+  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric"), plainHeader("Mon."), plainHeader("Opciones", "options"));
+  thead.append(headRow);
   table.className = "table";
 
   const tbody = document.createElement("tbody");
@@ -467,37 +449,39 @@ function createMiniTable({ selectable = false, selectAllId = "", rows = [], empt
     rows.forEach((row, index) => tbody.append(createMiniRow(row, selectable, index)));
   }
 
-  table.append(tbody);
-  return { headWrap, table };
+  table.append(thead, tbody);
+  return table;
 }
 
 function createSelectionDemo() {
   const { host, scroll } = createHost({ label: "Transactions with selection" });
-  const { headWrap, table } = createMiniTable({
-    selectable: true,
-    selectAllId: "dt-select-all-selection",
-    rows: [
-      { date: "02 Feb 2026", description: "Grocery store", amount: "32.450", currency: "ARS", selected: true },
-      { date: "07 Feb 2026", description: "Savings transfer", amount: "120,50", currency: "USD", selected: true },
-      { date: "09 Feb 2026", description: "Pharmacy", amount: "18.750", currency: "ARS" },
-    ],
-  });
-  scroll.append(table);
-  host.append(headWrap, scroll, createBar({ count: "2 selected", total: "ARS 32.450 · USD 120,50" }));
+  scroll.append(
+    createMiniTable({
+      selectable: true,
+      selectAllId: "dt-select-all-selection",
+      rows: [
+        { date: "02 Feb 2026", description: "Grocery store", amount: "32.450", currency: "ARS", selected: true },
+        { date: "07 Feb 2026", description: "Savings transfer", amount: "120,50", currency: "USD", selected: true },
+        { date: "09 Feb 2026", description: "Pharmacy", amount: "18.750", currency: "ARS" },
+      ],
+    }),
+  );
+  host.append(createBar({ count: "2 selected", total: "ARS 32.450 · USD 120,50" }));
   return host;
 }
 
 function createEmptyDemo() {
   const { host, scroll } = createHost({ label: "Transactions" });
-  const { headWrap, table } = createMiniTable({ empty: true });
-  scroll.append(table);
-  host.append(headWrap, scroll);
+  scroll.append(createMiniTable({ empty: true }));
   return host;
 }
 
 function createSimpleDemo() {
   const { host, scroll } = createHost({ label: "Invoices" });
-  const headWrap = buildHeadWrap([plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric")]);
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric"));
+  thead.append(headRow);
 
   const table = document.createElement("table");
   table.className = "table";
@@ -515,9 +499,8 @@ function createSimpleDemo() {
     tbody.append(tr);
   });
 
-  table.append(tbody);
+  table.append(thead, tbody);
   scroll.append(table);
-  host.append(headWrap, scroll);
   return host;
 }
 
@@ -535,9 +518,7 @@ function createScrollableDemo() {
     amount: amounts[index % amounts.length],
     currency: index % 3 === 2 ? "USD" : "ARS",
   }));
-  const { headWrap, table } = createMiniTable({ rows });
-  scroll.append(table);
-  host.append(headWrap, scroll);
+  scroll.append(createMiniTable({ rows }));
   return host;
 }
 
@@ -658,7 +639,7 @@ export const Overview = {
             </thead>
             <tbody>
               ${apiRow("Base", "data-table", "Host. Columnas propias: selección y opciones, centradas por defecto. El resto de las columnas lo define el consumidor.")}
-              ${apiRow("Estructura", "data-table-head (tabla de header) / data-table-scroll (tabla de cuerpo)", "El header vive fuera del área scrolleable y no se mueve; el scroll queda solo sobre las filas. Selección y opciones van centradas.")}
+              ${apiRow("Estructura", "data-table-scroll / thead / tbody", "Una sola tabla adentro del área scrolleable; el header queda pegado mientras scrollea el cuerpo. Selección y opciones van centradas.")}
               ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
               ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (demo Scrollable).")}
               ${apiRow("Alineación", "td/th[data-numeric]", "Columnas numéricas a la derecha en header y celdas; selección y opciones centradas; el resto a la izquierda.")}

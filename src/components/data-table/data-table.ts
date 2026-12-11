@@ -53,7 +53,7 @@ function mount(host: HTMLElement): DataTableController {
   let editingSnapshot: Map<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, string> | null = null;
 
   const scrollBox = host.querySelector<HTMLElement>(".data-table-scroll");
-  const head = host.querySelector<HTMLElement>(".data-table-head");
+  const head = host.querySelector<HTMLElement>("thead");
   const body = host.querySelector<HTMLElement>("tbody");
   const bar = host.querySelector<HTMLElement>(".data-table-bar");
   const toTop = host.querySelector<HTMLElement>(".data-table-to-top");
@@ -394,23 +394,6 @@ function mount(host: HTMLElement): DataTableController {
       for (const row of rows()) row.removeAttribute("data-highlighted");
     }, HIGHLIGHT_MS);
   };
-
-  // Header and body are sibling tables; keep their widths identical so
-  // columns line up even when the body scrollport loses scrollbar width.
-  const headTable = head?.querySelector("table");
-  const bodyTable = body?.closest("table");
-  if (headTable && bodyTable && "ResizeObserver" in window) {
-    const syncWidths = (): void => {
-      headTable.style.width = `${bodyTable.getBoundingClientRect().width}px`;
-    };
-    const widthObserver = new ResizeObserver(syncWidths);
-    widthObserver.observe(bodyTable);
-    syncWidths();
-    listeners.push(() => {
-      widthObserver.disconnect();
-      headTable.style.width = "";
-    });
-  }
 
   syncBar();
 

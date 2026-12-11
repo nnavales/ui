@@ -1,8 +1,7 @@
-/* DataTable: the Table component's table split into a fixed header table
-   and a separately scrolling body table, with selection, sorting and
-   inline editing. Column alignment is by attribute: data-numeric aligns
-   right, and the component-defined data-check / data-options columns are
-   always centered. */
+/* DataTable: one Table inside a scroll area, header stuck while the
+   body scrolls, with selection, sorting and inline editing. Column
+   alignment is by attribute: data-numeric aligns right, and the
+   component-defined data-check / data-options columns are centered. */
 
 .data-table {
     --width: calc(var(--u) * 180);
@@ -15,15 +14,28 @@
 }
 
 /* No height by default: the table grows with its rows and the page
-   scrolls. Set --height on the host to keep the scroll inside the body. */
+   scrolls. Set --height on the host to keep the scroll inside the table. */
 .data-table-scroll {
     position: relative;
     max-height: var(--height);
     overflow: auto;
 }
 
-/* Separate model (not collapse): the scroll area only ever holds the
-   body, and cell borders stay single with zero spacing. */
+/* Header top line lives on the scrollport: when the header sticks to
+   its top edge, a border there gets clipped away, this line does not. */
+.data-table-scroll::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: var(--border-width);
+    background: var(--border);
+    z-index: calc(var(--z-sticky) + 1);
+    pointer-events: none;
+}
+
+/* Separate model (not collapse): sticky header cells only stick
+   reliably with it, and cell borders stay single with zero spacing. */
 .data-table .table {
     min-inline-size: var(--width);
     border-collapse: separate;
@@ -31,7 +43,10 @@
     table-layout: fixed;
 }
 
-.data-table-head .table-head {
+.data-table thead .table-head {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
     padding: var(--spacing-1) var(--spacing-2);
     vertical-align: middle;
     overflow: hidden;
@@ -41,15 +56,15 @@
     border-block-end: 1px solid var(--border);
 }
 
-.data-table-head .table-head:first-child {
+.data-table thead .table-head:first-child {
     padding-inline-start: var(--spacing-3);
 }
 
-.data-table-head .table-head:last-child {
+.data-table thead .table-head:last-child {
     padding-inline-end: var(--spacing-3);
 }
 
-.data-table-head th[data-check] {
+.data-table thead th[data-check] {
     width: calc(var(--u) * 10);
 }
 
@@ -90,12 +105,12 @@
     opacity: 1;
 }
 
-.data-table-head th[aria-sort="ascending"] .data-table-sort-icon,
-.data-table-head th[aria-sort="descending"] .data-table-sort-icon {
+.data-table thead th[aria-sort="ascending"] .data-table-sort-icon,
+.data-table thead th[aria-sort="descending"] .data-table-sort-icon {
     opacity: 1;
 }
 
-.data-table-head th[aria-sort="descending"] .data-table-sort-icon {
+.data-table thead th[aria-sort="descending"] .data-table-sort-icon {
     transform: rotate(180deg);
 }
 

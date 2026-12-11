@@ -254,8 +254,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
         const metrics = await main.locator(".data-table-scroll").first().evaluate((el) => ({
           maxHeight: getComputedStyle(el).maxHeight,
           overflowY: getComputedStyle(el).overflowY,
-          headInScroll: el.contains(el.closest(".data-table").querySelector(".data-table-head")),
-          headBorderBottom: getComputedStyle(el.closest(".data-table").querySelector(".data-table-head th")).borderBottomWidth,
+          headInScroll: el.contains(el.closest(".data-table").querySelector("thead")),
+          headBorderBottom: getComputedStyle(el.closest(".data-table").querySelector("thead th")).borderBottomWidth,
           tableLayout: getComputedStyle(el.querySelector("table")).tableLayout,
           firstRowHeight: el.querySelector("tbody tr").getBoundingClientRect().height,
           widths: (() => {
@@ -275,7 +275,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
               middle: getComputedStyle(cells[3]).borderRightWidth,
               first: getComputedStyle(cells[0]).borderLeftWidth,
               last: getComputedStyle(cells[cells.length - 1]).borderRightWidth,
-              headTop: getComputedStyle(el.closest(".data-table").querySelector(".data-table-head th")).borderTopWidth,
+              headTop: getComputedStyle(el.closest(".data-table").querySelector("thead th")).borderTopWidth,
             };
           })(),
           hostRadius: getComputedStyle(el.closest(".data-table")).borderTopLeftRadius,
@@ -285,7 +285,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         }));
         assert.equal(metrics.maxHeight, "none", "no bounded height by default: the page scrolls");
         assert.equal(metrics.overflowY, "auto");
-        assert.equal(metrics.headInScroll, false, "header lives outside the scroll area");
+        assert.equal(metrics.headInScroll, true, "header travels with the single table inside the scroll area");
         assert.equal(metrics.headBorderBottom, "1px");
         assert.equal(metrics.tableLayout, "fixed");
         assert.equal(metrics.firstRowHeight, 28, `rows total exactly one control height including border, got ${metrics.firstRowHeight}px`);
@@ -320,9 +320,9 @@ describe("composed catalog entries", { concurrency: false }, () => {
           const row = hostEl.querySelector("tbody tr");
           const montoHead = hostEl.querySelector('th[data-sort-key="amount"] .data-table-sort');
           const montoCell = row.children[5];
-          const opcionesHead = hostEl.querySelectorAll(".data-table-head th")[12];
+          const opcionesHead = hostEl.querySelectorAll("thead th")[12];
           const actions = row.children[12].querySelector(".data-table-actions");
-          const selectHead = hostEl.querySelector(".data-table-head th[data-check] input");
+          const selectHead = hostEl.querySelector("thead th[data-check] input");
           const selectCell = row.children[0].querySelector("input[type='checkbox']");
           return {
             montoDelta: Math.abs(textRect(montoHead).right - textRect(montoCell).right),
@@ -401,7 +401,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
           ["tx-8", "tx-7", "tx-6", "tx-5", "tx-2"],
         );
         assert.equal(
-          await main.locator(".data-table-head input[type='checkbox']").evaluate((el) => el.indeterminate),
+          await main.locator("thead th[data-check] input").evaluate((el) => el.indeterminate),
           true,
         );
         assert.equal(await main.locator(".data-table-bar").isHidden(), false);
