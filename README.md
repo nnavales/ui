@@ -30,11 +30,15 @@ Components with behavior expose `init` / `of` / `destroy` on their export.
 components (Button, Input, Badge, and similar) need only their classes in
 the markup.
 
-Two CSS entry points ship:
+Three CSS entry points ship:
 
 - `styles.css`: the full bundle, tokens plus every component.
 - `core.css`: tokens, themes and base only. Import it once if you load
   component CSS yourself.
+- `pdf.css`: the PDF bundle. Foundation plus document components only
+  (tables, cards, charts, code blocks, figures), with the print layer
+  applied last: white paper, physical `--u` scale, page-break rules.
+  Use it alone when generating documents, no screen-only CSS ships.
 
 Themes are scopes, not builds. Dark is the default. Light is opt-in:
 

@@ -58,10 +58,28 @@ const coreCss = HEADER + inlined;
 const css = coreCss + "\n" +
   componentFiles.map((file) => read(file).trim()).join("\n\n") + "\n";
 
+// PDF bundle: foundation without print, the document-relevant component
+// subset, then the print layer last so it wins every cascade tie.
+const PDF_COMPONENTS = new Set([
+  "avatar", "badge", "breadcrumb", "button", "card", "chart", "checkbox",
+  "code-block", "data-table", "empty", "field", "input", "item", "kbd",
+  "label", "metric-card", "mermaid", "native-select", "pagination",
+  "progress", "radio", "separator", "switch", "table", "textarea",
+]);
+const pdfFoundation = ["tokens.css", "themes.css", "fonts.css", "utilities.css", "base.css"]
+  .map((file) => read(`src/styles/${file}`).trimEnd())
+  .join("\n\n");
+const pdfCss = HEADER + pdfFoundation + "\n\n" +
+  componentFiles
+    .filter((file) => PDF_COMPONENTS.has(file.split("/")[2]))
+    .map((file) => read(file).trim())
+    .join("\n\n") + "\n\n" + read("src/styles/print.css").trim() + "\n";
+
 if (css.includes(ROOT)) fail("generated CSS contains an absolute build path");
 
 write("system/dist/ui-library-core.css", coreCss);
 write("system/dist/ui-library.css", css);
+write("system/dist/ui-library-pdf.css", pdfCss);
 
 const fontDir = resolve(ROOT, "src/styles/fonts");
 mkdirSync(resolve(ROOT, "system/dist/fonts"), { recursive: true });
@@ -74,5 +92,5 @@ const urlCount = (css.match(/url\("\.\/fonts\//g) || []).length;
 if (urlCount !== fontCount) fail(`font URL count ${urlCount} does not match font files ${fontCount}`);
 
 console.log(
-  `build-css: wrote system/dist/ui-library-core.css (${coreCss.length} bytes) + ui-library.css (${css.length} bytes), ${componentFiles.length} component sources, ${fontCount} fonts`,
+  `build-css: wrote system/dist/ui-library-core.css (${coreCss.length} bytes) + ui-library.css (${css.length} bytes) + ui-library-pdf.css (${pdfCss.length} bytes), ${componentFiles.length} component sources, ${fontCount} fonts`,
 );

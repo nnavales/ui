@@ -29,6 +29,7 @@ describe("system: package and artifacts", () => {
       pkg.exports["."]["style"],
       pkg.exports["./styles.css"],
       pkg.exports["./core.css"],
+      pkg.exports["./pdf.css"],
       pkg.exports["./bundle.js"],
     ]) {
       assert.ok(existsSync(resolve(ROOT, target)), `missing export target ${target}`);
@@ -48,6 +49,16 @@ describe("system: package and artifacts", () => {
     assert.ok(core.length < full.length, "core.css should be smaller than the full bundle");
     assert.ok(core.includes("--u:"), "core.css should carry the token foundation");
     assert.ok(!core.includes(".btn"), "core.css must not carry component styles");
+  });
+
+  it("pdf.css bundles only document components over the print layer", () => {
+    const pdf = read("system/dist/ui-library-pdf.css");
+    assert.ok(pdf.includes(".table-cell"), "pdf bundle missing table styles");
+    assert.ok(pdf.includes("@media print"), "pdf bundle missing the print layer");
+    assert.ok(pdf.includes("--bg: #ffffff"), "pdf bundle does not force white paper");
+    for (const absent of [".modal", ".sidebar", ".toast", ".command"]) {
+      assert.ok(!pdf.includes(absent), `pdf bundle must not carry ${absent}`);
+    }
   });
 
   it("every exported component name maps to a component directory", () => {

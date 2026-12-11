@@ -11,8 +11,35 @@
 @media print {
     :root {
         --u: 1mm;
+        color-scheme: light;
+        /* Paper is white whatever the screen theme was: force the light
+           token set so documents never print a gray wash or light text. */
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --foreground: #1c1f21;
+        --muted-foreground: #5b6669;
+        --border: #d3d9db;
+        --hover: #d8dddd;
+        --chart-grid: #9aa3a6;
+        --selection: #d2dadd;
+        --accent-rose: #a83269;
+        --accent-blue: #236da3;
+        --accent-sky: #176b85;
+        --accent-cyan: #08736c;
+        --accent-green: #287a38;
+        --accent-lilac: #7045a5;
+        --accent-yellow: #8a5c00;
+        --accent-orange: #a65a10;
+        --accent-red: #b3272e;
         /* A translucent hairline disappears on paper; print a solid one. */
         --edge: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 20%, var(--bg));
+    }
+
+    /* Interactive chrome never belongs on paper. */
+    .toast,
+    .tooltip-content,
+    .chart-card-modal {
+        display: none;
     }
 
     .container,
