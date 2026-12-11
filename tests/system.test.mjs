@@ -58,7 +58,7 @@ describe("system: package and artifacts", () => {
     assert.ok(pdf.includes("--bg: #ffffff"), "pdf bundle does not force white paper");
     assert.match(
       pdf,
-      /\.badge,\s*\.card,\s*\.chart-card,\s*\.code-block,\s*\.metric-card \{[^}]*border: 1px solid var\(--border\)/,
+      /\.badge,\s*\.card,\s*\.chart-card,\s*\.code-block,\s*\.metric-card \{[^}]*border: calc\(var\(--u\) \* 0\.4\) solid var\(--border\)/,
       "pdf bundle does not draw component outlines with real borders",
     );
     for (const absent of [".modal {", ".sidebar {", ".toast {", ".command {"]) {

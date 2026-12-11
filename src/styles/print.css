@@ -44,7 +44,7 @@
     .chart-card,
     .code-block,
     .metric-card {
-        border: 1px solid var(--border);
+        border: calc(var(--u) * 0.4) solid var(--border);
         box-shadow: none;
     }
 
