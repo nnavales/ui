@@ -281,6 +281,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
             };
           })(),
           hostRadius: getComputedStyle(el.closest(".data-table")).borderTopLeftRadius,
+          hostShadow: getComputedStyle(el.closest(".data-table")).boxShadow,
           badgeRadius: getComputedStyle(el.querySelector(".badge")).borderTopLeftRadius,
           selectedBg: el.querySelector('[data-selected="true"]') ? getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor : null,
           highlightedBg: getComputedStyle(el.querySelector('[data-highlighted="true"]')).backgroundColor,
@@ -301,9 +302,10 @@ describe("composed catalog entries", { concurrency: false }, () => {
         );
         assert.deepEqual(metrics.badgeBgs.length, 1, `badges share one neutral treatment: ${JSON.stringify(metrics.badgeBgs)}`);
         assert.equal(metrics.hostRadius, "0px", "table host is square like .table");
+        assert.match(metrics.hostShadow, /inset/, "host outer frame is the edge shadow");
         assert.equal(metrics.cellBorders.middle, "1px", "cells have vertical borders");
-        assert.equal(metrics.cellBorders.first, "1px", "first column closes the left edge");
-        assert.equal(metrics.cellBorders.last, "1px", "last column closes the right edge");
+        assert.equal(metrics.cellBorders.first, "0px", "left edge comes from the host edge ring, not a direct border");
+        assert.equal(metrics.cellBorders.last, "0px", "right edge comes from the host edge ring, not a direct border");
         assert.equal(metrics.cellBorders.headTop, "1px", "header row has a top border");
         assert.equal(metrics.badgeRadius, "4px", "badges use the tighter table radius");
         assert.equal(metrics.selectedBg, null, "no preset selection");

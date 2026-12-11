@@ -163,9 +163,10 @@
     border-inline-end: 1px solid var(--border);
 }
 
-.data-table .table-head:first-child,
-.data-table .table-cell:first-child {
-    border-inline-start: 1px solid var(--border);
+/* Outer sides are the host's --edge ring, not direct borders. */
+.data-table .table-head:last-child,
+.data-table .table-cell:last-child {
+    border-inline-end: 0;
 }
 
 .data-table [data-numeric] {
