@@ -9,6 +9,12 @@
     margin: 72px 72px 32px;
 }
 
+/* The cover bleeds to the sheet edge: no margins on its own page. */
+@page cover {
+    size: A4 portrait;
+    margin: 0;
+}
+
 @media print {
     :root {
         --u: 1mm;
@@ -72,6 +78,31 @@
     .metric-card {
         border: calc(var(--u) * 0.4) solid var(--border);
         box-shadow: none;
+    }
+
+    /* The cover owns its whole page: named page above removes the
+       margins, the negative margins below do the same job on engines
+       without named-page support (clipped at the sheet edge either way).
+       Anchoring the root in the cover context avoids a blank first
+       page; content sections opt back into the default page. */
+    html {
+        page: cover;
+    }
+
+    .page section:not(.pdf-cover),
+    .page hr {
+        page: auto;
+    }
+
+    .pdf-cover {
+        page: cover;
+        min-height: var(--page-height);
+        /* Literal 72px/32px mirror the @page margins above. */
+        margin: -72px -72px -32px;
+        padding: 72px 72px 32px;
+        border-radius: 0;
+        break-after: page;
+        page-break-after: always;
     }
 
     /* Interactive chrome never belongs on paper. */

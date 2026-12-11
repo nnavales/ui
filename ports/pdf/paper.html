@@ -14,19 +14,29 @@
   <body>
     <main class="page">
       <div class="stack" style="gap: calc(var(--u) * 2)">
-        <header class="stack" style="gap: var(--spacing-2)">
-          <span class="caption">UI LIBRARY · INFORME TÉCNICO</span>
-          <h1 class="heading-1">Una escala, todos los medios</h1>
-          <p class="detail">
-            Diseño y consumo de un sistema de diseño en JavaScript y CSS puros para web, PDF y PNG
-          </p>
-          <div class="cluster" style="gap: var(--spacing-3)">
-            <span class="badge">v2.0.0</span>
-            <span class="detail">Diciembre de 2026</span>
-            <span class="detail">53 componentes</span>
-            <span class="detail">Sin dependencias</span>
+        <section class="pdf-cover">
+          <div class="ambient-background-content pdf-cover-content">
+            <div class="pdf-cover-brand">
+              <span class="pdf-cover-mark">ui-library</span>
+              <span class="badge">v2.0.0</span>
+            </div>
+            <div class="pdf-cover-main">
+              <span class="caption">INFORME TÉCNICO</span>
+              <h1 class="pdf-cover-title">Una escala, todos los medios</h1>
+              <p class="detail">
+                Diseño y consumo de un sistema de diseño en JavaScript y CSS puros para web, PDF
+                y PNG
+              </p>
+            </div>
+            <div class="pdf-cover-meta">
+              <span class="pdf-cover-authors">Nahuel Navales</span>
+              <span class="pdf-cover-date">Diciembre de 2026</span>
+            </div>
+            <p class="pdf-cover-acknowledgments">
+              Agradecimientos a las comunidades de Inter, Lucide y ECharts.
+            </p>
           </div>
-        </header>
+        </section>
 
         <section
           style="
@@ -48,7 +58,6 @@
           </div>
         </section>
 
-        <hr class="separator" />
 
         <section class="stack" style="gap: var(--spacing-2)">
           <h2 class="heading-2">1. Introducción</h2>
@@ -274,6 +283,11 @@
         title: "Peso por artefacto",
         legend: false,
       });
+
+      const ambient = UI.AmbientBackground.create();
+      ambient.classList.add("pdf-cover-ambient");
+      document.querySelector(".pdf-cover").prepend(ambient);
+      UI.AmbientBackground.init(ambient);
 
       UI.Icons.hydrate(document);
       UI.CodeBlock.init(document);
