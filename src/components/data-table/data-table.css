@@ -43,7 +43,7 @@
     border-spacing: 0;
     table-layout: fixed;
     /* Dense content size, one step below a plain table. */
-    font-size: calc(var(--u) * 3.25);
+    font-size: var(--text-table);
 }
 
 .data-table thead .table-head {
@@ -203,12 +203,13 @@
     vertical-align: middle;
 }
 
-/* Equal inline padding in centered columns keeps their center true. */
+/* Equal inline padding in centered columns keeps their center true,
+   with a little air on each side of the checkbox / buttons. */
 .data-table .table-cell[data-check],
 .data-table .table-cell[data-options],
 .data-table thead .table-head[data-check],
 .data-table thead .table-head[data-options] {
-    padding-inline: var(--spacing-2);
+    padding-inline: var(--spacing-3);
 }
 
 .data-table-primary {
@@ -220,8 +221,16 @@
     border-radius: calc(var(--u) * 1);
 }
 
-/* Clickable values inside cells (Button btn-link) ellipsize with the
-   cell. Icon buttons keep the Button centering untouched. */
+/* Controls inside cells inherit the table text size by default (the
+   consumer can still override per control), and clickable values
+   (Button btn-link) ellipsize with the cell. Icon buttons keep the
+   Button centering untouched. */
+.data-table .table-cell .btn,
+.data-table .table-cell .input,
+.data-table .table-cell .native-select {
+    font-size: inherit;
+}
+
 .data-table .table-cell .btn-link {
     max-inline-size: 100%;
     justify-content: flex-start;

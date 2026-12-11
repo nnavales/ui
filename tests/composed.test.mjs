@@ -352,6 +352,12 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 
         assert.equal(metrics.scrollOverflow, true, "30 rows overflow the bounded scrollport");
+        const definedWidths = await main.evaluate((hostEl) => ({
+          select: hostEl.querySelector("tbody td[data-check]").getBoundingClientRect().width,
+          options: hostEl.querySelector("tbody td[data-options]").getBoundingClientRect().width,
+        }));
+        assert.ok(definedWidths.select <= 64, `select column hugs its checkbox: ${JSON.stringify(definedWidths)}`);
+        assert.ok(definedWidths.options <= 64, `options column hugs its single button: ${JSON.stringify(definedWidths)}`);
         const headerTops = await main.locator("thead th").evaluateAll((ths) =>
           ths.flatMap((th) => {
             const node = [...(th.querySelector("button") ?? th).childNodes].find(

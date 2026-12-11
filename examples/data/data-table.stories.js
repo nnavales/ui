@@ -272,7 +272,7 @@ function createToTopButton() {
 function createMainTable({ wide = false } = {}) {
   const { host, scroll } = createHost({ label: "Transactions, January and February 2026" });
   host.style.setProperty("--height", "calc(var(--u) * 90)");
-  const widths = [5, 11, 6, 7, 6, 10, 6, 8, 8, 7, 8, 9, 10];
+  const widths = [undefined, 11, 6, 7, 6, 10, 6, 8, 8, 7, 8, 9, undefined];
 
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
@@ -422,7 +422,7 @@ function buildStory(wide) {
             <tbody>
               ${apiRow("Base", "data-table", "Host. Columnas propias: selección y opciones, centradas por defecto. El resto de las columnas lo define el consumidor.")}
               ${apiRow("Estructura", "data-table-scroll / thead / tbody", "Una sola tabla adentro del área scrolleable; el header queda pegado mientras scrollea el cuerpo. Selección y opciones van centradas.")}
-              ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
+              ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>. La columna de opciones sin ancho asignado se ajusta al mínimo que exigen sus botones.")}
               ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (esta demo).")}
               ${apiRow("Alineación", "td/th[data-numeric]", "Columnas numéricas a la derecha en header y celdas; selección y opciones centradas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / getSelectedIds() / datatableselectionchange', "El checkbox es la fuente de verdad: el estado inicial es su checked y <code>data-selected</code> lo sincroniza el controller. Sin barra incorporada: el consumidor lee la selección como prefiera.")}

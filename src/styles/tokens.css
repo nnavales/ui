@@ -32,6 +32,7 @@
 
     /* Type: modular scale: 12 / 14 / 16 / 20 / 24 px. */
     --text-xs: calc(var(--u) * 3);
+    --text-table: calc(var(--u) * 3.25);
     --text-sm: calc(var(--u) * 3.5);
     --text-md: calc(var(--u) * 4);
     --text-lg: calc(var(--u) * 5);

@@ -370,6 +370,67 @@ function mount(host: HTMLElement): DataTableController {
   if (scrollBox) listeners.push(() => scrollBox.removeEventListener("scroll", hideTooltip));
   listeners.push(() => window.removeEventListener("scroll", hideTooltip, { capture: true }));
 
+  // --- Defined columns auto width --------------------------------------------
+  // Without an assigned col width, the select and options columns shrink
+  // to their widest cell content (checkbox / buttons) and grow again when
+  // content changes. An explicit col width always wins.
+  const definedCol = (selector: string): { index: number; col: HTMLElement } | null => {
+    const th = head?.querySelector<HTMLTableCellElement>(selector);
+    const col = th
+      ? (host.querySelector("colgroup")?.children[th.cellIndex] as HTMLElement | undefined)
+      : undefined;
+    return th && col && !col.style.width ? { index: th.cellIndex, col } : null;
+  };
+  const autoCols = [definedCol("th[data-check]"), definedCol("th[data-options]")].flatMap((c) =>
+    c ? [c] : [],
+  );
+
+  const syncAutoWidths = (): void => {
+    if (!autoCols.length) return;
+    const tableW = host.querySelector("table")?.getBoundingClientRect().width ?? 0;
+    if (tableW <= 0) return;
+    const probe = document.createElement("div");
+    probe.style.cssText =
+      "position:absolute;visibility:hidden;display:flex;align-items:center;gap:var(--spacing-1);width:max-content";
+    document.body.append(probe);
+    for (const { index, col } of autoCols) {
+      let needed = 0;
+      const headerCell = head?.querySelector("tr")?.children[index];
+      const cells = [
+        ...(headerCell ? [headerCell as HTMLElement] : []),
+        ...[...(body?.querySelectorAll("td") ?? [])].filter((td) => td.cellIndex === index),
+      ];
+      for (const cell of cells) {
+        probe.replaceChildren(...[...cell.childNodes].map((n) => n.cloneNode(true)));
+        const cs = getComputedStyle(cell);
+        const w =
+          probe.offsetWidth +
+          parseFloat(cs.paddingLeft) +
+          parseFloat(cs.paddingRight) +
+          parseFloat(cs.borderLeftWidth) +
+          parseFloat(cs.borderRightWidth);
+        if (w > needed) needed = w;
+      }
+      // A percentage survives the fixed layout's leftover distribution; a
+      // pixel width there would just grow back toward an equal share.
+      if (needed > 0) col.style.width = `${(needed / tableW) * 100}%`;
+    }
+    probe.remove();
+  };
+  syncAutoWidths();
+  if (autoCols.length) {
+    const autoObserver = "ResizeObserver" in window ? new ResizeObserver(() => syncAutoWidths()) : null;
+    autoObserver?.observe(host);
+    const autoMutations = new MutationObserver(() => syncAutoWidths());
+    if (body) autoMutations.observe(body, { childList: true, subtree: true });
+    document.fonts?.ready.then(() => syncAutoWidths()).catch(() => {});
+    listeners.push(() => {
+      autoObserver?.disconnect();
+      autoMutations.disconnect();
+      for (const { col } of autoCols) col.style.width = "";
+    });
+  }
+
   // The checkbox is the source of truth for selection; data-selected is
   // styling this controller keeps in sync with it.
   for (const row of rows()) {
