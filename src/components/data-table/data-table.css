@@ -265,7 +265,7 @@
 }
 
 /* Back-to-top */
-/* Positioning only; the look comes from .btn .btn-icon .btn-default.
+/* Positioning only; the look comes from .btn .btn-icon .btn-action.
    The button itself runs larger than a control so its icon breathes. */
 .data-table-to-top {
     height: calc(var(--u) * 9);

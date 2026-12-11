@@ -262,7 +262,7 @@ function dataRowCells(data, checked) {
 function createToTopButton() {
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "btn btn-icon btn-default data-table-to-top";
+  button.className = "btn btn-icon btn-action data-table-to-top";
   button.hidden = true;
   button.setAttribute("aria-label", "Back to top");
   button.append(Icons.create("chevronUp"));
