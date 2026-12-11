@@ -268,7 +268,7 @@
 /* Positioning only; the look comes from .btn .btn-icon .btn-action.
    The button itself runs larger than a control so its icon breathes. */
 .data-table-to-top {
-    height: calc(var(--u) * 9);
+    height: calc(var(--u) * 8);
     position: absolute;
     inset-inline-end: var(--spacing-3);
     inset-block-end: var(--spacing-3);

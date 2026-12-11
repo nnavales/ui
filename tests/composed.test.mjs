@@ -405,7 +405,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
             el.hidden = true;
             return h;
           }),
-          36,
+          32,
           "back-to-top button runs a bit larger than a control",
         );
         assertNoErrors(errors, "datatable structure");
