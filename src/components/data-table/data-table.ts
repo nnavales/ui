@@ -300,15 +300,29 @@ function mount(host: HTMLElement): DataTableController {
     if (!(target instanceof Element)) return null;
     const cell = target.closest<HTMLElement>(".table-head, .table-cell");
     if (!cell) return null;
+    // Truncated exactly when the rendered content crosses the content
+    // box: that is when the ellipsis appears, on either side, whatever
+    // element between cursor and cell carries the text.
     const overflows = (el: HTMLElement): boolean => {
-      if (el.scrollWidth > el.clientWidth) return true;
-      // Text truncates against the content box, not the padding box, and
-      // end-aligned overflow spills left where scrollWidth cannot see it.
+      const box = el.getBoundingClientRect();
       const cs = getComputedStyle(el);
-      const contentW = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const contentLeft = box.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft);
+      const contentRight = box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight);
+      if (contentRight <= contentLeft) return false;
       const range = document.createRange();
       range.selectNodeContents(el);
-      return range.getBoundingClientRect().width > contentW + 0.5;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let last: Text | null = null;
+      let node: Node | null;
+      while ((node = walker.nextNode())) {
+        if (node.textContent?.trim()) last = node as Text;
+      }
+      if (last) {
+        const trailing = last.textContent?.match(/\s*$/)?.[0].length ?? 0;
+        range.setEnd(last, last.textContent!.length - trailing);
+      }
+      const r = range.getBoundingClientRect();
+      return r.left < contentLeft - 0.5 || r.right > contentRight + 0.5;
     };
     let el: Element | null = target;
     while (el) {

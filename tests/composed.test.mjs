@@ -504,6 +504,12 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal((await tip.innerText()).trim(), "1.045,00");
         await page.mouse.move(0, 0);
 
+        // Values that fit get no tooltip.
+        await rowById("tx-1").locator("td").nth(1).hover();
+        await page.waitForTimeout(600);
+        assert.equal(await page.locator(".tooltip-content:visible").count(), 0);
+        await page.mouse.move(0, 0);
+
         // Sort: the consumer comparator reorders rows by amount.
         const firstDataId = () =>
           main.locator("tbody tr[data-id^='tx-']").first().getAttribute("data-id");
