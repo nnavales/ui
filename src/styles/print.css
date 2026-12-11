@@ -35,6 +35,17 @@
         --edge: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 20%, var(--bg));
     }
 
+    /* Shadows are a screen technique; paper gets real borders so the
+       outline rasterizes crisp in every PDF engine. */
+    .badge,
+    .card,
+    .chart-card,
+    .code-block,
+    .metric-card {
+        border: 1px solid var(--border);
+        box-shadow: none;
+    }
+
     /* Interactive chrome never belongs on paper. */
     .toast,
     .tooltip-content,
