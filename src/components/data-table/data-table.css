@@ -231,11 +231,19 @@
     display: block;
 }
 
-/* Edit-mode controls draw no edge and no border. Focus keeps an inner
-   outline so the focused field stays visible without a resting line. */
+/* Edit-mode controls look like plain table text: no box, no edge, no
+   border, no chevron. Focus keeps an inner outline so the focused field
+   stays visible without a resting line. */
 .data-table tbody tr[data-editing="true"] .input,
 .data-table tbody tr[data-editing="true"] .native-select {
+    background: transparent;
+    border-radius: 0;
     box-shadow: none;
+    padding-inline: 0;
+}
+
+.data-table tbody tr[data-editing="true"] .native-select-wrapper::after {
+    display: none;
 }
 
 .data-table tbody tr[data-editing="true"] .input:focus-visible,

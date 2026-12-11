@@ -247,6 +247,33 @@ function mount(host: HTMLElement): DataTableController {
   host.addEventListener("click", onActionClick);
   listeners.push(() => host.removeEventListener("click", onActionClick));
 
+  // Clicking a row value edits it directly: the row enters edit mode and
+  // that cell's control takes focus (a select opens). Action elements,
+  // form controls and the select/options columns are left alone.
+  const onCellClick = (event: MouseEvent): void => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || target.closest("[data-action], a, button, input, select, textarea, [data-check], [data-options]")) return;
+    const cell = target.closest<HTMLElement>(".table-cell");
+    const row = cell?.closest<HTMLElement>("tr");
+    const id = row ? rowId(row) : "";
+    if (!cell || !row || !id) return;
+    if (editingRow !== row) startEdit(id);
+    const control = cell.querySelector<HTMLElement>("[data-edit-field], input.input, textarea.input, select.native-select");
+    if (!control) return;
+    control.focus();
+    if (control instanceof HTMLSelectElement) {
+      try {
+        control.showPicker();
+      } catch {
+        // showPicker unsupported here; the focused select still opens on click.
+      }
+    } else if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement) {
+      control.select();
+    }
+  };
+  host.addEventListener("click", onCellClick);
+  listeners.push(() => host.removeEventListener("click", onCellClick));
+
   // --- Infinite scroll + back to top ---------------------------------------
   const sentinel = document.createElement("div");
   sentinel.className = "data-table-sentinel";
