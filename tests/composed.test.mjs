@@ -334,7 +334,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
           const selectCell = row.children[0].querySelector("input[type='checkbox']");
           return {
             montoDelta: Math.abs(textRect(montoHead).right - textRect(montoCell).right),
-            opcionesDelta: Math.abs(center(textRect(opcionesHead)) - center(actions.getBoundingClientRect())),
+            opcionesDelta: Math.abs(center(opcionesHead.getBoundingClientRect()) - center(actions.getBoundingClientRect())),
             selectDelta: Math.abs(center(selectHead.getBoundingClientRect()) - center(selectCell.getBoundingClientRect())),
           };
         });
@@ -345,6 +345,11 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 
         assert.equal(metrics.scrollOverflow, true, "30 rows overflow the bounded scrollport");
+        assert.equal(
+          await main.locator("thead th[data-options]").getAttribute("aria-label"),
+          "Options",
+          "options header carries the localized name without visible text",
+        );
         const wideMetrics = await hosts.nth(2).locator(".data-table-scroll").evaluate((el) => ({
           tableWidth: el.querySelector("table").getBoundingClientRect().width,
           hOverflow: el.scrollWidth - el.clientWidth,

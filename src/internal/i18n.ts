@@ -60,6 +60,7 @@ const strings: Dict = {
   "dataTable.sortAscending": { en: "Sort ascending", es: "Ordenar ascendente" },
   "dataTable.sortDescending": { en: "Sort descending", es: "Ordenar descendente" },
   "dataTable.selectAll": { en: "Select all rows", es: "Seleccionar todas las filas" },
+  "dataTable.options": { en: "Options", es: "Opciones" },
   // Mermaid
   "mermaid.unavailable": { en: "Diagram renderer unavailable", es: "Renderizador de diagramas no disponible" },
   "mermaid.error": { en: "Could not render diagram", es: "No se pudo renderizar el diagrama" },

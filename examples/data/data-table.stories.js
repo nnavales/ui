@@ -18,23 +18,6 @@ const apiRow = (type, value, description) =>
     <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
   </tr>`;
 
-// examples/icons.js only provides demo/sidebarCollapse glyphs; inline the
-// rest here, following its stroke svg pattern.
-const svgIcon = (paths) =>
-  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
-
-const ICONS = {
-  sort: svgIcon('<path d="m8 9 4-4 4 4"></path><path d="m8 15 4 4 4-4"></path>'),
-};
-
-const iconSpan = (markup, className = "") => {
-  const span = document.createElement("span");
-  if (className) span.className = className;
-  span.setAttribute("aria-hidden", "true");
-  span.innerHTML = markup;
-  return span;
-};
-
 const checkbox = ({ label, id = "", checked = false }) => {
   const input = document.createElement("input");
   input.type = "checkbox";
@@ -174,8 +157,8 @@ const sortableHeader = (text, sort, key, numeric = false) => {
   button.className = "data-table-sort";
   // Numeric headers put the icon before the label so the label's right
   // edge aligns with the values below it.
-  if (numeric) button.append(iconSpan(ICONS.sort, "data-table-sort-icon"), text);
-  else button.append(`${text} `, iconSpan(ICONS.sort, "data-table-sort-icon"));
+  if (numeric) button.append(Icons.create("sort", "data-table-sort-icon"), text);
+  else button.append(`${text} `, Icons.create("sort", "data-table-sort-icon"));
   th.append(button);
   return th;
 };
@@ -338,7 +321,7 @@ function createMainTable({ wide = false } = {}) {
     plainHeader("Categ."),
     plainHeader("Método"),
     plainHeader("Est."),
-    plainHeader("Opciones", "options"),
+    plainHeader("", "options"),
   );
   thead.append(headRow);
 
@@ -363,7 +346,7 @@ function createEmptyDemo() {
   table.className = "table";
   const thead = document.createElement("thead");
   const headRow = document.createElement("tr");
-  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric"), plainHeader("Mon."), plainHeader("Opciones", "options"));
+  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric"), plainHeader("Mon."), plainHeader("", "options"));
   thead.append(headRow);
 
   const tbody = document.createElement("tbody");

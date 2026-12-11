@@ -20,6 +20,7 @@ type IconRegistry = {
  calendar: string;
  search: string;
  trash: string;
+ sort: string;
 };
 
 type IconName = keyof IconRegistry;
@@ -51,6 +52,7 @@ const glyphs: IconRegistry = {
  calendar: svg('<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'),
  search: svg('<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>'),
  trash: svg('<path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path>'),
+ sort: svg('<path d="m17 11-5-5-5 5"></path><path d="m17 13-5 5-5-5"></path>'),
 };
 
 const iconLookup = glyphs as Record<string, string | undefined>;

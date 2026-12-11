@@ -50,6 +50,13 @@ function mount(host: HTMLElement): DataTableController {
   const toTop = host.querySelector<HTMLElement>(".data-table-to-top");
   const selectAll = head?.querySelector<HTMLInputElement>("input[type='checkbox']") ?? null;
 
+  // The options column carries no visible header text (its label depends
+  // on the table's language); give it the localized name for AT instead.
+  const optionsHead = head?.querySelector<HTMLElement>("th[data-options]");
+  if (optionsHead && !optionsHead.textContent.trim()) {
+    optionsHead.setAttribute("aria-label", t("dataTable.options", lang));
+  }
+
   const rowId = (row: HTMLElement): string => row.dataset.id ?? "";
 
   const rows = (): HTMLElement[] =>
