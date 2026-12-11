@@ -61,7 +61,7 @@ const css = coreCss + "\n" +
 // PDF bundle: foundation without print, the document-relevant component
 // subset, then the print layer last so it wins every cascade tie.
 const PDF_COMPONENTS = new Set([
-  "badge", "card", "chart", "code-block", "item", "metric-card", "mermaid",
+  "badge", "chart", "code-block", "item", "metric-card", "mermaid",
   "separator", "table",
 ]);
 const pdfFoundation = ["tokens.css", "themes.css", "fonts.css", "utilities.css", "base.css"]

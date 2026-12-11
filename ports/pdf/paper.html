@@ -28,14 +28,19 @@
           </div>
         </header>
 
-        <section class="card" style="padding: var(--spacing-3)">
+        <section
+          style="
+            border-inline-start: calc(var(--u) * 1) solid var(--border);
+            padding-inline-start: var(--spacing-4);
+          "
+        >
           <div class="stack" style="gap: var(--spacing-2)">
             <span class="caption">RESUMEN</span>
             <p class="body">
               Este documento presenta <strong>ui-library</strong>, un sistema de diseño en
               JavaScript y CSS sin dependencias de runtime. Una única variable, <code>--u</code>,
               deriva cada tamaño de tipo, espaciado, radio y control, de modo que el mismo marcado
-              se ve correcto en pantalla, en densidad compacta y en papel A4. Los motores
+              se ve correcto en pantalla y en papel A4. Los motores
               pesados son opcionales y se cargan bajo demanda: Prism para código, ECharts para
               gráficos y Pele para diagramas. Sin ellos, cada componente degrada mostrando su
               fuente en vez de romperse.
