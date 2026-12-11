@@ -275,7 +275,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
               middle: getComputedStyle(cells[3]).borderRightWidth,
               first: getComputedStyle(cells[0]).borderLeftWidth,
               last: getComputedStyle(cells[cells.length - 1]).borderRightWidth,
-              headTop: getComputedStyle(el.querySelector(".data-table-head-cell")).borderTopWidth,
+              headTopLine: (() => { const cs = getComputedStyle(el, "::before"); return `${cs.height}:${cs.backgroundColor}`; })(),
             };
           })(),
           hostRadius: getComputedStyle(el.closest(".data-table")).borderTopLeftRadius,
@@ -302,7 +302,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(metrics.cellBorders.middle, "1px", "cells have vertical borders");
         assert.equal(metrics.cellBorders.first, "1px", "first column closes the left edge");
         assert.equal(metrics.cellBorders.last, "1px", "last column closes the right edge");
-        assert.equal(metrics.cellBorders.headTop, "1px", "header row has a top border");
+        assert.match(metrics.cellBorders.headTopLine, /^1px:rgb\(/, "header top line paints inside the cell so it survives sticking");
         assert.equal(metrics.badgeRadius, "4px", "badges use the tighter table radius");
         assert.notEqual(metrics.selectedBg, metrics.highlightedBg, "selected and highlighted stay distinct neutrals");
 

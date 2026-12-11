@@ -29,7 +29,10 @@
 .data-table .data-table-table {
     width: 100%;
     min-inline-size: var(--width);
-    border-collapse: collapse;
+    /* Separate model: sticky header cells only stick reliably with it
+       (collapse breaks sticky th in some browsers). */
+    border-collapse: separate;
+    border-spacing: 0;
     table-layout: fixed;
     font-size: var(--text-sm);
     color: var(--foreground);
@@ -48,8 +51,21 @@
     overflow: hidden;
     text-overflow: ellipsis;
     background: var(--bg);
-    border-block-start: 1px solid var(--border);
     border-block-end: 1px solid var(--border);
+}
+
+/* Header top line lives on the scrollport: its top edge always coincides
+   with the header's, stuck or not, and neither a top border nor a cell
+   shadow survives sticking to that edge. */
+.data-table-scroll::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: var(--border-width);
+    background: var(--border);
+    z-index: calc(var(--z-sticky) + 1);
+    pointer-events: none;
 }
 
 .data-table-head-cell:first-child {
@@ -126,7 +142,6 @@
 .data-table-row {
     --control-h: calc(var(--control-height-md) - var(--border-width));
     height: var(--control-h);
-    border-block-end: 1px solid var(--border);
     transition: background-color var(--duration-fast) var(--ease-out);
 }
 
@@ -147,6 +162,7 @@
 }
 
 .data-table-cell {
+    border-block-end: 1px solid var(--border);
     padding: 0 var(--spacing-2);
     text-align: start;
     vertical-align: middle;
@@ -246,6 +262,7 @@
 
 /* Empty and loading states */
 .data-table-body .data-table-empty {
+    border-block-end: 1px solid var(--border);
     padding: var(--spacing-8);
     color: var(--muted-foreground);
     text-align: center;
