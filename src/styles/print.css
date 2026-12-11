@@ -38,7 +38,8 @@
     /* Interactive chrome never belongs on paper. */
     .toast,
     .tooltip-content,
-    .chart-card-modal {
+    .chart-card-modal,
+    .chart-card-expand {
         display: none;
     }
 
