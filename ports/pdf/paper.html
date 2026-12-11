@@ -17,7 +17,7 @@
         <header class="stack" style="gap: var(--spacing-2)">
           <span class="caption">UI LIBRARY · INFORME TÉCNICO</span>
           <h1 class="heading-1">Una escala, todos los medios</h1>
-          <p class="detail" style="margin: 0">
+          <p class="detail">
             Diseño y consumo de un sistema de diseño en JavaScript y CSS puros para web, PDF y PNG
           </p>
           <div class="cluster" style="gap: var(--spacing-3)">
@@ -31,7 +31,7 @@
         <section class="card" style="padding: var(--spacing-3)">
           <div class="stack" style="gap: var(--spacing-2)">
             <span class="caption">RESUMEN</span>
-            <p class="body" style="margin: 0">
+            <p class="body">
               Este documento presenta <strong>ui-library</strong>, un sistema de diseño en
               JavaScript y CSS sin dependencias de runtime. Una única variable, <code>--u</code>,
               deriva cada tamaño de tipo, espaciado, radio y control, de modo que el mismo marcado
@@ -46,15 +46,15 @@
         <hr class="separator" />
 
         <section class="stack" style="gap: var(--spacing-2)">
-          <h2 class="heading-2" style="margin: 0">1. Introducción</h2>
-          <p class="body" style="margin: 0">
+          <h2 class="heading-2">1. Introducción</h2>
+          <p class="body">
             La mayoría de los sistemas de diseño acumulan decisiones de tamaño por componente:
             un radio acá, un padding allá, un breakpoint más. El resultado es una interfaz que
             funciona en el navegador de desarrollo y se degrada en cuanto cambia el medio. Esta
             librería parte de la restricción opuesta: ningún componente puede elegir un tamaño
             que no derive de la escala global.
           </p>
-          <p class="body" style="margin: 0">
+          <p class="body">
             La consecuencia práctica es que la misma tabla, el mismo gráfico o el mismo bloque de
             código se imprimen sin retocar el marcado. El medio de impresión solo redefine
             <code>--u</code> a 1mm y deja que todo el sistema físico se recompute.
@@ -62,32 +62,32 @@
         </section>
 
         <section class="stack" style="gap: var(--spacing-2)">
-          <h2 class="heading-2" style="margin: 0">2. Principios</h2>
+          <h2 class="heading-2">2. Principios</h2>
           <div class="grid" style="--grid-min: 55mm">
             <div class="stack" style="gap: var(--spacing-1)">
               <span class="item-title">Una sola escala</span>
-              <p class="detail" style="margin: 0">
+              <p class="detail">
                 Cada token es un múltiplo de <code>--u</code>. Nadie elige un tamaño fuera de la
                 escala.
               </p>
             </div>
             <div class="stack" style="gap: var(--spacing-1)">
               <span class="item-title">Contextos, no números</span>
-              <p class="detail" style="margin: 0">
+              <p class="detail">
                 El consumidor selecciona un contexto del sistema. Nunca escribe tamaños por
                 control.
               </p>
             </div>
             <div class="stack" style="gap: var(--spacing-1)">
               <span class="item-title">Peers opcionales</span>
-              <p class="detail" style="margin: 0">
+              <p class="detail">
                 Prism, ECharts y Pele son opcionales. Sin ellos, el componente degrada mostrando
                 su fuente.
               </p>
             </div>
             <div class="stack" style="gap: var(--spacing-1)">
               <span class="item-title">Contrato uniforme</span>
-              <p class="detail" style="margin: 0">
+              <p class="detail">
                 Todo componente con comportamiento expone <code>init</code>, <code>of</code> y
                 <code>destroy</code>, con eventos DOM tipados.
               </p>
@@ -96,7 +96,7 @@
         </section>
 
         <section class="stack" style="gap: var(--spacing-2)">
-          <h2 class="heading-2" style="margin: 0">3. Arquitectura</h2>
+          <h2 class="heading-2">3. Arquitectura</h2>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Capas del sistema">
             <table class="table">
               <thead class="table-header">
@@ -133,22 +133,22 @@
         </section>
 
         <section class="stack" style="gap: var(--spacing-2)">
-          <h2 class="heading-2" style="margin: 0">4. Resultados</h2>
-          <p class="body" style="margin: 0">
+          <h2 class="heading-2">4. Resultados</h2>
+          <p class="body">
             El peso se midió comprimido, porque es lo que viaja por la red. El núcleo completo
             pesa menos que la mayoría de los frameworks de hojas de estilo, y cada motor opcional
             se paga solo si la página lo usa.
           </p>
           <div id="chart-host" style="height: calc(var(--u) * 72); break-inside: avoid"></div>
-          <p class="caption" style="margin: 0">
+          <p class="caption">
             Figura 1. Peso gzip por artefacto en kilobytes. Pele carga solo el chunk del tipo de
             diagrama usado.
           </p>
         </section>
 
         <section class="stack" style="gap: var(--spacing-2)">
-          <h2 class="heading-2" style="margin: 0">5. Ejemplo de consumo</h2>
-          <p class="body" style="margin: 0">
+          <h2 class="heading-2">5. Ejemplo de consumo</h2>
+          <p class="body">
             Una tabla de datos se declara con marcado común y atributos. Selección, orden y
             scroll infinito vienen del controller en pantalla; en papel se imprime como
             tabla común.
@@ -157,7 +157,7 @@
         </section>
 
         <section class="stack" style="gap: var(--spacing-2)">
-          <h2 class="heading-2" style="margin: 0">6. Datos</h2>
+          <h2 class="heading-2">6. Datos</h2>
           <table class="table">
             <thead class="table-header">
               <tr>
@@ -189,7 +189,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="caption" style="margin: 0">
+          <p class="caption">
             Tabla 1. La misma tabla de datos impresa como tabla común, sin controles
             interactivos.
           </p>
@@ -197,8 +197,8 @@
         </section>
 
         <section class="stack" style="gap: var(--spacing-2)">
-          <h2 class="heading-2" style="margin: 0">7. Conclusión</h2>
-          <p class="body" style="margin: 0">
+          <h2 class="heading-2">7. Conclusión</h2>
+          <p class="body">
             Un sistema de diseño no necesita más componentes: necesita menos decisiones. Cuando
             cada tamaño nace de una única variable, el catálogo web, la pantalla del producto y
             el papel dejan de ser tres sistemas que mantener y pasan a ser tres contextos del
@@ -207,7 +207,7 @@
         </section>
 
         <section class="stack" style="gap: var(--spacing-2)">
-          <h2 class="heading-2" style="margin: 0">Referencias</h2>
+          <h2 class="heading-2">Referencias</h2>
           <ol class="detail" style="margin: 0; padding-inline-start: var(--spacing-6)">
             <li>W3C. <em>CSS Paged Media Module Level 3</em>.</li>
             <li>W3C. <em>Web Content Accessibility Guidelines 2.2</em>, criterios 1.4.4 y 1.4.10.</li>
@@ -217,7 +217,7 @@
         </section>
 
         <hr class="separator" />
-        <p class="caption" style="margin: 0">
+        <p class="caption">
           ui-library v2.0.0 · Documento compuesto solo con componentes de la librería · Generado
           con la capa de impresión del sistema
         </p>
