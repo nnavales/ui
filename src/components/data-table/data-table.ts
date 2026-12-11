@@ -302,10 +302,13 @@ function mount(host: HTMLElement): DataTableController {
     if (!cell) return null;
     const overflows = (el: HTMLElement): boolean => {
       if (el.scrollWidth > el.clientWidth) return true;
-      // flex-end overflow spills to the left, where scrollWidth cannot see it.
+      // Text truncates against the content box, not the padding box, and
+      // end-aligned overflow spills left where scrollWidth cannot see it.
+      const cs = getComputedStyle(el);
+      const contentW = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const range = document.createRange();
       range.selectNodeContents(el);
-      return range.getBoundingClientRect().width > el.clientWidth + 0.5;
+      return range.getBoundingClientRect().width > contentW + 0.5;
     };
     let el: Element | null = target;
     while (el) {
