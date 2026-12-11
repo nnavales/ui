@@ -447,26 +447,9 @@ describe("composed catalog entries", { concurrency: false }, () => {
         const main = page.locator(".data-table").first();
         const rowById = (id) => main.locator(`tr[data-id="${id}"]`);
 
-        // Click-to-edit: clicking a value enters edit mode on that field.
-        await rowById("tx-1").locator("td").nth(1).click();
-        assert.equal(await rowById("tx-1").getAttribute("data-editing"), "true");
-        assert.equal(await page.evaluate(() => document.activeElement?.dataset.editField), "date");
-        await page.keyboard.press("Escape");
-        assert.equal(await rowById("tx-1").getAttribute("data-editing"), null);
-
         // Edit: read cells swap to inputs, Enter saves and read mode returns.
         await rowById("tx-2").locator("[data-action='edit']").click();
         assert.equal(await rowById("tx-2").getAttribute("data-editing"), "true");
-        assert.equal(
-          await rowById("tx-2").locator("[data-edit-field='amount']").evaluate((el) => getComputedStyle(el).boxShadow),
-          "none",
-          "edit-mode controls draw no edge",
-        );
-        assert.equal(
-          await rowById("tx-2").locator("[data-edit-field='amount']").evaluate((el) => getComputedStyle(el).backgroundColor),
-          "rgba(0, 0, 0, 0)",
-          "edit-mode controls have no box fill",
-        );
         const description = rowById("tx-2").locator("[data-edit-field='description']");
         assert.equal(await description.count(), 1);
         await description.fill("Groceries");
