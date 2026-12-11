@@ -398,6 +398,23 @@ function mount(host: HTMLElement): DataTableController {
     }, HIGHLIGHT_MS);
   };
 
+  // Header and body are sibling tables; keep their widths identical so
+  // columns line up even when the body scrollport loses scrollbar width.
+  const headTable = head?.querySelector("table");
+  const bodyTable = body?.closest("table");
+  if (headTable && bodyTable && "ResizeObserver" in window) {
+    const syncWidths = (): void => {
+      headTable.style.width = `${bodyTable.getBoundingClientRect().width}px`;
+    };
+    const widthObserver = new ResizeObserver(syncWidths);
+    widthObserver.observe(bodyTable);
+    syncWidths();
+    listeners.push(() => {
+      widthObserver.disconnect();
+      headTable.style.width = "";
+    });
+  }
+
   syncBar();
 
   return {

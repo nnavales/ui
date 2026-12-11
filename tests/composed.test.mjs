@@ -254,8 +254,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
         const metrics = await main.locator(".data-table-scroll").first().evaluate((el) => ({
           maxHeight: getComputedStyle(el).maxHeight,
           overflowY: getComputedStyle(el).overflowY,
-          headPosition: getComputedStyle(el.querySelector(".data-table-head-cell")).position,
-          headBorderBottom: getComputedStyle(el.querySelector(".data-table-head-cell")).borderBottomWidth,
+          headInScroll: el.contains(el.closest(".data-table").querySelector(".data-table-head")),
+          headBorderBottom: getComputedStyle(el.closest(".data-table").querySelector(".data-table-head-cell")).borderBottomWidth,
           tableLayout: getComputedStyle(el.querySelector(".data-table-table")).tableLayout,
           firstRowHeight: el.querySelector(".data-table-row").getBoundingClientRect().height,
           widths: (() => {
@@ -275,7 +275,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
               middle: getComputedStyle(cells[3]).borderRightWidth,
               first: getComputedStyle(cells[0]).borderLeftWidth,
               last: getComputedStyle(cells[cells.length - 1]).borderRightWidth,
-              headTopLine: (() => { const cs = getComputedStyle(el, "::before"); return `${cs.height}:${cs.backgroundColor}`; })(),
+              headTop: getComputedStyle(el.closest(".data-table").querySelector(".data-table-head-cell")).borderTopWidth,
             };
           })(),
           hostRadius: getComputedStyle(el.closest(".data-table")).borderTopLeftRadius,
@@ -285,7 +285,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         }));
         assert.equal(metrics.maxHeight, "none", "no bounded height by default: the page scrolls");
         assert.equal(metrics.overflowY, "auto");
-        assert.equal(metrics.headPosition, "sticky");
+        assert.equal(metrics.headInScroll, false, "header lives outside the scroll area");
         assert.equal(metrics.headBorderBottom, "1px");
         assert.equal(metrics.tableLayout, "fixed");
         assert.equal(metrics.firstRowHeight, 28, `rows total exactly one control height including border, got ${metrics.firstRowHeight}px`);
@@ -302,31 +302,37 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(metrics.cellBorders.middle, "1px", "cells have vertical borders");
         assert.equal(metrics.cellBorders.first, "1px", "first column closes the left edge");
         assert.equal(metrics.cellBorders.last, "1px", "last column closes the right edge");
-        assert.match(metrics.cellBorders.headTopLine, /^1px:rgb\(/, "header top line paints inside the cell so it survives sticking");
+        assert.equal(metrics.cellBorders.headTop, "1px", "header row has a top border");
         assert.equal(metrics.badgeRadius, "4px", "badges use the tighter table radius");
         assert.notEqual(metrics.selectedBg, metrics.highlightedBg, "selected and highlighted stay distinct neutrals");
 
-        // Right-aligned columns: header label and values share the right edge.
+        // Numeric columns share the right edge; the component-defined
+        // select and options columns share the center.
         const alignment = await main.evaluate((hostEl) => {
-          const textRight = (el) => {
+          const textRect = (el) => {
             const node = [...el.querySelectorAll("*"), el].map((n) => [...n.childNodes].find((c) => c.nodeType === 3 && c.textContent.trim())).find(Boolean);
             if (!node) return null;
             const range = document.createRange();
             range.selectNodeContents(node);
-            return range.getBoundingClientRect().right;
+            return range.getBoundingClientRect();
           };
+          const center = (r) => (r.left + r.right) / 2;
           const row = hostEl.querySelector(".data-table-row");
           const montoHead = hostEl.querySelector('th[data-sort-key="amount"] .data-table-sort');
           const montoCell = row.children[5];
           const opcionesHead = hostEl.querySelectorAll(".data-table-head-cell")[12];
           const actions = row.children[12].querySelector(".data-table-actions");
+          const selectHead = hostEl.querySelector(".data-table-head-cell--check input");
+          const selectCell = row.children[0].querySelector("input[type='checkbox']");
           return {
-            montoDelta: Math.abs(textRight(montoHead) - textRight(montoCell)),
-            opcionesDelta: Math.abs(textRight(opcionesHead) - actions.getBoundingClientRect().right),
+            montoDelta: Math.abs(textRect(montoHead).right - textRect(montoCell).right),
+            opcionesDelta: Math.abs(center(textRect(opcionesHead)) - center(actions.getBoundingClientRect())),
+            selectDelta: Math.abs(center(selectHead.getBoundingClientRect()) - center(selectCell.getBoundingClientRect())),
           };
         });
         assert.ok(alignment.montoDelta <= 2, `monto header aligns with values: ${JSON.stringify(alignment)}`);
-        assert.ok(alignment.opcionesDelta <= 2, `opciones actions align with header: ${JSON.stringify(alignment)}`);
+        assert.ok(alignment.opcionesDelta <= 2, `opciones actions center with header: ${JSON.stringify(alignment)}`);
+        assert.ok(alignment.selectDelta <= 2, `select checks center with header: ${JSON.stringify(alignment)}`);
 
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 

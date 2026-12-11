@@ -38,11 +38,9 @@
     color: var(--foreground);
 }
 
-/* Sticky lives on each th, not the thead: borders stay painted. */
+/* The header table sits outside the scroll area and never moves;
+   only the body table scrolls. */
 .data-table-head-cell {
-    position: sticky;
-    top: 0;
-    z-index: var(--z-sticky);
     padding: var(--spacing-1) var(--spacing-2);
     font-weight: var(--font-medium);
     text-align: start;
@@ -51,22 +49,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
     background: var(--bg);
+    border-block-start: 1px solid var(--border);
     border-block-end: 1px solid var(--border);
 }
 
-/* Header top line lives on the scrollport: its top edge always coincides
-   with the header's, stuck or not, and neither a top border nor a cell
-   shadow survives sticking to that edge. */
-.data-table-scroll::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: var(--border-width);
-    background: var(--border);
-    z-index: calc(var(--z-sticky) + 1);
-    pointer-events: none;
-}
+
 
 .data-table-head-cell:first-child {
     padding-inline-start: var(--spacing-3);
@@ -131,8 +118,7 @@
     justify-content: flex-end;
 }
 
-.data-table-select-all,
-.data-table-head-cell.data-table-check {
+.data-table-head-cell--check {
     width: calc(var(--u) * 10);
 }
 
@@ -194,15 +180,17 @@
     font-variant-numeric: tabular-nums;
 }
 
-.data-table-cell--muted {
-    color: var(--muted-foreground);
+/* The two columns the component defines, select and options, are
+   always centered, header cell and row cells alike. */
+.data-table-head-cell--check,
+.data-table-cell--check,
+.data-table-head-cell--options,
+.data-table-cell--options {
+    text-align: center;
 }
 
-/* Checkbox cells: header select-all and per-row checks. */
-.data-table-select-all,
-.data-table-cell--check,
-.data-table-check {
-    text-align: center;
+.data-table-cell--muted {
+    color: var(--muted-foreground);
 }
 
 .data-table-primary {
@@ -250,7 +238,7 @@
     display: flex;
     width: 100%;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
     gap: var(--spacing-1);
 }
 
