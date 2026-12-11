@@ -295,20 +295,22 @@ function mount(host: HTMLElement): DataTableController {
     tooltipEl.style.display = "none";
   };
 
-  const truncatorOf = (target: EventTarget | null): HTMLElement | null => {
-    // Nearest truncating box wins: a button's own text can clip inside
-    // the button while the cell around it does not overflow at all.
-    const el =
-      target instanceof Element
-        ? target.closest<HTMLElement>(".data-table-truncate, .btn, .table-head, .table-cell")
-        : null;
-    if (!el || el.scrollWidth <= el.clientWidth + 1) return null;
-    return el.innerText.trim() ? el : null;
+  // The cell is the stable identity; overflow may live on the cell, a
+  // truncating span or a button inside it (a button clips its own text
+  // while the cell around it does not overflow at all).
+  const truncatorOf = (target: EventTarget | null): { cell: HTMLElement; text: string } | null => {
+    const cell =
+      target instanceof Element ? target.closest<HTMLElement>(".table-head, .table-cell") : null;
+    if (!cell) return null;
+    const hit = [cell, ...cell.querySelectorAll<HTMLElement>(".data-table-truncate, .btn")].find(
+      (el) => el.scrollWidth > el.clientWidth && el.innerText.trim(),
+    );
+    return hit ? { cell, text: hit.innerText.trim() } : null;
   };
 
-  const showTooltip = (el: HTMLElement): void => {
+  const showTooltip = (el: HTMLElement, text: string): void => {
     tooltipTarget = el;
-    tooltipEl.textContent = el.innerText.trim();
+    tooltipEl.textContent = text;
     tooltipEl.style.display = "block";
     tooltipEl.style.visibility = "hidden";
     const rect = el.getBoundingClientRect();
@@ -323,17 +325,18 @@ function mount(host: HTMLElement): DataTableController {
   };
 
   const onTipOver = (event: MouseEvent): void => {
-    const el = truncatorOf(event.target);
-    if (el === pendingEl || el === tooltipTarget) return;
+    const hit = truncatorOf(event.target);
+    const cell = hit?.cell ?? null;
+    if (cell === pendingEl || cell === tooltipTarget) return;
     if (tooltipTimer) clearTimeout(tooltipTimer);
     tooltipTimer = undefined;
-    pendingEl = el;
-    if (tooltipTarget && tooltipTarget !== el) hideTooltip();
-    pendingEl = el;
-    if (!el) return;
+    if (tooltipTarget && tooltipTarget !== cell) hideTooltip();
+    pendingEl = cell;
+    if (!hit) return;
+    const targetCell = hit.cell;
     tooltipTimer = setTimeout(() => {
       tooltipTimer = undefined;
-      if (pendingEl === el) showTooltip(el);
+      if (pendingEl === targetCell) showTooltip(targetCell, hit.text);
     }, 350);
   };
 

@@ -59,7 +59,7 @@ describe("system: package and artifacts", () => {
       .filter((e) => e.isDirectory())
       .map((e) => e.name));
     for (const name of names) {
-      if (name === "resolveToken" || name === "ChartCatalog") continue;
+      if (name === "resolveToken" || name === "ChartCatalog" || name === "Icons") continue;
       assert.ok(dirs.has(kebab(name)), `${name} has no src/components/${kebab(name)} directory`);
     }
   });

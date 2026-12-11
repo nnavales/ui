@@ -19,6 +19,7 @@ type IconRegistry = {
  radioDot: string;
  calendar: string;
  search: string;
+ trash: string;
 };
 
 type IconName = keyof IconRegistry;
@@ -49,6 +50,7 @@ const glyphs: IconRegistry = {
  radioDot: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0a8 8 0 1 0 0 16a8 8 0 0 0 0-16z M8 4.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7z"></path></svg>',
  calendar: svg('<rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'),
  search: svg('<circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>'),
+ trash: svg('<path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path>'),
 };
 
 const iconLookup = glyphs as Record<string, string | undefined>;

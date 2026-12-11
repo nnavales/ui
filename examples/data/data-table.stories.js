@@ -1,4 +1,4 @@
-import { DataTable } from "ui-library";
+import { DataTable, Icons } from "ui-library";
 
 const cell = (title, node) => {
   const wrap = document.createElement("div");
@@ -25,12 +25,6 @@ const svgIcon = (paths) =>
 
 const ICONS = {
   sort: svgIcon('<path d="m8 9 4-4 4 4"></path><path d="m8 15 4 4 4-4"></path>'),
-  trash: svgIcon(
-    '<path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path>',
-  ),
-  arrowUp: svgIcon('<path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path>'),
-  check: svgIcon('<path d="M20 6 9 17l-5-5"></path>'),
-  x: svgIcon('<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>'),
 };
 
 const iconSpan = (markup, className = "") => {
@@ -119,20 +113,21 @@ const rateCell = (rate) => {
   return td;
 };
 
-const iconButton = (label, markup, action) => {
+const iconButton = (label, content, action) => {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "btn btn-icon";
   button.setAttribute("aria-label", label);
   if (action) button.dataset.action = action;
-  button.innerHTML = markup;
+  if (typeof content === "string") button.innerHTML = content;
+  else button.append(content);
   return button;
 };
 
 const actionsSpan = (description) => {
   const actions = document.createElement("span");
   actions.className = "data-table-actions";
-  actions.append(iconButton(`Delete row: ${description}`, ICONS.trash, "delete"));
+  actions.append(iconButton(`Delete row: ${description}`, Icons.create("trash"), "delete"));
   return actions;
 };
 
@@ -319,7 +314,7 @@ function createToTopButton() {
   button.className = "btn btn-icon btn-default data-table-to-top";
   button.hidden = true;
   button.setAttribute("aria-label", "Back to top");
-  button.innerHTML = ICONS.arrowUp;
+  button.append(Icons.create("chevronUp"));
   return button;
 }
 
