@@ -450,6 +450,11 @@ describe("composed catalog entries", { concurrency: false }, () => {
         // Edit: read cells swap to inputs, Enter saves and read mode returns.
         await rowById("tx-2").locator("[data-action='edit']").click();
         assert.equal(await rowById("tx-2").getAttribute("data-editing"), "true");
+        assert.equal(
+          await rowById("tx-2").locator("[data-edit-field='amount']").evaluate((el) => getComputedStyle(el).boxShadow),
+          "none",
+          "edit-mode controls draw no edge",
+        );
         const description = rowById("tx-2").locator("[data-edit-field='description']");
         assert.equal(await description.count(), 1);
         await description.fill("Groceries");
