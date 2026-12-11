@@ -69,4 +69,4 @@ The library ships intrinsic responsiveness first. It does not ship a responsive 
 
 The **Responsive** story renders the same layout in real iframes at `390`, `768`, `1024`, and `1440px`. It includes `.page`, `.grid-cards`, `.cluster`, `.container`, `.table-scroll`, `.code-block`, controls, cards, and tables. Code scrolls horizontally; it does not wrap.
 
-`npm run build` runs `check-web`, including responsive checks. `npm test` runs the full browser suite. Manual checks still needed: `200%` and `400%` zoom, reflow at `320px`, long words and wide cells, `data-input="touch"`, `data-density="compact"`, keyboard scrolling for `.table-scroll`, and WCAG 1.4.4 / 1.4.10.
+`npm run build` runs `check-web`, including responsive checks. `npm test` runs the full browser suite. Manual checks still needed: `200%` and `400%` zoom, reflow at `320px`, long words and wide cells, `data-density="compact"`, keyboard scrolling for `.table-scroll`, and WCAG 1.4.4 / 1.4.10.

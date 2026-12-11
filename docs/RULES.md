@@ -22,7 +22,6 @@ Consumers select a context. They never write sizes.
 |---|---|---|
 | Comfortable | default | `--u: 0.25rem`, follows browser zoom |
 | Compact | `[data-density="compact"]` | `--u: 0.21875rem` (12.5% smaller) |
-| Touch | `[data-input="touch"]` | Controls grow to 44px, type unchanged |
 | Print | `@media print` in `print.css` | `--u: 1mm`, physical units |
 
 A context overrides `--u` or control tokens derived from it. It never

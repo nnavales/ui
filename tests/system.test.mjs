@@ -103,10 +103,9 @@ describe("system: tokens and scales", () => {
     assert.match(tokens, /--page-width-full:\s*none/);
   });
 
-  it("keeps explicit compact and touch contexts and no automatic coarse sizing", () => {
+  it("keeps the explicit compact context and no automatic coarse sizing departure from explicit sizes", () => {
     const scales = read("src/styles/scales.css");
     assert.match(scales, /\[data-density="compact"\]/);
-    assert.match(scales, /\[data-input="touch"\]/);
     assert.doesNotMatch(scales, /pointer:\s*coarse/, "controls must not resize automatically on coarse pointers");
   });
 
@@ -145,7 +144,7 @@ describe("system: catalog integration", () => {
     }
   });
 
-  it("sidebar settings drive layout, scale, theme, density and touch", async () => {
+  it("sidebar settings drive layout, scale, theme and density", async () => {
     const loaded = await loadCatalog(browser, { viewport: { width: 1440, height: 900 } });
     const { page } = loaded;
     try {
@@ -185,11 +184,6 @@ describe("system: catalog integration", () => {
       assert.equal(await probeHeight(), 21);
       await page.click("#density-toggle");
       assert.equal(await probeHeight(), 28);
-
-      await page.click("#touch");
-      assert.equal(await page.evaluate(() => document.documentElement.dataset.input), "touch");
-      assert.equal(await probeHeight(), 44);
-      await page.click("#touch");
 
       const beforeTheme = await page.evaluate(() => document.documentElement.dataset.theme);
       await page.click("#theme");

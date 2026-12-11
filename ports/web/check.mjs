@@ -41,10 +41,6 @@ check(Math.abs(await unit() - 3.5) < 0.01, "compact --u is not 3.5px");
 if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - (await unit() * 6)) < 0.6, "compact button did not scale with --u");
 await page.click("#density-toggle");
 
-await page.click("#touch");
-if (await page.$(".btn")) check(Math.abs(await px(".btn", "height") - 44) < 0.6, "touch button is not 44px");
-check(Math.abs(await unit() - 4) < 0.01, "touch changed the global scale (it must not)");
-
 // Resolve through a real property: getPropertyValue() returns calc() verbatim.
 const jsTokens = await page.evaluate(() => {
   const resolve = (name, property = "font-size") => {
@@ -122,9 +118,6 @@ const tableScroll = await page.evaluate(() => {
 check(tableScroll.overflowX === "auto", `.table-scroll overflow-x is ${tableScroll.overflowX}`);
 check(tableScroll.scrollWidth > tableScroll.clientWidth, `.table-scroll has no local horizontal overflow: ${JSON.stringify(tableScroll)}`);
 
-if (await page.evaluate(() => document.documentElement.dataset.input === "touch")) {
-  await page.click("#touch");
-}
 for (const width of [320, 390, 768, 1024, 1440]) {
   await page.setViewportSize({ width, height: 800 });
   await page.waitForTimeout(60);
@@ -162,5 +155,5 @@ if (errors.length) {
 }
 console.log(
   `check-web: ok${only ? ` (only=${only})` : ""} ` +
-  `(default, compact and touch contexts; responsive grids, containers, viewports and reflow)`,
+  `(default and compact contexts; responsive grids, containers, viewports and reflow)`,
 );

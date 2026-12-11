@@ -224,13 +224,6 @@ document.getElementById("density-toggle").onclick = () => {
   else root.dataset.density = "compact";
   update();
 };
-document.getElementById("touch").onclick = () => {
-  root.style.removeProperty("--u");
-  if (root.dataset.input === "touch") delete root.dataset.input;
-  else root.dataset.input = "touch";
-  update();
-};
-
 const langSelect = document.getElementById("lang-select");
 if (langSelect) {
   langSelect.value = document.documentElement.lang || "en-US";

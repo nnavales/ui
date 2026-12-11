@@ -66,13 +66,13 @@ export const Overview = {
             ),
         ),
         layer(
-          "2. Context, density and touch",
-          `<p class="detail" style="margin:0"><code>[data-density="compact"]</code> on a container. On <code>@media (pointer: fine)</code>, <code>sm</code>, <code>md</code>, <code>lg</code> lower one multiplier. Compact also reduces inherited <code>--u</code>. <code>[data-input="touch"]</code> remains supported; it sets <code>md</code>, legacy <code>--control-height</code>, <code>--control-box</code>; touch <code>md</code> is restored inside compact when both attributes are used.</p>` +
+          "2. Context and density",
+          `<p class="detail" style="margin:0"><code>[data-density="compact"]</code> on a container. On <code>@media (pointer: fine)</code>, <code>sm</code>, <code>md</code>, <code>lg</code> lower one multiplier. Compact also reduces inherited <code>--u</code>.</p>` +
             table(
               ["Level", "Compact + fine", "Explicit always wins"],
               [
                 ["<code>sm</code>", "<code>calc(var(--u) * 5);</code>", "<code>.component-sm</code> selects <code>sm</code>; <code>--control-h</code> set on the control wins."],
-                ["<code>md</code>", "<code>calc(var(--u) * 6);</code>", "Default <code>md</code>; <code>[data-input=\"touch\"]</code> can restore touch <code>md</code>."],
+                ["<code>md</code>", "<code>calc(var(--u) * 6);</code>", "Default <code>md</code>."],
                 ["<code>lg</code>", "<code>calc(var(--u) * 7);</code>", "<code>.component-lg</code> selects <code>lg</code>; explicit <code>--control-h</code> wins."],
               ],
             ) +
@@ -96,7 +96,7 @@ export const Overview = {
           "When to use which",
           `<ol class="stack" style="gap:var(--spacing-2);margin:0">
             <li><strong>Scale:</strong> adjust global <code>--u</code>, contexts, or shared <code>--control-height-*</code>; no per-control class.</li>
-            <li><strong>Context:</strong> apply <code>[data-density="compact"]</code> or <code>[data-input="touch"]</code> to a container when every control in it needs a different size.</li>
+            <li><strong>Context:</strong> apply <code>[data-density="compact"]</code> to a container when every control in it needs a different size.</li>
             <li><strong>Exception:</strong> add <code>.component-sm</code> / <code>.component-lg</code>, or set <code>--control-h</code> on the control itself. Not wrappers.</li>
           </ol>` +
             `<p class="detail" style="margin:0">Also see <code>Sizes</code>, <code>Density</code>, <code>docs/RULES.md</code>, and <code>docs/RESPONSIVE.md</code>. Size explicitly only when shared scale and context do not produce the intended result.</p>`,
