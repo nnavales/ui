@@ -12,6 +12,10 @@
 @media print {
     :root {
         --u: 1mm;
+        /* Ligature glyphs subset without a clean Unicode mapping, so
+           copy-paste and screen readers extract private-use glyphs.
+           Printed text reads correctly, extracted text must too. */
+        font-variant-ligatures: none;
         /* Paper type scale, the only four text sizes on a printed page:
            principal once per document, section, body and caption. */
         --text-xl: 48px;

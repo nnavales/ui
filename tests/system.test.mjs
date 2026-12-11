@@ -56,6 +56,7 @@ describe("system: package and artifacts", () => {
     assert.ok(pdf.includes(".table-cell"), "pdf bundle missing table styles");
     assert.ok(pdf.includes("@media print"), "pdf bundle missing the print layer");
     assert.ok(pdf.includes("--bg: #ffffff"), "pdf bundle does not force white paper");
+    assert.ok(pdf.includes("font-variant-ligatures: none"), "pdf bundle does not disable ligatures for clean text extraction");
     assert.ok(pdf.includes("--text-xl: 48px"), "pdf bundle missing the 48px principal size");
     assert.ok(pdf.includes("--text-table: 15px"), "pdf bundle missing the 15px body size");
     assert.match(
