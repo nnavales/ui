@@ -175,8 +175,19 @@
     box-shadow: inset var(--border-width) 0 0 var(--border);
 }
 
-.data-table thead th:last-child {
-    box-shadow: inset calc(var(--border-width) * -1) 0 0 var(--border);
+/* Right side line lives on the host, where the edge ring already
+   draws the body's right side, so both segments share one x even
+   with a vertical scrollbar between table edge and host edge. */
+.data-table::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0;
+    width: var(--border-width);
+    background: var(--border);
+    z-index: calc(var(--z-sticky) + 1);
+    pointer-events: none;
 }
 
 /* The bottom edge is the host ring alone; the last row draws no border. */
