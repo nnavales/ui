@@ -278,7 +278,7 @@ function createMainTable({ wide = false } = {}) {
   const headRow = document.createElement("tr");
   headRow.append(
     selectAllHeader("dt-select-all"),
-    sortableHeader("Fecha", "descending", "date"),
+    sortableHeader("Fecha", "none", "date"),
     plainHeader("Tipo"),
     plainHeader("Desc."),
     plainHeader("Ctas.", "numeric"),

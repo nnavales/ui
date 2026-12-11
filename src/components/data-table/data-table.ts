@@ -109,6 +109,8 @@ function mount(host: HTMLElement): DataTableController {
   // only tracks aria-sort and emits for the consumer to re-render.
   const sortKeyOf = (th: HTMLElement): string | null => th.dataset.sortKey ?? null;
   const sortComparators = new Map<string, DataTableSortComparator>();
+  // Order at mount, restored whenever sorting clears back to none.
+  const initialOrder = rows().filter((r) => r.hasAttribute("data-id"));
 
   const setSortComparators = (
     comparators: Partial<Record<string, DataTableSortComparator>>,
@@ -133,6 +135,12 @@ function mount(host: HTMLElement): DataTableController {
       const sign = direction === "descending" ? -1 : 1;
       sortable.sort((a, b) => compare(a, b) * sign);
       for (const row of sortable) body.append(row);
+    } else if (!direction && body) {
+      const present = new Set(rows());
+      const restored = initialOrder.filter((r) => present.has(r));
+      const restoredSet = new Set(restored);
+      const extras = rows().filter((r) => r.hasAttribute("data-id") && !restoredSet.has(r));
+      for (const row of [...restored, ...extras]) body.append(row);
     }
     emit<DataTableSortChangeDetail>(host, "datatablesortchange", { key, direction });
   };

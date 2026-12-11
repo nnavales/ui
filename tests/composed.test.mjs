@@ -237,7 +237,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(await main.locator("tbody tr").count(), 30);
         assert.equal(
           await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"),
-          "descending",
+          "none",
         );
         assert.deepEqual(
           await main.locator('[data-selected="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
@@ -429,24 +429,28 @@ describe("composed catalog entries", { concurrency: false }, () => {
           );
         });
 
-        // Sort cycle from the initial descending state: asc -> none -> desc.
+        // Sort cycle from the unsorted default: desc -> asc -> none (restored).
         const dateSort = main.locator('th[data-sort-key="date"] .data-table-sort');
+        await dateSort.click();
+        assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), "descending");
         await dateSort.click();
         assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), "ascending");
         await dateSort.click();
         assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), null);
-        await dateSort.click();
-        assert.equal(await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"), "descending");
+        assert.equal(
+          await main.locator("tbody tr[data-id]").first().getAttribute("data-id"),
+          "tx-1",
+          "clearing the sort restores the initial row order",
+        );
 
         // Shift+click selects the range; the header box goes indeterminate.
         const boxes = main.locator('tbody tr input[type="checkbox"]');
         await boxes.first().click();
         await boxes.nth(3).click({ modifiers: ["Shift"] });
-        // After the descending date sort the DOM order is reversed, so the
-        // Shift range from the first row lands on tx-8..tx-5.
+        // The restored order starts at tx-1, so the Shift range is tx-1..tx-4.
         assert.deepEqual(
           await main.locator('[data-selected="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
-          ["tx-8", "tx-7", "tx-6", "tx-5"],
+          ["tx-1", "tx-2", "tx-3", "tx-4"],
         );
         assert.equal(
           await main.locator("thead th[data-check] input").evaluate((el) => el.indeterminate),
@@ -461,9 +465,10 @@ describe("composed catalog entries", { concurrency: false }, () => {
         );
 
         const log = await page.evaluate(() => window.__dtLog);
+        assert.ok(log.includes("sort:date:descending"), JSON.stringify(log));
         assert.ok(log.includes("sort:date:ascending"), JSON.stringify(log));
         assert.ok(log.includes("sort:null:null"), JSON.stringify(log));
-        assert.ok(log.includes("sel:tx-8,tx-7,tx-6,tx-5"), JSON.stringify(log));
+        assert.ok(log.includes("sel:tx-1,tx-2,tx-3,tx-4"), JSON.stringify(log));
         assertNoErrors(errors, "datatable interactions");
       } finally {
         await loaded.close();
