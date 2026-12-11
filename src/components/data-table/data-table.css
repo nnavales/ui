@@ -163,10 +163,25 @@
     border-inline-end: 1px solid var(--border);
 }
 
-/* Outer sides are the host's --edge ring, not direct borders. */
+/* Outer sides are the host's --edge ring, not direct borders. The
+   header's opaque background hides that ring, so its first and last
+   cells draw the side lines as inset shadows instead. */
 .data-table .table-head:last-child,
 .data-table .table-cell:last-child {
     border-inline-end: 0;
+}
+
+.data-table thead th:first-child {
+    box-shadow: inset var(--border-width) 0 0 var(--border);
+}
+
+.data-table thead th:last-child {
+    box-shadow: inset calc(var(--border-width) * -1) 0 0 var(--border);
+}
+
+/* The bottom edge is the host ring alone; the last row draws no border. */
+.data-table tbody tr:last-child .table-cell {
+    border-block-end: 0;
 }
 
 .data-table [data-numeric] {
