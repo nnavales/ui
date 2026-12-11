@@ -30,18 +30,14 @@
         --page-height: 1123px;
         --margin-top: 72px;
         --margin-bottom: 32px;
-        --margin-text: 108px;
-        --margin-visual: 72px;
-        --leading-body: 24px;
+                        --leading-body: 24px;
         --paragraph-spacing: 20px;
         --heading-spacing: 24px;
         --section-spacing: 40px;
         --list-spacing: 32px;
         --caption-leading: 16px;
-        --list-indent: 18px;
-        --list-text-indent: 24px;
-        --reference-indent: 11px;
-        color-scheme: light;
+                --list-text-indent: 24px;
+                color-scheme: light;
         /* Paper is white whatever the screen theme was: force the light
            token set so documents never print a gray wash or light text. */
         --bg: #ffffff;
@@ -91,18 +87,6 @@
         max-inline-size: var(--page-width);
     }
 
-    /* Text column insets from the visual margin; visuals (tables,
-       charts, code) keep the wider measure. */
-    .page p,
-    .page h1,
-    .page h2,
-    .page h3,
-    .page ol,
-    .page ul,
-    .page .card {
-        margin-inline: calc(var(--margin-text) - var(--margin-visual));
-    }
-
     .page p {
         margin-block-end: var(--paragraph-spacing);
     }
@@ -125,16 +109,9 @@
         margin-block-start: var(--section-spacing);
     }
 
+    .page ol,
     .page ul {
-        padding-inline-start: calc(var(--list-indent) + var(--list-text-indent));
-        margin-block: calc(var(--list-spacing) / 2);
-    }
-
-    /* References hang deeper: number clear of the text it introduces. */
-    .page ol {
-        padding-inline-start: calc(
-            var(--list-indent) + var(--list-text-indent) + var(--reference-indent)
-        );
+        padding-inline-start: var(--list-text-indent);
         margin-block: calc(var(--list-spacing) / 2);
     }
 
