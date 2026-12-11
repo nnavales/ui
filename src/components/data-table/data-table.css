@@ -41,6 +41,14 @@
     border-collapse: separate;
     border-spacing: 0;
     table-layout: fixed;
+    /* Dense content size: data rows read smaller than a plain table. */
+    font-size: var(--text-xs);
+}
+
+/* Edit controls match the row text size instead of jumping larger. */
+.data-table .input,
+.data-table .native-select {
+    font-size: inherit;
 }
 
 .data-table thead .table-head {
