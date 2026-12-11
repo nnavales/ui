@@ -21,11 +21,6 @@ export type DataTableRowActionDetail = {
 
 export type DataTableLoadMoreDetail = Record<string, never>;
 
-export type DataTableSavedDetail = {
-  id: string;
-  values: Record<string, string>;
-};
-
 export type DataTableController = ComponentController & {
   setSort(key: string | null, direction: DataTableSortDirection): void;
   getSort(): { key: string | null; direction: DataTableSortDirection };
@@ -33,8 +28,6 @@ export type DataTableController = ComponentController & {
   setSelectedIds(ids: string[]): void;
   clearSelection(): void;
   highlight(ids: string[]): void;
-  startEdit(id: string): void;
-  cancelEdit(): void;
   scrollToTop(): void;
 };
 
@@ -49,8 +42,6 @@ function mount(host: HTMLElement): DataTableController {
   let lastCheckedRow: HTMLElement | null = null;
   let pendingShift = false;
   let highlightTimer: ReturnType<typeof setTimeout> | undefined;
-  let editingRow: HTMLElement | null = null;
-  let editingSnapshot: Map<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, string> | null = null;
 
   const scrollBox = host.querySelector<HTMLElement>(".data-table-scroll");
   const head = host.querySelector<HTMLElement>("thead");
@@ -205,20 +196,7 @@ function mount(host: HTMLElement): DataTableController {
 
   const onKeyDown = (event: KeyboardEvent): void => {
     if (destroyed) return;
-    if (event.key === "Escape") {
-      if (editingRow) {
-        cancelEdit();
-        return;
-      }
-      clearSelection();
-    }
-    if (editingRow && event.key === "Enter") {
-      const target = event.target;
-      if (target instanceof HTMLElement && target.closest("tr[data-editing]")) {
-        event.preventDefault();
-        saveEdit();
-      }
-    }
+    if (event.key === "Escape") clearSelection();
   };
   host.addEventListener("keydown", onKeyDown);
   listeners.push(() => host.removeEventListener("keydown", onKeyDown));
@@ -230,18 +208,6 @@ function mount(host: HTMLElement): DataTableController {
     const row = button.closest<HTMLElement>("tr");
     const id = row ? rowId(row) : "";
     const action = button.dataset.action ?? "";
-    if (action === "edit") {
-      startEdit(id);
-      return;
-    }
-    if (action === "cancel-edit") {
-      cancelEdit();
-      return;
-    }
-    if (action === "save-edit") {
-      saveEdit();
-      return;
-    }
     emit<DataTableRowActionDetail>(host, "datatableaction", { action, id });
   };
   host.addEventListener("click", onActionClick);
@@ -288,95 +254,6 @@ function mount(host: HTMLElement): DataTableController {
     listeners.push(() => toTop.removeEventListener("click", onToTop));
   }
   onScroll();
-
-  // --- Inline editing -------------------------------------------------------
-  const editableOf = (row: HTMLElement): Array<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement> =>
-    findAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
-      row,
-      "[data-edit-field], input.input, textarea.input, select.native-select",
-    );
-
-  const isDirty = (): boolean => {
-    if (!editingRow || !editingSnapshot) return false;
-    let dirty = false;
-    editingSnapshot.forEach((original, input) => {
-      if (input.value !== original) dirty = true;
-    });
-    return dirty;
-  };
-
-  const syncSaveButton = (): void => {
-    if (!editingRow) return;
-    const save = editingRow.querySelector<HTMLButtonElement>("[data-action='save-edit']");
-    if (save) save.disabled = !isDirty();
-  };
-
-  function cancelEdit(): void {
-    if (!editingRow) return;
-    if (editingSnapshot) {
-      editingSnapshot.forEach((original, input) => {
-        input.value = original;
-      });
-    }
-    editingRow.removeAttribute("data-editing");
-    editingRow = null;
-    editingSnapshot = null;
-  }
-
-  function saveEdit(): void {
-    if (!editingRow) return;
-    if (editingSnapshot && !isDirty()) {
-      cancelEdit();
-      return;
-    }
-    const id = rowId(editingRow);
-    const values: Record<string, string> = {};
-    for (const input of editableOf(editingRow)) {
-      const field = (input as HTMLElement).dataset.editField ?? input.name ?? "";
-      if (field) values[field] = input.value;
-    }
-    const row = editingRow;
-    row.removeAttribute("data-editing");
-    editingRow = null;
-    editingSnapshot = null;
-    emit<DataTableSavedDetail>(host, "datatablesaved", { id, values });
-  }
-
-  function startEdit(id: string): void {
-    if (editingRow) cancelEdit();
-    const row = rows().find((candidate) => rowId(candidate) === id);
-    if (!row) return;
-    editingRow = row;
-    row.setAttribute("data-editing", "true");
-    editingSnapshot = new Map();
-    for (const input of editableOf(row)) {
-      editingSnapshot.set(input, input.value);
-    }
-    syncSaveButton();
-    const first = editableOf(row)[0];
-    first?.focus();
-    if (first instanceof HTMLInputElement || first instanceof HTMLTextAreaElement) first.select();
-  }
-
-  const onEditInput = (): void => {
-    if (editingRow) syncSaveButton();
-  };
-  host.addEventListener("input", onEditInput);
-  host.addEventListener("change", onEditInput);
-  listeners.push(() => host.removeEventListener("input", onEditInput));
-  listeners.push(() => host.removeEventListener("change", onEditInput));
-
-  // A row rendered already in edit form (data-editing) is adopted as-is:
-  // its current values become the snapshot a cancel restores.
-  const preEditing = rows().find((row) => row.hasAttribute("data-editing"));
-  if (preEditing) {
-    editingRow = preEditing;
-    editingSnapshot = new Map();
-    for (const input of editableOf(preEditing)) {
-      editingSnapshot.set(input, input.value);
-    }
-    syncSaveButton();
-  }
 
   const highlight = (ids: string[]): void => {
     for (const row of rows()) row.removeAttribute("data-highlighted");
@@ -498,8 +375,6 @@ function mount(host: HTMLElement): DataTableController {
     },
     clearSelection,
     highlight,
-    startEdit,
-    cancelEdit,
     scrollToTop,
     destroy(): void {
       destroyed = true;

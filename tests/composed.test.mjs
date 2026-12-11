@@ -234,7 +234,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(await page.locator(".data-table-error").count(), 0, "no error strip anywhere");
 
         const main = hosts.first();
-        assert.equal(await main.locator("tbody tr").count(), 31);
+        assert.equal(await main.locator("tbody tr").count(), 30);
         assert.equal(
           await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"),
           "descending",
@@ -248,9 +248,6 @@ describe("composed catalog entries", { concurrency: false }, () => {
           await main.locator('[data-highlighted="true"]').evaluateAll((els) => els.map((el) => el.dataset.id)),
           ["tx-4"],
         );
-        const editing = main.locator('[data-editing="true"]');
-        assert.equal(await editing.getAttribute("data-id"), "tx-editing");
-        assert.equal(await editing.locator("[data-action='save-edit']").isDisabled(), true);
 
         const metrics = await main.locator(".data-table-scroll").first().evaluate((el) => ({
           maxHeight: getComputedStyle(el).maxHeight,
@@ -347,7 +344,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
 
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 
-        assert.equal(metrics.scrollOverflow, true, "31 rows overflow the bounded scrollport");
+        assert.equal(metrics.scrollOverflow, true, "30 rows overflow the bounded scrollport");
         const wideMetrics = await hosts.nth(2).locator(".data-table-scroll").evaluate((el) => ({
           tableWidth: el.querySelector("table").getBoundingClientRect().width,
           hOverflow: el.scrollWidth - el.clientWidth,
@@ -360,7 +357,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
       }
     });
 
-    it("cycles sort, selects ranges with Shift, edits inline and clears with Escape", async () => {
+    it("cycles sort, selects ranges with Shift and clears with Escape", async () => {
       const loaded = await loadCatalog(browser, { only: "datatable", viewport: DESKTOP });
       try {
         const { page, errors } = loaded;
@@ -370,25 +367,10 @@ describe("composed catalog entries", { concurrency: false }, () => {
           el.addEventListener("datatablesortchange", (e) =>
             window.__dtLog.push(`sort:${e.detail.key}:${e.detail.direction}`),
           );
-          el.addEventListener("datatablesaved", (e) =>
-            window.__dtLog.push(`saved:${e.detail.id}:${e.detail.values.amount}`),
-          );
           el.addEventListener("datatableselectionchange", (e) =>
             window.__dtLog.push(`sel:${e.detail.selectedIds.join(",")}`),
           );
         });
-
-        // Inline edit of the pre-rendered editing row: dirty enables Save, Enter saves.
-        const amount = main.locator('[data-editing="true"] [data-edit-field="amount"]');
-        await amount.click();
-        await amount.fill("99.999");
-        assert.equal(await main.locator('[data-editing="true"] [data-action="save-edit"]').isDisabled(), false);
-        await page.keyboard.press("Enter");
-        await page.waitForFunction(
-          () => document.querySelector(".data-table")?.querySelectorAll('[data-editing="true"]').length === 0,
-          null,
-          { timeout: 5000 },
-        );
 
         // Sort cycle from the initial descending state: asc -> none -> desc.
         const dateSort = main.locator('th[data-sort-key="date"] .data-table-sort');
@@ -423,14 +405,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         );
         assert.equal(await main.locator(".data-table-bar").isHidden(), true);
 
-        // Edit action puts a read row into edit mode; Escape cancels it.
-        await main.locator("[data-action='edit']").first().click();
-        assert.equal(await main.locator('[data-editing="true"]').getAttribute("data-id"), "tx-8");
-        await page.keyboard.press("Escape");
-        assert.equal(await main.locator('[data-editing="true"]').count(), 0);
-
         const log = await page.evaluate(() => window.__dtLog);
-        assert.ok(log.includes("saved:tx-editing:99.999"), JSON.stringify(log));
         assert.ok(log.includes("sort:date:ascending"), JSON.stringify(log));
         assert.ok(log.includes("sort:null:null"), JSON.stringify(log));
         assert.ok(log.includes("sel:tx-8,tx-7,tx-6,tx-5"), JSON.stringify(log));
@@ -440,26 +415,12 @@ describe("composed catalog entries", { concurrency: false }, () => {
       }
     });
 
-    it("story demo edits, deletes, toggles status and sorts for real", async () => {
+    it("story demo deletes, toggles status and sorts for real", async () => {
       const loaded = await loadCatalog(browser, { only: "datatable", viewport: DESKTOP });
       try {
         const { page, errors } = loaded;
         const main = page.locator(".data-table").first();
         const rowById = (id) => main.locator(`tr[data-id="${id}"]`);
-
-        // Edit: read cells swap to inputs, Enter saves and read mode returns.
-        await rowById("tx-2").locator("[data-action='edit']").click();
-        assert.equal(await rowById("tx-2").getAttribute("data-editing"), "true");
-        const description = rowById("tx-2").locator("[data-edit-field='description']");
-        assert.equal(await description.count(), 1);
-        await description.fill("Groceries");
-        await page.keyboard.press("Enter");
-        await page.waitForFunction(
-          (id) => !document.querySelector(`tr[data-id="${id}"]`)?.hasAttribute("data-editing"),
-          "tx-2",
-          { timeout: 5000 },
-        );
-        assert.match(await rowById("tx-2").innerText(), /Groceries/);
 
         // Delete: the row leaves the DOM.
         await rowById("tx-3").locator("[data-action='delete']").click();

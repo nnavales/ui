@@ -25,7 +25,6 @@ const svgIcon = (paths) =>
 
 const ICONS = {
   sort: svgIcon('<path d="m8 9 4-4 4 4"></path><path d="m8 15 4 4 4-4"></path>'),
-  edit: svgIcon('<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>'),
   trash: svgIcon(
     '<path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path>',
   ),
@@ -57,6 +56,41 @@ const checkCell = ({ label, id = "", checked = false }) => {
   td.className = "table-cell";
   td.dataset.check = "";
   td.append(checkbox({ label, id, checked }));
+  return td;
+};
+
+const textCell = (text, numeric = false) => {
+  const td = document.createElement("td");
+  td.className = "table-cell";
+  if (numeric) td.dataset.numeric = "";
+  td.textContent = text;
+  return td;
+};
+
+const primaryCell = (text) => {
+  const td = document.createElement("td");
+  td.className = "table-cell";
+  const span = document.createElement("span");
+  span.className = "data-table-primary";
+  span.textContent = text;
+  td.append(span);
+  return td;
+};
+
+const descriptionCell = (text) => {
+  const td = document.createElement("td");
+  td.className = "table-cell";
+  const span = document.createElement("span");
+  span.className = "data-table-primary data-table-truncate";
+  span.textContent = text;
+  td.append(span);
+  return td;
+};
+
+const badgeCell = (type) => {
+  const td = document.createElement("td");
+  td.className = "table-cell";
+  td.append(badgeSpan(type));
   return td;
 };
 
@@ -98,7 +132,7 @@ const iconButton = (label, markup, action) => {
 const actionsSpan = (description) => {
   const actions = document.createElement("span");
   actions.className = "data-table-actions";
-  actions.append(iconButton(`Edit row: ${description}`, ICONS.edit, "edit"), iconButton(`Delete row: ${description}`, ICONS.trash, "delete"));
+  actions.append(iconButton(`Delete row: ${description}`, ICONS.trash, "delete"));
   return actions;
 };
 
@@ -121,29 +155,6 @@ const estadoCell = (status) => {
   button.dataset.action = "toggle-status";
   button.textContent = status;
   td.append(button);
-  return td;
-};
-
-const textSpan = (text, className = "") => {
-  const span = document.createElement("span");
-  if (className) span.className = className;
-  span.textContent = text;
-  return span;
-};
-
-// One cell, two stacked variants: reading and editing. The controller
-// swaps them through the row's data-editing attribute.
-const variantCell = (read, edit, attr = "") => {
-  const td = document.createElement("td");
-  td.className = "table-cell";
-  if (attr) td.dataset[attr] = "";
-  const readWrap = document.createElement("span");
-  readWrap.className = "data-table-read";
-  readWrap.append(read);
-  const editWrap = document.createElement("span");
-  editWrap.className = "data-table-edit";
-  editWrap.append(edit);
-  td.append(readWrap, editWrap);
   return td;
 };
 
@@ -282,76 +293,24 @@ function createRow(row, index = 0) {
   return tr;
 }
 
-const editingInput = (label, value, numeric = false, field = "") => {
-  const input = document.createElement("input");
-  input.type = "text";
-  input.className = "input";
-  if (numeric) input.dataset.numeric = "";
-  input.value = value;
-  input.setAttribute("aria-label", label);
-  if (field) input.dataset.editField = field;
-  return input;
-};
-
-const editingSelect = (label, options, selected, field = "") => {
-  const wrap = document.createElement("div");
-  wrap.className = "native-select-wrapper";
-  const select = document.createElement("select");
-  select.className = "native-select";
-  select.setAttribute("aria-label", label);
-  if (field) select.dataset.editField = field;
-  options.forEach((text) => {
-    const option = document.createElement("option");
-    option.textContent = text;
-    option.selected = text === selected;
-    select.append(option);
-  });
-  wrap.append(select);
-  return wrap;
-};
-
-const inlineActions = () => {
-  const save = iconButton("Save row", ICONS.check, "save-edit");
-  const cancel = iconButton("Cancel editing", ICONS.x, "cancel-edit");
-  const span = document.createElement("span");
-  span.className = "data-table-actions";
-  span.append(save, cancel);
-  return span;
-};
-
-// One row builder for both modes: editable cells stack their read and
-// edit variants, and data-editing decides which one shows. Only the
-// select and options columns are defined by the component; every other
-// column here is consumer markup.
+// Every column except select and options is consumer markup; the
+// component defines only those two.
 function dataRowCells(data, checked) {
   return [
     checkCell({ label: `Select row ${data.description}, ${data.date}`, checked }),
-    variantCell(textSpan(data.date, "data-table-primary"), editingInput("Date", data.date, false, "date")),
-    variantCell(badgeSpan(data.type), editingSelect("Type", ["ING", "EGR", "TRF"], data.type, "type")),
-    variantCell(textSpan(data.description, "data-table-primary data-table-truncate"), editingInput("Description", data.description, false, "description")),
-    variantCell(textSpan(data.accounts), editingInput("Installments", data.accounts, true, "accounts"), "numeric"),
-    variantCell(textSpan(data.amount), editingInput("Amount", data.amount, true, "amount"), "numeric"),
-    variantCell(textSpan(data.currency), editingSelect("Currency", ["ARS", "USD"], data.currency, "currency")),
+    primaryCell(data.date),
+    badgeCell(data.type),
+    descriptionCell(data.description),
+    textCell(data.accounts, true),
+    textCell(data.amount, true),
+    textCell(data.currency),
     rateCell(data.rate),
-    variantCell(textSpan(data.frequency, "data-table-truncate"), editingSelect("Frequency", ["Única", "Mensual", "Semanal"], data.frequency, "frequency")),
-    variantCell(textSpan(data.category, "data-table-truncate"), editingSelect("Category", ["Alimentación", "Vivienda", "Salud", "Transporte", "Entretenimiento", "Educación", "Ingresos", "Ahorro"], data.category, "category")),
+    truncatedCell(data.frequency),
+    truncatedCell(data.category),
     truncatedCell(data.payment),
     estadoCell(data.status),
-    variantCell(actionsSpan(data.description), inlineActions(), "options"),
+    actionsCell(data.description),
   ];
-}
-
-const bookstore = {
-  date: "15 Feb 2026", type: "EGR", description: "Bookstore", accounts: "1", amount: "24.300",
-  currency: "ARS", rate: "—", frequency: "Única", category: "Educación", payment: "Tarjeta", status: "Pendiente",
-};
-
-function createEditingRow() {
-  const tr = document.createElement("tr");
-  tr.dataset.id = "tx-editing";
-  tr.setAttribute("data-editing", "true");
-  tr.replaceChildren(...dataRowCells(bookstore, false));
-  return tr;
 }
 
 function createToTopButton() {
@@ -392,7 +351,6 @@ function createMainTable({ wide = false } = {}) {
   table.className = "table";
   const tbody = document.createElement("tbody");
   allTransactions.forEach((row, index) => tbody.append(createRow(row, index)));
-  tbody.append(createEditingRow());
 
   table.append(colgroup(widths), thead, tbody);
   scroll.append(table);
@@ -427,11 +385,9 @@ function createEmptyDemo() {
   return host;
 }
 
-// Makes the Default demo functional the way a consumer page would.
-// Edit needs no wiring: data-action="edit" is handled by the controller
-// through the read/edit variants each cell stacks. Delete removes the
-// row, the selection bar acts on the selection, a clickable value
-// toggles status, and sort reorders per the comparators below.
+// Makes the Default demo functional the way a consumer page would:
+// delete removes the row, the selection bar acts on the selection, a
+// clickable value toggles status, and sort reorders per the comparators.
 function wireMainDemo(host) {
   const tbody = host.querySelector("tbody");
   const byId = new Map(allTransactions.map((row, index) => [`tx-${index + 1}`, row]));
@@ -439,18 +395,6 @@ function wireMainDemo(host) {
 
   const rowEl = (id) => tbody.querySelector(`tr[data-id="${id}"]`);
   const checkedOf = (tr) => Boolean(tr?.querySelector("input[type='checkbox']")?.checked);
-
-  // On save the page persists and re-renders from the new values.
-  host.addEventListener("datatablesaved", (event) => {
-    const { id, values } = event.detail;
-    const data = byId.get(id);
-    if (!data) return;
-    for (const field of ["date", "type", "description", "accounts", "amount", "currency", "frequency", "category"]) {
-      if (values[field] != null) data[field] = values[field];
-    }
-    const tr = rowEl(id);
-    if (tr) tr.replaceChildren(...dataRowCells(data, checkedOf(tr)));
-  });
 
   host.addEventListener("datatableaction", (event) => {
     const { action, id } = event.detail;
@@ -545,11 +489,10 @@ function buildStory(wide) {
               ${apiRow("Alineación", "td/th[data-numeric]", "Columnas numéricas a la derecha en header y celdas; selección y opciones centradas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "El checkbox es la fuente de verdad: el estado inicial es su checked y <code>data-selected</code> lo sincroniza el controller. Barra oculta hasta seleccionar.")}
               ${apiRow("Orden", 'th[data-sort-key] / data-table-sort / aria-sort', "El consumidor pasa el método de orden por columna, un comparador por <code>data-sort-key</code>, y reordena las filas al recibir <code>datatablesortchange</code>.")}
-              ${apiRow("Edición", 'data-editing="true" / data-table-read / data-table-edit', "Cada celda editable apila su variante de lectura y de edición (Input, NativeSelect); <code>data-editing</code> alterna. Enter guarda, Escape cancela y restaura.")}
-              ${apiRow("Acciones", 'data-action="edit" / "save-edit" / "cancel-edit"', "En la columna de opciones, edit entra en edición y save/cancel cierran; cualquier otro <code>data-action</code> emite <code>datatableaction</code>.")}
+              ${apiRow("Acciones", "data-action", "La columna de opciones es libre: cualquier <code>data-action</code> (edit, delete,…) emite <code>datatableaction</code> y el consumidor decide.")}
               ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / badge', "Fila destacada y estado vacío con colspan. Pills con el componente Badge; sin acentos.")}
               ${apiRow("JS", "DataTable.init/of/destroy", "Inicializa selección, orden, edición inline, scroll infinito y resaltado.")}
-              ${apiRow("Eventos", "datatablesortchange / datatableselectionchange / datatableaction / datatableloadmore / datatablesaved", "Cualquier elemento con <code>data-action</code> dentro de una fila, incluidos los valores clickeables, emite <code>datatableaction</code>. Las mutaciones las maneja el consumidor.")}
+              ${apiRow("Eventos", "datatablesortchange / datatableselectionchange / datatableaction / datatableloadmore", "Cualquier elemento con <code>data-action</code> dentro de una fila, incluidos los valores clickeables, emite <code>datatableaction</code>. Las mutaciones las maneja el consumidor.")}
             </tbody>
           </table>
         </div>

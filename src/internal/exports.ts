@@ -44,7 +44,7 @@ export type { CodeBlockApi, CodeBlockController } from "../components/code-block
 export type { ComboboxChangeDetail, ComboboxController } from "../components/combobox/combobox.js";
 export type { CommandActionDetail, CommandController } from "../components/command/command.js";
 export type { ContextMenuActionDetail, ContextMenuController } from "../components/context-menu/context-menu.js";
-export type { DataTableApi, DataTableController, DataTableLoadMoreDetail, DataTableRowActionDetail, DataTableSavedDetail, DataTableSelectionChangeDetail, DataTableSortChangeDetail, DataTableSortDirection } from "../components/data-table/data-table.js";
+export type { DataTableApi, DataTableController, DataTableLoadMoreDetail, DataTableRowActionDetail, DataTableSelectionChangeDetail, DataTableSortChangeDetail, DataTableSortDirection } from "../components/data-table/data-table.js";
 export type { DatePickerApi, DatePickerChangeDetail, DatePickerController, DatePickerOptions, PickerValue, ValueInput } from "../components/date-picker/date-picker.js";
 export type { DropdownMenuActionDetail, DropdownMenuController } from "../components/dropdown-menu/dropdown-menu.js";
 export type { MetricCardActionDetail, MetricCardController } from "../components/metric-card/metric-card.js";
