@@ -152,6 +152,7 @@ for (const entry of entries) {
   const node = entry.story.render?.({ args: {}, globals: {} }, { id: entry.name, canvasElement: host });
   if (typeof node === "string") body.insertAdjacentHTML("beforeend", node);
   else if (node) body.append(node);
+  if (node instanceof Element && node.classList.contains("story-wide")) host.classList.add("story-wide");
   closeOpenStates(host);
 
   // Move each API block into a collapsible panel and expose a clear toggle in

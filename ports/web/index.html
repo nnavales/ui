@@ -71,6 +71,18 @@
                 background: var(--surface);
                 overflow: hidden;
             }
+            /* Wide stories break out of the page column to the full
+               content width (viewport minus sidebar and gutters). */
+            .story.story-wide {
+                width: calc(100vw - calc(var(--u) * 60) - var(--spacing-8));
+                margin-inline-start: calc(50% - 50vw + calc(var(--u) * 30) + var(--spacing-4));
+            }
+            @media (max-width: 900px) {
+                .story.story-wide {
+                    width: auto;
+                    margin-inline-start: 0;
+                }
+            }
             .story-header {
                 display: flex;
                 align-items: center;

@@ -368,7 +368,6 @@ function createToTopButton() {
 function createMainTable({ wide = false } = {}) {
   const { host, scroll } = createHost({ label: "Transactions, January and February 2026" });
   host.style.setProperty("--height", "calc(var(--u) * 90)");
-  if (wide) host.style.setProperty("--width", "calc(var(--u) * 380)");
   const widths = [5, 11, 6, 7, 6, 10, 6, 8, 8, 7, 8, 9, 10];
 
   const thead = document.createElement("thead");
@@ -512,7 +511,8 @@ function buildStory(wide) {
     root.style.width = "100%";
     root.style.minWidth = "0";
     root.style.boxSizing = "border-box";
-    root.style.maxWidth = "calc(var(--u) * 320)";
+    root.style.maxWidth = wide ? "none" : "calc(var(--u) * 320)";
+    if (wide) root.classList.add("story-wide");
 
     const examples = document.createElement("div");
     examples.style.display = "flex";

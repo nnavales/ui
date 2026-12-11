@@ -338,8 +338,12 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 
         assert.equal(metrics.scrollOverflow, true, "31 rows overflow the bounded scrollport");
-        const wideTableWidth = await hosts.nth(2).locator(".data-table-scroll table").evaluate((el) => el.getBoundingClientRect().width);
-        assert.ok(wideTableWidth >= 1500, `wide story table keeps real proportions, got ${wideTableWidth}px`);
+        const wideMetrics = await hosts.nth(2).locator(".data-table-scroll").evaluate((el) => ({
+          tableWidth: el.querySelector("table").getBoundingClientRect().width,
+          hOverflow: el.scrollWidth - el.clientWidth,
+        }));
+        assert.ok(wideMetrics.tableWidth >= 900, `wide story breaks out of the page column, got ${wideMetrics.tableWidth}px`);
+        assert.ok(wideMetrics.hOverflow <= 1, `wide story needs no internal horizontal scroll: ${JSON.stringify(wideMetrics)}`);
         assertNoErrors(errors, "datatable structure");
       } finally {
         await loaded.close();
