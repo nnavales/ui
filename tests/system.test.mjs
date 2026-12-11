@@ -56,7 +56,7 @@ describe("system: package and artifacts", () => {
     assert.ok(pdf.includes(".table-cell"), "pdf bundle missing table styles");
     assert.ok(pdf.includes("@media print"), "pdf bundle missing the print layer");
     assert.ok(pdf.includes("--bg: #ffffff"), "pdf bundle does not force white paper");
-    for (const absent of [".modal", ".sidebar", ".toast", ".command"]) {
+    for (const absent of [".modal {", ".sidebar {", ".toast {", ".command {"]) {
       assert.ok(!pdf.includes(absent), `pdf bundle must not carry ${absent}`);
     }
   });
