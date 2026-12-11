@@ -96,6 +96,7 @@
     .page p,
     .page h1,
     .page h2,
+    .page h3,
     .page .card {
         margin-inline: calc(var(--margin-text) - var(--margin-visual));
     }
