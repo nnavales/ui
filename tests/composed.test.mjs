@@ -301,7 +301,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
           `assigned 10% column holds its share: ${JSON.stringify(metrics.widths)}`,
         );
         assert.deepEqual(metrics.badgeBgs.length, 1, `badges share one neutral treatment: ${JSON.stringify(metrics.badgeBgs)}`);
-        assert.equal(metrics.hostRadius, "0px", "table host is square like .table");
+        assert.equal(metrics.hostRadius, "4px", "table corners carry a subtle radius");
         assert.match(metrics.hostShadow, /inset/, "host outer frame is the edge shadow");
         assert.equal(metrics.cellBorders.middle, "1px", "cells have vertical borders");
         assert.equal(metrics.cellBorders.first, "0px", "left edge comes from the host edge ring, not a direct border");
@@ -341,6 +341,13 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.ok(alignment.montoDelta <= 2, `monto header aligns with values: ${JSON.stringify(alignment)}`);
         assert.ok(alignment.opcionesDelta <= 2, `opciones actions center with header: ${JSON.stringify(alignment)}`);
         assert.ok(alignment.selectDelta <= 2, `select checks center with header: ${JSON.stringify(alignment)}`);
+        const trashCenter = await main.evaluate((hostEl) => {
+          const cell = hostEl.querySelector("tbody tr").children[12];
+          const svg = cell.querySelector("svg").getBoundingClientRect();
+          const rect = cell.getBoundingClientRect();
+          return { dx: Math.abs((svg.left + svg.right) / 2 - (rect.left + rect.right) / 2), dy: Math.abs((svg.top + svg.bottom) / 2 - (rect.top + rect.bottom) / 2) };
+        });
+        assert.ok(trashCenter.dx <= 1 && trashCenter.dy <= 1, `trash icon sits at the cell center: ${JSON.stringify(trashCenter)}`);
 
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 
@@ -380,6 +387,16 @@ describe("composed catalog entries", { concurrency: false }, () => {
           await main.locator(".data-table-to-top svg").evaluate((el) => getComputedStyle(el).width),
           "20px",
           "back-to-top icon renders larger than the button default",
+        );
+        assert.equal(
+          await main.locator(".data-table-to-top").evaluate((el) => {
+            el.hidden = false;
+            const h = el.getBoundingClientRect().height;
+            el.hidden = true;
+            return h;
+          }),
+          36,
+          "back-to-top button runs a bit larger than a control",
         );
         assertNoErrors(errors, "datatable structure");
       } finally {

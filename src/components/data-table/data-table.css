@@ -10,7 +10,7 @@
     overflow: hidden;
     color: var(--foreground);
     background: var(--surface);
-    border-radius: 0;
+    border-radius: calc(var(--u) * 1);
     box-shadow: var(--edge);
 }
 
@@ -221,8 +221,9 @@
     border-radius: calc(var(--u) * 1);
 }
 
-/* Clickable values inside cells (Button btn-link) ellipsize with the cell. */
-.data-table .table-cell .btn {
+/* Clickable values inside cells (Button btn-link) ellipsize with the
+   cell. Icon buttons keep the Button centering untouched. */
+.data-table .table-cell .btn-link {
     max-inline-size: 100%;
     justify-content: flex-start;
     overflow: hidden;
@@ -256,8 +257,10 @@
 }
 
 /* Back-to-top */
-/* Positioning only; the look comes from .btn .btn-icon .btn-default. */
+/* Positioning only; the look comes from .btn .btn-icon .btn-default.
+   The button itself runs larger than a control so its icon breathes. */
 .data-table-to-top {
+    height: calc(var(--u) * 9);
     position: absolute;
     inset-inline-end: var(--spacing-3);
     inset-block-end: var(--spacing-3);
