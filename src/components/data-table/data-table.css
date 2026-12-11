@@ -10,6 +10,7 @@
     overflow: hidden;
     color: var(--foreground);
     background: var(--surface);
+    border-radius: 0;
     box-shadow: var(--edge);
 }
 
@@ -88,12 +89,10 @@
 .data-table-sort-icon {
     display: block;
     flex-shrink: 0;
-    inline-size: calc(var(--u) * 3);
-    block-size: calc(var(--u) * 3);
-    opacity: 0;
-    transition:
-        opacity var(--duration-fast) var(--ease-out),
-        transform var(--duration-fast) var(--ease-out);
+    inline-size: calc(var(--u) * 4);
+    block-size: calc(var(--u) * 4);
+    color: var(--muted-foreground);
+    transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .data-table-sort-icon svg {
@@ -102,14 +101,8 @@
     height: 100%;
 }
 
-.data-table-sort:hover .data-table-sort-icon,
-.data-table-sort:focus-visible .data-table-sort-icon {
-    opacity: 1;
-}
-
-.data-table thead th[aria-sort="ascending"] .data-table-sort-icon,
-.data-table thead th[aria-sort="descending"] .data-table-sort-icon {
-    opacity: 1;
+.data-table thead th[aria-sort] .data-table-sort-icon {
+    color: var(--foreground);
 }
 
 .data-table thead th[aria-sort="descending"] .data-table-sort-icon {
@@ -202,6 +195,12 @@
 .data-table [data-check],
 .data-table [data-options] {
     text-align: center;
+}
+
+/* The inline checkbox aligns on the text baseline by default; in this
+   column it must sit on the cell's vertical center instead. */
+.data-table [data-check] .checkbox {
+    vertical-align: middle;
 }
 
 /* Equal inline padding in centered columns keeps their center true. */
