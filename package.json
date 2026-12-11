@@ -2,6 +2,7 @@
   "name": "ui-library",
   "version": "2.0.0",
   "description": "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system.",
+  "author": "Nahuel Navales",
   "type": "module",
   "main": "./system/dist/esm/index.js",
   "module": "./system/dist/esm/index.js",
@@ -22,15 +23,13 @@
   },
   "files": [
     "docs/",
-    "system/dist/",
-    "vendor/"
+    "system/dist/"
   ],
   "sideEffects": [
     "**/*.css",
-    "vendor/**/*.js",
     "system/dist/esm/vendor-modules.js"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=20"
   },
