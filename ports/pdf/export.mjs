@@ -27,6 +27,10 @@ const page = await browser.newPage();
 await page.goto(pathToFileURL(input).href, { waitUntil: "networkidle" });
 await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
 await page.emulateMedia({ media: "print" });
+// Match the A4 layout width while JS callbacks can still run, so charts
+// and tables resize to the print box before the PDF rasterizes them.
+await page.setViewportSize({ width: 794, height: 1123 });
+await page.waitForTimeout(600);
 await page.pdf({
   path: output,
   format: "A4",

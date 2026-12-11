@@ -366,7 +366,11 @@ function baseOption(): ChartOption {
  const t = activeTokens();
  return {
  backgroundColor: "transparent",
- animationDuration: 600,
+ animationDuration:
+ typeof window !== "undefined" &&
+ (window.matchMedia("(print)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+ ? 0
+ : 600,
  animationEasing: "cubicOut",
  textStyle: { fontFamily: t.fontFamily, fontSize: 11, color: t.mutedForeground },
  grid: { top: 8, left: 8, right: 8, bottom: 8, containLabel: true },
@@ -1057,6 +1061,7 @@ registerCore1(ChartInternal);
 registerCore2(ChartInternal);
 registerAdvanced(ChartInternal);
 watchTheme();
+
 
 if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => { ChartInternal.refreshTokens(); }).catch(() => {});

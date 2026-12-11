@@ -226,3 +226,12 @@
         block-size: calc(var(--u) * 45);
     }
 }
+
+/* Print capture can race the renderer's resize observer; let the
+   browser scale the SVG into the print box instead of clipping it. */
+@media print {
+    .chart-card-canvas svg {
+        width: 100% !important;
+        height: 100% !important;
+    }
+}

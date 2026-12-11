@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Una escala, todos los medios — ui-library</title>
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <style>
+      h2 {
+        break-after: avoid;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="stack" style="gap: calc(var(--u) * 6)">
+        <header class="stack" style="gap: var(--spacing-2)">
+          <span class="caption">UI LIBRARY · INFORME TÉCNICO</span>
+          <h1 class="heading-1">Una escala, todos los medios</h1>
+          <p class="detail" style="margin: 0">
+            Diseño y consumo de un sistema de diseño en JavaScript y CSS puros para web, PDF y PNG
+          </p>
+          <div class="cluster" style="gap: var(--spacing-3)">
+            <span class="badge">v2.0.0</span>
+            <span class="detail">Diciembre de 2026</span>
+            <span class="detail">53 componentes</span>
+            <span class="detail">Sin dependencias</span>
+          </div>
+        </header>
+
+        <section class="card" style="padding: var(--spacing-4)">
+          <div class="stack" style="gap: var(--spacing-2)">
+            <span class="caption">RESUMEN</span>
+            <p class="body" style="margin: 0">
+              Este documento presenta <strong>ui-library</strong>, un sistema de diseño en
+              JavaScript y CSS sin dependencias de runtime. Una única variable, <code>--u</code>,
+              deriva cada tamaño de tipo, espaciado, radio y control, de modo que el mismo marcado
+              se ve correcto en pantalla, en densidad compacta y en papel A4. Los motores
+              pesados son opcionales y se cargan bajo demanda: Prism para código, ECharts para
+              gráficos y Pele para diagramas. Sin ellos, cada componente degrada mostrando su
+              fuente en vez de romperse.
+            </p>
+          </div>
+        </section>
+
+        <hr class="separator" />
+
+        <section class="stack" style="gap: var(--spacing-3)">
+          <h2 class="heading-2" style="margin: 0">1. Introducción</h2>
+          <p class="body" style="margin: 0">
+            La mayoría de los sistemas de diseño acumulan decisiones de tamaño por componente:
+            un radio acá, un padding allá, un breakpoint más. El resultado es una interfaz que
+            funciona en el navegador de desarrollo y se degrada en cuanto cambia el medio. Esta
+            librería parte de la restricción opuesta: ningún componente puede elegir un tamaño
+            que no derive de la escala global.
+          </p>
+          <p class="body" style="margin: 0">
+            La consecuencia práctica es que la misma tabla, el mismo gráfico o el mismo bloque de
+            código se imprimen sin retocar el marcado. El medio de impresión solo redefine
+            <code>--u</code> a 1mm y deja que todo el sistema físico se recompute.
+          </p>
+        </section>
+
+        <section class="stack" style="gap: var(--spacing-3)">
+          <h2 class="heading-2" style="margin: 0">2. Principios</h2>
+          <div class="grid" style="--grid-min: 55mm">
+            <div class="stack" style="gap: var(--spacing-1)">
+              <span class="item-title">Una sola escala</span>
+              <p class="detail" style="margin: 0">
+                Cada token es un múltiplo de <code>--u</code>. Nadie elige un tamaño fuera de la
+                escala.
+              </p>
+            </div>
+            <div class="stack" style="gap: var(--spacing-1)">
+              <span class="item-title">Contextos, no números</span>
+              <p class="detail" style="margin: 0">
+                El consumidor selecciona un contexto del sistema. Nunca escribe tamaños por
+                control.
+              </p>
+            </div>
+            <div class="stack" style="gap: var(--spacing-1)">
+              <span class="item-title">Peers opcionales</span>
+              <p class="detail" style="margin: 0">
+                Prism, ECharts y Pele son opcionales. Sin ellos, el componente degrada mostrando
+                su fuente.
+              </p>
+            </div>
+            <div class="stack" style="gap: var(--spacing-1)">
+              <span class="item-title">Contrato uniforme</span>
+              <p class="detail" style="margin: 0">
+                Todo componente con comportamiento expone <code>init</code>, <code>of</code> y
+                <code>destroy</code>, con eventos DOM tipados.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="stack" style="gap: var(--spacing-3)">
+          <h2 class="heading-2" style="margin: 0">3. Arquitectura</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Capas del sistema">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="table-head">Capa</th>
+                  <th class="table-head">Responsabilidad</th>
+                  <th class="table-head">Salida</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="table-cell">Tokens</th></td>
+                  <td class="table-cell">Escala única, temas claro y oscuro, tipografía</td>
+                  <td class="table-cell"><code>ui-library-core.css</code></td>
+                </tr>
+                <tr>
+                  <td class="table-cell">Componentes</td>
+                  <td class="table-cell">53 componentes con contrato uniforme</td>
+                  <td class="table-cell"><code>ui-library.css</code>, ESM, bundle clásico</td>
+                </tr>
+                <tr>
+                  <td class="table-cell">Peers</td>
+                  <td class="table-cell">Motores opcionales de código, gráficos y diagramas</td>
+                  <td class="table-cell"><code>prism.js</code>, <code>echarts.js</code>, Pele lazy</td>
+                </tr>
+                <tr>
+                  <td class="table-cell">Portales</td>
+                  <td class="table-cell">Catálogo web y exportación a PDF y PNG</td>
+                  <td class="table-cell"><code>ports/web</code>, <code>ports/pdf</code>, <code>ports/png</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="stack" style="gap: var(--spacing-3)">
+          <h2 class="heading-2" style="margin: 0">4. Resultados</h2>
+          <p class="body" style="margin: 0">
+            El peso se midió comprimido, porque es lo que viaja por la red. El núcleo completo
+            pesa menos que la mayoría de los frameworks de hojas de estilo, y cada motor opcional
+            se paga solo si la página lo usa.
+          </p>
+          <div id="chart-host" style="height: calc(var(--u) * 64); break-inside: avoid"></div>
+          <p class="caption" style="margin: 0">
+            Figura 1. Peso gzip por artefacto en kilobytes. Pele carga solo el chunk del tipo de
+            diagrama usado.
+          </p>
+        </section>
+
+        <section class="stack" style="gap: var(--spacing-3)">
+          <h2 class="heading-2" style="margin: 0">5. Ejemplo de consumo</h2>
+          <p class="body" style="margin: 0">
+            Una tabla de datos se declara con marcado común y atributos. Selección, orden y
+            scroll infinito vienen del controller; las columnas de selección y opciones se
+            centran y se ajustan solas al contenido.
+          </p>
+          <div id="code-host"></div>
+        </section>
+
+        <section class="stack" style="gap: var(--spacing-3)">
+          <h2 class="heading-2" style="margin: 0">6. Datos</h2>
+          <div class="data-table">
+            <div class="data-table-scroll" tabindex="0" role="region" aria-label="Transacciones de ejemplo">
+              <table class="table">
+                <colgroup>
+                  <col style="width: 8%" />
+                  <col style="width: 20%" />
+                  <col style="width: 42%" />
+                  <col style="width: 20%" />
+                  <col style="width: 10%" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th class="table-head" data-check scope="col">
+                      <input class="checkbox" type="checkbox" aria-label="Seleccionar todas las filas" />
+                    </th>
+                    <th class="table-head" scope="col">Fecha</th>
+                    <th class="table-head" scope="col">Descripción</th>
+                    <th class="table-head" data-numeric scope="col">Monto</th>
+                    <th class="table-head" data-options scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-id="t1">
+                    <td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Seleccionar fila: Sueldo, 01 Feb 2026" /></td>
+                    <td class="table-cell">01 Feb 2026</td>
+                    <td class="table-cell">Sueldo</td>
+                    <td class="table-cell" data-numeric>854.200</td>
+                    <td class="table-cell" data-options>
+                      <span class="data-table-actions">
+                        <button class="btn btn-icon" type="button" aria-label="Eliminar fila: Sueldo" data-action="delete"><span data-icon="trash"></span></button>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-id="t2">
+                    <td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Seleccionar fila: Supermercado, 02 Feb 2026" /></td>
+                    <td class="table-cell">02 Feb 2026</td>
+                    <td class="table-cell">Supermercado</td>
+                    <td class="table-cell" data-numeric>32.450</td>
+                    <td class="table-cell" data-options>
+                      <span class="data-table-actions">
+                        <button class="btn btn-icon" type="button" aria-label="Eliminar fila: Supermercado" data-action="delete"><span data-icon="trash"></span></button>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-id="t3">
+                    <td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Seleccionar fila: Alquiler, 05 Feb 2026" /></td>
+                    <td class="table-cell">05 Feb 2026</td>
+                    <td class="table-cell">Alquiler</td>
+                    <td class="table-cell" data-numeric>385.000</td>
+                    <td class="table-cell" data-options>
+                      <span class="data-table-actions">
+                        <button class="btn btn-icon" type="button" aria-label="Eliminar fila: Alquiler" data-action="delete"><span data-icon="trash"></span></button>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr data-id="t4">
+                    <td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Seleccionar fila: Farmacia, 09 Feb 2026" /></td>
+                    <td class="table-cell">09 Feb 2026</td>
+                    <td class="table-cell">Farmacia</td>
+                    <td class="table-cell" data-numeric>18.750</td>
+                    <td class="table-cell" data-options>
+                      <span class="data-table-actions">
+                        <button class="btn btn-icon" type="button" aria-label="Eliminar fila: Farmacia" data-action="delete"><span data-icon="trash"></span></button>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="caption" style="margin: 0">
+            Tabla 1. La columna de opciones no lleva título visible y se ajusta al botón que
+            contiene.
+          </p>
+        </section>
+
+        <section class="stack" style="gap: var(--spacing-3)">
+          <h2 class="heading-2" style="margin: 0">7. Conclusión</h2>
+          <p class="body" style="margin: 0">
+            Un sistema de diseño no necesita más componentes: necesita menos decisiones. Cuando
+            cada tamaño nace de una única variable, el catálogo web, la pantalla del producto y
+            el papel dejan de ser tres sistemas que mantener y pasan a ser tres contextos del
+            mismo sistema.
+          </p>
+        </section>
+
+        <section class="stack" style="gap: var(--spacing-2)">
+          <h2 class="heading-2" style="margin: 0">Referencias</h2>
+          <ol class="detail" style="margin: 0; padding-inline-start: var(--spacing-6)">
+            <li>W3C. <em>CSS Paged Media Module Level 3</em>.</li>
+            <li>W3C. <em>Web Content Accessibility Guidelines 2.2</em>, criterios 1.4.4 y 1.4.10.</li>
+            <li>Lucide Icons. <em>Iconos de código abierto para interfaces</em>.</li>
+            <li>Apache ECharts. <em>Framework de gráficos interactivos</em>.</li>
+          </ol>
+        </section>
+
+        <hr class="separator" />
+        <p class="caption" style="margin: 0">
+          ui-library v2.0.0 · Documento compuesto solo con componentes de la librería · Generado
+          con la capa de impresión del sistema
+        </p>
+      </div>
+    </main>
+
+    <script src="../../system/dist/prism.js"></script>
+    <script src="../../system/dist/echarts.js"></script>
+    <script src="../../system/dist/ui-library.js"></script>
+    <script>
+      const UI = window.UI;
+
+      // Code block (same builder pattern as the catalog story).
+      const block = document.createElement("div");
+      block.className = "code-block";
+      const header = document.createElement("div");
+      header.className = "code-block-header";
+      const name = document.createElement("span");
+      name.className = "code-block-filename";
+      name.textContent = "tabla.ts";
+      const copy = document.createElement("button");
+      copy.className = "code-block-copy";
+      copy.type = "button";
+      header.append(name, copy);
+      const pre = document.createElement("pre");
+      pre.className = "code-block-content";
+      const code = document.createElement("code");
+      code.className = "language-typescript";
+      code.textContent = [
+        'import { DataTable } from "ui-library";',
+        "",
+        "DataTable.init(document);",
+        "",
+        'document.querySelector(".data-table")',
+        '  .addEventListener("datatableaction", (evento) => {',
+        "    if (evento.detail.action === \"delete\") borrar(evento.detail.id);",
+        "  });",
+      ].join("\n");
+      pre.append(code);
+      block.append(header, pre);
+      document.getElementById("code-host").append(block);
+
+      // Chart from declarative JSON.
+      const chartHost = document.getElementById("chart-host");
+      chartHost.dataset.chart = JSON.stringify({
+        preset: "bar",
+        data: {
+          labels: ["Núcleo", "Prism", "Pele lazy", "ECharts"],
+          series: [{ name: "KB gzip", data: [87, 27, 1, 335] }],
+        },
+        title: "Peso por artefacto",
+        legend: false,
+      });
+
+      UI.Icons.hydrate(document);
+      UI.CodeBlock.init(document);
+      UI.Chart.init(document);
+      UI.DataTable.init(document);
+    </script>
+  </body>
+</html>
