@@ -395,6 +395,83 @@ function mount(host: HTMLElement): DataTableController {
     }, HIGHLIGHT_MS);
   };
 
+  // --- Truncation tooltip ---------------------------------------------------
+  // One shared tooltip element (system .tooltip-content styles) shown on
+  // hover over any cell whose content actually overflows its box.
+  const tooltipEl = document.createElement("span");
+  tooltipEl.className = "tooltip-content";
+  tooltipEl.setAttribute("role", "tooltip");
+  tooltipEl.style.display = "none";
+  document.body.append(tooltipEl);
+  let tooltipTimer: ReturnType<typeof setTimeout> | undefined;
+  let tooltipTarget: HTMLElement | null = null;
+  let pendingEl: HTMLElement | null = null;
+
+  const hideTooltip = (): void => {
+    if (tooltipTimer) {
+      clearTimeout(tooltipTimer);
+      tooltipTimer = undefined;
+    }
+    pendingEl = null;
+    tooltipTarget = null;
+    tooltipEl.style.display = "none";
+  };
+
+  const truncatorOf = (target: EventTarget | null): HTMLElement | null => {
+    const el =
+      target instanceof Element ? target.closest<HTMLElement>(".data-table-truncate, .table-cell") : null;
+    if (!el || el.scrollWidth <= el.clientWidth + 1) return null;
+    return el.innerText.trim() ? el : null;
+  };
+
+  const showTooltip = (el: HTMLElement): void => {
+    tooltipTarget = el;
+    tooltipEl.textContent = el.innerText.trim();
+    tooltipEl.style.display = "block";
+    tooltipEl.style.visibility = "hidden";
+    const rect = el.getBoundingClientRect();
+    const tipW = tooltipEl.offsetWidth;
+    const tipH = tooltipEl.offsetHeight;
+    const left = Math.min(Math.max(rect.left, 8), Math.max(8, window.innerWidth - tipW - 8));
+    const top =
+      rect.bottom + tipH + 8 <= window.innerHeight ? rect.bottom + 4 : Math.max(8, rect.top - tipH - 4);
+    tooltipEl.style.left = `${left}px`;
+    tooltipEl.style.top = `${top}px`;
+    tooltipEl.style.visibility = "visible";
+  };
+
+  const onTipOver = (event: MouseEvent): void => {
+    const el = truncatorOf(event.target);
+    if (el === pendingEl || el === tooltipTarget) return;
+    if (tooltipTimer) clearTimeout(tooltipTimer);
+    tooltipTimer = undefined;
+    pendingEl = el;
+    if (tooltipTarget && tooltipTarget !== el) hideTooltip();
+    pendingEl = el;
+    if (!el) return;
+    tooltipTimer = setTimeout(() => {
+      tooltipTimer = undefined;
+      if (pendingEl === el) showTooltip(el);
+    }, 350);
+  };
+
+  const onTipOut = (event: MouseEvent): void => {
+    const rel = event.relatedTarget;
+    const stillInside = (el: HTMLElement | null): boolean =>
+      Boolean(el && rel instanceof Node && el.contains(rel));
+    if (!stillInside(pendingEl)) pendingEl = null;
+    if (!stillInside(tooltipTarget)) hideTooltip();
+  };
+
+  host.addEventListener("mouseover", onTipOver);
+  host.addEventListener("mouseout", onTipOut);
+  scrollBox?.addEventListener("scroll", hideTooltip, { passive: true });
+  window.addEventListener("scroll", hideTooltip, { capture: true, passive: true });
+  listeners.push(() => host.removeEventListener("mouseover", onTipOver));
+  listeners.push(() => host.removeEventListener("mouseout", onTipOut));
+  if (scrollBox) listeners.push(() => scrollBox.removeEventListener("scroll", hideTooltip));
+  listeners.push(() => window.removeEventListener("scroll", hideTooltip, { capture: true }));
+
   // The checkbox is the source of truth for selection; data-selected is
   // styling this controller keeps in sync with it.
   for (const row of rows()) {
@@ -421,6 +498,8 @@ function mount(host: HTMLElement): DataTableController {
     scrollToTop,
     destroy(): void {
       destroyed = true;
+      hideTooltip();
+      tooltipEl.remove();
       if (highlightTimer) clearTimeout(highlightTimer);
       loadMoreObserver?.disconnect();
       sentinel.remove();

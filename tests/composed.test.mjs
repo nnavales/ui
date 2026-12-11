@@ -476,6 +476,13 @@ describe("composed catalog entries", { concurrency: false }, () => {
         await status.click();
         assert.equal((await rowById("tx-4").locator("[data-action='toggle-status']").innerText()).trim(), "Pendiente");
 
+        // Truncation: hovering a clipped value reveals the full text.
+        await rowById("tx-7").locator(".data-table-truncate").first().hover();
+        const tip = page.locator(".tooltip-content:visible");
+        await tip.waitFor({ state: "visible", timeout: 5000 });
+        assert.equal((await tip.innerText()).trim(), "Streaming subscription");
+        await page.mouse.move(0, 0);
+
         // Sort: the consumer comparator reorders rows by amount.
         const firstDataId = () =>
           main.locator("tbody tr[data-id^='tx-']").first().getAttribute("data-id");
