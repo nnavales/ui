@@ -46,7 +46,6 @@ function mount(host: HTMLElement): DataTableController {
   const scrollBox = host.querySelector<HTMLElement>(".data-table-scroll");
   const head = host.querySelector<HTMLElement>("thead");
   const body = host.querySelector<HTMLElement>("tbody");
-  const bar = host.querySelector<HTMLElement>(".data-table-bar");
   const toTop = host.querySelector<HTMLElement>(".data-table-to-top");
   const selectAll = head?.querySelector<HTMLInputElement>("input[type='checkbox']") ?? null;
 
@@ -67,20 +66,12 @@ function mount(host: HTMLElement): DataTableController {
 
   const selectedRows = (): HTMLElement[] => rows().filter((row) => rowCheckbox(row)?.checked);
 
-  const syncBar = (): void => {
-    const selected = selectedRows();
-    if (bar) bar.hidden = selected.length === 0;
-    const countEl = bar?.querySelector<HTMLElement>(".data-table-bar-count");
-    if (countEl && bar && !bar.hidden) {
-      const label = t("dataTable.selectedCount", lang).replace("{count}", String(selected.length));
-      countEl.textContent = label;
-    }
-    if (selectAll) {
-      const all = rows();
-      const checked = selected.length;
-      selectAll.checked = all.length > 0 && checked === all.length;
-      selectAll.indeterminate = checked > 0 && checked < all.length;
-    }
+  const syncSelectAll = (): void => {
+    if (!selectAll) return;
+    const all = rows();
+    const checked = selectedRows().length;
+    selectAll.checked = all.length > 0 && checked === all.length;
+    selectAll.indeterminate = checked > 0 && checked < all.length;
   };
 
   const setRowSelected = (row: HTMLElement, selected: boolean): void => {
@@ -93,7 +84,7 @@ function mount(host: HTMLElement): DataTableController {
   const clearSelection = (): void => {
     for (const row of rows()) setRowSelected(row, false);
     lastCheckedRow = null;
-    syncBar();
+    syncSelectAll();
     emit<DataTableSelectionChangeDetail>(host, "datatableselectionchange", { selectedIds: [] });
   };
 
@@ -103,7 +94,7 @@ function mount(host: HTMLElement): DataTableController {
     const end = Math.max(all.indexOf(from), all.indexOf(to));
     if (start < 0 || end < 0) return;
     for (let i = start; i <= end; i += 1) setRowSelected(all[i], selected);
-    syncBar();
+    syncSelectAll();
     emit<DataTableSelectionChangeDetail>(host, "datatableselectionchange", {
       selectedIds: selectedRows().map(rowId).filter(Boolean),
     });
@@ -165,7 +156,7 @@ function mount(host: HTMLElement): DataTableController {
       applyRange(lastCheckedRow, row, !allSelected);
     } else {
       setRowSelected(row, target.checked);
-      syncBar();
+      syncSelectAll();
       emit<DataTableSelectionChangeDetail>(host, "datatableselectionchange", {
         selectedIds: selectedRows().map(rowId).filter(Boolean),
       });
@@ -192,7 +183,7 @@ function mount(host: HTMLElement): DataTableController {
       const target = !all.every((row) => rowCheckbox(row)?.checked);
       for (const row of all) setRowSelected(row, target);
       lastCheckedRow = null;
-      syncBar();
+      syncSelectAll();
       emit<DataTableSelectionChangeDetail>(host, "datatableselectionchange", {
         selectedIds: selectedRows().map(rowId).filter(Boolean),
       });
@@ -370,7 +361,7 @@ function mount(host: HTMLElement): DataTableController {
     const box = rowCheckbox(row);
     if (box) setRowSelected(row, box.checked);
   }
-  syncBar();
+  syncSelectAll();
 
   return {
     setSort,
@@ -381,7 +372,7 @@ function mount(host: HTMLElement): DataTableController {
     setSelectedIds(ids: string[]): void {
       const wanted = new Set(ids);
       for (const row of rows()) setRowSelected(row, wanted.has(rowId(row)));
-      syncBar();
+      syncSelectAll();
     },
     clearSelection,
     highlight,

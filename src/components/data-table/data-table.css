@@ -254,30 +254,7 @@
     white-space: normal;
 }
 
-/* Selection bar and back-to-top */
-.data-table-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--spacing-3);
-    padding: var(--spacing-2) var(--spacing-3);
-    background: var(--surface);
-    border-block-start: 1px solid var(--border);
-}
-
-.data-table-bar[hidden] {
-    display: none;
-}
-
-.data-table-bar-count {
-    font-weight: var(--font-medium);
-}
-
-.data-table-bar-total {
-    color: var(--muted-foreground);
-    font-variant-numeric: tabular-nums;
-}
-
+/* Back-to-top */
 /* Positioning only; the look comes from .btn .btn-icon .btn-default. */
 .data-table-to-top {
     position: absolute;
@@ -290,7 +267,3 @@
     display: none;
 }
 
-/* Keep the floating button clear of the selection bar below the scrollport. */
-.data-table:has(> .data-table-bar:not([hidden])) .data-table-to-top {
-    inset-block-end: calc(var(--spacing-3) + var(--u) * 11);
-}

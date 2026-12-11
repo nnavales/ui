@@ -400,7 +400,6 @@ describe("composed catalog entries", { concurrency: false }, () => {
           await main.locator("thead th[data-check] input").evaluate((el) => el.indeterminate),
           true,
         );
-        assert.equal(await main.locator(".data-table-bar").isHidden(), false);
 
         await page.keyboard.press("Escape");
         await page.waitForFunction(
@@ -408,7 +407,6 @@ describe("composed catalog entries", { concurrency: false }, () => {
           null,
           { timeout: 5000 },
         );
-        assert.equal(await main.locator(".data-table-bar").isHidden(), true);
 
         const log = await page.evaluate(() => window.__dtLog);
         assert.ok(log.includes("sort:date:ascending"), JSON.stringify(log));

@@ -184,38 +184,6 @@ const colgroup = (widths) => {
   return group;
 };
 
-function createBar({ count, total, hidden = false }) {
-  const bar = document.createElement("div");
-  bar.className = "data-table-bar";
-  bar.hidden = hidden;
-
-  const countSpan = document.createElement("span");
-  countSpan.className = "data-table-bar-count";
-  countSpan.textContent = count;
-
-  const totalSpan = document.createElement("span");
-  totalSpan.className = "data-table-bar-total";
-  totalSpan.textContent = total;
-
-  const spacer = document.createElement("span");
-  spacer.className = "spacer";
-
-  const remove = document.createElement("button");
-  remove.type = "button";
-  remove.className = "btn btn-sm btn-destructive";
-  remove.dataset.action = "delete-selected";
-  remove.textContent = "Delete selected";
-
-  const clear = document.createElement("button");
-  clear.type = "button";
-  clear.className = "btn btn-sm btn-ghost";
-  clear.dataset.action = "clear-selection";
-  clear.textContent = "Clear";
-
-  bar.append(countSpan, totalSpan, spacer, remove, clear);
-  return bar;
-}
-
 function createHost({ label }) {
   const host = document.createElement("div");
   host.className = "data-table";
@@ -332,10 +300,7 @@ function createMainTable({ wide = false } = {}) {
 
   table.append(colgroup(widths), thead, tbody);
   scroll.append(table);
-  host.append(
-    createBar({ count: "3 selected", total: "ARS 12.340 · USD 10,20", hidden: true }),
-    createToTopButton(),
-  );
+  host.append(createToTopButton());
   return host;
 }
 
@@ -364,8 +329,8 @@ function createEmptyDemo() {
 }
 
 // Makes the Default demo functional the way a consumer page would:
-// delete removes the row, the selection bar acts on the selection, a
-// clickable value toggles status, and sort reorders per the comparators.
+// delete removes the row, a clickable value toggles status, and
+// sort reorders per the comparators.
 function wireMainDemo(host) {
   const tbody = host.querySelector("tbody");
   const byId = new Map(allTransactions.map((row, index) => [`tx-${index + 1}`, row]));
@@ -380,11 +345,6 @@ function wireMainDemo(host) {
     if (action === "delete") {
       rowEl(id)?.remove();
       ctrl?.setSelectedIds(ctrl.getSelectedIds());
-    } else if (action === "delete-selected") {
-      tbody.querySelectorAll('[data-selected="true"]').forEach((r) => r.remove());
-      ctrl?.clearSelection();
-    } else if (action === "clear-selection") {
-      ctrl?.clearSelection();
     } else if (action === "toggle-status") {
       const data = byId.get(id);
       if (!data) return;
@@ -465,7 +425,7 @@ function buildStory(wide) {
               ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
               ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (esta demo).")}
               ${apiRow("Alineación", "td/th[data-numeric]", "Columnas numéricas a la derecha en header y celdas; selección y opciones centradas; el resto a la izquierda.")}
-              ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "El checkbox es la fuente de verdad: el estado inicial es su checked y <code>data-selected</code> lo sincroniza el controller. Barra oculta hasta seleccionar.")}
+              ${apiRow("Selección", 'data-selected="true" / getSelectedIds() / datatableselectionchange', "El checkbox es la fuente de verdad: el estado inicial es su checked y <code>data-selected</code> lo sincroniza el controller. Sin barra incorporada: el consumidor lee la selección como prefiera.")}
               ${apiRow("Orden", 'th[data-sort-key] / data-table-sort / aria-sort', "El consumidor pasa el método de orden por columna, un comparador por <code>data-sort-key</code>, y reordena las filas al recibir <code>datatablesortchange</code>.")}
               ${apiRow("Acciones", "data-action", "La columna de opciones es libre: cualquier <code>data-action</code> (edit, delete,…) emite <code>datatableaction</code> y el consumidor decide.")}
               ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / badge', "Fila destacada y estado vacío con colspan. Pills con el componente Badge; sin acentos.")}

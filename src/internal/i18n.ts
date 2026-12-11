@@ -56,7 +56,6 @@ const strings: Dict = {
   "codeBlock.copyCode": { en: "Copy code", es: "Copiar código" },
   "codeBlock.copied": { en: "Copied", es: "Copiado" },
   // Data table
-  "dataTable.selectedCount": { en: "{count} selected", es: "{count} seleccionadas" },
   "dataTable.sortAscending": { en: "Sort ascending", es: "Ordenar ascendente" },
   "dataTable.sortDescending": { en: "Sort descending", es: "Ordenar descendente" },
   "dataTable.selectAll": { en: "Select all rows", es: "Seleccionar todas las filas" },
