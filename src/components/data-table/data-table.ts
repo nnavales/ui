@@ -418,8 +418,12 @@ function mount(host: HTMLElement): DataTableController {
   };
 
   const truncatorOf = (target: EventTarget | null): HTMLElement | null => {
+    // Nearest truncating box wins: a button's own text can clip inside
+    // the button while the cell around it does not overflow at all.
     const el =
-      target instanceof Element ? target.closest<HTMLElement>(".data-table-truncate, .table-cell") : null;
+      target instanceof Element
+        ? target.closest<HTMLElement>(".data-table-truncate, .btn, .table-head, .table-cell")
+        : null;
     if (!el || el.scrollWidth <= el.clientWidth + 1) return null;
     return el.innerText.trim() ? el : null;
   };

@@ -483,6 +483,11 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal((await tip.innerText()).trim(), "Streaming subscription");
         await page.mouse.move(0, 0);
 
+        await rowById("tx-4").locator("[data-action='toggle-status']").hover();
+        await tip.waitFor({ state: "visible", timeout: 5000 });
+        assert.equal((await tip.innerText()).trim(), "Pendiente");
+        await page.mouse.move(0, 0);
+
         // Sort: the consumer comparator reorders rows by amount.
         const firstDataId = () =>
           main.locator("tbody tr[data-id^='tx-']").first().getAttribute("data-id");
