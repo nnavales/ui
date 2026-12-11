@@ -42,15 +42,14 @@
     border-collapse: separate;
     border-spacing: 0;
     table-layout: fixed;
-    /* Dense content size: data rows read smaller than a plain table. */
-    font-size: var(--text-xs);
+    /* Dense content size, one step below a plain table. */
+    font-size: calc(var(--u) * 3.25);
 }
 
 .data-table thead .table-head {
     position: sticky;
     top: 0;
     z-index: var(--z-sticky);
-    font-size: calc(var(--u) * 3.25);
     padding: var(--spacing-1) var(--spacing-2);
     vertical-align: middle;
     overflow: hidden;

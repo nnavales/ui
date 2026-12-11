@@ -370,7 +370,11 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(
           await main.locator("thead th").first().evaluate((el) => getComputedStyle(el).fontSize),
           "13px",
-          "header text sits one step above the 12px body text",
+          "header and body share the 13px table text size",
+        );
+        assert.equal(
+          await main.locator("tbody td").first().evaluate((el) => getComputedStyle(el).fontSize),
+          "13px",
         );
         assert.equal(
           await main.locator("thead th[data-options]").getAttribute("aria-label"),

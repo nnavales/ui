@@ -293,17 +293,29 @@ function mount(host: HTMLElement): DataTableController {
     tooltipEl.style.display = "none";
   };
 
-  // The cell is the stable identity; overflow may live on the cell, a
-  // truncating span or a button inside it (a button clips its own text
-  // while the cell around it does not overflow at all).
+  // The cell is the stable identity; overflow may live on any box
+  // between the cursor and the cell (a button clips its own text while
+  // the cell around it does not overflow at all), so walk the chain.
   const truncatorOf = (target: EventTarget | null): { cell: HTMLElement; text: string } | null => {
-    const cell =
-      target instanceof Element ? target.closest<HTMLElement>(".table-head, .table-cell") : null;
+    if (!(target instanceof Element)) return null;
+    const cell = target.closest<HTMLElement>(".table-head, .table-cell");
     if (!cell) return null;
-    const hit = [cell, ...cell.querySelectorAll<HTMLElement>(".data-table-truncate, .btn")].find(
-      (el) => el.scrollWidth > el.clientWidth && el.innerText.trim(),
-    );
-    return hit ? { cell, text: hit.innerText.trim() } : null;
+    const overflows = (el: HTMLElement): boolean => {
+      if (el.scrollWidth > el.clientWidth) return true;
+      // flex-end overflow spills to the left, where scrollWidth cannot see it.
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect().width > el.clientWidth + 0.5;
+    };
+    let el: Element | null = target;
+    while (el) {
+      if (el instanceof HTMLElement && overflows(el) && el.innerText.trim()) {
+        return { cell, text: el.innerText.trim() };
+      }
+      if (el === cell) break;
+      el = el.parentElement;
+    }
+    return null;
   };
 
   const showTooltip = (el: HTMLElement, text: string): void => {
