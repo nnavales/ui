@@ -39,6 +39,8 @@ Three CSS entry points ship:
   (tables, cards, charts, code blocks, figures), with the print layer
   applied last: white paper, physical `--u` scale, page-break rules.
   Use it alone when generating documents, no screen-only CSS ships.
+  It also carries the optional `pdf-cover` utility: brand or logo, title,
+  authors, publish date and acknowledgments, every slot optional.
 
 Themes are scopes, not builds. Dark is the default. Light is opt-in:
 

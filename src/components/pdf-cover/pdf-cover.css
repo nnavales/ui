@@ -1,0 +1,100 @@
+/* PDF cover page: brand, principal title, authors and date, and an
+   optional acknowledgments line. Every slot is optional; omit the
+   element and the layout closes up. The ambient background is the
+   AmbientBackground hero look, gradient first, shader when inited. */
+
+.pdf-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: var(--spacing-6);
+    border-radius: var(--radius);
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--accent-blue) 14%, var(--bg)) 0%,
+        var(--bg) 100%
+    );
+}
+
+.pdf-cover-ambient {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+}
+
+.pdf-cover-content {
+    position: relative;
+    z-index: var(--z-floating);
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--u) * 6);
+}
+
+.pdf-cover-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.pdf-cover-brand:empty {
+    display: none;
+}
+
+.pdf-cover-logo {
+    width: auto;
+    height: calc(var(--u) * 10);
+    object-fit: contain;
+}
+
+.pdf-cover-mark {
+    font-size: var(--text-md);
+    font-weight: var(--font-semibold);
+}
+
+.pdf-cover-main {
+    margin-block-start: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+}
+
+.pdf-cover-title {
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+}
+
+.pdf-cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-2) var(--spacing-6);
+}
+
+.pdf-cover-meta:empty {
+    display: none;
+}
+
+.pdf-cover-authors {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+}
+
+.pdf-cover-date {
+    font-size: var(--text-sm);
+    color: var(--muted-foreground);
+}
+
+.pdf-cover-acknowledgments {
+    margin: 0;
+    font-size: var(--text-xs);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+}
+
+.pdf-cover-acknowledgments:empty {
+    display: none;
+}
