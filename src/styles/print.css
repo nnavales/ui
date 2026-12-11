@@ -18,7 +18,9 @@
         --surface: #ffffff;
         --foreground: #1c1f21;
         --muted-foreground: #5b6669;
-        --border: #d3d9db;
+        /* Darker than the screen border: a 1px hairline this light
+           aliases away at fit-to-page zoom in PDF viewers. */
+        --border: color-mix(in srgb, var(--foreground) 40%, #ffffff);
         --hover: #d8dddd;
         --chart-grid: #9aa3a6;
         --selection: #d2dadd;
