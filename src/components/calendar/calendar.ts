@@ -31,7 +31,6 @@ export type CalendarController = ValueController<string | null> & {
  render(props?: Partial<CalendarState>): void;
  preview(props: Partial<CalendarState>): void;
  moveFocus(value: Date): void;
- getView(): Date;
  destroy(): void;
 };
 
@@ -449,7 +448,6 @@ function mount(container: HTMLElement, settings?: CalendarSettings): CalendarCon
  render,
  preview,
  moveFocus,
- getView: () => state.view,
  destroy,
  };
 

@@ -5,11 +5,7 @@ type Dict = Record<string, { en: string; es: string }>;
 const strings: Dict = {
   // Common
   "common.close": { en: "Close", es: "Cerrar" },
-  "common.cancel": { en: "Cancel", es: "Cancelar" },
-  "common.confirm": { en: "Confirm", es: "Confirmar" },
   "common.dismiss": { en: "Dismiss", es: "Cerrar" },
-  "common.clear": { en: "Clear", es: "Limpiar" },
-  "common.remove": { en: "Remove", es: "Quitar" },
   "common.action": { en: "Action", es: "Acción" },
   // Calendar
   "calendar.label": { en: "Calendar", es: "Calendario" },
@@ -56,9 +52,6 @@ const strings: Dict = {
   "codeBlock.copyCode": { en: "Copy code", es: "Copiar código" },
   "codeBlock.copied": { en: "Copied", es: "Copiado" },
   // Data table
-  "dataTable.sortAscending": { en: "Sort ascending", es: "Ordenar ascendente" },
-  "dataTable.sortDescending": { en: "Sort descending", es: "Ordenar descendente" },
-  "dataTable.selectAll": { en: "Select all rows", es: "Seleccionar todas las filas" },
   "dataTable.options": { en: "Options", es: "Opciones" },
   // Mermaid
   "mermaid.unavailable": { en: "Diagram renderer unavailable", es: "Renderizador de diagramas no disponible" },

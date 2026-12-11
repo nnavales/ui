@@ -542,14 +542,10 @@ function init(root: Root = document): AmbientComponent[] {
 }
 
 export const AmbientBackground = {
-  render,
   create,
   mount,
   init,
   of,
   destroy,
   setAccent,
-  shader: { vertex: VERT, fragment: FRAG },
-  uniforms: U,
-  loops: { L1, L2, PHI3, SPEED, R },
 };
