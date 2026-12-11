@@ -254,7 +254,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
         const metrics = await main.locator(".data-table-scroll").first().evaluate((el) => ({
           maxHeight: getComputedStyle(el).maxHeight,
           overflowY: getComputedStyle(el).overflowY,
-          headPosition: getComputedStyle(el.querySelector(".data-table-head")).position,
+          headPosition: getComputedStyle(el.querySelector(".data-table-head-cell")).position,
           headBorderBottom: getComputedStyle(el.querySelector(".data-table-head-cell")).borderBottomWidth,
           tableLayout: getComputedStyle(el.querySelector(".data-table-table")).tableLayout,
           firstRowHeight: el.querySelector(".data-table-row").getBoundingClientRect().height,

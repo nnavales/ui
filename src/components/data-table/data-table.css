@@ -35,13 +35,11 @@
     color: var(--foreground);
 }
 
-.data-table-head {
+/* Sticky lives on each th, not the thead: borders stay painted. */
+.data-table-head-cell {
     position: sticky;
     top: 0;
     z-index: var(--z-sticky);
-}
-
-.data-table-head-cell {
     padding: var(--spacing-1) var(--spacing-2);
     font-weight: var(--font-medium);
     text-align: start;
