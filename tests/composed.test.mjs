@@ -361,6 +361,11 @@ describe("composed catalog entries", { concurrency: false }, () => {
           `all header texts share one baseline: ${JSON.stringify(headerTops)}`,
         );
         assert.equal(
+          await main.locator("thead th").first().evaluate((el) => getComputedStyle(el).fontSize),
+          "13px",
+          "header text sits one step above the 12px body text",
+        );
+        assert.equal(
           await main.locator("thead th[data-options]").getAttribute("aria-label"),
           "Options",
           "options header carries the localized name without visible text",

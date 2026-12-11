@@ -50,7 +50,7 @@
     position: sticky;
     top: 0;
     z-index: var(--z-sticky);
-    font-size: var(--text-sm);
+    font-size: calc(var(--u) * 3.25);
     padding: var(--spacing-1) var(--spacing-2);
     vertical-align: middle;
     overflow: hidden;
