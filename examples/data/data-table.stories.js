@@ -365,9 +365,10 @@ function createToTopButton() {
   return button;
 }
 
-function createMainTable() {
+function createMainTable({ wide = false } = {}) {
   const { host, scroll } = createHost({ label: "Transactions, January and February 2026" });
   host.style.setProperty("--height", "calc(var(--u) * 90)");
+  if (wide) host.style.setProperty("--width", "calc(var(--u) * 380)");
   const widths = [5, 11, 6, 7, 6, 10, 6, 8, 8, 7, 8, 9, 10];
 
   const thead = document.createElement("thead");
@@ -502,8 +503,7 @@ export default {
   title: "Data/DataTable",
 };
 
-export const Overview = {
-  render: () => {
+function buildStory(wide) {
     const root = document.createElement("div");
     root.style.display = "flex";
     root.style.flexDirection = "column";
@@ -520,8 +520,9 @@ export const Overview = {
     examples.style.gap = "calc(var(--u) * 6)";
     examples.style.minWidth = "0";
 
-    const mainDemo = createMainTable();
-    examples.append(cell("Default", mainDemo), cell("Empty", createEmptyDemo()));
+    const mainDemo = createMainTable({ wide });
+    examples.append(cell(wide ? "Wide" : "Default", mainDemo));
+    if (!wide) examples.append(cell("Empty", createEmptyDemo()));
 
     const api = document.createElement("div");
     api.innerHTML = `
@@ -559,5 +560,12 @@ export const Overview = {
     wireMainDemo(mainDemo);
     DataTable.init(root);
     return root;
-  },
+}
+
+export const Overview = {
+  render: () => buildStory(false),
+};
+
+export const Wide = {
+  render: () => buildStory(true),
 };
