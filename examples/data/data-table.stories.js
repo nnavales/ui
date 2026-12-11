@@ -60,24 +60,6 @@ const checkCell = ({ label, id = "", checked = false }) => {
   return td;
 };
 
-const textCell = (text, numeric = false) => {
-  const td = document.createElement("td");
-  td.className = "table-cell";
-  if (numeric) td.dataset.numeric = "";
-  td.textContent = text;
-  return td;
-};
-
-const primaryCell = (text) => {
-  const td = document.createElement("td");
-  td.className = "table-cell";
-  const span = document.createElement("span");
-  span.className = "data-table-primary";
-  span.textContent = text;
-  td.append(span);
-  return td;
-};
-
 const truncatedCell = (text) => {
   const td = document.createElement("td");
   td.className = "table-cell";
@@ -85,16 +67,6 @@ const truncatedCell = (text) => {
   span.className = "data-table-truncate";
   span.textContent = text;
   td.append(span);
-  return td;
-};
-
-const descriptionCell = (primary) => {
-  const td = document.createElement("td");
-  td.className = "table-cell";
-  const primarySpan = document.createElement("span");
-  primarySpan.className = "data-table-primary data-table-truncate";
-  primarySpan.textContent = primary;
-  td.append(primarySpan);
   return td;
 };
 
@@ -280,6 +252,28 @@ const transactions = [
   { date: "13 Feb 2026", type: "ING", description: "Interest", accounts: "1", amount: "45,00", currency: "USD", rate: "1.045,00", frequency: "Mensual", category: "Ingresos", payment: "Transferencia", status: "Confirmado" },
 ];
 
+const generatedTransactions = Array.from({ length: 22 }, (_, i) => {
+  const descriptions = ["Grocery store", "Salary", "Rent", "Pharmacy", "Interest", "Bookstore"];
+  const amounts = ["120.500", "98.200", "210.000", "64.000", "150.000", "32.450"];
+  const categories = ["Alimentación", "Ingresos", "Vivienda", "Salud", "Ahorro", "Educación"];
+  const usd = i % 3 === 2;
+  return {
+    date: `${String((i % 28) + 1).padStart(2, "0")} Jan 2026`,
+    type: ["ING", "EGR", "TRF"][i % 3],
+    description: descriptions[i % descriptions.length],
+    accounts: String((i % 2) + 1),
+    amount: amounts[i % amounts.length],
+    currency: usd ? "USD" : "ARS",
+    rate: usd ? "1.045,00" : "—",
+    frequency: i % 2 ? "Mensual" : "Única",
+    category: categories[i % categories.length],
+    payment: i % 2 ? "Tarjeta" : "Transferencia",
+    status: i % 4 === 3 ? "Pendiente" : "Confirmado",
+  };
+});
+
+const allTransactions = [...transactions, ...generatedTransactions];
+
 function createRow(row, index = 0) {
   const tr = document.createElement("tr");
   tr.dataset.id = row.id || `tx-${index + 1}`;
@@ -372,7 +366,8 @@ function createToTopButton() {
 }
 
 function createMainTable() {
-  const { host, scroll } = createHost({ label: "Transactions, February 2026" });
+  const { host, scroll } = createHost({ label: "Transactions, January and February 2026" });
+  host.style.setProperty("--height", "calc(var(--u) * 90)");
   const widths = [5, 11, 6, 7, 6, 10, 6, 8, 8, 7, 8, 9, 10];
 
   const thead = document.createElement("thead");
@@ -397,7 +392,7 @@ function createMainTable() {
   const table = document.createElement("table");
   table.className = "table";
   const tbody = document.createElement("tbody");
-  transactions.forEach((row, index) => tbody.append(createRow(row, index)));
+  allTransactions.forEach((row, index) => tbody.append(createRow(row, index)));
   tbody.append(createEditingRow());
 
   table.append(colgroup(widths), thead, tbody);
@@ -409,116 +404,27 @@ function createMainTable() {
   return host;
 }
 
-function createMiniRow(row, selectable, index = 0) {
-  const tr = document.createElement("tr");
-  tr.dataset.id = row.id || `mini-${index + 1}`;
-  if (row.selected) tr.setAttribute("data-selected", "true");
-
-  if (selectable) {
-    tr.append(checkCell({ label: `Select row ${row.description}, ${row.date}`, checked: Boolean(row.selected) }));
-  }
-  tr.append(
-    primaryCell(row.date),
-    descriptionCell(row.description),
-    textCell(row.amount, true),
-    textCell(row.currency),
-    actionsCell(row.description),
-  );
-  return tr;
-}
-
-function createMiniTable({ selectable = false, selectAllId = "", rows = [], empty = false } = {}) {
-  const table = document.createElement("table");
-  const thead = document.createElement("thead");
-  const headRow = document.createElement("tr");
-  if (selectable) headRow.append(selectAllHeader(selectAllId));
-  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric"), plainHeader("Mon."), plainHeader("Opciones", "options"));
-  thead.append(headRow);
-  table.className = "table";
-
-  const tbody = document.createElement("tbody");
-  if (empty) {
-    const tr = document.createElement("tr");
-    const td = document.createElement("td");
-    td.className = "data-table-empty";
-    td.setAttribute("colspan", "5");
-    td.textContent = "No transactions";
-    tr.append(td);
-    tbody.append(tr);
-  } else {
-    rows.forEach((row, index) => tbody.append(createMiniRow(row, selectable, index)));
-  }
-
-  table.append(thead, tbody);
-  return table;
-}
-
-function createSelectionDemo() {
-  const { host, scroll } = createHost({ label: "Transactions with selection" });
-  scroll.append(
-    createMiniTable({
-      selectable: true,
-      selectAllId: "dt-select-all-selection",
-      rows: [
-        { date: "02 Feb 2026", description: "Grocery store", amount: "32.450", currency: "ARS", selected: true },
-        { date: "07 Feb 2026", description: "Savings transfer", amount: "120,50", currency: "USD", selected: true },
-        { date: "09 Feb 2026", description: "Pharmacy", amount: "18.750", currency: "ARS" },
-      ],
-    }),
-  );
-  host.append(createBar({ count: "2 selected", total: "ARS 32.450 · USD 120,50" }));
-  return host;
-}
-
 function createEmptyDemo() {
   const { host, scroll } = createHost({ label: "Transactions" });
-  scroll.append(createMiniTable({ empty: true }));
-  return host;
-}
-
-function createSimpleDemo() {
-  const { host, scroll } = createHost({ label: "Invoices" });
-  const thead = document.createElement("thead");
-  const headRow = document.createElement("tr");
-  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric"));
-  thead.append(headRow);
 
   const table = document.createElement("table");
   table.className = "table";
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  headRow.append(plainHeader("Fecha"), plainHeader("Desc."), plainHeader("Monto", "numeric"), plainHeader("Mon."), plainHeader("Opciones", "options"));
+  thead.append(headRow);
 
   const tbody = document.createElement("tbody");
-  [
-    { date: "01 Feb 2026", description: "Invoice 1040", amount: "120.500" },
-    { date: "03 Feb 2026", description: "Invoice 1041", amount: "98.200" },
-    { date: "06 Feb 2026", description: "Invoice 1042", amount: "210.000" },
-    { date: "10 Feb 2026", description: "Invoice 1043", amount: "45,00" },
-  ].forEach((row, index) => {
-    const tr = document.createElement("tr");
-      tr.dataset.id = `simple-${index + 1}`;
-    tr.append(primaryCell(row.date), descriptionCell(row.description), textCell(row.amount, true));
-    tbody.append(tr);
-  });
+  const tr = document.createElement("tr");
+  const td = document.createElement("td");
+  td.className = "data-table-empty";
+  td.setAttribute("colspan", "5");
+  td.textContent = "No transactions";
+  tr.append(td);
+  tbody.append(tr);
 
   table.append(thead, tbody);
   scroll.append(table);
-  return host;
-}
-
-function createScrollableDemo() {
-  const { host, scroll } = createHost({ label: "Transactions, all months" });
-  // Bounded height keeps the scroll inside the table; without --height
-  // the table grows with its rows and the page scrolls instead.
-  host.style.setProperty("--height", "calc(var(--u) * 90)");
-
-  const descriptions = ["Grocery store", "Salary", "Rent", "Pharmacy", "Interest", "Bookstore"];
-  const amounts = ["32.450", "854.200", "385.000", "18.750", "45,00", "24.300"];
-  const rows = Array.from({ length: 36 }, (_, index) => ({
-    date: `${String((index % 28) + 1).padStart(2, "0")} Feb 2026`,
-    description: descriptions[index % descriptions.length],
-    amount: amounts[index % amounts.length],
-    currency: index % 3 === 2 ? "USD" : "ARS",
-  }));
-  scroll.append(createMiniTable({ rows }));
   return host;
 }
 
@@ -529,7 +435,7 @@ function createScrollableDemo() {
 // toggles status, and sort reorders per the comparators below.
 function wireMainDemo(host) {
   const tbody = host.querySelector("tbody");
-  const byId = new Map(transactions.map((row, index) => [`tx-${index + 1}`, row]));
+  const byId = new Map(allTransactions.map((row, index) => [`tx-${index + 1}`, row]));
   const originalOrder = [...tbody.querySelectorAll("tr[data-id]")].map((r) => r.dataset.id);
 
   const rowEl = (id) => tbody.querySelector(`tr[data-id="${id}"]`);
@@ -615,13 +521,7 @@ export const Overview = {
     examples.style.minWidth = "0";
 
     const mainDemo = createMainTable();
-    examples.append(
-      cell("Default", mainDemo),
-      cell("Selection bar", createSelectionDemo()),
-      cell("Empty", createEmptyDemo()),
-      cell("Simple", createSimpleDemo()),
-      cell("Scrollable", createScrollableDemo()),
-    );
+    examples.append(cell("Default", mainDemo), cell("Empty", createEmptyDemo()));
 
     const api = document.createElement("div");
     api.innerHTML = `
@@ -641,7 +541,7 @@ export const Overview = {
               ${apiRow("Base", "data-table", "Host. Columnas propias: selección y opciones, centradas por defecto. El resto de las columnas lo define el consumidor.")}
               ${apiRow("Estructura", "data-table-scroll / thead / tbody", "Una sola tabla adentro del área scrolleable; el header queda pegado mientras scrollea el cuerpo. Selección y opciones van centradas.")}
               ${apiRow("Anchos", "colgroup &gt; col style=&quot;width:N%&quot;", "Porcentaje asignable por columna; las columnas sin porcentaje reparten el resto en partes iguales. La tabla ocupa siempre el 100%. Ancho mínimo con <code>--width</code>.")}
-              ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (demo Scrollable).")}
+              ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (esta demo).")}
               ${apiRow("Alineación", "td/th[data-numeric]", "Columnas numéricas a la derecha en header y celdas; selección y opciones centradas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / data-table-bar / bar-count / bar-total', "Fila seleccionada y barra de selección; oculta con <code>hidden</code> hasta seleccionar.")}
               ${apiRow("Orden", 'th[data-sort-key] / data-table-sort / aria-sort', "El consumidor pasa el método de orden por columna, un comparador por <code>data-sort-key</code>, y reordena las filas al recibir <code>datatablesortchange</code>.")}

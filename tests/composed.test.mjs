@@ -230,11 +230,11 @@ describe("composed catalog entries", { concurrency: false }, () => {
       try {
         const { page, errors } = loaded;
         const hosts = page.locator(".data-table");
-        assert.equal(await hosts.count(), 5, "expected main, selection, empty, simple and scrollable demos");
+        assert.equal(await hosts.count(), 2, "expected only the scrollable main demo and the empty demo");
         assert.equal(await page.locator(".data-table-error").count(), 0, "no error strip anywhere");
 
         const main = hosts.first();
-        assert.equal(await main.locator("tbody tr").count(), 9);
+        assert.equal(await main.locator("tbody tr").count(), 31);
         assert.equal(
           await main.locator('th[data-sort-key="date"]').getAttribute("aria-sort"),
           "descending",
@@ -253,6 +253,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
 
         const metrics = await main.locator(".data-table-scroll").first().evaluate((el) => ({
           maxHeight: getComputedStyle(el).maxHeight,
+          scrollOverflow: el.scrollHeight > el.clientHeight,
           overflowY: getComputedStyle(el).overflowY,
           headInScroll: el.contains(el.closest(".data-table").querySelector("thead")),
           headBorderBottom: getComputedStyle(el.closest(".data-table").querySelector("thead th")).borderBottomWidth,
@@ -283,7 +284,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
           selectedBg: getComputedStyle(el.querySelector('[data-selected="true"]')).backgroundColor,
           highlightedBg: getComputedStyle(el.querySelector('[data-highlighted="true"]')).backgroundColor,
         }));
-        assert.equal(metrics.maxHeight, "none", "no bounded height by default: the page scrolls");
+        assert.equal(metrics.maxHeight, "360px", "bounded height keeps the scroll inside the table");
         assert.equal(metrics.overflowY, "auto");
         assert.equal(metrics.headInScroll, true, "header travels with the single table inside the scroll area");
         assert.equal(metrics.headBorderBottom, "1px");
@@ -336,15 +337,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
 
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 
-        const scrollable = hosts.nth(4);
-        assert.equal(await scrollable.locator("tbody tr").count(), 36);
-        const scrollMetrics = await scrollable.locator(".data-table-scroll").evaluate((el) => ({
-          maxHeight: getComputedStyle(el).maxHeight,
-          scrollHeight: el.scrollHeight,
-          clientHeight: el.clientHeight,
-        }));
-        assert.equal(scrollMetrics.maxHeight, "360px");
-        assert.ok(scrollMetrics.scrollHeight > scrollMetrics.clientHeight, JSON.stringify(scrollMetrics));
+        assert.equal(metrics.scrollOverflow, true, "31 rows overflow the bounded scrollport");
         assertNoErrors(errors, "datatable structure");
       } finally {
         await loaded.close();
