@@ -14,7 +14,7 @@ const fail = (message) => errors.push(message);
 const warn = (message) => warnings.push(message);
 
 // --- collect CSS sources -------------------------------------------------
-const cssFiles = ["src/styles/tokens.css", "src/styles/scales.css", "src/styles/themes.css",
+const cssFiles = ["src/styles/tokens.css", "src/styles/themes.css",
   "src/styles/print.css", "src/styles/base.css", "src/styles/utilities.css", "src/styles/fonts.css"];
 const walk = (dir) => {
   for (const entry of readdirSync(resolve(ROOT, dir), { withFileTypes: true })) {
@@ -81,11 +81,7 @@ for (const { rel, text } of sources) {
   }
 }
 
-// --- 3. context presets --------------------------------------------------
-const scales = read("src/styles/scales.css");
-for (const context of ['data-density="compact"']) {
-  if (!scales.includes(context)) fail(`missing context preset: [${context}]`);
-}
+// --- 3. print preset -------------------------------------------------------
 const printCss = read("src/styles/print.css");
 if (!printCss.includes("@page")) fail("print.css has no @page rule");
 if (!printCss.includes("break-inside")) fail("print.css has no page-break rules");

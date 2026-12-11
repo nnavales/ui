@@ -41,7 +41,6 @@ Token sources:
 | File | Role |
 |---|---|
 | `src/styles/tokens.css` | The scale (`--u`) and every derived size token |
-| `src/styles/scales.css` | Context presets: compact |
 | `src/styles/themes.css` | Dark and light color values |
 | `src/styles/print.css` | `@page` rules and print overrides |
 

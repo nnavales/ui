@@ -42,12 +42,6 @@ Themes are scopes, not builds. Dark is the default. Light is opt-in:
 <html data-theme="light">
 ```
 
-Density is a scope on any container:
-
-```html
-<section data-density="compact">
-```
-
 Sizes are per control: `sm` / `lg` classes such as `.btn-sm`, `.input-lg`,
 `.select-sm`. Default is `md`, with no class.
 

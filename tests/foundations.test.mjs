@@ -190,32 +190,6 @@ describe("foundations catalog entries", () => {
     });
   });
 
-  it("Density renders and the #density-toggle button changes the default button height", async () => {
-    await withCatalog("density", async ({ page, errors }) => {
-      await assertHealthy({ page, errors }, "Density");
-    });
-    // Interaction needs the visible sidebar, so load wide (390px hides it).
-    await withCatalog(
-      "density",
-      async ({ page, errors }) => {
-        await assertHealthy({ page, errors }, "Density (wide)");
-        const height = () =>
-          page.evaluate(() => {
-            const el = document.querySelector(".story-body .btn");
-            return el ? el.getBoundingClientRect().height : null;
-          });
-        approx(await height(), 28, "Density: default button height before toggle");
-        await page.locator("#density-toggle").click();
-        await page.waitForTimeout(50);
-        approx(await height(), 21, "Density: compact (md) button height after toggle");
-        await page.locator("#density-toggle").click();
-        await page.waitForTimeout(50);
-        approx(await height(), 28, "Density: button height restored after second toggle");
-      },
-      { width: 1280, height: 800 },
-    );
-  });
-
   it("Sizing documents shared control heights without coarse-pointer sizing", async () => {
     await withCatalog("sizing", async ({ page, errors }) => {
       await assertHealthy({ page, errors }, "Sizing");

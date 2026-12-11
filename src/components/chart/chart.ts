@@ -972,13 +972,13 @@ function watchTheme(): void {
  const observer = new MutationObserver(scheduleTokenRefresh);
  observer.observe(root, {
  attributes: true,
- attributeFilter: ["data-theme", "data-density", "data-u", "style", "class"],
+ attributeFilter: ["data-theme", "data-u", "style", "class"],
  });
  if (document.body) {
  observer.observe(document.body, {
  subtree: true,
  attributes: true,
- attributeFilter: ["data-theme", "data-density", "data-u"],
+ attributeFilter: ["data-theme", "data-u"],
  });
  }
 }

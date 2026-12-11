@@ -218,12 +218,6 @@ document.getElementById("theme").onclick = () => {
     .forEach((host) => AmbientBackground.destroy(host));
   AmbientBackground.init(document);
 };
-document.getElementById("density-toggle").onclick = () => {
-  root.style.removeProperty("--u");
-  if (root.dataset.density === "compact") delete root.dataset.density;
-  else root.dataset.density = "compact";
-  update();
-};
 const langSelect = document.getElementById("lang-select");
 if (langSelect) {
   langSelect.value = document.documentElement.lang || "en-US";

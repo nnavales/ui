@@ -11,7 +11,7 @@ const GROUPS = [
     id: "base",
     label: "1 · Base transversal",
     components: [
-      "Button", "Label", "Stack", "Center", "Grid", "Sizes", "Density", "Sizing", "Responsive", "Container",
+      "Button", "Label", "Stack", "Center", "Grid", "Sizes", "Sizing", "Responsive", "Container",
       "Cluster", "Item", "Spacer", "Separator", "Field", "Kbd", "Empty", "Breadcrumb",
     ],
   },

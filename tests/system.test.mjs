@@ -103,10 +103,12 @@ describe("system: tokens and scales", () => {
     assert.match(tokens, /--page-width-full:\s*none/);
   });
 
-  it("keeps the explicit compact context and no automatic coarse sizing departure from explicit sizes", () => {
-    const scales = read("src/styles/scales.css");
-    assert.match(scales, /\[data-density="compact"\]/);
-    assert.doesNotMatch(scales, /pointer:\s*coarse/, "controls must not resize automatically on coarse pointers");
+  it("has no density or touch presets and no automatic coarse sizing", () => {
+    const styles = ["src/styles/core.css", "src/styles/index.css", "src/styles/tokens.css", "src/styles/themes.css"]
+      .map((f) => read(f))
+      .join("\n");
+    assert.doesNotMatch(styles, /data-density|data-input/, "no density or touch context presets remain");
+    assert.doesNotMatch(styles, /pointer:\s*coarse/, "controls must not resize automatically on coarse pointers");
   });
 
   it("defines light and dark theme scopes", () => {
@@ -144,7 +146,7 @@ describe("system: catalog integration", () => {
     }
   });
 
-  it("sidebar settings drive layout, scale, theme and density", async () => {
+  it("sidebar settings drive layout, scale and theme", async () => {
     const loaded = await loadCatalog(browser, { viewport: { width: 1440, height: 900 } });
     const { page } = loaded;
     try {
@@ -179,10 +181,6 @@ describe("system: catalog integration", () => {
         });
 
       assert.equal(await probeHeight(), 28);
-      await page.click("#density-toggle");
-      assert.equal(await page.evaluate(() => document.documentElement.dataset.density), "compact");
-      assert.equal(await probeHeight(), 21);
-      await page.click("#density-toggle");
       assert.equal(await probeHeight(), 28);
 
       const beforeTheme = await page.evaluate(() => document.documentElement.dataset.theme);
