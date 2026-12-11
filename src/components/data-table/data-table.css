@@ -10,7 +10,7 @@
     overflow: hidden;
     color: var(--foreground);
     background: var(--surface);
-    border-radius: calc(var(--u) * 1);
+    border-radius: var(--radius);
     box-shadow: var(--edge);
 }
 

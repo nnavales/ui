@@ -301,7 +301,7 @@ describe("composed catalog entries", { concurrency: false }, () => {
           `assigned 10% column holds its share: ${JSON.stringify(metrics.widths)}`,
         );
         assert.deepEqual(metrics.badgeBgs.length, 1, `badges share one neutral treatment: ${JSON.stringify(metrics.badgeBgs)}`);
-        assert.equal(metrics.hostRadius, "4px", "table corners carry a subtle radius");
+        assert.equal(metrics.hostRadius, "8px", "whole contour takes the system radius once, on the host");
         assert.match(metrics.hostShadow, /inset/, "host outer frame is the edge shadow");
         assert.equal(metrics.cellBorders.middle, "1px", "cells have vertical borders");
         assert.equal(metrics.cellBorders.first, "0px", "left edge comes from the host edge ring, not a direct border");
