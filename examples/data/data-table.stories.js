@@ -329,12 +329,11 @@ function createEmptyDemo() {
 }
 
 // Makes the Default demo functional the way a consumer page would:
-// delete removes the row, a clickable value toggles status, and
-// sort reorders per the comparators.
+// delete removes the row and a clickable value toggles status.
+// Sorting is registered after init via setSortComparators.
 function wireMainDemo(host) {
   const tbody = host.querySelector("tbody");
   const byId = new Map(allTransactions.map((row, index) => [`tx-${index + 1}`, row]));
-  const originalOrder = [...tbody.querySelectorAll("tr[data-id]")].map((r) => r.dataset.id);
 
   const rowEl = (id) => tbody.querySelector(`tr[data-id="${id}"]`);
   const checkedOf = (tr) => Boolean(tr?.querySelector("input[type='checkbox']")?.checked);
@@ -354,29 +353,6 @@ function wireMainDemo(host) {
     }
   });
 
-  // The consumer owns the sort method per column and reorders the rows.
-  const parseAmount = (value) => Number(value.replace(/\./g, "").replace(",", "."));
-  const comparators = {
-    date: (a, b) => Date.parse(a.date) - Date.parse(b.date),
-    amount: (a, b) => parseAmount(a.amount) - parseAmount(b.amount),
-  };
-  host.addEventListener("datatablesortchange", (event) => {
-    const { key, direction } = event.detail;
-    const ids = originalOrder.filter((rowId) => byId.has(rowId));
-    const ordered =
-      direction && comparators[key]
-        ? ids
-            .map((rowId) => ({ rowId, data: byId.get(rowId) }))
-            .sort((x, y) => comparators[key](x.data, y.data) * (direction === "descending" ? -1 : 1))
-            .map((entry) => entry.rowId)
-        : ids;
-    for (const rowId of ordered) {
-      const tr = rowEl(rowId);
-      if (tr) tbody.append(tr);
-    }
-    const editingRow = tbody.querySelector('[data-id="tx-editing"]');
-    if (editingRow) tbody.append(editingRow);
-  });
 }
 
 export default {
@@ -426,7 +402,7 @@ function buildStory(wide) {
               ${apiRow("Altura", "--height", "Sin altura la tabla crece con el contenido y scrollea la página. Con <code>--height</code> el scroll queda adentro de la tabla (esta demo).")}
               ${apiRow("Alineación", "td/th[data-numeric]", "Columnas numéricas a la derecha en header y celdas; selección y opciones centradas; el resto a la izquierda.")}
               ${apiRow("Selección", 'data-selected="true" / getSelectedIds() / datatableselectionchange', "El checkbox es la fuente de verdad: el estado inicial es su checked y <code>data-selected</code> lo sincroniza el controller. Sin barra incorporada: el consumidor lee la selección como prefiera.")}
-              ${apiRow("Orden", 'th[data-sort-key] / data-table-sort / aria-sort', "El consumidor pasa el método de orden por columna, un comparador por <code>data-sort-key</code>, y reordena las filas al recibir <code>datatablesortchange</code>.")}
+              ${apiRow("Orden", 'th[data-sort-key] / setSortComparators', "El consumidor registra su método por columna con <code>setSortComparators({ clave: (a, b) =&gt; … })</code> y el controller reordena. Sin comparador, solo emite <code>datatablesortchange</code> para orden de backend.")}
               ${apiRow("Acciones", "data-action", "La columna de opciones es libre: cualquier <code>data-action</code> (edit, delete,…) emite <code>datatableaction</code> y el consumidor decide.")}
               ${apiRow("Estados", 'data-highlighted="true" / data-table-empty / badge', "Fila destacada y estado vacío con colspan. Pills con el componente Badge; sin acentos.")}
               ${apiRow("JS", "DataTable.init/of/destroy", "Inicializa selección, orden, edición inline, scroll infinito y resaltado.")}
@@ -439,6 +415,11 @@ function buildStory(wide) {
     root.append(examples, api);
     wireMainDemo(mainDemo);
     DataTable.init(root);
+    const parseAmount = (value) => Number(value.replace(/\./g, "").replace(",", "."));
+    DataTable.of(mainDemo)?.setSortComparators({
+      date: (a, b) => Date.parse(a.children[1].textContent ?? "") - Date.parse(b.children[1].textContent ?? ""),
+      amount: (a, b) => parseAmount(a.children[5].textContent ?? "") - parseAmount(b.children[5].textContent ?? ""),
+    });
     return root;
 }
 

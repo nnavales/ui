@@ -21,7 +21,10 @@ export type DataTableRowActionDetail = {
 
 export type DataTableLoadMoreDetail = Record<string, never>;
 
+export type DataTableSortComparator = (a: HTMLElement, b: HTMLElement) => number;
+
 export type DataTableController = ComponentController & {
+  setSortComparators(comparators: Partial<Record<string, DataTableSortComparator>>): void;
   setSort(key: string | null, direction: DataTableSortDirection): void;
   getSort(): { key: string | null; direction: DataTableSortDirection };
   getSelectedIds(): string[];
@@ -101,7 +104,19 @@ function mount(host: HTMLElement): DataTableController {
   };
 
   // --- Sorting: desc -> asc -> none, one active column -------------------
+  // The consumer supplies the sort method per column; with a comparator
+  // registered the controller reorders the rows itself, otherwise it
+  // only tracks aria-sort and emits for the consumer to re-render.
   const sortKeyOf = (th: HTMLElement): string | null => th.dataset.sortKey ?? null;
+  const sortComparators = new Map<string, DataTableSortComparator>();
+
+  const setSortComparators = (
+    comparators: Partial<Record<string, DataTableSortComparator>>,
+  ): void => {
+    for (const [key, compare] of Object.entries(comparators)) {
+      if (compare) sortComparators.set(key, compare);
+    }
+  };
 
   const setSort = (key: string | null, direction: DataTableSortDirection): void => {
     for (const th of findAll<HTMLElement>(head ?? host, "th[data-sort-key]")) {
@@ -111,6 +126,13 @@ function mount(host: HTMLElement): DataTableController {
       } else {
         th.removeAttribute("aria-sort");
       }
+    }
+    const compare = key ? sortComparators.get(key) : undefined;
+    if (key && direction && compare && body) {
+      const sortable = rows().filter((r) => r.hasAttribute("data-id"));
+      const sign = direction === "descending" ? -1 : 1;
+      sortable.sort((a, b) => compare(a, b) * sign);
+      for (const row of sortable) body.append(row);
     }
     emit<DataTableSortChangeDetail>(host, "datatablesortchange", { key, direction });
   };
@@ -224,16 +246,31 @@ function mount(host: HTMLElement): DataTableController {
     emit<DataTableLoadMoreDetail>(host, "datatableloadmore", {});
   };
 
+  // Load-more margin follows the --u scale like every other size.
+  const loadMoreMargin = (): string => {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;visibility:hidden;width:var(--u)";
+    document.body.append(probe);
+    const uPx = probe.getBoundingClientRect().width;
+    probe.remove();
+    return `${Math.round(uPx * 50)}px`;
+  };
+
   let loadMoreObserver: IntersectionObserver | null = null;
-  if (scrollBox && "IntersectionObserver" in window) {
+  const watchLoadMore = (): void => {
+    if (!scrollBox || !("IntersectionObserver" in window)) return;
+    loadMoreObserver?.disconnect();
     loadMoreObserver = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) emitLoadMore();
       },
-      { root: scrollBox, rootMargin: "200px" },
+      { root: scrollBox, rootMargin: loadMoreMargin() },
     );
     loadMoreObserver.observe(sentinel);
-  }
+  };
+  watchLoadMore();
+  window.addEventListener("resize", watchLoadMore);
+  listeners.push(() => window.removeEventListener("resize", watchLoadMore));
 
   const scrollToTop = (): void => {
     scrollBox?.scrollTo({ top: 0, behavior: "smooth" });
@@ -455,6 +492,7 @@ function mount(host: HTMLElement): DataTableController {
 
   return {
     setSort,
+    setSortComparators,
     getSort,
     getSelectedIds(): string[] {
       return selectedRows().map(rowId).filter(Boolean);
