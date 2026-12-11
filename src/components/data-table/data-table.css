@@ -207,8 +207,8 @@
 /* Equal inline padding in centered columns keeps their center true. */
 .data-table .table-cell[data-check],
 .data-table .table-cell[data-options],
-.data-table .table-head[data-check],
-.data-table .table-head[data-options] {
+.data-table thead .table-head[data-check],
+.data-table thead .table-head[data-options] {
     padding-inline: var(--spacing-2);
 }
 
