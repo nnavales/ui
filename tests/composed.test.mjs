@@ -274,8 +274,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
               middle: getComputedStyle(cells[3]).borderRightWidth,
               first: getComputedStyle(cells[0]).borderLeftWidth,
               last: getComputedStyle(cells[cells.length - 1]).borderRightWidth,
-              headTop: getComputedStyle(el.closest(".data-table").querySelector("thead th")).borderTopWidth,
-              headLeftShadow: getComputedStyle(el.closest(".data-table").querySelector("thead th")).boxShadow,
+              headTopLine: (() => { const cs = getComputedStyle(el, "::before"); return `${cs.height}:${cs.backgroundColor}`; })(),
+              headLeftLine: (() => { const cs = getComputedStyle(el, "::after"); return `${cs.width}:${cs.backgroundColor}`; })(),
               hostRightLine: (() => { const cs = getComputedStyle(el.closest(".data-table"), "::after"); return `${cs.width}:${cs.backgroundColor}`; })(),
               lastRowBottom: getComputedStyle(el.querySelectorAll("tbody tr")[el.querySelectorAll("tbody tr").length - 1].lastElementChild).borderBottomWidth,
             };
@@ -306,8 +306,8 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.equal(metrics.cellBorders.middle, "1px", "cells have vertical borders");
         assert.equal(metrics.cellBorders.first, "0px", "left edge comes from the host edge ring, not a direct border");
         assert.equal(metrics.cellBorders.last, "0px", "right edge comes from the host edge ring, not a direct border");
-        assert.equal(metrics.cellBorders.headTop, "1px", "header row has a top border");
-        assert.match(metrics.cellBorders.headLeftShadow, /1px 0px 0px 0px inset/, "header left side paints over its background");
+        assert.match(metrics.cellBorders.headTopLine, /^1px:rgb\(/, "top line lives on the scrollport");
+        assert.match(metrics.cellBorders.headLeftLine, /^1px:rgb\(/, "left line lives on the scrollport");
         assert.match(metrics.cellBorders.hostRightLine, /^1px:rgb\(/, "right side line lives on the host where the edge ring is");
         assert.equal(metrics.cellBorders.lastRowBottom, "0px", "bottom edge is the host ring alone, no double line");
         assert.equal(metrics.badgeRadius, "4px", "badges use the tighter table radius");

@@ -35,6 +35,20 @@
     pointer-events: none;
 }
 
+/* Left side line likewise lives on the scrollport, never on the cells:
+   one fixed line for header and body at every scroll position. */
+.data-table-scroll::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--border-width);
+    background: var(--border);
+    z-index: calc(var(--z-sticky) + 1);
+    pointer-events: none;
+}
+
 /* Separate model (not collapse): sticky header cells only stick
    reliably with it, and cell borders stay single with zero spacing. */
 .data-table .table {
@@ -55,7 +69,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     background: var(--bg);
-    border-block-start: 1px solid var(--border);
     border-block-end: 1px solid var(--border);
 }
 
@@ -163,9 +176,6 @@
     border-inline-end: 0;
 }
 
-.data-table thead th:first-child {
-    box-shadow: inset var(--border-width) 0 0 var(--border);
-}
 
 /* Right side line lives on the host, where the edge ring already
    draws the body's right side, so both segments share one x even
