@@ -82,18 +82,7 @@
 
     /* The cover owns its whole page: named page above removes the
        margins, the negative margins below do the same job on engines
-       without named-page support (clipped at the sheet edge either way).
-       Anchoring the root in the cover context avoids a blank first
-       page; content sections opt back into the default page. */
-    html {
-        page: cover;
-    }
-
-    .page section:not(.pdf-cover),
-    .page hr {
-        page: auto;
-    }
-
+       without named-page support (clipped at the sheet edge either way). */
     .pdf-cover {
         page: cover;
         min-height: var(--page-height);
@@ -136,7 +125,7 @@
         margin-block-end: calc(var(--heading-spacing) / 2);
     }
 
-    .page section {
+    .page section:not(.pdf-cover) {
         margin-block-start: var(--section-spacing);
     }
 
