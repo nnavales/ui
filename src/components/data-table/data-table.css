@@ -72,7 +72,7 @@
 }
 
 .data-table-sort {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: var(--spacing-1);

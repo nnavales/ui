@@ -345,6 +345,21 @@ describe("composed catalog entries", { concurrency: false }, () => {
         assert.match(await page.locator(".data-table-empty").innerText(), /No transactions/);
 
         assert.equal(metrics.scrollOverflow, true, "30 rows overflow the bounded scrollport");
+        const headerTops = await main.locator("thead th").evaluateAll((ths) =>
+          ths.flatMap((th) => {
+            const node = [...(th.querySelector("button") ?? th).childNodes].find(
+              (n) => n.nodeType === 3 && n.textContent.trim(),
+            );
+            if (!node) return [];
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return [range.getBoundingClientRect().top];
+          }),
+        );
+        assert.ok(
+          Math.max(...headerTops) - Math.min(...headerTops) <= 0.5,
+          `all header texts share one baseline: ${JSON.stringify(headerTops)}`,
+        );
         assert.equal(
           await main.locator("thead th[data-options]").getAttribute("aria-label"),
           "Options",
