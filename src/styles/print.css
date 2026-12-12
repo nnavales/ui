@@ -89,7 +89,7 @@
     }
 
     .code-block {
-        background: var(--surface);
+        background: color-mix(in srgb, var(--foreground) 14%, var(--bg));
     }
 
     /* Chart titles center on paper; captions keep their starting
