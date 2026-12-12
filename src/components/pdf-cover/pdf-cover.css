@@ -67,7 +67,7 @@
 
 .pdf-cover-title {
     margin: 0;
-    font-size: calc(var(--text-xl) * 1.25);
+    font-size: calc(var(--text-xl) * 1.1);
     font-weight: var(--font-medium);
     line-height: var(--leading-tight);
 }
