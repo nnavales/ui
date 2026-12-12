@@ -46,7 +46,7 @@
         --bg: #ffffff;
         /* Surface sits a shade off the paper so code blocks read as
            panels by background alone, with no contour border. */
-        --surface: color-mix(in srgb, var(--foreground) 5%, #ffffff);
+        --surface: color-mix(in srgb, var(--foreground) 9%, #ffffff);
         --foreground: #1c1f21;
         --muted-foreground: #5b6669;
         /* Darker than the screen border: a 1px hairline this light
@@ -92,10 +92,10 @@
         background: var(--surface);
     }
 
-    /* Chart titles and section captions center on paper; the code
-       block header (filename and copy button) never prints. */
-    .chart-card-title,
-    .paper-section .caption {
+    /* Chart titles center on paper; captions keep their starting
+       edge alignment. The code block header (filename and copy
+       button) never prints. */
+    .chart-card-title {
         text-align: center;
     }
 
