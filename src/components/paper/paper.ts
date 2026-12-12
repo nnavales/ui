@@ -1,3 +1,4 @@
+import { AmbientBackground } from "../ambient-background/ambient-background.js";
 import { Chart, type ChartConfig } from "../chart/chart.js";
 import { t } from "../../internal/i18n.js";
 import { resolveLocale } from "../../internal/locale.js";
@@ -232,6 +233,12 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   }
 
   cover.append(content);
+  // The ambient background comes with the cover: shader and grid
+  // layers behind the content, default accent. Consumers can
+  // recolor it afterwards via AmbientBackground.setAccent.
+  const ambient = AmbientBackground.create({ className: "pdf-cover-ambient" });
+  cover.prepend(ambient);
+  AmbientBackground.init(cover);
   return cover;
 }
 

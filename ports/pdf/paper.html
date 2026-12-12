@@ -163,12 +163,6 @@
       const paperEl = window.UI.Paper.render(document_);
       document.getElementById("paper-root").append(paperEl);
 
-      const ambient = window.UI.AmbientBackground.create();
-      ambient.classList.add("pdf-cover-ambient");
-      paperEl.querySelector(".pdf-cover").prepend(ambient);
-      window.UI.AmbientBackground.init(ambient);
-
-      window.UI.Icons.hydrate(document);
       window.UI.CodeBlock.init(document);
     </script>
   </body>

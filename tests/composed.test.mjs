@@ -733,7 +733,7 @@ describe("AmbientBackground", () => {
         assert.match(await body.locator(".pdf-cover-authors").innerText(), /Ada Lovelace/);
         assert.equal(await body.locator("h3.heading-3").count(), 1, "nested section renders one level down");
         assert.equal(await body.locator("section script").count(), 0, "text is escaped, never parsed as markup");
-        assert.match(await body.locator("section").nth(1).innerText(), /<etiquetas>/);
+        assert.match(await body.locator(".paper-section").first().innerText(), /<etiquetas>/);
         assert.ok((await body.locator(".paper-figure svg").count()) >= 1, "chart figure renders");
         assert.match(await body.locator(".code-block-content code").first().innerText(), /Paper\.render/);
         assert.equal(await body.locator('th[data-numeric=""]').count(), 1, "right-aligned column is marked");
