@@ -14,8 +14,6 @@ export type PaperAuthor = {
 
 export type PaperMetadata = {
   title: string;
-  description?: string;
-  eyebrow?: string;
   brand?: string;
   logo?: string;
   authors?: PaperAuthor[];
@@ -206,7 +204,6 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   }
 
   const main = h("div", "pdf-cover-main");
-  if (metadata.eyebrow) main.append(h("span", "caption", metadata.eyebrow));
   main.append(h("h1", "pdf-cover-title", metadata.title));
   content.append(main);
 

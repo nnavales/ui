@@ -1,11 +1,19 @@
 /* Paged media layer. PDFs and printed documents use the same components,
    with physical units and page-break rules. */
 
-/* The library defines no @page rules at all: page size and margins
-   belong to each document, which declares them in its own stylesheet.
-   The pdf-cover component only claims the named page "cover"; a
-   document that wants a full-bleed cover defines @page cover itself,
-   after its unnamed @page rule. */
+/* The library owns the page format: A4 with percentage margins for
+   content pages, and the cover always on its own full-bleed page.
+   Documents do not define size or margins. The named cover rule
+   comes after the unnamed one so its zero margins win. */
+@page {
+    size: A4 portrait;
+    margin: 6.4% 9% 2.9%;
+}
+
+@page cover {
+    size: A4 portrait;
+    margin: 0;
+}
 
 @media print {
     :root {

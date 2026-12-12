@@ -4,7 +4,7 @@
 import { chromium } from "playwright-core";
 import { resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -35,20 +35,37 @@ await page.waitForTimeout(600);
 // which is the full sheet; the paginated box is narrower by the
 // document's own @page margins. Resize once more to that content width
 // so fixed-size boxes do not overflow the printed page.
-const contentWidth = await page.evaluate(() => {
-  for (const style of document.querySelectorAll("style")) {
-    for (const rule of style.sheet.cssRules) {
-      if (rule.type === CSSRule.PAGE_RULE && !rule.name) {
-        const toPx = (v) => (v.endsWith("%") ? (794 * parseFloat(v)) / 100 : parseFloat(v));
-        const parts = rule.style.margin.split(/\s+/).filter(Boolean).map(toPx);
-        if (parts.length === 1) return Math.round(794 - parts[0] * 2);
-        if (parts.length === 2 || parts.length === 3) return Math.round(794 - parts[1] * 2);
-        if (parts.length === 4) return Math.round(794 - (parts[1] + parts[3]));
-      }
+const marginToPx = (v) => (v.endsWith("%") ? (794 * parseFloat(v)) / 100 : parseFloat(v));
+const widthFromMargin = (margin) => {
+  const parts = margin.split(/\s+/).filter(Boolean).map(marginToPx);
+  if (parts.length === 1) return Math.round(794 - parts[0] * 2);
+  if (parts.length === 2 || parts.length === 3) return Math.round(794 - parts[1] * 2);
+  if (parts.length === 4) return Math.round(794 - (parts[1] + parts[3]));
+  return null;
+};
+let contentWidth = await page.evaluate(() => {
+  for (const sheet of document.styleSheets) {
+    let rules;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of rules ?? []) {
+      if (rule.type === CSSRule.PAGE_RULE && !rule.name && rule.style.margin) return rule.style.margin;
     }
   }
   return null;
-});
+}).then((margin) => (margin ? widthFromMargin(margin) : null));
+if (!contentWidth) {
+  try {
+    const css = readFileSync(resolve(ROOT, "system/dist/ui-library-pdf.css"), "utf8");
+    const match = css.match(/@page\s*\{[^}]*margin:\s*([^;]+);/);
+    if (match) contentWidth = widthFromMargin(match[1].trim());
+  } catch {
+    contentWidth = null;
+  }
+}
 if (contentWidth && contentWidth < 794) {
   await page.setViewportSize({ width: contentWidth, height: 1123 });
   await page.waitForTimeout(600);

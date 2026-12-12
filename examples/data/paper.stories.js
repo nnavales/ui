@@ -21,7 +21,6 @@ const apiRow = (type, value, description) =>
 const sampleDocument = {
   metadata: {
     brand: "ui-library",
-    eyebrow: "EJEMPLO",
     title: "Documento de ejemplo",
     authors: [{ name: "Ada Lovelace", role: "Autora" }],
     publishedAt: "Diciembre de 2026",
