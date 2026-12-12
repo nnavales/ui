@@ -167,11 +167,11 @@
 
     /* Section titles step up from the body scale; subsections too. */
     .paper-section > h2 {
-        font-size: calc(var(--text-md) * 1.2);
+        font-size: calc(var(--text-md) * 1.1);
     }
 
     .paper-section .paper-section > h3 {
-        font-size: calc(var(--text-sm) * 1.2);
+        font-size: calc(var(--text-sm) * 1.1);
     }
 
     /* Quotes get their own print voice: strong rule, italic text. */

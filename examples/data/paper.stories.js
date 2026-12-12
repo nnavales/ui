@@ -176,6 +176,10 @@ export default {
 export const Overview = {
   render: () => {
     const root = document.createElement("div");
+    root.classList.add("paper-story-demo");
+    const storyStyle = document.createElement("style");
+    storyStyle.textContent = ".paper-story-demo .body { font-size: calc(var(--u) * 4.5); }";
+    root.append(storyStyle);
     root.style.display = "flex";
     root.style.flexDirection = "column";
     root.style.gap = "calc(var(--u) * 4)";
