@@ -233,6 +233,12 @@
         mask: none;
     }
 
+    /* Table and code text step down on paper. */
+    .table,
+    .code-block-content {
+        font-size: calc(var(--text-sm) * 0.85);
+    }
+
     /* Keep every visual block whole across pages: only text may
        break. A block that does not fit the remaining space moves to
        the next page instead of being cut. */
