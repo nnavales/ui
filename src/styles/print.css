@@ -171,8 +171,11 @@
     }
 
     /* Pairwise rhythm inside sections replaces the uniform flex gap
-       in print: each adjacent pair carries its own separation. */
+       in print: each adjacent pair carries its own separation.
+       Block layout fragments reliably across pages, unlike flex
+       containers pushed whole to the next sheet. */
     .paper-section {
+        display: block;
         gap: 0;
         margin-block-start: 28pt;
     }
