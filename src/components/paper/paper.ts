@@ -41,8 +41,6 @@ export type PaperTableBlock = {
   align?: Array<"left" | "right">;
   caption?: string;
 };
-export type PaperQuoteBlock = { type: "quote"; text: string; cite?: string };
-export type PaperCalloutBlock = { type: "callout"; text: string };
 export type PaperDividerBlock = { type: "divider" };
 
 export type PaperBlock =
@@ -53,9 +51,7 @@ export type PaperBlock =
   | PaperFigureBlock
   | PaperTableBlock
   | PaperChartBlock
-  | PaperQuoteBlock
   | PaperCodeBlock
-  | PaperCalloutBlock
   | PaperDividerBlock;
 
 export type PaperSection = {
@@ -158,18 +154,8 @@ function renderBlock(block: PaperBlock): HTMLElement {
     }
     case "chart":
       return Chart.create(block.config);
-    case "quote": {
-      const quote = h("blockquote", "paper-quote", block.text);
-      if (block.cite) quote.append(h("cite", undefined, block.cite));
-      return quote;
-    }
     case "code":
       return renderCode(block);
-    case "callout": {
-      const aside = h("aside", "paper-callout");
-      aside.append(h("p", "body", block.text));
-      return aside;
-    }
     case "divider":
       return h("hr", "separator");
   }

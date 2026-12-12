@@ -40,8 +40,6 @@ const sampleDocument = {
       title: "1 · Sección principal",
       children: [
         { type: "paragraph", text: "Esto es un párrafo: el bloque paragraph, texto común. El texto se escapa solo: <etiquetas> quedan como texto." },
-        { type: "quote", text: "Esto es una cita: el bloque quote.", cite: "cite de la cita" },
-        { type: "callout", text: "Esto es un callout: información destacada con borde lateral." },
       ],
     },
     {
@@ -91,7 +89,6 @@ const sampleDocument = {
               title: "2.1.1 · Sub-subsección",
               children: [
                 { type: "paragraph", text: "Contenido a dos niveles de anidamiento: seguís dentro de 2.1." },
-                { type: "callout", text: "Callout dentro de una sub-subsección." },
               ],
             },
           ],
@@ -147,7 +144,6 @@ const sampleDocument = {
             ["Bloques", "Todos los tipos"],
           ],
         },
-        { type: "quote", text: "Esto es otra cita, para cerrar: quote como bloque final de sección.", cite: "Fin del recorrido" },
       ],
     },
     {
@@ -158,7 +154,6 @@ const sampleDocument = {
           ordered: true,
           items: ["Referencia de ejemplo uno.", "Referencia de ejemplo dos."],
         },
-        { type: "quote", text: "Una cita en la sección final: también es un bloque común.", cite: "Referencias" },
         { type: "divider" },
       ],
     },
@@ -211,7 +206,7 @@ export const Overview = {
             <tbody>
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
               ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano.")}
-              ${apiRow("Bloques", "heading / paragraph / list / image / figure / table / chart / quote / code / callout / divider", "Unidades de contenido. Figure envuelve imagen, gráfico o código con su caption.")}
+              ${apiRow("Bloques", "heading / paragraph / list / image / figure / table / chart / code / divider", "Unidades de contenido. Figure envuelve imagen, gráfico o código con su caption.")}
               ${apiRow("Portada", "metadata: brand / logo / title / titleSecondary / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>titleSecondary</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init", "El renderer crea gráficos al instante; el resaltado de código se activa con <code>CodeBlock.init</code> como siempre.")}
             </tbody>

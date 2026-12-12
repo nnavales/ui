@@ -170,17 +170,6 @@
         font-size: calc(var(--text-sm) * 1.1);
     }
 
-    /* Quotes get their own print voice: strong rule, italic text. */
-    .paper-quote {
-        border-inline-start-color: var(--foreground);
-        border-inline-start-width: calc(var(--u) * 1.2);
-        padding-inline-start: calc(var(--u) * 6);
-        font-style: italic;
-    }
-
-    .paper-quote cite {
-        font-style: normal;
-    }
 
     .paper-section > :is(h2, h3) + p.body {
         margin-block-start: 8pt;
