@@ -37,6 +37,8 @@ export type PaperTableBlock = {
   caption?: string;
 };
 export type PaperDividerBlock = { type: "divider" };
+/** Free-form HTML authored by the consumer, rendered exactly as given. */
+export type PaperHtmlBlock = { type: "html"; html: string };
 
 export type PaperBlock =
   | PaperHeadingBlock
@@ -46,7 +48,8 @@ export type PaperBlock =
   | PaperTableBlock
   | PaperChartBlock
   | PaperCodeBlock
-  | PaperDividerBlock;
+  | PaperDividerBlock
+  | PaperHtmlBlock;
 
 export type PaperSection = {
   id?: string;
@@ -155,6 +158,11 @@ function renderBlock(block: PaperBlock): HTMLElement {
       return withCaption(renderCode(block), block.caption);
     case "divider":
       return h("hr", "separator");
+    case "html": {
+      const wrap = h("div", "paper-html");
+      wrap.innerHTML = block.html;
+      return wrap;
+    }
   }
 }
 

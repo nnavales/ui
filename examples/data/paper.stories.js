@@ -139,6 +139,10 @@ const sampleDocument = {
             ["Bloques", "Todos los tipos"],
           ],
         },
+        {
+          type: "html",
+          html: '<div style="border:1px solid var(--border);padding:var(--spacing-3)"><strong>HTML libre (html):</strong> cualquier marcado que escribas vos, con tus estilos.</div>',
+        },
       ],
     },
     {
@@ -201,7 +205,7 @@ export const Overview = {
             <tbody>
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
               ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano.")}
-              ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
+              ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider / html", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
               ${apiRow("Portada", "metadata: brand / logo / title / titleSecondary / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>titleSecondary</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init", "El renderer crea gráficos al instante; el resaltado de código se activa con <code>CodeBlock.init</code> como siempre.")}
             </tbody>

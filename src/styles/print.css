@@ -86,6 +86,8 @@
 
     .chart-card {
         background: transparent;
+        /* The plot takes the full admitted width, no card inset. */
+        padding: 0;
     }
 
     .code-block {
