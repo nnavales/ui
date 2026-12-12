@@ -79,7 +79,7 @@
            the cover's content box is the full page width. The block
            start inset is in vh: brand and title sit in the upper
            area, with the title starting at 25% of the page height. */
-        padding-block-start: 19vh;
+        padding-block-start: 16vh;
         padding-block-end: 4%;
         padding-inline: 0;
         border-radius: 0;
