@@ -72,7 +72,7 @@
     line-height: var(--leading-tight);
 }
 
-/* Everything after the title colon renders in the secondary color. */
+/* The titleSecondary continuation renders in the secondary color. */
 .pdf-cover-title-secondary {
     color: var(--muted-foreground);
 }

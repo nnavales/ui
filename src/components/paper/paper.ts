@@ -15,6 +15,8 @@ export type PaperAuthor = {
 
 export type PaperMetadata = {
   title: string;
+  /** Optional continuation of the title, rendered in the secondary color inside the same heading. The consumer decides the split. */
+  titleSecondary?: string;
   brand?: string;
   logo?: string;
   authors?: PaperAuthor[];
@@ -205,16 +207,14 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   }
 
   const main = h("div", "pdf-cover-main");
-  // A colon in the title splits it: the part before stays in the
-  // normal foreground color and the rest renders secondary, all
-  // within the same title element ("Title: subtitle").
+  // The consumer decides the split: title is the primary part and
+  // titleSecondary, when present, continues it in secondary color
+  // within the same heading.
   const titleEl = h("h1", "pdf-cover-title");
-  const splitAt = metadata.title.indexOf(": ");
-  if (splitAt > 0) {
-    titleEl.append(document.createTextNode(metadata.title.slice(0, splitAt + 1) + " "));
-    titleEl.append(h("span", "pdf-cover-title-secondary", metadata.title.slice(splitAt + 2)));
-  } else {
-    titleEl.textContent = metadata.title;
+  titleEl.textContent = metadata.title;
+  if (metadata.titleSecondary) {
+    titleEl.append(document.createTextNode(" "));
+    titleEl.append(h("span", "pdf-cover-title-secondary", metadata.titleSecondary));
   }
   main.append(titleEl);
   content.append(main);
