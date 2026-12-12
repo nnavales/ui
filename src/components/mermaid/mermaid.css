@@ -47,7 +47,10 @@
 }
 
 .mermaid-render {
-    min-width: calc(var(--u) * 120);
+    /* Wide diagrams keep a readable floor, capped by the container
+       so narrow columns (phones, paper columns) scale instead of
+       overflowing sideways. */
+    min-width: min(calc(var(--u) * 120), 100%);
 }
 
 .mermaid-source {

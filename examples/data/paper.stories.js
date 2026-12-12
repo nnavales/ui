@@ -1,4 +1,4 @@
-import { CodeBlock, Paper } from "ui-library";
+import { CodeBlock, Mermaid, Paper } from "ui-library";
 
 const cell = (title, node) => {
   const wrap = document.createElement("div");
@@ -76,11 +76,11 @@ const sampleDocument = {
             },
             {
               type: "table",
-              headers: ["Columna", "Valor de ejemplo"],
+              headers: ["Columna", "Valor"],
               align: ["left", "right"],
               rows: [
                 ["Fila de ejemplo", "1"],
-                ["Columna derecha alineada", "42"],
+                ["Alineada a la derecha", "42"],
               ],
               caption: "Tabla con caption: la columna de la derecha va alineada (align).",
             },
@@ -125,6 +125,11 @@ const sampleDocument = {
             title: "Gráfico suelto (chart)",
             legend: false,
           },
+        },
+        {
+          type: "mermaid",
+          caption: "Caption del diagrama: va debajo, en chico.",
+          code: ["flowchart LR", "    A[Uno] --> B[Dos]"].join("\n"),
         },
         { type: "paragraph", text: "Lo que sigue es un divider: una línea horizontal que separa." },
         { type: "divider" },
@@ -214,7 +219,7 @@ export const Overview = {
             <tbody>
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
               ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano. <code>pageBreakBefore: true</code> en una sección o bloque fuerza que empiece en la página siguiente.")}
-              ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider / html", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
+              ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider / html / mermaid", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
               ${apiRow("Header", "PaperDocument.header", "Bloque inicial opcional fuera de las secciones: eyebrow, título, lead, badges y línea de autor/fecha.")}
               ${apiRow("Portada", "metadata: brand / logo / title / titleSecondary / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>titleSecondary</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init", "El renderer crea gráficos al instante; el resaltado de código se activa con <code>CodeBlock.init</code> como siempre.")}
@@ -225,6 +230,7 @@ export const Overview = {
 
     root.append(examples, api);
     CodeBlock.init(root);
+    Mermaid.init(root);
     return root;
   },
 };

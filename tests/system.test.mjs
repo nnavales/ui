@@ -63,8 +63,13 @@ describe("system: package and artifacts", () => {
     assert.ok(pdf.includes("--text-table: 15px"), "pdf bundle missing the 15px body size");
     assert.match(
       pdf,
-      /\.badge,\s*\.card,\s*\.chart-card,\s*\.code-block,\s*\.metric-card \{[^}]*border: calc\(var\(--u\) \* 0\.4\) solid var\(--border\)/,
-      "pdf bundle does not draw component outlines with real borders",
+      /\.badge,\s*\.card,\s*\.metric-card \{[^}]*border: calc\(var\(--u\) \* 0\.4\) solid var\(--border\)/,
+      "pdf bundle does not draw bordered component outlines with real borders",
+    );
+    assert.match(
+      pdf,
+      /\.chart-card,\s*\.code-block \{[^}]*border: 0/,
+      "pdf bundle keeps chart and code blocks contour-free",
     );
     for (const absent of [".modal {", ".sidebar {", ".toast {", ".command {"]) {
       assert.ok(!pdf.includes(absent), `pdf bundle must not carry ${absent}`);
