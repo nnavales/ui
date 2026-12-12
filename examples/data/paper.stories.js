@@ -21,7 +21,7 @@ const apiRow = (type, value, description) =>
 const sampleDocument = {
   metadata: {
     brand: "ui-library",
-    title: "Documento de ejemplo",
+    title: "Documento de ejemplo: una guía breve",
     authors: [{ name: "Ada Lovelace", role: "Autora" }],
     publishedAt: "Diciembre de 2026",
   },
@@ -135,7 +135,7 @@ export const Overview = {
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
               ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano.")}
               ${apiRow("Bloques", "heading / paragraph / list / image / figure / table / chart / quote / code / callout / divider", "Unidades de contenido. Figure envuelve imagen, gráfico o código con su caption.")}
-              ${apiRow("Portada", "metadata: brand / logo / title / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>.")}
+              ${apiRow("Portada", "metadata: brand / logo / title / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. En el título, lo que sigue a <code>: </code> se renderiza en color secundario dentro del mismo <code>h1</code>.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init", "El renderer crea gráficos al instante; el resaltado de código se activa con <code>CodeBlock.init</code> como siempre.")}
             </tbody>
           </table>

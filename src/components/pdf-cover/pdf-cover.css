@@ -72,6 +72,11 @@
     line-height: var(--leading-tight);
 }
 
+/* Everything after the title colon renders in the secondary color. */
+.pdf-cover-title-secondary {
+    color: var(--muted-foreground);
+}
+
 .pdf-cover-meta {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

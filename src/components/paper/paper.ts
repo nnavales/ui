@@ -205,7 +205,18 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   }
 
   const main = h("div", "pdf-cover-main");
-  main.append(h("h1", "pdf-cover-title", metadata.title));
+  // A colon in the title splits it: the part before stays in the
+  // normal foreground color and the rest renders secondary, all
+  // within the same title element ("Title: subtitle").
+  const titleEl = h("h1", "pdf-cover-title");
+  const splitAt = metadata.title.indexOf(": ");
+  if (splitAt > 0) {
+    titleEl.append(document.createTextNode(metadata.title.slice(0, splitAt + 1) + " "));
+    titleEl.append(h("span", "pdf-cover-title-secondary", metadata.title.slice(splitAt + 2)));
+  } else {
+    titleEl.textContent = metadata.title;
+  }
+  main.append(titleEl);
   content.append(main);
 
   const lang = resolveLocale(cover).language;
