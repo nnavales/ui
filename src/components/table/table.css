@@ -48,3 +48,11 @@
 .table-cell:last-child {
     padding-inline-end: var(--spacing-4);
 }
+
+/* On paper, cells wrap to the page width instead of overflowing it. */
+@media print {
+    .table-head,
+    .table-cell {
+        white-space: normal;
+    }
+}

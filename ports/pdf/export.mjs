@@ -31,6 +31,27 @@ await page.emulateMedia({ media: "print" });
 // and tables resize to the print box before the PDF rasterizes them.
 await page.setViewportSize({ width: 794, height: 1123 });
 await page.waitForTimeout(600);
+// JS-sized artifacts (charts, canvases) take the emulated layout width,
+// which is the full sheet; the paginated box is narrower by the
+// document's own @page margins. Resize once more to that content width
+// so fixed-size boxes do not overflow the printed page.
+const contentWidth = await page.evaluate(() => {
+  for (const style of document.querySelectorAll("style")) {
+    for (const rule of style.sheet.cssRules) {
+      if (rule.type === CSSRule.PAGE_RULE && !rule.name) {
+        const parts = rule.style.margin.split(/\s+/).filter(Boolean).map((v) => parseFloat(v));
+        if (parts.length === 1) return 794 - parts[0] * 2;
+        if (parts.length === 2 || parts.length === 3) return 794 - parts[1] * 2;
+        if (parts.length === 4) return 794 - (parts[1] + parts[3]);
+      }
+    }
+  }
+  return null;
+});
+if (contentWidth && contentWidth < 794) {
+  await page.setViewportSize({ width: contentWidth, height: 1123 });
+  await page.waitForTimeout(600);
+}
 await page.pdf({
   path: output,
   format: "A4",

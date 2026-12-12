@@ -120,6 +120,14 @@
         margin-block-start: 0;
     }
 
+    /* The ambient layers fade out on screen heroes; on a cover page
+       the effect owns the whole sheet, so it stays visible to the
+       bottom edge. */
+    .pdf-cover-ambient .layer {
+        -webkit-mask: none;
+        mask: none;
+    }
+
     /* Keep a card, table row, code block or figure whole across pages. */
     .card,
     .table tr,
