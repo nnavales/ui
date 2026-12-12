@@ -134,6 +134,14 @@
         margin-block-start: 0;
     }
 
+    /* Top-level sections sit in the same column as the cover
+       content: 70% of the sheet width, starting at 16%. Viewport
+       units resolve against the page box in paged media. */
+    .page > .paper-section {
+        inline-size: 70vw;
+        margin-inline-start: 7vw;
+    }
+
     /* The ambient layers fade out on screen heroes; on a cover page
        the effect owns the whole sheet, so it stays visible to the
        bottom edge. */
