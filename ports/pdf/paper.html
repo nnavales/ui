@@ -209,6 +209,17 @@
                   "Se agregan las medidas de las tareas al nivel de ocupación, ponderando cada tarea según la proporción de tiempo que ocupa dentro del trabajo.",
                 ],
               },
+              {
+                type: "mermaid",
+                caption: "Esquema del cálculo de Observed Exposure: de la tarea a la ocupación.",
+                code: [
+                  "flowchart LR",
+                  "    A[\"Tareas O*NET\"] --> B[\"Capacidad teórica beta\"]",
+                  "    B --> C[\"Uso real en Economic Index\"]",
+                  "    C --> D[\"Cobertura observada\"]",
+                  "    D --> E[\"Agregación por ocupación\"]",
+                ].join("\n"),
+              },
               { type: "heading", level: 3, text: "Figura 2" },
               {
                 type: "paragraph",
@@ -537,6 +548,7 @@
       document.getElementById("paper-root").append(paperEl);
 
       window.UI.CodeBlock.init(document);
+      window.UI.Mermaid.init(document);
     </script>
   </body>
 </html>

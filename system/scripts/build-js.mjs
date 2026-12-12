@@ -4,6 +4,7 @@
 // Prism and ECharts remain separate peer scripts. Pele stays external too:
 // the dynamic import in the Mermaid component must not inline the lazy
 // engine and its chunks into this bundle.
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -25,5 +26,14 @@ await build({
   external: ["*/pele-esm/lazy.js"],
   logLevel: "warning",
 });
+
+// The external specifier stays verbatim from the source tree, where
+// ../../../vendor reaches the repo root. From the bundle's own
+// location in system/dist that path escapes the package; rewrite it
+// to the shipped sibling directory so classic-bundle consumers
+// resolve the lazy engine next to the bundle.
+const outfile = resolve(ROOT, "system/dist/ui-library.js");
+const text = readFileSync(outfile, "utf8");
+writeFileSync(outfile, text.replaceAll("../../../vendor/pele-esm/lazy.js", "./pele-esm/lazy.js"));
 
 console.log("build-js: wrote system/dist/ui-library.js (IIFE, window.UI namespace)");

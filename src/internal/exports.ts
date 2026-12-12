@@ -53,7 +53,7 @@ export type { MetricCardActionDetail, MetricCardController } from "../components
 export type { MermaidApi, MermaidController } from "../components/mermaid/mermaid.js";
 export type { ModalApi, ModalChangeDetail, ModalController, ModalHost, ModalOptions } from "../components/modal/modal.js";
 export type { NavigationMenuChangeDetail, NavigationMenuController } from "../components/navigation-menu/navigation-menu.js";
-export type { PageBreakable, PaperApi, PaperAuthor, PaperBlock, PaperChartBlock, PaperCodeBlock, PaperDividerBlock, PaperDocument, PaperHeader, PaperHeadingBlock, PaperHtmlBlock, PaperImageBlock, PaperListBlock, PaperMetadata, PaperParagraphBlock, PaperSection, PaperTableBlock } from "../components/paper/paper.js";
+export type { PageBreakable, PaperApi, PaperAuthor, PaperBlock, PaperChartBlock, PaperCodeBlock, PaperDividerBlock, PaperDocument, PaperHeader, PaperHeadingBlock, PaperHtmlBlock, PaperImageBlock, PaperListBlock, PaperMermaidBlock, PaperMetadata, PaperParagraphBlock, PaperSection, PaperTableBlock } from "../components/paper/paper.js";
 export type { PopoverApi, PopoverChangeDetail, PopoverController, PopoverOptions, PopoverVariant } from "../components/popover/popover.js";
 export type { ProgressChangeDetail, ProgressController } from "../components/progress/progress.js";
 export type { ResizableController } from "../components/resizable/resizable.js";

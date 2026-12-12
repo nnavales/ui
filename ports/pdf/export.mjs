@@ -21,7 +21,9 @@ mkdirSync(dirname(output), { recursive: true });
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
-  args: ["--no-sandbox", "--disable-dev-shm-usage"],
+  // Mermaid diagrams load the Pele chunk as an ES module; file://
+  // pages are otherwise blocked from importing it by CORS.
+  args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-web-security", "--allow-file-access-from-files"],
 });
 const page = await browser.newPage();
 await page.goto(pathToFileURL(input).href, { waitUntil: "networkidle" });
@@ -33,6 +35,12 @@ await page.emulateMedia({ media: "print" });
 // sheet, so the emulated layout must resolve them at sheet width).
 await page.setViewportSize({ width: 794, height: 1123 });
 await page.waitForTimeout(900);
+// Diagrams render async through the lazy Pele chunk: wait for the SVG
+// before rasterizing so figures never print as raw source.
+await page
+  .waitForSelector('.mermaid[data-rendered="true"] svg', { timeout: 15000 })
+  .catch(() => {});
+await page.waitForTimeout(300);
 await page.pdf({
   path: output,
   format: "A4",
