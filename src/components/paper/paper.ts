@@ -68,7 +68,6 @@ export type PaperSection = {
 export type PaperDocument = {
   metadata: PaperMetadata;
   sections: PaperSection[];
-  backmatter?: PaperBlock[];
 };
 
 export type PaperApi = {
@@ -263,7 +262,6 @@ function render(document: PaperDocument): HTMLElement {
   const root = h("main", "page");
   root.append(renderCover(document.metadata));
   for (const section of document.sections) root.append(renderSection(section, 0));
-  for (const block of document.backmatter ?? []) root.append(renderBlock(block));
   return root;
 }
 

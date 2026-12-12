@@ -148,16 +148,19 @@
               { type: "quote", text: "Esto es otra cita, para cerrar: quote como bloque final de sección.", cite: "Fin del recorrido" },
             ],
           },
-        ],
-        backmatter: [
-          { type: "heading", level: 2, text: "Backmatter: referencias" },
           {
-            type: "list",
-            ordered: true,
-            items: ["Referencia de ejemplo uno.", "Referencia de ejemplo dos."],
+            title: "Referencias",
+            description: "El contenido final también es una sección, como todo.",
+            children: [
+              {
+                type: "list",
+                ordered: true,
+                items: ["Referencia de ejemplo uno.", "Referencia de ejemplo dos."],
+              },
+              { type: "quote", text: "Una cita en la sección final: también es un bloque común.", cite: "Referencias" },
+              { type: "divider" },
+            ],
           },
-          { type: "quote", text: "Una cita en el backmatter: también son bloques comunes.", cite: "Backmatter" },
-          { type: "divider" },
         ],
       };
 
