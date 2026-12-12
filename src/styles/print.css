@@ -8,11 +8,25 @@
 @page {
     size: A4 portrait;
     margin: 6.7% 9%;
+
+    /* Page footer: the number, centered in the bottom margin.
+       Opt out by setting --page-footer: none in your own CSS. */
+    @bottom-center {
+        content: var(--page-footer);
+        font-family: var(--font-sans);
+        font-size: var(--text-xs);
+        color: var(--muted-foreground);
+    }
 }
 
 @page cover {
     size: A4 portrait;
     margin: 0;
+
+    /* The full-bleed cover carries no footer. */
+    @bottom-center {
+        content: none;
+    }
 }
 
 @media print {
@@ -40,6 +54,7 @@
         --list-spacing: 32px;
         --caption-leading: 16px;
         --list-text-indent: 24px;
+        --page-footer: counter(page);
                 color-scheme: light;
         /* Paper is white whatever the screen theme was: force the light
            token set so documents never print a gray wash or light text. */
