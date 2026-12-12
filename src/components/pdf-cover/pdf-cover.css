@@ -1,7 +1,7 @@
-/* PDF cover page: brand, principal title, authors and date, and an
-   optional acknowledgments line. Every slot is optional; omit the
-   element and the layout closes up. The ambient background is the
-   AmbientBackground hero look, gradient first, shader when inited. */
+/* PDF cover page: brand, principal title, description, authors and
+   date. Every slot is optional; omit the element and the layout closes
+   up. The ambient background is the AmbientBackground hero look,
+   gradient first, shader when inited. */
 
 .pdf-cover {
     position: relative;
@@ -59,7 +59,7 @@
 }
 
 .pdf-cover-main {
-    margin-block-start: calc(var(--u) * 40);
+    margin-block-start: calc(var(--u) * 8);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);
@@ -67,16 +67,29 @@
 
 .pdf-cover-title {
     margin: 0;
-    font-size: var(--text-xl);
+    font-size: calc(var(--text-xl) * 1.5);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
+}
+
+.pdf-cover-subtitle {
+    font-size: calc(var(--text-md) * 1.4);
+    line-height: var(--leading-tight);
+}
+
+.pdf-cover-rule {
+    inline-size: 100%;
+    margin: 0;
+    margin-block-start: calc(var(--u) * -2);
+    border: 0;
+    border-block-start: calc(var(--u) * 0.4) solid var(--border);
 }
 
 .pdf-cover-meta {
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.8fr);
     gap: var(--spacing-4);
-    margin-block-start: calc(var(--u) * 64);
+    margin-block-start: calc(var(--u) * 8);
 }
 
 .pdf-cover-meta:empty {
@@ -106,19 +119,4 @@
 .pdf-cover-date {
     font-size: var(--text-sm);
     color: var(--muted-foreground);
-}
-
-.pdf-cover-acknowledgments {
-    margin-block-start: auto;
-    font-size: var(--text-xs);
-}
-
-.pdf-cover-acknowledgments p {
-    margin: 0;
-    line-height: var(--leading-normal);
-    color: var(--muted-foreground);
-}
-
-.pdf-cover-acknowledgments:empty {
-    display: none;
 }

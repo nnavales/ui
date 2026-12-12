@@ -26,7 +26,6 @@ const sampleDocument = {
     subtitle: "El mismo modelo que genera el paper PDF del puerto pdf.",
     authors: [{ name: "Ada Lovelace", role: "Autora" }],
     publishedAt: "Diciembre de 2026",
-    acknowledgments: "Agradecimientos a quienes revisaron el borrador.",
   },
   sections: [
     {
@@ -138,7 +137,7 @@ export const Overview = {
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
               ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano.")}
               ${apiRow("Bloques", "heading / paragraph / list / image / figure / table / chart / quote / code / callout / divider", "Unidades de contenido. Figure envuelve imagen, gráfico o código con su caption.")}
-              ${apiRow("Portada", "metadata: brand / logo / title / subtitle / authors / publishedAt / acknowledgments", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>.")}
+              ${apiRow("Portada", "metadata: brand / logo / title / subtitle / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init", "El renderer crea gráficos al instante; el resaltado de código se activa con <code>CodeBlock.init</code> como siempre.")}
             </tbody>
           </table>

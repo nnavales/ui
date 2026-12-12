@@ -21,7 +21,6 @@ export type PaperMetadata = {
   logo?: string;
   authors?: PaperAuthor[];
   publishedAt?: string;
-  acknowledgments?: string;
 };
 
 export type PaperHeadingBlock = { type: "heading"; level: 1 | 2 | 3; text: string };
@@ -210,7 +209,8 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   const main = h("div", "pdf-cover-main");
   if (metadata.eyebrow) main.append(h("span", "caption", metadata.eyebrow));
   main.append(h("h1", "pdf-cover-title", metadata.title));
-  if (metadata.subtitle) main.append(h("p", "detail", metadata.subtitle));
+  if (metadata.subtitle) main.append(h("p", "detail pdf-cover-subtitle", metadata.subtitle));
+  main.append(h("hr", "pdf-cover-rule"));
   content.append(main);
 
   const lang = resolveLocale(cover).language;
@@ -233,13 +233,6 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
       meta.append(metaGroup("pdfCover.authors", "pdf-cover-authors", names));
     }
     content.append(meta);
-  }
-
-  if (metadata.acknowledgments) {
-    const ack = h("div", "pdf-cover-acknowledgments");
-    ack.append(h("span", "pdf-cover-meta-label", t("pdfCover.acknowledgments", lang)));
-    ack.append(h("p", undefined, metadata.acknowledgments));
-    content.append(ack);
   }
 
   cover.append(content);
