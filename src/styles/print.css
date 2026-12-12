@@ -22,6 +22,8 @@
 @page cover {
     size: A4 portrait;
     margin: 0;
+    /* The cover is not a numbered page: numbering starts after it. */
+    counter-reset: page 0;
 
     /* The full-bleed cover carries no footer. */
     @bottom-center {
