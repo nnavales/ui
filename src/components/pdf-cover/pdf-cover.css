@@ -81,7 +81,7 @@
     /* 70% of the page width (97.2% of the 72% content column). */
     inline-size: 97.2%;
     margin: 0;
-    margin-block-start: calc(var(--u) * -2);
+    margin-block-start: calc(var(--u) * 6);
     border: 0;
     border-block-start: calc(var(--u) * 0.4) solid var(--border);
 }
