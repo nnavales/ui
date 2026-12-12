@@ -55,7 +55,7 @@
 
 .pdf-cover-mark {
     font-size: calc(var(--text-md) * 1.75);
-    font-weight: var(--font-semibold);
+    font-weight: 700;
 }
 
 .pdf-cover-main {
