@@ -97,7 +97,8 @@
     /* Chart titles center on paper; captions keep their starting
        edge alignment. The code block header (filename and copy
        button) never prints. */
-    .chart-card-title {
+    .chart-card-title,
+    .paper-section p.caption {
         text-align: center;
     }
 
@@ -177,10 +178,16 @@
     .paper-section {
         display: block;
         gap: 0;
-        margin-block-start: 28pt;
+        margin-block-start: 36pt;
     }
 
     .paper-section .paper-section {
+        margin-block-start: 28pt;
+    }
+
+    /* A level-3 heading after other content starts a new stretch:
+       give it more air than the in-section rhythm. */
+    .paper-section > :not(h2, h3) + h3 {
         margin-block-start: 20pt;
     }
 
