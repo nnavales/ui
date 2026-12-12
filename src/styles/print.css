@@ -226,6 +226,11 @@
         margin-block-start: 8pt;
     }
 
+    /* A list after a paragraph stands as its own block. */
+    .paper-section > p.body + :is(ol, ul) {
+        margin-block-start: 12pt;
+    }
+
     .paper-section > .stack:has(> .table) + * {
         margin-block-start: 14pt;
     }
