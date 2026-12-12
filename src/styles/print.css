@@ -67,13 +67,18 @@
     }
 
     /* Shadows are a screen technique; paper gets real borders so the
-       outline rasterizes crisp in every PDF engine. */
+       outline rasterizes crisp in every PDF engine. Charts and code
+       are the exception: no contour border around them on paper. */
     .badge,
     .card,
-    .chart-card,
-    .code-block,
     .metric-card {
         border: calc(var(--u) * 0.4) solid var(--border);
+        box-shadow: none;
+    }
+
+    .chart-card,
+    .code-block {
+        border: 0;
         box-shadow: none;
     }
 
