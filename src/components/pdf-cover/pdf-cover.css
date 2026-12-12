@@ -30,9 +30,9 @@
     flex: 1;
     flex-direction: column;
     gap: calc(var(--u) * 6);
-    /* The content column occupies 68% of the cover width, indented
+    /* The content column occupies 72% of the cover width, indented
        16% from the start edge; the background stays full-bleed. */
-    inline-size: 68%;
+    inline-size: 72%;
     margin-inline-start: 16%;
 }
 
