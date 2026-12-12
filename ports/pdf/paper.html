@@ -6,6 +6,24 @@
     <title>Una escala, todos los medios — ui-library</title>
     <link rel="stylesheet" href="../../system/dist/ui-library-pdf.css" />
     <style>
+      /* This document defines its own page format. The named cover
+         page comes after the unnamed @page so its zero margins win. */
+      @page {
+        size: A4 portrait;
+        margin: 72px 72px 32px;
+      }
+
+      @page cover {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      @media print {
+        :root {
+          --page-height: 1123px;
+        }
+      }
+
       h2 {
         break-after: avoid;
       }

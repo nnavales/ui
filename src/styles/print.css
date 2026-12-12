@@ -1,19 +1,11 @@
 /* Paged media layer. PDFs and printed documents use the same components,
    with physical units and page-break rules. */
 
-/* @page cannot inherit custom properties from :root, so these values
-   are deliberately literal and mirror the --page-* and --margin-*
-   tokens below. Everything inside the page derives from --u. */
-@page {
-    size: A4 portrait;
-    margin: 72px 72px 32px;
-}
-
-/* The cover bleeds to the sheet edge: no margins on its own page. */
-@page cover {
-    size: A4 portrait;
-    margin: 0;
-}
+/* The library defines no @page rules at all: page size and margins
+   belong to each document, which declares them in its own stylesheet.
+   The pdf-cover component only claims the named page "cover"; a
+   document that wants a full-bleed cover defines @page cover itself,
+   after its unnamed @page rule. */
 
 @media print {
     :root {
@@ -30,19 +22,16 @@
         --text-sm: 15px;
         --text-table: 15px;
         --text-xs: 11px;
-        /* Paper separations: page geometry and the rhythm between
-           paragraphs, headings, sections, lists and captions. */
-        --page-width: 794px;
-        --page-height: 1123px;
-        --margin-top: 72px;
-        --margin-bottom: 32px;
-                        --leading-body: 24px;
+        /* Paper separations: the rhythm between paragraphs, headings,
+           sections, lists and captions. Page geometry (size, margins,
+           height) is defined by each document, not by the library. */
+        --leading-body: 24px;
         --paragraph-spacing: 20px;
         --heading-spacing: 24px;
         --section-spacing: 40px;
         --list-spacing: 32px;
         --caption-leading: 16px;
-                --list-text-indent: 24px;
+        --list-text-indent: 24px;
                 color-scheme: light;
         /* Paper is white whatever the screen theme was: force the light
            token set so documents never print a gray wash or light text. */
@@ -80,14 +69,12 @@
         box-shadow: none;
     }
 
-    /* The cover owns its whole page: named page above removes the
-       margins, the negative margins below do the same job on engines
-       without named-page support (clipped at the sheet edge either way). */
+    /* The cover claims the named page "cover" and its own page break;
+       the padding is the component's inner inset. Size, margins and
+       --page-height come from the document's own @page rules. */
     .pdf-cover {
         page: cover;
-        min-height: var(--page-height);
-        /* Literal 72px/32px mirror the @page margins above. */
-        margin: -72px -72px -32px;
+        min-height: var(--page-height, auto);
         padding: 72px 72px 32px;
         border-radius: 0;
         break-after: page;
@@ -104,7 +91,7 @@
 
     .container,
     .page {
-        max-inline-size: var(--page-width);
+        max-inline-size: none;
     }
 
     /* Document rhythm lives in the paper components; print only
