@@ -129,6 +129,7 @@ const sampleDocument = {
     },
     {
       title: "3 · Sección de cierre",
+      pageBreakBefore: true,
       children: [
         { type: "paragraph", text: "Última sección: así se ve una tabla simple, sin caption ni alineación." },
         {
@@ -204,7 +205,7 @@ export const Overview = {
             </thead>
             <tbody>
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
-              ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano.")}
+              ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano. <code>pageBreakBefore: true</code> en una sección o bloque fuerza que empiece en la página siguiente.")}
               ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider / html", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
               ${apiRow("Portada", "metadata: brand / logo / title / titleSecondary / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>titleSecondary</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init", "El renderer crea gráficos al instante; el resaltado de código se activa con <code>CodeBlock.init</code> como siempre.")}

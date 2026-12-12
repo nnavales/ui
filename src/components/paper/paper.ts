@@ -23,22 +23,25 @@ export type PaperMetadata = {
   publishedAt?: string;
 };
 
-export type PaperHeadingBlock = { type: "heading"; level: 2 | 3; text: string };
-export type PaperParagraphBlock = { type: "paragraph"; text: string };
-export type PaperListBlock = { type: "list"; ordered?: boolean; items: string[] };
-export type PaperImageBlock = { type: "image"; src: string; alt: string; caption?: string };
-export type PaperChartBlock = { type: "chart"; config: ChartConfig; caption?: string };
-export type PaperCodeBlock = { type: "code"; language: string; code: string; filename?: string; caption?: string };
-export type PaperTableBlock = {
+/** Opt-in page control: start this section or block on a fresh page. */
+export type PageBreakable = { pageBreakBefore?: boolean };
+
+export type PaperHeadingBlock = PageBreakable & { type: "heading"; level: 2 | 3; text: string };
+export type PaperParagraphBlock = PageBreakable & { type: "paragraph"; text: string };
+export type PaperListBlock = PageBreakable & { type: "list"; ordered?: boolean; items: string[] };
+export type PaperImageBlock = PageBreakable & { type: "image"; src: string; alt: string; caption?: string };
+export type PaperChartBlock = PageBreakable & { type: "chart"; config: ChartConfig; caption?: string };
+export type PaperCodeBlock = PageBreakable & { type: "code"; language: string; code: string; filename?: string; caption?: string };
+export type PaperTableBlock = PageBreakable & {
   type: "table";
   headers: string[];
   rows: string[][];
   align?: Array<"left" | "right">;
   caption?: string;
 };
-export type PaperDividerBlock = { type: "divider" };
+export type PaperDividerBlock = PageBreakable & { type: "divider" };
 /** Free-form HTML authored by the consumer, rendered exactly as given. */
-export type PaperHtmlBlock = { type: "html"; html: string };
+export type PaperHtmlBlock = PageBreakable & { type: "html"; html: string };
 
 export type PaperBlock =
   | PaperHeadingBlock
@@ -51,7 +54,7 @@ export type PaperBlock =
   | PaperDividerBlock
   | PaperHtmlBlock;
 
-export type PaperSection = {
+export type PaperSection = PageBreakable & {
   id?: string;
   title?: string;
   children: Array<PaperBlock | PaperSection>;
@@ -110,6 +113,12 @@ function withCaption(media: HTMLElement, caption?: string): HTMLElement {
 }
 
 function renderBlock(block: PaperBlock): HTMLElement {
+  const el = renderBlockContent(block);
+  if (block.pageBreakBefore) el.style.breakBefore = "page";
+  return el;
+}
+
+function renderBlockContent(block: PaperBlock): HTMLElement {
   switch (block.type) {
     case "heading": {
       const tag = block.level === 2 ? "h2" : "h3";
@@ -175,6 +184,7 @@ function renderSection(section: PaperSection, depth: number): HTMLElement {
   for (const child of section.children) {
     el.append("type" in child ? renderBlock(child) : renderSection(child, depth + 1));
   }
+  if (section.pageBreakBefore) el.style.breakBefore = "page";
   return el;
 }
 
