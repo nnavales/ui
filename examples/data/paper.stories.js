@@ -27,61 +27,61 @@ const PHOTO_B =
 
 const sampleDocument = {
   metadata: {
-    brand: "ui-library",
+    brand: "marca-de-ejemplo",
     logo: LOGO,
-    title: "Documento de ejemplo",
-    titleSecondary: "una guía breve",
-    authors: [{ name: "Ada Lovelace", role: "Autora" }, { name: "Alan Turing" }],
-    publishedAt: "Diciembre de 2026",
+    title: "Título primario",
+    titleSecondary: "secundario en gris",
+    authors: [{ name: "Autora Uno", role: "rol de ejemplo" }, { name: "Autor Dos" }],
+    publishedAt: "fecha de ejemplo",
   },
   sections: [
     {
       id: "introduccion",
-      title: "Introducción",
-      description: "El texto se escapa solo: <etiquetas> quedan como texto.",
+      title: "1 · Sección principal",
+      description: "La descripción de la sección (description) va acá. El texto se escapa solo: <etiquetas> quedan como texto.",
       children: [
-        { type: "paragraph", text: "Un párrafo común, sin configuración de presentación." },
-        { type: "quote", text: "La estructura no decide márgenes; la presentación sí.", cite: "Principio del sistema" },
-        { type: "callout", text: "Los bloques no conocen el tipo de publicación." },
+        { type: "paragraph", text: "Esto es un párrafo: el bloque paragraph, texto común." },
+        { type: "quote", text: "Esto es una cita: el bloque quote.", cite: "cite de la cita" },
+        { type: "callout", text: "Esto es un callout: información destacada con borde lateral." },
       ],
     },
     {
-      title: "Método",
+      title: "2 · Sección con subsecciones",
       children: [
-        { type: "paragraph", text: "Contenido principal del ejemplo." },
+        { type: "paragraph", text: "Contenido directo de la sección, sin subsección." },
         {
-          title: "Datos",
-          description: "Una subsección anidada se renderiza un nivel más abajo.",
+          title: "2.1 · Subsección",
+          description: "La descripción de la subsección, igual que la de la sección madre.",
           children: [
             {
               type: "list",
-              items: ["Primer punto", "Segundo punto"],
+              items: ["Esto es una lista sin orden (list).", "Cada ítem es un texto plano."],
             },
             {
               type: "figure",
-              caption: "Figura 1. Barras de ejemplo.",
+              caption: "Figura con gráfico: el media es un chart y el caption va abajo.",
               media: {
                 type: "chart",
                 config: {
                   preset: "bar",
                   data: {
-                    labels: ["A", "B", "C"],
-                    series: [{ name: "Valor", data: [12, 30, 18] }],
+                    labels: ["Uno", "Dos", "Tres"],
+                    series: [{ name: "Valor de ejemplo", data: [12, 30, 18] }],
                   },
-                  title: "Barras",
+                  title: "Gráfico de ejemplo (chart)",
                   legend: false,
                 },
               },
             },
             {
               type: "table",
-              headers: ["Concepto", "Valor"],
+              headers: ["Columna", "Valor de ejemplo"],
               align: ["left", "right"],
               rows: [
-                ["Tokens", "45"],
-                ["Componentes", "53"],
+                ["Fila de ejemplo", "1"],
+                ["Columna derecha alineada", "42"],
               ],
-              caption: "Tabla 1. Ejemplo con columna numérica alineada.",
+              caption: "Tabla con caption: la columna de la derecha va alineada (align).",
             },
             {
               type: "code",
@@ -90,26 +90,26 @@ const sampleDocument = {
               code: ['import { Paper } from "ui-library";', "", "const el = Paper.render(documento);"].join("\n"),
             },
             {
-              title: "Detalle",
-              description: "Una subsección dentro de otra subsección.",
+              title: "2.1.1 · Sub-subsección",
+              description: "Un nivel más adentro: las secciones anidan sin límite.",
               children: [
-                { type: "paragraph", text: "Contenido a dos niveles de anidamiento." },
-                { type: "callout", text: "El anidamiento no cambia el ritmo: lo manda la sección." },
+                { type: "paragraph", text: "Contenido a dos niveles de anidamiento: seguís dentro de 2.1." },
+                { type: "callout", text: "Callout dentro de una sub-subsección." },
               ],
             },
           ],
         },
-        { type: "heading", level: 3, text: "Subtítulo como bloque" },
+        { type: "heading", level: 3, text: "Heading como bloque (level 3)" },
         { type: "paragraph", text: "Un heading suelto entre bloques, sin sección propia." },
-        { type: "image", src: PHOTO_A, alt: "Imagen de ejemplo generada con formas" },
+        { type: "image", src: PHOTO_A, alt: "Imagen de ejemplo: formas generadas" },
         {
           type: "figure",
-          caption: "Figura 2. Imagen dentro de una figura, con su caption.",
+          caption: "Figura con imagen: el media es una image y el caption va debajo.",
           media: { type: "image", src: PHOTO_B, alt: "Bandas de color dentro de una figura" },
         },
         {
           type: "figure",
-          caption: "Figura 3. Código dentro de una figura.",
+          caption: "Figura con código: el media es un code block.",
           media: {
             type: "code",
             language: "python",
@@ -122,45 +122,46 @@ const sampleDocument = {
           config: {
             preset: "bar",
             data: {
-              labels: ["Primera", "Segunda"],
+              labels: ["Primero", "Segundo"],
               series: [{ name: "Valor", data: [40, 25] }],
             },
-            title: "Gráfico suelto, sin figura",
+            title: "Gráfico suelto (chart sin figure)",
             legend: false,
           },
         },
+        { type: "paragraph", text: "Lo que sigue es un divider: una línea horizontal que separa." },
         { type: "divider" },
         {
           type: "list",
           ordered: true,
-          items: ["Paso numerado uno", "Paso numerado dos"],
+          items: ["Lista ordenada: ítem uno.", "Ítem dos."],
         },
       ],
     },
     {
-      title: "Cierre",
+      title: "3 · Sección de cierre",
       children: [
-        { type: "paragraph", text: "Última sección del ejemplo, con una tabla simple sin caption ni alineación." },
+        { type: "paragraph", text: "Última sección: así se ve una tabla simple, sin caption ni alineación." },
         {
           type: "table",
           headers: ["Elemento", "Estado"],
           rows: [
-            ["Portada", "Completa"],
-            ["Bloques", "Todos"],
+            ["Portada", "Con título y secundario"],
+            ["Bloques", "Todos los tipos"],
           ],
         },
-        { type: "quote", text: "Todo lo que se ve en este documento es un bloque del modelo.", cite: "Fin del recorrido" },
+        { type: "quote", text: "Esto es otra cita, para cerrar: quote como bloque final de sección.", cite: "Fin del recorrido" },
       ],
     },
   ],
   backmatter: [
-    { type: "heading", level: 2, text: "Referencias" },
+    { type: "heading", level: 2, text: "Backmatter: referencias" },
     {
       type: "list",
       ordered: true,
-      items: ["W3C. CSS Paged Media Module Level 3.", "W3C. Web Content Accessibility Guidelines 2.2."],
+      items: ["Referencia de ejemplo uno.", "Referencia de ejemplo dos."],
     },
-    { type: "quote", text: "Las referencias también son bloques comunes.", cite: "Backmatter" },
+    { type: "quote", text: "Una cita en el backmatter: también son bloques comunes.", cite: "Backmatter" },
     { type: "divider" },
   ],
 };

@@ -729,10 +729,10 @@ describe("AmbientBackground", () => {
       try {
         const { page, errors } = loaded;
         const body = page.locator(".story-body");
-        assert.equal((await body.locator(".pdf-cover-title").innerText()).trim(), "Documento de ejemplo: una guía breve");
-        assert.equal((await body.locator(".pdf-cover-title-secondary").innerText()).trim(), "una guía breve");
+        assert.equal((await body.locator(".pdf-cover-title").innerText()).trim(), "Título primario: secundario en gris");
+        assert.equal((await body.locator(".pdf-cover-title-secondary").innerText()).trim(), "secundario en gris");
         assert.equal(await body.locator(".pdf-cover-rule").count(), 1, "cover rule renders below the title");
-        assert.match(await body.locator(".pdf-cover-authors").innerText(), /Ada Lovelace/);
+        assert.match(await body.locator(".pdf-cover-authors").innerText(), /Autora Uno/);
         assert.ok((await body.locator("h3.heading-3").count()) >= 2, "nested sections and heading blocks render at level 3");
         assert.ok((await body.locator("img.paper-image").count()) >= 2, "standalone and figure images render");
         assert.equal(await body.locator("figure.paper-figure").count(), 3, "chart, image and code figures render");
