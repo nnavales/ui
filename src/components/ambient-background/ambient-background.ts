@@ -237,7 +237,9 @@ void main() {
  function mountShader(host: HTMLElement): ShaderController | null {
  const canvas = host.querySelector<HTMLCanvasElement>('canvas');
  if (!canvas) return null;
- const gl = canvas.getContext('webgl2', { antialias: false });
+ // preserveDrawingBuffer: print/PDF rasterizers read the last frame
+ // after compositing; without it the shader vanishes on paper.
+ const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
  if (!gl) { console.warn('WebGL2 no disponible: se muestra el degradado CSS.'); return null; }
 
  const compile = (type: number, src: string): WebGLShader => {
