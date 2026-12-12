@@ -39,10 +39,11 @@ const contentWidth = await page.evaluate(() => {
   for (const style of document.querySelectorAll("style")) {
     for (const rule of style.sheet.cssRules) {
       if (rule.type === CSSRule.PAGE_RULE && !rule.name) {
-        const parts = rule.style.margin.split(/\s+/).filter(Boolean).map((v) => parseFloat(v));
-        if (parts.length === 1) return 794 - parts[0] * 2;
-        if (parts.length === 2 || parts.length === 3) return 794 - parts[1] * 2;
-        if (parts.length === 4) return 794 - (parts[1] + parts[3]);
+        const toPx = (v) => (v.endsWith("%") ? (794 * parseFloat(v)) / 100 : parseFloat(v));
+        const parts = rule.style.margin.split(/\s+/).filter(Boolean).map(toPx);
+        if (parts.length === 1) return Math.round(794 - parts[0] * 2);
+        if (parts.length === 2 || parts.length === 3) return Math.round(794 - parts[1] * 2);
+        if (parts.length === 4) return Math.round(794 - (parts[1] + parts[3]));
       }
     }
   }
