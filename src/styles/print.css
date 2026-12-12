@@ -44,7 +44,9 @@
         /* Paper is white whatever the screen theme was: force the light
            token set so documents never print a gray wash or light text. */
         --bg: #ffffff;
-        --surface: #ffffff;
+        /* Surface sits a shade off the paper so code blocks read as
+           panels by background alone, with no contour border. */
+        --surface: color-mix(in srgb, var(--foreground) 5%, #ffffff);
         --foreground: #1c1f21;
         --muted-foreground: #5b6669;
         /* Darker than the screen border: a 1px hairline this light
@@ -80,6 +82,25 @@
     .code-block {
         border: 0;
         box-shadow: none;
+    }
+
+    .chart-card {
+        background: transparent;
+    }
+
+    .code-block {
+        background: var(--surface);
+    }
+
+    /* Chart titles and section captions center on paper; the code
+       block header (filename and copy button) never prints. */
+    .chart-card-title,
+    .paper-section .caption {
+        text-align: center;
+    }
+
+    .code-block-header {
+        display: none;
     }
 
     /* The cover claims the named page "cover" and its own page break;
