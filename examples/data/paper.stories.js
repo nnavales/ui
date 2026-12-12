@@ -128,6 +128,7 @@ const sampleDocument = {
         },
         {
           type: "mermaid",
+          title: "Diagrama de ejemplo",
           caption: "Caption del diagrama: va debajo, en chico.",
           code: ["flowchart LR", "    A[Uno] --> B[Dos]"].join("\n"),
         },

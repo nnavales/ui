@@ -42,7 +42,7 @@ export type PaperTableBlock = PageBreakable & {
 export type PaperDividerBlock = PageBreakable & { type: "divider" };
 /** Free-form HTML authored by the consumer, rendered exactly as given. */
 export type PaperHtmlBlock = PageBreakable & { type: "html"; html: string };
-export type PaperMermaidBlock = PageBreakable & { type: "mermaid"; code: string; caption?: string };
+export type PaperMermaidBlock = PageBreakable & { type: "mermaid"; code: string; title?: string; caption?: string };
 
 export type PaperBlock =
   | PaperHeadingBlock
@@ -182,7 +182,12 @@ function renderBlockContent(block: PaperBlock): HTMLElement {
     case "mermaid": {
       const host = h("div", "mermaid");
       host.append(h("pre", "mermaid-source", block.code));
-      return withCaption(host, block.caption);
+      if (!block.title && !block.caption) return host;
+      const figure = h("figure", "paper-figure");
+      if (block.title) figure.append(h("h3", "paper-mermaid-title", block.title));
+      figure.append(host);
+      if (block.caption) figure.append(h("figcaption", "caption", block.caption));
+      return figure;
     }
     case "divider":
       return h("hr", "separator");

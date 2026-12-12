@@ -119,6 +119,13 @@
         text-align: center;
     }
 
+    /* Diagrams print without a contour box, like charts and code. */
+    .mermaid {
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+
     /* Mermaid captions center like chart and table titles. */
     .paper-figure > .mermaid + figcaption {
         text-align: center;

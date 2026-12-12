@@ -738,8 +738,10 @@ describe("AmbientBackground", () => {
         assert.equal(await body.locator(".pdf-cover-authors").count(), 2, "authors stack one above the other");
         assert.ok((await body.locator("h3.heading-3").count()) >= 2, "nested sections and heading blocks render at level 3");
         assert.ok((await body.locator("img.paper-image").count()) >= 2, "standalone and figure images render");
-        assert.equal(await body.locator("figure.paper-figure").count(), 3, "chart, image and code figures render");
+        assert.equal(await body.locator("figure.paper-figure").count(), 4, "chart, image, code and mermaid figures render");
         assert.ok((await body.locator(".paper-html").count()) >= 1, "free HTML block renders");
+        assert.ok((await body.locator(".mermaid .mermaid-source").count()) >= 1, "mermaid block renders its source");
+        assert.match(await body.locator(".paper-mermaid-title").first().innerText(), /Diagrama de ejemplo/);
         assert.ok((await body.locator('.paper-section[style*="break-before"]').count()) >= 1, "pageBreakBefore applies a forced page break");
         assert.equal(await body.locator("section script").count(), 0, "text is escaped, never parsed as markup");
         assert.match(await body.locator(".paper-section").first().innerText(), /<etiquetas>/);
