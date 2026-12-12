@@ -75,7 +75,9 @@
     .pdf-cover {
         page: cover;
         min-height: var(--page-height, auto);
-        padding: 72px 72px 32px;
+        /* Side insets come from the content column percentages, so
+           the cover's content box is the full page width. */
+        padding: 72px 0 32px;
         border-radius: 0;
         break-after: page;
         page-break-after: always;

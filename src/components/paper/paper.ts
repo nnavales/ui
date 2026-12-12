@@ -211,7 +211,6 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   if (metadata.eyebrow) main.append(h("span", "caption", metadata.eyebrow));
   main.append(h("h1", "pdf-cover-title", metadata.title));
   if (metadata.subtitle) main.append(h("p", "detail", metadata.subtitle));
-  main.append(h("hr", "pdf-cover-rule"));
   content.append(main);
 
   const lang = resolveLocale(cover).language;
