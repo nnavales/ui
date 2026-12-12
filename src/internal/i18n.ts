@@ -43,6 +43,7 @@ const strings: Dict = {
   // PDF cover
   "pdfCover.published": { en: "Published", es: "Publicado" },
   "pdfCover.authors": { en: "Authors", es: "Autores" },
+  "paper.contents": { en: "Contents", es: "Contenidos" },
   // Tabs
   "tabs.label": { en: "Tabs", es: "Pestañas" },
   // Scroll area

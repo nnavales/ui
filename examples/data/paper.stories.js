@@ -35,6 +35,7 @@ const sampleDocument = {
     publishedAt: "fecha de ejemplo",
     accent: "#7c3aed",
   },
+  toc: true,
   header: {
     eyebrow: "Kicker de ejemplo",
     title: "Título del bloque inicial (header)",
@@ -222,6 +223,7 @@ export const Overview = {
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
               ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano. <code>pageBreakBefore: true</code> en una sección o bloque fuerza que empiece en la página siguiente.")}
               ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider / html / mermaid", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
+              ${apiRow("Índice", "toc: true", "Árbol de contenidos automático desde las secciones tituladas, con links internos a cada sección.")}
               ${apiRow("Header", "PaperDocument.header", "Bloque inicial opcional fuera de las secciones: eyebrow, título, lead, badges y línea de autor/fecha.")}
               ${apiRow("Portada", "metadata: brand / logo / title / titleSecondary / authors / publishedAt / accent", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>titleSecondary</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init / Mermaid.init", "El renderer crea gráficos al instante e inicializa código y diagramas al renderizar; no hace falta llamarlos a mano.")}

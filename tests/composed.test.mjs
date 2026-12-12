@@ -741,6 +741,8 @@ describe("AmbientBackground", () => {
         assert.ok((await body.locator("img.paper-image").count()) >= 2, "standalone and figure images render");
         assert.equal(await body.locator("figure.paper-figure").count(), 4, "chart, image, code and mermaid figures render");
         assert.ok((await body.locator(".paper-html").count()) >= 1, "free HTML block renders");
+        assert.equal(await body.locator(".paper-toc-link").count(), 6, "toc entries match titled sections");
+        assert.match(await body.locator(".paper-toc-link").first().getAttribute("href"), /^#/);
         assert.ok((await body.locator(".mermaid .mermaid-source").count()) >= 1, "mermaid block renders its source");
         assert.match(await body.locator(".paper-mermaid-title").first().innerText(), /Diagrama de ejemplo/);
         assert.ok((await body.locator('.paper-section[style*="break-before"]').count()) >= 1, "pageBreakBefore applies a forced page break");

@@ -3,7 +3,7 @@ import { CodeBlock } from "../code-block/code-block.js";
 import { Mermaid } from "../mermaid/mermaid.js";
 import { Chart, type ChartConfig } from "../chart/chart.js";
 import { t } from "../../internal/i18n.js";
-import { resolveLocale } from "../../internal/locale.js";
+import { resolveLocale, type Language } from "../../internal/locale.js";
 
 /**
  * Structural document model. The consumer supplies content only;
@@ -80,6 +80,8 @@ export type PaperHeader = {
 export type PaperDocument = {
   metadata: PaperMetadata;
   header?: PaperHeader;
+  /** Render an automatic contents tree of titled sections after the header. */
+  toc?: boolean;
   sections: PaperSection[];
 };
 
@@ -306,6 +308,47 @@ function renderHeader(header: PaperHeader): HTMLElement {
   return el;
 }
 
+function renderToc(root: HTMLElement, lang: Language): HTMLElement {
+  type Entry = { depth: number; title: string; id: string };
+  const entries: Entry[] = [];
+  let counter = 0;
+  for (const el of root.querySelectorAll<HTMLElement>(".paper-section")) {
+    if (!el.id) el.id = `sec-${++counter}`;
+    const titleEl = el.querySelector<HTMLElement>(":scope > h2, :scope > h3");
+    if (!titleEl?.textContent) continue;
+    let depth = 0;
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      if (p.classList.contains("paper-section")) depth += 1;
+    }
+    entries.push({ depth, title: titleEl.textContent, id: el.id });
+  }
+
+  const nav = h("nav", "paper-toc");
+  nav.append(h("h2", "heading-2 paper-toc-title", t("paper.contents", lang)));
+  let i = 0;
+  const buildList = (depth: number): HTMLUListElement => {
+    const ul = h("ul", "paper-toc-list");
+    while (i < entries.length) {
+      const entry = entries[i];
+      if (entry.depth < depth) break;
+      if (entry.depth > depth) {
+        const nested = buildList(entry.depth);
+        ul.lastElementChild?.append(nested);
+        continue;
+      }
+      const item = h("li", "paper-toc-item");
+      const link = h("a", "paper-toc-link", entry.title);
+      link.href = `#${entry.id}`;
+      item.append(link);
+      ul.append(item);
+      i += 1;
+    }
+    return ul;
+  };
+  nav.append(buildList(0));
+  return nav;
+}
+
 function render(document: PaperDocument): HTMLElement {
   const root = h("main", "page");
   root.append(renderCover(document.metadata));
@@ -313,6 +356,12 @@ function render(document: PaperDocument): HTMLElement {
     root.append(renderHeader(document.header));
   }
   for (const section of document.sections) root.append(renderSection(section, 0));
+  if (document.toc) {
+    const nav = renderToc(root, resolveLocale(root).language);
+    const first = root.querySelector(".paper-section");
+    if (first) first.before(nav);
+    else root.append(nav);
+  }
   // Peers initialize with the render: code highlighting and diagram
   // rendering need no extra consumer calls (manual init stays a no-op).
   CodeBlock.init(root);
