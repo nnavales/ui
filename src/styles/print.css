@@ -135,10 +135,10 @@
     }
 
     /* Top-level sections sit in the same column as the cover
-       content: 70% of the sheet width, starting at 16%. Viewport
+       content: 72% of the sheet width, starting at 16%. Viewport
        units resolve against the page box in paged media. */
     .page > .paper-section {
-        inline-size: 70vw;
+        inline-size: 72vw;
         margin-inline-start: 7vw;
     }
 

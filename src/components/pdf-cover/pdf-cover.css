@@ -78,8 +78,8 @@
 }
 
 .pdf-cover-rule {
-    /* 70% of the page width (97.2% of the 72% content column). */
-    inline-size: 97.2%;
+    /* Full content column width: 72% of the page. */
+    inline-size: 100%;
     margin: 0;
     margin-block-start: calc(var(--u) * 6);
     border: 0;
