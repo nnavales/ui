@@ -34,6 +34,14 @@ const sampleDocument = {
     authors: [{ name: "Autora Uno", role: "rol de ejemplo" }, { name: "Autor Dos" }],
     publishedAt: "fecha de ejemplo",
   },
+  header: {
+    eyebrow: "Kicker de ejemplo",
+    title: "Título del bloque inicial (header)",
+    lead: "Esto es el lead: el párrafo de apertura del documento, fuera de las secciones.",
+    badges: ["badge de ejemplo", "otro badge"],
+    authors: [{ name: "Autora Uno", role: "rol de ejemplo" }],
+    publishedAt: "fecha de ejemplo",
+  },
   sections: [
     {
       id: "introduccion",
@@ -207,6 +215,7 @@ export const Overview = {
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
               ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano. <code>pageBreakBefore: true</code> en una sección o bloque fuerza que empiece en la página siguiente.")}
               ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider / html", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
+              ${apiRow("Header", "PaperDocument.header", "Bloque inicial opcional fuera de las secciones: eyebrow, título, lead, badges y línea de autor/fecha.")}
               ${apiRow("Portada", "metadata: brand / logo / title / titleSecondary / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>titleSecondary</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init", "El renderer crea gráficos al instante; el resaltado de código se activa con <code>CodeBlock.init</code> como siempre.")}
             </tbody>

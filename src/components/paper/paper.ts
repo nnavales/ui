@@ -60,8 +60,20 @@ export type PaperSection = PageBreakable & {
   children: Array<PaperBlock | PaperSection>;
 };
 
+/** Optional opening block between cover and sections: document
+ *  title, lead paragraph, badges and byline. */
+export type PaperHeader = {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  badges?: string[];
+  authors?: PaperAuthor[];
+  publishedAt?: string;
+};
+
 export type PaperDocument = {
   metadata: PaperMetadata;
+  header?: PaperHeader;
   sections: PaperSection[];
 };
 
@@ -257,9 +269,33 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   return cover;
 }
 
+function renderHeader(header: PaperHeader): HTMLElement {
+  const el = h("header", "paper-header");
+  if (header.eyebrow) el.append(h("span", "paper-header-eyebrow", header.eyebrow));
+  el.append(h("h2", "heading-2 paper-header-title", header.title));
+  if (header.lead) el.append(h("p", "detail", header.lead));
+  if (header.badges?.length) {
+    const row = h("div", "paper-header-badges");
+    for (const badge of header.badges) row.append(h("span", "badge", badge));
+    el.append(row);
+  }
+  const byline: string[] = [];
+  if (header.authors?.length) {
+    byline.push(
+      header.authors.map((a) => (a.role ? `${a.name} (${a.role})` : a.name)).join(", "),
+    );
+  }
+  if (header.publishedAt) byline.push(header.publishedAt);
+  if (byline.length) el.append(h("p", "caption", byline.join(" · ")));
+  return el;
+}
+
 function render(document: PaperDocument): HTMLElement {
   const root = h("main", "page");
   root.append(renderCover(document.metadata));
+  if (document.header) {
+    root.append(renderHeader(document.header));
+  }
   for (const section of document.sections) root.append(renderSection(section, 0));
   return root;
 }
