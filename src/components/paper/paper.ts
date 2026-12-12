@@ -14,7 +14,6 @@ export type PaperAuthor = {
 
 export type PaperMetadata = {
   title: string;
-  subtitle?: string;
   description?: string;
   eyebrow?: string;
   brand?: string;
@@ -209,8 +208,6 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   const main = h("div", "pdf-cover-main");
   if (metadata.eyebrow) main.append(h("span", "caption", metadata.eyebrow));
   main.append(h("h1", "pdf-cover-title", metadata.title));
-  if (metadata.subtitle) main.append(h("p", "detail pdf-cover-subtitle", metadata.subtitle));
-  main.append(h("hr", "pdf-cover-rule"));
   content.append(main);
 
   const lang = resolveLocale(cover).language;
@@ -230,7 +227,9 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
       const names = metadata.authors
         .map((a) => (a.role ? `${a.name} (${a.role})` : a.name))
         .join(", ");
-      meta.append(metaGroup("pdfCover.authors", "pdf-cover-authors", names));
+      const authorsGroup = metaGroup("pdfCover.authors", "pdf-cover-authors", names);
+      authorsGroup.classList.add("pdf-cover-meta-authors");
+      meta.append(authorsGroup);
     }
     content.append(meta);
   }

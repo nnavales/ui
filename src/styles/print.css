@@ -78,7 +78,7 @@
         /* Side insets come from the content column percentages, so
            the cover's content box is the full page width. Vertical
            insets are percentages of that same width. */
-        padding-block-start: 9%;
+        padding-block-start: 18%;
         padding-block-end: 4%;
         padding-inline: 0;
         border-radius: 0;

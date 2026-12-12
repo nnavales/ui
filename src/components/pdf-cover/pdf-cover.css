@@ -1,5 +1,5 @@
-/* PDF cover page: brand, principal title, description, authors and
-   date. Every slot is optional; omit the element and the layout closes
+/* PDF cover page: brand, principal title, authors and date.
+   Every slot is optional; omit the element and the layout closes
    up. The ambient background is the AmbientBackground hero look,
    gradient first, shader when inited. */
 
@@ -59,7 +59,9 @@
 }
 
 .pdf-cover-main {
-    margin-block-start: calc(var(--u) * 8);
+    /* Negative margin pulls the title block right up against the
+       brand, leaving only a hair of the column gap. */
+    margin-block-start: calc(var(--u) * -3);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);
@@ -67,27 +69,14 @@
 
 .pdf-cover-title {
     margin: 0;
-    font-size: calc(var(--text-xl) * 1.5);
-    font-weight: var(--font-semibold);
+    font-size: calc(var(--text-xl) * 1.25);
+    font-weight: var(--font-medium);
     line-height: var(--leading-tight);
-}
-
-.pdf-cover-subtitle {
-    font-size: calc(var(--text-md) * 1.4);
-    line-height: var(--leading-tight);
-}
-
-.pdf-cover-rule {
-    inline-size: 100%;
-    margin: 0;
-    margin-block-start: calc(var(--u) * -2);
-    border: 0;
-    border-block-start: calc(var(--u) * 0.4) solid var(--border);
 }
 
 .pdf-cover-meta {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.8fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--spacing-4);
     margin-block-start: calc(var(--u) * 8);
 }
@@ -105,6 +94,12 @@
     line-height: var(--leading-tight);
 }
 
+/* The authors group owns the right half and hugs its end edge. */
+.pdf-cover-meta-authors {
+    grid-column: 2;
+    justify-self: end;
+}
+
 .pdf-cover-meta-label {
     display: block;
     font-weight: var(--font-semibold);
@@ -118,5 +113,6 @@
 
 .pdf-cover-date {
     font-size: var(--text-sm);
-    color: var(--muted-foreground);
+    font-weight: var(--font-medium);
+    color: var(--foreground);
 }
