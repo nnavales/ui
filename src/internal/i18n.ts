@@ -40,6 +40,10 @@ const strings: Dict = {
   "select.noResults": { en: "No results found.", es: "No se encontraron resultados." },
   // Ambient
   "ambient.label": { en: "Ambient background", es: "Fondo ambiental" },
+  // PDF cover
+  "pdfCover.published": { en: "Published", es: "Publicado" },
+  "pdfCover.authors": { en: "Authors", es: "Autores" },
+  "pdfCover.acknowledgments": { en: "Acknowledgments", es: "Agradecimientos" },
   // Tabs
   "tabs.label": { en: "Tabs", es: "Pestañas" },
   // Scroll area

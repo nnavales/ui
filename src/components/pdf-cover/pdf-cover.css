@@ -34,7 +34,8 @@
 
 .pdf-cover-brand {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--spacing-3);
 }
 
@@ -54,10 +55,18 @@
 }
 
 .pdf-cover-main {
-    margin-block-start: auto;
+    margin-block-start: calc(var(--u) * 24);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);
+}
+
+.pdf-cover-rule {
+    inline-size: 80%;
+    margin: 0;
+    margin-block-start: var(--spacing-3);
+    border: 0;
+    border-block-start: calc(var(--u) * 0.4) solid var(--border);
 }
 
 .pdf-cover-title {
@@ -68,14 +77,28 @@
 }
 
 .pdf-cover-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--spacing-2) var(--spacing-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+    gap: var(--spacing-6);
+    margin-block-start: calc(var(--u) * 32);
 }
 
 .pdf-cover-meta:empty {
     display: none;
+}
+
+.pdf-cover-meta-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    min-width: 0;
+    font-size: var(--text-sm);
+}
+
+.pdf-cover-meta-label {
+    display: block;
+    font-weight: var(--font-semibold);
+    color: var(--foreground);
 }
 
 .pdf-cover-authors {
@@ -89,8 +112,12 @@
 }
 
 .pdf-cover-acknowledgments {
-    margin: 0;
+    margin-block-start: auto;
     font-size: var(--text-xs);
+}
+
+.pdf-cover-acknowledgments p {
+    margin: 0;
     line-height: var(--leading-normal);
     color: var(--muted-foreground);
 }

@@ -1,4 +1,6 @@
 import { Chart, type ChartConfig } from "../chart/chart.js";
+import { t } from "../../internal/i18n.js";
+import { resolveLocale } from "../../internal/locale.js";
 
 /**
  * Structural document model. The consumer supplies content only;
@@ -209,22 +211,36 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   if (metadata.eyebrow) main.append(h("span", "caption", metadata.eyebrow));
   main.append(h("h1", "pdf-cover-title", metadata.title));
   if (metadata.subtitle) main.append(h("p", "detail", metadata.subtitle));
+  main.append(h("hr", "pdf-cover-rule"));
   content.append(main);
 
-  if (metadata.authors?.length || metadata.publishedAt) {
+  const lang = resolveLocale(cover).language;
+  const metaGroup = (labelKey: string, valueClass: string, value: string): HTMLElement => {
+    const group = h("div", "pdf-cover-meta-group");
+    group.append(h("span", "pdf-cover-meta-label", t(labelKey, lang)));
+    group.append(h("span", valueClass, value));
+    return group;
+  };
+
+  if (metadata.publishedAt || metadata.authors?.length) {
     const meta = h("div", "pdf-cover-meta");
+    if (metadata.publishedAt) {
+      meta.append(metaGroup("pdfCover.published", "pdf-cover-date", metadata.publishedAt));
+    }
     if (metadata.authors?.length) {
       const names = metadata.authors
         .map((a) => (a.role ? `${a.name} (${a.role})` : a.name))
         .join(", ");
-      meta.append(h("span", "pdf-cover-authors", names));
+      meta.append(metaGroup("pdfCover.authors", "pdf-cover-authors", names));
     }
-    if (metadata.publishedAt) meta.append(h("span", "pdf-cover-date", metadata.publishedAt));
     content.append(meta);
   }
 
   if (metadata.acknowledgments) {
-    content.append(h("p", "pdf-cover-acknowledgments", metadata.acknowledgments));
+    const ack = h("div", "pdf-cover-acknowledgments");
+    ack.append(h("span", "pdf-cover-meta-label", t("pdfCover.acknowledgments", lang)));
+    ack.append(h("p", undefined, metadata.acknowledgments));
+    content.append(ack);
   }
 
   cover.append(content);
