@@ -7,7 +7,7 @@
    comes after the unnamed one so its zero margins win. */
 @page {
     size: A4 portrait;
-    margin: 6.4% 9% 2.9%;
+    margin: 6.7% 9%;
 }
 
 @page cover {
