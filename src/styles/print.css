@@ -213,16 +213,21 @@
         margin-block-start: 8pt;
     }
 
-    .paper-section > p.body + :is(.paper-figure, img.paper-image) {
-        margin-block-start: 14pt;
+    /* Visual blocks stand apart from the surrounding content by a
+       whole subsection's worth of air, on both sides. */
+    .paper-section > * + :is(.paper-figure, .chart-canvas, .code-block, img.paper-image),
+    .paper-section > * + div:has(> .chart-card),
+    .paper-section > * + .stack:has(> .table) {
+        margin-block-start: 28pt;
     }
 
     .paper-figure {
         gap: 4pt;
     }
 
-    .paper-section > .paper-figure:has(> figcaption) + * {
-        margin-block-start: 14pt;
+    .paper-section > :is(.paper-figure, .chart-canvas, .code-block) + *,
+    .paper-section > div:has(> .chart-card) + * {
+        margin-block-start: 28pt;
     }
 
     .paper-section :is(ol, ul) {
@@ -239,7 +244,7 @@
     }
 
     .paper-section > .stack:has(> .table) + * {
-        margin-block-start: 14pt;
+        margin-block-start: 28pt;
     }
 
     /* The ambient layers fade out on screen heroes; on a cover page
