@@ -49,11 +49,9 @@
                     items: ["Esto es una lista sin orden (list).", "Cada ítem es un texto plano."],
                   },
                   {
-                    type: "figure",
-                    caption: "Figura con gráfico: el media es un chart y el caption va abajo.",
-                    media: {
-                      type: "chart",
-                      config: {
+                    type: "chart",
+                    caption: "Caption del gráfico: va debajo del chart.",
+                    config: {
                         preset: "bar",
                         data: {
                           labels: ["Uno", "Dos", "Tres"],
@@ -61,7 +59,6 @@
                         },
                         title: "Gráfico de ejemplo (chart)",
                         legend: false,
-                      },
                     },
                   },
                   {
@@ -92,19 +89,17 @@
               { type: "paragraph", text: "Un heading suelto entre bloques, sin sección propia." },
               { type: "image", src: PHOTO_A, alt: "Imagen de ejemplo: formas generadas" },
               {
-                type: "figure",
-                caption: "Figura con imagen: el media es una image y el caption va debajo.",
-                media: { type: "image", src: PHOTO_B, alt: "Bandas de color dentro de una figura" },
+                type: "image",
+                src: PHOTO_B,
+                alt: "Bandas de color de ejemplo",
+                caption: "Caption de la imagen: va debajo, en chico.",
               },
               {
-                type: "figure",
-                caption: "Figura con código: el media es un code block.",
-                media: {
-                  type: "code",
-                  language: "python",
-                  filename: "ejemplo.py",
-                  code: ["def saludo(nombre):", "    return f'Hola {nombre}'"].join("\n"),
-                },
+                type: "code",
+                language: "python",
+                filename: "ejemplo.py",
+                code: ["def saludo(nombre):", "    return f'Hola {nombre}'"].join("\n"),
+                caption: "Caption del código: va debajo del bloque de código.",
               },
               {
                 type: "chart",
@@ -114,7 +109,7 @@
                     labels: ["Primero", "Segundo"],
                     series: [{ name: "Valor", data: [40, 25] }],
                   },
-                  title: "Gráfico suelto (chart sin figure)",
+                  title: "Gráfico suelto (chart)",
                   legend: false,
                 },
               },

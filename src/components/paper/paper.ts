@@ -23,17 +23,12 @@ export type PaperMetadata = {
   publishedAt?: string;
 };
 
-export type PaperHeadingBlock = { type: "heading"; level: 1 | 2 | 3; text: string };
+export type PaperHeadingBlock = { type: "heading"; level: 2 | 3; text: string };
 export type PaperParagraphBlock = { type: "paragraph"; text: string };
 export type PaperListBlock = { type: "list"; ordered?: boolean; items: string[] };
 export type PaperImageBlock = { type: "image"; src: string; alt: string; caption?: string };
-export type PaperChartBlock = { type: "chart"; config: ChartConfig };
-export type PaperCodeBlock = { type: "code"; language: string; code: string; filename?: string };
-export type PaperFigureBlock = {
-  type: "figure";
-  caption?: string;
-  media: PaperImageBlock | PaperChartBlock | PaperCodeBlock;
-};
+export type PaperChartBlock = { type: "chart"; config: ChartConfig; caption?: string };
+export type PaperCodeBlock = { type: "code"; language: string; code: string; filename?: string; caption?: string };
 export type PaperTableBlock = {
   type: "table";
   headers: string[];
@@ -48,7 +43,6 @@ export type PaperBlock =
   | PaperParagraphBlock
   | PaperListBlock
   | PaperImageBlock
-  | PaperFigureBlock
   | PaperTableBlock
   | PaperChartBlock
   | PaperCodeBlock
@@ -103,10 +97,19 @@ function renderImage(block: PaperImageBlock): HTMLElement {
   return img;
 }
 
+// A captioned media block groups into a figure with its caption
+// below; without a caption the media renders on its own.
+function withCaption(media: HTMLElement, caption?: string): HTMLElement {
+  if (!caption) return media;
+  const figure = h("figure", "paper-figure");
+  figure.append(media, h("figcaption", "caption", caption));
+  return figure;
+}
+
 function renderBlock(block: PaperBlock): HTMLElement {
   switch (block.type) {
     case "heading": {
-      const tag = block.level === 1 ? "h1" : block.level === 2 ? "h2" : "h3";
+      const tag = block.level === 2 ? "h2" : "h3";
       return h(tag, `heading-${block.level}`, block.text);
     }
     case "paragraph":
@@ -117,13 +120,7 @@ function renderBlock(block: PaperBlock): HTMLElement {
       return list;
     }
     case "image":
-      return renderImage(block);
-    case "figure": {
-      const figure = h("figure", "paper-figure");
-      figure.append(renderBlock(block.media));
-      if (block.caption) figure.append(h("figcaption", "caption", block.caption));
-      return figure;
-    }
+      return withCaption(renderImage(block), block.caption);
     case "table": {
       const wrap = h("div", "stack");
       wrap.style.gap = "var(--spacing-1)";
@@ -153,9 +150,9 @@ function renderBlock(block: PaperBlock): HTMLElement {
       return wrap;
     }
     case "chart":
-      return Chart.create(block.config);
+      return withCaption(Chart.create(block.config), block.caption);
     case "code":
-      return renderCode(block);
+      return withCaption(renderCode(block), block.caption);
     case "divider":
       return h("hr", "separator");
   }

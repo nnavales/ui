@@ -54,19 +54,16 @@ const sampleDocument = {
               items: ["Esto es una lista sin orden (list).", "Cada ítem es un texto plano."],
             },
             {
-              type: "figure",
-              caption: "Figura con gráfico: el media es un chart y el caption va abajo.",
-              media: {
-                type: "chart",
-                config: {
+              type: "chart",
+              caption: "Caption del gráfico: va debajo del chart.",
+              config: {
                   preset: "bar",
                   data: {
                     labels: ["Uno", "Dos", "Tres"],
                     series: [{ name: "Valor de ejemplo", data: [12, 30, 18] }],
                   },
                   title: "Gráfico de ejemplo (chart)",
-                  legend: false,
-                },
+                legend: false,
               },
             },
             {
@@ -97,19 +94,17 @@ const sampleDocument = {
         { type: "paragraph", text: "Un heading suelto entre bloques, sin sección propia." },
         { type: "image", src: PHOTO_A, alt: "Imagen de ejemplo: formas generadas" },
         {
-          type: "figure",
-          caption: "Figura con imagen: el media es una image y el caption va debajo.",
-          media: { type: "image", src: PHOTO_B, alt: "Bandas de color dentro de una figura" },
+          type: "image",
+          src: PHOTO_B,
+          alt: "Bandas de color de ejemplo",
+          caption: "Caption de la imagen: va debajo, en chico.",
         },
         {
-          type: "figure",
-          caption: "Figura con código: el media es un code block.",
-          media: {
-            type: "code",
-            language: "python",
-            filename: "ejemplo.py",
-            code: ["def saludo(nombre):", "    return f'Hola {nombre}'"].join("\n"),
-          },
+          type: "code",
+          language: "python",
+          filename: "ejemplo.py",
+          code: ["def saludo(nombre):", "    return f'Hola {nombre}'"].join("\n"),
+          caption: "Caption del código: va debajo del bloque de código.",
         },
         {
           type: "chart",
@@ -119,7 +114,7 @@ const sampleDocument = {
               labels: ["Primero", "Segundo"],
               series: [{ name: "Valor", data: [40, 25] }],
             },
-            title: "Gráfico suelto (chart sin figure)",
+            title: "Gráfico suelto (chart)",
             legend: false,
           },
         },
@@ -206,7 +201,7 @@ export const Overview = {
             <tbody>
               ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
               ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano.")}
-              ${apiRow("Bloques", "heading / paragraph / list / image / figure / table / chart / code / divider", "Unidades de contenido. Figure envuelve imagen, gráfico o código con su caption.")}
+              ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
               ${apiRow("Portada", "metadata: brand / logo / title / titleSecondary / authors / publishedAt", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>titleSecondary</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init", "El renderer crea gráficos al instante; el resaltado de código se activa con <code>CodeBlock.init</code> como siempre.")}
             </tbody>
