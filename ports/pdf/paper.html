@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Una escala, todos los medios — ui-library</title>
+    <title>Labor market impacts of AI: A new measure and early evidence</title>
     <link rel="stylesheet" href="../../system/dist/ui-library-pdf.css" />
   </head>
   <body>
@@ -15,79 +15,120 @@
     <script>
       const document_ = {
         metadata: {
-          brand: "ui-library",
-          title: "Una escala, todos los medios",
-          titleSecondary: "Diseño y consumo de un sistema de diseño en JavaScript y CSS puros para web, PDF y PNG",
-          authors: [{ name: "Nahuel Navales" }],
-          publishedAt: "Diciembre de 2026",
+          brand: "ANTHROPIC",
+          title: "Labor market impacts of AI",
+          titleSecondary: "A new measure and early evidence",
+          authors: [{ name: "Maxim Massenkoff" }, { name: "Peter McCrory" }],
+          publishedAt: "5 de marzo de 2026",
         },
         sections: [
           {
+            id: "key-findings",
+            title: "Key findings",
+            description: "Resumen ejecutivo",
+            children: [
+              {
+                type: "paragraph",
+                text: "El documento presenta cinco conclusiones principales:",
+              },
+              {
+                type: "list",
+                ordered: true,
+                items: [
+                  "Nueva medida de exposición a la IA: los autores introducen Observed Exposure, que combina las capacidades teóricas de los LLM con datos de uso real, dando más peso a los usos automatizados que a los complementarios y a los relacionados con el trabajo.",
+                  "Brecha entre capacidad y uso: la IA todavía está lejos de alcanzar su capacidad teórica; la cobertura real representa solo una fracción de lo que podría hacer.",
+                  "Proyecciones laborales: las ocupaciones con mayor exposición observada tienen proyecciones de crecimiento más bajas hasta 2034, según el BLS.",
+                  "Características de los trabajadores: quienes trabajan en profesiones más expuestas tienden a ser mayores, mujeres, tener mayor educación y recibir salarios más altos.",
+                  "Desempleo y contratación: no encuentran un aumento sistemático del desempleo en trabajadores muy expuestos desde finales de 2022. Sí encuentran indicios de una desaceleración en la contratación de trabajadores jóvenes.",
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "La página también introduce un esquema general del método y de los resultados principales.",
+              },
+            ],
+          },
+          {
             id: "introduccion",
-            title: "1. Introducción",
+            title: "Introducción y contrafactuales",
             children: [
+              { type: "heading", level: 3, text: "Contexto" },
               {
                 type: "paragraph",
-                text: "La mayoría de los sistemas de diseño acumulan decisiones de tamaño por componente: un radio acá, un padding allá, un breakpoint más. El resultado es una interfaz que funciona en el navegador de desarrollo y se degrada en cuanto cambia el medio. Esta librería parte de la restricción opuesta: ningún componente puede elegir un tamaño que no derive de la escala global.",
+                text: "La rápida difusión de la IA generó investigaciones que intentan medir y predecir sus efectos sobre el mercado laboral. Los autores advierten que las predicciones históricas sobre cambios tecnológicos no siempre fueron precisas:",
               },
               {
-                type: "paragraph",
-                text: "La consecuencia práctica es que la misma tabla, el mismo gráfico o el mismo bloque de código se imprimen sin retocar el marcado. El medio de impresión solo redefine --u a 1mm y deja que todo el sistema físico se recompute.",
-              },
-            ],
-          },
-          {
-            id: "principios",
-            title: "2. Principios",
-            children: [
-              {
-                type: "table",
-                headers: ["Principio", "Descripción"],
-                rows: [
-                  ["Una sola escala", "Cada token es un múltiplo de --u. Nadie elige un tamaño fuera de la escala."],
-                  ["Contextos, no números", "El consumidor selecciona un contexto del sistema. Nunca escribe tamaños por control."],
-                  ["Peers opcionales", "Prism, ECharts y Pele son opcionales. Sin ellos, el componente degrada mostrando su fuente."],
-                  ["Contrato uniforme", "Todo componente con comportamiento expone init, of y destroy, con eventos DOM tipados."],
+                type: "list",
+                items: [
+                  "Un estudio estimó que aproximadamente una cuarta parte de los empleos estadounidenses eran vulnerables a la deslocalización. Una década después, muchos seguían creciendo.",
+                  "Las proyecciones oficiales de crecimiento ocupacional aportaron poco valor predictivo adicional frente a extrapolar tendencias anteriores.",
+                  "Los estudios sobre robots industriales llegaron a conclusiones contradictorias.",
+                  "El impacto laboral del comercio con China sigue siendo objeto de debate.",
                 ],
               },
-            ],
-          },
-          {
-            id: "arquitectura",
-            title: "3. Arquitectura",
-            children: [
+              { type: "heading", level: 3, text: "Objetivo del trabajo" },
               {
-                type: "table",
-                headers: ["Capa", "Responsabilidad", "Salida"],
-                rows: [
-                  ["Tokens", "Escala única, temas claro y oscuro, tipografía", "ui-library-core.css"],
-                  ["Componentes", "53 componentes con contrato uniforme", "ui-library.css, ESM, bundle clásico"],
-                  ["Peers", "Motores opcionales de código, gráficos y diagramas", "prism.js, echarts.js, Pele lazy"],
-                  ["Portales", "Catálogo web y exportación a PDF y PNG", "ports/web, ports/pdf, ports/png"],
-                ],
+                type: "paragraph",
+                text: "Proponer un marco para medir los efectos de la IA sobre el empleo y contrastarlo con los primeros datos disponibles. Los autores quieren establecer una metodología que pueda actualizarse periódicamente, antes de que los efectos sean evidentes.",
+              },
+              { type: "heading", level: 3, text: "Counterfactuals" },
+              {
+                type: "paragraph",
+                text: "La inferencia causal es más sencilla cuando un acontecimiento produce efectos grandes y repentinos. La pandemia de COVID-19 es un ejemplo: el desempleo aumentó bruscamente, por lo que resultaba más fácil identificar el impacto.",
+              },
+              {
+                type: "paragraph",
+                text: "Los efectos de la IA podrían parecerse más a los de Internet o al comercio internacional: cambios graduales que se mezclan con otros factores económicos, como las políticas comerciales y el ciclo económico.",
+              },
+              {
+                type: "callout",
+                text: "Idea central: no alcanza con observar cómo cambia el desempleo general. Es necesario comparar grupos con diferentes niveles de exposición a la IA.",
               },
             ],
           },
           {
-            id: "resultados",
-            title: "4. Resultados",
+            id: "measuring-exposure",
+            title: "Measuring exposure",
             children: [
+              { type: "heading", level: 3, text: "Comparación entre trabajadores expuestos" },
               {
                 type: "paragraph",
-                text: "El peso se midió comprimido, porque es lo que viaja por la red. El núcleo completo pesa menos que la mayoría de los frameworks de hojas de estilo, y cada motor opcional se paga solo si la página lo usa.",
+                text: "Una estrategia consiste en comparar resultados laborales entre trabajadores, empresas o industrias con distintos niveles de exposición a la IA. La exposición se define a nivel de tarea, no únicamente por profesión.",
+              },
+              {
+                type: "list",
+                items: [
+                  "La IA puede corregir tareas escolares.",
+                  "No necesariamente puede administrar un aula.",
+                  "Por eso, los docentes tienen una exposición menor que trabajadores cuyas tareas completas pueden realizarse remotamente.",
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "Los autores combinan capacidad teórica y uso real antes de agregar los resultados por ocupación.",
+              },
+              { type: "heading", level: 3, text: "Fuentes de datos" },
+              {
+                type: "list",
+                ordered: true,
+                items: [
+                  "O*NET: base de datos que enumera tareas de aproximadamente 800 ocupaciones estadounidenses.",
+                  "Anthropic Economic Index: datos propios sobre el uso de Claude.",
+                  "Eloundou et al. (2023): estimaciones de exposición de tareas que miden si un LLM podría hacerlas al menos dos veces más rápido.",
+                ],
               },
               {
                 type: "figure",
-                caption: "Figura 1. Peso gzip por artefacto en kilobytes. Pele carga solo el chunk del tipo de diagrama usado.",
+                caption: "Figura 1. Share of Claude usage by Eloundou et al. task exposure rating. Las tareas con β = 1 representan el 68% del uso observado; las de β = 0, solo el 3%. Datos de los cuatro informes anteriores del Economic Index.",
                 media: {
                   type: "chart",
                   config: {
                     preset: "bar",
                     data: {
-                      labels: ["Núcleo", "Prism", "Pele lazy", "ECharts"],
-                      series: [{ name: "KB gzip", data: [87, 27, 1, 335] }],
+                      labels: ["β = 1", "β = 0"],
+                      series: [{ name: "Uso observado (%)", data: [68, 3] }],
                     },
-                    title: "Peso por artefacto",
+                    title: "Uso de Claude por exposición teórica de la tarea",
                     legend: false,
                   },
                 },
@@ -95,67 +136,377 @@
             ],
           },
           {
-            id: "ejemplo",
-            title: "5. Ejemplo de consumo",
+            id: "nueva-medida",
+            title: "A new measure of occupational exposure",
             children: [
-              {
-                type: "paragraph",
-                text: "Una tabla de datos se declara con marcado común y atributos. Selección, orden y scroll infinito vienen del controller en pantalla; en papel se imprime como tabla común.",
-              },
-              {
-                type: "code",
-                language: "typescript",
-                filename: "tabla.ts",
-                code: [
-                  'import { DataTable } from "ui-library";',
-                  "DataTable.init(document);",
-                  'document.querySelector(".data-table")',
-                  '  .addEventListener("datatableaction", (evento) => {',
-                  '    if (evento.detail.action === "delete") borrar(evento.detail.id);',
-                  "  });",
-                ].join("\n"),
-              },
-            ],
-          },
-          {
-            id: "datos",
-            title: "6. Datos",
-            children: [
+              { type: "heading", level: 3, text: "Escala de exposición de Eloundou" },
               {
                 type: "table",
-                headers: ["Fecha", "Descripción", "Monto"],
-                align: ["left", "left", "right"],
-                caption: "Tabla 1. La misma tabla de datos impresa como tabla común, sin controles interactivos.",
+                headers: ["Valor", "Significado"],
+                align: ["right", "left"],
                 rows: [
-                  ["01 Feb 2026", "Sueldo", "854.200"],
-                  ["02 Feb 2026", "Supermercado", "32.450"],
-                  ["05 Feb 2026", "Alquiler", "385.000"],
-                  ["09 Feb 2026", "Farmacia", "18.750"],
+                  ["1", "Un LLM por sí solo puede duplicar la velocidad de ejecución."],
+                  ["0,5", "Se necesitan herramientas o software adicionales."],
+                  ["0", "No se considera posible conseguir esa mejora."],
+                ],
+              },
+              { type: "heading", level: 3, text: "Por qué el uso real puede ser menor que la capacidad teórica" },
+              {
+                type: "list",
+                items: [
+                  "Limitaciones de los modelos.",
+                  "Restricciones legales.",
+                  "Requisitos de software específicos.",
+                  "Necesidad de verificación humana.",
+                  "Barreras de adopción.",
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "Ejemplo: autorizar renovaciones de recetas y proporcionar información sobre prescripciones a farmacias. La tarea está clasificada como completamente expuesta, pero Anthropic no observó a Claude realizándola.",
+              },
+              {
+                type: "paragraph",
+                text: "Aun así, existe una correlación alta entre capacidad teórica y uso real: el 97% de las tareas observadas en los cuatro informes anteriores pertenecen a categorías consideradas teóricamente posibles (β = 0,5 o β = 1).",
+              },
+              { type: "heading", level: 3, text: "Observed Exposure" },
+              {
+                type: "paragraph",
+                text: "La nueva medida busca responder qué tareas que podrían acelerarse con LLMs están siendo realmente automatizadas en contextos profesionales. Una ocupación tiene mayor exposición cuando:",
+              },
+              {
+                type: "list",
+                items: [
+                  "Sus tareas son teóricamente realizables con IA.",
+                  "Tienen un uso significativo en Anthropic Economic Index.",
+                  "Se ejecutan en contextos laborales.",
+                  "Presentan una proporción elevada de automatización o implementación mediante API.",
+                  "Las tareas afectadas representan una parte importante del trabajo total.",
                 ],
               },
             ],
           },
           {
-            id: "conclusion",
-            title: "7. Conclusión",
+            id: "calculo",
+            title: "Cálculo de Observed Exposure",
             children: [
               {
+                type: "list",
+                ordered: true,
+                items: [
+                  "Se identifican tareas que un LLM podría realizar.",
+                  "Se consideran cubiertas cuando existe suficiente uso laboral observado en el tráfico de Claude.",
+                  "Se ajusta el peso según el tipo de uso: automatización completa, peso total; uso de asistencia o aumento de capacidades humanas, medio peso.",
+                  "Se agregan las medidas de las tareas al nivel de ocupación, ponderando cada tarea según la proporción de tiempo que ocupa dentro del trabajo.",
+                ],
+              },
+              { type: "heading", level: 3, text: "Figura 2" },
+              {
                 type: "paragraph",
-                text: "Un sistema de diseño no necesita más componentes: necesita menos decisiones. Cuando cada tamaño nace de una única variable, el catálogo web, la pantalla del producto y el papel dejan de ser tres sistemas que mantener y pasan a ser tres contextos del mismo sistema.",
+                text: "Theoretical capability and observed exposure by occupational category. Compara dos magnitudes: el área azul muestra la proporción de tareas que los LLM podrían realizar teóricamente y el área roja, la cobertura observada según datos reales de uso. El gráfico muestra que la capacidad teórica supera ampliamente la implementación real.",
+              },
+            ],
+          },
+          {
+            id: "capacidad-y-uso",
+            title: "Diferencias entre capacidad y uso real",
+            children: [
+              { type: "heading", level: 3, text: "Resultados por categoría" },
+              {
+                type: "paragraph",
+                text: "La medida teórica β indica que existe potencial de penetración de LLMs en Computer & Math (94% de las tareas) y Office & Admin (90% de las tareas). Pero la cobertura observada de Claude es mucho menor: en Computer & Math cubre actualmente solo el 33% de las tareas.",
+              },
+              {
+                type: "paragraph",
+                text: "El área roja podría crecer a medida que mejoren los modelos, se extienda su adopción y aumente la profundidad de implementación. También existen tareas fuera del alcance actual de la IA, como podar árboles, operar maquinaria agrícola o representar clientes en tribunales.",
+              },
+              {
+                type: "figure",
+                caption: "Figura 3. Most exposed occupations: las diez ocupaciones con mayor exposición observada, según la medida de cobertura de tareas.",
+                media: {
+                  type: "chart",
+                  config: {
+                    preset: "bar",
+                    data: {
+                      labels: ["Computer Programmers", "Data Entry Keyers"],
+                      series: [{ name: "Cobertura (%)", data: [75, 67] }],
+                    },
+                    title: "Ocupaciones más expuestas",
+                    legend: false,
+                  },
+                },
+              },
+            ],
+          },
+          {
+            id: "ocupaciones-crecimiento",
+            title: "Ocupaciones más expuestas y crecimiento laboral",
+            children: [
+              { type: "heading", level: 3, text: "Resultados de la Figura 3" },
+              {
+                type: "paragraph",
+                text: "Las ocupaciones destacadas incluyen Computer Programmers (75% de cobertura), Customer Service Representatives y Data Entry Keyers (67% de cobertura). Los representantes de atención al cliente presentan una exposición importante por el uso de tráfico de API de primera parte. Los trabajadores de ingreso de datos están expuestos porque sus tareas principales incluyen leer documentos fuente e ingresar información, actividades con una automatización significativa.",
+              },
+              {
+                type: "paragraph",
+                text: "Por otro lado, el 30% de los trabajadores tiene cobertura cero: sus tareas aparecen con poca frecuencia en los datos como para alcanzar el umbral mínimo. Ejemplos: cocineros, mecánicos de motocicletas, guardavidas, bartenders, lavaplatos y empleados de probadores.",
+              },
+              { type: "heading", level: 3, text: "How exposure tracks with projected job growth and worker characteristics" },
+              {
+                type: "paragraph",
+                text: "Comienza el análisis de las proyecciones del Bureau of Labor Statistics (BLS), que publica estimaciones de empleo para cada ocupación. El documento utiliza las proyecciones publicadas en 2025, que cubren el período 2024–2034.",
+              },
+              { type: "heading", level: 3, text: "Figura 4" },
+              {
+                type: "paragraph",
+                text: "BLS projected employment growth from 2024–2034 vs. observed exposure. Es un gráfico de dispersión agrupado en 25 intervalos de igual tamaño: cada punto representa el promedio de exposición y crecimiento proyectado de un grupo, la línea discontinua representa una regresión lineal ponderada por empleo actual y los cuadrados identifican ocupaciones concretas como ejemplos.",
+              },
+            ],
+          },
+          {
+            id: "caracteristicas",
+            title: "Exposición y características de los trabajadores",
+            children: [
+              { type: "heading", level: 3, text: "Relación con el crecimiento proyectado" },
+              {
+                type: "paragraph",
+                text: "La regresión encuentra que las ocupaciones con mayor exposición observada tienen proyecciones de crecimiento algo menores: por cada aumento de 10 puntos porcentuales en cobertura, la proyección de crecimiento del BLS disminuye 0,6 puntos porcentuales. Los autores consideran que esto ofrece cierta validación independiente de su medida, aunque la relación es débil. No encuentran la misma correlación utilizando únicamente la métrica de Eloundou et al.",
+              },
+              { type: "heading", level: 3, text: "Figura 5 — Diferencias entre trabajadores" },
+              {
+                type: "paragraph",
+                text: "Differences between high and low exposure workers, Current Population Survey. Compara a los trabajadores del cuartil de exposición más alto con el 30% que tiene exposición cero, con datos de agosto a octubre de 2022, los tres meses anteriores al lanzamiento de ChatGPT.",
+              },
+              {
+                type: "list",
+                items: [
+                  "El grupo más expuesto tiene una proporción de mujeres 16 puntos porcentuales mayor.",
+                  "Tiene una proporción de personas blancas 11 puntos porcentuales mayor.",
+                  "Tiene casi el doble de proporción de personas asiáticas.",
+                  "Sus ingresos promedio son un 47% superiores.",
+                  "Presenta niveles educativos más altos.",
+                ],
+              },
+              {
+                type: "figure",
+                caption: "Figura 5. Títulos de posgrado: 4,5% en el grupo sin exposición frente a 17,4% en el más expuesto, casi cuatro veces más.",
+                media: {
+                  type: "chart",
+                  config: {
+                    preset: "bar",
+                    data: {
+                      labels: ["Sin exposición", "Alta exposición"],
+                      series: [{ name: "Con posgrado (%)", data: [4.5, 17.4] }],
+                    },
+                    title: "Posgrado según grupo de exposición",
+                    legend: false,
+                  },
+                },
+              },
+            ],
+          },
+          {
+            id: "priorizacion",
+            title: "Priorización de resultados y primeros análisis",
+            children: [
+              { type: "heading", level: 3, text: "Prioritizing outcomes" },
+              {
+                type: "paragraph",
+                text: "Los investigadores tienen distintas formas de detectar cambios laborales: Gimbel et al. analizan cambios en la distribución de ocupaciones usando Current Population Survey; Brynjolfsson et al. estudian niveles de empleo separados por edad usando datos de ADP; Acemoglu et al. y Hampole et al. utilizan ofertas de empleo.",
+              },
+              {
+                type: "paragraph",
+                text: "Los autores eligen el desempleo como resultado principal porque representa de forma más directa el daño económico potencial. Un trabajador desempleado quiere trabajar, pero todavía no encontró empleo. Una caída en las ofertas laborales no necesariamente implica daño económico si aparecen oportunidades en ocupaciones relacionadas. El desempleo permite observar mejor a trabajadores desplazados que buscan alternativas.",
+              },
+              { type: "heading", level: 3, text: "Initial results" },
+              {
+                type: "paragraph",
+                text: "Comienza el análisis de tendencias de desempleo usando Current Population Survey (CPS). Los autores plantean una pregunta metodológica: ¿cuánta cobertura de tareas es necesaria para que una ocupación experimente efectos laborales?",
+              },
+              {
+                type: "list",
+                items: [
+                  "Un modelo tipo O-ring puede requerir que todas las tareas tengan penetración de IA.",
+                  "Otros enfoques consideran que la exposición promedio reduce la demanda laboral.",
+                  "También importa el nivel de experiencia requerido para realizar las tareas restantes.",
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "Para simplificar, el estudio se concentra en los grupos con mayor exposición promedio.",
+              },
+            ],
+          },
+          {
+            id: "desempleo",
+            title: "Evolución del desempleo",
+            children: [
+              { type: "heading", level: 3, text: "Figura 6" },
+              {
+                type: "paragraph",
+                text: "Trends in the unemployment rate for workers in the top quartile of observed exposure and no AI exposure, Current Population Survey. El panel superior muestra la tasa de desempleo del cuartil de trabajadores con mayor exposición frente al grupo sin exposición, compuesto por el 30% de trabajadores con exposición cero. El panel inferior muestra la diferencia entre ambos grupos mediante un enfoque de diferencias en diferencias.",
+              },
+              { type: "heading", level: 3, text: "Resultados" },
+              {
+                type: "paragraph",
+                text: "Durante la pandemia, los trabajadores menos expuestos tuvieron un incremento del desempleo mucho mayor, relacionado con que tienen más probabilidades de trabajar presencialmente. Después de la pandemia, las tendencias de ambos grupos fueron bastante similares. El cambio promedio en la diferencia entre grupos desde el lanzamiento de ChatGPT es pequeño y estadísticamente insignificante.",
+              },
+              {
+                type: "callout",
+                text: "Conclusión: el estudio no encuentra evidencia clara de que el desempleo haya aumentado para los trabajadores más expuestos.",
+              },
+            ],
+          },
+          {
+            id: "deteccion-jovenes",
+            title: "Capacidad para detectar impactos y trabajadores jóvenes",
+            children: [
+              { type: "heading", level: 3, text: "Sensibilidad del análisis" },
+              {
+                type: "paragraph",
+                text: "Según el intervalo de confianza de la estimación conjunta, el método podría detectar aumentos diferenciales del desempleo de aproximadamente un punto porcentual. El análisis busca detectar cambios diferenciales entre grupos: si el desempleo aumentara de igual manera para todos, no se atribuiría automáticamente a la IA.",
+              },
+              {
+                type: "list",
+                items: [
+                  "Escenario extremo: si todos los trabajadores del 10% con mayor cobertura fueran despedidos, el desempleo del grupo del cuartil superior aumentaría del 3% al 43% y el desempleo general del 4% al 13%.",
+                  "Escenario de recesión para trabajadores de oficina: si el desempleo del grupo más expuesto se duplicara, pasaría del 3% al 6%, comparable proporcionalmente con el aumento del desempleo estadounidense durante la Gran Recesión de 2007–2009.",
+                ],
+              },
+              { type: "heading", level: 3, text: "Trabajadores jóvenes" },
+              {
+                type: "paragraph",
+                text: "Brynjolfsson et al. encuentran una caída del 6–16% en el empleo de trabajadores de entre 22 y 25 años en ocupaciones expuestas, atribuida principalmente a una desaceleración en las contrataciones, no a un aumento de despidos. Los autores del documento no encuentran un aumento del desempleo juvenil en ocupaciones expuestas, pero advierten que los jóvenes que buscan su primer trabajo pueden no aparecer como desempleados en el CPS, por lo que analizan directamente las nuevas contrataciones mediante datos de panel.",
+              },
+              { type: "heading", level: 3, text: "Figura 7" },
+              {
+                type: "paragraph",
+                text: "Compara la tasa mensual de inicio de nuevos empleos entre jóvenes de 22–25 años en ocupaciones con alta exposición y sin exposición.",
+              },
+            ],
+          },
+          {
+            id: "contratacion-discusion",
+            title: "Contratación de trabajadores jóvenes y discusión",
+            children: [
+              { type: "heading", level: 3, text: "Resultados de la Figura 7" },
+              {
+                type: "list",
+                items: [
+                  "La tasa de incorporación a ocupaciones menos expuestas permanece estable en aproximadamente 2% mensual.",
+                  "La incorporación a ocupaciones altamente expuestas cae alrededor de medio punto porcentual desde 2024.",
+                  "La estimación promedio posterior al lanzamiento de ChatGPT indica una caída del 14% en la tasa de incorporación a ocupaciones expuestas, comparada con 2022, apenas significativa estadísticamente.",
+                  "No se observa una caída equivalente entre trabajadores mayores de 25 años.",
+                ],
+              },
+              { type: "heading", level: 3, text: "Interpretaciones alternativas" },
+              {
+                type: "list",
+                items: [
+                  "Permanecer en sus empleos actuales.",
+                  "Conseguir otros tipos de empleo.",
+                  "Volver a estudiar.",
+                ],
+              },
+              {
+                type: "paragraph",
+                text: "También existe el riesgo de errores de medición en las encuestas al analizar transiciones laborales.",
+              },
+              { type: "heading", level: 3, text: "Discussion" },
+              {
+                type: "paragraph",
+                text: "Comienza la discusión final: los autores resumen que están introduciendo una medida de exposición laboral basada en capacidad teórica y uso real de IA.",
+              },
+            ],
+          },
+          {
+            id: "discusion-final",
+            title: "Discusión, disponibilidad de datos y cita",
+            children: [
+              { type: "heading", level: 3, text: "Conclusiones" },
+              {
+                type: "list",
+                items: [
+                  "Las ocupaciones más expuestas incluyen programadores, representantes de atención al cliente y analistas financieros.",
+                  "El análisis de datos estadounidenses no encuentra efectos sobre las tasas de desempleo de trabajadores en las ocupaciones más expuestas.",
+                  "Sí encuentra indicios de una desaceleración en la contratación de trabajadores de entre 22 y 25 años.",
+                ],
+              },
+              { type: "heading", level: 3, text: "Limitaciones y próximos pasos" },
+              {
+                type: "paragraph",
+                text: "Los autores consideran que el trabajo es un primer paso para documentar el impacto de la IA en el mercado laboral y proponen actualizar el análisis a medida que aparezcan nuevos datos sobre empleo y uso de IA. Mejoras pendientes:",
+              },
+              {
+                type: "list",
+                items: [
+                  "Incorporar nuevos datos de uso.",
+                  "Actualizar la métrica de Eloundou et al., vinculada a capacidades de LLM de principios de 2023.",
+                  "Investigar cómo los recién graduados con formación en áreas expuestas están ingresando al mercado laboral.",
+                ],
+              },
+              { type: "heading", level: 3, text: "Data availability" },
+              {
+                type: "paragraph",
+                text: "Los datos de cobertura observada a nivel de tarea y ocupación están disponibles en Anthropic Economic Index — Hugging Face (huggingface.co/datasets/Anthropic/EconomicIndex).",
+              },
+              { type: "heading", level: 3, text: "BibTeX citation" },
+              {
+                type: "paragraph",
+                text: "Incluye la referencia bibliográfica del trabajo con autores, título, fecha y URL oficial.",
               },
             ],
           },
         ],
         backmatter: [
-          { type: "heading", level: 2, text: "Referencias" },
+          { type: "heading", level: 2, text: "Notas al pie" },
           {
             type: "list",
             ordered: true,
             items: [
-              "W3C. CSS Paged Media Module Level 3.",
-              "W3C. Web Content Accessibility Guidelines 2.2, criterios 1.4.4 y 1.4.10.",
-              "Lucide Icons. Iconos de código abierto para interfaces.",
-              "Apache ECharts. Framework de gráficos interactivos.",
+              "Antecedentes históricos: deslocalización laboral, predicciones de crecimiento ocupacional, robots industriales e impacto del comercio con China.",
+              "Investigaciones previas sobre IA y empleo: Brynjolfsson, Johnston y Makridis, Hui y Hampole.",
+              "Extensión del método: las medidas de exposición pueden incorporar otros datos de uso y aplicarse a diferentes países.",
+              "Definición de exposición de Eloundou: condiciones bajo las que una tarea puede reducir su duración a la mitad con un LLM, con o sin herramientas.",
+              "Datos utilizados: los dos datasets anteriores de Anthropic Economic Index (agosto y noviembre de 2025); las tareas O*NET semánticamente similares reparten los recuentos.",
+              "Decisiones metodológicas: niveles de exposición, uso significativo, tareas similares y peso relativo de automatización frente a asistencia.",
+            ],
+          },
+          { type: "heading", level: 2, text: "Notas metodológicas (continuación)" },
+          {
+            type: "list",
+            items: [
+              "La correlación de Spearman entre variantes de la medida de exposición es muy alta; la metodología matemática completa está en el apéndice.",
+              "El cruce O*NET-SOC con occ1990 del CPS utiliza Eckhart y Goldschlag (2025).",
+              "Se estudian umbrales de exposición desde la mediana hasta el percentil 95, trabajadores jóvenes y solicitudes de seguro de desempleo, sin efectos claros sobre el desempleo de los trabajos expuestos.",
+              "La estimación de caída del empleo juvenil del 6–16% de Brynjolfsson et al. depende del contrafactual utilizado.",
+              "Referencia a Fujita et al. (2024) sobre la medición de transiciones entre empleadores.",
+            ],
+          },
+          { type: "heading", level: 2, text: "References" },
+          {
+            type: "list",
+            ordered: true,
+            items: [
+              "Acemoglu y Restrepo — automatización e IA generativa en el empleo.",
+              "Autor — cambios en la demanda de trabajadores.",
+              "Blinder et al. — deslocalización de empleos.",
+              "Borusyak, Hull y Jaravel — comercio internacional y mercado laboral.",
+              "Brynjolfsson, Chandar y Chen — empleo juvenil en ocupaciones expuestas.",
+              "Eckhardt y Goldschlag (2025) — cruce de codificaciones ocupacionales.",
+              "Eloundou, Manning, Mishkin y Rock — capacidad de los LLM para ejecutar tareas laborales.",
+              "Fujita, Moscarini y Postel-Vinay — transiciones entre empleadores.",
+              "Gans y Goldfarb — IA generativa y productividad.",
+              "Gimbel et al. — distribución de ocupaciones.",
+              "Graetz y Michaels — robots industriales.",
+              "Hampole et al. — ofertas de empleo e IA.",
+              "Handa et al. — uso de Claude y productividad.",
+              "Hui, Reshef y Zhou — comercio con China y empleo.",
+              "Johnston y Makridis — IA y empleo.",
+              "Massenkoff — medición de exposición ocupacional.",
+              "Ozimek — predicciones de crecimiento ocupacional.",
+              "Tamkin y McCrory — Anthropic Economic Index.",
+              "Tomlinson et al. — adopción de IA en el trabajo.",
             ],
           },
         ],
