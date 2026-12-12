@@ -142,6 +142,61 @@
         margin-inline-start: 7vw;
     }
 
+    /* Pairwise rhythm inside sections replaces the uniform flex gap
+       in print: each adjacent pair carries its own separation. */
+    .paper-section {
+        gap: 0;
+        margin-block-start: 28pt;
+    }
+
+    .paper-section .paper-section {
+        margin-block-start: 20pt;
+    }
+
+    .paper-section > * + * {
+        margin-block-start: 8pt;
+    }
+
+    .paper-section > p.body + p.body {
+        margin-block-start: 6pt;
+    }
+
+    .paper-section > :is(h2, h3) + p.detail {
+        margin-block-start: 3pt;
+    }
+
+    .paper-section > :is(h2, h3) + p.body {
+        margin-block-start: 8pt;
+    }
+
+    .paper-section > :is(h2, h3) + p.detail + * {
+        margin-block-start: 12pt;
+    }
+
+    .paper-section > p.body + :is(.paper-figure, img.paper-image) {
+        margin-block-start: 14pt;
+    }
+
+    .paper-figure {
+        gap: 4pt;
+    }
+
+    .paper-section > .paper-figure:has(> figcaption) + * {
+        margin-block-start: 14pt;
+    }
+
+    .paper-section :is(ol, ul) {
+        margin-block: 0;
+    }
+
+    .paper-section > :is(ol, ul) + p.body {
+        margin-block-start: 8pt;
+    }
+
+    .paper-section > .stack:has(> .table) + * {
+        margin-block-start: 14pt;
+    }
+
     /* The ambient layers fade out on screen heroes; on a cover page
        the effect owns the whole sheet, so it stays visible to the
        bottom edge. */
