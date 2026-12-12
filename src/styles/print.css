@@ -207,11 +207,22 @@
         mask: none;
     }
 
-    /* Keep a card, table row, code block or figure whole across pages. */
+    /* Keep every visual block whole across pages: only text may
+       break. A block that does not fit the remaining space moves to
+       the next page instead of being cut. */
     .card,
+    .chart-card,
+    .chart-canvas,
+    .table,
     .table tr,
     .code-block,
+    .metric-card,
+    .item,
     figure,
+    img,
+    svg,
+    canvas,
+    video,
     blockquote {
         break-inside: avoid;
         page-break-inside: avoid;
