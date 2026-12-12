@@ -61,7 +61,6 @@ export type PaperBlock =
 export type PaperSection = {
   id?: string;
   title?: string;
-  description?: string;
   children: Array<PaperBlock | PaperSection>;
 };
 
@@ -182,7 +181,6 @@ function renderSection(section: PaperSection, depth: number): HTMLElement {
   if (section.title) {
     el.append(h(depth === 0 ? "h2" : "h3", depth === 0 ? "heading-2" : "heading-3", section.title));
   }
-  if (section.description) el.append(h("p", "detail", section.description));
   for (const child of section.children) {
     el.append("type" in child ? renderBlock(child) : renderSection(child, depth + 1));
   }

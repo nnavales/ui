@@ -161,10 +161,6 @@
         margin-block-start: 6pt;
     }
 
-    .paper-section > :is(h2, h3) + p.detail {
-        margin-block-start: 1pt;
-    }
-
     /* Section titles step up from the body scale; subsections too. */
     .paper-section > h2 {
         font-size: calc(var(--text-md) * 1.1);
@@ -188,10 +184,6 @@
 
     .paper-section > :is(h2, h3) + p.body {
         margin-block-start: 8pt;
-    }
-
-    .paper-section > :is(h2, h3) + p.detail + * {
-        margin-block-start: 12pt;
     }
 
     .paper-section > p.body + :is(.paper-figure, img.paper-image) {

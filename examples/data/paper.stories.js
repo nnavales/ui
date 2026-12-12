@@ -38,9 +38,8 @@ const sampleDocument = {
     {
       id: "introduccion",
       title: "1 · Sección principal",
-      description: "La descripción de la sección (description) va acá. El texto se escapa solo: <etiquetas> quedan como texto.",
       children: [
-        { type: "paragraph", text: "Esto es un párrafo: el bloque paragraph, texto común." },
+        { type: "paragraph", text: "Esto es un párrafo: el bloque paragraph, texto común. El texto se escapa solo: <etiquetas> quedan como texto." },
         { type: "quote", text: "Esto es una cita: el bloque quote.", cite: "cite de la cita" },
         { type: "callout", text: "Esto es un callout: información destacada con borde lateral." },
       ],
@@ -51,7 +50,6 @@ const sampleDocument = {
         { type: "paragraph", text: "Contenido directo de la sección, sin subsección." },
         {
           title: "2.1 · Subsección",
-          description: "La descripción de la subsección, igual que la de la sección madre.",
           children: [
             {
               type: "list",
@@ -91,7 +89,6 @@ const sampleDocument = {
             },
             {
               title: "2.1.1 · Sub-subsección",
-              description: "Un nivel más adentro: las secciones anidan sin límite.",
               children: [
                 { type: "paragraph", text: "Contenido a dos niveles de anidamiento: seguís dentro de 2.1." },
                 { type: "callout", text: "Callout dentro de una sub-subsección." },
@@ -155,7 +152,6 @@ const sampleDocument = {
     },
     {
       title: "Referencias",
-      description: "El contenido final también es una sección, como todo.",
       children: [
         {
           type: "list",
