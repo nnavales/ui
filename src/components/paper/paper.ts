@@ -194,15 +194,18 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   const cover = h("section", "pdf-cover");
   const content = h("div", "ambient-background-content pdf-cover-content");
 
-  if (metadata.brand || metadata.logo) {
+  // Brand is either the logo or the wordmark, never both: a logo
+  // takes precedence and the text mark is not rendered.
+  if (metadata.logo || metadata.brand) {
     const brand = h("div", "pdf-cover-brand");
     if (metadata.logo) {
       const img = h("img", "pdf-cover-logo");
       img.src = metadata.logo;
       img.alt = "";
       brand.append(img);
+    } else if (metadata.brand) {
+      brand.append(h("span", "pdf-cover-mark", metadata.brand));
     }
-    if (metadata.brand) brand.append(h("span", "pdf-cover-mark", metadata.brand));
     content.append(brand);
   }
 
@@ -234,11 +237,13 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
       meta.append(metaGroup("pdfCover.published", "pdf-cover-date", metadata.publishedAt));
     }
     if (metadata.authors?.length) {
-      const names = metadata.authors
-        .map((a) => (a.role ? `${a.name} (${a.role})` : a.name))
-        .join(", ");
-      const authorsGroup = metaGroup("pdfCover.authors", "pdf-cover-authors", names);
-      authorsGroup.classList.add("pdf-cover-meta-authors");
+      const authorsGroup = h("div", "pdf-cover-meta-group pdf-cover-meta-authors");
+      authorsGroup.append(h("span", "pdf-cover-meta-label", t("pdfCover.authors", lang)));
+      for (const author of metadata.authors) {
+        authorsGroup.append(
+          h("span", "pdf-cover-authors", author.role ? `${author.name} (${author.role})` : author.name),
+        );
+      }
       meta.append(authorsGroup);
     }
     content.append(meta);
