@@ -107,42 +107,29 @@
         max-inline-size: var(--page-width);
     }
 
-    /* Document rhythm is opt-in: it applies only inside a .paper
-       container, and heading/section spacing only where the author
-       adds the matching utility. Nothing applies by element type. */
-    .paper p {
-        margin-block-end: var(--paragraph-spacing);
-    }
-
-    .paper .body,
-    .paper .detail {
+    /* Document rhythm lives in the paper components; print only
+       retunes their leading and list geometry to the paper tokens. */
+    .paper-section .body,
+    .paper-section .detail {
         line-height: calc(var(--leading-body) / var(--text-sm));
     }
 
-    .paper .caption {
+    .paper-section .caption {
         line-height: calc(var(--caption-leading) / var(--text-xs));
     }
 
-    .paper ol,
-    .paper ul {
+    .paper-section ol,
+    .paper-section ul {
         padding-inline-start: var(--list-text-indent);
         margin-block: calc(var(--list-spacing) / 2);
     }
 
-    .paper li {
+    .paper-section li {
         margin-block-end: calc(var(--list-spacing) / 4);
     }
 
-    .paper-heading {
-        margin-block-end: calc(var(--heading-spacing) / 2);
-    }
-
-    .paper-section {
-        margin-block-start: var(--section-spacing);
-    }
-
     /* The first content section starts the page after the cover. */
-    .paper .pdf-cover + .paper-section {
+    .pdf-cover + .paper-section {
         margin-block-start: 0;
     }
 

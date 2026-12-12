@@ -14,6 +14,12 @@
     line-height: var(--leading-tight);
 }
 
+.heading-3 {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+}
+
 .body {
     font-size: var(--text-sm);
     line-height: var(--leading-normal);

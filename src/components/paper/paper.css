@@ -1,0 +1,55 @@
+/* Paper: structural document blocks. The renderer emits these classes;
+   spacing tokens resolve per medium, with --u fallbacks for screen. */
+
+.paper-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    min-width: 0;
+    margin-block-start: var(--section-spacing, calc(var(--u) * 10));
+}
+
+.paper-section > h2,
+.paper-section > h3 {
+    margin-block-end: calc(var(--heading-spacing, calc(var(--u) * 6)) / 2);
+}
+
+.paper-figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    margin: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.paper-image {
+    display: block;
+    max-inline-size: 100%;
+    height: auto;
+}
+
+.paper-quote {
+    margin: 0;
+    padding-inline-start: var(--spacing-4);
+    border-inline-start: calc(var(--u) * 1) solid var(--border);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+}
+
+.paper-quote cite {
+    display: block;
+    margin-block-start: var(--spacing-2);
+    font-style: normal;
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+.paper-callout {
+    padding-inline-start: var(--spacing-4);
+    border-inline-start: calc(var(--u) * 1) solid var(--border);
+}
+
+.paper-callout p {
+    margin: 0;
+}

@@ -12,286 +12,173 @@
     </style>
   </head>
   <body>
-    <main class="page paper">
-      <div class="stack" style="gap: calc(var(--u) * 2)">
-        <section class="pdf-cover">
-          <div class="ambient-background-content pdf-cover-content">
-            <div class="pdf-cover-brand">
-              <span class="pdf-cover-mark">ui-library</span>
-              <span class="badge">v2.0.0</span>
-            </div>
-            <div class="pdf-cover-main">
-              <span class="caption">INFORME TÉCNICO</span>
-              <h1 class="pdf-cover-title">Una escala, todos los medios</h1>
-              <p class="detail">
-                Diseño y consumo de un sistema de diseño en JavaScript y CSS puros para web, PDF
-                y PNG
-              </p>
-            </div>
-            <div class="pdf-cover-meta">
-              <span class="pdf-cover-authors">Nahuel Navales</span>
-              <span class="pdf-cover-date">Diciembre de 2026</span>
-            </div>
-            <p class="pdf-cover-acknowledgments">
-              Agradecimientos a las comunidades de Inter, Lucide y ECharts.
-            </p>
-          </div>
-        </section>
-
-        <section class="paper-section"
-          style="
-            border-inline-start: calc(var(--u) * 1) solid var(--border);
-            padding-inline-start: var(--spacing-4);
-          "
-        >
-          <div class="stack" style="gap: var(--spacing-2)">
-            <span class="caption">RESUMEN</span>
-            <p class="body">
-              Este documento presenta <strong>ui-library</strong>, un sistema de diseño en
-              JavaScript y CSS sin dependencias de runtime. Una única variable, <code>--u</code>,
-              deriva cada tamaño de tipo, espaciado, radio y control, de modo que el mismo marcado
-              se ve correcto en pantalla y en papel A4. Los motores
-              pesados son opcionales y se cargan bajo demanda: Prism para código, ECharts para
-              gráficos y Pele para diagramas. Sin ellos, cada componente degrada mostrando su
-              fuente en vez de romperse.
-            </p>
-          </div>
-        </section>
-
-
-        <section class="stack paper-section" style="gap: var(--spacing-2)">
-          <h2 class="heading-2 paper-heading">1. Introducción</h2>
-          <p class="body">
-            La mayoría de los sistemas de diseño acumulan decisiones de tamaño por componente:
-            un radio acá, un padding allá, un breakpoint más. El resultado es una interfaz que
-            funciona en el navegador de desarrollo y se degrada en cuanto cambia el medio. Esta
-            librería parte de la restricción opuesta: ningún componente puede elegir un tamaño
-            que no derive de la escala global.
-          </p>
-          <p class="body">
-            La consecuencia práctica es que la misma tabla, el mismo gráfico o el mismo bloque de
-            código se imprimen sin retocar el marcado. El medio de impresión solo redefine
-            <code>--u</code> a 1mm y deja que todo el sistema físico se recompute.
-          </p>
-        </section>
-
-        <section class="stack paper-section" style="gap: var(--spacing-2)">
-          <h2 class="heading-2 paper-heading">2. Principios</h2>
-          <div class="grid" style="--grid-min: 55mm">
-            <div class="stack" style="gap: var(--spacing-1)">
-              <h3 class="item-title">Una sola escala</h3>
-              <p class="detail">
-                Cada token es un múltiplo de <code>--u</code>. Nadie elige un tamaño fuera de la
-                escala.
-              </p>
-            </div>
-            <div class="stack" style="gap: var(--spacing-1)">
-              <h3 class="item-title">Contextos, no números</h3>
-              <p class="detail">
-                El consumidor selecciona un contexto del sistema. Nunca escribe tamaños por
-                control.
-              </p>
-            </div>
-            <div class="stack" style="gap: var(--spacing-1)">
-              <h3 class="item-title">Peers opcionales</h3>
-              <p class="detail">
-                Prism, ECharts y Pele son opcionales. Sin ellos, el componente degrada mostrando
-                su fuente.
-              </p>
-            </div>
-            <div class="stack" style="gap: var(--spacing-1)">
-              <h3 class="item-title">Contrato uniforme</h3>
-              <p class="detail">
-                Todo componente con comportamiento expone <code>init</code>, <code>of</code> y
-                <code>destroy</code>, con eventos DOM tipados.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section class="stack paper-section" style="gap: var(--spacing-2)">
-          <h2 class="heading-2 paper-heading">3. Arquitectura</h2>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="Capas del sistema">
-            <table class="table">
-              <thead class="table-header">
-                <tr class="table-row">
-                  <th class="table-head">Capa</th>
-                  <th class="table-head">Responsabilidad</th>
-                  <th class="table-head">Salida</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="table-row">
-                  <td class="table-cell">Tokens</th></td>
-                  <td class="table-cell">Escala única, temas claro y oscuro, tipografía</td>
-                  <td class="table-cell"><code>ui-library-core.css</code></td>
-                </tr>
-                <tr class="table-row">
-                  <td class="table-cell">Componentes</td>
-                  <td class="table-cell">53 componentes con contrato uniforme</td>
-                  <td class="table-cell"><code>ui-library.css</code>, ESM, bundle clásico</td>
-                </tr>
-                <tr class="table-row">
-                  <td class="table-cell">Peers</td>
-                  <td class="table-cell">Motores opcionales de código, gráficos y diagramas</td>
-                  <td class="table-cell"><code>prism.js</code>, <code>echarts.js</code>, Pele lazy</td>
-                </tr>
-                <tr class="table-row">
-                  <td class="table-cell">Portales</td>
-                  <td class="table-cell">Catálogo web y exportación a PDF y PNG</td>
-                  <td class="table-cell"><code>ports/web</code>, <code>ports/pdf</code>, <code>ports/png</code></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="stack paper-section" style="gap: var(--spacing-2)">
-          <h2 class="heading-2 paper-heading">4. Resultados</h2>
-          <p class="body">
-            El peso se midió comprimido, porque es lo que viaja por la red. El núcleo completo
-            pesa menos que la mayoría de los frameworks de hojas de estilo, y cada motor opcional
-            se paga solo si la página lo usa.
-          </p>
-          <div id="chart-host" style="height: calc(var(--u) * 72); break-inside: avoid"></div>
-          <p class="caption">
-            Figura 1. Peso gzip por artefacto en kilobytes. Pele carga solo el chunk del tipo de
-            diagrama usado.
-          </p>
-        </section>
-
-        <section class="stack paper-section" style="gap: var(--spacing-2)">
-          <h2 class="heading-2 paper-heading">5. Ejemplo de consumo</h2>
-          <p class="body">
-            Una tabla de datos se declara con marcado común y atributos. Selección, orden y
-            scroll infinito vienen del controller en pantalla; en papel se imprime como
-            tabla común.
-          </p>
-          <div id="code-host"></div>
-        </section>
-
-        <section class="stack paper-section" style="gap: var(--spacing-2)">
-          <h2 class="heading-2 paper-heading">6. Datos</h2>
-          <table class="table">
-            <thead class="table-header">
-              <tr>
-                <th class="table-head">Fecha</th>
-                <th class="table-head">Descripción</th>
-                <th class="table-head" style="text-align: end">Monto</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="table-row">
-                <td class="table-cell">01 Feb 2026</td>
-                <td class="table-cell">Sueldo</td>
-                <td class="table-cell" style="text-align: end">854.200</td>
-              </tr>
-              <tr class="table-row">
-                <td class="table-cell">02 Feb 2026</td>
-                <td class="table-cell">Supermercado</td>
-                <td class="table-cell" style="text-align: end">32.450</td>
-              </tr>
-              <tr class="table-row">
-                <td class="table-cell">05 Feb 2026</td>
-                <td class="table-cell">Alquiler</td>
-                <td class="table-cell" style="text-align: end">385.000</td>
-              </tr>
-              <tr class="table-row">
-                <td class="table-cell">09 Feb 2026</td>
-                <td class="table-cell">Farmacia</td>
-                <td class="table-cell" style="text-align: end">18.750</td>
-              </tr>
-            </tbody>
-          </table>
-          <p class="caption">
-            Tabla 1. La misma tabla de datos impresa como tabla común, sin controles
-            interactivos.
-          </p>
-          </p>
-        </section>
-
-        <section class="stack paper-section" style="gap: var(--spacing-2)">
-          <h2 class="heading-2 paper-heading">7. Conclusión</h2>
-          <p class="body">
-            Un sistema de diseño no necesita más componentes: necesita menos decisiones. Cuando
-            cada tamaño nace de una única variable, el catálogo web, la pantalla del producto y
-            el papel dejan de ser tres sistemas que mantener y pasan a ser tres contextos del
-            mismo sistema.
-          </p>
-        </section>
-
-        <section class="stack paper-section" style="gap: var(--spacing-2)">
-          <h2 class="heading-2 paper-heading">Referencias</h2>
-          <ol class="detail">
-            <li>W3C. <em>CSS Paged Media Module Level 3</em>.</li>
-            <li>W3C. <em>Web Content Accessibility Guidelines 2.2</em>, criterios 1.4.4 y 1.4.10.</li>
-            <li>Lucide Icons. <em>Iconos de código abierto para interfaces</em>.</li>
-            <li>Apache ECharts. <em>Framework de gráficos interactivos</em>.</li>
-          </ol>
-        </section>
-
-        <hr class="separator" />
-        <p class="caption">
-          ui-library v2.0.0 · Documento compuesto solo con componentes de la librería · Generado
-          con la capa de impresión del sistema
-        </p>
-      </div>
-    </main>
+    <div id="paper-root"></div>
 
     <script src="../../system/dist/prism.js"></script>
     <script src="../../system/dist/echarts.js"></script>
     <script src="../../system/dist/ui-library.js"></script>
     <script>
-      const UI = window.UI;
-
-      // Code block (same builder pattern as the catalog story).
-      const block = document.createElement("div");
-      block.className = "code-block";
-      const header = document.createElement("div");
-      header.className = "code-block-header";
-      const name = document.createElement("span");
-      name.className = "code-block-filename";
-      name.textContent = "tabla.ts";
-      const copy = document.createElement("button");
-      copy.className = "code-block-copy";
-      copy.type = "button";
-      header.append(name, copy);
-      const pre = document.createElement("pre");
-      pre.className = "code-block-content";
-      const code = document.createElement("code");
-      code.className = "language-typescript";
-      code.textContent = [
-        'import { DataTable } from "ui-library";',
-        "DataTable.init(document);",
-        'document.querySelector(".data-table")',
-        '  .addEventListener("datatableaction", (evento) => {',
-        "    if (evento.detail.action === \"delete\") borrar(evento.detail.id);",
-        "  });",
-      ].join("\n");
-      pre.append(code);
-      block.append(header, pre);
-      document.getElementById("code-host").append(block);
-
-      // Chart from declarative JSON.
-      const chartHost = document.getElementById("chart-host");
-      chartHost.dataset.chart = JSON.stringify({
-        preset: "bar",
-        data: {
-          labels: ["Núcleo", "Prism", "Pele lazy", "ECharts"],
-          series: [{ name: "KB gzip", data: [87, 27, 1, 335] }],
+      const document_ = {
+        metadata: {
+          brand: "ui-library",
+          eyebrow: "INFORME TÉCNICO",
+          title: "Una escala, todos los medios",
+          subtitle:
+            "Diseño y consumo de un sistema de diseño en JavaScript y CSS puros para web, PDF y PNG",
+          authors: [{ name: "Nahuel Navales" }],
+          publishedAt: "Diciembre de 2026",
+          acknowledgments: "Agradecimientos a las comunidades de Inter, Lucide y ECharts.",
         },
-        title: "Peso por artefacto",
-        legend: false,
-      });
+        sections: [
+          {
+            id: "introduccion",
+            title: "1. Introducción",
+            children: [
+              {
+                type: "paragraph",
+                text: "La mayoría de los sistemas de diseño acumulan decisiones de tamaño por componente: un radio acá, un padding allá, un breakpoint más. El resultado es una interfaz que funciona en el navegador de desarrollo y se degrada en cuanto cambia el medio. Esta librería parte de la restricción opuesta: ningún componente puede elegir un tamaño que no derive de la escala global.",
+              },
+              {
+                type: "paragraph",
+                text: "La consecuencia práctica es que la misma tabla, el mismo gráfico o el mismo bloque de código se imprimen sin retocar el marcado. El medio de impresión solo redefine --u a 1mm y deja que todo el sistema físico se recompute.",
+              },
+            ],
+          },
+          {
+            id: "principios",
+            title: "2. Principios",
+            children: [
+              {
+                type: "table",
+                headers: ["Principio", "Descripción"],
+                rows: [
+                  ["Una sola escala", "Cada token es un múltiplo de --u. Nadie elige un tamaño fuera de la escala."],
+                  ["Contextos, no números", "El consumidor selecciona un contexto del sistema. Nunca escribe tamaños por control."],
+                  ["Peers opcionales", "Prism, ECharts y Pele son opcionales. Sin ellos, el componente degrada mostrando su fuente."],
+                  ["Contrato uniforme", "Todo componente con comportamiento expone init, of y destroy, con eventos DOM tipados."],
+                ],
+              },
+            ],
+          },
+          {
+            id: "arquitectura",
+            title: "3. Arquitectura",
+            children: [
+              {
+                type: "table",
+                headers: ["Capa", "Responsabilidad", "Salida"],
+                rows: [
+                  ["Tokens", "Escala única, temas claro y oscuro, tipografía", "ui-library-core.css"],
+                  ["Componentes", "53 componentes con contrato uniforme", "ui-library.css, ESM, bundle clásico"],
+                  ["Peers", "Motores opcionales de código, gráficos y diagramas", "prism.js, echarts.js, Pele lazy"],
+                  ["Portales", "Catálogo web y exportación a PDF y PNG", "ports/web, ports/pdf, ports/png"],
+                ],
+              },
+            ],
+          },
+          {
+            id: "resultados",
+            title: "4. Resultados",
+            children: [
+              {
+                type: "paragraph",
+                text: "El peso se midió comprimido, porque es lo que viaja por la red. El núcleo completo pesa menos que la mayoría de los frameworks de hojas de estilo, y cada motor opcional se paga solo si la página lo usa.",
+              },
+              {
+                type: "figure",
+                caption: "Figura 1. Peso gzip por artefacto en kilobytes. Pele carga solo el chunk del tipo de diagrama usado.",
+                media: {
+                  type: "chart",
+                  config: {
+                    preset: "bar",
+                    data: {
+                      labels: ["Núcleo", "Prism", "Pele lazy", "ECharts"],
+                      series: [{ name: "KB gzip", data: [87, 27, 1, 335] }],
+                    },
+                    title: "Peso por artefacto",
+                    legend: false,
+                  },
+                },
+              },
+            ],
+          },
+          {
+            id: "ejemplo",
+            title: "5. Ejemplo de consumo",
+            children: [
+              {
+                type: "paragraph",
+                text: "Una tabla de datos se declara con marcado común y atributos. Selección, orden y scroll infinito vienen del controller en pantalla; en papel se imprime como tabla común.",
+              },
+              {
+                type: "code",
+                language: "typescript",
+                filename: "tabla.ts",
+                code: [
+                  'import { DataTable } from "ui-library";',
+                  "DataTable.init(document);",
+                  'document.querySelector(".data-table")',
+                  '  .addEventListener("datatableaction", (evento) => {',
+                  '    if (evento.detail.action === "delete") borrar(evento.detail.id);',
+                  "  });",
+                ].join("\n"),
+              },
+            ],
+          },
+          {
+            id: "datos",
+            title: "6. Datos",
+            children: [
+              {
+                type: "table",
+                headers: ["Fecha", "Descripción", "Monto"],
+                align: ["left", "left", "right"],
+                caption: "Tabla 1. La misma tabla de datos impresa como tabla común, sin controles interactivos.",
+                rows: [
+                  ["01 Feb 2026", "Sueldo", "854.200"],
+                  ["02 Feb 2026", "Supermercado", "32.450"],
+                  ["05 Feb 2026", "Alquiler", "385.000"],
+                  ["09 Feb 2026", "Farmacia", "18.750"],
+                ],
+              },
+            ],
+          },
+          {
+            id: "conclusion",
+            title: "7. Conclusión",
+            children: [
+              {
+                type: "paragraph",
+                text: "Un sistema de diseño no necesita más componentes: necesita menos decisiones. Cuando cada tamaño nace de una única variable, el catálogo web, la pantalla del producto y el papel dejan de ser tres sistemas que mantener y pasan a ser tres contextos del mismo sistema.",
+              },
+            ],
+          },
+        ],
+        backmatter: [
+          { type: "heading", level: 2, text: "Referencias" },
+          {
+            type: "list",
+            ordered: true,
+            items: [
+              "W3C. CSS Paged Media Module Level 3.",
+              "W3C. Web Content Accessibility Guidelines 2.2, criterios 1.4.4 y 1.4.10.",
+              "Lucide Icons. Iconos de código abierto para interfaces.",
+              "Apache ECharts. Framework de gráficos interactivos.",
+            ],
+          },
+        ],
+      };
 
-      const ambient = UI.AmbientBackground.create();
+      const paperEl = window.UI.Paper.render(document_);
+      document.getElementById("paper-root").append(paperEl);
+
+      const ambient = window.UI.AmbientBackground.create();
       ambient.classList.add("pdf-cover-ambient");
-      document.querySelector(".pdf-cover").prepend(ambient);
-      UI.AmbientBackground.init(ambient);
+      paperEl.querySelector(".pdf-cover").prepend(ambient);
+      window.UI.AmbientBackground.init(ambient);
 
-      UI.Icons.hydrate(document);
-      UI.CodeBlock.init(document);
-      UI.Chart.init(document);
+      window.UI.Icons.hydrate(document);
+      window.UI.CodeBlock.init(document);
     </script>
   </body>
 </html>

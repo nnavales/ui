@@ -1,0 +1,248 @@
+import { Chart, type ChartConfig } from "../chart/chart.js";
+
+/**
+ * Structural document model. The consumer supplies content only;
+ * presentation (type scale, spacing, margins) lives in CSS layers.
+ */
+
+export type PaperAuthor = {
+  name: string;
+  role?: string;
+};
+
+export type PaperMetadata = {
+  title: string;
+  subtitle?: string;
+  description?: string;
+  eyebrow?: string;
+  brand?: string;
+  logo?: string;
+  authors?: PaperAuthor[];
+  publishedAt?: string;
+  acknowledgments?: string;
+};
+
+export type PaperHeadingBlock = { type: "heading"; level: 1 | 2 | 3; text: string };
+export type PaperParagraphBlock = { type: "paragraph"; text: string };
+export type PaperListBlock = { type: "list"; ordered?: boolean; items: string[] };
+export type PaperImageBlock = { type: "image"; src: string; alt: string; caption?: string };
+export type PaperChartBlock = { type: "chart"; config: ChartConfig };
+export type PaperCodeBlock = { type: "code"; language: string; code: string; filename?: string };
+export type PaperFigureBlock = {
+  type: "figure";
+  caption?: string;
+  media: PaperImageBlock | PaperChartBlock | PaperCodeBlock;
+};
+export type PaperTableBlock = {
+  type: "table";
+  headers: string[];
+  rows: string[][];
+  align?: Array<"left" | "right">;
+  caption?: string;
+};
+export type PaperQuoteBlock = { type: "quote"; text: string; cite?: string };
+export type PaperCalloutBlock = { type: "callout"; text: string };
+export type PaperDividerBlock = { type: "divider" };
+
+export type PaperBlock =
+  | PaperHeadingBlock
+  | PaperParagraphBlock
+  | PaperListBlock
+  | PaperImageBlock
+  | PaperFigureBlock
+  | PaperTableBlock
+  | PaperChartBlock
+  | PaperQuoteBlock
+  | PaperCodeBlock
+  | PaperCalloutBlock
+  | PaperDividerBlock;
+
+export type PaperSection = {
+  id?: string;
+  title?: string;
+  description?: string;
+  children: Array<PaperBlock | PaperSection>;
+};
+
+export type PaperDocument = {
+  metadata: PaperMetadata;
+  sections: PaperSection[];
+  backmatter?: PaperBlock[];
+};
+
+export type PaperApi = {
+  /** Render a document model into a `.page` element. Peers (Chart, CodeBlock) still need their own init where applicable. */
+  render(document: PaperDocument): HTMLElement;
+  /** Render and append into a container. */
+  mount(container: HTMLElement, document: PaperDocument): HTMLElement;
+};
+
+function h<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className?: string,
+  text?: string,
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function renderCode(block: PaperCodeBlock): HTMLElement {
+  const wrap = h("div", "code-block");
+  const header = h("div", "code-block-header");
+  header.append(h("span", "code-block-filename", block.filename ?? block.language));
+  const copy = h("button", "code-block-copy");
+  copy.type = "button";
+  header.append(copy);
+  const pre = h("pre", "code-block-content");
+  pre.append(h("code", `language-${block.language}`, block.code));
+  wrap.append(header, pre);
+  return wrap;
+}
+
+function renderImage(block: PaperImageBlock): HTMLElement {
+  const img = h("img", "paper-image");
+  img.src = block.src;
+  img.alt = block.alt;
+  return img;
+}
+
+function renderBlock(block: PaperBlock): HTMLElement {
+  switch (block.type) {
+    case "heading": {
+      const tag = block.level === 1 ? "h1" : block.level === 2 ? "h2" : "h3";
+      return h(tag, `heading-${block.level}`, block.text);
+    }
+    case "paragraph":
+      return h("p", "body", block.text);
+    case "list": {
+      const list = block.ordered ? h("ol", "detail") : h("ul", "detail");
+      for (const item of block.items) list.append(h("li", undefined, item));
+      return list;
+    }
+    case "image":
+      return renderImage(block);
+    case "figure": {
+      const figure = h("figure", "paper-figure");
+      figure.append(renderBlock(block.media));
+      if (block.caption) figure.append(h("figcaption", "caption", block.caption));
+      return figure;
+    }
+    case "table": {
+      const wrap = h("div", "stack");
+      wrap.style.gap = "var(--spacing-1)";
+      const table = h("table", "table");
+      const thead = h("thead");
+      const headRow = h("tr");
+      block.headers.forEach((header, i) => {
+        const th = h("th", "table-head", header);
+        th.scope = "col";
+        if (block.align?.[i] === "right") th.dataset.numeric = "";
+        headRow.append(th);
+      });
+      thead.append(headRow);
+      const tbody = h("tbody");
+      for (const row of block.rows) {
+        const tr = h("tr", "table-row");
+        row.forEach((cell, i) => {
+          const td = h("td", "table-cell", cell);
+          if (block.align?.[i] === "right") td.dataset.numeric = "";
+          tr.append(td);
+        });
+        tbody.append(tr);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      if (block.caption) wrap.append(h("p", "caption", block.caption));
+      return wrap;
+    }
+    case "chart":
+      return Chart.create(block.config);
+    case "quote": {
+      const quote = h("blockquote", "paper-quote", block.text);
+      if (block.cite) quote.append(h("cite", undefined, block.cite));
+      return quote;
+    }
+    case "code":
+      return renderCode(block);
+    case "callout": {
+      const aside = h("aside", "paper-callout");
+      aside.append(h("p", "body", block.text));
+      return aside;
+    }
+    case "divider":
+      return h("hr", "separator");
+  }
+}
+
+function renderSection(section: PaperSection, depth: number): HTMLElement {
+  const el = h("section", "paper-section");
+  if (section.id) el.id = section.id;
+  if (section.title) {
+    el.append(h(depth === 0 ? "h2" : "h3", depth === 0 ? "heading-2" : "heading-3", section.title));
+  }
+  if (section.description) el.append(h("p", "detail", section.description));
+  for (const child of section.children) {
+    el.append("type" in child ? renderBlock(child) : renderSection(child, depth + 1));
+  }
+  return el;
+}
+
+function renderCover(metadata: PaperMetadata): HTMLElement {
+  const cover = h("section", "pdf-cover");
+  const content = h("div", "ambient-background-content pdf-cover-content");
+
+  if (metadata.brand || metadata.logo) {
+    const brand = h("div", "pdf-cover-brand");
+    if (metadata.logo) {
+      const img = h("img", "pdf-cover-logo");
+      img.src = metadata.logo;
+      img.alt = "";
+      brand.append(img);
+    }
+    if (metadata.brand) brand.append(h("span", "pdf-cover-mark", metadata.brand));
+    content.append(brand);
+  }
+
+  const main = h("div", "pdf-cover-main");
+  if (metadata.eyebrow) main.append(h("span", "caption", metadata.eyebrow));
+  main.append(h("h1", "pdf-cover-title", metadata.title));
+  if (metadata.subtitle) main.append(h("p", "detail", metadata.subtitle));
+  content.append(main);
+
+  if (metadata.authors?.length || metadata.publishedAt) {
+    const meta = h("div", "pdf-cover-meta");
+    if (metadata.authors?.length) {
+      const names = metadata.authors
+        .map((a) => (a.role ? `${a.name} (${a.role})` : a.name))
+        .join(", ");
+      meta.append(h("span", "pdf-cover-authors", names));
+    }
+    if (metadata.publishedAt) meta.append(h("span", "pdf-cover-date", metadata.publishedAt));
+    content.append(meta);
+  }
+
+  if (metadata.acknowledgments) {
+    content.append(h("p", "pdf-cover-acknowledgments", metadata.acknowledgments));
+  }
+
+  cover.append(content);
+  return cover;
+}
+
+function render(document: PaperDocument): HTMLElement {
+  const root = h("main", "page");
+  root.append(renderCover(document.metadata));
+  for (const section of document.sections) root.append(renderSection(section, 0));
+  for (const block of document.backmatter ?? []) root.append(renderBlock(block));
+  return root;
+}
+
+function mount(container: HTMLElement, document: PaperDocument): HTMLElement {
+  const el = render(document);
+  container.append(el);
+  return el;
+}
+
+export const Paper: PaperApi = { render, mount };
