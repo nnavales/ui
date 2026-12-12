@@ -213,7 +213,7 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   const titleEl = h("h1", "pdf-cover-title");
   titleEl.textContent = metadata.title;
   if (metadata.titleSecondary) {
-    titleEl.append(document.createTextNode(" "));
+    titleEl.append(document.createTextNode(metadata.title.endsWith(":") ? " " : ": "));
     titleEl.append(h("span", "pdf-cover-title-secondary", metadata.titleSecondary));
   }
   main.append(titleEl);
