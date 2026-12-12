@@ -18,12 +18,20 @@ const apiRow = (type, value, description) =>
     <td style="padding:var(--spacing-2);border-block-end:1px solid var(--border);color:var(--muted-foreground)">${description}</td>
   </tr>`;
 
+const LOGO =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23236da3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='white'/%3E%3C/svg%3E";
+const PHOTO_A =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23236da3'/%3E%3Ccircle cx='140' cy='90' r='48' fill='white' fill-opacity='.85'/%3E%3Crect x='230' y='110' width='120' height='56' rx='10' fill='%231c1f21' fill-opacity='.55'/%3E%3C/svg%3E";
+const PHOTO_B =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='70' fill='%23176b85'/%3E%3Crect y='70' width='400' height='70' fill='%23236da3'/%3E%3Crect y='140' width='400' height='60' fill='%231c1f21'/%3E%3C/svg%3E";
+
 const sampleDocument = {
   metadata: {
     brand: "ui-library",
+    logo: LOGO,
     title: "Documento de ejemplo",
     titleSecondary: "una guía breve",
-    authors: [{ name: "Ada Lovelace", role: "Autora" }],
+    authors: [{ name: "Ada Lovelace", role: "Autora" }, { name: "Alan Turing" }],
     publishedAt: "Diciembre de 2026",
   },
   sections: [
@@ -81,14 +89,78 @@ const sampleDocument = {
               filename: "ejemplo.ts",
               code: ['import { Paper } from "ui-library";', "", "const el = Paper.render(documento);"].join("\n"),
             },
+            {
+              title: "Detalle",
+              description: "Una subsección dentro de otra subsección.",
+              children: [
+                { type: "paragraph", text: "Contenido a dos niveles de anidamiento." },
+                { type: "callout", text: "El anidamiento no cambia el ritmo: lo manda la sección." },
+              ],
+            },
           ],
         },
+        { type: "heading", level: 3, text: "Subtítulo como bloque" },
+        { type: "paragraph", text: "Un heading suelto entre bloques, sin sección propia." },
+        { type: "image", src: PHOTO_A, alt: "Imagen de ejemplo generada con formas" },
+        {
+          type: "figure",
+          caption: "Figura 2. Imagen dentro de una figura, con su caption.",
+          media: { type: "image", src: PHOTO_B, alt: "Bandas de color dentro de una figura" },
+        },
+        {
+          type: "figure",
+          caption: "Figura 3. Código dentro de una figura.",
+          media: {
+            type: "code",
+            language: "python",
+            filename: "ejemplo.py",
+            code: ["def saludo(nombre):", "    return f'Hola {nombre}'"].join("\n"),
+          },
+        },
+        {
+          type: "chart",
+          config: {
+            preset: "bar",
+            data: {
+              labels: ["Primera", "Segunda"],
+              series: [{ name: "Valor", data: [40, 25] }],
+            },
+            title: "Gráfico suelto, sin figura",
+            legend: false,
+          },
+        },
+        { type: "divider" },
+        {
+          type: "list",
+          ordered: true,
+          items: ["Paso numerado uno", "Paso numerado dos"],
+        },
+      ],
+    },
+    {
+      title: "Cierre",
+      children: [
+        { type: "paragraph", text: "Última sección del ejemplo, con una tabla simple sin caption ni alineación." },
+        {
+          type: "table",
+          headers: ["Elemento", "Estado"],
+          rows: [
+            ["Portada", "Completa"],
+            ["Bloques", "Todos"],
+          ],
+        },
+        { type: "quote", text: "Todo lo que se ve en este documento es un bloque del modelo.", cite: "Fin del recorrido" },
       ],
     },
   ],
   backmatter: [
     { type: "heading", level: 2, text: "Referencias" },
-    { type: "list", ordered: true, items: ["W3C. CSS Paged Media Module Level 3."] },
+    {
+      type: "list",
+      ordered: true,
+      items: ["W3C. CSS Paged Media Module Level 3.", "W3C. Web Content Accessibility Guidelines 2.2."],
+    },
+    { type: "quote", text: "Las referencias también son bloques comunes.", cite: "Backmatter" },
     { type: "divider" },
   ],
 };
