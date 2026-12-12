@@ -1,4 +1,6 @@
 import { AmbientBackground } from "../ambient-background/ambient-background.js";
+import { CodeBlock } from "../code-block/code-block.js";
+import { Mermaid } from "../mermaid/mermaid.js";
 import { Chart, type ChartConfig } from "../chart/chart.js";
 import { t } from "../../internal/i18n.js";
 import { resolveLocale } from "../../internal/locale.js";
@@ -21,6 +23,8 @@ export type PaperMetadata = {
   logo?: string;
   authors?: PaperAuthor[];
   publishedAt?: string;
+  /** Ambient background accent color (hex). Defaults to the theme accent. */
+  accent?: string;
 };
 
 /** Opt-in page control: start this section or block on a fresh page. */
@@ -275,7 +279,7 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   // The ambient background comes with the cover: shader and grid
   // layers behind the content, default accent. Consumers can
   // recolor it afterwards via AmbientBackground.setAccent.
-  const ambient = AmbientBackground.create({ className: "pdf-cover-ambient" });
+  const ambient = AmbientBackground.create({ accent: metadata.accent, className: "pdf-cover-ambient" });
   cover.prepend(ambient);
   AmbientBackground.init(cover);
   return cover;
@@ -309,6 +313,10 @@ function render(document: PaperDocument): HTMLElement {
     root.append(renderHeader(document.header));
   }
   for (const section of document.sections) root.append(renderSection(section, 0));
+  // Peers initialize with the render: code highlighting and diagram
+  // rendering need no extra consumer calls (manual init stays a no-op).
+  CodeBlock.init(root);
+  Mermaid.init(root);
   return root;
 }
 
