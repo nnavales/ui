@@ -76,9 +76,10 @@
         page: cover;
         min-height: 100vh;
         /* Side insets come from the content column percentages, so
-           the cover's content box is the full page width. Vertical
-           insets are percentages of that same width. */
-        padding-block-start: 18%;
+           the cover's content box is the full page width. The block
+           start inset is in vh: brand and title sit in the upper
+           area, with the title starting at 32% of the page height. */
+        padding-block-start: 27vh;
         padding-block-end: 4%;
         padding-inline: 0;
         border-radius: 0;
