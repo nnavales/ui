@@ -217,6 +217,7 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
     titleEl.append(h("span", "pdf-cover-title-secondary", metadata.titleSecondary));
   }
   main.append(titleEl);
+  main.append(h("hr", "pdf-cover-rule"));
   content.append(main);
 
   const lang = resolveLocale(cover).language;

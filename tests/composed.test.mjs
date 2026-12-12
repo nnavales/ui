@@ -731,6 +731,7 @@ describe("AmbientBackground", () => {
         const body = page.locator(".story-body");
         assert.equal((await body.locator(".pdf-cover-title").innerText()).trim(), "Documento de ejemplo: una guía breve");
         assert.equal((await body.locator(".pdf-cover-title-secondary").innerText()).trim(), "una guía breve");
+        assert.equal(await body.locator(".pdf-cover-rule").count(), 1, "cover rule renders below the title");
         assert.match(await body.locator(".pdf-cover-authors").innerText(), /Ada Lovelace/);
         assert.equal(await body.locator("h3.heading-3").count(), 1, "nested section renders one level down");
         assert.equal(await body.locator("section script").count(), 0, "text is escaped, never parsed as markup");

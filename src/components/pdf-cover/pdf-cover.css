@@ -77,6 +77,15 @@
     color: var(--muted-foreground);
 }
 
+.pdf-cover-rule {
+    /* 70% of the page width (97.2% of the 72% content column). */
+    inline-size: 97.2%;
+    margin: 0;
+    margin-block-start: calc(var(--u) * -2);
+    border: 0;
+    border-block-start: calc(var(--u) * 0.4) solid var(--border);
+}
+
 .pdf-cover-meta {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
