@@ -119,6 +119,11 @@
         text-align: center;
     }
 
+    /* Mermaid captions center like chart and table titles. */
+    .paper-figure > .mermaid + figcaption {
+        text-align: center;
+    }
+
     .code-block-header {
         display: none;
     }
