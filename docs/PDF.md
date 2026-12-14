@@ -32,6 +32,15 @@ ESM: `import { Paper } from "ui-library"`, same call.
 `Paper.render(doc)` returns the `<main class="page">` element instead
 of appending it.
 
+## Page format
+
+Fixed by the library: A4, full-bleed unnumbered cover, page-number
+footer on content pages. Opt out of the footer only:
+
+```css
+:root { --page-footer: none; }
+```
+
 ## Model
 
 - `sections[]`: `{ id?, title?, children[] }`, nestable without limit.
@@ -110,24 +119,6 @@ Passed through to `Chart.create`, in either form:
     barWidth: "35%",
     legend: false,
 } }
-```
-
-## Ambient background
-
-Included with the cover automatically. Recolor it:
-
-```js
-const ambient = document.querySelector(".pdf-cover-ambient");
-AmbientBackground.setAccent(ambient, "#7c3aed"); // null restores the theme accent
-```
-
-## Page format
-
-Fixed by the library: A4, full-bleed unnumbered cover, page-number
-footer on content pages. Opt out of the footer only:
-
-```css
-:root { --page-footer: none; }
 ```
 
 ## Exporting
