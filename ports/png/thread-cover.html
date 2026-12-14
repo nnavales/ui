@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "dark";</script>
+    <title>Post — portada de hilo</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152). Fondo ambient opcional (USE_AMBIENT).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Pill → título enorme → bajada → fila handle / Deslizá.
+         2) Sin encabezado ni footer estándar.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .thread-wrap { flex: 1; min-block-size: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-6); }
+      .thread-pill { align-self: flex-start; padding: var(--spacing-2) var(--spacing-4); border: 1px solid color-mix(in srgb, var(--accent-lilac) 65%, transparent); border-radius: 999px; font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600; color: var(--accent-lilac); }
+      .thread-title { margin: 0; font-size: calc(var(--u) * 13); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; max-inline-size: calc(var(--u) * 175); }
+      .thread-sub { margin: 0; font-size: var(--text-xl); line-height: 1.4; color: var(--muted-foreground); max-inline-size: calc(var(--u) * 150); }
+      .thread-foot { margin: var(--spacing-4) 0 0; display: flex; align-items: baseline; gap: var(--spacing-6); font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted-foreground); }
+      .thread-foot .post-brand { color: var(--foreground); }
+    </style>
+  </head>
+  <body>
+    <main class="post post-ambient-host">
+      <div class="ambient-background-content post-flow">
+      <div class="thread-wrap">
+        <span class="thread-pill">EDIT: HILO</span>
+        <h1 class="thread-title">EDIT: el título enorme de la portada va acá, en dos o tres líneas</h1>
+        <p class="thread-sub">EDIT: la promesa del hilo en una línea: qué vas a ver al deslizar.</p>
+        <p class="thread-foot"><span class="post-brand">EDIT: @tu-handle</span><span>Deslizá →</span></p>
+      </div>
+      </div>
+    </main>
+    <script src="../../system/dist/ui-library.js"></script>
+    <script>
+      // EDIT: false = fondo plano, sin ambient.
+      const USE_AMBIENT = true;
+      if (USE_AMBIENT) {
+        const ambient = window.UI.AmbientBackground.create({ accent: "7c6cf0", className: "post-ambient-fill" });
+        document.querySelector(".post").prepend(ambient);
+        window.UI.AmbientBackground.init(document.querySelector(".post"));
+      }
+    </script>
+  </body>
+</html>

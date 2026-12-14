@@ -1,0 +1,202 @@
+/* Social post frame. One context for every template in this directory:
+   a fixed 1024x576 canvas (16:9) whose only size decision is --u, scaled
+   so type stays legible in a feed. The exported PNG is this box at the
+   export's --scale (2048x1152 by default), which X, LinkedIn and
+   WhatsApp display without cropping. */
+/* Canvas geometry is the format, like @page size for print. Everything
+   inside derives from --u. */
+
+/* The context lives on :root, like print: derived tokens are computed
+   where they are defined, so overriding --u on .post alone would leave
+   spacing and type at screen scale.
+   Posts are flat still images on one background: no borders, no
+   shadows, no component surfaces. Colours stay the theme palette by
+   default; a chart can still force a single colour with its palette
+   option. */
+:root {
+    --u: 0.32rem;
+    --edge: none;
+}
+
+/* One background everywhere: --surface collapses onto the canvas --bg,
+   so any component copied into a post sits on the same background
+   instead of painting its own panel. Scoped to both themes. */
+[data-theme="dark"],
+[data-theme="light"] {
+    --surface: var(--bg);
+}
+
+.post {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    inline-size: 1024px;
+    block-size: 576px;
+    padding: var(--spacing-8);
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+}
+
+.post-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    min-inline-size: 0;
+}
+
+.post-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+}
+
+.post-title {
+    margin: 0;
+    font-size: calc(var(--u) * 9);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.post-title-sm { font-size: calc(var(--u) * 7); }
+.post-title-xs { font-size: calc(var(--u) * 6); }
+
+.post-subtitle {
+    margin: 0;
+    max-inline-size: calc(var(--u) * 170);
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+    text-wrap: balance;
+}
+
+.post-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-block-size: 0;
+    min-inline-size: 0;
+}
+
+.post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--spacing-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+}
+
+.post-brand {
+    margin-inline-end: auto;
+    color: var(--foreground);
+    font-weight: var(--font-medium);
+}
+
+/* No borders in a still image: not on surfaces, headers or tables.
+   Components also lose their own --surface background and sit directly
+   on the canvas --bg, so the whole post shares one background. */
+.post :is(.chart-card, .code-block) {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.post .code-block-header {
+    border: 0;
+}
+
+/* Interactive chrome never belongs in a still image. */
+.post .code-block-copy,
+.post .code-block-show-more,
+.post .chart-card-expand,
+.post .tooltip-content,
+.post .toast {
+    display: none !important;
+}
+
+/* Code fills the body and clips instead of scrolling (no scrollbars). */
+.post-code {
+    flex: 1;
+    min-block-size: 0;
+    display: flex;
+}
+
+.post-code .code-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+}
+
+.post .code-block-content {
+    flex: 1;
+    min-block-size: 0;
+    overflow: hidden;
+}
+
+/* The chart card fills the body; its canvas takes the remaining height,
+   letting the browser scale the SVG into the box like the print layer. */
+.post-chart {
+    flex: 1;
+    min-block-size: 0;
+    display: flex;
+}
+
+.post-chart-host {
+    flex: 1;
+    min-block-size: 0;
+    display: flex;
+}
+
+.post-chart-host > .chart-card,
+.post-chart-host > .chart-canvas {
+    flex: 1;
+    min-block-size: 0;
+    block-size: auto;
+}
+
+.post-chart .chart-card-canvas {
+    flex: 1;
+    block-size: auto;
+    min-block-size: 0;
+    margin-block-start: var(--spacing-3);
+}
+
+.post-chart .chart-card-canvas svg {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* AmbientBackground component placement: the component host (.hero
+   with shader + grid layers) fills the post; content flows above it
+   in .post-flow, mirroring the PDF cover structure. */
+.post-ambient-host {
+    position: relative;
+}
+
+.post-ambient-fill {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+}
+
+.post-flow {
+    position: relative;
+    z-index: var(--z-floating);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    flex: 1;
+    min-block-size: 0;
+}
+
+
+

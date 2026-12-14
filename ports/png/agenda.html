@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — agenda semanal</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Encabezado: kicker → título → subtítulo.
+         2) Grilla lunes → domingo (el día destacado va en su columna).
+         3) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .agenda { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--spacing-3); align-content: center; }
+      .day { padding: var(--spacing-3); border-radius: var(--radius); background: color-mix(in srgb, var(--muted-foreground) 10%, transparent); }
+      .day.today { background: color-mix(in srgb, var(--accent-lilac) 20%, transparent); box-shadow: inset 0 3px 0 var(--accent-lilac); }
+      .day h3 { margin: 0 0 var(--spacing-3); font-size: var(--text-sm); font-weight: 600; }
+      .day h3 span { display: block; font-size: calc(var(--u) * 6); font-weight: 700; }
+      .day ul { margin: 0; padding: 0; list-style: none; font-size: var(--text-xs); line-height: 1.45; }
+      .day li { margin-block-end: var(--spacing-3); }
+      .day .t { display: block; font-family: var(--font-mono); color: var(--accent-sky); }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <p class="post-kicker">EDIT: sección</p>
+        <h1 class="post-title post-title-sm">EDIT: título de la semana</h1>
+        <p class="post-subtitle">EDIT: lunes a domingo · semana del EDIT: fecha</p>
+      </header>
+
+      <div class="post-body agenda">
+        <!-- EDIT: marcá un día con class="day today". -->
+        <div class="day today">
+          <h3>Lun <span>12</span></h3>
+          <ul><li><span class="t">09:00</span>EDIT: evento</li></ul>
+        </div>
+        <div class="day">
+          <h3>Mar <span>13</span></h3>
+          <ul><li><span class="t">18:30</span>EDIT: evento</li></ul>
+        </div>
+        <div class="day">
+          <h3>Mié <span>14</span></h3>
+          <ul></ul>
+        </div>
+        <div class="day">
+          <h3>Jue <span>15</span></h3>
+          <ul><li><span class="t">10:00</span>EDIT: evento</li><li><span class="t">19:00</span>EDIT: evento</li></ul>
+        </div>
+        <div class="day">
+          <h3>Vie <span>16</span></h3>
+          <ul></ul>
+        </div>
+        <div class="day">
+          <h3>Sáb <span>17</span></h3>
+          <ul><li><span class="t">11:00</span>EDIT: evento</li></ul>
+        </div>
+        <div class="day">
+          <h3>Dom <span>18</span></h3>
+          <ul></ul>
+        </div>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+  </body>
+</html>

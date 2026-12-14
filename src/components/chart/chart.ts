@@ -1,5 +1,5 @@
 import type { ChartCardOptions, ChartCardController } from "./chart-chrome.js";
-import { getPeer, resolveToken } from "../../internal/environments.js";
+import { getPeer, loadPeer, resolveToken } from "../../internal/environments.js";
 import { resolveLocale } from "../../internal/locale.js";
 import { t } from "../../internal/i18n.js";
 import { renderCard, cardComponent, CARD_SELECTOR, open as openCard, close as closeCard } from "./chart-chrome.js";
@@ -88,6 +88,8 @@ export type ChartCommonOptions = {
  expand?: boolean;
  /** Show data labels on series that support them (bar, pie). */
  labels?: boolean;
+ /** Bar thickness (px or category percentage). Overrides the slim default cap. */
+ barWidth?: number | string;
  /** Override theme color tokens by name, e.g. { chart1: "#f00" }. */
  colors?: TokenOverrides | null;
  /** Replace the categorical palette. */
@@ -221,6 +223,7 @@ interface CanvasState {
  signature: string;
  preset?: { id: string; data: unknown; colors?: TokenOverrides | null; palette?: string[] | null };
  showLabels?: boolean;
+ barWidth?: number | string;
 }
 const canvasStates = new WeakMap<HTMLElement, CanvasState>();
 
@@ -256,6 +259,12 @@ function activeTokens(): Tokens {
  return scopedTokens || ensureTokens(currentRoot || undefined);
 }
 
+/** Axis and legend label size from the type scale, so contexts that
+ * override --u (print, social posts) scale chart text with everything else. */
+function chartFontSize(): number {
+ return parseFloat(activeTokens().fontSizeXs || "") || 11;
+}
+
 function tooltipBase(): OptionObject {
  const t = activeTokens();
  return {
@@ -275,7 +284,7 @@ function axisBase(): OptionObject {
  return {
  axisLine: { lineStyle: { color: t.border } },
  axisTick: { show: false },
- axisLabel: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+ axisLabel: { color: t.mutedForeground, fontSize: chartFontSize(), fontFamily: t.fontFamily },
  };
 }
 
@@ -302,7 +311,7 @@ function legend(names: OptionValue[] | null | undefined): OptionObject {
  itemWidth: 8,
  itemHeight: 8,
  itemGap: 12,
- textStyle: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+ textStyle: { color: t.mutedForeground, fontSize: chartFontSize(), fontFamily: t.fontFamily },
  data: names,
  inactiveColor: t.border,
  };
@@ -372,7 +381,7 @@ function baseOption(): ChartOption {
  ? 0
  : 600,
  animationEasing: "cubicOut",
- textStyle: { fontFamily: t.fontFamily, fontSize: 11, color: t.mutedForeground },
+ textStyle: { fontFamily: t.fontFamily, fontSize: chartFontSize(), color: t.mutedForeground },
  grid: { top: 8, left: 8, right: 8, bottom: 8, containLabel: true },
  tooltip: tooltipBase(),
  };
@@ -493,6 +502,7 @@ function teardownCanvas(canvas: HTMLElement): void {
 const CHART_SELECTOR = ".chart-canvas";
 const pendingRender = new WeakMap<HTMLElement, ChartOption | null>();
 const pendingShowLabels = new WeakMap<HTMLElement, boolean>();
+const pendingBarWidth = new WeakMap<HTMLElement, number | string>();
 const component = createComponent<HTMLElement, CanvasController>(
  CHART_SELECTOR,
  (canvas) => {
@@ -521,20 +531,28 @@ function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): CanvasContro
    if (pendingShowLabels.has(canvas)) { showLabels = !!pendingShowLabels.get(canvas); pendingShowLabels.delete(canvas); }
    else if (existingState) showLabels = !!existingState.showLabels;
  }
+ let barWidth = (sourceOpt as any).barWidth as number | string | undefined;
+ if (!('barWidth' in (sourceOpt as any))) {
+   if (pendingBarWidth.has(canvas)) { barWidth = pendingBarWidth.get(canvas); pendingBarWidth.delete(canvas); }
+   else if (existingState) barWidth = existingState.barWidth;
+ }
  try {
- const { showLabels: _sl, ...rest } = sourceOpt as any;
+ const { showLabels: _sl, barWidth: _bw, ...rest } = sourceOpt as any;
  option = resolveOptionTokens({ ...rest });
  if (Array.isArray(option.legend)) option.legend = option.legend.map((l: any) => (typeof l === "object" && l !== null ? { ...l } : l));
  else if (typeof option.legend === "object" && option.legend !== null) option.legend = { ...option.legend };
  normalizeLegend(option);
- stylize(option, { showLabels });
+ stylize(option, { showLabels, fontSize: chartFontSize(), barWidth });
  if (showLabels) {
  const t = activeTokens();
  const series = Array.isArray(option.series) ? option.series : [];
  series.forEach((s: any) => {
  if (!s || typeof s !== 'object') return;
  if (s.label && typeof s.label === 'object') {
- if (!s.label.color) s.label.color = t.foreground;
+ // Labels inside a bar/segment need the background colour for
+ // contrast; outside labels use the foreground colour.
+ const inside = typeof s.label.position === 'string' && s.label.position.startsWith('inside');
+ if (!s.label.color) s.label.color = inside ? t.bg : t.foreground;
  if (s.label.textBorderWidth == null) s.label.textBorderWidth = 0;
  }
  });
@@ -552,6 +570,7 @@ function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): CanvasContro
  seenConnected: canvas.isConnected,
  signature: themeSignature(canvas),
  showLabels,
+ barWidth,
  };
  canvasStates.set(canvas, state);
  renderedCanvases.add(canvas);
@@ -594,17 +613,21 @@ function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): CanvasContro
  currentRoot = canvas;
  let copy: ChartOption;
  const nextShowLabels = typeof (next as any)?.showLabels === 'boolean' ? (next as any).showLabels : state.showLabels;
+ const nextBarWidth = (next as any)?.barWidth !== undefined ? (next as any).barWidth : state.barWidth;
  try {
- const { showLabels: _sl, ...rest } = (next || {}) as any;
+ const { showLabels: _sl, barWidth: _bw, ...rest } = (next || {}) as any;
  copy = resolveOptionTokens(JSON.parse(JSON.stringify(rest || {})) as ChartOption);
- stylize(copy, { showLabels: nextShowLabels });
+ stylize(copy, { showLabels: nextShowLabels, fontSize: chartFontSize(), barWidth: nextBarWidth });
  if (nextShowLabels) {
  const t = activeTokens();
  const series = Array.isArray(copy.series) ? copy.series : [];
  series.forEach((s: any) => {
  if (!s || typeof s !== 'object') return;
  if (s.label && typeof s.label === 'object') {
- if (!s.label.color) s.label.color = t.foreground;
+ // Labels inside a bar/segment need the background colour for
+ // contrast; outside labels use the foreground colour.
+ const inside = typeof s.label.position === 'string' && s.label.position.startsWith('inside');
+ if (!s.label.color) s.label.color = inside ? t.bg : t.foreground;
  if (s.label.textBorderWidth == null) s.label.textBorderWidth = 0;
  }
  });
@@ -613,6 +636,7 @@ function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): CanvasContro
  currentRoot = previousRoot;
  }
  state.showLabels = nextShowLabels;
+ state.barWidth = nextBarWidth;
  state.source = next || {};
  chart.setOption(copy, true);
  },
@@ -634,7 +658,10 @@ function render(el: HTMLElement | null | undefined, option?: ChartOption | null)
  }
  const echarts = getPeer<EChartsLib>("echarts");
  if (typeof echarts === "undefined") {
- canvas.textContent = t("chart.echartsUnavailable", resolveLocale(canvas).language);
+ void loadPeer("echarts").then((loaded) => {
+ if (loaded) render(el, option);
+ else canvas.textContent = t("chart.echartsUnavailable", resolveLocale(canvas).language);
+ });
  return null;
  }
 
@@ -668,11 +695,18 @@ function paintPreset(
  colors?: TokenOverrides | null,
  palette?: string[] | null,
  showLabels?: boolean,
+ barWidth?: number | string,
 ): CanvasController | null {
  const preset = getCatalog()[id ?? ""];
  if (!preset) return null;
  const error = validate(id, data);
  if (error) throw new Error(error);
+ if (!getPeer("echarts")) {
+ void loadPeer("echarts").then((loaded) => {
+ if (loaded) paintPreset(el, id, data, colors, palette, showLabels, barWidth);
+ });
+ return null;
+ }
  const previous = scopedTokens;
  const previousRoot = currentRoot;
  currentRoot = el;
@@ -680,11 +714,13 @@ function paintPreset(
  if (scopedTokens && palette) scopedTokens.palette = palette;
  try {
  pendingShowLabels.set(el, !!showLabels);
+ if (barWidth !== undefined) pendingBarWidth.set(el, barWidth); else pendingBarWidth.delete(el);
  const result = preset.render(el, isRecord(data) ? data : {});
  const st = canvasStates.get(el);
  if (st && id) {
  st.preset = { id: String(id), data: isRecord(data) ? data : (data ?? null), colors: colors ?? null, palette: palette ?? null };
  st.showLabels = !!showLabels;
+ st.barWidth = barWidth;
  }
  return isChartController(result) ? result : null;
  } finally {
@@ -731,6 +767,7 @@ function toCardOptions(config: ChartConfig, state: { config: ChartConfig }): Cha
  colors: config.colors,
  palette: config.palette,
  showLabels: config.labels,
+ barWidth: config.barWidth,
  card: config.card,
  className: config.className,
  };
@@ -770,6 +807,7 @@ function toCardPatch(patch: ChartConfigPatch): Partial<ChartCardOptions> {
  if (has("legend")) next.legend = patch.legend;
  if (has("expand")) next.expand = patch.expand;
  if (has("labels")) next.showLabels = patch.labels;
+ if (has("barWidth")) next.barWidth = patch.barWidth;
  if (has("colors")) next.colors = patch.colors;
  if (has("palette")) next.palette = patch.palette;
  if (has("card")) next.card = patch.card;
@@ -780,10 +818,11 @@ function toCardPatch(patch: ChartConfigPatch): Partial<ChartCardOptions> {
 
 function renderBareCanvas(canvas: HTMLElement, config: ChartConfig): CanvasController | null {
  if (isPresetConfig(config)) {
- return paintPreset(canvas, config.preset, config.data, config.colors, paletteOf(config.palette), config.labels);
+ return paintPreset(canvas, config.preset, config.data, config.colors, paletteOf(config.palette), config.labels, config.barWidth);
  }
  const option: ChartOption = { ...(config.option || {}) };
  if (config.labels !== undefined) (option as Record<string, unknown>).showLabels = config.labels;
+ if (config.barWidth !== undefined) (option as Record<string, unknown>).barWidth = config.barWidth;
  return render(canvas, option);
 }
 
@@ -799,12 +838,13 @@ function wrapBare(host: HTMLElement, controller: CanvasController, state: { conf
  state.config = mergeConfig(state.config, patch);
  const next = state.config;
  if (isPresetConfig(next)) {
- const result = paintPreset(host, next.preset, next.data, next.colors, paletteOf(next.palette), next.labels);
+ const result = paintPreset(host, next.preset, next.data, next.colors, paletteOf(next.palette), next.labels, next.barWidth);
  if (result) live = result;
  return;
  }
  const option: ChartOption = { ...(next.option || {}) };
  if (next.labels !== undefined) (option as Record<string, unknown>).showLabels = next.labels;
+ if (next.barWidth !== undefined) (option as Record<string, unknown>).barWidth = next.barWidth;
  live.update(option);
  },
  resize() { live.resize(); },
@@ -938,16 +978,19 @@ function refreshCanvas(el: HTMLElement): void {
  if (state.preset) {
  const p = state.preset;
  try {
- paintPreset(el, p.id, p.data, p.colors, p.palette, state.showLabels);
+ paintPreset(el, p.id, p.data, p.colors, p.palette, state.showLabels, state.barWidth);
  } catch (error) {
  console.error("refresh preset failed", error);
  }
  return;
  }
- // For raw option renders, preserve showLabels if stored
+ // For raw option renders, preserve showLabels/barWidth if stored
  const source = state.source as any;
- if (state.showLabels && source && typeof source === 'object' && !('showLabels' in source)) {
- render(el, { ...source, showLabels: state.showLabels } as any);
+ const extra: Record<string, unknown> = {};
+ if (state.showLabels && source && typeof source === 'object' && !('showLabels' in source)) extra.showLabels = state.showLabels;
+ if (state.barWidth !== undefined && source && typeof source === 'object' && !('barWidth' in source)) extra.barWidth = state.barWidth;
+ if (Object.keys(extra).length && source && typeof source === 'object') {
+ render(el, { ...source, ...extra } as any);
  } else {
  render(el, state.source ?? null);
  }

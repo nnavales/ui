@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — diagrama</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Encabezado.
+         2) Diagrama de cajas y flechas.
+         3) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .diagram-body { justify-content: center; }
+      .mermaid-render svg { inline-size: 100%; block-size: auto; max-block-size: calc(var(--u) * 72); }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <p class="post-kicker">EDIT: sección</p>
+        <h1 class="post-title post-title-sm">EDIT: título del diagrama</h1>
+      </header>
+
+      <div class="post-body diagram-body">
+        <!-- EDIT: sintaxis mermaid flowchart. LR = horizontal, TD = vertical. -->
+        <div class="mermaid" aria-label="Diagrama de cajas y flechas">
+          <pre class="mermaid-source">flowchart LR
+  A[Inicio] --&gt; B{¿Condición?}
+  B --&gt;|Sí| C[Proceso]
+  B --&gt;|No| D[Alternativa]
+  C --&gt; E[Fin]
+  D --&gt; E</pre>
+          <div class="mermaid-render"></div>
+        </div>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+    <script src="../../system/dist/ui-library.js"></script>
+    <script>window.UI.Mermaid.init(document);</script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — cuadrante</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     Cuadrado 1024x1024 (exporta 2048x2048).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Título.
+         2) Gráfico de cuadrantes con ejes cruzados y área cuadrada.
+         3) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .post { inline-size: 1024px; block-size: 1024px; }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <h1 class="post-title post-title-sm">EDIT: título del post</h1>
+      </header>
+
+      <div class="post-body post-chart">
+        <div id="chart" class="post-chart-host"></div>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+
+    <script src="../../system/dist/ui-library.js"></script>
+    <script>
+      // EDIT: items (name, x, y; size opcional) y nombres de los cuatro extremos.
+      // Sin min/max, el rango simétrico se calcula desde los items.
+      // image (URL o data URI) reemplaza el círculo; hideLabel: true oculta el nombre.
+      window.UI.Chart.mount(document.getElementById("chart"), {
+        preset: "quadrant",
+        data: {
+          items: [
+            { name: "Luterana", x: -45, y: 55 },
+            { name: "Presbiteriana", x: -25, y: 38 },
+            { name: "Metodista", x: -22, y: 12 },
+            { name: "Anglicana", x: 18, y: 62 },
+            { name: "Ortodoxa oriental", x: 48, y: 48 },
+            { name: "Católica", x: 78, y: 68 },
+            { name: "Ortodoxa de Oriente", x: 58, y: 18 },
+            { name: "Bautista", x: -42, y: -28 },
+            { name: "Pentecostal", x: -18, y: -42 },
+            { name: "Evangélica", x: -62, y: -68 },
+            { name: "Iglesia de Cristo", x: -28, y: -72 },
+            { name: "Testigo de Jehová", x: 38, y: -18 },
+            { name: "Santo de los Últimos Días", x: 72, y: -38 },
+            { name: "Adventista del Séptimo Día", x: 42, y: -60 },
+          ],
+          xAxis: { left: "Descentralizado", right: "Centralizado" },
+          yAxis: { top: "Institucional", bottom: "Personal" },
+        },
+        legend: false,
+        labels: true,
+      });
+    </script>
+  </body>
+</html>

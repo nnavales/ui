@@ -1,5 +1,7 @@
 import type { ChartInternalApi } from "./chart.js";
 import { catalog } from "./catalog-registry.js";
+import { getPeer } from "../../internal/environments.js";
+import { ARGENTINA_GEOJSON } from "./argentina-geojson.js";
 
 export function register(api: ChartInternalApi): void {
 
@@ -69,6 +71,13 @@ type ChartData = {
  series?: RadarSeries[];
  value?: unknown;
  name?: string;
+ regions?: Array<{ name: string; value: number | string }>;
+ valueLabel?: string;
+ seriesName?: string;
+ center?: number[];
+ layoutSize?: string | number;
+ layoutCenter?: Array<number | string>;
+ projection?: { project: (point: number[]) => number[]; unproject?: (point: number[]) => number[] };
 };
 
 interface Preset {
@@ -331,13 +340,14 @@ function sankey(): Preset {
  const links = Array.isArray(d.links) ? d.links : [];
  const palette = ui.palette() || ui.charts(9);
  const nodes = names.map((name, i) => ({ name, itemStyle: { color: palette[i % palette.length] } }));
+ const scaledSankey = (parseFloat(t.fontSizeXs || "") || 12) > 12;
 
  const option = Object.assign(ui.baseOption(), {
  series: [{
  type: "sankey", data: nodes, links,
  left: 56, right: 56, top: 18, bottom: 12,
- nodeWidth: 14, nodeGap: 12, draggable: false, layoutIterations: 32,
- label: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+ nodeWidth: scaledSankey ? 20 : 14, nodeGap: 12, draggable: false, layoutIterations: 32,
+ label: { color: t.mutedForeground, fontSize: scaledSankey ? (parseFloat(t.fontSizeSm || "") || 11) : 11, fontFamily: t.fontFamily },
  lineStyle: { color: "gradient", opacity: 0.35, curveness: 0.5 },
  itemStyle: { borderWidth: 0 },
  emphasis: { focus: "adjacency" },
@@ -416,11 +426,12 @@ function radar(): Preset {
  const series = Array.isArray(d.series) ? d.series : [];
  const indicators = rawIndicators.map((entry) => typeof entry === "string" ? { name: entry } : entry);
  const palette = ui.palette() || ui.charts(9);
+ const scaledRadarPlugins = (parseFloat(t.fontSizeXs || "") || 12) > 12;
 
  const option = Object.assign(ui.baseOption(), {
  radar: {
- indicator: indicators, center: ["50%", "54%"], radius: "62%", shape: "polygon",
- axisName: { color: t.mutedForeground, fontSize: 11, fontFamily: t.fontFamily },
+ indicator: indicators, center: ["50%", "54%"], radius: scaledRadarPlugins ? "80%" : "62%", shape: "polygon",
+ axisName: { color: t.mutedForeground, fontSize: scaledRadarPlugins ? (parseFloat(t.fontSizeSm || "") || 11) : 11, fontFamily: t.fontFamily },
  axisLine: { lineStyle: { color: t.border } },
  splitLine: { lineStyle: { color: t.border } },
  splitArea: { areaStyle: { color: [ui.withAlpha(t.surface, 0), ui.withAlpha(t.surface, 0.4)] } },
@@ -432,7 +443,7 @@ function radar(): Preset {
  return {
  name: s.name, value: s.values,
  itemStyle: { color },
- lineStyle: { color, width: 2, type: i > 0 ? "dashed" : "solid" },
+ lineStyle: { color, width: scaledRadarPlugins ? 3 : 2, type: i > 0 ? "dashed" : "solid" },
  areaStyle: { color: ui.withAlpha(color, i > 0 ? 0.12 : 0.2) },
  };
  }),
@@ -498,6 +509,106 @@ function gauge(): Preset {
 
 
 
+// Mercator for Argentina's latitudes. ECharts plots projected y downwards
+// and southern latitudes project negative, so y is flipped.
+const ARGENTINA_MERCATOR = {
+ project(point: number[]): number[] {
+ const rad = Math.PI / 180;
+ return [point[0] * rad, -Math.log(Math.tan(Math.PI / 4 + (point[1] * rad) / 2))];
+ },
+ unproject(point: number[]): number[] {
+ const deg = 180 / Math.PI;
+ return [point[0] * deg, (2 * Math.atan(Math.exp(-point[1])) - Math.PI / 2) * deg];
+ },
+};
+
+function argentinaMap(): Preset {
+ return {
+ id: "map-argentina",
+ title: "Argentina Map",
+ example: "Choropleth by Province",
+ group: "advanced",
+ dataKeys: ["regions"],
+ render(el: HTMLElement, data: ChartData) {
+ const c = api, t = c.tokens, ui = c.ui;
+ const d = data || {};
+ const regions = Array.isArray(d.regions) ? d.regions : [];
+ const echarts = getPeer<any>("echarts");
+ if (echarts && typeof echarts.registerMap === "function") {
+ echarts.registerMap("argentina", ARGENTINA_GEOJSON);
+ }
+ const normalize = (value: unknown): string =>
+ String(value ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+ const valueByNorm = new Map<string, number | string>();
+ regions.forEach((region: any) => {
+ const key = normalize(region?.name);
+ if (key && (typeof region.value === "number" || typeof region.value === "string")) valueByNorm.set(key, region.value);
+ });
+ const categories: string[] = [];
+ regions.forEach((region: any) => {
+ if (typeof region?.value === "string" && !categories.includes(region.value)) categories.push(region.value);
+ });
+ const categorical = categories.length > 0;
+ const categoryPalette = ui.palette() || ui.charts(9);
+ const categoryColor = new Map<string, string>();
+ categories.forEach((category, i) => categoryColor.set(category, categoryPalette[i % categoryPalette.length]));
+ const categoryByGeoName = new Map<string, string>();
+ const seriesData = ARGENTINA_GEOJSON.features.map((feature) => {
+ const rawValue = valueByNorm.get(normalize(feature.properties.name)) ?? null;
+ if (typeof rawValue === "string") categoryByGeoName.set(feature.properties.name, rawValue);
+ return {
+ name: feature.properties.name,
+ value: rawValue,
+ ...(typeof rawValue === "string" ? { itemStyle: { areaColor: categoryColor.get(rawValue) } } : {}),
+ };
+ });
+ const nums = seriesData.map((entry) => entry.value).filter((value): value is number => typeof value === "number");
+ const min = nums.length ? Math.min(...nums) : 0;
+ const max = nums.length ? Math.max(...nums) : 100;
+ const lilac = t.lilac || t.chart2;
+ const valueLabel = typeof d.valueLabel === "string" ? d.valueLabel : "Valor";
+
+ const option = Object.assign(ui.baseOption(), {
+ ...(categorical ? {} : {
+ visualMap: {
+ show: false, min, max, calculable: false,
+ inRange: { color: [ui.withAlpha(lilac, 0.22), ui.withAlpha(lilac, 0.55), lilac] },
+ },
+ }),
+ series: [{
+ name: typeof d.seriesName === "string" ? d.seriesName : "Argentina",
+ type: "map",
+ map: "argentina",
+ showLegendSymbol: false,
+ roam: false,
+ ...(Array.isArray(d.center) ? { center: d.center } : {}),
+ ...(Array.isArray(d.layoutCenter) ? { layoutCenter: d.layoutCenter } : {}),
+ layoutSize: typeof d.layoutSize === "string" || typeof d.layoutSize === "number" ? d.layoutSize : "94%",
+ projection: d.projection && typeof d.projection.project === "function" ? d.projection : ARGENTINA_MERCATOR,
+ label: {
+ show: false, color: t.foreground, fontFamily: t.fontFamily, textBorderColor: t.bg, textBorderWidth: 3,
+ formatter: (p: { name?: string; value?: unknown }) =>
+ categorical ? (categoryByGeoName.get(p.name || "") ?? "") : `${p.name || ""}\n${p.value ?? ""}`,
+ },
+ itemStyle: { borderColor: t.border, borderWidth: 1.1, areaColor: t.surface },
+ emphasis: { label: { show: true }, itemStyle: { borderWidth: 1.6 } },
+ select: { disabled: true },
+ data: seriesData,
+ }],
+ });
+ option.tooltip = Object.assign(ui.tooltipBase(), {
+ trigger: "item",
+ formatter: (p: TooltipParam) => ui.tooltipRows([
+ ui.tooltipRow(p.color, valueLabel, p.value ?? "—"),
+ ], p.name),
+ });
+ return c.render(el, option);
+ },
+ };
+}
+
+
+
 Object.assign(catalog, {
  regression: regression(),
  "scatter-matrix": scatterMatrix(),
@@ -507,5 +618,6 @@ Object.assign(catalog, {
  funnel: funnel(),
  radar: radar(),
  gauge: gauge(),
+ "map-argentina": argentinaMap(),
 });
 }

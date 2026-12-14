@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — hemiciclo</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Encabezado: kicker → título → subtítulo.
+         2) Semicírculo de bancas.
+         3) Leyenda: punto → nombre → bancas.
+         4) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .hemi-body { align-items: center; justify-content: center; gap: var(--spacing-4); }
+      #hemicycle { inline-size: min(94%, calc(var(--u) * 168)); max-block-size: calc(var(--u) * 52); block-size: auto; flex: none; }
+      .hemi-legend { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 0 var(--spacing-6); font-size: var(--text-xs); line-height: 1; }
+      .hemi-legend .item { display: inline-flex; align-items: center; gap: var(--spacing-2); }
+      .hemi-legend .sw { inline-size: 14px; block-size: 14px; border-radius: 50%; }
+      .hemi-legend .count { color: var(--muted-foreground); font-family: var(--font-mono); }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <p class="post-kicker">EDIT: sección</p>
+        <h1 class="post-title post-title-sm">EDIT: título del hemiciclo</h1>
+        <p class="post-subtitle">EDIT: composición de la cámara, en una línea.</p>
+      </header>
+
+      <div class="post-body hemi-body">
+        <svg id="hemicycle" viewBox="0 0 900 420" role="img" aria-label="Hemiciclo"></svg>
+        <div id="hemi-legend" class="hemi-legend"></div>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+    <script>
+      // EDIT: bancas por partido. Los colores van en style para que
+      // las variables del tema resuelvan en el SVG.
+      const PARTIES = [
+        { name: "Partido A", seats: 142, color: "var(--accent-red)" },
+        { name: "Partido B", seats: 98, color: "var(--accent-sky)" },
+        { name: "Partido C", seats: 61, color: "var(--accent-yellow)" },
+        { name: "Partido D", seats: 32, color: "var(--accent-green)" },
+        { name: "Partido E", seats: 17, color: "var(--accent-rose)" },
+      ];
+      const svg = document.getElementById("hemicycle");
+      const legend = document.getElementById("hemi-legend");
+      const NS = "http://www.w3.org/2000/svg";
+      const total = PARTIES.reduce((sum, p) => sum + p.seats, 0);
+      const rows = Math.max(4, Math.round(Math.sqrt(total / 2.2)));
+      const cx = 450, cy = 405, rMin = 95, rMax = 385;
+      const radii = Array.from({ length: rows }, (_, i) => rMin + (rMax - rMin) * (rows === 1 ? 0 : i / (rows - 1)));
+      const weightSum = radii.reduce((a, b) => a + b, 0);
+      const counts = radii.map((r) => Math.round((total * r) / weightSum));
+      counts[counts.length - 1] += total - counts.reduce((a, b) => a + b, 0);
+      const seatR = Math.max(5, Math.min(11, (rMax - rMin) / rows / 2 - 2));
+      const bounds = [];
+      let acc = 0;
+      for (const p of PARTIES) { bounds.push([acc, acc + p.seats]); acc += p.seats; }
+      const slots = [];
+      for (let row = 0; row < rows; row += 1) {
+        for (let j = 0; j < counts[row]; j += 1) slots.push({ row, frac: (j + 0.5) / counts[row] });
+      }
+      slots.sort((a, b) => a.frac - b.frac);
+      slots.forEach((slot, seatIndex) => {
+        const partyIdx = bounds.findIndex(([a, b]) => seatIndex >= a && seatIndex < b);
+        const angle = Math.PI * (1 - slot.frac);
+        const circle = document.createElementNS(NS, "circle");
+        circle.setAttribute("cx", (cx + radii[slot.row] * Math.cos(angle)).toFixed(1));
+        circle.setAttribute("cy", (cy - radii[slot.row] * Math.sin(angle)).toFixed(1));
+        circle.setAttribute("r", seatR.toFixed(1));
+        circle.style.fill = PARTIES[partyIdx].color;
+        svg.append(circle);
+      });
+      for (const p of PARTIES) {
+        const item = document.createElement("span");
+        item.className = "item";
+        const sw = document.createElement("span");
+        sw.className = "sw";
+        sw.style.background = p.color;
+        const label = document.createElement("span");
+        label.textContent = p.name + " ";
+        const count = document.createElement("span");
+        count.className = "count";
+        count.textContent = p.seats;
+        item.append(sw, label, count);
+        legend.append(item);
+      }
+    </script>
+  </body>
+</html>

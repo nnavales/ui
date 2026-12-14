@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Standalone Classic bundle for plain HTML. Built from the same ES modules as
 // system/dist/esm, with one explicit global (`window.UI`).
-// Prism and ECharts remain separate peer scripts. Pele stays external too:
-// the dynamic import in the Mermaid component must not inline the lazy
+// Prism and ECharts remain separate sibling peer scripts; loadPeer injects
+// them next to this bundle on first use. Pele stays external too: the
+// dynamic import in the Mermaid component must not inline the lazy
 // engine and its chunks into this bundle.
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "dark";</script>
+    <title>Post — open graph</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1200x630 (exportar con --scale 1). Fondo ambient opcional (USE_AMBIENT).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Izquierda: pill → título → bajada. Derecha: imagen.
+         2) Footer: handle / sitio.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .post { inline-size: 1200px; block-size: 630px; }
+      .og-body { flex: 1; min-block-size: 0; display: flex; align-items: center; gap: var(--spacing-8); }
+      .og-main { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--spacing-4); }
+      .og-pill { align-self: flex-start; padding: var(--spacing-1) var(--spacing-3); border-radius: 999px; background: color-mix(in srgb, var(--accent-lilac) 22%, transparent); font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600; }
+      .og-title { margin: 0; font-size: calc(var(--u) * 11); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+      .og-desc { margin: 0; font-size: var(--text-xl); line-height: 1.4; color: var(--muted-foreground); }
+      .og-media { inline-size: calc(var(--u) * 72); block-size: calc(var(--u) * 72); flex: none; display: grid; place-items: center; border-radius: var(--radius); background: color-mix(in srgb, var(--accent-sky) 18%, transparent); font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted-foreground); }
+    </style>
+  </head>
+  <body>
+    <main class="post post-ambient-host">
+      <div class="ambient-background-content post-flow">
+      <div class="og-body">
+        <div class="og-main">
+          <span class="og-pill">EDIT: sitio.com</span>
+          <h1 class="og-title">EDIT: el título que se comparte, corto y claro</h1>
+          <p class="og-desc">EDIT: una o dos líneas que expliquen de qué va la página, sin vender humo.</p>
+        </div>
+        <!-- EDIT: reemplazá este cajón por una imagen o dejalo así. -->
+        <div class="og-media">EDIT: imagen</div>
+      </div>
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: sitio.com</span>
+      </footer>
+      </div>
+    </main>
+    <script src="../../system/dist/ui-library.js"></script>
+    <script>
+      // EDIT: false = fondo plano, sin ambient.
+      const USE_AMBIENT = true;
+      if (USE_AMBIENT) {
+        const ambient = window.UI.AmbientBackground.create({ accent: "8f7ff5", className: "post-ambient-fill" });
+        document.querySelector(".post").prepend(ambient);
+        window.UI.AmbientBackground.init(document.querySelector(".post"));
+      }
+    </script>
+  </body>
+</html>

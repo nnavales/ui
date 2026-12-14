@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "dark";</script>
+    <title>Post — última hora</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152). Fondo ambient opcional (USE_AMBIENT).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Pill ÚLTIMA HORA + hora.
+         2) Titular con filete izquierdo + bajada.
+         3) Fuente.
+         4) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .uh-top { display: flex; align-items: center; justify-content: space-between; }
+      .uh-pill { padding: var(--spacing-2) var(--spacing-4); border-radius: var(--radius); background: var(--accent-red); color: var(--bg); font-family: var(--font-mono); font-size: var(--text-md); font-weight: 700; }
+      .uh-time { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--muted-foreground); }
+      .uh-body { flex: 1; min-block-size: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-4); border-inline-start: calc(var(--u) * 1.5) solid var(--accent-red); padding-inline-start: var(--spacing-6); }
+      .uh-title { margin: 0; font-size: calc(var(--u) * 10); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+      .uh-sub { margin: 0; font-size: var(--text-xl); line-height: 1.4; color: var(--muted-foreground); }
+      .uh-source { margin: 0; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+    </style>
+  </head>
+  <body>
+    <main class="post post-ambient-host">
+      <div class="ambient-background-content post-flow">
+      <div class="uh-top">
+        <span class="uh-pill">ÚLTIMA HORA</span>
+        <span class="uh-time">EDIT: 12:34 · hora local</span>
+      </div>
+      <div class="uh-body">
+        <h1 class="uh-title">EDIT: el titular de último momento, directo y sin vueltas</h1>
+        <p class="uh-sub">EDIT: una línea de apoyo con el dato clave que cambia todo.</p>
+      </div>
+      <p class="uh-source">EDIT: fuente · se actualiza</p>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+      </div>
+    </main>
+    <script src="../../system/dist/ui-library.js"></script>
+    <script>
+      // EDIT: false = fondo plano, sin ambient.
+      const USE_AMBIENT = true;
+      if (USE_AMBIENT) {
+        const ambient = window.UI.AmbientBackground.create({ accent: "f0483e", className: "post-ambient-fill" });
+        document.querySelector(".post").prepend(ambient);
+        window.UI.AmbientBackground.init(document.querySelector(".post"));
+      }
+    </script>
+  </body>
+</html>

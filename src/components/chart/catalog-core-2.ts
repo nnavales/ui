@@ -59,6 +59,14 @@ type ScatterData = {
  yLabel: string;
 };
 
+type QuadrantItem = { name: string; x: number; y: number; size?: number; image?: string; hideLabel?: boolean };
+
+type QuadrantData = {
+ items: QuadrantItem[];
+ xAxis?: { left?: string; right?: string; min?: number; max?: number };
+ yAxis?: { top?: string; bottom?: string; min?: number; max?: number };
+};
+
 type BubbleData = {
  labels: string[];
  groups: { name: string; points: number[][] }[];
@@ -207,6 +215,122 @@ Object.assign(catalog, {
  },
  },
 
+ quadrant: {
+ id: "quadrant",
+ title: "Quadrant",
+ example: "2x2 Quadrant Axes",
+ group: "core",
+ dataKeys: ["items"],
+ render(el: HTMLElement, data: QuadrantData): ChartController | null {
+ const t = tokens();
+ const u = ui();
+ const items = Array.isArray(data?.items) ? data.items : [];
+ const xa = data?.xAxis || {};
+ const ya = data?.yAxis || {};
+ const niceRange = (values: number[]): number => {
+ const raw = Math.max(1, ...values.map((v) => Math.abs(v) || 1));
+ const power = Math.pow(10, Math.floor(Math.log10(raw)));
+ const scaled = raw / power;
+ const step = scaled <= 1 ? 1 : scaled <= 2 ? 2 : scaled <= 5 ? 5 : 10;
+ return step * power;
+ };
+ const xRange = niceRange(items.map((item) => item.x));
+ const yRange = niceRange(items.map((item) => item.y));
+ const xMin = typeof xa.min === "number" ? xa.min : -xRange;
+ const xMax = typeof xa.max === "number" ? xa.max : xRange;
+ const yMin = typeof ya.min === "number" ? ya.min : -yRange;
+ const yMax = typeof ya.max === "number" ? ya.max : yRange;
+ const scaled = (parseFloat(t.fontSizeXs || "") || 12) > 12;
+ const endLabelSize = scaled ? (parseFloat(t.fontSizeSm || "") || 14) : 13;
+ const circleSize = scaled ? 64 : 44;
+ const wrapName = (name: string): string => {
+ const maxChars = scaled ? 10 : 8;
+ const lines: string[] = [];
+ let current = "";
+ for (const word of name.split(/\s+/)) {
+ if (!current) current = word;
+ else if (`${current} ${word}`.length <= maxChars) current = `${current} ${word}`;
+ else { lines.push(current); current = word; }
+ }
+ if (current) lines.push(current);
+ return lines.join("\n");
+ };
+ const arrowGap = scaled ? 18 : 14;
+ const labelWidth = (text: string): number => Math.ceil(text.length * endLabelSize * 0.62);
+ const marginLeft = xa.left ? Math.max(110, labelWidth(xa.left) + arrowGap + 8) : 110;
+ const marginRight = xa.right ? Math.max(110, labelWidth(xa.right) + arrowGap + 8) : 110;
+ const marginTop = ya.top ? Math.max(44, endLabelSize + arrowGap + 8) : 44;
+ const marginBottom = ya.bottom ? Math.max(44, endLabelSize + arrowGap + 8) : 44;
+ const chartWidth = el.clientWidth || 600;
+ const chartHeight = el.clientHeight || 400;
+ const availWidth = Math.max(120, chartWidth - marginLeft - marginRight);
+ const availHeight = Math.max(120, chartHeight - marginTop - marginBottom);
+ const side = Math.min(availWidth, availHeight);
+ const gridLeft = marginLeft + Math.round((availWidth - side) / 2);
+ const gridTop = marginTop + Math.round((availHeight - side) / 2);
+ const gridRight = gridLeft + side;
+ const gridBottom = gridTop + side;
+ const endLabel = (text: string, position: Record<string, unknown>) => ({
+ type: "text",
+ ...position,
+ style: { text, fill: t.foreground, fontSize: endLabelSize, fontWeight: 500, fontFamily: t.fontFamily },
+ });
+ const graphics: Record<string, unknown>[] = [];
+ if (ya.top) graphics.push(endLabel(ya.top, { left: gridLeft + side / 2 - labelWidth(ya.top) / 2, top: gridTop - arrowGap - endLabelSize }));
+ if (ya.bottom) graphics.push(endLabel(ya.bottom, { left: gridLeft + side / 2 - labelWidth(ya.bottom) / 2, top: gridBottom + arrowGap }));
+ if (xa.left) graphics.push(endLabel(xa.left, { left: gridLeft - arrowGap - labelWidth(xa.left), top: gridTop + side / 2 - endLabelSize * 0.45 }));
+ if (xa.right) graphics.push(endLabel(xa.right, { left: gridRight + arrowGap, top: gridTop + side / 2 - endLabelSize * 0.45 }));
+
+ const option = Object.assign(u.baseOption(), {
+ grid: { left: gridLeft, top: gridTop, width: side, height: side, containLabel: false },
+ xAxis: {
+ type: "value", min: xMin, max: xMax, splitNumber: 4,
+ axisLine: { show: true, onZero: true, symbol: ["arrow", "arrow"], symbolStartArrow: true, symbolSize: scaled ? [10, 14] : [8, 10], lineStyle: { color: t.mutedForeground, width: scaled ? 2 : 1.5 } },
+ axisTick: { show: false },
+ axisLabel: { show: false },
+ splitLine: { show: false },
+ },
+ yAxis: {
+ type: "value", min: yMin, max: yMax, splitNumber: 4,
+ axisLine: { show: true, onZero: true, symbol: ["arrow", "arrow"], symbolStartArrow: true, symbolSize: scaled ? [10, 14] : [8, 10], lineStyle: { color: t.mutedForeground, width: scaled ? 2 : 1.5 } },
+ axisTick: { show: false },
+ axisLabel: { show: false },
+ splitLine: { show: false },
+ },
+ ...(graphics.length ? { graphic: graphics } : {}),
+ series: [{
+ name: "Quadrant",
+ type: "scatter",
+ data: items.map((item) => ({
+ name: item.name,
+ value: [item.x, item.y],
+ symbolSize: item.size ?? circleSize,
+ ...(item.image ? { symbol: item.image.startsWith("image://") ? item.image : `image://${item.image}` } : {}),
+ ...(item.hideLabel ? { label: { show: false } } : {}),
+ })),
+ itemStyle: { color: u.withAlpha(t.mutedForeground, 0.18), borderColor: t.mutedForeground, borderWidth: scaled ? 2 : 1.5 },
+ label: {
+ show: true,
+ position: "inside",
+ color: t.foreground,
+ fontSize: scaled ? 12 : 11,
+ fontFamily: t.fontFamily,
+ formatter: (p: { name?: string }) => wrapName(p.name || ""),
+ },
+ emphasis: { focus: "series", scale: 1.05 },
+ }],
+ });
+ option.tooltip = Object.assign(u.tooltipBase(), {
+ trigger: "item",
+ formatter: (p: ArrayTooltipParam) => u.tooltipRows([
+ u.tooltipRow(p.color, "X", Array.isArray(p.value) ? p.value[0] : p.value),
+ u.tooltipRow(p.color, "Y", Array.isArray(p.value) ? p.value[1] : ""),
+ ], p.seriesName),
+ });
+ return api.render(el, option);
+ },
+ },
+
  bubble: {
  id: "bubble",
  title: "Bubble",
@@ -214,19 +338,22 @@ Object.assign(catalog, {
  group: "core",
  dataKeys: ["labels", "groups", "amountLabel", "frequencyLabel", "ticketLabel"],
  render(el: HTMLElement, data: BubbleData): ChartController | null {
+ const t = tokens();
  const u = ui();
  const { labels, groups, amountLabel, frequencyLabel, ticketLabel } = data;
  const palette = api.ui.palette() || api.ui.charts(9);
+ const scaledBubble = (parseFloat(t.fontSizeXs || "") || 12) > 12;
+ const bubbleScale = scaledBubble ? 1.6 : 1;
  const series = groups.map((group, gi) => {
  const color = palette[gi % palette.length];
  return {
  name: group.name,
  type: "scatter",
- symbolSize: (value: number[]): number => Math.max(Math.sqrt(value[2]) * 1.5, 8),
+ symbolSize: (value: number[]): number => Math.max(Math.sqrt(value[2]) * 1.5 * bubbleScale, 8 * bubbleScale),
  itemStyle: {
  color: u.withAlpha(color, 0.6),
  borderColor: color,
- borderWidth: 1.5,
+ borderWidth: scaledBubble ? 2 : 1.5,
  },
  emphasis: { focus: "series" },
  data: group.points,

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "dark";</script>
+    <title>Post — KPI</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152). Fondo ambient opcional (USE_AMBIENT).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Kicker.
+         2) Centro: etiqueta → número → bajada → variación.
+         3) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .kpi-wrap { flex: 1; min-block-size: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--spacing-4); }
+      .kpi-label { margin: 0; font-size: var(--text-lg); font-weight: 600; color: var(--foreground); }
+      .kpi-value { margin: 0; font-size: calc(var(--u) * 24); line-height: 1; font-weight: 700; letter-spacing: -0.02em; }
+      .kpi-sub { margin: 0; font-size: var(--text-xl); color: var(--muted-foreground); }
+      .kpi-delta { margin: 0; }
+      .delta { padding: var(--spacing-2) var(--spacing-4); border-radius: 999px; font-size: var(--text-md); font-weight: 600; }
+      .delta.up { color: var(--accent-green); background: color-mix(in srgb, var(--accent-green) 16%, transparent); }
+      .delta.down { color: var(--accent-red); background: color-mix(in srgb, var(--accent-red) 16%, transparent); }
+    </style>
+  </head>
+  <body>
+    <main class="post post-ambient-host">
+      <div class="ambient-background-content post-flow">
+      <header class="post-header">
+        <p class="post-kicker">EDIT: sección</p>
+      </header>
+
+      <div class="kpi-wrap">
+        <p class="kpi-label">EDIT: nombre de la métrica</p>
+        <p class="kpi-value">1.000.000</p>
+        <p class="kpi-sub">EDIT: el hito en una línea, sin vueltas.</p>
+        <p class="kpi-delta"><span class="delta up">▲ 24% vs. año anterior</span></p>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+      </div>
+    </main>
+    <script src="../../system/dist/ui-library.js"></script>
+    <script>
+      // EDIT: false = fondo plano, sin ambient.
+      const USE_AMBIENT = true;
+      if (USE_AMBIENT) {
+        const ambient = window.UI.AmbientBackground.create({ accent: "8f7ff5", className: "post-ambient-fill" });
+        document.querySelector(".post").prepend(ambient);
+        window.UI.AmbientBackground.init(document.querySelector(".post"));
+      }
+    </script>
+  </body>
+</html>

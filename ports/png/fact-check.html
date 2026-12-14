@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — fact-check</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Kicker.
+         2) Veredicto | afirmación → evidencia → fuentes.
+         3) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .fc-body { flex: 1; min-block-size: 0; display: flex; align-items: center; gap: var(--spacing-8); }
+      .fc-verdict { flex: none; inline-size: calc(var(--u) * 62); text-align: center; }
+      .fc-stamp { display: inline-block; padding: var(--spacing-3) var(--spacing-6); border: calc(var(--u) * 0.75) solid var(--bg); outline: calc(var(--u) * 0.75) solid var(--accent-red); outline-offset: calc(var(--u) * 1); border-radius: var(--radius); background: var(--accent-red); color: var(--bg); font-size: calc(var(--u) * 8); font-weight: 700; letter-spacing: 0.04em; }
+      .fc-verdict-sub { margin: var(--spacing-4) 0 0; font-size: var(--text-sm); color: var(--muted-foreground); }
+      .fc-main { flex: 1; min-inline-size: 0; }
+      .fc-claim { margin: 0 0 var(--spacing-6); padding-inline-start: var(--spacing-4); border-inline-start: calc(var(--u) * 1) solid var(--accent-red); font-size: calc(var(--u) * 7); line-height: 1.35; font-weight: 600; }
+      .fc-evidence { margin: 0 0 var(--spacing-6); padding-inline-start: var(--spacing-6); font-size: var(--text-md); line-height: 1.5; }
+      .fc-evidence li { margin-block-end: var(--spacing-2); }
+      .fc-evidence li::marker { color: var(--accent-sky); }
+      .fc-source { margin: 0; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <p class="post-kicker">EDIT: FACT-CHECK</p>
+      </header>
+
+      <div class="fc-body">
+        <div class="fc-verdict">
+          <!-- EDIT: veredicto y su color de accent (red=FALSO, green=VERDADERO, yellow=DUDOSO). -->
+          <span class="fc-stamp">FALSO</span>
+          <p class="fc-verdict-sub">EDIT: exagerado, pero con un fondo real.</p>
+        </div>
+        <div class="fc-main">
+          <blockquote class="fc-claim">&ldquo;EDIT: la afirmación textual que se está verificando, tal cual se dijo.&rdquo;</blockquote>
+          <ul class="fc-evidence">
+            <li>EDIT: evidencia a favor, con su dato.</li>
+            <li>EDIT: evidencia en contra, con su dato.</li>
+            <li>EDIT: conclusión en una línea.</li>
+          </ul>
+          <p class="fc-source">EDIT: fuentes consultadas · fecha de verificación</p>
+        </div>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+  </body>
+</html>

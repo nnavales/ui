@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — cita</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Marca de cita → texto → autor (avatar, nombre, rol).
+         2) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .quote-wrap { flex: 1; min-block-size: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-6); }
+      .quote-mark { font-size: calc(var(--u) * 18); line-height: 0.6; color: var(--accent-lilac); font-weight: 700; }
+      .quote-text { margin: 0; font-size: calc(var(--u) * 8); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; max-inline-size: calc(var(--u) * 165); }
+      .quote-who { display: flex; align-items: center; gap: var(--spacing-4); }
+      .quote-avatar { inline-size: calc(var(--u) * 13); block-size: calc(var(--u) * 13); border-radius: 50%; display: grid; place-items: center; background: var(--accent-lilac); color: var(--bg); font-weight: 700; font-size: var(--text-lg); flex: none; }
+      .quote-name { display: block; font-size: var(--text-lg); font-weight: 600; }
+      .quote-role { display: block; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <div class="quote-wrap">
+        <span class="quote-mark">&ldquo;</span>
+        <blockquote class="quote-text">EDIT: la cita textual más importante va acá, en una o dos líneas bien legibles.</blockquote>
+        <div class="quote-who">
+          <span class="quote-avatar">AB</span>
+          <span>
+            <span class="quote-name">EDIT: Nombre Apellido</span>
+            <span class="quote-role">EDIT: cargo o rol · organización</span>
+          </span>
+        </div>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+  </body>
+</html>

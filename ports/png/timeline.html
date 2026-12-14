@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — timeline</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Encabezado.
+         2) Línea horizontal con hitos: fecha → título → texto, de izquierda a derecha.
+         3) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .tl-body { justify-content: center; }
+      .tl { position: relative; display: flex; gap: var(--spacing-6); padding-block-start: var(--spacing-8); }
+      .tl::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--spacing-8) + var(--u) * 1.5 - 1px); block-size: 2px; background: color-mix(in srgb, var(--muted-foreground) 55%, transparent); }
+      .tl-item { flex: 1; min-inline-size: 0; }
+      .tl-dot { display: block; inline-size: calc(var(--u) * 3); block-size: calc(var(--u) * 3); border-radius: 50%; margin-block-end: var(--spacing-4); position: relative; }
+      .tl-date { margin: 0 0 var(--spacing-1); font-family: var(--font-mono); font-size: var(--text-md); font-weight: 600; color: var(--accent-sky); }
+      .tl-item h3 { margin: 0 0 var(--spacing-2); font-size: var(--text-lg); min-block-size: calc(var(--u) * 12); }
+      .tl-item p { margin: 0; font-size: var(--text-sm); line-height: 1.45; color: var(--muted-foreground); }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <p class="post-kicker">EDIT: sección</p>
+        <h1 class="post-title post-title-sm">EDIT: título de la línea de tiempo</h1>
+      </header>
+
+      <div class="post-body tl-body">
+        <div class="tl">
+          <div class="tl-item">
+            <span class="tl-dot" style="background: var(--accent-red)"></span>
+            <p class="tl-date">EDIT: 2020</p>
+            <h3>EDIT: primer hito</h3>
+            <p>EDIT: una línea de contexto sobre este momento.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot" style="background: var(--accent-sky)"></span>
+            <p class="tl-date">EDIT: 2022</p>
+            <h3>EDIT: segundo hito</h3>
+            <p>EDIT: una línea de contexto sobre este momento.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot" style="background: var(--accent-lilac)"></span>
+            <p class="tl-date">EDIT: 2024</p>
+            <h3>EDIT: tercer hito</h3>
+            <p>EDIT: una línea de contexto sobre este momento.</p>
+          </div>
+          <div class="tl-item">
+            <span class="tl-dot" style="background: var(--accent-yellow)"></span>
+            <p class="tl-date">EDIT: hoy</p>
+            <h3>EDIT: cuarto hito</h3>
+            <p>EDIT: una línea de contexto sobre este momento.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+  </body>
+</html>

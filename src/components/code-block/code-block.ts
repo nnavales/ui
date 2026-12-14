@@ -2,7 +2,7 @@ import { createComponent, type ComponentApi, type ComponentController, type Elem
 import { resolveLocale } from "../../internal/locale.js";
 import { t } from "../../internal/i18n.js";
 import { Icons } from "../icon/icons.js";
-import { getPeer } from "../../internal/environments.js";
+import { getPeer, loadPeer } from "../../internal/environments.js";
 
 interface PrismLike {
  manual: boolean;
@@ -12,8 +12,6 @@ interface PrismLike {
 export type CodeBlockController = ComponentController;
 
 const COPY_FEEDBACK_MS = 1500;
-let loadListenerRegistered = false;
-let loadListener: (() => void) | null = null;
 let uid = 0;
 
 function copyIcon(): Element | null {
@@ -140,16 +138,7 @@ export type CodeBlockApi = ComponentApi<HTMLElement, CodeBlockController>;
 function init(root: ParentNode = document): ElementController<CodeBlockController>[] {
  const prism = getPeer<PrismLike>("Prism");
  if (!prism) {
- if (!loadListenerRegistered) {
- loadListenerRegistered = true;
- const listener = (): void => {
- loadListenerRegistered = false;
- loadListener = null;
- if (getPeer<PrismLike>("Prism")) init(root);
- };
- loadListener = listener;
- window.addEventListener("load", listener, { once: true });
- }
+ void loadPeer("Prism").then((loaded) => { if (loaded) init(root); });
  return [];
  }
  prism.manual = true;
@@ -157,11 +146,6 @@ function init(root: ParentNode = document): ElementController<CodeBlockControlle
 }
 
 function destroy(root: ParentNode = document): void {
- if (loadListener) {
- window.removeEventListener("load", loadListener);
- loadListener = null;
- loadListenerRegistered = false;
- }
  component.destroy(root);
 }
 

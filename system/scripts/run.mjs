@@ -12,7 +12,7 @@ const run = (bin, args = []) => {
   const result = spawnSync(bin, args, { cwd: ROOT, stdio: "inherit" });
   if (result.status !== 0) process.exit(result.status ?? 1);
 };
-const node = (script) => run(process.execPath, [resolve(ROOT, script)]);
+const node = (script, args = []) => run(process.execPath, [resolve(ROOT, script), ...args]);
 const tsc = () => run(process.execPath, [
   resolve(ROOT, "node_modules/typescript/bin/tsc"), "--noEmit",
 ]);
@@ -53,7 +53,10 @@ if (command === "check") {
   web();
   node("ports/pdf/export.mjs");
   node("ports/png/export.mjs");
+} else if (command === "png") {
+  publishable();
+  node("ports/png/export.mjs", process.argv.slice(3));
 } else {
-  console.error("usage: node system/scripts/run.mjs <check|dist|build|export>");
+  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png>");
   process.exit(1);
 }

@@ -11,6 +11,7 @@ to install them. Their full license texts ship in `docs/licenses/`.
 | `code-block` | Prism                           | 1.x     | MIT (`docs/licenses/MIT-Prism.txt`)                     |
 | `mermaid`    | Pele                            | 1.13.0  | MIT (`docs/licenses/MIT-Pele.txt`)                      |
 | `code-block` | Lucide icons (bundled markup)   | —       | ISC (`docs/licenses/ISC-Lucide.txt`)                    |
+| `chart`      | Argentina province boundaries   | —       | Public data: IGN limits, via matischroder/argentinaJson |
 | fonts        | Inter                           | —       | OFL (`docs/licenses/OFL-Inter.txt`)                     |
 | fonts        | Ioskeley Mono                   | v2.2.0  | OFL (`docs/licenses/OFL-IoskeleyMono.txt`)              |
 

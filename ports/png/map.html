@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — mapa</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     Vertical 768x1152 (exporta 1536x2304).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Título, arriba de todo.
+         2) Mapa a la izquierda; a la derecha, título de la lista → ítems (cada nombre una sola vez).
+         3) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .post { inline-size: 768px; block-size: 1152px; }
+      .map-layout {
+        flex: 1;
+        min-block-size: 0;
+        display: flex;
+        gap: var(--spacing-2);
+      }
+      .map-side {
+        inline-size: 200px;
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--spacing-4);
+      }
+      .map-heading { margin: 0; font-size: var(--text-md); font-weight: 600; }
+      .map-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-4);
+        font-size: var(--text-lg);
+        font-weight: 600;
+      }
+      .map-list li { display: flex; align-items: center; gap: var(--spacing-2); }
+      .map-list .num {
+        inline-size: 28px;
+        flex: none;
+        text-align: end;
+        font-size: var(--text-md);
+        font-weight: 400;
+        color: var(--muted-foreground);
+      }
+      .map-list .sw { inline-size: 22px; block-size: 22px; border-radius: 5px; flex: none; }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <h1 class="post-title post-title-xs">EDIT: título del post</h1>
+      </header>
+
+      <div class="map-layout">
+        <div id="chart" class="post-chart-host" style="flex: 1; min-inline-size: 0"></div>
+        <aside class="map-side">
+          <!-- EDIT: un solo listado fusionado (ranking + leyenda).
+               Cada nombre aparece una sola vez; la muestra tiene que ser el color que la
+               paleta de abajo le asigna en el mapa. -->
+          <p class="map-heading">TOP 10 NACIONAL</p>
+          <ul class="map-list">
+            <li><span class="num">1.</span><span class="sw" style="background: var(--accent-red)"></span>Isabella</li>
+            <li><span class="num">2.</span><span class="sw" style="background: var(--accent-lilac)"></span>Valentina</li>
+            <li><span class="num">3.</span><span class="sw" style="background: var(--accent-sky)"></span>Olivia</li>
+            <li><span class="num">4.</span><span class="sw" style="background: var(--accent-yellow)"></span>Sofía</li>
+            <li><span class="num">5.</span><span class="sw" style="background: var(--accent-rose)"></span>Jazmín</li>
+            <li><span class="num">6.</span><span class="sw" style="background: var(--accent-cyan)"></span>Victoria</li>
+            <li><span class="num">7.</span><span class="sw" style="background: #7a1f3d"></span>Emilia</li>
+            <li><span class="num">8.</span><span class="sw" style="background: #a66a2c"></span>Martina</li>
+            <li><span class="num">9.</span><span class="sw" style="background: var(--accent-green)"></span>Emma</li>
+            <li><span class="num">10.</span><span class="sw" style="background: var(--accent-orange)"></span>Catalina</li>
+          </ul>
+        </aside>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+
+    <script src="../../system/dist/ui-library.js"></script>
+    <script>
+      // EDIT: un nombre por provincia (value = nombre). Los que no están en
+      // regions no se pintan. palette: un color por nombre en orden de primera
+      // aparición en regions; sincronizar las muestras de la lista.
+      window.UI.Chart.mount(document.getElementById("chart"), {
+        preset: "map-argentina",
+        palette: [
+          "var(--accent-red)",
+          "var(--accent-sky)",
+          "var(--accent-green)",
+          "var(--accent-lilac)",
+          "var(--accent-yellow)",
+          "var(--accent-rose)",
+          "var(--accent-cyan)",
+          "var(--accent-orange)",
+          "#7a1f3d",
+          "#a66a2c",
+        ],
+        data: {
+          // EDIT: ubicación y tamaño del mapa en su columna.
+          layoutCenter: ["54%", "50%"],
+          layoutSize: 920,
+          regions: [
+            { name: "Jujuy", value: "Isabella" }, { name: "Salta", value: "Isabella" },
+            { name: "Formosa", value: "Isabella" }, { name: "Chaco", value: "Isabella" },
+            { name: "Misiones", value: "Olivia" }, { name: "Corrientes", value: "Olivia" },
+            { name: "Entre Ríos", value: "Emma" }, { name: "Catamarca", value: "Isabella" },
+            { name: "Tucumán", value: "Valentina" }, { name: "Santiago del Estero", value: "Olivia" },
+            { name: "San Juan", value: "Isabella" }, { name: "La Rioja", value: "Isabella" },
+            { name: "Córdoba", value: "Sofía" }, { name: "Santa Fe", value: "Jazmín" },
+            { name: "San Luis", value: "Victoria" }, { name: "Mendoza", value: "Catalina" },
+            { name: "La Pampa", value: "Emilia" }, { name: "Buenos Aires", value: "Valentina" },
+            { name: "Río Negro", value: "Valentina" }, { name: "Neuquén", value: "Isabella" },
+            { name: "Chubut", value: "Valentina" }, { name: "Santa Cruz", value: "Sofía" },
+            { name: "Tierra del Fuego", value: "Martina" },
+          ],
+        },
+        // Sin leyenda ni etiquetas en el gráfico: la lista de la
+        // derecha ya es la leyenda, fusionada con el ranking.
+        legend: false,
+        labels: false,
+      });
+    </script>
+  </body>
+</html>

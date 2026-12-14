@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — pictograma</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Encabezado.
+         2) Fracción | grilla de figuras.
+         3) Nota.
+         4) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .pic-body { flex: 1; min-block-size: 0; display: flex; align-items: center; gap: var(--spacing-8); }
+      .pic-fraction { margin: 0; inline-size: calc(var(--u) * 48); flex: none; font-size: calc(var(--u) * 10); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+      #pictogram { flex: 1; min-inline-size: 0; block-size: auto; }
+      .pic-note { margin: 0; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <p class="post-kicker">EDIT: sección</p>
+        <h1 class="post-title post-title-sm">EDIT: título del pictograma</h1>
+      </header>
+
+      <div class="pic-body">
+        <p class="pic-fraction">EDIT: 1 de cada 4</p>
+        <svg id="pictogram" viewBox="0 0 912 304" role="img" aria-label="Pictograma"></svg>
+      </div>
+      <p class="pic-note">EDIT: cada figura es una de cada EDIT: 48 personas relevadas.</p>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+    <script>
+      // EDIT: FILLED de TOTAL figuras se pintan; el resto va atenuado.
+      const FILLED = 12;
+      const TOTAL = 48;
+      const COLS = 12;
+      const CELL = 76;
+      const svg = document.getElementById("pictogram");
+      const NS = "http://www.w3.org/2000/svg";
+      for (let i = 0; i < TOTAL; i += 1) {
+        const g = document.createElementNS(NS, "g");
+        const x = (i % COLS) * CELL;
+        const y = Math.floor(i / COLS) * CELL;
+        g.setAttribute("transform", `translate(${x} ${y})`);
+        const head = document.createElementNS(NS, "circle");
+        head.setAttribute("cx", "38");
+        head.setAttribute("cy", "26");
+        head.setAttribute("r", "6");
+        const body = document.createElementNS(NS, "path");
+        body.setAttribute("d", "M24 58 V40 a14 10 0 0 1 28 0 V58 h-8 V48 h-12 V58 Z");
+        for (const shape of [head, body]) {
+          if (i < FILLED) {
+            shape.style.fill = "var(--accent-red)";
+          } else {
+            shape.style.fill = "var(--muted-foreground)";
+            shape.setAttribute("fill-opacity", "0.3");
+          }
+          g.append(shape);
+        }
+        svg.append(g);
+      }
+    </script>
+  </body>
+</html>

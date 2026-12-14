@@ -34,12 +34,17 @@ await page.emulateMedia({ media: "print" });
 // will use (sections and cover column are sized in vw units of the
 // sheet, so the emulated layout must resolve them at sheet width).
 await page.setViewportSize({ width: 794, height: 1123 });
-await page.waitForTimeout(900);
-// Diagrams render async through the lazy Pele chunk: wait for the SVG
-// before rasterizing so figures never print as raw source.
-await page
-  .waitForSelector('.mermaid[data-rendered="true"] svg', { timeout: 15000 })
-  .catch(() => {});
+// Charts, code and diagrams paint async (peer autoload, lazy Pele,
+// ResizeObserver after the sheet resize): wait for real output.
+if (await page.locator(".chart-canvas svg, .chart-card-canvas svg").count()) {
+  await page.waitForSelector(".chart-canvas svg, .chart-card-canvas svg", { timeout: 15000 }).catch(() => {});
+}
+if (await page.locator(".mermaid").count()) {
+  await page.waitForSelector('.mermaid[data-rendered="true"] svg', { timeout: 15000 }).catch(() => {});
+}
+if (await page.locator(".code-block code").count()) {
+  await page.waitForSelector(".code-block .token", { timeout: 15000 }).catch(() => {});
+}
 await page.waitForTimeout(300);
 await page.pdf({
   path: output,

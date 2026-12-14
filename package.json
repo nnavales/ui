@@ -50,6 +50,7 @@
     "build": "node system/scripts/run.mjs build",
     "test": "node system/scripts/run.mjs build && node --test tests/",
     "export": "node system/scripts/run.mjs export",
+    "png": "node system/scripts/run.mjs png",
     "prepack": "node system/scripts/run.mjs dist"
   }
 }

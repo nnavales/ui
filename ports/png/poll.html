@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post — encuesta</title>
+    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
+     1024x576 (exporta 2048x1152).
+     LAYOUT FIJO — no cambiar el orden de las cosas:
+         1) Encabezado: kicker → pregunta.
+         2) Opciones: nombre → porcentaje → barra.
+         3) Nota de ficha técnica.
+         4) Footer.
+     Solo se pueden cambiar los textos/datos marcados EDIT:, los
+     colores de los datos y, solo si algo desborda o queda chico,
+     los tamaños. -->
+    <link rel="stylesheet" href="../../system/dist/ui-library.css" />
+    <link rel="stylesheet" href="./post.css" />
+    <style>
+      .enc-row { margin-block-end: var(--spacing-2); }
+      .enc-head { display: flex; justify-content: space-between; align-items: baseline; margin-block-end: var(--spacing-1); font-size: var(--text-md); }
+      .enc-pct { font-weight: 700; font-size: var(--text-lg); }
+      .enc-track { display: block; position: relative; block-size: calc(var(--u) * 4); border-radius: 999px; background: color-mix(in srgb, var(--muted-foreground) 18%, transparent); overflow: hidden; }
+      .enc-fill { display: block; block-size: 100%; border-radius: 999px; }
+      .enc-note { margin: var(--spacing-2) 0 0; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+    </style>
+  </head>
+  <body>
+    <main class="post">
+      <header class="post-header">
+        <p class="post-kicker">EDIT: sección</p>
+        <h1 class="post-title post-title-sm">EDIT: la pregunta de la encuesta</h1>
+      </header>
+
+      <div class="post-body">
+        <!-- EDIT: width del fill = porcentaje de esa opción. -->
+        <div class="enc-row">
+          <p class="enc-head"><span>EDIT: opción A</span><span class="enc-pct">42%</span></p>
+          <span class="enc-track"><span class="enc-fill" style="inline-size: 42%; background: var(--accent-red)"></span></span>
+        </div>
+        <div class="enc-row">
+          <p class="enc-head"><span>EDIT: opción B</span><span class="enc-pct">31%</span></p>
+          <span class="enc-track"><span class="enc-fill" style="inline-size: 31%; background: var(--accent-sky)"></span></span>
+        </div>
+        <div class="enc-row">
+          <p class="enc-head"><span>EDIT: opción C</span><span class="enc-pct">18%</span></p>
+          <span class="enc-track"><span class="enc-fill" style="inline-size: 18%; background: var(--accent-lilac)"></span></span>
+        </div>
+        <div class="enc-row">
+          <p class="enc-head"><span>EDIT: opción D</span><span class="enc-pct">9%</span></p>
+          <span class="enc-track"><span class="enc-fill" style="inline-size: 9%; background: var(--accent-yellow)"></span></span>
+        </div>
+        <p class="enc-note">EDIT: encuesta propia · n=1.200 · fecha</p>
+      </div>
+
+      <footer class="post-footer">
+        <span class="post-brand">EDIT: @tu-handle</span>
+        <span>EDIT: fuente de datos</span>
+      </footer>
+    </main>
+  </body>
+</html>

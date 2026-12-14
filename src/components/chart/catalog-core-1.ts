@@ -39,8 +39,13 @@ interface SeriesWithData extends SeriesInput {
  data: number[];
 }
 
+interface HorizontalLabel {
+ name: string;
+ description?: string;
+}
+
 interface HorizontalSeriesData {
- labels: string[];
+ labels: Array<string | HorizontalLabel>;
  series: SeriesWithData[];
  [key: string]: unknown;
 }
@@ -101,13 +106,18 @@ const CATALOG = {
  dataKeys: ["labels", "series"],
  render(el: HTMLElement, data: SeriesData) {
  const ui = api.ui;
- const s: SeriesInput = data.series[0] || { data: [] };
- const color = seriesColor(ui, s, 0, api.ui.palette() || api.ui.charts(9));
+ const palette = api.ui.palette() || api.ui.charts(9);
 
+ const yAxisOpt = (data as { yAxis?: { min?: number; max?: number } }).yAxis;
  const option = Object.assign(ui.baseOption(), {
  xAxis: ui.categoryAxis(data.labels),
- yAxis: ui.valueAxis(),
- series: [{
+ yAxis: Object.assign(ui.valueAxis(), {
+ ...(typeof yAxisOpt?.min === "number" ? { min: yAxisOpt.min, scale: true } : {}),
+ ...(typeof yAxisOpt?.max === "number" ? { max: yAxisOpt.max } : {}),
+ }),
+ series: (data.series || []).map((s: SeriesInput, i: number) => {
+ const color = seriesColor(ui, s, i, palette);
+ return {
  name: s.name,
  type: "line",
  data: s.data || [],
@@ -118,7 +128,17 @@ const CATALOG = {
  lineStyle: { color, width: 2.5 },
  itemStyle: { color, borderWidth: 0 },
  emphasis: { focus: "series" },
- }],
+ ...(data.series.length > 1
+ ? {
+ endLabel: {
+ show: true,
+ distance: 8,
+ formatter: (params: { value?: unknown }) => `${s.name ?? ""} ${params.value ?? ""}`.trim(),
+ },
+ }
+ : {}),
+ };
+ }),
  });
  option.tooltip = Object.assign(ui.tooltipBase(), {
  formatter: rowsTooltip(ui),
@@ -309,12 +329,40 @@ const CATALOG = {
  const colors = api.ui.palette() || api.ui.charts(9);
  const last = data.series.length - 1;
 
- const yCats = data.labels.slice().reverse();
+ const rows = data.labels.map((label) => (typeof label === "string" ? { name: label } : label));
+ const yRows = rows.slice().reverse();
+ const yCats = yRows.map((row) => row.name);
+ const hasDesc = yRows.some((row) => Boolean(row.description));
  const yAxis = ui.categoryAxis(yCats);
  yAxis.axisLabel = Object.assign({}, yAxis.axisLabel, { color: t.foreground });
+ // With descriptions, labels form a fixed left column (about a third
+ // of the width) instead of containLabel auto-sizing, which
+ // underestimate the rich second line and clip long descriptions.
+ const labelCol = Math.min(320, Math.max(140, Math.round(((el as HTMLElement).clientWidth || 600) * 0.31)));
+ if (hasDesc) {
+ const nameSize = parseFloat(t.fontSizeSm || "") || undefined;
+ const descSize = Math.round((parseFloat(t.fontSizeXs || "") || 12) * 0.68);
+ const nameStyle: Record<string, unknown> = { color: t.foreground, fontWeight: 500, lineHeight: 20, padding: [8, 0, 0, 0] };
+ if (nameSize) nameStyle.fontSize = nameSize;
+ yAxis.axisLabel = Object.assign({}, yAxis.axisLabel, {
+ align: "left",
+ margin: labelCol - 12,
+ showMinLabel: true,
+ showMaxLabel: true,
+ formatter: (_value: unknown, index: number) => {
+ const row = yRows[index];
+ if (!row) return "";
+ return row.description ? `{name|${row.name}}\n{desc|${row.description}}` : `{name|${row.name}}`;
+ },
+ rich: {
+ name: nameStyle,
+ desc: { color: t.mutedForeground, fontSize: descSize, lineHeight: 12, padding: [4, 0, 0, 0] },
+ },
+ });
+ }
 
  const option = Object.assign(ui.baseOption(), {
- grid: Object.assign({}, ui.baseOption().grid, { top: 28 }),
+ grid: Object.assign({}, ui.baseOption().grid, { top: 28, right: 64, ...(hasDesc ? { left: labelCol, containLabel: false, top: 36, bottom: 48 } : {}) }),
  xAxis: ui.valueAxis(),
  yAxis: yAxis,
  legend: ui.legend(data.series.map((s) => s.name)),

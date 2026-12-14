@@ -31,6 +31,8 @@ const SAMPLES = {
   funnel: { steps: [{ name: "Visit", value: 100 }, { name: "Signup", value: 60 }, { name: "Trial", value: 35 }, { name: "Paid", value: 18 }] },
   radar: { indicators: ["Speed","Power","Defense","Skill","HP"], series: [{ name: "A", values: [80,70,60,90,75] }, { name: "B", values: [60,85,75,65,80] }] },
   gauge: { value: 72, name: "Score" },
+  quadrant: { items: [{ name: "Lutheran", x: -45, y: 55 }, { name: "Presbyterian", x: -25, y: 38 }, { name: "Methodist", x: -22, y: 12 }, { name: "Anglican", x: 18, y: 62 }, { name: "Eastern Orthodox", x: 48, y: 48 }, { name: "Catholic", x: 78, y: 68 }, { name: "Oriental Orthodox", x: 58, y: 18 }, { name: "Baptist", x: -42, y: -28 }, { name: "Pentecostal", x: -18, y: -42 }, { name: "Evangelical", x: -62, y: -68 }, { name: "Church of Christ", x: -28, y: -72 }, { name: "Jehovah Witness", x: 38, y: -18 }, { name: "Latter-Day Saint", x: 72, y: -38 }, { name: "Seventh-Day Adventist", x: 42, y: -60 }], xAxis: { left: "Decentralized", right: "Centralized", min: -100, max: 100 }, yAxis: { top: "Institutional", bottom: "Personal", min: -100, max: 100 } },
+  "map-argentina": { regions: [{ name: "Buenos Aires", value: 100 }, { name: "Córdoba", value: 78 }, { name: "Santa Fe", value: 74 }, { name: "Mendoza", value: 55 }, { name: "Tucumán", value: 48 }, { name: "Entre Ríos", value: 42 }, { name: "Salta", value: 40 }, { name: "Misiones", value: 38 }, { name: "Chaco", value: 36 }, { name: "Corrientes", value: 35 }, { name: "Santiago del Estero", value: 34 }, { name: "San Juan", value: 30 }, { name: "Jujuy", value: 28 }, { name: "Río Negro", value: 27 }, { name: "Neuquén", value: 25 }, { name: "Formosa", value: 20 }, { name: "Chubut", value: 22 }, { name: "San Luis", value: 19 }, { name: "Catamarca", value: 14 }, { name: "La Rioja", value: 13 }, { name: "La Pampa", value: 13 }, { name: "Santa Cruz", value: 10 }, { name: "Tierra del Fuego", value: 8 }] },
 };
 
 export default { title: "Data/Chart" };
@@ -75,7 +77,7 @@ export const Overview = {
               ${apiRow("Chart.refresh", "() => Tokens", "Relee los tokens CSS y repinta los charts montados.")}
               ${apiRow("Chart.presets", "Record<string,preset>", "Catálogo de presets disponibles (getter).")}
               ${apiRow("Chart.theme", "Tokens", "Tokens activos del tema (getter).")}
-              ${apiRow("config", "ChartConfig", "title, description, legend, expand, labels, colors, palette, card, controls.")}
+              ${apiRow("config", "ChartConfig", "title, description, legend, expand, labels, barWidth, colors, palette, card, controls.")}
               ${apiRow("controller.update", "(patch) => void", "Actualiza data, preset u option sin volver a montar.")}
               ${apiRow("controller.destroy", "() => void", "Destruye la instancia y libera ECharts.")}
               ${apiRow("Chart.expand/collapse", "modal helpers", "Expande o colapsa un chart en el modal. Antes <code>open/close</code>.")}
