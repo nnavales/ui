@@ -19,13 +19,13 @@ UI.Paper.mount(document.getElementById("doc"), {
     title: "Labor market impacts of AI",
     titleSecondary: "A new measure and early evidence",
     authors: [{ name: "Maxim Massenkoff" }, { name: "Peter McCrory" }],
-    publishedAt: "5 de marzo de 2026",
+    publishedAt: "March 5, 2026",
   },
   sections: [
     {
       title: "Key findings",
       children: [
-        { type: "paragraph", text: "Resumen ejecutivo…" },
+        { type: "paragraph", text: "Executive summary…" },
         { type: "list", ordered: true, items: ["…", "…"] },
       ],
     },
