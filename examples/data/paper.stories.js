@@ -40,8 +40,6 @@ const sampleDocument = {
     title: "Título del bloque inicial (header)",
     lead: "Esto es el lead: el párrafo de apertura del documento, fuera de las secciones.",
     badges: ["badge de ejemplo", "otro badge"],
-    authors: [{ name: "Autora Uno", role: "rol de ejemplo" }],
-    publishedAt: "fecha de ejemplo",
   },
   sections: [
     {

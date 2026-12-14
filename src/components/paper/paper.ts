@@ -73,8 +73,6 @@ export type PaperHeader = {
   title: string;
   lead?: string;
   badges?: string[];
-  authors?: PaperAuthor[];
-  publishedAt?: string;
 };
 
 export type PaperDocument = {
@@ -336,14 +334,6 @@ function renderHeader(header: PaperHeader): HTMLElement {
     for (const badge of header.badges) row.append(h("span", "badge", badge));
     el.append(row);
   }
-  const byline: string[] = [];
-  if (header.authors?.length) {
-    byline.push(
-      header.authors.map((a) => (a.role ? `${a.name} (${a.role})` : a.name)).join(", "),
-    );
-  }
-  if (header.publishedAt) byline.push(header.publishedAt);
-  if (byline.length) el.append(h("p", "caption", byline.join(" · ")));
   return el;
 }
 
