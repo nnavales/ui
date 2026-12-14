@@ -2,6 +2,37 @@
 export const getPeer = <T>(name: string): T | undefined =>
     (window as unknown as Record<string, T | undefined>)[name];
 
+/* Sibling peer files shipped next to the classic bundle. Hosts never
+   add peer tags: the script is injected on first use (like Pele's
+   lazy modules), resolved from this bundle's own script tag. */
+const bundleBase = (): URL => {
+  const own = Array.from(document.scripts).find((s) => s.src.endsWith("/ui-library.js"));
+  if (own?.src) return new URL(".", own.src);
+  const metaUrl = (import.meta as { url?: string }).url;
+  if (metaUrl) return new URL("../../", metaUrl);
+  return new URL(".", document.baseURI);
+};
+const PEER_FILES: Record<string, string> = { echarts: "echarts.js", Prism: "prism.js" };
+const peerLoads = new Map<string, Promise<boolean>>();
+
+export function loadPeer(name: string): Promise<boolean> {
+  if (getPeer(name)) return Promise.resolve(true);
+  const file = PEER_FILES[name];
+  if (!file) return Promise.resolve(false);
+  let pending = peerLoads.get(name);
+  if (!pending) {
+    pending = new Promise<boolean>((resolve) => {
+      const script = document.createElement("script");
+      script.src = new URL(file, bundleBase()).href;
+      script.onload = () => resolve(Boolean(getPeer(name)));
+      script.onerror = () => resolve(false);
+      document.head.append(script);
+    });
+    peerLoads.set(name, pending);
+  }
+  return pending;
+}
+
 /** Resolve a custom property to a concrete computed value.
  *
  * getPropertyValue() returns custom properties verbatim, so a token such as
