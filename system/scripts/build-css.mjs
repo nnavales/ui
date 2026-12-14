@@ -62,7 +62,7 @@ const css = coreCss + "\n" +
 // subset, then the print layer last so it wins every cascade tie.
 const PDF_COMPONENTS = new Set([
   "ambient-background", "badge", "chart", "code-block", "item", "metric-card",
-  "mermaid", "paper", "pdf-cover", "separator", "table",
+  "mermaid", "doc", "pdf-cover", "separator", "table",
 ]);
 const pdfFoundation = ["tokens.css", "themes.css", "fonts.css", "utilities.css", "base.css"]
   .map((file) => read(`src/styles/${file}`).trimEnd())

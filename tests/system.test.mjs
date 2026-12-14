@@ -31,12 +31,15 @@ describe("system: package and artifacts", () => {
       pkg.exports["./core.css"],
       pkg.exports["./pdf.css"],
       pkg.exports["./bundle.js"],
+      pkg.exports["./react"]["import"],
+      pkg.exports["./react"]["types"],
     ]) {
       assert.ok(existsSync(resolve(ROOT, target)), `missing export target ${target}`);
     }
     assert.equal(pkg.exports["./pele.js"], undefined, "Pele global bundle must not ship as an export");
     assert.ok(existsSync(resolve(ROOT, "system/dist/pele-esm/lazy.js")), "missing Pele lazy entry");
     assert.ok(pkg.files.includes("system/dist/"));
+    assert.ok(pkg.files.includes("ports/react/dist/"));
     assert.ok(pkg.scripts.test, "package.json must expose a test script");
   });
 
@@ -85,7 +88,7 @@ describe("system: package and artifacts", () => {
       .filter((e) => e.isDirectory())
       .map((e) => e.name));
     for (const name of names) {
-      if (name === "resolveToken" || name === "ChartCatalog" || name === "Icons") continue;
+      if (name === "resolveToken" || name === "ChartCatalog") continue;
       assert.ok(dirs.has(kebab(name)), `${name} has no src/components/${kebab(name)} directory`);
     }
   });

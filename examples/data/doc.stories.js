@@ -1,4 +1,4 @@
-import { CodeBlock, Mermaid, Paper } from "ui-library";
+import { CodeBlock, Mermaid, Doc } from "ui-library";
 
 const cell = (title, node) => {
   const wrap = document.createElement("div");
@@ -87,7 +87,7 @@ const sampleDocument = {
               type: "code",
               language: "typescript",
               filename: "ejemplo.ts",
-              code: ['import { Paper } from "ui-library";', "", "const el = Paper.render(documento);"].join("\n"),
+              code: ['import { Doc } from "ui-library";', "", "const el = Doc.render(documento);"].join("\n"),
             },
             {
               title: "2.1.1 · Sub-subsección",
@@ -174,15 +174,15 @@ const sampleDocument = {
 };
 
 export default {
-  title: "Structure/Paper",
+  title: "Structure/Doc",
 };
 
 export const Overview = {
   render: () => {
     const root = document.createElement("div");
-    root.classList.add("paper-story-demo");
+    root.classList.add("doc-story-demo");
     const storyStyle = document.createElement("style");
-    storyStyle.textContent = ".paper-story-demo .body { font-size: calc(var(--u) * 4.5); }";
+    storyStyle.textContent = ".doc-story-demo .body { font-size: calc(var(--u) * 4.5); }";
     root.append(storyStyle);
     root.style.display = "flex";
     root.style.flexDirection = "column";
@@ -199,7 +199,7 @@ export const Overview = {
     examples.style.gap = "calc(var(--u) * 6)";
     examples.style.minWidth = "0";
 
-    const rendered = Paper.render(sampleDocument);
+    const rendered = Doc.render(sampleDocument);
     examples.append(cell("Render", rendered));
 
     const api = document.createElement("div");
@@ -217,10 +217,10 @@ export const Overview = {
               </tr>
             </thead>
             <tbody>
-              ${apiRow("Base", "Paper.render(doc) / Paper.mount(container, doc)", "Renderiza un PaperDocument a un <code>main.page</code> listo para pantalla o impresión.")}
-              ${apiRow("Modelo", "PaperDocument / PaperSection / PaperBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano. <code>pageBreakBefore: true</code> en una sección o bloque fuerza que empiece en la página siguiente. Links inline con <code>[texto](url)</code> en cualquier campo de texto.")}
+              ${apiRow("Base", "Doc.render(doc) / Doc.mount(container, doc)", "Renderiza un DocDocument a un <code>main.page</code> listo para pantalla o impresión.")}
+              ${apiRow("Modelo", "DocDocument / DocSection / DocBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano. <code>pageBreakBefore: true</code> en una sección o bloque fuerza que empiece en la página siguiente. Links inline con <code>[texto](url)</code> en cualquier campo de texto.")}
               ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider / html / mermaid", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
-              ${apiRow("Header", "PaperDocument.header", "Bloque inicial opcional fuera de las secciones: eyebrow, título, intro, badges.")}
+              ${apiRow("Header", "DocDocument.header", "Bloque inicial opcional fuera de las secciones: eyebrow, título, intro, badges.")}
               ${apiRow("Portada", "metadata: brand / logo / title / titleSecondary / authors / publishedAt / accent", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>titleSecondary</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init / Mermaid.init", "El renderer crea gráficos al instante e inicializa código y diagramas al renderizar; no hace falta llamarlos a mano.")}
             </tbody>
@@ -229,7 +229,7 @@ export const Overview = {
       </div>`;
 
     root.append(examples, api);
-    // Paper.render ya inicializó código y diagramas.
+    // Doc.render ya inicializó código y diagramas.
     return root;
   },
 };

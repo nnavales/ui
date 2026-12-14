@@ -1,7 +1,7 @@
-/* Paper: structural document blocks. The renderer emits these classes;
+/* Doc: structural document blocks. The renderer emits these classes;
    spacing tokens resolve per medium, with --u fallbacks for screen. */
 
-.paper-section {
+.doc-section {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);
@@ -9,12 +9,12 @@
     margin-block-start: var(--section-spacing, calc(var(--u) * 10));
 }
 
-.paper-section > h2,
-.paper-section > h3 {
+.doc-section > h2,
+.doc-section > h3 {
     margin-block-end: calc(var(--heading-spacing, calc(var(--u) * 6)) / 2);
 }
 
-.paper-figure {
+.doc-figure {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-2);
@@ -23,11 +23,11 @@
     page-break-inside: avoid;
 }
 
-.paper-html {
+.doc-html {
     min-width: 0;
 }
 
-.paper-mermaid-title {
+.doc-mermaid-title {
     margin: 0;
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
@@ -35,13 +35,13 @@
     text-align: center;
 }
 
-.paper-image {
+.doc-image {
     display: block;
     max-inline-size: 100%;
     height: auto;
 }
 
-.paper-header {
+.doc-header {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-3);
@@ -49,7 +49,7 @@
     margin-block-end: var(--section-spacing, calc(var(--u) * 10));
 }
 
-.paper-header-eyebrow {
+.doc-header-eyebrow {
     font-size: var(--text-xs);
     font-weight: var(--font-semibold);
     letter-spacing: 0.08em;
@@ -57,12 +57,12 @@
     color: var(--muted-foreground);
 }
 
-.paper-header-title {
+.doc-header-title {
     margin: 0;
     font-size: calc(var(--text-md) * 1.6);
 }
 
-.paper-header-badges {
+.doc-header-badges {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-2);

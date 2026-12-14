@@ -14,13 +14,12 @@ import { ContextMenu } from "../components/context-menu/context-menu.js";
 import { DataTable } from "../components/data-table/data-table.js";
 import { DatePicker } from "../components/date-picker/date-picker.js";
 import { DropdownMenu } from "../components/dropdown-menu/dropdown-menu.js";
-import { Icons } from "../components/icon/icons.js";
 import { MetricCard } from "../components/metric-card/metric-card.js";
 import { Mermaid } from "../components/mermaid/mermaid.js";
 import { Modal } from "../components/modal/modal.js";
 import { NativeSelect } from "../components/native-select/native-select.js";
 import { NavigationMenu } from "../components/navigation-menu/navigation-menu.js";
-import { Paper } from "../components/paper/paper.js";
+import { Doc } from "../components/doc/doc.js";
 import { Popover } from "../components/popover/popover.js";
 import { Progress } from "../components/progress/progress.js";
 import { Resizable } from "../components/resizable/resizable.js";
@@ -34,7 +33,7 @@ import { Textarea } from "../components/textarea/textarea.js";
 import { Toast } from "../components/toast/toast.js";
 
 
-export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DataTable, DatePicker, DropdownMenu, Icons, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Paper, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup };
+export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DataTable, DatePicker, DropdownMenu, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Doc, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup };
 export type { AccordionApi, AccordionChangeDetail, AccordionController, AccordionItemOptions, AccordionOptions } from "../components/accordion/accordion.js";
 export type { AmbientBackgroundOptions, AmbientComponent, AmbientHost } from "../components/ambient-background/ambient-background.js";
 export type { CalendarApi, CalendarChangeDetail, CalendarController, CalendarFocusMoveDetail, CalendarHoverDetail, CalendarMode, CalendarNavigateDetail, CalendarSettings, CalendarState, DateInput, DateRange } from "../components/calendar/calendar.js";
@@ -53,7 +52,7 @@ export type { MetricCardActionDetail, MetricCardController } from "../components
 export type { MermaidApi, MermaidController } from "../components/mermaid/mermaid.js";
 export type { ModalApi, ModalChangeDetail, ModalController, ModalHost, ModalOptions } from "../components/modal/modal.js";
 export type { NavigationMenuChangeDetail, NavigationMenuController } from "../components/navigation-menu/navigation-menu.js";
-export type { PageBreakable, PaperApi, PaperAuthor, PaperBlock, PaperChartBlock, PaperCodeBlock, PaperDividerBlock, PaperDocument, PaperHeader, PaperHeadingBlock, PaperHtmlBlock, PaperImageBlock, PaperListBlock, PaperMermaidBlock, PaperMetadata, PaperParagraphBlock, PaperSection, PaperTableBlock } from "../components/paper/paper.js";
+export type { PageBreakable, DocApi, DocAuthor, DocBlock, DocChartBlock, DocCodeBlock, DocDividerBlock, DocDocument, DocHeader, DocHeadingBlock, DocHtmlBlock, DocImageBlock, DocListBlock, DocMermaidBlock, DocMetadata, DocParagraphBlock, DocSection, DocTableBlock } from "../components/doc/doc.js";
 export type { PopoverApi, PopoverChangeDetail, PopoverController, PopoverOptions, PopoverVariant } from "../components/popover/popover.js";
 export type { ProgressChangeDetail, ProgressController } from "../components/progress/progress.js";
 export type { ResizableController } from "../components/resizable/resizable.js";

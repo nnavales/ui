@@ -38,7 +38,7 @@
            copy-paste and screen readers extract private-use glyphs.
            Printed text reads correctly, extracted text must too. */
         font-variant-ligatures: none;
-        /* Paper type scale, the only four text sizes on a printed page:
+        /* Doc type scale, the only four text sizes on a printed page:
            principal once per document, section, body and caption. */
         --text-xl: 48px;
         --text-md: 20px;
@@ -46,7 +46,7 @@
         --text-sm: 15px;
         --text-table: 15px;
         --text-xs: 11px;
-        /* Paper separations: the rhythm between paragraphs, headings,
+        /* Doc separations: the rhythm between paragraphs, headings,
            sections, lists and captions. Page geometry (size, margins,
            height) is defined by each document, not by the library. */
         --leading-body: 24px;
@@ -58,7 +58,7 @@
         --list-text-indent: 24px;
         --page-footer: counter(page);
                 color-scheme: light;
-        /* Paper is white whatever the screen theme was: force the light
+        /* Doc is white whatever the screen theme was: force the light
            token set so documents never print a gray wash or light text. */
         --bg: #ffffff;
         /* Surface sits a shade off the paper so code blocks read as
@@ -115,7 +115,7 @@
        edge alignment. The code block header (filename and copy
        button) never prints. */
     .chart-card-title,
-    .paper-section p.caption {
+    .doc-section p.caption {
         text-align: center;
     }
 
@@ -127,7 +127,7 @@
     }
 
     /* Mermaid captions center like chart and table titles. */
-    .paper-figure > .mermaid + figcaption {
+    .doc-figure > .mermaid + figcaption {
         text-align: center;
     }
 
@@ -168,34 +168,34 @@
 
     /* Document rhythm lives in the paper components; print only
        retunes their leading and list geometry to the paper tokens. */
-    .paper-section .body,
-    .paper-section .detail {
+    .doc-section .body,
+    .doc-section .detail {
         line-height: calc(var(--leading-body) / var(--text-sm));
     }
 
-    .paper-section .caption {
+    .doc-section .caption {
         line-height: calc(var(--caption-leading) / var(--text-xs));
     }
 
-    .paper-section ol,
-    .paper-section ul {
+    .doc-section ol,
+    .doc-section ul {
         padding-inline-start: var(--list-text-indent);
         margin-block: calc(var(--list-spacing) / 2);
     }
 
-    .paper-section li {
+    .doc-section li {
         margin-block-end: calc(var(--list-spacing) / 4);
     }
 
     /* The first content section starts the page after the cover. */
-    .pdf-cover + .paper-section {
+    .pdf-cover + .doc-section {
         margin-block-start: 0;
     }
 
     /* Top-level sections sit in the same column as the cover
        content: 72% of the sheet width, starting at 16%. Viewport
        units resolve against the page box in paged media. */
-    .page > :is(.paper-section, .paper-header) {
+    .page > :is(.doc-section, .doc-header) {
         inline-size: 72vw;
         margin-inline-start: 7vw;
     }
@@ -204,75 +204,75 @@
        in print: each adjacent pair carries its own separation.
        Block layout fragments reliably across pages, unlike flex
        containers pushed whole to the next sheet. */
-    .paper-section {
+    .doc-section {
         display: block;
         gap: 0;
         margin-block-start: 36pt;
     }
 
-    .paper-section .paper-section {
+    .doc-section .doc-section {
         margin-block-start: 28pt;
     }
 
     /* A level-3 heading after other content starts a new stretch:
        give it more air than the in-section rhythm. */
-    .paper-section > :not(h2, h3) + h3 {
+    .doc-section > :not(h2, h3) + h3 {
         margin-block-start: 20pt;
     }
 
-    .paper-section > * + * {
+    .doc-section > * + * {
         margin-block-start: 8pt;
     }
 
-    .paper-section > p.body + p.body {
+    .doc-section > p.body + p.body {
         margin-block-start: 6pt;
     }
 
     /* Section titles step up from the body scale; subsections too. */
-    .paper-section > h2 {
+    .doc-section > h2 {
         font-size: calc(var(--text-md) * 1.1);
     }
 
-    .paper-section .paper-section > h3 {
+    .doc-section .doc-section > h3 {
         font-size: calc(var(--text-sm) * 1.1);
     }
 
 
-    .paper-section > :is(h2, h3) + p.body {
+    .doc-section > :is(h2, h3) + p.body {
         margin-block-start: 8pt;
     }
 
     /* Visual blocks stand apart from the surrounding content by a
        whole subsection's worth of air, on both sides. */
-    .paper-section > * + :is(.paper-figure, .chart-canvas, .code-block, img.paper-image),
-    .paper-section > * + div:has(> .chart-card),
-    .paper-section > * + .stack:has(> .table) {
+    .doc-section > * + :is(.doc-figure, .chart-canvas, .code-block, img.doc-image),
+    .doc-section > * + div:has(> .chart-card),
+    .doc-section > * + .stack:has(> .table) {
         margin-block-start: 28pt;
     }
 
-    .paper-figure {
+    .doc-figure {
         gap: 4pt;
     }
 
-    .paper-section > :is(.paper-figure, .chart-canvas, .code-block) + *,
-    .paper-section > div:has(> .chart-card) + * {
+    .doc-section > :is(.doc-figure, .chart-canvas, .code-block) + *,
+    .doc-section > div:has(> .chart-card) + * {
         margin-block-start: 28pt;
     }
 
-    .paper-section :is(ol, ul) {
+    .doc-section :is(ol, ul) {
         margin-block: 0;
     }
 
-    .paper-section > :is(ol, ul) + p.body {
+    .doc-section > :is(ol, ul) + p.body {
         margin-block-start: 8pt;
     }
 
     /* A list after a paragraph stands as its own block. */
-    .paper-section > p.body + :is(ol, ul) {
+    .doc-section > p.body + :is(ol, ul) {
         margin-block-start: 12pt;
     }
 
-    .paper-section > .stack:has(> .table) + * {
+    .doc-section > .stack:has(> .table) + * {
         margin-block-start: 28pt;
     }
 

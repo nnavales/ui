@@ -10,18 +10,18 @@ import { resolveLocale, type Language } from "../../internal/locale.js";
  * presentation (type scale, spacing, margins) lives in CSS layers.
  */
 
-export type PaperAuthor = {
+export type DocAuthor = {
   name: string;
   role?: string;
 };
 
-export type PaperMetadata = {
+export type DocMetadata = {
   title: string;
   /** Optional continuation of the title, rendered in the secondary color inside the same heading. The consumer decides the split. */
   titleSecondary?: string;
   brand?: string;
   logo?: string;
-  authors?: PaperAuthor[];
+  authors?: DocAuthor[];
   publishedAt?: string;
   /** Ambient background accent color (hex). Defaults to the theme accent. */
   accent?: string;
@@ -30,62 +30,62 @@ export type PaperMetadata = {
 /** Opt-in page control: start this section or block on a fresh page. */
 export type PageBreakable = { pageBreakBefore?: boolean };
 
-export type PaperHeadingBlock = PageBreakable & { type: "heading"; level: 2 | 3; text: string };
-export type PaperParagraphBlock = PageBreakable & { type: "paragraph"; text: string };
-export type PaperListBlock = PageBreakable & { type: "list"; ordered?: boolean; items: string[] };
-export type PaperImageBlock = PageBreakable & { type: "image"; src: string; alt: string; caption?: string };
-export type PaperChartBlock = PageBreakable & { type: "chart"; config: ChartConfig; caption?: string };
-export type PaperCodeBlock = PageBreakable & { type: "code"; language: string; code: string; filename?: string; caption?: string };
-export type PaperTableBlock = PageBreakable & {
+export type DocHeadingBlock = PageBreakable & { type: "heading"; level: 2 | 3; text: string };
+export type DocParagraphBlock = PageBreakable & { type: "paragraph"; text: string };
+export type DocListBlock = PageBreakable & { type: "list"; ordered?: boolean; items: string[] };
+export type DocImageBlock = PageBreakable & { type: "image"; src: string; alt: string; caption?: string };
+export type DocChartBlock = PageBreakable & { type: "chart"; config: ChartConfig; caption?: string };
+export type DocCodeBlock = PageBreakable & { type: "code"; language: string; code: string; filename?: string; caption?: string };
+export type DocTableBlock = PageBreakable & {
   type: "table";
   headers: string[];
   rows: string[][];
   align?: Array<"left" | "right">;
   caption?: string;
 };
-export type PaperDividerBlock = PageBreakable & { type: "divider" };
+export type DocDividerBlock = PageBreakable & { type: "divider" };
 /** Free-form HTML authored by the consumer, rendered exactly as given. */
-export type PaperHtmlBlock = PageBreakable & { type: "html"; html: string };
-export type PaperMermaidBlock = PageBreakable & { type: "mermaid"; code: string; title?: string; caption?: string };
+export type DocHtmlBlock = PageBreakable & { type: "html"; html: string };
+export type DocMermaidBlock = PageBreakable & { type: "mermaid"; code: string; title?: string; caption?: string };
 
-export type PaperBlock =
-  | PaperHeadingBlock
-  | PaperParagraphBlock
-  | PaperListBlock
-  | PaperImageBlock
-  | PaperTableBlock
-  | PaperChartBlock
-  | PaperCodeBlock
-  | PaperDividerBlock
-  | PaperHtmlBlock
-  | PaperMermaidBlock;
+export type DocBlock =
+  | DocHeadingBlock
+  | DocParagraphBlock
+  | DocListBlock
+  | DocImageBlock
+  | DocTableBlock
+  | DocChartBlock
+  | DocCodeBlock
+  | DocDividerBlock
+  | DocHtmlBlock
+  | DocMermaidBlock;
 
-export type PaperSection = PageBreakable & {
+export type DocSection = PageBreakable & {
   id?: string;
   title?: string;
-  children: Array<PaperBlock | PaperSection>;
+  children: Array<DocBlock | DocSection>;
 };
 
 /** Optional opening block between cover and sections: document
  *  title, intro paragraph and badges. */
-export type PaperHeader = {
+export type DocHeader = {
   eyebrow?: string;
   title: string;
   intro?: string;
   badges?: string[];
 };
 
-export type PaperDocument = {
-  metadata: PaperMetadata;
-  header?: PaperHeader;
-  sections: PaperSection[];
+export type DocDocument = {
+  metadata: DocMetadata;
+  header?: DocHeader;
+  sections: DocSection[];
 };
 
-export type PaperApi = {
+export type DocApi = {
   /** Render a document model into a `.page` element. Peers (Chart, CodeBlock) still need their own init where applicable. */
-  render(document: PaperDocument): HTMLElement;
+  render(document: DocDocument): HTMLElement;
   /** Render and append into a container. */
-  mount(container: HTMLElement, document: PaperDocument): HTMLElement;
+  mount(container: HTMLElement, document: DocDocument): HTMLElement;
 };
 
 function h<K extends keyof HTMLElementTagNameMap>(
@@ -115,7 +115,7 @@ function richText(parent: HTMLElement, text: string): void {
   if (!parent.childNodes.length) parent.textContent = text;
 }
 
-function renderCode(block: PaperCodeBlock): HTMLElement {
+function renderCode(block: DocCodeBlock): HTMLElement {
   const wrap = h("div", "code-block");
   const header = h("div", "code-block-header");
   header.append(h("span", "code-block-filename", block.filename ?? block.language));
@@ -128,8 +128,8 @@ function renderCode(block: PaperCodeBlock): HTMLElement {
   return wrap;
 }
 
-function renderImage(block: PaperImageBlock): HTMLElement {
-  const img = h("img", "paper-image");
+function renderImage(block: DocImageBlock): HTMLElement {
+  const img = h("img", "doc-image");
   img.src = block.src;
   img.alt = block.alt;
   return img;
@@ -139,20 +139,20 @@ function renderImage(block: PaperImageBlock): HTMLElement {
 // below; without a caption the media renders on its own.
 function withCaption(media: HTMLElement, caption?: string): HTMLElement {
   if (!caption) return media;
-  const figure = h("figure", "paper-figure");
+  const figure = h("figure", "doc-figure");
   const cap = h("figcaption", "caption");
   richText(cap, caption);
   figure.append(media, cap);
   return figure;
 }
 
-function renderBlock(block: PaperBlock): HTMLElement {
+function renderBlock(block: DocBlock): HTMLElement {
   const el = renderBlockContent(block);
   if (block.pageBreakBefore) el.style.breakBefore = "page";
   return el;
 }
 
-function renderBlockContent(block: PaperBlock): HTMLElement {
+function renderBlockContent(block: DocBlock): HTMLElement {
   switch (block.type) {
     case "heading": {
       const tag = block.level === 2 ? "h2" : "h3";
@@ -218,8 +218,8 @@ function renderBlockContent(block: PaperBlock): HTMLElement {
       const host = h("div", "mermaid");
       host.append(h("pre", "mermaid-source", block.code));
       if (!block.title && !block.caption) return host;
-      const figure = h("figure", "paper-figure");
-      if (block.title) figure.append(h("h3", "paper-mermaid-title", block.title));
+      const figure = h("figure", "doc-figure");
+      if (block.title) figure.append(h("h3", "doc-mermaid-title", block.title));
       figure.append(host);
       if (block.caption) figure.append(h("figcaption", "caption", block.caption));
       return figure;
@@ -227,15 +227,15 @@ function renderBlockContent(block: PaperBlock): HTMLElement {
     case "divider":
       return h("hr", "separator");
     case "html": {
-      const wrap = h("div", "paper-html");
+      const wrap = h("div", "doc-html");
       wrap.innerHTML = block.html;
       return wrap;
     }
   }
 }
 
-function renderSection(section: PaperSection, depth: number, path: string): HTMLElement {
-  const el = h("section", "paper-section");
+function renderSection(section: DocSection, depth: number, path: string): HTMLElement {
+  const el = h("section", "doc-section");
   // Sections without an explicit id still get a stable anchor
   // (sec-<path>) so internal links always have a target.
   el.id = section.id ?? `sec-${path}`;
@@ -251,7 +251,7 @@ function renderSection(section: PaperSection, depth: number, path: string): HTML
   return el;
 }
 
-function renderCover(metadata: PaperMetadata): HTMLElement {
+function renderCover(metadata: DocMetadata): HTMLElement {
   const cover = h("section", "pdf-cover");
   const content = h("div", "ambient-background-content pdf-cover-content");
 
@@ -320,24 +320,24 @@ function renderCover(metadata: PaperMetadata): HTMLElement {
   return cover;
 }
 
-function renderHeader(header: PaperHeader): HTMLElement {
-  const el = h("header", "paper-header");
-  if (header.eyebrow) el.append(h("span", "paper-header-eyebrow", header.eyebrow));
-  el.append(h("h2", "heading-2 paper-header-title", header.title));
+function renderHeader(header: DocHeader): HTMLElement {
+  const el = h("header", "doc-header");
+  if (header.eyebrow) el.append(h("span", "doc-header-eyebrow", header.eyebrow));
+  el.append(h("h2", "heading-2 doc-header-title", header.title));
   if (header.intro) {
     const intro = h("p", "detail");
     richText(intro, header.intro);
     el.append(intro);
   }
   if (header.badges?.length) {
-    const row = h("div", "paper-header-badges");
+    const row = h("div", "doc-header-badges");
     for (const badge of header.badges) row.append(h("span", "badge", badge));
     el.append(row);
   }
   return el;
 }
 
-function render(document: PaperDocument): HTMLElement {
+function render(document: DocDocument): HTMLElement {
   const root = h("main", "page");
   root.append(renderCover(document.metadata));
   if (document.header) {
@@ -353,10 +353,10 @@ function render(document: PaperDocument): HTMLElement {
   return root;
 }
 
-function mount(container: HTMLElement, document: PaperDocument): HTMLElement {
+function mount(container: HTMLElement, document: DocDocument): HTMLElement {
   const el = render(document);
   container.append(el);
   return el;
 }
 
-export const Paper: PaperApi = { render, mount };
+export const Doc: DocApi = { render, mount };

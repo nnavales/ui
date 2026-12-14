@@ -1,4 +1,4 @@
-# PDF documents — `Paper`
+# PDF documents — `Doc`
 
 ```html
 <link rel="stylesheet" href="ui-library/pdf.css" />
@@ -9,7 +9,7 @@
 ```
 
 ```js
-UI.Paper.mount(document.getElementById("doc"), {
+UI.Doc.mount(document.getElementById("doc"), {
   metadata: {
     title: "Labor market impacts of AI",
     titleSecondary: "A new measure and early evidence",
@@ -28,8 +28,8 @@ UI.Paper.mount(document.getElementById("doc"), {
 });
 ```
 
-ESM: `import { Paper } from "ui-library"`, same call.
-`Paper.render(doc)` returns the `<main class="page">` element instead
+ESM: `import { Doc } from "ui-library"`, same call.
+`Doc.render(doc)` returns the `<main class="page">` element instead
 of appending it.
 
 ## Page format

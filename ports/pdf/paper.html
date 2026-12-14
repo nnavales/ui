@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../../system/dist/ui-library-pdf.css" />
   </head>
   <body>
-    <div id="paper-root"></div>
+    <div id="doc-root"></div>
 
     <script src="../../system/dist/prism.js"></script>
     <script src="../../system/dist/echarts.js"></script>
@@ -545,8 +545,8 @@
         ],
       };
 
-      const paperEl = window.UI.Paper.render(document_);
-      document.getElementById("paper-root").append(paperEl);
+      const paperEl = window.UI.Doc.render(document_);
+      document.getElementById("doc-root").append(paperEl);
 
     </script>
   </body>

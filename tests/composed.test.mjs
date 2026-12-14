@@ -723,33 +723,33 @@ describe("AmbientBackground", () => {
     });
   });
 
-  describe("Paper", () => {
+  describe("Doc", () => {
     it("renders a document model with cover, nested sections and escaped text", async () => {
-      const loaded = await loadCatalog(browser, { only: "paper", viewport: DESKTOP });
+      const loaded = await loadCatalog(browser, { only: "doc", viewport: DESKTOP });
       try {
         const { page, errors } = loaded;
         const body = page.locator(".story-body");
         assert.equal((await body.locator(".pdf-cover-title").innerText()).trim(), "Título primario: secundario en gris");
         assert.equal((await body.locator(".pdf-cover-title-secondary").innerText()).trim(), "secundario en gris");
-        assert.match(await body.locator(".paper-header-title").innerText(), /bloque inicial/);
-        assert.ok((await body.locator(".paper-header .badge").count()) >= 1, "header badges render");
+        assert.match(await body.locator(".doc-header-title").innerText(), /bloque inicial/);
+        assert.ok((await body.locator(".doc-header .badge").count()) >= 1, "header badges render");
         assert.equal(await body.locator(".pdf-cover-rule").count(), 1, "cover rule renders below the title");
         assert.match(await body.locator(".pdf-cover-authors").first().innerText(), /Autora Uno/);
         assert.equal(await body.locator(".pdf-cover-ambient").getAttribute("data-accent"), "#7c3aed");
         assert.equal(await body.locator(".pdf-cover-authors").count(), 2, "authors stack one above the other");
         assert.ok((await body.locator("h3.heading-3").count()) >= 2, "nested sections and heading blocks render at level 3");
-        assert.ok((await body.locator("img.paper-image").count()) >= 2, "standalone and figure images render");
-        assert.equal(await body.locator("figure.paper-figure").count(), 4, "chart, image, code and mermaid figures render");
-        assert.ok((await body.locator(".paper-html").count()) >= 1, "free HTML block renders");
+        assert.ok((await body.locator("img.doc-image").count()) >= 2, "standalone and figure images render");
+        assert.equal(await body.locator("figure.doc-figure").count(), 4, "chart, image, code and mermaid figures render");
+        assert.ok((await body.locator(".doc-html").count()) >= 1, "free HTML block renders");
         assert.equal(await body.locator('a[href="https://example.com"]').count(), 1, "inline link renders as anchor");
         assert.ok((await body.locator(".mermaid .mermaid-source").count()) >= 1, "mermaid block renders its source");
-        assert.match(await body.locator(".paper-mermaid-title").first().innerText(), /Diagrama de ejemplo/);
-        assert.ok((await body.locator('.paper-section[style*="break-before"]').count()) >= 1, "pageBreakBefore applies a forced page break");
+        assert.match(await body.locator(".doc-mermaid-title").first().innerText(), /Diagrama de ejemplo/);
+        assert.ok((await body.locator('.doc-section[style*="break-before"]').count()) >= 1, "pageBreakBefore applies a forced page break");
         assert.equal(await body.locator("#sec-2").count(), 1, "sections without id get a generated anchor");
         assert.equal(await body.locator("section script").count(), 0, "text is escaped, never parsed as markup");
-        assert.match(await body.locator(".paper-section").first().innerText(), /<etiquetas>/);
-        assert.ok((await body.locator(".paper-figure svg").count()) >= 1, "chart figure renders");
-        assert.match(await body.locator(".code-block-content code").first().innerText(), /Paper\.render/);
+        assert.match(await body.locator(".doc-section").first().innerText(), /<etiquetas>/);
+        assert.ok((await body.locator(".doc-figure svg").count()) >= 1, "chart figure renders");
+        assert.match(await body.locator(".code-block-content code").first().innerText(), /Doc\.render/);
         assert.equal(await body.locator('th[data-numeric=""]').count(), 1, "right-aligned column is marked");
         assertNoErrors(errors, "paper render");
       } finally {
