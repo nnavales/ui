@@ -745,6 +745,7 @@ describe("AmbientBackground", () => {
         assert.ok((await body.locator(".mermaid .mermaid-source").count()) >= 1, "mermaid block renders its source");
         assert.match(await body.locator(".paper-mermaid-title").first().innerText(), /Diagrama de ejemplo/);
         assert.ok((await body.locator('.paper-section[style*="break-before"]').count()) >= 1, "pageBreakBefore applies a forced page break");
+        assert.equal(await body.locator("#sec-2").count(), 1, "sections without id get a generated anchor");
         assert.equal(await body.locator("section script").count(), 0, "text is escaped, never parsed as markup");
         assert.match(await body.locator(".paper-section").first().innerText(), /<etiquetas>/);
         assert.ok((await body.locator(".paper-figure svg").count()) >= 1, "chart figure renders");

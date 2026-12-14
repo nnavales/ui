@@ -236,17 +236,19 @@ function renderBlockContent(block: PaperBlock): HTMLElement {
   }
 }
 
-function renderSection(section: PaperSection, depth: number): HTMLElement {
+function renderSection(section: PaperSection, depth: number, path: string): HTMLElement {
   const el = h("section", "paper-section");
-  if (section.id) el.id = section.id;
+  // Sections without an explicit id still get a stable anchor
+  // (sec-<path>) so internal links always have a target.
+  el.id = section.id ?? `sec-${path}`;
   if (section.title) {
     const titleEl = h(depth === 0 ? "h2" : "h3", depth === 0 ? "heading-2" : "heading-3");
     richText(titleEl, section.title);
     el.append(titleEl);
   }
-  for (const child of section.children) {
-    el.append("type" in child ? renderBlock(child) : renderSection(child, depth + 1));
-  }
+  section.children.forEach((child, index) => {
+    el.append("type" in child ? renderBlock(child) : renderSection(child, depth + 1, `${path}-${index + 1}`));
+  });
   if (section.pageBreakBefore) el.style.breakBefore = "page";
   return el;
 }
@@ -351,7 +353,9 @@ function render(document: PaperDocument): HTMLElement {
   if (document.header) {
     root.append(renderHeader(document.header));
   }
-  for (const section of document.sections) root.append(renderSection(section, 0));
+  document.sections.forEach((section, index) => {
+    root.append(renderSection(section, 0, String(index + 1)));
+  });
   // Peers initialize with the render: code highlighting and diagram
   // rendering need no extra consumer calls (manual init stays a no-op).
   CodeBlock.init(root);
