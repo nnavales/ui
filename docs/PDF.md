@@ -32,25 +32,11 @@ ESM: `import { Paper } from "ui-library"`, same call.
 `Paper.render(doc)` returns the `<main class="page">` element instead
 of appending it.
 
-## Types
+## Model
 
-```ts
-type PaperDocument = {
-  metadata: PaperMetadata;
-  header?: PaperHeader;
-  sections: PaperSection[];
-};
-
-type PaperSection = PageBreakable & {
-  id?: string;
-  title?: string;
-  children: Array<PaperBlock | PaperSection>;
-};
-
-type PageBreakable = { pageBreakBefore?: boolean };
-```
-
-Sections without `id` get a generated anchor (`sec-2-1`, by position).
+- `sections[]`: `{ id?, title?, children[] }`, nestable without limit.
+  Sections without `id` get a generated anchor (`sec-2-1`, by position)
+  so internal links always resolve.
 
 ### Metadata
 
@@ -68,14 +54,12 @@ Sections without `id` get a generated anchor (`sec-2-1`, by position).
 
 Optional block after the cover, outside the sections:
 
-```ts
-type PaperHeader = {
-  eyebrow?: string;
-  title: string;
-  intro?: string;
-  badges?: string[];
-};
-```
+| Field | Type | Notes |
+| --- | --- | --- |
+| `eyebrow?` | `string` | Small caps kicker above the title |
+| `title` | `string` (required) | Block title |
+| `intro?` | `string` | Opening paragraph |
+| `badges?` | `string[]` | Pill badges under the intro |
 
 ### Blocks
 
