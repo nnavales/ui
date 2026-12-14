@@ -2,8 +2,6 @@
 
 ```html
 <link rel="stylesheet" href="ui-library/pdf.css" />
-<script src="prism.js"></script>
-<script src="echarts.js"></script>
 <script src="ui-library.js"></script>
 <div id="doc"></div>
 ```
