@@ -67,11 +67,11 @@ export type PaperSection = PageBreakable & {
 };
 
 /** Optional opening block between cover and sections: document
- *  title, lead paragraph, badges and byline. */
+ *  title, intro paragraph and badges. */
 export type PaperHeader = {
   eyebrow?: string;
   title: string;
-  lead?: string;
+  intro?: string;
   badges?: string[];
 };
 
@@ -324,10 +324,10 @@ function renderHeader(header: PaperHeader): HTMLElement {
   const el = h("header", "paper-header");
   if (header.eyebrow) el.append(h("span", "paper-header-eyebrow", header.eyebrow));
   el.append(h("h2", "heading-2 paper-header-title", header.title));
-  if (header.lead) {
-    const lead = h("p", "detail");
-    richText(lead, header.lead);
-    el.append(lead);
+  if (header.intro) {
+    const intro = h("p", "detail");
+    richText(intro, header.intro);
+    el.append(intro);
   }
   if (header.badges?.length) {
     const row = h("div", "paper-header-badges");
