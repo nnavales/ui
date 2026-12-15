@@ -2,9 +2,9 @@
 // Render the built web port to PDF using the library's own print layer.
 // Uses the system Chromium via playwright-core (no browser download).
 import { chromium } from "playwright-core";
-import { basename, resolve, dirname } from "node:path";
+import { basename, relative, resolve, sep, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -19,11 +19,39 @@ const output = resolve(ROOT, flag("--out", "ports/pdf/out/web.pdf"));
 const theme = flag("--theme", "light");
 mkdirSync(dirname(output), { recursive: true });
 
+// JSON input: a DocDocument ({ metadata, sections[], lang? }) rendered
+// through a temporary page next to the JSON, so relative assets in the
+// document resolve from the JSON's own directory.
+const isJsonInput = input.toLowerCase().endsWith(".json");
+let inputPath = input;
+let jsonTempHtml = "";
+if (isJsonInput) {
+  const parsed = JSON.parse(readFileSync(input, "utf8"));
+  if (!parsed || typeof parsed !== "object" || !parsed.metadata || !Array.isArray(parsed.sections)) {
+    throw new Error(`JSON input must be a DocDocument { metadata, sections[] }: ${input}`);
+  }
+  const { lang, ...doc } = parsed;
+  const jsonDir = dirname(input);
+  jsonTempHtml = resolve(jsonDir, ".doc-export-input.html");
+  const distRel = relative(jsonDir, resolve(ROOT, "system/dist")).split(sep).join("/");
+  const pageTitle = (typeof doc.metadata.title === "string" ? doc.metadata.title : "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+  const pageLang = typeof lang === "string" && lang ? lang.replaceAll('"', "") : "en";
+  writeFileSync(
+    jsonTempHtml,
+    `<!doctype html>\n<html lang="${pageLang}" data-theme="light">\n<head>\n<meta charset="utf-8">\n<title>${pageTitle}</title>\n<link rel="stylesheet" href="${distRel}/ui-library-pdf.css">\n<script src="${distRel}/ui-library-pdf.js"></script>\n</head>\n<body>\n<main id="doc"></main>\n<script>window.UI.Doc.mount(document.getElementById("doc"), ${JSON.stringify(doc).replaceAll("</script", "<\\/script")});</script>\n</body>\n</html>\n`,
+  );
+  inputPath = jsonTempHtml;
+}
+
 // Static web mode (--html): also write a single-file web copy next
 // to the PDF, serialized from the fully rendered page below (charts,
 // code and diagrams already painted, source scripts stripped) with
-// the print layer inlined and applied on screen. Only the ambient
-// is revived live, from the bundle inlined into the copy.
+// the print layer inlined and applied on screen. The hero ambient
+// (when the document has no image) is revived live from the bundle
+// inlined into the copy.
 const htmlMode = args.includes("--html");
 const htmlOut = /\.pdf$/i.test(output) ? output.replace(/\.pdf$/i, ".html") : `${output}.html`;
 
@@ -79,7 +107,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-web-security", "--allow-file-access-from-files"],
 });
 const page = await browser.newPage();
-await page.goto(pathToFileURL(input).href, { waitUntil: "networkidle" });
+await page.goto(pathToFileURL(inputPath).href, { waitUntil: "networkidle" });
 await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
 await page.emulateMedia({ media: "print" });
 // Match the full A4 sheet width while JS callbacks can still run, so
@@ -100,7 +128,7 @@ if (htmlMode) {
   // omitted: charts, code and diagrams are already painted, so the
   // copy needs no runtime packages at view time. The cover brand is
   // kept for the web header. The print pass runs as for the PDF.
-  await page.goto(pathToFileURL(input).href, { waitUntil: "networkidle" });
+  await page.goto(pathToFileURL(inputPath).href, { waitUntil: "networkidle" });
   await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
   await page.emulateMedia({ media: "print" });
   await page.setViewportSize({ width: 794, height: 1123 });
@@ -709,4 +737,5 @@ main.page {
   console.log(`pdf port (html): ${htmlOut}`);
 }
 await browser.close();
+if (jsonTempHtml) rmSync(jsonTempHtml, { force: true });
 console.log(`pdf port: ${output}`);

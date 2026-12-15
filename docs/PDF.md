@@ -129,6 +129,10 @@ Passed through to `Chart.create`, in either form:
   Serve over http (or launch Chromium with file-access flags) so the
   lazy Pele chunk next to the classic bundle loads.
   Working recipe: `ports/pdf/export.mjs` in this repository.
+- From JSON: `export.mjs --input <doc.json> --out <doc.pdf> --html`
+  renders a DocDocument (`{ metadata, sections[] }`, optional
+  top-level `lang`) through a temporary page next to the JSON, so
+  relative assets resolve from the JSON's directory.
 - Static web copy: `export.mjs --html` also writes a single-file
   HTML copy next to the PDF, serialized from the rendered page
   (charts, code and diagrams already painted, fonts inlined) with
