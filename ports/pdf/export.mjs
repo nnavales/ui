@@ -63,7 +63,7 @@ if (args.includes("--html")) {
   // toward its printed look. Heights stay exactly as on paper.
   const webStyle = `<style>
 main.page { max-inline-size: 1024px; }
-.pdf-cover-ambient { opacity: 0.55; }
+.pdf-cover-ambient { opacity: 0.35; }
 .pdf-cover-content { margin-inline: auto; }
 .page > .doc-section,
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
