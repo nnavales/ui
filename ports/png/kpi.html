@@ -5,15 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") || "dark";</script>
     <title>Post — KPI</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152). Fondo ambient opcional (USE_AMBIENT).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Kicker.
-         2) Centro: etiqueta → número → bajada → variación.
-         3) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
     <style>
@@ -31,30 +23,50 @@
     <main class="post post-ambient-host">
       <div class="ambient-background-content post-flow">
       <header class="post-header">
-        <p class="post-kicker">EDIT: sección</p>
+        <p class="post-kicker"></p>
       </header>
 
       <div class="kpi-wrap">
-        <p class="kpi-label">EDIT: nombre de la métrica</p>
+        <p class="kpi-label"></p>
         <p class="kpi-value">1.000.000</p>
-        <p class="kpi-sub">EDIT: el hito en una línea, sin vueltas.</p>
-        <p class="kpi-delta"><span class="delta up">▲ 24% vs. año anterior</span></p>
+        <p class="kpi-sub"></p>
+        <p class="kpi-delta"><span class="delta up"></span></p>
       </div>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
       </div>
     </main>
     <script src="../../system/dist/ui-library.js"></script>
     <script>
-      // EDIT: false = fondo plano, sin ambient.
-      const USE_AMBIENT = true;
-      if (USE_AMBIENT) {
+      if (window.POST_DATA?.ambient !== false) {
         const ambient = window.UI.AmbientBackground.create({ accent: "8f7ff5", className: "post-ambient-fill" });
         document.querySelector(".post").prepend(ambient);
         window.UI.AmbientBackground.init(document.querySelector(".post"));
+      }
+    </script>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        const setAll = (sel, values) => document.querySelectorAll(sel).forEach((el, i) => { if (values?.[i] != null) el.textContent = values[i]; });
+        const setFooter = () => {
+          set(".post-brand", POST.footer?.[0]);
+          const srcEl = document.querySelector(".post-footer span:last-child");
+          if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+        };
+        set(".post-kicker", POST.kicker);
+        set(".kpi-label", POST.label);
+        set(".kpi-value", POST.value != null ? String(POST.value) : null);
+        set(".kpi-sub", POST.support);
+        const delta = document.querySelector(".kpi-delta .delta");
+        if (delta) {
+          if (POST.delta != null) delta.textContent = POST.delta;
+          delta.className = "delta " + (POST.deltaTone === "down" ? "down" : "up");
+        }
+        setFooter();
       }
     </script>
   </body>

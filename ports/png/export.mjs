@@ -6,7 +6,7 @@
 import { chromium } from "playwright-core";
 import { parse, resolve, dirname, basename } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { mkdirSync, existsSync } from "node:fs";
+import { mkdirSync, existsSync, readFileSync } from "node:fs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -33,6 +33,73 @@ const input = resolveTemplate(templateFlag || inputFlag);
 if (!existsSync(input)) {
   console.error(`png port: input not found: ${input}`);
   process.exit(1);
+}
+
+const dataFlag = flag("--data", "");
+let postData;
+if (dataFlag) {
+  const dataPath = resolve(ROOT, dataFlag);
+  try {
+    postData = JSON.parse(readFileSync(dataPath, "utf8"));
+  } catch (error) {
+    console.error(`png port: cannot read --data ${dataPath}: ${error.message}`);
+    process.exit(1);
+  }
+  if (!postData || typeof postData !== "object" || Array.isArray(postData)) {
+    console.error(`png port: --data must be a JSON object: ${dataPath}`);
+    process.exit(1);
+  }
+}
+
+// Data is the only input a template takes: required fields per template,
+// unknown fields rejected so typos fail here instead of rendering empty.
+const SCHEMAS = {
+  agenda: [["days"], ["kicker", "title", "subtitle", "footer"]],
+  "breaking-news": [["title"], ["pill", "time", "support", "source", "footer", "ambient"]],
+  chart: [["data"], ["preset", "palette", "labels", "barWidth", "kicker", "title", "subtitle", "footer"]],
+  code: [["code"], ["language", "kicker", "title", "subtitle", "footer"]],
+  diagram: [["source"], ["kicker", "title", "footer"]],
+  "fact-check": [["verdict", "claim"], ["kicker", "verdictColor", "verdictSub", "evidence", "source", "footer"]],
+  hemicycle: [["parties"], ["kicker", "title", "subtitle", "footer"]],
+  kpi: [["label", "value"], ["kicker", "support", "delta", "deltaTone", "footer", "ambient"]],
+  map: [["regions", "list"], ["title", "heading", "footer", "palette"]],
+  "market-quote": [["price", "chart"], ["kicker", "delta", "deltaTone", "stats", "footer", "ambient"]],
+  "myth-vs-reality": [["mito", "realidad"], ["kicker", "title", "footer"]],
+  "open-graph": [["title"], ["pill", "description", "media", "handle", "site", "ambient"]],
+  pictogram: [["filled", "total"], ["kicker", "title", "fraction", "note", "cols", "footer"]],
+  poll: [["options"], ["kicker", "title", "note", "footer"]],
+  quadrant: [["data"], ["labels", "title", "footer"]],
+  quote: [["quote", "name"], ["role", "initials", "footer"]],
+  ranking: [["rows"], ["kicker", "title", "subtitle", "footer"]],
+  table: [["headers", "rows"], ["kicker", "title", "subtitle", "note", "footer"]],
+  "thread-cover": [["title"], ["pill", "support", "handle", "cta", "ambient"]],
+  tierlist: [["rows"], ["title", "footer"]],
+  timeline: [["items"], ["kicker", "title", "footer"]],
+};
+if (templateMode) {
+  if (!dataFlag) {
+    console.error("png port: --data is required for templates (see ports/png/examples/)");
+    process.exit(1);
+  }
+  const schema = SCHEMAS[basename(input, ".html")];
+  if (schema) {
+    const [required, optional] = schema;
+    const allowed = new Set([...required, ...optional]);
+    const unknown = Object.keys(postData).filter((key) => !allowed.has(key));
+    const missing = required.filter((key) => postData[key] === undefined);
+    if (unknown.length) {
+      console.error(`png port: unknown --data field(s) for ${basename(input, ".html")}: ${unknown.join(", ")} (allowed: ${[...allowed].join(", ")})`);
+      process.exit(1);
+    }
+    if (missing.length) {
+      console.error(`png port: missing required --data field(s): ${missing.join(", ")}`);
+      process.exit(1);
+    }
+    if (postData.deltaTone !== undefined && postData.deltaTone !== "up" && postData.deltaTone !== "down") {
+      console.error(`png port: deltaTone must be "up" or "down"`);
+      process.exit(1);
+    }
+  }
 }
 
 const width = Number(flag("--width", String(templateMode ? WIDTH : 1280)));
@@ -74,6 +141,10 @@ try {
     });
     // Pass the theme by URL so templates can set it before their own
     // scripts run (ambient shaders capture theme tokens at init).
+    // --data is injected the same way, before any template script.
+    if (postData !== undefined) {
+      await page.addInitScript((data) => { window.POST_DATA = data; }, postData);
+    }
     const target = pathToFileURL(input);
     if (templateMode) target.searchParams.set("theme", theme);
     await page.goto(target.href, { waitUntil: "networkidle" });

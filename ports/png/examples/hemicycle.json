@@ -1,0 +1,36 @@
+{
+  "kicker": "EDIT: sección",
+  "title": "EDIT: título del hemiciclo",
+  "subtitle": "EDIT: composición de la cámara, en una línea.",
+  "parties": [
+    {
+      "name": "Partido A",
+      "seats": 142,
+      "color": "var(--accent-red)"
+    },
+    {
+      "name": "Partido B",
+      "seats": 98,
+      "color": "var(--accent-sky)"
+    },
+    {
+      "name": "Partido C",
+      "seats": 61,
+      "color": "var(--accent-yellow)"
+    },
+    {
+      "name": "Partido D",
+      "seats": 32,
+      "color": "var(--accent-green)"
+    },
+    {
+      "name": "Partido E",
+      "seats": 17,
+      "color": "var(--accent-rose)"
+    }
+  ],
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ]
+}

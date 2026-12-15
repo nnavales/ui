@@ -1,0 +1,17 @@
+{
+  "kicker": "EDIT: FACT-CHECK",
+  "verdict": "FALSO",
+  "verdictColor": "var(--accent-red)",
+  "verdictSub": "EDIT: exagerado, pero con un fondo real.",
+  "claim": "“EDIT: la afirmación textual que se está verificando, tal cual se dijo.”",
+  "evidence": [
+    "EDIT: evidencia a favor, con su dato.",
+    "EDIT: evidencia en contra, con su dato.",
+    "EDIT: conclusión en una línea."
+  ],
+  "source": "EDIT: fuentes consultadas · fecha de verificación",
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ]
+}

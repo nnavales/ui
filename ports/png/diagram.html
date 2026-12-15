@@ -4,15 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Post — diagrama</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Encabezado.
-         2) Diagrama de cajas y flechas.
-         3) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
     <style>
@@ -23,29 +15,41 @@
   <body>
     <main class="post">
       <header class="post-header">
-        <p class="post-kicker">EDIT: sección</p>
+        <p class="post-kicker"></p>
         <h1 class="post-title post-title-sm">EDIT: título del diagrama</h1>
       </header>
 
       <div class="post-body diagram-body">
-        <!-- EDIT: sintaxis mermaid flowchart. LR = horizontal, TD = vertical. -->
+
         <div class="mermaid" aria-label="Diagrama de cajas y flechas">
-          <pre class="mermaid-source">flowchart LR
-  A[Inicio] --&gt; B{¿Condición?}
-  B --&gt;|Sí| C[Proceso]
-  B --&gt;|No| D[Alternativa]
-  C --&gt; E[Fin]
-  D --&gt; E</pre>
+          <pre class="mermaid-source"></pre>
           <div class="mermaid-render"></div>
         </div>
       </div>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
     </main>
     <script src="../../system/dist/ui-library.js"></script>
-    <script>window.UI.Mermaid.init(document);</script>
+    <script>
+      if (window.POST_DATA?.source != null) {
+        document.querySelector(".mermaid-source").textContent = window.POST_DATA.source;
+        window.UI.Mermaid.init(document);
+      }
+    </script>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        set(".post-kicker", POST.kicker);
+        set(".post-title", POST.title);
+        set(".post-subtitle", POST.subtitle);
+        set(".post-brand", POST.footer?.[0]);
+        const srcEl = document.querySelector(".post-footer span:last-child");
+        if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+      }
+    </script>
   </body>
 </html>

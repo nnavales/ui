@@ -4,16 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Post — encuesta</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Encabezado: kicker → pregunta.
-         2) Opciones: nombre → porcentaje → barra.
-         3) Nota de ficha técnica.
-         4) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
     <style>
@@ -28,17 +19,13 @@
   <body>
     <main class="post">
       <header class="post-header">
-        <p class="post-kicker">EDIT: sección</p>
+        <p class="post-kicker"></p>
         <h1 class="post-title post-title-sm">EDIT: la pregunta de la encuesta</h1>
       </header>
 
       <div class="post-body">
-        <!-- EDIT: width del fill = porcentaje de esa opción. -->
-        <div class="enc-row">
-          <p class="enc-head"><span>EDIT: opción A</span><span class="enc-pct">42%</span></p>
-          <span class="enc-track"><span class="enc-fill" style="inline-size: 42%; background: var(--accent-red)"></span></span>
-        </div>
-        <div class="enc-row">
+
+                <div class="enc-row">
           <p class="enc-head"><span>EDIT: opción B</span><span class="enc-pct">31%</span></p>
           <span class="enc-track"><span class="enc-fill" style="inline-size: 31%; background: var(--accent-sky)"></span></span>
         </div>
@@ -50,13 +37,56 @@
           <p class="enc-head"><span>EDIT: opción D</span><span class="enc-pct">9%</span></p>
           <span class="enc-track"><span class="enc-fill" style="inline-size: 9%; background: var(--accent-yellow)"></span></span>
         </div>
-        <p class="enc-note">EDIT: encuesta propia · n=1.200 · fecha</p>
+        <p class="enc-note"></p>
       </div>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
     </main>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        const setAll = (sel, values) => document.querySelectorAll(sel).forEach((el, i) => { if (values?.[i] != null) el.textContent = values[i]; });
+        const setFooter = () => {
+          set(".post-brand", POST.footer?.[0]);
+          const srcEl = document.querySelector(".post-footer span:last-child");
+          if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+        };
+        set(".post-kicker", POST.kicker);
+        set(".post-title", POST.title);
+        const note = document.querySelector(".enc-note");
+        if (Array.isArray(POST.options)) {
+          const colors = ["var(--accent-red)", "var(--accent-sky)", "var(--accent-lilac)", "var(--accent-yellow)"];
+          const rows = POST.options.map((opt, i) => {
+            const row = document.createElement("div");
+            row.className = "enc-row";
+            const head = document.createElement("p");
+            head.className = "enc-head";
+            const label = document.createElement("span");
+            label.textContent = opt.label ?? "";
+            const pct = document.createElement("span");
+            pct.className = "enc-pct";
+            pct.textContent = opt.pct != null ? `${opt.pct}%` : "";
+            head.append(label, pct);
+            const track = document.createElement("span");
+            track.className = "enc-track";
+            const fill = document.createElement("span");
+            fill.className = "enc-fill";
+            fill.style.inlineSize = `${opt.pct ?? 0}%`;
+            fill.style.background = opt.color || colors[i % colors.length];
+            track.append(fill);
+            row.append(head, track);
+            return row;
+          });
+          document.querySelectorAll(".enc-row").forEach((el) => el.remove());
+          for (const row of rows) note.before(row);
+        }
+        set(".enc-note", POST.note);
+        setFooter();
+      }
+    </script>
   </body>
 </html>

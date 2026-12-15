@@ -4,16 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Post — hemiciclo</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Encabezado: kicker → título → subtítulo.
-         2) Semicírculo de bancas.
-         3) Leyenda: punto → nombre → bancas.
-         4) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
     <style>
@@ -28,7 +19,7 @@
   <body>
     <main class="post">
       <header class="post-header">
-        <p class="post-kicker">EDIT: sección</p>
+        <p class="post-kicker"></p>
         <h1 class="post-title post-title-sm">EDIT: título del hemiciclo</h1>
         <p class="post-subtitle">EDIT: composición de la cámara, en una línea.</p>
       </header>
@@ -39,20 +30,12 @@
       </div>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
     </main>
     <script>
-      // EDIT: bancas por partido. Los colores van en style para que
-      // las variables del tema resuelvan en el SVG.
-      const PARTIES = [
-        { name: "Partido A", seats: 142, color: "var(--accent-red)" },
-        { name: "Partido B", seats: 98, color: "var(--accent-sky)" },
-        { name: "Partido C", seats: 61, color: "var(--accent-yellow)" },
-        { name: "Partido D", seats: 32, color: "var(--accent-green)" },
-        { name: "Partido E", seats: 17, color: "var(--accent-rose)" },
-      ];
+      const PARTIES = window.POST_DATA?.parties || [];
       const svg = document.getElementById("hemicycle");
       const legend = document.getElementById("hemi-legend");
       const NS = "http://www.w3.org/2000/svg";
@@ -95,6 +78,18 @@
         count.textContent = p.seats;
         item.append(sw, label, count);
         legend.append(item);
+      }
+    </script>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        set(".post-kicker", POST.kicker);
+        set(".post-title", POST.title);
+        set(".post-subtitle", POST.subtitle);
+        set(".post-brand", POST.footer?.[0]);
+        const srcEl = document.querySelector(".post-footer span:last-child");
+        if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
       }
     </script>
   </body>

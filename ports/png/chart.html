@@ -4,24 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Post — gráfico</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Encabezado: kicker → título → subtítulo.
-         2) Gráfico.
-         3) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
   </head>
   <body>
     <main class="post">
       <header class="post-header">
-        <p class="post-kicker">EDIT: sección</p>
-        <h1 class="post-title">EDIT: título del post</h1>
-        <p class="post-subtitle">EDIT: la conclusión en una línea, opcional.</p>
+        <p class="post-kicker"></p>
+        <h1 class="post-title"></h1>
+        <p class="post-subtitle"></p>
       </header>
 
       <div class="post-body post-chart">
@@ -29,32 +21,36 @@
       </div>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
     </main>
 
     <script src="../../system/dist/ui-library.js"></script>
     <script>
-      // EDIT: preset y datos (sin título ni descripción: hablan las etiquetas).
-      // Presets: Chart.presets. labels: true imprime los valores.
-      // Barras horizontales: "bar-horizontal-stacked", labels {name, description}
-      // (descripción bajo el nombre), barWidth ~28. Una serie = barras simples.
-      // Series con paleta del tema; un solo color vía palette.
-      window.UI.Chart.mount(document.getElementById("chart"), {
-        preset: "bar",
-        data: {
-          labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
-          series: [{ name: "Sesiones", data: [18, 24, 21, 32, 28, 36] }],
-        },
-        // EDIT: sin leyenda en PNG. Con varias líneas, el preset
-        // etiqueta nombre y valor final en el extremo de cada una.
-        legend: false,
-        labels: true,
-        // EDIT: grosor de barra en px lógicos (56 = 112 en el PNG 2048px).
-        // Bajalo para gráficos agrupados o con muchas categorías.
-        barWidth: 56,
-      });
+      const POST = window.POST_DATA || {};
+      if (POST.data) {
+        window.UI.Chart.mount(document.getElementById("chart"), {
+          preset: POST.preset,
+          palette: POST.palette,
+          data: POST.data,
+          legend: false,
+          labels: POST.labels ?? true,
+          barWidth: POST.barWidth ?? 56,
+        });
+      }
+    </script>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        set(".post-kicker", POST.kicker);
+        set(".post-title", POST.title);
+        set(".post-subtitle", POST.subtitle);
+        set(".post-brand", POST.footer?.[0]);
+        const srcEl = document.querySelector(".post-footer span:last-child");
+        if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+      }
     </script>
   </body>
 </html>

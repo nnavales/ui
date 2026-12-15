@@ -1,0 +1,31 @@
+{
+  "kicker": "EDIT: sección",
+  "title": "EDIT: la pregunta de la encuesta",
+  "options": [
+    {
+      "label": "EDIT: opción A",
+      "pct": 42,
+      "color": "var(--accent-red)"
+    },
+    {
+      "label": "EDIT: opción B",
+      "pct": 31,
+      "color": "var(--accent-sky)"
+    },
+    {
+      "label": "EDIT: opción C",
+      "pct": 18,
+      "color": "var(--accent-lilac)"
+    },
+    {
+      "label": "EDIT: opción D",
+      "pct": 9,
+      "color": "var(--accent-yellow)"
+    }
+  ],
+  "note": "EDIT: encuesta propia · n=1.200 · fecha",
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ]
+}

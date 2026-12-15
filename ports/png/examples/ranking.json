@@ -1,0 +1,31 @@
+{
+  "kicker": "EDIT: sección",
+  "title": "EDIT: título del ranking",
+  "subtitle": "EDIT: la unidad de medida, en una línea.",
+  "rows": [
+    {
+      "name": "EDIT: primero",
+      "value": "EDIT: 100"
+    },
+    {
+      "name": "EDIT: segundo",
+      "value": "EDIT: 78"
+    },
+    {
+      "name": "EDIT: tercero",
+      "value": "EDIT: 61"
+    },
+    {
+      "name": "EDIT: cuarto",
+      "value": "EDIT: 47"
+    },
+    {
+      "name": "EDIT: quinto",
+      "value": "EDIT: 32"
+    }
+  ],
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ]
+}

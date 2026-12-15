@@ -1,0 +1,16 @@
+{
+  "kicker": "EDIT: sección",
+  "title": "EDIT: título del mito",
+  "mito": {
+    "statement": "EDIT: lo que se suele decir, en una frase corta.",
+    "support": "EDIT: el matiz o el origen del mito, si suma."
+  },
+  "realidad": {
+    "statement": "EDIT: lo que dicen los datos, en una frase corta.",
+    "support": "EDIT: el número que lo respalda."
+  },
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ]
+}

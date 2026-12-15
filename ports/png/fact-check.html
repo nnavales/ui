@@ -4,15 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Post — fact-check</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Kicker.
-         2) Veredicto | afirmación → evidencia → fuentes.
-         3) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
     <style>
@@ -36,25 +28,60 @@
 
       <div class="fc-body">
         <div class="fc-verdict">
-          <!-- EDIT: veredicto y su color de accent (red=FALSO, green=VERDADERO, yellow=DUDOSO). -->
-          <span class="fc-stamp">FALSO</span>
-          <p class="fc-verdict-sub">EDIT: exagerado, pero con un fondo real.</p>
+
+          <span class="fc-stamp"></span>
+          <p class="fc-verdict-sub"></p>
         </div>
         <div class="fc-main">
-          <blockquote class="fc-claim">&ldquo;EDIT: la afirmación textual que se está verificando, tal cual se dijo.&rdquo;</blockquote>
+          <blockquote class="fc-claim">&ldquo;&rdquo;</blockquote>
           <ul class="fc-evidence">
-            <li>EDIT: evidencia a favor, con su dato.</li>
-            <li>EDIT: evidencia en contra, con su dato.</li>
-            <li>EDIT: conclusión en una línea.</li>
+            <li></li>
+            <li></li>
+            <li></li>
           </ul>
-          <p class="fc-source">EDIT: fuentes consultadas · fecha de verificación</p>
+          <p class="fc-source"></p>
         </div>
       </div>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
     </main>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        const setAll = (sel, values) => document.querySelectorAll(sel).forEach((el, i) => { if (values?.[i] != null) el.textContent = values[i]; });
+        const setFooter = () => {
+          set(".post-brand", POST.footer?.[0]);
+          const srcEl = document.querySelector(".post-footer span:last-child");
+          if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+        };
+        set(".post-kicker", POST.kicker);
+        const stamp = document.querySelector(".fc-stamp");
+        if (stamp) {
+          if (POST.verdict != null) stamp.textContent = POST.verdict;
+          if (POST.verdictColor) {
+            stamp.style.background = POST.verdictColor;
+            stamp.style.outlineColor = POST.verdictColor;
+            const claim = document.querySelector(".fc-claim");
+            if (claim) claim.style.borderInlineStartColor = POST.verdictColor;
+          }
+        }
+        set(".fc-verdict-sub", POST.verdictSub);
+        set(".fc-claim", POST.claim);
+        const list = document.querySelector(".fc-evidence");
+        if (list && Array.isArray(POST.evidence)) {
+          list.replaceChildren(...POST.evidence.map((text) => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            return li;
+          }));
+        }
+        set(".fc-source", POST.source);
+        setFooter();
+      }
+    </script>
   </body>
 </html>

@@ -4,16 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Post — pictograma</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Encabezado.
-         2) Fracción | grilla de figuras.
-         3) Nota.
-         4) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
     <style>
@@ -26,7 +17,7 @@
   <body>
     <main class="post">
       <header class="post-header">
-        <p class="post-kicker">EDIT: sección</p>
+        <p class="post-kicker"></p>
         <h1 class="post-title post-title-sm">EDIT: título del pictograma</h1>
       </header>
 
@@ -37,18 +28,18 @@
       <p class="pic-note">EDIT: cada figura es una de cada EDIT: 48 personas relevadas.</p>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
     </main>
     <script>
-      // EDIT: FILLED de TOTAL figuras se pintan; el resto va atenuado.
-      const FILLED = 12;
-      const TOTAL = 48;
-      const COLS = 12;
+      const FILLED = window.POST_DATA?.filled ?? 0;
+      const TOTAL = window.POST_DATA?.total ?? 0;
+      const COLS = window.POST_DATA?.cols ?? 12;
       const CELL = 76;
       const svg = document.getElementById("pictogram");
       const NS = "http://www.w3.org/2000/svg";
+      svg.setAttribute("viewBox", `0 0 ${COLS * CELL} ${Math.ceil(TOTAL / COLS) * CELL}`);
       for (let i = 0; i < TOTAL; i += 1) {
         const g = document.createElementNS(NS, "g");
         const x = (i % COLS) * CELL;
@@ -71,6 +62,20 @@
         }
         svg.append(g);
       }
+    </script>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        set(".post-kicker", POST.kicker);
+        set(".post-title", POST.title);
+        set(".post-subtitle", POST.subtitle);
+        set(".post-brand", POST.footer?.[0]);
+        const srcEl = document.querySelector(".post-footer span:last-child");
+        if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+      }
+      set(".pic-fraction", POST.fraction);
+      set(".pic-note", POST.note);
     </script>
   </body>
 </html>

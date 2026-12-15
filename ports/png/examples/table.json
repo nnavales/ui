@@ -1,0 +1,37 @@
+{
+  "kicker": "EDIT: sección",
+  "title": "EDIT: título de la comparativa",
+  "subtitle": "EDIT: la conclusión en una línea, opcional.",
+  "headers": [
+    "EDIT: criterio",
+    "EDIT: opción A",
+    "EDIT: opción B"
+  ],
+  "rows": [
+    [
+      "EDIT: primera fila",
+      "✓ EDIT: dato",
+      "—"
+    ],
+    [
+      "EDIT: segunda fila",
+      "EDIT: dato",
+      "EDIT: dato"
+    ],
+    [
+      "EDIT: tercera fila",
+      "✕ EDIT: dato",
+      "✓ EDIT: dato"
+    ],
+    [
+      "EDIT: cuarta fila",
+      "EDIT: dato",
+      "EDIT: dato"
+    ]
+  ],
+  "note": "EDIT: nota al pie de la tabla, si hace falta.",
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ]
+}

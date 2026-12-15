@@ -1,0 +1,11 @@
+{
+  "kicker": "EDIT: sección",
+  "title": "EDIT: título del post",
+  "subtitle": "EDIT: una línea de contexto, opcional.",
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente o contexto"
+  ],
+  "language": "javascript",
+  "code": "// EDIT: tu código, líneas cortas (ideal: 6 a 9 líneas, hasta ~55 caracteres)\nconst precios = [12, 19, 14, 23];\nconst total = precios.reduce((sum, n) => sum + n, 0);\nconst promedio = total / precios.length;\nif (total > 40) {\n  console.log(\"Total:\", total, \"Promedio:\", promedio);\n}"
+}

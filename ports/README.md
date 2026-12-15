@@ -12,3 +12,6 @@ One design system, one renderer, one directory per delivery target.
 component change reaches both without per-port edits. The examples in
 `examples/` are the single source of component demonstrations. Adding a new
 medium means adding one directory here.
+
+PNG social-post templates (creation, fixed layout, export flags) are
+documented in [docs/PNG.md](../docs/PNG.md).

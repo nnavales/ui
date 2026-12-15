@@ -1,0 +1,34 @@
+{
+  "kicker": "EDIT: sección",
+  "title": "EDIT: título de la línea de tiempo",
+  "items": [
+    {
+      "date": "EDIT: 2020",
+      "title": "EDIT: primer hito",
+      "text": "EDIT: una línea de contexto sobre este momento.",
+      "color": "var(--accent-red)"
+    },
+    {
+      "date": "EDIT: 2022",
+      "title": "EDIT: segundo hito",
+      "text": "EDIT: una línea de contexto sobre este momento.",
+      "color": "var(--accent-sky)"
+    },
+    {
+      "date": "EDIT: 2024",
+      "title": "EDIT: tercer hito",
+      "text": "EDIT: una línea de contexto sobre este momento.",
+      "color": "var(--accent-lilac)"
+    },
+    {
+      "date": "EDIT: hoy",
+      "title": "EDIT: cuarto hito",
+      "text": "EDIT: una línea de contexto sobre este momento.",
+      "color": "var(--accent-yellow)"
+    }
+  ],
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ]
+}

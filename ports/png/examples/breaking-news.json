@@ -1,0 +1,12 @@
+{
+  "pill": "ÚLTIMA HORA",
+  "time": "EDIT: 12:34 · hora local",
+  "title": "EDIT: el titular de último momento, directo y sin vueltas",
+  "support": "EDIT: una línea de apoyo con el dato clave que cambia todo.",
+  "source": "EDIT: fuente · se actualiza",
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ],
+  "ambient": true
+}

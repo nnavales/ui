@@ -17,6 +17,8 @@ for the exact size). Hero-style templates (`thread-cover`, `kpi`,
 `AmbientBackground` component directly (shader + grid layers created
 in each template's script; `post.css` only places it full-bleed).
 
+Full documentation lives in [docs/PNG.md](../../docs/PNG.md).
+
 ## Templates
 
 | Template | For |
@@ -62,12 +64,16 @@ documents without charts never download ECharts.
 
 ```bash
 npm run png -- --template code              # both themes
+npm run png -- --template chart --data ports/png/my-post.json --out ports/png/out/my-post.png
 npm run png -- --template chart --theme dark
 npm run png -- --input ports/png/mi-post.html --out ports/png/out/mi-post.png
 npm run png -- --template map --width 768 --height 1152   # vertical map canvas
 npm run png -- --template quadrant --width 1024 --height 1024   # square quadrant canvas
 npm run png -- --template open-graph --width 1200 --height 630 --scale 1   # exact OG size
 ```
+
+Templates require `--data` (JSON; examples in `examples/`). Unknown
+or missing required fields fail the export with the field names.
 
 `--theme both` (the default) writes `-dark.png` and `-light.png` next to
 the output. The canvas renders at 2x by default, so files come out at

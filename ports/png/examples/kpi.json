@@ -1,0 +1,13 @@
+{
+  "kicker": "EDIT: sección",
+  "label": "EDIT: nombre de la métrica",
+  "value": "1.000.000",
+  "support": "EDIT: el hito en una línea, sin vueltas.",
+  "delta": "▲ 24% vs. año anterior",
+  "deltaTone": "up",
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ],
+  "ambient": true
+}

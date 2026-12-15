@@ -4,15 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Post — mito vs. realidad</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Encabezado.
-         2) MITO | VS | REALIDAD.
-         3) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
     <style>
@@ -32,28 +24,49 @@
   <body>
     <main class="post">
       <header class="post-header">
-        <p class="post-kicker">EDIT: sección</p>
-        <h1 class="post-title post-title-sm">EDIT: título del mito</h1>
+        <p class="post-kicker"></p>
+        <h1 class="post-title post-title-sm"></h1>
       </header>
 
       <div class="post-body vs-body">
         <div class="vs-col">
-          <p class="vs-tag mito">✕ MITO</p>
-          <p class="vs-statement">EDIT: lo que se suele decir, en una frase corta.</p>
-          <p class="vs-support">EDIT: el matiz o el origen del mito, si suma.</p>
+          <p class="vs-tag mito"></p>
+          <p class="vs-statement"></p>
+          <p class="vs-support"></p>
         </div>
         <div class="vs-col">
-          <p class="vs-tag realidad">✓ REALIDAD</p>
-          <p class="vs-statement">EDIT: lo que dicen los datos, en una frase corta.</p>
-          <p class="vs-support">EDIT: el número que lo respalda.</p>
+          <p class="vs-tag realidad"></p>
+          <p class="vs-statement"></p>
+          <p class="vs-support"></p>
         </div>
         <span class="vs-badge">VS</span>
       </div>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
     </main>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        const setAll = (sel, values) => document.querySelectorAll(sel).forEach((el, i) => { if (values?.[i] != null) el.textContent = values[i]; });
+        const setFooter = () => {
+          set(".post-brand", POST.footer?.[0]);
+          const srcEl = document.querySelector(".post-footer span:last-child");
+          if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+        };
+        set(".post-kicker", POST.kicker);
+        set(".post-title", POST.title);
+        setAll(".vs-statement", [POST.mito?.statement, POST.realidad?.statement]);
+        setAll(".vs-support", [POST.mito?.support, POST.realidad?.support]);
+        const mitoTag = document.querySelector(".vs-tag.mito");
+        if (mitoTag && POST.mito?.color) mitoTag.style.color = POST.mito.color;
+        const realTag = document.querySelector(".vs-tag.realidad");
+        if (realTag && POST.realidad?.color) realTag.style.color = POST.realidad.color;
+        setFooter();
+      }
+    </script>
   </body>
 </html>

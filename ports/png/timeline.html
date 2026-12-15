@@ -4,15 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Post — timeline</title>
-    <!-- EDIT: copiá este archivo (mismo directorio) y cambiale el nombre.
-     1024x576 (exporta 2048x1152).
-     LAYOUT FIJO — no cambiar el orden de las cosas:
-         1) Encabezado.
-         2) Línea horizontal con hitos: fecha → título → texto, de izquierda a derecha.
-         3) Footer.
-     Solo se pueden cambiar los textos/datos marcados EDIT:, los
-     colores de los datos y, solo si algo desborda o queda chico,
-     los tamaños. -->
+
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
     <style>
@@ -29,43 +21,54 @@
   <body>
     <main class="post">
       <header class="post-header">
-        <p class="post-kicker">EDIT: sección</p>
-        <h1 class="post-title post-title-sm">EDIT: título de la línea de tiempo</h1>
+        <p class="post-kicker"></p>
+        <h1 class="post-title post-title-sm"></h1>
       </header>
 
       <div class="post-body tl-body">
-        <div class="tl">
-          <div class="tl-item">
-            <span class="tl-dot" style="background: var(--accent-red)"></span>
-            <p class="tl-date">EDIT: 2020</p>
-            <h3>EDIT: primer hito</h3>
-            <p>EDIT: una línea de contexto sobre este momento.</p>
-          </div>
-          <div class="tl-item">
-            <span class="tl-dot" style="background: var(--accent-sky)"></span>
-            <p class="tl-date">EDIT: 2022</p>
-            <h3>EDIT: segundo hito</h3>
-            <p>EDIT: una línea de contexto sobre este momento.</p>
-          </div>
-          <div class="tl-item">
-            <span class="tl-dot" style="background: var(--accent-lilac)"></span>
-            <p class="tl-date">EDIT: 2024</p>
-            <h3>EDIT: tercer hito</h3>
-            <p>EDIT: una línea de contexto sobre este momento.</p>
-          </div>
-          <div class="tl-item">
-            <span class="tl-dot" style="background: var(--accent-yellow)"></span>
-            <p class="tl-date">EDIT: hoy</p>
-            <h3>EDIT: cuarto hito</h3>
-            <p>EDIT: una línea de contexto sobre este momento.</p>
-          </div>
-        </div>
+        <div class="tl"></div>
+      </div>
       </div>
 
       <footer class="post-footer">
-        <span class="post-brand">EDIT: @tu-handle</span>
-        <span>EDIT: fuente de datos</span>
+        <span class="post-brand"></span>
+        <span></span>
       </footer>
     </main>
+      <script>
+      if (window.POST_DATA) {
+        const POST = window.POST_DATA;
+        const set = (sel, v) => { const el = document.querySelector(sel); if (el && v != null) el.textContent = v; };
+        const setAll = (sel, values) => document.querySelectorAll(sel).forEach((el, i) => { if (values?.[i] != null) el.textContent = values[i]; });
+        const setFooter = () => {
+          set(".post-brand", POST.footer?.[0]);
+          const srcEl = document.querySelector(".post-footer span:last-child");
+          if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+        };
+        set(".post-kicker", POST.kicker);
+        set(".post-title", POST.title);
+        const tl = document.querySelector(".tl");
+        if (tl && Array.isArray(POST.items)) {
+          const colors = ["var(--accent-red)", "var(--accent-sky)", "var(--accent-lilac)", "var(--accent-yellow)"];
+          tl.replaceChildren(...POST.items.map((item, i) => {
+            const div = document.createElement("div");
+            div.className = "tl-item";
+            const dot = document.createElement("span");
+            dot.className = "tl-dot";
+            dot.style.background = item.color || colors[i % colors.length];
+            const date = document.createElement("p");
+            date.className = "tl-date";
+            date.textContent = item.date ?? "";
+            const h = document.createElement("h3");
+            h.textContent = item.title ?? "";
+            const p = document.createElement("p");
+            p.textContent = item.text ?? "";
+            div.append(dot, date, h, p);
+            return div;
+          }));
+        }
+        setFooter();
+      }
+    </script>
   </body>
 </html>
