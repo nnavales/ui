@@ -132,7 +132,7 @@ Passed through to `Chart.create`, in either form:
   HTML copy next to the PDF, serialized from the rendered page
   (charts, code and diagrams already painted, fonts inlined) with
   the print layout applied on screen, plus a fixed header (brand
-  left, theme toggle right) and a contents bar that follows the
-  current section. Only the ambient background is revived live,
+  left, contents and theme buttons right; the contents panel marks
+  the current section). Only the ambient background is revived live,
   from the bundle inlined into the copy; nothing else needs to load
   at view time. One run produces both outputs.

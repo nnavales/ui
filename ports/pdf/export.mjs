@@ -152,9 +152,9 @@ if (htmlMode) {
   // added above makes that scaling proportional). The ambient gets
   // its component mask back: the unwrapped print layer removed it so
   // the effect owns the sheet on paper. The web copy also carries a
-  // fixed header (brand left, ghost theme toggle right) and a
-  // contents bar that appears on scroll and spies the current
-  // section; the dark token block is lifted from the full bundle so
+  // fixed header (brand left, ghost buttons right) whose contents
+  // button opens a panel that spies the current section; the dark
+  // token block is lifted from the full bundle so
   // the toggle wins over the unwrapped print tokens.
   const darkThemeCss = ruleBlock(
     readFileSync(resolve(dist, "ui-library.css"), "utf8"),
@@ -172,7 +172,7 @@ main.page { max-inline-size: 1024px; }
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
 .chart-card-canvas > div { inline-size: 100% !important; block-size: 100% !important; }
 [data-theme="dark"] .chart-card-canvas svg { filter: invert(0.92) hue-rotate(180deg); }
-.doc-section { scroll-margin-top: 124px; }
+.doc-section { scroll-margin-top: 72px; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -203,7 +203,7 @@ main.page { max-inline-size: 1024px; }
 }
 .doc-web-brand img { block-size: 24px; inline-size: auto; }
 .doc-web-actions { display: flex; align-items: center; gap: var(--spacing-2); }
-.doc-web-theme {
+.doc-web-icon-button {
   display: grid;
   place-items: center;
   inline-size: 36px;
@@ -215,7 +215,7 @@ main.page { max-inline-size: 1024px; }
   color: var(--foreground);
   cursor: pointer;
 }
-.doc-web-theme:hover { background: var(--surface); }
+.doc-web-icon-button:hover { background: var(--surface); }
 .doc-web-icon { inline-size: 20px; block-size: 20px; }
 .doc-web-icon.icon-sun { display: none; }
 [data-theme="dark"] .doc-web-icon.icon-sun { display: block; }
@@ -225,57 +225,12 @@ main.page { max-inline-size: 1024px; }
   inset-block-start: 56px;
   inset-inline: 0;
   z-index: 59;
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
-}
-.doc-web-toc.is-visible { visibility: visible; opacity: 1; transform: none; }
-.doc-web-toc-bar {
-  display: block;
-  inline-size: 100%;
-  padding: 0;
-  border: 0;
-  box-shadow: var(--edge);
-  background: var(--bg);
-  color: var(--foreground);
-  font: inherit;
-  cursor: pointer;
-}
-.doc-web-toc-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-4);
-  padding-inline: var(--spacing-8);
-  block-size: 52px;
-}
-.doc-web-toc-current {
-  display: flex;
-  align-items: baseline;
-  gap: var(--spacing-4);
-  min-inline-size: 0;
 }
 .doc-web-toc-num { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.doc-web-toc-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.doc-web-chevron {
-  display: grid;
-  place-items: center;
-  flex: none;
-  inline-size: 36px;
-  block-size: 36px;
-  transition: transform 0.18s ease;
-}
-.doc-web-chevron svg { inline-size: 18px; block-size: 18px; }
-.doc-web-toc-bar[aria-expanded="true"] .doc-web-chevron { transform: rotate(180deg); }
 .doc-web-toc-panel {
   background: var(--bg);
-  box-shadow: 0 16px 32px rgb(0 0 0 / 0.08);
-  max-block-size: calc(100dvh - 124px);
+  box-shadow: var(--edge), 0 16px 32px rgb(0 0 0 / 0.08);
+  max-block-size: calc(100dvh - 72px);
   overflow: auto;
 }
 .doc-web-toc-list {
@@ -316,23 +271,17 @@ main.page { max-inline-size: 1024px; }
   <div class="doc-web-header-inner">
     <span class="doc-web-brand" data-web-brand></span>
     <span class="doc-web-actions">
-      <button type="button" class="doc-web-theme" data-web-theme aria-label="Toggle color theme">
+      <button type="button" class="doc-web-icon-button" data-web-toc-button aria-expanded="false" aria-controls="doc-web-toc-panel" aria-label="Contents">
+        <svg class="doc-web-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+      </button>
+      <button type="button" class="doc-web-icon-button" data-web-theme aria-label="Toggle color theme">
         <svg class="doc-web-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
         <svg class="doc-web-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
     </span>
   </div>
 </header>
-<nav class="doc-web-toc" data-web-toc aria-label="Contents">
-  <button type="button" class="doc-web-toc-bar" data-web-toc-bar aria-expanded="false" aria-controls="doc-web-toc-panel">
-    <span class="doc-web-toc-inner">
-      <span class="doc-web-toc-current">
-        <span class="doc-web-toc-num" data-web-toc-num>01</span>
-        <span class="doc-web-toc-title" data-web-toc-title></span>
-      </span>
-      <span class="doc-web-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
-    </span>
-  </button>
+<nav class="doc-web-toc" data-web-toc>
   <div class="doc-web-toc-panel" data-web-toc-panel id="doc-web-toc-panel" hidden>
     <ol class="doc-web-toc-list" data-web-toc-list></ol>
   </div>
@@ -370,16 +319,14 @@ main.page { max-inline-size: 1024px; }
       try { localStorage.setItem("doc-web-theme", next); } catch (e) {}
     });
   }
-  // Contents bar: appears after scrolling a bit, spies the current
-  // section, and expands to every top-level section.
+  // Contents panel: opened from the header button, spies the
+  // current section so the open list marks where the reader is.
   var toc = document.querySelector("[data-web-toc]");
-  var bar = document.querySelector("[data-web-toc-bar]");
+  var tocBtn = document.querySelector("[data-web-toc-button]");
   var panel = document.querySelector("[data-web-toc-panel]");
   var list = document.querySelector("[data-web-toc-list]");
-  var numEl = document.querySelector("[data-web-toc-num]");
-  var titleEl = document.querySelector("[data-web-toc-title]");
   var sections = Array.prototype.slice.call(document.querySelectorAll("main.page > .doc-section"));
-  if (!toc || !bar || !panel || !list || !sections.length) {
+  if (!toc || !tocBtn || !panel || !list || !sections.length) {
     if (toc) toc.remove();
     return;
   }
@@ -407,8 +354,6 @@ main.page { max-inline-size: 1024px; }
   function setCurrent(i) {
     if (i === current || !links[i]) return;
     current = i;
-    numEl.textContent = links[i].num;
-    titleEl.textContent = links[i].title;
     links.forEach(function (link, j) {
       if (j === i) link.li.setAttribute("aria-current", "true");
       else link.li.removeAttribute("aria-current");
@@ -416,7 +361,7 @@ main.page { max-inline-size: 1024px; }
   }
   function closePanel() {
     panel.hidden = true;
-    bar.setAttribute("aria-expanded", "false");
+    tocBtn.setAttribute("aria-expanded", "false");
   }
   var ticking = false;
   function onScroll() {
@@ -424,7 +369,6 @@ main.page { max-inline-size: 1024px; }
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
-      toc.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.5);
       var idx = 0;
       links.forEach(function (link, i) {
         if (link.section.getBoundingClientRect().top <= window.innerHeight * 0.45) idx = i;
@@ -433,10 +377,13 @@ main.page { max-inline-size: 1024px; }
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  bar.addEventListener("click", function () {
+  tocBtn.addEventListener("click", function () {
     var open = panel.hidden;
     panel.hidden = !open;
-    bar.setAttribute("aria-expanded", String(open));
+    tocBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !tocBtn.contains(e.target)) closePanel();
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closePanel();
