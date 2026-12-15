@@ -25,7 +25,7 @@ mkdirSync(dirname(output), { recursive: true });
 // the print layer inlined and applied on screen. Only the ambient
 // is revived live, from the bundle inlined into the copy.
 const htmlMode = args.includes("--html");
-const htmlOut = output.replace(/\.pdf$/i, ".html");
+const htmlOut = /\.pdf$/i.test(output) ? output.replace(/\.pdf$/i, ".html") : `${output}.html`;
 
 const unwrapPrint = (css) => {
   let out = css;
@@ -476,7 +476,7 @@ main.page {
     metaRows.push(metaGroup(escapeHtml(key), `<span>${escapeHtml(value)}</span>`));
   }
   metaRows.push(
-    `<div class="doc-web-meta-row"><span></span><a class="doc-web-meta-download" href="data:application/pdf;base64,${readFileSync(output).toString("base64")}" download="${basename(output)}">${metaText.download}</a></div>`,
+    `<div class="doc-web-meta-row"><span></span><a class="doc-web-meta-download" href="data:application/pdf;base64,${readFileSync(output).toString("base64")}" download="${basename(output).replaceAll('"', "_")}">${metaText.download}</a></div>`,
   );
   const escapeAttr = (s) => escapeHtml(s).replaceAll('"', "&quot;");
   const heroHtml = snapshotData.hero.src
