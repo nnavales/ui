@@ -194,7 +194,7 @@ main.page { max-inline-size: 1024px; }
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-4);
-  padding-inline: var(--spacing-8);
+  padding-inline: calc(var(--u) * 18);
   block-size: calc(var(--u) * 14);
 }
 .doc-web-brand {
@@ -266,7 +266,7 @@ main.page { max-inline-size: 1024px; }
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-3);
-  padding-inline: var(--spacing-8);
+  padding-inline: calc(var(--u) * 18);
   block-size: calc(var(--u) * 11);
 }
 .doc-web-toc-current {
@@ -281,7 +281,14 @@ main.page { max-inline-size: 1024px; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.doc-web-chevron { flex: none; inline-size: calc(var(--u) * 4.5); block-size: calc(var(--u) * 4.5); }
+.doc-web-chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: calc(var(--u) * 9);
+  block-size: calc(var(--u) * 9);
+}
+.doc-web-chevron svg { inline-size: calc(var(--u) * 5); block-size: calc(var(--u) * 5); }
 .doc-web-toc-bar[aria-expanded="true"] .doc-web-chevron { transform: rotate(180deg); }
 .doc-web-toc-panel {
   background: var(--bg);
@@ -301,7 +308,7 @@ main.page { max-inline-size: 1024px; }
   align-items: baseline;
   gap: var(--spacing-3);
   padding-block: calc(var(--u) * 2);
-  padding-inline: var(--spacing-8);
+  padding-inline: calc(var(--u) * 18);
   font-size: calc(var(--text-sm) * 0.85);
   color: var(--foreground);
   text-decoration: none;
@@ -349,7 +356,7 @@ main.page { max-inline-size: 1024px; }
         <span class="doc-web-toc-num" data-web-toc-num>01</span>
         <span class="doc-web-toc-title" data-web-toc-title></span>
       </span>
-      <svg class="doc-web-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <span class="doc-web-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </span>
   </button>
   <div class="doc-web-toc-panel" data-web-toc-panel id="doc-web-toc-panel" hidden>
