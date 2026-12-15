@@ -153,7 +153,8 @@ if (htmlMode) {
   // its component mask back: the unwrapped print layer removed it so
   // the effect owns the sheet on paper. The web copy also carries a
   // fixed header (brand left, ghost buttons right) whose contents
-  // button opens a panel that spies the current section. Theme
+  // button reveals the current-section bar, expandable to the full
+  // list. Theme
   // colors and the --u scale are the design system's own in both
   // modes (blocks lifted from the full bundle, after the unwrapped
   // print layer); print type sizes and spacing rhythm stay, since
@@ -177,7 +178,7 @@ main.page { max-inline-size: 1024px; }
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
 .chart-card-canvas > div { inline-size: 100% !important; block-size: 100% !important; }
 [data-theme="dark"] .chart-card-canvas svg { filter: invert(0.92) hue-rotate(180deg); }
-.doc-section { scroll-margin-top: 72px; }
+.doc-section { scroll-margin-top: 124px; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -220,39 +221,22 @@ main.page { max-inline-size: 1024px; }
   color: var(--foreground);
   cursor: pointer;
 }
-.doc-web-icon-button:hover,
-[data-web-toc-button][aria-expanded="true"] { background: var(--hover); }
+.doc-web-icon-button:hover { background: var(--hover); }
 .doc-web-icon { inline-size: 20px; block-size: 20px; }
-.doc-web-burger {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  inline-size: 18px;
-}
-.doc-web-burger > span {
-  display: block;
-  inline-size: 100%;
-  block-size: 2px;
-  border-radius: 2px;
-  background: currentColor;
-}
-.doc-web-burger > span:nth-child(2) { inline-size: 65%; margin-inline-start: auto; }
-[data-web-toc-button][aria-expanded="true"] .doc-web-burger > span:nth-child(1) {
-  transform: translateY(6px) rotate(45deg);
-}
-[data-web-toc-button][aria-expanded="true"] .doc-web-burger > span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0.4);
-}
-[data-web-toc-button][aria-expanded="true"] .doc-web-burger > span:nth-child(3) {
-  transform: translateY(-6px) rotate(-45deg);
-}
+.doc-web-toc-icon .chev,
+.doc-web-toc-icon .l1,
+.doc-web-toc-icon .l3 { transform-box: fill-box; transform-origin: center; }
+[data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .chev { transform: rotate(180deg); }
+[data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .l1 { transform: translateY(-1.2px); }
+[data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .l3 { transform: translateY(1.2px); }
 @media (prefers-reduced-motion: no-preference) {
   .doc-web-icon-button { transition: transform 0.15s ease, background 0.15s ease; }
-  .doc-web-burger > span {
-    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease;
-  }
+  .doc-web-toc-icon .chev,
+  .doc-web-toc-icon .l1,
+  .doc-web-toc-icon .l3 { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
+  .doc-web-toc,
   .doc-web-toc-panel { transition: opacity 0.18s ease, transform 0.18s ease; }
+  .doc-web-toc-bar .doc-web-chevron { transition: transform 0.18s ease; }
 }
 .doc-web-icon.icon-sun { display: none; }
 [data-theme="dark"] .doc-web-icon.icon-sun { display: block; }
@@ -262,14 +246,49 @@ main.page { max-inline-size: 1024px; }
   inset-block-start: 56px;
   inset-inline: 0;
   z-index: 59;
-}
-.doc-web-toc-num { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.doc-web-toc-panel {
-  background: var(--bg);
-  box-shadow: var(--edge), 0 16px 32px rgb(0 0 0 / 0.08);
   opacity: 0;
   transform: translateY(-6px);
-  max-block-size: calc(100dvh - 72px);
+}
+.doc-web-toc.is-open { opacity: 1; transform: none; }
+.doc-web-toc-bar {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  box-shadow: var(--edge);
+  background: var(--bg);
+  color: var(--foreground);
+  font: inherit;
+  cursor: pointer;
+}
+.doc-web-toc-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  padding-inline: var(--spacing-8);
+  block-size: 52px;
+}
+.doc-web-toc-current {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+.doc-web-toc-num { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.doc-web-toc-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doc-web-chevron { flex: none; inline-size: 18px; block-size: 18px; }
+.doc-web-toc-bar[aria-expanded="true"] .doc-web-chevron { transform: rotate(180deg); }
+.doc-web-toc-panel {
+  background: var(--bg);
+  box-shadow: 0 16px 32px rgb(0 0 0 / 0.08);
+  opacity: 0;
+  transform: translateY(-6px);
+  max-block-size: calc(100dvh - 124px);
   overflow: auto;
 }
 .doc-web-toc-panel.is-open { opacity: 1; transform: none; }
@@ -312,7 +331,7 @@ main.page { max-inline-size: 1024px; }
     <span class="doc-web-brand" data-web-brand></span>
     <span class="doc-web-actions">
       <button type="button" class="doc-web-icon-button" data-web-toc-button aria-expanded="false" aria-controls="doc-web-toc-panel" aria-label="Contents">
-        <span class="doc-web-burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <svg class="doc-web-icon doc-web-toc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="l1" d="M3 6h10"/><path class="l2" d="M3 12h10"/><path class="l3" d="M3 18h10"/><path class="chev" d="m16.5 9.5 2.5 2.5 2.5-2.5"/></svg>
       </button>
       <button type="button" class="doc-web-icon-button" data-web-theme aria-label="Toggle color theme">
         <svg class="doc-web-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
@@ -321,7 +340,16 @@ main.page { max-inline-size: 1024px; }
     </span>
   </div>
 </header>
-<nav class="doc-web-toc" data-web-toc>
+<nav class="doc-web-toc" data-web-toc hidden>
+  <button type="button" class="doc-web-toc-bar" data-web-toc-bar aria-expanded="false" aria-controls="doc-web-toc-panel">
+    <span class="doc-web-toc-inner">
+      <span class="doc-web-toc-current">
+        <span class="doc-web-toc-num" data-web-toc-num>01</span>
+        <span class="doc-web-toc-title" data-web-toc-title></span>
+      </span>
+      <svg class="doc-web-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </span>
+  </button>
   <div class="doc-web-toc-panel" data-web-toc-panel id="doc-web-toc-panel" hidden>
     <ol class="doc-web-toc-list" data-web-toc-list></ol>
   </div>
@@ -359,14 +387,17 @@ main.page { max-inline-size: 1024px; }
       try { localStorage.setItem("doc-web-theme", next); } catch (e) {}
     });
   }
-  // Contents panel: opened from the header button, spies the
-  // current section so the open list marks where the reader is.
+  // Contents: the header button reveals the current-section bar;
+  // the bar expands to the full list. Scroll-spy keeps both in sync.
   var toc = document.querySelector("[data-web-toc]");
   var tocBtn = document.querySelector("[data-web-toc-button]");
+  var bar = document.querySelector("[data-web-toc-bar]");
   var panel = document.querySelector("[data-web-toc-panel]");
   var list = document.querySelector("[data-web-toc-list]");
+  var numEl = document.querySelector("[data-web-toc-num]");
+  var titleEl = document.querySelector("[data-web-toc-title]");
   var sections = Array.prototype.slice.call(document.querySelectorAll("main.page > .doc-section"));
-  if (!toc || !tocBtn || !panel || !list || !sections.length) {
+  if (!toc || !tocBtn || !bar || !panel || !list || !sections.length) {
     if (toc) toc.remove();
     return;
   }
@@ -387,32 +418,50 @@ main.page { max-inline-size: 1024px; }
     a.appendChild(t);
     li.appendChild(a);
     list.appendChild(li);
-    a.addEventListener("click", function () { closePanel(); });
+    a.addEventListener("click", function () { hideToc(); });
     return { section: section, li: li, num: num, title: t.textContent };
   });
   var current = -1;
   function setCurrent(i) {
     if (i === current || !links[i]) return;
     current = i;
+    numEl.textContent = links[i].num;
+    titleEl.textContent = links[i].title;
     links.forEach(function (link, j) {
       if (j === i) link.li.setAttribute("aria-current", "true");
       else link.li.removeAttribute("aria-current");
     });
   }
-  var panelTimer = null;
-  function openPanel() {
-    clearTimeout(panelTimer);
+  var tocTimer = null;
+  var listTimer = null;
+  function openList() {
+    clearTimeout(listTimer);
     panel.hidden = false;
-    tocBtn.setAttribute("aria-expanded", "true");
+    bar.setAttribute("aria-expanded", "true");
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { panel.classList.add("is-open"); });
     });
   }
-  function closePanel() {
+  function closeList() {
     panel.classList.remove("is-open");
+    bar.setAttribute("aria-expanded", "false");
+    clearTimeout(listTimer);
+    listTimer = setTimeout(function () { panel.hidden = true; }, 190);
+  }
+  function showToc() {
+    clearTimeout(tocTimer);
+    toc.hidden = false;
+    tocBtn.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { toc.classList.add("is-open"); });
+    });
+  }
+  function hideToc() {
+    toc.classList.remove("is-open");
     tocBtn.setAttribute("aria-expanded", "false");
-    clearTimeout(panelTimer);
-    panelTimer = setTimeout(function () { panel.hidden = true; }, 190);
+    closeList();
+    clearTimeout(tocTimer);
+    tocTimer = setTimeout(function () { toc.hidden = true; }, 190);
   }
   var ticking = false;
   function onScroll() {
@@ -429,13 +478,17 @@ main.page { max-inline-size: 1024px; }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   tocBtn.addEventListener("click", function () {
-    if (panel.hidden) openPanel(); else closePanel();
+    if (toc.hidden) showToc(); else hideToc();
+  });
+  bar.addEventListener("click", function () {
+    if (panel.hidden) openList(); else closeList();
   });
   document.addEventListener("click", function (e) {
-    if (!panel.hidden && !panel.contains(e.target) && !e.target.closest(".doc-web-header")) closePanel();
+    if (!toc.hidden && !toc.contains(e.target) && !e.target.closest(".doc-web-header")) hideToc();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closePanel();
+    if (e.key !== "Escape") return;
+    if (!panel.hidden) closeList(); else hideToc();
   });
   onScroll();
 })();
