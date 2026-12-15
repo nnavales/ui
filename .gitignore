@@ -11,3 +11,7 @@ ports/svelte/demo/dist/
 .svelte-kit/
 ports/pdf/out/
 ports/png/out/
+examples/showcase/png/out/
+examples/showcase/pdf/out/
+.doc-export-*.html
+.DS_Store
