@@ -19,8 +19,8 @@ const escapeHtml = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const escapeAttr = (s) => escapeHtml(s).replaceAll('"', "&quot;");
 
-const input = resolve(ROOT, flag("--input", "ports/web/dist/index.html"));
-const output = resolve(ROOT, flag("--out", "ports/pdf/out/web.pdf"));
+const input = resolve(process.cwd(), flag("--input", "ports/web/dist/index.html"));
+const output = resolve(process.cwd(), flag("--out", "ports/pdf/out/web.pdf"));
 const theme = flag("--theme", "light");
 mkdirSync(dirname(output), { recursive: true });
 
