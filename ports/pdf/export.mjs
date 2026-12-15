@@ -168,11 +168,7 @@ if (htmlMode) {
 ${lightThemeCss}
 ${darkThemeCss}
 ${uCss}
-main.page {
-  max-inline-size: 1024px;
-  --text-sm: calc(var(--u) * 4);
-  --text-xs: calc(var(--u) * 3);
-}
+main.page { max-inline-size: 1024px; }
 .pdf-cover-ambient .layer {
   -webkit-mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
   mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
