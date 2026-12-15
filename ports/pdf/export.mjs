@@ -633,8 +633,10 @@ main.page {
 `;
   const chromeScript = `<script>${webChromeJs}</script>`;
   mkdirSync(dirname(htmlOut), { recursive: true });
-  const withChrome = finalHtml
-    .replace(/(<main[^>]*>)/, `$1${heroHtml}`)
+  const withHero = /<header class="doc-header">/.test(finalHtml)
+    ? finalHtml.replace(/(<header class="doc-header">[\s\S]*?<\/header>)/, `$1${heroHtml}`)
+    : finalHtml.replace(/(<main[^>]*>)/, `$1${heroHtml}`);
+  const withChrome = withHero
     .replace(/<body[^>]*>/, (m) => m + chromeHtml)
     .replace("</body>", ambientBoot + chromeScript + "</body>");
   writeFileSync(htmlOut, withChrome);
