@@ -273,6 +273,11 @@ void main() {
  else gl.uniform4fv(l, v);
  };
  for (const k in U) set(k, U[k]);
+ const applyColors = (): void => {
+ set('u_color1', accentOf(host));
+ set('u_color2', tokenRgb('--surface'));
+ set('u_color3', tokenRgb('--bg'));
+ };
 
  const resize = (): void => {
  const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -304,6 +309,14 @@ void main() {
  draw(0);
  start();
 
+ // Redraw the shader colors when the theme changes, like the grid.
+ let themeObserver: MutationObserver | null = null;
+ if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined') {
+ themeObserver = new MutationObserver(() => { applyColors(); if (reduced() || !raf) draw(0); });
+ themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-mode', 'style'] });
+ if (document.body) themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme', 'data-mode', 'style'] });
+ }
+
  return {
  canvas,
  draw,
@@ -314,6 +327,7 @@ void main() {
  },
  destroy() {
  stop();
+ themeObserver?.disconnect();
  document.removeEventListener('visibilitychange', onVisibility);
  observer.disconnect();
  gl.deleteBuffer(buf);
