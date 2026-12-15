@@ -87,8 +87,8 @@ change. Only the fields in your data file change.
    parties, map legend) are generated from the data.
 3. Export (below) and check the result.
 
-Templates default to `lang="es"`. Set `"lang"` in the data file
-(e.g. `"en"`, `"pt-BR"`) if the post is in another language — the
+Templates default to `lang="en"`. Set `"lang"` in the data file
+(e.g. `"es"`, `"pt-BR"`) if the post is in another language — the
 content language is whatever you write in the fields. Colours come
 from the theme accents
 (see Colours below); change sizes only if something overflows.
@@ -113,7 +113,7 @@ re-run.
 | `subtitle` | `string` | Optional line under the title |
 | `footer` | `[string, string]` | Exactly two entries: handle, source |
 | `ambient` | `boolean` (default `true`) | Ambient background on/off. Only for `kpi`, `thread-cover`, `market-quote`, `breaking-news`, `open-graph`. |
-| `lang` | `string` | Document language for this post (BCP 47, e.g. `"en"`, `"pt-BR"`). Default `"es"`. |
+| `lang` | `string` | Document language for this post (BCP 47, e.g. `"es"`, `"pt-BR"`). Default `"en"`. |
 
 ### Colours
 
@@ -134,7 +134,7 @@ Hex values stay fixed in both themes.
 | --- | --- | --- |
 | `preset` | `string` | Chart preset id (default `"bar"`). See Presets below. |
 | `data` | `object` (required) | Preset data. For most presets: `{ labels: string[], series: [{ name, data: number[], color? }] }`. |
-| `palette` | `string[]` | Series colours, in order. Omit for the theme palette. |
+| `palette` | `string[]` | Series colours, in order. Omit for the theme palette. `colors` is accepted as an alias. |
 | `labels` | `boolean` | Show data labels (default `true`). |
 | `barWidth` | `number \| string` | Bar thickness: logical px of the 1024-wide canvas, or a percentage like `"35%"`. |
 
@@ -149,6 +149,12 @@ Presets usable here: `line`, `area`, `area-stacked`, `bar`,
 `quadrant` and `map-argentina` presets also render here, but their
 own templates below fix the layouts (square canvas, vertical map),
 so prefer those for posts.
+
+When the preset has two or more series, the legend renders in the
+post header, top right and aligned with the subtitle, one swatch per
+series colour. Single-series charts and category presets (`pie`,
+`funnel`, `treemap`, `sankey`, `gauge`, `candlestick`, and similar)
+show no legend: their own labels carry the names.
 
 ### `code`
 
@@ -174,7 +180,7 @@ Template-owned (not data): map placement and size.
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `data.items` | `{ name, x, y, size?, image?, hideLabel? }[]` (required) | `x`/`y` signs place the item in a quadrant. `size` is the circle diameter in logical px. `image` (URL or data URI) replaces the circle; relative paths resolve against the data file's folder. `hideLabel: true` hides the name. |
+| `data.items` | `{ name, x, y, size?, src?, hideLabel? }[]` (required) | `x`/`y` signs place the item in a quadrant. `size` is the circle diameter in logical px. `src` (URL or data URI) replaces the circle; relative paths resolve against the data file's folder. `hideLabel: true` hides the name. |
 | `data.xAxis` | `{ left?, right?, min?, max? }` | End labels and optional range. |
 | `data.yAxis` | `{ top?, bottom?, min?, max? }` | End labels and optional range. |
 | `labels` | `boolean` | Show item names (default `true`). |
@@ -229,7 +235,7 @@ The plot area is always square, so quadrants share space equally.
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `source` | `string` (required) | Mermaid flowchart code. `flowchart LR` goes left→right, `TD` goes top→down. |
+| `code` | `string` (required) | Mermaid flowchart code. `flowchart LR` goes left→right, `TD` goes top→down. |
 
 ### `ranking`
 
@@ -242,7 +248,7 @@ The plot area is always square, so quadrants share space equally.
 | Field | Type | Notes |
 | --- | --- | --- |
 | `rows` | `{ tier, color, tiles }[]` (required) | Top to bottom as given. `tier` is the row label letter, `color` its background (CSS colour). |
-| `rows[].tiles` | `{ text } \| { image }` | `image` wins when both are present. Relative image paths resolve against the data file's folder; absolute URLs and data URIs work as-is. |
+| `rows[].tiles` | `{ text } \| { src }` | `src` wins when both are present. Relative `src` paths resolve against the data file's folder; absolute URLs and data URIs work as-is. |
 
 ### `poll`
 

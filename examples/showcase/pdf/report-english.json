@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "title": "Quarterly market report",
+    "subtitle": "Q1 2026",
+    "authors": [
+      {
+        "name": "Jane Doe",
+        "role": "Analyst"
+      }
+    ],
+    "publishedAt": "March 31, 2026",
+    "accent": "var(--accent-sky)"
+  },
+  "sections": [
+    {
+      "title": "Highlights",
+      "children": [
+        {
+          "type": "paragraph",
+          "text": "Growth accelerated for the third consecutive quarter, led by services."
+        },
+        {
+          "type": "chart",
+          "caption": "Figure 1. Monthly index, 2025-2026.",
+          "config": {
+            "preset": "line",
+            "data": {
+              "labels": [
+                "Jan",
+                "Feb",
+                "Mar",
+                "Apr",
+                "May",
+                "Jun"
+              ],
+              "series": [
+                {
+                  "name": "Index",
+                  "data": [
+                    102,
+                    108,
+                    104,
+                    113,
+                    118,
+                    124
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "Q1",
+            "Change"
+          ],
+          "rows": [
+            [
+              "Revenue",
+              "$4.2M",
+              "+8%"
+            ],
+            [
+              "Costs",
+              "$3.1M",
+              "+2%"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

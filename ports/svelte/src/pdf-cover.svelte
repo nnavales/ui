@@ -11,7 +11,7 @@
     brand?: string;
     logo?: string;
     title: string;
-    titleSecondary?: string;
+    subtitle?: string;
     authors?: readonly PdfCoverAuthor[];
     publishedAt?: string;
     /** Accent color for the built-in ambient background. Ignored when `ambient` is provided. */
@@ -32,7 +32,7 @@
     brand,
     logo,
     title,
-    titleSecondary,
+    subtitle,
     authors,
     publishedAt,
     accent,
@@ -66,7 +66,7 @@
     {/if}
     <div class="pdf-cover-main">
       <h1 class="pdf-cover-title">
-        {title}{#if titleSecondary}<span>{title.endsWith(":") ? " " : ": "}</span><span class="pdf-cover-title-secondary">{titleSecondary}</span>{/if}
+        {title}{#if subtitle}<span>{title.endsWith(":") ? " " : ": "}</span><span class="pdf-cover-title-secondary">{subtitle}</span>{/if}
       </h1>
       <hr class="pdf-cover-rule" />
     </div>

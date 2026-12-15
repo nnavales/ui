@@ -1,0 +1,42 @@
+{
+  "template": "timeline",
+  "lang": "es",
+  "kicker": "Historia",
+  "title": "Cinco años de inteligencia artificial generativa",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "items": [
+    {
+      "date": "2020",
+      "title": "El salto de los modelos",
+      "text": "Los modelos de lenguaje crecen diez veces en parámetros.",
+      "color": "var(--accent-red)"
+    },
+    {
+      "date": "2022",
+      "title": "ChatGPT llega al público",
+      "text": "La IA generativa entra en la conversación cotidiana.",
+      "color": "var(--accent-sky)"
+    },
+    {
+      "date": "2023",
+      "title": "Multimodal",
+      "text": "Texto, imagen y voz en un mismo modelo.",
+      "color": "var(--accent-lilac)"
+    },
+    {
+      "date": "2024",
+      "title": "Agentes",
+      "text": "Los sistemas empiezan a ejecutar tareas completas.",
+      "color": "var(--accent-yellow)"
+    },
+    {
+      "date": "2025",
+      "title": "Razonamiento profundo",
+      "text": "Modelos que piensan antes de responder.",
+      "color": "var(--accent-green)"
+    }
+  ]
+}

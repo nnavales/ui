@@ -221,7 +221,7 @@ interface CanvasState {
  observer: ResizeObserver | null;
  seenConnected: boolean;
  signature: string;
- preset?: { id: string; data: unknown; colors?: TokenOverrides | null; palette?: string[] | null };
+ preset?: { id: string; data: unknown; colors?: TokenOverrides | null; palette?: string[] | null; legend?: boolean };
  showLabels?: boolean;
  barWidth?: number | string;
 }
@@ -303,6 +303,7 @@ function valueAxis(max?: number | string | null): OptionObject {
 }
 
 function legend(names: OptionValue[] | null | undefined): OptionObject {
+ if (currentRoot && pendingLegend.get(currentRoot) === false) return { show: false };
  const t = activeTokens();
  return {
  top: 0,
@@ -503,6 +504,7 @@ const CHART_SELECTOR = ".chart-canvas";
 const pendingRender = new WeakMap<HTMLElement, ChartOption | null>();
 const pendingShowLabels = new WeakMap<HTMLElement, boolean>();
 const pendingBarWidth = new WeakMap<HTMLElement, number | string>();
+const pendingLegend = new WeakMap<Element, boolean>();
 const component = createComponent<HTMLElement, CanvasController>(
  CHART_SELECTOR,
  (canvas) => {
@@ -696,6 +698,7 @@ function paintPreset(
  palette?: string[] | null,
  showLabels?: boolean,
  barWidth?: number | string,
+ showLegend?: boolean,
 ): CanvasController | null {
  const preset = getCatalog()[id ?? ""];
  if (!preset) return null;
@@ -703,7 +706,7 @@ function paintPreset(
  if (error) throw new Error(error);
  if (!getPeer("echarts")) {
  void loadPeer("echarts").then((loaded) => {
- if (loaded) paintPreset(el, id, data, colors, palette, showLabels, barWidth);
+ if (loaded) paintPreset(el, id, data, colors, palette, showLabels, barWidth, showLegend);
  });
  return null;
  }
@@ -715,10 +718,11 @@ function paintPreset(
  try {
  pendingShowLabels.set(el, !!showLabels);
  if (barWidth !== undefined) pendingBarWidth.set(el, barWidth); else pendingBarWidth.delete(el);
+ pendingLegend.set(el, showLegend !== false);
  const result = preset.render(el, isRecord(data) ? data : {});
  const st = canvasStates.get(el);
  if (st && id) {
- st.preset = { id: String(id), data: isRecord(data) ? data : (data ?? null), colors: colors ?? null, palette: palette ?? null };
+ st.preset = { id: String(id), data: isRecord(data) ? data : (data ?? null), colors: colors ?? null, palette: palette ?? null, legend: showLegend };
  st.showLabels = !!showLabels;
  st.barWidth = barWidth;
  }
@@ -818,7 +822,7 @@ function toCardPatch(patch: ChartConfigPatch): Partial<ChartCardOptions> {
 
 function renderBareCanvas(canvas: HTMLElement, config: ChartConfig): CanvasController | null {
  if (isPresetConfig(config)) {
- return paintPreset(canvas, config.preset, config.data, config.colors, paletteOf(config.palette), config.labels, config.barWidth);
+ return paintPreset(canvas, config.preset, config.data, config.colors, paletteOf(config.palette), config.labels, config.barWidth, config.legend === false ? false : undefined);
  }
  const option: ChartOption = { ...(config.option || {}) };
  if (config.labels !== undefined) (option as Record<string, unknown>).showLabels = config.labels;
@@ -838,7 +842,7 @@ function wrapBare(host: HTMLElement, controller: CanvasController, state: { conf
  state.config = mergeConfig(state.config, patch);
  const next = state.config;
  if (isPresetConfig(next)) {
- const result = paintPreset(host, next.preset, next.data, next.colors, paletteOf(next.palette), next.labels, next.barWidth);
+ const result = paintPreset(host, next.preset, next.data, next.colors, paletteOf(next.palette), next.labels, next.barWidth, next.legend === false ? false : undefined);
  if (result) live = result;
  return;
  }
@@ -978,7 +982,7 @@ function refreshCanvas(el: HTMLElement): void {
  if (state.preset) {
  const p = state.preset;
  try {
- paintPreset(el, p.id, p.data, p.colors, p.palette, state.showLabels, state.barWidth);
+ paintPreset(el, p.id, p.data, p.colors, p.palette, state.showLabels, state.barWidth, p.legend);
  } catch (error) {
  console.error("refresh preset failed", error);
  }

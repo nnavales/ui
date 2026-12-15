@@ -444,6 +444,6 @@
       </div>
     </AmbientBackground>
     <Doc document={docDocument} />
-    <PdfCover brand="Acme" title="Quarterly report" titleSecondary="2026" ambient={null} />
+    <PdfCover brand="Acme" title="Quarterly report" subtitle="2026" ambient={null} />
   </section>
 </main>

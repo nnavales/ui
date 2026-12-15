@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,10 +56,10 @@
             for (const tile of row.tiles || []) {
               const span = document.createElement("span");
               span.className = "tile";
-              if (tile.image) {
+              if (tile.src) {
                 const img = document.createElement("img");
-                const isAbsolute = /^([a-z][a-z0-9+.-]*:|\/)/i.test(tile.image);
-                img.src = !isAbsolute && window.POST_DATA_BASE_URL ? new URL(tile.image, window.POST_DATA_BASE_URL).href : tile.image;
+                const isAbsolute = /^([a-z][a-z0-9+.-]*:|\/)/i.test(tile.src);
+                img.src = !isAbsolute && window.POST_DATA_BASE_URL ? new URL(tile.src, window.POST_DATA_BASE_URL).href : tile.src;
                 img.alt = "";
                 span.append(img);
               } else {

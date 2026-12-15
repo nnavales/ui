@@ -12,30 +12,244 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
   const index = args.indexOf(name);
-  return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
+  if (index >= 0) {
+    const value = args[index + 1];
+    return value && !value.startsWith("--") ? value : fallback;
+  }
+  const eq = args.find((arg) => arg.startsWith(`${name}=`));
+  const value = eq ? eq.slice(name.length + 1) : "";
+  return value || fallback;
 };
+const hasFlag = (name) => args.some((arg) => arg === name || arg.startsWith(`${name}=`));
+
+let activeBrowser = null;
+const failLoud = (error) => {
+  console.error(`pdf port: ${error?.message ?? error}`);
+  Promise.resolve(activeBrowser?.close()).catch(() => {}).finally(() => process.exit(1));
+};
+process.on("uncaughtException", failLoud);
+process.on("unhandledRejection", failLoud);
 
 const escapeHtml = (s) =>
   s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const escapeAttr = (s) => escapeHtml(s).replaceAll('"', "&quot;");
 
-const input = resolve(process.cwd(), flag("--input", "ports/web/dist/index.html"));
+// File input is strict, like the PNG exporter: unknown or misplaced
+// fields fail by name with their path instead of rendering half empty.
+// The Doc library API stays permissive; only files go through this gate.
+// Chart config internals pass through (preset data and raw ECharts
+// options keep their own shapes), so only the preset id is checked.
+const CHART_PRESETS = ["line", "area", "area-stacked", "bar", "bar-grouped", "bar-stacked", "bar-horizontal-stacked", "waterfall", "scatter", "bubble", "histogram", "boxplot", "quadrant", "regression", "pie", "treemap", "sankey", "funnel", "heatmap-cartesian", "correlation-matrix", "scatter-matrix", "radar", "candlestick", "gauge", "map-argentina"];
+const ACCENT_TOKENS = ["red", "orange", "yellow", "green", "cyan", "sky", "blue", "lilac", "rose"];
+// Languages in the bundled Prism set (vendor/prism/load-order.json)
+// plus the aliases Prism registers and the plain-text fallbacks.
+const CODE_LANGUAGES = ["javascript", "js", "sql", "c", "cpp", "bash", "sh", "css", "markup", "html", "yaml", "yml", "markdown", "md", "csharp", "graphql", "typescript", "ts", "diff", "docker", "git", "go", "less", "scss", "json", "http", "ini", "java", "jsx", "php", "python", "py", "rust", "shell-session", "toml", "tsx", "text", "plain", "none"];
+
+function validateDocDocument(doc, source) {
+  const fail = (message) => { throw new Error(`${source} ${message}`); };
+  const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+  const checkKeys = (obj, allowed, where) => {
+    const bad = Object.keys(obj).filter((k) => !allowed.includes(k));
+    if (bad.length) fail(`"${where}" has unknown field(s): ${bad.join(", ")} (allowed: ${allowed.join(", ")})`);
+  };
+  const reqString = (v, where) => { if (typeof v !== "string") fail(`"${where}" must be a string`); };
+  const optString = (v, where) => { if (v !== undefined && typeof v !== "string") fail(`"${where}" must be a string`); };
+  const optBool = (v, where) => { if (v !== undefined && typeof v !== "boolean") fail(`"${where}" must be a boolean`); };
+  const reqArray = (v, where) => { if (!Array.isArray(v)) fail(`"${where}" must be an array`); return v; };
+  const stringArray = (v, where) => reqArray(v, where).forEach((e, i) => reqString(e, `${where}[${i}]`));
+
+  if (!isObj(doc)) fail(`must be a DocDocument object`);
+  checkKeys(doc, ["lang", "metadata", "header", "sections"], "document");
+  optString(doc.lang, "lang");
+  if (doc.metadata === undefined) fail(`"metadata" is required`);
+  if (!isObj(doc.metadata)) fail(`"metadata" must be an object`);
+  checkKeys(doc.metadata, ["title", "subtitle", "brand", "logo", "cover", "authors", "publishedAt", "extra", "accent"], "metadata");
+  if (doc.metadata.title === undefined) fail(`"metadata.title" is required`);
+  reqString(doc.metadata.title, "metadata.title");
+  optString(doc.metadata.subtitle, "metadata.subtitle");
+  optString(doc.metadata.brand, "metadata.brand");
+  optString(doc.metadata.logo, "metadata.logo");
+  optString(doc.metadata.cover, "metadata.cover");
+  optString(doc.metadata.publishedAt, "metadata.publishedAt");
+  if (doc.metadata.authors !== undefined) reqArray(doc.metadata.authors, "metadata.authors").forEach((author, i) => {
+    const where = `metadata.authors[${i}]`;
+    if (!isObj(author)) fail(`"${where}" must be an object`);
+    checkKeys(author, ["name", "role"], where);
+    if (author.name === undefined) fail(`"${where}.name" is required`);
+    reqString(author.name, `${where}.name`);
+    optString(author.role, `${where}.role`);
+  });
+  if (doc.metadata.extra !== undefined) {
+    if (!isObj(doc.metadata.extra)) fail(`"metadata.extra" must be an object`);
+    for (const [key, value] of Object.entries(doc.metadata.extra)) reqString(value, `metadata.extra.${key}`);
+  }
+  if (doc.metadata.accent !== undefined) {
+    const accent = doc.metadata.accent;
+    const hex = typeof accent === "string" && /^#?[0-9a-f]{3,8}$/i.test(accent.trim());
+    const tokenMatch = typeof accent === "string" ? accent.trim().match(/^var\(\s*--accent-([\w-]+)\s*\)$/) : null;
+    if (!hex && !(tokenMatch && ACCENT_TOKENS.includes(tokenMatch[1]))) {
+      fail(`"metadata.accent" must be a hex color or a var(--accent-*) token`);
+    }
+  }
+  if (doc.header !== undefined) {
+    if (!isObj(doc.header)) fail(`"header" must be an object`);
+    checkKeys(doc.header, ["kicker", "title", "intro", "badges"], "header");
+    if (doc.header.title === undefined) fail(`"header.title" is required`);
+    reqString(doc.header.title, "header.title");
+    optString(doc.header.kicker, "header.kicker");
+    optString(doc.header.intro, "header.intro");
+    if (doc.header.badges !== undefined) stringArray(doc.header.badges, "header.badges");
+  }
+  if (doc.sections === undefined) fail(`"sections" is required`);
+  const sections = reqArray(doc.sections, "sections");
+
+  const BLOCKS = {
+    heading: ["type", "level", "text", "pageBreakBefore"],
+    paragraph: ["type", "text", "pageBreakBefore"],
+    list: ["type", "items", "ordered", "pageBreakBefore"],
+    image: ["type", "src", "alt", "caption", "pageBreakBefore"],
+    chart: ["type", "config", "caption", "pageBreakBefore"],
+    code: ["type", "language", "code", "filename", "caption", "pageBreakBefore"],
+    table: ["type", "headers", "rows", "align", "caption", "pageBreakBefore"],
+    divider: ["type", "pageBreakBefore"],
+    html: ["type", "html", "pageBreakBefore"],
+    mermaid: ["type", "code", "title", "caption", "pageBreakBefore"],
+  };
+  const validateBlock = (block, where) => {
+    if (!isObj(block)) fail(`"${where}" must be an object`);
+    if (block.type === undefined) fail(`"${where}.type" is required`);
+    if (!BLOCKS[block.type]) fail(`"${where}.type" "${block.type}" is not a known block type (allowed: ${Object.keys(BLOCKS).join(", ")})`);
+    checkKeys(block, BLOCKS[block.type], where);
+    optBool(block.pageBreakBefore, `${where}.pageBreakBefore`);
+    switch (block.type) {
+      case "heading":
+        if (block.level !== 2 && block.level !== 3) fail(`"${where}.level" must be 2 or 3`);
+        reqString(block.text, `${where}.text`);
+        break;
+      case "paragraph":
+        reqString(block.text, `${where}.text`);
+        break;
+      case "list":
+        stringArray(block.items, `${where}.items`);
+        optBool(block.ordered, `${where}.ordered`);
+        break;
+      case "image":
+        reqString(block.src, `${where}.src`);
+        reqString(block.alt, `${where}.alt`);
+        optString(block.caption, `${where}.caption`);
+        break;
+      case "chart": {
+        if (!isObj(block.config)) fail(`"${where}.config" must be an object`);
+        optString(block.caption, `${where}.caption`);
+        if (block.config.preset !== undefined && !CHART_PRESETS.includes(block.config.preset)) {
+          fail(`"${where}.config.preset" "${block.config.preset}" is not a known chart preset (allowed: ${CHART_PRESETS.join(", ")})`);
+        }
+        if (block.config.data !== undefined && (block.config.data === null || typeof block.config.data !== "object")) fail(`"${where}.config.data" must be an object`);
+        if (block.config.option !== undefined && !isObj(block.config.option)) fail(`"${where}.config.option" must be an object`);
+        break;
+      }
+      case "code":
+        reqString(block.language, `${where}.language`);
+        if (!CODE_LANGUAGES.includes(block.language)) fail(`"${where}.language" "${block.language}" is not in the bundled Prism set (allowed: ${CODE_LANGUAGES.join(", ")})`);
+        reqString(block.code, `${where}.code`);
+        optString(block.filename, `${where}.filename`);
+        optString(block.caption, `${where}.caption`);
+        break;
+      case "table": {
+        const headers = reqArray(block.headers, `${where}.headers`);
+        if (!headers.length) fail(`"${where}.headers" must not be empty`);
+        headers.forEach((h, i) => reqString(h, `${where}.headers[${i}]`));
+        const rows = reqArray(block.rows, `${where}.rows`);
+        if (!rows.length) fail(`"${where}.rows" must not be empty`);
+        rows.forEach((row, i) => {
+          const cells = reqArray(row, `${where}.rows[${i}]`);
+          if (cells.length !== headers.length) fail(`"${where}.rows[${i}]" must have one cell per header (${headers.length})`);
+          cells.forEach((cell, j) => { if (typeof cell !== "string" && typeof cell !== "number") fail(`"${where}.rows[${i}][${j}]" must be a string`); });
+        });
+        if (block.align !== undefined) {
+          const align = reqArray(block.align, `${where}.align`);
+          if (align.length !== headers.length) fail(`"${where}.align" must have one entry per header (${headers.length})`);
+          align.forEach((a, i) => { if (a !== "left" && a !== "right") fail(`"${where}.align[${i}]" must be "left" or "right"`); });
+        }
+        optString(block.caption, `${where}.caption`);
+        break;
+      }
+      case "divider":
+        break;
+      case "html":
+        reqString(block.html, `${where}.html`);
+        break;
+      case "mermaid":
+        reqString(block.code, `${where}.code`);
+        optString(block.title, `${where}.title`);
+        optString(block.caption, `${where}.caption`);
+        break;
+    }
+  };
+  const validateSection = (section, where, top = false) => {
+    if (!isObj(section)) fail(`"${where}" must be an object`);
+    if (section.type !== undefined) {
+      if (top) fail(`"${where}" must be a section with children, not a block`);
+      validateBlock(section, where);
+      return;
+    }
+    checkKeys(section, ["id", "title", "children", "pageBreakBefore"], where);
+    optString(section.id, `${where}.id`);
+    optString(section.title, `${where}.title`);
+    optBool(section.pageBreakBefore, `${where}.pageBreakBefore`);
+    if (section.children === undefined) fail(`"${where}.children" is required`);
+    reqArray(section.children, `${where}.children`).forEach((child, i) => validateSection(child, `${where}.children[${i}]`));
+  };
+  sections.forEach((section, i) => validateSection(section, `sections[${i}]`, true));
+}
+
 const output = resolve(process.cwd(), flag("--out", "ports/pdf/out/web.pdf"));
 mkdirSync(dirname(output), { recursive: true });
+
+// Input: --data <doc.json|-|inline JSON> (the same forms as the PNG
+// exporter), --input <doc.json|page.html>, or a positional
+// doc.json/page.html. Without any of them, the legacy web catalog
+// page in this repository is rendered.
+const inputFlag = flag("--input", "");
+const dataFlag = flag("--data", "");
+const positionalInput = args.find((arg) => !arg.startsWith("--") && (arg.endsWith(".json") || arg.endsWith(".html"))) || "";
+if (inputFlag && dataFlag) throw new Error(`--data and --input conflict; pass only one input`);
+
+let parsedDoc = null;
+let docSourceLabel = "--input";
+let docJsonDir = process.cwd();
+let inputPath;
+if (dataFlag) {
+  docSourceLabel = "--data";
+  const isInline = dataFlag.trim().startsWith("{");
+  const dataLabel = dataFlag === "-" ? "stdin" : isInline ? "inline JSON" : resolve(process.cwd(), dataFlag);
+  try {
+    const raw = dataFlag === "-" ? readFileSync(0, "utf8") : isInline ? dataFlag : readFileSync(dataLabel, "utf8");
+    parsedDoc = JSON.parse(raw);
+  } catch (error) {
+    throw new Error(`cannot read --data (${dataLabel}): ${error.message}`);
+  }
+  if (!isInline && dataFlag !== "-") docJsonDir = dirname(resolve(process.cwd(), dataFlag));
+} else {
+  inputPath = resolve(process.cwd(), inputFlag || positionalInput || "ports/web/dist/index.html");
+  if (inputPath.toLowerCase().endsWith(".json")) {
+    try {
+      parsedDoc = JSON.parse(readFileSync(inputPath, "utf8"));
+    } catch (error) {
+      throw new Error(`cannot read --input (${inputPath}): ${error.message}`);
+    }
+    docJsonDir = dirname(inputPath);
+  }
+}
 
 // JSON input: a DocDocument ({ metadata, sections[], lang? }) rendered
 // through a temporary page next to the JSON, so relative assets in the
 // document resolve from the JSON's own directory.
-const isJsonInput = input.toLowerCase().endsWith(".json");
-let inputPath = input;
 let jsonTempHtml = "";
-if (isJsonInput) {
-  const parsed = JSON.parse(readFileSync(input, "utf8"));
-  if (!parsed || typeof parsed !== "object" || !parsed.metadata || !Array.isArray(parsed.sections)) {
-    throw new Error(`JSON input must be a DocDocument { metadata, sections[] }: ${input}`);
-  }
-  const { lang, ...doc } = parsed;
-  const jsonDir = dirname(input);
+if (parsedDoc !== null) {
+  validateDocDocument(parsedDoc, docSourceLabel);
+  const { lang, ...doc } = parsedDoc;
+  const jsonDir = docJsonDir;
   jsonTempHtml = resolve(jsonDir, ".doc-export-input.html");
   const distRel = relative(jsonDir, resolve(ROOT, "system/dist")).split(sep).join("/");
   const pageTitle = escapeHtml(typeof doc.metadata.title === "string" ? doc.metadata.title : "");
@@ -54,7 +268,7 @@ if (isJsonInput) {
 // the print layer inlined and applied on screen. The hero ambient
 // (when the document has no image) is revived live from the bundle
 // inlined into the copy.
-const htmlMode = args.includes("--html");
+const htmlMode = hasFlag("--html");
 const htmlOut = /\.pdf$/i.test(output) ? output.replace(/\.pdf$/i, ".html") : `${output}.html`;
 
 const unwrapPrint = (css) => {
@@ -89,15 +303,28 @@ const ruleBlock = (css, selector) => {
 
 const waitForRenders = async (page) => {
   // Charts, code and diagrams paint async (peer autoload, lazy Pele,
-  // ResizeObserver after the sheet resize): wait for real output.
-  if (await page.locator(".chart-canvas svg, .chart-card-canvas svg").count()) {
-    await page.waitForSelector(".chart-canvas svg, .chart-card-canvas svg", { timeout: 15000 }).catch(() => {});
+  // ResizeObserver after the sheet resize): wait for real output, and
+  // fail loud instead of shipping a blank chart, code or diagram.
+  if (await page.locator(".chart-canvas, .chart-card-canvas").count()) {
+    await page.waitForSelector(".chart-canvas svg, .chart-card-canvas svg", { timeout: 15000 }).catch(() => pageErrors.push(new Error("chart did not render (check preset and data shape)")));
   }
   if (await page.locator(".mermaid").count()) {
-    await page.waitForSelector('.mermaid[data-rendered="true"] svg', { timeout: 15000 }).catch(() => {});
+    await page.waitForSelector('.mermaid[data-rendered="true"] svg', { timeout: 15000 }).catch(() => pageErrors.push(new Error("diagram did not render (check the Mermaid source)")));
   }
   if (await page.locator(".code-block code").count()) {
-    await page.waitForSelector(".code-block .token", { timeout: 4000 }).catch(() => {});
+    await page.waitForSelector(".code-block .token", { timeout: 4000 }).catch(async () => {
+      // A grammar outside the bundled set renders plain by design (for
+      // example bibtex in handwritten HTML pages). Only fail when the
+      // grammar is loaded but highlighting produced no tokens.
+      const loadedMissing = await page.evaluate(() => {
+        const langs = globalThis.Prism?.languages ?? {};
+        return [...document.querySelectorAll(".code-block code")].some((el) => {
+          const lang = [...el.classList].find((c) => c.startsWith("language-"))?.slice("language-".length);
+          return lang && lang !== "text" && lang !== "plain" && lang !== "none" && langs[lang] && !el.querySelector(".token");
+        });
+      });
+      if (loadedMissing) pageErrors.push(new Error("code did not highlight (check the language id)"));
+    });
   }
   await page.waitForTimeout(300);
 };
@@ -128,12 +355,19 @@ const findChromium = () => {
   }
   return candidates.find((p) => p && existsSync(p));
 };
-const browser = await chromium.launch({
-  executablePath: findChromium() || "/usr/bin/chromium",
-  // Mermaid diagrams load the Pele chunk as an ES module; file://
-  // pages are otherwise blocked from importing it by CORS.
-  args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-web-security", "--allow-file-access-from-files"],
-});
+const chromiumPath = findChromium() || "/usr/bin/chromium";
+let browser;
+try {
+  browser = await chromium.launch({
+    executablePath: chromiumPath,
+    // Mermaid diagrams load the Pele chunk as an ES module; file://
+    // pages are otherwise blocked from importing it by CORS.
+    args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-web-security", "--allow-file-access-from-files"],
+  });
+} catch (error) {
+  throw new Error(`cannot launch Chromium at ${chromiumPath} (${error.message.split("\n")[0]}). Install Chrome or Chromium, or set CHROMIUM_PATH.`);
+}
+activeBrowser = browser;
 const page = await browser.newPage();
 const pageErrors = [];
 page.on("pageerror", (error) => pageErrors.push(error));
@@ -170,6 +404,60 @@ if (htmlMode) {
   // copy needs no runtime packages at view time. The cover brand is
   // kept for the web header. The print pass runs as for the PDF.
   await loadRendered();
+  // Charts bake theme colors into their SVG, so one static painting
+  // cannot serve both themes. Capture the light painting, paint the
+  // same page again forced dark, and ship both variants side by side:
+  // CSS shows one per theme. Code and diagrams theme through CSS
+  // variables and need no variant.
+  const lightCharts = await page.evaluate(() => [...document.querySelectorAll(".chart-card-canvas svg, .chart-canvas svg")].map((svg) => {
+    const w = svg.getAttribute("width");
+    const h = svg.getAttribute("height");
+    if (w && h && !svg.hasAttribute("viewBox")) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    return svg.outerHTML;
+  }));
+  if (lightCharts.length) {
+    // Repainting by flipping data-theme is not reliable in this flow,
+    // and navigating this same page to the dark copy reuses the light
+    // painting. The dark painting comes from a fresh page whose markup
+    // already carries the dark theme. Both paintings are then
+    // assembled into the light page DOM that gets serialized; the copy
+    // still starts light via the attribute patch on the string below.
+    const darkHtmlPath = resolve(dirname(inputPath), ".doc-export-input-dark.html");
+    const sourceHtml = readFileSync(inputPath, "utf8");
+    const darkHtml = /data-theme="(?:light|dark)"/.test(sourceHtml)
+      ? sourceHtml.replace(/data-theme="(?:light|dark)"/, 'data-theme="dark"')
+      : sourceHtml.replace(/<html([^>]*)>/i, '<html$1 data-theme="dark">');
+    writeFileSync(darkHtmlPath, darkHtml);
+    process.on("exit", () => rmSync(darkHtmlPath, { force: true }));
+    const darkPage = await browser.newPage();
+    darkPage.on("pageerror", (error) => pageErrors.push(error));
+    await darkPage.goto(pathToFileURL(darkHtmlPath).href, { waitUntil: "networkidle" });
+    await darkPage.emulateMedia({ media: "print" });
+    await darkPage.setViewportSize({ width: 794, height: 1123 });
+    await waitForRenders(darkPage);
+    assertNoPageErrors();
+    const darkCharts = await darkPage.evaluate(() => [...document.querySelectorAll(".chart-card-canvas svg, .chart-canvas svg")].map((svg) => {
+      const w = svg.getAttribute("width");
+      const h = svg.getAttribute("height");
+      if (w && h && !svg.hasAttribute("viewBox")) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      return svg.outerHTML;
+    }));
+    await darkPage.close();
+    if (darkCharts.length === lightCharts.length) {
+      await page.evaluate((variants) => {
+        const hosts = [...document.querySelectorAll(".chart-card-canvas, .chart-canvas")];
+        hosts.forEach((host, i) => {
+          const light = document.createElement("div");
+          light.className = "chart-variant chart-variant-light";
+          light.innerHTML = variants.light[i];
+          const dark = document.createElement("div");
+          dark.className = "chart-variant chart-variant-dark";
+          dark.innerHTML = variants.dark[i];
+          host.replaceChildren(light, dark);
+        });
+      }, { light: lightCharts, dark: darkCharts });
+    }
+  }
   const snapshotData = await page.evaluate(async () => {
     // Embed document images: the web copy must stand alone, so
     // relative sources become data URIs. Failures keep the original.
@@ -208,13 +496,11 @@ if (htmlMode) {
         .filter(Boolean),
       extra,
     };
-    const heroImg = Array.from(document.querySelectorAll("main.page img")).find(
-      (img) => !img.closest(".pdf-cover"),
-    );
-    const hero = {
-      src: heroImg?.getAttribute("src") ?? "",
-      alt: heroImg?.getAttribute("alt") ?? "",
-    };
+    // The web hero never steals the first body image: it comes only
+    // from a cover image designated in the JSON (applied below), or
+    // falls back to the ambient visual. Reusing a body image would
+    // show it twice in the copy.
+    const hero = { src: "", alt: "" };
     document.querySelector(".pdf-cover")?.remove();
     // ECharts SVG has no viewBox: without one, its captured pixel
     // coordinates stay glued to the top-left when CSS stretches the
@@ -228,7 +514,21 @@ if (htmlMode) {
     document.querySelectorAll("script").forEach((script) => script.remove());
     return { html: "<!doctype html>\n" + document.documentElement.outerHTML, brand, meta, hero };
   });
-  const snapshot = snapshotData.html;
+  if (parsedDoc?.metadata?.cover) {
+    let src = parsedDoc.metadata.cover;
+    if (!/^(data:|https?:\/\/)/i.test(src)) {
+      const file = resolve(docJsonDir, src);
+      if (existsSync(file)) {
+        const mime = file.endsWith(".svg") ? "image/svg+xml"
+          : file.endsWith(".png") ? "image/png"
+          : file.endsWith(".jpg") || file.endsWith(".jpeg") ? "image/jpeg"
+          : "application/octet-stream";
+        src = `data:${mime};base64,${readFileSync(file).toString("base64")}`;
+      }
+    }
+    snapshotData.hero = { src, alt: typeof parsedDoc.metadata.title === "string" ? parsedDoc.metadata.title : "" };
+  }
+  const snapshot = snapshotData.html.replace('data-theme="dark"', 'data-theme="light"');
   const dist = resolve(ROOT, "system/dist");
   const mimeOf = (file) =>
     file.endsWith(".woff2") ? "font/woff2" : file.endsWith(".woff") ? "font/woff" : "font/ttf";
@@ -290,7 +590,11 @@ main.page {
 .page > .doc-section,
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
 .chart-card-canvas > div { inline-size: 100% !important; block-size: 100% !important; }
-[data-theme="dark"] .chart-card-canvas svg { filter: invert(0.92) hue-rotate(180deg); }
+.chart-variant { inline-size: 100%; block-size: 100%; }
+.chart-variant > svg { inline-size: 100%; block-size: 100%; }
+.chart-variant-dark { display: none; }
+[data-theme="dark"] .chart-variant-light { display: none; }
+[data-theme="dark"] .chart-variant-dark { display: block; }
 .doc-section { scroll-margin-top: calc(var(--u) * 29); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -335,6 +639,9 @@ main.page {
   cursor: pointer;
 }
 .doc-web-icon-button:hover { background: var(--hover); }
+.doc-theme-switching *,
+.doc-theme-switching *::before,
+.doc-theme-switching *::after { transition: none !important; }
 .doc-web-icon-button:focus-visible,
 .doc-web-toc-bar:focus-visible,
 .doc-web-side-link:focus-visible {
@@ -616,17 +923,27 @@ main.page {
   const webChromeJs = `
 (function () {
   var root = document.documentElement;
-  // Theme toggle, persisted when storage is available.
+  // Theme toggle, persisted when storage is available. Transitions are
+  // suppressed while switching so themed backgrounds snap with the rest
+  // of the page instead of fading behind it.
+  var applyTheme = function (next, persist) {
+    root.classList.add("doc-theme-switching");
+    root.dataset.theme = next;
+    if (persist) {
+      try { localStorage.setItem("doc-web-theme", next); } catch (e) {}
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { root.classList.remove("doc-theme-switching"); });
+    });
+  };
   try {
     var saved = localStorage.getItem("doc-web-theme");
-    if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+    if (saved === "dark" || saved === "light") applyTheme(saved, false);
   } catch (e) {}
   var themeBtn = document.querySelector("[data-web-theme]");
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      var next = root.dataset.theme === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("doc-web-theme", next); } catch (e) {}
+      applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
     });
   }
   var topBtn = document.querySelector("[data-web-top-button]");

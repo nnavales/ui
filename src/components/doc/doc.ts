@@ -18,14 +18,14 @@ export type DocAuthor = {
 export type DocMetadata = {
   title: string;
   /** Optional continuation of the title, rendered in the secondary color inside the same heading. The consumer decides the split. */
-  titleSecondary?: string;
+  subtitle?: string;
   brand?: string;
   logo?: string;
   authors?: DocAuthor[];
   publishedAt?: string;
   /** Additional string key-values (DOI, series, team...). Shown as-is in the web copy metadata panel, in insertion order. */
   extra?: Record<string, string>;
-  /** Ambient background accent color (hex). Defaults to the theme accent. */
+  /** Ambient background accent color (hex or var(--accent-*) token). Defaults to the theme accent. */
   accent?: string;
 };
 
@@ -71,7 +71,7 @@ export type DocSection = PageBreakable & {
 /** Optional opening block between cover and sections: document
  *  title, intro paragraph and badges. */
 export type DocHeader = {
-  eyebrow?: string;
+  kicker?: string;
   title: string;
   intro?: string;
   badges?: string[];
@@ -148,6 +148,52 @@ function withCaption(media: HTMLElement, caption?: string): HTMLElement {
   return figure;
 }
 
+// Series legend for chart blocks: an HTML strip between the chart and
+// its caption, inside the figure, so the preset legend never paints
+// over the plot. Only series-based presets with 2+ named series get
+// one, and only when the config does not set `legend` itself. Colours
+// mirror the chart exactly: series color, then palette, then the
+// default categorical tokens.
+const SERIES_LEGEND_PRESETS = new Set(["line", "area", "area-stacked", "bar", "bar-grouped", "bar-stacked", "bar-horizontal-stacked", "scatter", "bubble", "radar", "waterfall", "regression"]);
+const LEGEND_SWATCHES = ["var(--accent-blue)", "var(--accent-lilac)", "var(--accent-rose)", "var(--accent-red)", "var(--accent-orange)", "var(--accent-yellow)", "var(--accent-green)", "var(--accent-cyan)", "var(--accent-sky)"];
+const LEGEND_TOKEN_VARS: Record<string, string> = {
+  rose: "--accent-rose", blue: "--accent-blue", sky: "--accent-sky", cyan: "--accent-cyan",
+  green: "--accent-green", lilac: "--accent-lilac", yellow: "--accent-yellow", orange: "--accent-orange",
+  red: "--accent-red", chart1: "--accent-blue", chart2: "--accent-lilac", chart3: "--accent-rose",
+  chart4: "--accent-red", chart5: "--accent-orange", chart6: "--accent-yellow", chart7: "--accent-green",
+  chart8: "--accent-cyan", chart9: "--accent-sky",
+};
+
+function chartLegend(config: ChartConfig): HTMLElement | null {
+  if (config.legend !== undefined) return null;
+  const preset = (config as { preset?: unknown }).preset;
+  if (typeof preset !== "string" || !SERIES_LEGEND_PRESETS.has(preset)) return null;
+  const data = (config as { data?: unknown }).data;
+  const rawSeries = (data as { series?: unknown } | null | undefined)?.series;
+  if (!Array.isArray(rawSeries) || rawSeries.length < 2) return null;
+  const rawPalette = (config as { palette?: unknown }).palette;
+  const palette = Array.isArray(rawPalette) ? rawPalette.filter((c): c is string => typeof c === "string") : [];
+  const items = rawSeries.map((entry, i) => {
+    const s = (entry ?? {}) as { name?: unknown; color?: unknown };
+    const name = typeof s.name === "string" ? s.name : "";
+    const raw = typeof s.color === "string" && s.color ? s.color
+      : palette.length ? palette[i % palette.length]
+      : LEGEND_SWATCHES[i % LEGEND_SWATCHES.length];
+    return { name, color: LEGEND_TOKEN_VARS[raw] ? `var(${LEGEND_TOKEN_VARS[raw]})` : raw };
+  }).filter((item) => item.name);
+  if (!items.length) return null;
+  const el = h("div", "doc-chart-legend");
+  el.setAttribute("aria-label", "Legend");
+  for (const item of items) {
+    const span = h("span", "doc-chart-legend-item");
+    const swatch = h("span", "doc-chart-legend-sw");
+    swatch.style.background = item.color;
+    span.append(swatch, document.createTextNode(item.name));
+    el.append(span);
+  }
+  return el;
+}
+
 function renderBlock(block: DocBlock): HTMLElement {
   const el = renderBlockContent(block);
   if (block.pageBreakBefore) el.style.breakBefore = "page";
@@ -212,8 +258,23 @@ function renderBlockContent(block: DocBlock): HTMLElement {
       }
       return wrap;
     }
-    case "chart":
-      return withCaption(Chart.create(block.config), block.caption);
+    case "chart": {
+      // The legend strip sits between the chart and its caption: below
+      // the axis labels, right-aligned, clear of the plot and the data.
+      // Without an explicit `legend` option the preset's own legend is
+      // always suppressed, in print and on screen alike.
+      const legendEl = chartLegend(block.config);
+      const chartEl = Chart.create(block.config.legend === undefined ? { ...block.config, legend: false } : block.config);
+      if (!legendEl) return withCaption(chartEl, block.caption);
+      const figure = h("figure", "doc-figure");
+      figure.append(chartEl, legendEl);
+      if (block.caption) {
+        const cap = h("figcaption", "caption");
+        richText(cap, block.caption);
+        figure.append(cap);
+      }
+      return figure;
+    }
     case "code":
       return withCaption(renderCode(block), block.caption);
     case "mermaid": {
@@ -277,13 +338,13 @@ function renderCover(metadata: DocMetadata): HTMLElement {
 
   const main = h("div", "pdf-cover-main");
   // The consumer decides the split: title is the primary part and
-  // titleSecondary, when present, continues it in secondary color
+  // subtitle, when present, continues it in secondary color
   // within the same heading.
   const titleEl = h("h1", "pdf-cover-title");
   titleEl.textContent = metadata.title;
-  if (metadata.titleSecondary) {
+  if (metadata.subtitle) {
     titleEl.append(document.createTextNode(metadata.title.endsWith(":") ? " " : ": "));
-    titleEl.append(h("span", "pdf-cover-title-secondary", metadata.titleSecondary));
+    titleEl.append(h("span", "pdf-cover-title-secondary", metadata.subtitle));
   }
   main.append(titleEl);
   main.append(h("hr", "pdf-cover-rule"));
@@ -327,7 +388,7 @@ function renderCover(metadata: DocMetadata): HTMLElement {
 
 function renderHeader(header: DocHeader): HTMLElement {
   const el = h("header", "doc-header");
-  if (header.eyebrow) el.append(h("span", "doc-header-eyebrow", header.eyebrow));
+  if (header.kicker) el.append(h("span", "doc-header-eyebrow", header.kicker));
   el.append(h("h2", "heading-2 doc-header-title", header.title));
   if (header.intro) {
     const intro = h("p", "detail");

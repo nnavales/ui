@@ -1,0 +1,12 @@
+{
+  "template": "quote",
+  "lang": "es",
+  "quote": "La mejor manera de predecir el futuro es crearlo.",
+  "name": "Peter Drucker",
+  "role": "Escritor y consultor de management",
+  "initials": "PD",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ]
+}

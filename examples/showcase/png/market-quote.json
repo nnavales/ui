@@ -1,0 +1,37 @@
+{
+  "template": "market-quote",
+  "lang": "es",
+  "kicker": "Cotización · TICKER",
+  "price": "$1.234,56",
+  "delta": "▲ 2,4% hoy",
+  "deltaTone": "up",
+  "stats": "Apertura $1.180 · Máx $1.240 · Mín $1.175",
+  "chart": {
+    "labels": [
+      "Ene",
+      "Feb",
+      "Mar",
+      "Abr",
+      "May",
+      "Jun"
+    ],
+    "series": [
+      {
+        "name": "Activo",
+        "data": [
+          1020,
+          1085,
+          1042,
+          1130,
+          1180,
+          1235
+        ]
+      }
+    ]
+  },
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "ambient": true
+}

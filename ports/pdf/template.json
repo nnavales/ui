@@ -2,7 +2,7 @@
   "lang": "en",
   "metadata": {
     "title": "Document title",
-    "titleSecondary": "subtitle",
+    "subtitle": "Subtitle",
     "brand": "Your brand",
     "authors": [
       { "name": "Author name", "role": "Role" }
@@ -15,7 +15,7 @@
     }
   },
   "header": {
-    "eyebrow": "Series name",
+    "kicker": "Series name",
     "title": "Document title: subtitle",
     "intro": "One or two sentences that introduce the document.",
     "badges": ["Topic 1", "Topic 2"]

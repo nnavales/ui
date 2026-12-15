@@ -12,7 +12,7 @@ export type PdfCoverProps = Omit<HTMLAttributes<HTMLElement>, "className"> & {
   brand?: string;
   logo?: string;
   title: string;
-  titleSecondary?: string;
+  subtitle?: string;
   authors?: readonly PdfCoverAuthor[];
   publishedAt?: string;
   /** Accent color for the built-in ambient background. Ignored when `ambient` is provided. */
@@ -34,7 +34,7 @@ export const PdfCover = forwardRef<HTMLElement, PdfCoverProps>(function PdfCover
     brand,
     logo,
     title,
-    titleSecondary,
+    subtitle,
     authors,
     publishedAt,
     accent,
@@ -68,10 +68,10 @@ export const PdfCover = forwardRef<HTMLElement, PdfCoverProps>(function PdfCover
         <div className="pdf-cover-main">
           <h1 className="pdf-cover-title">
             {title}
-            {titleSecondary ? (
+            {subtitle ? (
               <>
                 {title.endsWith(":") ? " " : ": "}
-                <span className="pdf-cover-title-secondary">{titleSecondary}</span>
+                <span className="pdf-cover-title-secondary">{subtitle}</span>
               </>
             ) : null}
           </h1>

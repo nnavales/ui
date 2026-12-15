@@ -1,0 +1,73 @@
+{
+  "template": "agenda",
+  "lang": "es",
+  "kicker": "Semana",
+  "title": "Agenda semanal",
+  "subtitle": "Lunes a domingo · semana del 12 al 18 de mayo",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "days": [
+    {
+      "label": "Lun",
+      "number": 12,
+      "today": true,
+      "events": [
+        {
+          "time": "09:00",
+          "text": "Reunión de equipo"
+        }
+      ]
+    },
+    {
+      "label": "Mar",
+      "number": 13,
+      "events": [
+        {
+          "time": "18:30",
+          "text": "Clase de datos"
+        }
+      ]
+    },
+    {
+      "label": "Mié",
+      "number": 14,
+      "events": []
+    },
+    {
+      "label": "Jue",
+      "number": 15,
+      "events": [
+        {
+          "time": "10:00",
+          "text": "Entrevista"
+        },
+        {
+          "time": "19:00",
+          "text": "Función de teatro"
+        }
+      ]
+    },
+    {
+      "label": "Vie",
+      "number": 16,
+      "events": []
+    },
+    {
+      "label": "Sáb",
+      "number": 17,
+      "events": [
+        {
+          "time": "11:00",
+          "text": "Fútbol con amigos"
+        }
+      ]
+    },
+    {
+      "label": "Dom",
+      "number": 18,
+      "events": []
+    }
+  ]
+}

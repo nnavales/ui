@@ -1,0 +1,84 @@
+{
+  "lang": "es",
+  "metadata": {
+    "title": "Arquitectura del exportador",
+    "subtitle": "Del JSON al PDF en un proceso local",
+    "brand": "INGENIERÍA",
+    "accent": "var(--accent-lilac)",
+    "extra": {
+      "Versión": "1.0"
+    }
+  },
+  "header": {
+    "kicker": "Documento técnico",
+    "title": "Arquitectura del exportador: del JSON al PDF",
+    "intro": "Cómo un archivo JSON se convierte en PDF y copia web sin servidor intermedio."
+  },
+  "sections": [
+    {
+      "title": "El proceso",
+      "children": [
+        {
+          "type": "paragraph",
+          "text": "El exportador valida el documento, lo monta en una página temporal junto al JSON y usa el motor de impresión del navegador."
+        },
+        {
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%23176b85'/%3E%3Ccircle cx='400' cy='225' r='110' fill='%23aceafe'/%3E%3Ctext x='400' y='245' font-size='44' text-anchor='middle' fill='%231c1f21' font-family='sans-serif' font-weight='700'%3EImagen de ejemplo%3C/text%3E%3C/svg%3E",
+          "alt": "Esquema de ejemplo del proceso de exportación"
+        },
+        {
+          "type": "html",
+          "html": "<p style=\"border:1px solid currentColor;padding:0.5em 1em\">Bloque HTML crudo: así se ve un aviso dentro del documento.</p>"
+        }
+      ]
+    },
+    {
+      "title": "Gráfico en crudo",
+      "pageBreakBefore": true,
+      "children": [
+        {
+          "type": "paragraph",
+          "text": "Este gráfico usa una opción ECharts cruda, sin preset:"
+        },
+        {
+          "type": "chart",
+          "caption": "Figura 1. Distribución de salida por canal.",
+          "config": {
+            "option": {
+              "tooltip": {},
+              "series": [
+                {
+                  "type": "pie",
+                  "name": "Canales",
+                  "data": [
+                    {
+                      "name": "Web",
+                      "value": 42
+                    },
+                    {
+                      "name": "CLI",
+                      "value": 33
+                    },
+                    {
+                      "name": "API",
+                      "value": 25
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "list",
+          "items": [
+            "Validación estricta del JSON antes de renderizar.",
+            "Compulertas de render: nada se exporta en blanco.",
+            "Errores con la ruta exacta del campo."
+          ]
+        }
+      ]
+    }
+  ]
+}

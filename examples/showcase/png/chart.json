@@ -1,0 +1,52 @@
+{
+  "template": "chart",
+  "lang": "es",
+  "kicker": "Economía",
+  "title": "Ventas por trimestre",
+  "subtitle": "Las ventas crecieron todos los trimestres de 2025.",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "preset": "bar-grouped",
+  "labels": true,
+  "barWidth": 40,
+  "palette": [
+    "#38bdf8",
+    "#f87171"
+  ],
+  "data": {
+    "labels": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio"
+    ],
+    "series": [
+      {
+        "name": "2024",
+        "data": [
+          18,
+          24,
+          21,
+          32,
+          28,
+          36
+        ]
+      },
+      {
+        "name": "2025",
+        "data": [
+          22,
+          29,
+          26,
+          34,
+          33,
+          41
+        ]
+      }
+    ]
+  }
+}

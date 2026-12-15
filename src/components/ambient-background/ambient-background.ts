@@ -195,9 +195,13 @@ void main() {
  return [parseInt(r, 16) / 255, parseInt(g, 16) / 255, parseInt(b, 16) / 255, parseInt(a, 16) / 255];
  };
 
- /* Accent comes from data-accent when valid, otherwise from the theme token. */
+ /* Accent comes from data-accent: a var(--accent-*) token or a hex color,
+    otherwise the theme token. */
  const accentOf = (element: HTMLElement): Rgba => {
- const custom = element.dataset.accent ? parseHex(element.dataset.accent) : null;
+ const raw = element.dataset.accent?.trim();
+ const token = raw?.match(/^var\(\s*(--[\w-]+)\s*\)$/);
+ if (token) return tokenRgb(token[1]);
+ const custom = raw ? parseHex(raw) : null;
  return custom ?? tokenRgb("--accent-blue");
  };
 

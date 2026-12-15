@@ -1,0 +1,20 @@
+{
+  "template": "myth-vs-reality",
+  "lang": "es",
+  "kicker": "Mito o realidad",
+  "title": "¿Leen los jóvenes?",
+  "mito": {
+    "statement": "Los jóvenes ya no leen libros.",
+    "support": "Se repite en cada debate sobre educación.",
+    "color": "var(--accent-red)"
+  },
+  "realidad": {
+    "statement": "Leen más que nunca, pero en otro formato.",
+    "support": "El tiempo en pantalla lectora creció 40% en cinco años.",
+    "color": "var(--accent-green)"
+  },
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ]
+}

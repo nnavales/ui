@@ -1,0 +1,15 @@
+{
+  "template": "kpi",
+  "lang": "es",
+  "kicker": "Hito",
+  "label": "Usuarios activos",
+  "value": "1.000.000",
+  "support": "El millón de usuarios se alcanzó en marzo.",
+  "delta": "▲ 24% vs. año anterior",
+  "deltaTone": "up",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "ambient": true
+}

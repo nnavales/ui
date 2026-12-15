@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,8 +34,8 @@
     </main>
     <script src="../../system/dist/ui-library.js"></script>
     <script>
-      if (window.POST_DATA?.source != null) {
-        document.querySelector(".mermaid-source").textContent = window.POST_DATA.source;
+      if (window.POST_DATA?.code != null) {
+        document.querySelector(".mermaid-source").textContent = window.POST_DATA.code;
         window.UI.Mermaid.init(document);
       }
     </script>

@@ -1,0 +1,53 @@
+{
+  "template": "hemicycle",
+  "kicker": "Argentina",
+  "title": "Diputados",
+  "subtitle": "257 bancas",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "parties": [
+    {
+      "name": "Fuerza Patria",
+      "seats": 97,
+      "color": "#53a8e8"
+    },
+    {
+      "name": "La Libertad Avanza",
+      "seats": 93,
+      "color": "#9556c8"
+    },
+    {
+      "name": "Provincias Unidas",
+      "seats": 17,
+      "color": "#f39c2c"
+    },
+    {
+      "name": "PRO",
+      "seats": 14,
+      "color": "#ffd21f"
+    },
+    {
+      "name": "Provinciales",
+      "seats": 12,
+      "color": "#35b558"
+    },
+    {
+      "name": "Frente de Izquierda",
+      "seats": 4,
+      "color": "#e53935"
+    },
+    {
+      "name": "UCR",
+      "seats": 3,
+      "color": "#c62828"
+    },
+    {
+      "name": "Otros",
+      "seats": 17,
+      "color": "#9aa3a8"
+    }
+  ],
+  "lang": "es"
+}

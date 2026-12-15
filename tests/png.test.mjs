@@ -80,6 +80,13 @@ describe("png exporter validation", () => {
     assert.equal(existsSync(out), false);
   });
 
+  it("rejects a diagram without code", () => {
+    const { status, stderr, out } = runData({ template: "diagram" });
+    assert.equal(status, 1);
+    assert.match(stderr, /missing required --data field\(s\): code/);
+    assert.equal(existsSync(out), false);
+  });
+
   it("rejects a non-numeric scale", () => {
     const dir = mkdtempSync(join(tmpdir(), "ui-png-test-"));
     const dataPath = join(dir, "data.json");
@@ -97,6 +104,12 @@ describe("png exporter rendering", { skip: !chromiumAvailable() }, () => {
     assert.equal(existsSync(out), true);
     const header = readFileSync(out).subarray(0, 4);
     assert.deepEqual([...header], [137, 80, 78, 71]);
+  });
+
+  it("renders a post with an explicit lang", () => {
+    const { status, stderr, out } = runData({ template: "kpi", lang: "es", label: "Test", value: "42" });
+    assert.equal(status, 0, stderr);
+    assert.equal(existsSync(out), true);
   });
 
   it("fails without writing a PNG when a template script throws", () => {

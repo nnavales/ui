@@ -4,7 +4,7 @@
 // both themes; legacy mode screenshots the built catalog for
 // `npm run export`. See docs/PNG.md.
 import { chromium } from "playwright-core";
-import { parse, resolve, dirname, basename } from "node:path";
+import { parse, resolve, dirname, basename, delimiter, join } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { mkdirSync, existsSync, readFileSync } from "node:fs";
 
@@ -77,9 +77,9 @@ if (!existsSync(input)) {
 const SCHEMAS = {
   agenda: [["days"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
   "breaking-news": [["title"], ["template", "lang", "pill", "time", "support", "source", "footer", "ambient"]],
-  chart: [["data"], ["template", "lang", "preset", "palette", "labels", "barWidth", "kicker", "title", "subtitle", "footer"]],
+  chart: [["data"], ["template", "lang", "preset", "palette", "colors", "labels", "barWidth", "kicker", "title", "subtitle", "footer"]],
   code: [["code"], ["template", "lang", "language", "kicker", "title", "subtitle", "footer"]],
-  diagram: [["source"], ["template", "lang", "kicker", "title", "footer"]],
+  diagram: [["code"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
   "fact-check": [["verdict", "claim"], ["template", "lang", "kicker", "verdictColor", "verdictSub", "evidence", "source", "footer"]],
   hemicycle: [["parties"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
   kpi: [["label", "value"], ["template", "lang", "kicker", "support", "delta", "deltaTone", "footer", "ambient"]],
@@ -167,6 +167,7 @@ function validateData(slug, d) {
   if (slug === "chart") {
     if (d.preset !== undefined && !CHART_PRESETS.includes(d.preset)) failData(`"preset" "${d.preset}" is not a known chart preset (allowed: ${CHART_PRESETS.join(", ")})`);
     if (!d.data || typeof d.data !== "object") failData(`"data" must be an object`);
+    if (d.colors !== undefined) checkArrayOf(d.colors, "colors").forEach((c, i) => checkType(c, ["string"], `colors[${i}]`));
   }
   if (slug === "hemicycle") {
     const parties = checkNonEmpty(d.parties, "parties");
@@ -242,11 +243,11 @@ function validateData(slug, d) {
     checkKeys(d.data, ["items", "xAxis", "yAxis"], "data");
     checkNonEmpty(d.data.items, "data.items").forEach((item, i) => {
       const where = `data.items[${i}]`;
-      checkRow(item, ["name", "x", "y", "size", "image", "hideLabel"], where);
+      checkRow(item, ["name", "x", "y", "size", "src", "hideLabel"], where);
       checkType(item.name, ["string"], `${where}.name`);
       if (typeof item.x !== "number" || typeof item.y !== "number") failData(`"${where}" needs numeric x and y`);
       checkType(item.size, ["number"], `${where}.size`);
-      checkType(item.image, ["string"], `${where}.image`);
+      checkType(item.src, ["string"], `${where}.src`);
       checkType(item.hideLabel, ["boolean"], `${where}.hideLabel`);
     });
     if (d.data.xAxis !== undefined) {
@@ -283,10 +284,10 @@ function validateData(slug, d) {
       checkType(row.color, ["string"], `${where}.color`);
       checkArrayOf(row.tiles, `${where}.tiles`).forEach((tile, j) => {
         const at = `${where}.tiles[${j}]`;
-        checkRow(tile, ["text", "image"], at);
-        if (tile.text === undefined && tile.image === undefined) failData(`"${at}" needs text or image`);
+        checkRow(tile, ["text", "src"], at);
+        if (tile.text === undefined && tile.src === undefined) failData(`"${at}" needs text or src`);
         checkType(tile.text, ["string"], `${at}.text`);
-        checkType(tile.image, ["string"], `${at}.image`);
+        checkType(tile.src, ["string"], `${at}.src`);
       });
     });
   }
@@ -385,6 +386,9 @@ const chromiumCandidates = [
   "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
   "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
 ].filter(Boolean);
+for (const dir of (process.env.PATH ?? "").split(delimiter)) {
+  chromiumCandidates.push(join(dir, "chromium"), join(dir, "google-chrome"));
+}
 const chromiumPath = chromiumCandidates.find((path) => existsSync(path)) || "/usr/bin/chromium";
 let browser;
 try {
@@ -421,7 +425,13 @@ try {
       await page.addInitScript(({ data, base }) => {
         window.POST_DATA = data;
         window.POST_DATA_BASE_URL = base;
-        if (typeof data?.lang === "string") document.documentElement.lang = data.lang;
+        if (typeof data?.lang === "string") {
+          // At new-document time documentElement may not exist yet.
+          const applyLang = () => { if (document.documentElement) document.documentElement.lang = data.lang; };
+          applyLang();
+          document.addEventListener("DOMContentLoaded", applyLang, { once: true });
+          new MutationObserver((_, observer) => { applyLang(); observer.disconnect(); }).observe(document, { childList: true });
+        }
       }, { data: postData, base: dataDir });
     }
     const target = pathToFileURL(input);

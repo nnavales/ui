@@ -1,0 +1,39 @@
+{
+  "template": "table",
+  "lang": "es",
+  "kicker": "Datos",
+  "title": "La economía en cuatro indicadores",
+  "subtitle": "Mejora general con una excepción: el dólar.",
+  "headers": [
+    "Indicador",
+    "2024",
+    "2025"
+  ],
+  "rows": [
+    [
+      "Inflación anual",
+      "211%",
+      "48%"
+    ],
+    [
+      "Crecimiento del PBI",
+      "-1,6%",
+      "+4,2%"
+    ],
+    [
+      "Desempleo",
+      "7,6%",
+      "6,4%"
+    ],
+    [
+      "Dólar oficial",
+      "$1.020",
+      "$1.235"
+    ]
+  ],
+  "note": "Variación interanual a diciembre. Fuente: INDEC y BCRA.",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ]
+}

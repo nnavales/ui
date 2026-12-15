@@ -2,7 +2,7 @@
   "template": "diagram",
   "kicker": "EDIT: sección",
   "title": "EDIT: título del diagrama",
-  "source": "flowchart LR\n  A[Inicio] --> B{¿Condición?}\n  B -->|Sí| C[Proceso]\n  B -->|No| D[Alternativa]\n  C --> E[Fin]\n  D --> E",
+  "code": "flowchart LR\n  A[Inicio] --> B{¿Condición?}\n  B -->|Sí| C[Proceso]\n  B -->|No| D[Alternativa]\n  C --> E[Fin]\n  D --> E",
   "footer": [
     "EDIT: @tu-handle",
     "EDIT: fuente de datos"

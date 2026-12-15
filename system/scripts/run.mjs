@@ -42,8 +42,9 @@ const publishable = () => {
   buildReact();
   buildSvelte();
 };
-// PNG templates only need the classic bundle, its CSS and the peers.
-const pngBuild = () => {
+// File exports (PNG posts, PDF documents) only need the classic
+// bundles, their CSS and the peers.
+const leanBuild = () => {
   vendor();
   node("system/scripts/build-css.mjs");
   node("system/scripts/build-esm.mjs");
@@ -103,8 +104,11 @@ if (command === "check") {
   node("ports/pdf/export.mjs");
   node("ports/png/export.mjs");
 } else if (command === "png") {
-  pngBuild();
+  leanBuild();
   node("ports/png/export.mjs", process.argv.slice(3));
+} else if (command === "pdf") {
+  leanBuild();
+  node("ports/pdf/export.mjs", process.argv.slice(3));
 } else if (command === "react") {
   react();
 } else if (command === "svelte") {
@@ -114,6 +118,6 @@ if (command === "check") {
 } else if (command === "api") {
   node("system/scripts/build-api.mjs");
 } else {
-  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png|react|svelte|docs|api>");
+  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png|pdf|react|svelte|docs|api>");
   process.exit(1);
 }

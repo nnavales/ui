@@ -321,7 +321,7 @@ function paintChart(host: HTMLElement, canvas: ChartCanvas, options: ChartCardOp
  ? ChartInternal.render(canvas, options.barWidth !== undefined ? { ...options.option, barWidth: options.barWidth } as ChartOption : options.option)
  : ChartInternal.paintPreset(
  canvas, options.preset, options.data ?? null,
- options.colors, paletteOf(options.palette), options.showLabels, options.barWidth);
+ options.colors, paletteOf(options.palette), options.showLabels, options.barWidth, options.legend === false ? false : undefined);
  canvas.classList.remove("chart-card-error");
  if (host !== canvas) fillLegend(host, controller && controller.chart);
  return { controller, error: null };

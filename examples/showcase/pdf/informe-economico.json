@@ -1,0 +1,174 @@
+{
+  "lang": "es",
+  "metadata": {
+    "title": "Impacto laboral de la IA",
+    "subtitle": "Una nueva medida y evidencia temprana",
+    "brand": "OBSERVATORIO TECH",
+    "authors": [
+      {
+        "name": "Ana Pérez",
+        "role": "Economista senior"
+      },
+      {
+        "name": "Juan García"
+      }
+    ],
+    "publishedAt": "5 de marzo de 2026",
+    "accent": "#176b85",
+    "extra": {
+      "DOI": "10.1000/ejemplo",
+      "Equipo": "Laboratorio de datos"
+    }
+  },
+  "header": {
+    "kicker": "Serie Economía Digital",
+    "title": "Impacto laboral de la IA: una nueva medida",
+    "intro": "Este informe presenta una medida nueva de exposición laboral a la IA y la evidencia disponible hasta marzo de 2026.",
+    "badges": [
+      "Inteligencia artificial",
+      "Empleo"
+    ]
+  },
+  "sections": [
+    {
+      "id": "resumen",
+      "title": "Resumen ejecutivo",
+      "children": [
+        {
+          "type": "paragraph",
+          "text": "La exposición a la IA creció en todos los sectores relevados. El detalle metodológico está en el [apéndice](#apendice)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "El 34% de las tareas ya son automatizables con modelos actuales.",
+            "El efecto neto sobre el empleo fue positivo en dos de tres sectores.",
+            "La mayor fricción aparece en tareas administrativas repetitivas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hallazgos",
+      "title": "Hallazgos",
+      "children": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Evolución por trimestre"
+        },
+        {
+          "type": "chart",
+          "caption": "Figura 1. Tareas automatizables por trimestre, en porcentaje.",
+          "config": {
+            "preset": "bar-grouped",
+            "title": "Tareas automatizables (%)",
+            "labels": true,
+            "barWidth": "35%",
+            "data": {
+              "labels": [
+                "T1",
+                "T2",
+                "T3",
+                "T4"
+              ],
+              "series": [
+                {
+                  "name": "Administración",
+                  "data": [
+                    22,
+                    27,
+                    31,
+                    38
+                  ],
+                  "color": "blue"
+                },
+                {
+                  "name": "Comercio",
+                  "data": [
+                    12,
+                    15,
+                    19,
+                    24
+                  ],
+                  "color": "yellow"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "code",
+          "language": "typescript",
+          "filename": "resumen.ts",
+          "caption": "El cálculo de exposición en tres líneas.",
+          "code": "const exposicion = tareas.map((t) => t.automatizable ? 1 : 0);\nconst total = exposicion.reduce((a, b) => a + b, 0);\nconsole.log(total / tareas.length);"
+        },
+        {
+          "type": "table",
+          "caption": "Tabla 1. Indicadores por sector.",
+          "headers": [
+            "Sector",
+            "Exposición",
+            "Empleo neto"
+          ],
+          "align": [
+            "left",
+            "right",
+            "right"
+          ],
+          "rows": [
+            [
+              "Administración",
+              "38%",
+              "+2,1%"
+            ],
+            [
+              "Comercio",
+              "24%",
+              "+1,4%"
+            ],
+            [
+              "Industria",
+              "17%",
+              "-0,3%"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%23176b85'/%3E%3Ccircle cx='400' cy='225' r='110' fill='%23aceafe'/%3E%3Ctext x='400' y='245' font-size='44' text-anchor='middle' fill='%231c1f21' font-family='sans-serif' font-weight='700'%3EImagen de ejemplo%3C/text%3E%3C/svg%3E",
+          "alt": "Ilustración de ejemplo con un círculo sobre fondo azul",
+          "caption": "Figura 2. Ilustración del informe."
+        },
+        {
+          "type": "mermaid",
+          "title": "Flujo de medición",
+          "code": "flowchart LR\n  A[Encuesta] --> B[Codificación de tareas]\n  B --> C[Modelo de exposición]\n  C --> D[Informe]"
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "paragraph",
+          "text": "La medición completa, con intervalos de confianza, se publica junto a este documento."
+        }
+      ]
+    },
+    {
+      "id": "apendice",
+      "title": "Apéndice",
+      "children": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Nota metodológica"
+        },
+        {
+          "type": "paragraph",
+          "text": "La muestra cubre 1.200 empresas entre enero y diciembre de 2025. El margen de error es de ±2,8 puntos."
+        }
+      ]
+    }
+  ]
+}

@@ -59,7 +59,7 @@ type ScatterData = {
  yLabel: string;
 };
 
-type QuadrantItem = { name: string; x: number; y: number; size?: number; image?: string; hideLabel?: boolean };
+type QuadrantItem = { name: string; x: number; y: number; size?: number; src?: string; hideLabel?: boolean };
 
 type QuadrantData = {
  items: QuadrantItem[];
@@ -311,7 +311,7 @@ Object.assign(catalog, {
  name: item.name,
  value: [item.x, item.y],
  symbolSize: item.size ?? circleSize,
- ...(item.image ? { symbol: resolveImage(item.image) } : {}),
+ ...(item.src ? { symbol: resolveImage(item.src) } : {}),
  ...(item.hideLabel ? { label: { show: false } } : {}),
  })),
  itemStyle: { color: u.withAlpha(t.mutedForeground, 0.18), borderColor: t.mutedForeground, borderWidth: scaled ? 2 : 1.5 },

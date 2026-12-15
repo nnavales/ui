@@ -26,10 +26,12 @@ Commands:
                               [--template <name>] [--out <file.png>] [--theme dark|light|both]
                               [--scale N] [--width N --height N] [--input <file.html>] [--selector <css>]`;
 
-const pdfUsage = `Usage: ui pdf [doc.json|page.html] [--input <doc.json|page.html>] [--out <file.pdf>] [--html]
-  ui pdf init [--out <file.json>] [--force]
+const pdfUsage = `Usage: ui pdf <command> [options]
+  create [--out <file.json>] [--force]
+                              Print (or write) the example data file
+  (export)                    Render with --data <doc.json> (or positional doc.json|page.html,
+                              or --input <doc.json|page.html>) [--out <file.pdf>] [--html]
 
-Writes a JSON template with every field to fill in (or prints it).
 The PDF always renders in light mode; the web copy starts light and
 toggles themes on screen. A Chromium binary is auto-detected in
 common locations; set CHROMIUM_PATH to override.`;
@@ -107,18 +109,18 @@ function pngCreate(createArgs) {
   console.log(`created ${dest}`);
 }
 
-function pdfInit(initArgs) {
+function pdfCreate(createArgs) {
   let out;
   let force = false;
   const rest = [];
-  for (let i = 0; i < initArgs.length; i += 1) {
-    if (initArgs[i] === "--out") out = initArgs[++i];
-    else if (initArgs[i].startsWith("--out=")) out = initArgs[i].slice("--out=".length);
-    else if (initArgs[i] === "--force") force = true;
-    else rest.push(initArgs[i]);
+  for (let i = 0; i < createArgs.length; i += 1) {
+    if (createArgs[i] === "--out") out = createArgs[++i];
+    else if (createArgs[i].startsWith("--out=")) out = createArgs[i].slice("--out=".length);
+    else if (createArgs[i] === "--force") force = true;
+    else rest.push(createArgs[i]);
   }
-  if (initArgs.some((arg) => arg === "--out" || arg.startsWith("--out=")) && !out) fail("ui pdf init: --out needs a file path");
-  if (rest.length) fail(`ui pdf init: unexpected argument "${rest[0]}"`);
+  if (createArgs.some((arg) => arg === "--out" || arg.startsWith("--out=")) && !out) fail("ui pdf create: --out needs a file path");
+  if (rest.length) fail(`ui pdf create: unexpected argument "${rest[0]}"`);
   const content = readFileSync(resolve(ROOT, "ports/pdf/template.json"), "utf8");
   if (!out) {
     process.stdout.write(content);
@@ -141,13 +143,20 @@ if (command === "png") {
     pngList();
     process.exit(0);
   }
-  if (sub === "create" || sub === "init") {
+  if (sub === "init") fail(`ui png init: use "ui png create" instead`);
+  if (sub === "create") {
     pngCreate(subArgs);
     process.exit(0);
   }
   if (!sub || sub === "--help" || sub === "-h") {
     console.log(pngUsage);
     process.exit(sub ? 0 : 1);
+  }
+  const pngRequire = createRequire(import.meta.url);
+  try {
+    pngRequire.resolve("playwright-core");
+  } catch {
+    fail("ui png: playwright-core is missing. Reinstall ui-library with its dependencies.");
   }
   const result = spawnSync(process.execPath, [resolve(PNG_DIR, "export.mjs"), ...args], { stdio: "inherit" });
   process.exit(result.status ?? 1);
@@ -157,8 +166,9 @@ if (command === "pdf") {
     console.log(pdfUsage);
     process.exit(args.length ? 0 : 1);
   }
-  if (args[0] === "init") {
-    pdfInit(args.slice(1));
+  if (args[0] === "init") fail(`ui pdf init: use "ui pdf create" instead`);
+  if (args[0] === "create") {
+    pdfCreate(args.slice(1));
     process.exit(0);
   }
   const require = createRequire(import.meta.url);

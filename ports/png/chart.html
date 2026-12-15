@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,13 +7,24 @@
 
     <link rel="stylesheet" href="../../system/dist/ui-library.css" />
     <link rel="stylesheet" href="./post.css" />
+    <style>
+      .post-header.chart-head { flex-direction: row; align-items: flex-end; gap: var(--spacing-8); }
+      .chart-head-text { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--spacing-1); }
+      .post-legend { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: flex-end; gap: var(--spacing-1) var(--spacing-4); max-inline-size: 40%; padding-block-end: calc(var(--u) * 1); }
+      .post-legend:empty { display: none; }
+      .post-legend-item { display: inline-flex; align-items: center; gap: var(--spacing-2); font-size: var(--text-xs); font-weight: 600; color: var(--foreground); white-space: nowrap; }
+      .post-legend-sw { inline-size: calc(var(--u) * 3); block-size: calc(var(--u) * 3); border-radius: calc(var(--u) * 0.75); flex: none; }
+    </style>
   </head>
   <body>
     <main class="post">
-      <header class="post-header">
-        <p class="post-kicker"></p>
-        <h1 class="post-title"></h1>
-        <p class="post-subtitle"></p>
+      <header class="post-header chart-head">
+        <div class="chart-head-text">
+          <p class="post-kicker"></p>
+          <h1 class="post-title"></h1>
+          <p class="post-subtitle"></p>
+        </div>
+        <div class="post-legend" aria-label="Legend"></div>
       </header>
 
       <div class="post-body post-chart">
@@ -30,9 +41,30 @@
     <script>
       const POST = window.POST_DATA || {};
       if (POST.data) {
+        // Series legend lives in the header, top right, aligned with the
+        // subtitle. Only series-based presets with 2+ series get one;
+        // category presets (pie, funnel, treemap) label their own data.
+        const SERIES_LEGEND_PRESETS = new Set(["line", "area", "area-stacked", "bar", "bar-grouped", "bar-stacked", "bar-horizontal-stacked", "scatter", "bubble", "radar", "waterfall", "regression"]);
+        const DEFAULT_SWATCHES = ["var(--accent-blue)", "var(--accent-lilac)", "var(--accent-rose)", "var(--accent-red)", "var(--accent-orange)", "var(--accent-yellow)", "var(--accent-green)", "var(--accent-cyan)", "var(--accent-sky)"];
+        const TOKEN_VARS = { rose: "--accent-rose", blue: "--accent-blue", sky: "--accent-sky", cyan: "--accent-cyan", green: "--accent-green", lilac: "--accent-lilac", yellow: "--accent-yellow", orange: "--accent-orange", red: "--accent-red", chart1: "--accent-blue", chart2: "--accent-lilac", chart3: "--accent-rose", chart4: "--accent-red", chart5: "--accent-orange", chart6: "--accent-yellow", chart7: "--accent-green", chart8: "--accent-cyan", chart9: "--accent-sky" };
+        const cssColor = (raw) => TOKEN_VARS[raw] ? `var(${TOKEN_VARS[raw]})` : raw;
+        const series = Array.isArray(POST.data?.series) ? POST.data.series : [];
+        if (SERIES_LEGEND_PRESETS.has(POST.preset || "bar") && series.length > 1) {
+          const palette = POST.palette ?? POST.colors;
+          document.querySelector(".post-legend").replaceChildren(...series.map((s, i) => {
+            const item = document.createElement("span");
+            item.className = "post-legend-item";
+            const swatch = document.createElement("span");
+            swatch.className = "post-legend-sw";
+            const raw = s?.color || (palette?.length ? palette[i % palette.length] : DEFAULT_SWATCHES[i % DEFAULT_SWATCHES.length]);
+            swatch.style.background = cssColor(String(raw));
+            item.append(swatch, document.createTextNode(s?.name ?? `Series ${i + 1}`));
+            return item;
+          }));
+        }
         window.UI.Chart.mount(document.getElementById("chart"), {
           preset: POST.preset || "bar",
-          palette: POST.palette,
+          palette: POST.palette ?? POST.colors,
           data: POST.data,
           legend: false,
           labels: POST.labels ?? true,
