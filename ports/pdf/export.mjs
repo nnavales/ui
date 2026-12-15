@@ -57,13 +57,11 @@ if (args.includes("--html")) {
     () =>
       `<script>\n${inline("echarts.js")}\n</script>\n<script>\n${inline("prism.js")}\n</script>\n<script>\n${inline("ui-library.js")}\n</script>`,
   );
-  // Web presentation diverges from paper in exactly two ways: the
+  // Web presentation diverges from paper in exactly one way: the
   // content column centers as a block (instead of sitting at the
-  // print start inset), and the live ambient shader is softened
-  // toward its printed look. Heights stay exactly as on paper.
+  // print start inset). Heights and the ambient stay default.
   const webStyle = `<style>
 main.page { max-inline-size: 1024px; }
-.pdf-cover-ambient { opacity: 0.35; }
 .pdf-cover-content { margin-inline: auto; }
 .page > .doc-section,
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
