@@ -134,6 +134,5 @@ Passed through to `Chart.create`, in either form:
   the print layout applied on screen, plus a fixed header (brand
   left, contents and theme buttons right; the contents button
   reveals the current-section bar, expandable to every section).
-  Only the ambient background is revived live,
-  from the bundle inlined into the copy; nothing else needs to load
-  at view time. One run produces both outputs.
+  The cover page is omitted from the web copy, and nothing needs to
+  load at view time. One run produces both outputs.

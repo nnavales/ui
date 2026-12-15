@@ -96,37 +96,23 @@ await page.pdf({
 });
 
 if (htmlMode) {
-  // Reload the source and serialize the rendered DOM: charts, code
-  // and diagrams are already painted, so the copy needs no runtime
-  // packages at view time. The ambient canvas cannot serialize, so
-  // it is replaced by a snapshot image of itself, taken under screen
-  // media with reduced motion: the component's own first frame with
-  // its mask fade intact, cover content hidden so no text bakes into
-  // the image. The print pass below then runs as for the PDF.
-  await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
+  // Reload the source and serialize the rendered DOM with the cover
+  // omitted: charts, code and diagrams are already painted, so the
+  // copy needs no runtime packages at view time. The cover brand is
+  // kept for the web header. The print pass runs as for the PDF.
   await page.goto(pathToFileURL(input).href, { waitUntil: "networkidle" });
   await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
+  await page.emulateMedia({ media: "print" });
   await page.setViewportSize({ width: 794, height: 1123 });
   await waitForRenders(page);
-  const ambientHost = page.locator(".pdf-cover-ambient").first();
-  let ambientDataUri = null;
-  if (await ambientHost.count()) {
-    await page.evaluate(() => {
-      document.querySelector(".pdf-cover-content")?.style.setProperty("visibility", "hidden");
-    });
-    ambientDataUri = `data:image/jpeg;base64,${(await ambientHost.screenshot({ type: "jpeg", quality: 85 })).toString("base64")}`;
-    await page.evaluate(() => {
-      document.querySelector(".pdf-cover-content")?.style.removeProperty("visibility");
-    });
-  }
-  await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 794, height: 1123 });
-  await waitForRenders(page);
-  const snapshot = await page.evaluate((dataUri) => {
-    const host = document.querySelector(".pdf-cover-ambient");
-    if (host && dataUri) {
-      host.innerHTML = `<img src="${dataUri}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;
-    }
+  const snapshotData = await page.evaluate(() => {
+    const logoSrc = document.querySelector(".pdf-cover-logo")?.getAttribute("src") ?? "";
+    const brand = {
+      text: document.querySelector(".pdf-cover-mark")?.textContent.trim() ?? "",
+      logo: logoSrc.startsWith("data:") ? logoSrc : "",
+      title: document.querySelector(".pdf-cover-title")?.textContent.trim() ?? "",
+    };
+    document.querySelector(".pdf-cover")?.remove();
     // ECharts SVG has no viewBox: without one, its captured pixel
     // coordinates stay glued to the top-left when CSS stretches the
     // element on screen. Give it the captured box as its viewBox so
@@ -137,8 +123,9 @@ if (htmlMode) {
       if (w && h && !svg.hasAttribute("viewBox")) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     });
     document.querySelectorAll("script").forEach((script) => script.remove());
-    return "<!doctype html>\n" + document.documentElement.outerHTML;
-  }, ambientDataUri);
+    return { html: "<!doctype html>\n" + document.documentElement.outerHTML, brand };
+  });
+  const snapshot = snapshotData.html;
   const dist = resolve(ROOT, "system/dist");
   const mimeOf = (file) =>
     file.endsWith(".woff2") ? "font/woff2" : file.endsWith(".woff") ? "font/woff" : "font/ttf";
@@ -149,10 +136,8 @@ if (htmlMode) {
   // The chart renderer sized its box to the sheet-width column; on
   // screen the card is wider, so let the serialized SVG scale to the
   // card instead of sitting at its captured pixel size (the viewBox
-  // added above makes that scaling proportional). The ambient gets
-  // its component mask back: the unwrapped print layer removed it so
-  // the effect owns the sheet on paper. The web copy also carries a
-  // fixed header (brand left, ghost buttons right) whose contents
+  // added above makes that scaling proportional). The web copy also
+  // carries a fixed header (brand left, ghost buttons right) whose contents
   // button reveals the current-section bar, expandable to the full
   // list. Theme
   // colors and the --u scale are the design system's own in both
@@ -170,14 +155,10 @@ ${darkThemeCss}
 ${uCss}
 main.page {
   max-inline-size: 1024px;
+  padding-block-start: calc(var(--u) * 18);
   --text-sm: calc(var(--u) * 4);
   --text-xs: calc(var(--u) * 3);
 }
-.pdf-cover-ambient .layer {
-  -webkit-mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
-  mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
-}
-.pdf-cover-content { margin-inline: auto; }
 .page > .doc-section,
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
 .chart-card-canvas > div { inline-size: 100% !important; block-size: 100% !important; }
@@ -333,16 +314,15 @@ main.page {
     () =>
       `<style>\n${inlineFonts(unwrapPrint(readFileSync(resolve(dist, "ui-library-pdf.css"), "utf8")))}${webStyle}</style>`,
   );
-  // Revive the ambient live: the serialized snapshot image stays as
-  // the no-JS fallback, and the inlined bundle (alone, no peers)
-  // swaps it for the real animated component on load.
-  const inline = (file) =>
-    readFileSync(resolve(dist, file), "utf8").replaceAll("</script", "<\\/script");
-  const ambientBoot = `<script>\n${inline("ui-library-pdf.js")}\n</script>\n<script>\n(function () {\n  var host = document.querySelector(".pdf-cover-ambient");\n  var UI = window.UI;\n  if (!host || !UI || !UI.AmbientBackground) return;\n  var el = UI.AmbientBackground.create({ accent: host.dataset.accent || undefined, className: "pdf-cover-ambient" });\n  host.replaceWith(el);\n  UI.AmbientBackground.init(document);\n})();\n</script>`;
+  const escapeHtml = (s) =>
+    s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const brandHtml = snapshotData.brand.logo
+    ? `<img src="${snapshotData.brand.logo}" alt="">`
+    : escapeHtml(snapshotData.brand.text || snapshotData.brand.title);
   const chromeHtml = `
 <header class="doc-web-header">
   <div class="doc-web-header-inner">
-    <span class="doc-web-brand" data-web-brand></span>
+    <span class="doc-web-brand">${brandHtml}</span>
     <span class="doc-web-actions">
       <button type="button" class="doc-web-icon-button" data-web-toc-button aria-expanded="false" aria-controls="doc-web-toc-panel" aria-label="Contents">
         <svg class="doc-web-icon doc-web-toc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="l1" d="M3 6h10"/><path class="l2" d="M3 12h10"/><path class="l3" d="M3 18h10"/><path class="chev" d="m16.5 9.5 2.5 2.5 2.5-2.5"/></svg>
@@ -371,23 +351,6 @@ main.page {
   const webChromeJs = `
 (function () {
   var root = document.documentElement;
-  // Brand: reuse the cover brand (wordmark or logo), title as fallback.
-  var brandSlot = document.querySelector("[data-web-brand]");
-  var mark = document.querySelector(".pdf-cover-mark");
-  var logo = document.querySelector(".pdf-cover-logo");
-  if (brandSlot) {
-    if (mark && mark.textContent.trim()) {
-      brandSlot.textContent = mark.textContent.trim();
-    } else if (logo && logo.getAttribute("src")) {
-      var img = document.createElement("img");
-      img.src = logo.getAttribute("src");
-      img.alt = "";
-      brandSlot.appendChild(img);
-    } else {
-      var title = document.querySelector(".pdf-cover-title");
-      if (title) brandSlot.textContent = title.textContent.trim();
-    }
-  }
   // Theme toggle, persisted when storage is available.
   try {
     var saved = localStorage.getItem("doc-web-theme");
@@ -511,7 +474,7 @@ main.page {
   mkdirSync(dirname(htmlOut), { recursive: true });
   const withChrome = finalHtml
     .replace(/<body[^>]*>/, (m) => m + chromeHtml)
-    .replace("</body>", ambientBoot + chromeScript + "</body>");
+    .replace("</body>", chromeScript + "</body>");
   writeFileSync(htmlOut, withChrome);
   console.log(`pdf port (html): ${htmlOut}`);
 }
