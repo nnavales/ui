@@ -44,6 +44,7 @@ if (isJsonInput) {
     `<!doctype html>\n<html lang="${pageLang}" data-theme="light">\n<head>\n<meta charset="utf-8">\n<title>${pageTitle}</title>\n<link rel="stylesheet" href="${distRel}/ui-library-pdf.css">\n<script src="${distRel}/ui-library-pdf.js"></script>\n</head>\n<body>\n<main id="doc"></main>\n<script>window.UI.Doc.mount(document.getElementById("doc"), ${JSON.stringify(doc).replaceAll("</script", "<\\/script")});</script>\n</body>\n</html>\n`,
   );
   inputPath = jsonTempHtml;
+  process.on("exit", () => rmSync(jsonTempHtml, { force: true }));
 }
 
 // Static web mode (--html): also write a single-file web copy next
@@ -95,7 +96,7 @@ const waitForRenders = async (page) => {
     await page.waitForSelector('.mermaid[data-rendered="true"] svg', { timeout: 15000 }).catch(() => {});
   }
   if (await page.locator(".code-block code").count()) {
-    await page.waitForSelector(".code-block .token", { timeout: 15000 }).catch(() => {});
+    await page.waitForSelector(".code-block .token", { timeout: 4000 }).catch(() => {});
   }
   await page.waitForTimeout(300);
 };
@@ -107,6 +108,13 @@ const browser = await chromium.launch({
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-web-security", "--allow-file-access-from-files"],
 });
 const page = await browser.newPage();
+const pageErrors = [];
+page.on("pageerror", (error) => pageErrors.push(error));
+const assertNoPageErrors = () => {
+  if (pageErrors.length) {
+    throw new Error(`Page failed to render: ${String(pageErrors[0]?.message ?? pageErrors[0])}`);
+  }
+};
 await page.goto(pathToFileURL(inputPath).href, { waitUntil: "networkidle" });
 await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
 await page.emulateMedia({ media: "print" });
@@ -116,6 +124,7 @@ await page.emulateMedia({ media: "print" });
 // sheet, so the emulated layout must resolve them at sheet width).
 await page.setViewportSize({ width: 794, height: 1123 });
 await waitForRenders(page);
+assertNoPageErrors();
 await page.pdf({
   path: output,
   format: "A4",
@@ -133,7 +142,25 @@ if (htmlMode) {
   await page.emulateMedia({ media: "print" });
   await page.setViewportSize({ width: 794, height: 1123 });
   await waitForRenders(page);
-  const snapshotData = await page.evaluate(() => {
+  assertNoPageErrors();
+  const snapshotData = await page.evaluate(async () => {
+    // Embed document images: the web copy must stand alone, so
+    // relative sources become data URIs. Failures keep the original.
+    const imgs = Array.from(document.querySelectorAll("main.page img")).filter(
+      (img) => !img.closest(".pdf-cover"),
+    );
+    await Promise.all(imgs.map(async (img) => {
+      const src = img.getAttribute("src") ?? "";
+      if (!src || src.startsWith("data:")) return;
+      try {
+        const res = await fetch(new URL(src, document.baseURI).href);
+        if (!res.ok) return;
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        let binary = "";
+        bytes.forEach((b) => { binary += String.fromCharCode(b); });
+        img.setAttribute("src", `data:${res.headers.get("content-type") || "application/octet-stream"};base64,${btoa(binary)}`);
+      } catch { /* keep the original src */ }
+    }));
     const logoSrc = document.querySelector(".pdf-cover-logo")?.getAttribute("src") ?? "";
     const brand = {
       text: document.querySelector(".pdf-cover-mark")?.textContent.trim() ?? "",
@@ -282,6 +309,12 @@ main.page {
   cursor: pointer;
 }
 .doc-web-icon-button:hover { background: var(--hover); }
+.doc-web-icon-button:focus-visible,
+.doc-web-toc-bar:focus-visible,
+.doc-web-side-link:focus-visible {
+  outline: calc(var(--u) * 0.5) solid var(--accent-blue);
+  outline-offset: calc(var(--u) * 0.5);
+}
 .doc-web-icon { inline-size: calc(var(--u) * 5); block-size: calc(var(--u) * 5); }
 .doc-web-toc-icon .chev,
 .doc-web-toc-icon .l1,
