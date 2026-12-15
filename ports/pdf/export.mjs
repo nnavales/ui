@@ -57,6 +57,17 @@ if (args.includes("--html")) {
     () =>
       `<script>\n${inline("echarts.js")}\n</script>\n<script>\n${inline("prism.js")}\n</script>\n<script>\n${inline("ui-library.js")}\n</script>`,
   );
+  // Web presentation diverges from paper in exactly two ways: the
+  // content column centers as a block (instead of sitting at the
+  // print start inset), and the live ambient shader is softened
+  // toward its printed look. Heights stay exactly as on paper.
+  const webStyle = `<style>
+.pdf-cover-ambient { opacity: 0.55; }
+.pdf-cover-content { margin-inline: auto; }
+.page > .doc-section,
+.page > .doc-header { inline-size: 72%; margin-inline: auto; }
+</style>`;
+  html = html.replace("</head>", webStyle + "</head>");
   writeFileSync(htmlOut, html);
   cpSync(resolve(dist, "pele-esm"), resolve(outDir, "pele-esm"), { recursive: true, force: true });
   cpSync(resolve(dist, "fonts"), resolve(outDir, "fonts"), { recursive: true, force: true });
