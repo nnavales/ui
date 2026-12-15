@@ -21,8 +21,9 @@ mkdirSync(dirname(output), { recursive: true });
 
 // Static web mode (--html): also write a single-file web copy next
 // to the PDF, serialized from the fully rendered page below (charts,
-// code and diagrams already painted, scripts stripped) with the
-// print layer inlined and applied on screen.
+// code and diagrams already painted, source scripts stripped) with
+// the print layer inlined and applied on screen. Only the ambient
+// is revived live, from the bundle inlined into the copy.
 const htmlMode = args.includes("--html");
 const htmlOut = output.replace(/\.pdf$/i, ".html");
 
@@ -113,6 +114,15 @@ if (htmlMode) {
     if (host && dataUri) {
       host.innerHTML = `<img src="${dataUri}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;
     }
+    // ECharts SVG has no viewBox: without one, its captured pixel
+    // coordinates stay glued to the top-left when CSS stretches the
+    // element on screen. Give it the captured box as its viewBox so
+    // the drawing scales and centers (default meet) at any width.
+    document.querySelectorAll(".chart-card-canvas svg, .chart-canvas svg").forEach((svg) => {
+      const w = svg.getAttribute("width");
+      const h = svg.getAttribute("height");
+      if (w && h && !svg.hasAttribute("viewBox")) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    });
     document.querySelectorAll("script").forEach((script) => script.remove());
     return "<!doctype html>\n" + document.documentElement.outerHTML;
   }, ambientDataUri);
@@ -125,9 +135,16 @@ if (htmlMode) {
     );
   // The chart renderer sized its box to the sheet-width column; on
   // screen the card is wider, so let the serialized SVG scale to the
-  // card instead of sitting at its captured pixel size.
+  // card instead of sitting at its captured pixel size (the viewBox
+  // added above makes that scaling proportional). The ambient gets
+  // its component mask back: the unwrapped print layer removed it so
+  // the effect owns the sheet on paper.
   const webStyle = `
 main.page { max-inline-size: 1024px; }
+.pdf-cover-ambient .layer {
+  -webkit-mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
+  mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
+}
 .pdf-cover-content { margin-inline: auto; }
 .page > .doc-section,
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
@@ -138,8 +155,14 @@ main.page { max-inline-size: 1024px; }
     () =>
       `<style>\n${inlineFonts(unwrapPrint(readFileSync(resolve(dist, "ui-library-pdf.css"), "utf8")))}${webStyle}</style>`,
   );
+  // Revive the ambient live: the serialized snapshot image stays as
+  // the no-JS fallback, and the inlined bundle (alone, no peers)
+  // swaps it for the real animated component on load.
+  const inline = (file) =>
+    readFileSync(resolve(dist, file), "utf8").replaceAll("</script", "<\\/script");
+  const ambientBoot = `<script>\n${inline("ui-library.js")}\n</script>\n<script>\n(function () {\n  var host = document.querySelector(".pdf-cover-ambient");\n  var UI = window.UI;\n  if (!host || !UI || !UI.AmbientBackground) return;\n  var el = UI.AmbientBackground.create({ accent: host.dataset.accent || undefined, className: "pdf-cover-ambient" });\n  host.replaceWith(el);\n  UI.AmbientBackground.init(document);\n})();\n</script>`;
   mkdirSync(dirname(htmlOut), { recursive: true });
-  writeFileSync(htmlOut, finalHtml);
+  writeFileSync(htmlOut, finalHtml.replace("</body>", ambientBoot + "</body>"));
   console.log(`pdf port (html): ${htmlOut}`);
 }
 await browser.close();

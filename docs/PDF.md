@@ -131,5 +131,6 @@ Passed through to `Chart.create`, in either form:
 - Static web copy: `export.mjs --html` also writes a single-file
   HTML copy next to the PDF, serialized from the rendered page
   (charts, code and diagrams already painted, fonts inlined) with
-  the print layout applied on screen. It needs no runtime packages.
-  One run produces both outputs.
+  the print layout applied on screen. Only the ambient background
+  is revived live, from the bundle inlined into the copy; nothing
+  else needs to load at view time. One run produces both outputs.
