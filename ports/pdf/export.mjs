@@ -379,8 +379,9 @@ main.page {
 .doc-web-side-link {
   display: flex;
   align-items: baseline;
-  gap: calc(var(--u) * 3);
-  padding-block: calc(var(--u) * 2);
+  gap: calc(var(--u) * 2);
+  padding-block: calc(var(--u) * 1.5);
+  line-height: var(--leading-tight);
   color: var(--foreground);
   font-size: calc(var(--text-sm) * 0.85);
   text-decoration: none;
