@@ -424,6 +424,14 @@ main.page {
 .doc-web-meta-value > span { display: block; }
 .doc-web-meta-download { color: var(--foreground); }
 .doc-web-top-button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  inline-size: auto;
+  padding-inline: calc(var(--u) * 4);
+  border-radius: var(--radius-full);
+  font-size: calc(var(--text-sm) * 0.85);
+  font-weight: 600;
   position: fixed;
   inset-inline-end: calc(var(--u) * 18);
   inset-block-end: calc(var(--u) * 8);
@@ -452,8 +460,8 @@ main.page {
     ? `<img src="${snapshotData.brand.logo}" alt="">`
     : escapeHtml(snapshotData.brand.text || snapshotData.brand.title);
   const metaText = snapshotData.meta.lang.toLowerCase().startsWith("es")
-    ? { published: "Publicado", authors: "Autores", download: "Descargar PDF", onThisPage: "En esta página", metadata: "Metadatos del documento" }
-    : { published: "Published", authors: "Authors", download: "Download PDF", onThisPage: "On this page", metadata: "Document metadata" };
+    ? { published: "Publicado", authors: "Autores", download: "Descargar PDF", onThisPage: "En esta página", metadata: "Metadatos del documento", backTop: "Volver arriba" }
+    : { published: "Published", authors: "Authors", download: "Download PDF", onThisPage: "On this page", metadata: "Document metadata", backTop: "Back to top" };
   const metaGroup = (label, values) =>
     `<div class="doc-web-meta-row"><span class="doc-web-meta-label">${label}</span><span class="doc-web-meta-value">${values}</span></div>`;
   const metaRows = [];
@@ -514,8 +522,9 @@ main.page {
 <aside class="doc-web-meta" aria-label="${metaText.metadata}">
   ${metaRows.join("")}
 </aside>
-<button type="button" class="doc-web-icon-button doc-web-top-button" data-web-top-button aria-label="Back to top">
+<button type="button" class="doc-web-icon-button doc-web-top-button" data-web-top-button aria-label="${metaText.backTop}">
   <svg class="doc-web-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <span>${metaText.backTop}</span>
 </button>`;
   const webChromeJs = `
 (function () {
