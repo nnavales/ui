@@ -4,7 +4,7 @@
 import { chromium } from "playwright-core";
 import { resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { mkdirSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -18,6 +18,56 @@ const input = resolve(ROOT, flag("--input", "ports/web/dist/index.html"));
 const output = resolve(ROOT, flag("--out", "ports/pdf/out/web.pdf"));
 const theme = flag("--theme", "light");
 mkdirSync(dirname(output), { recursive: true });
+
+// Static web mode: the same document rendered with the print layer
+// applied on screen (unwrapped @media print), as a folder of local
+// assets the browser renders directly — a layout-faithful web copy
+// of the PDF instead of a paginated one.
+if (args.includes("--html")) {
+  const outFlag = flag("--out", "");
+  const siteFile = outFlag
+    ? outFlag.endsWith(".html")
+      ? resolve(ROOT, outFlag)
+      : resolve(ROOT, outFlag, "index.html")
+    : resolve(ROOT, "ports/pdf/out/site/index.html");
+  const siteDir = dirname(siteFile);
+  mkdirSync(siteDir, { recursive: true });
+
+  const unwrapPrint = (css) => {
+    let out = css;
+    for (;;) {
+      const at = out.indexOf("@media print");
+      if (at < 0) return out;
+      const open = out.indexOf("{", at + "@media print".length);
+      if (open < 0) return out;
+      let depth = 0;
+      let close = open;
+      for (; close < out.length; close++) {
+        if (out[close] === "{") depth++;
+        else if (out[close] === "}" && --depth === 0) break;
+      }
+      out = out.slice(0, at) + out.slice(open + 1, close) + out.slice(close + 1);
+    }
+  };
+
+  const dist = resolve(ROOT, "system/dist");
+  writeFileSync(
+    resolve(siteDir, "ui-library-pdf-print.css"),
+    unwrapPrint(readFileSync(resolve(dist, "ui-library-pdf.css"), "utf8")),
+  );
+  for (const file of ["ui-library.js", "echarts.js", "prism.js"]) {
+    copyFileSync(resolve(dist, file), resolve(siteDir, file));
+  }
+  cpSync(resolve(dist, "pele-esm"), resolve(siteDir, "pele-esm"), { recursive: true, force: true });
+  cpSync(resolve(dist, "fonts"), resolve(siteDir, "fonts"), { recursive: true, force: true });
+
+  const html = readFileSync(input, "utf8")
+    .replace(/((?:\.\.\/)*)system\/dist\//g, "./")
+    .replace("./ui-library-pdf.css", "./ui-library-pdf-print.css");
+  writeFileSync(siteFile, html);
+  console.log(`pdf port (html): ${siteFile}`);
+  process.exit(0);
+}
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
