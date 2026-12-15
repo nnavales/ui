@@ -173,7 +173,7 @@ ${darkThemeCss}
 ${uCss}
 main.page {
   max-inline-size: 1024px;
-  padding-block-start: calc(var(--u) * 18);
+  padding-block-start: calc(var(--u) * 32);
   --text-sm: calc(var(--u) * 4);
   --text-xs: calc(var(--u) * 3);
 }
