@@ -3,9 +3,9 @@
 // the library's own print layer, optionally with a standalone web copy.
 // Uses the system Chromium via playwright-core (no browser download).
 import { chromium } from "playwright-core";
-import { basename, relative, resolve, sep, dirname } from "node:path";
+import { basename, delimiter, join, relative, resolve, sep, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -21,7 +21,6 @@ const escapeAttr = (s) => escapeHtml(s).replaceAll('"', "&quot;");
 
 const input = resolve(process.cwd(), flag("--input", "ports/web/dist/index.html"));
 const output = resolve(process.cwd(), flag("--out", "ports/pdf/out/web.pdf"));
-const theme = flag("--theme", "light");
 mkdirSync(dirname(output), { recursive: true });
 
 // JSON input: a DocDocument ({ metadata, sections[], lang? }) rendered
@@ -103,8 +102,24 @@ const waitForRenders = async (page) => {
   await page.waitForTimeout(300);
 };
 
+const findChromium = () => {
+  const candidates = [
+    process.env.CHROMIUM_PATH,
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/snap/bin/chromium",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/Applications/Chromium.app/Contents/MacOS/Chromium",
+  ];
+  for (const dir of (process.env.PATH ?? "").split(delimiter)) {
+    candidates.push(join(dir, "chromium"), join(dir, "google-chrome"));
+  }
+  return candidates.find((p) => p && existsSync(p));
+};
 const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
+  executablePath: findChromium() || "/usr/bin/chromium",
   // Mermaid diagrams load the Pele chunk as an ES module; file://
   // pages are otherwise blocked from importing it by CORS.
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-web-security", "--allow-file-access-from-files"],
@@ -119,7 +134,9 @@ const assertNoPageErrors = () => {
 };
 const loadRendered = async () => {
   await page.goto(pathToFileURL(inputPath).href, { waitUntil: "networkidle" });
-  await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
+  // Capture always renders light: the PDF is light by design, and the
+  // web copy starts light (its own toggle switches themes on screen).
+  await page.evaluate(() => { document.documentElement.dataset.theme = "light"; });
   await page.emulateMedia({ media: "print" });
   // Match the full A4 sheet width while JS callbacks can still run, so
   // charts and tables resize to the same boxes the paginated layout

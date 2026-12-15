@@ -21,9 +21,10 @@ const walk = (dir) =>
 const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 
 describe("system: package and artifacts", () => {
-  it("package exports point at built files and there are no runtime dependencies", () => {
+  it("package exports point at built files and only playwright-core ships as a dependency", () => {
     const pkg = JSON.parse(read("package.json"));
-    assert.equal(pkg.dependencies, undefined);
+    // playwright-core drives the pdf CLI; the library itself imports nothing.
+    assert.deepEqual(Object.keys(pkg.dependencies ?? {}), ["playwright-core"]);
     for (const target of [
       pkg.exports["."]["import"],
       pkg.exports["."]["style"],

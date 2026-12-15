@@ -26,11 +26,13 @@ Commands:
                               [--template <name>] [--out <file.png>] [--theme dark|light|both]
                               [--scale N] [--width N --height N] [--input <file.html>] [--selector <css>]`;
 
-const pdfUsage = `Usage: ui pdf [doc.json|page.html] [--input <doc.json|page.html>] [--out <file.pdf>] [--theme dark|light] [--html]
+const pdfUsage = `Usage: ui pdf [doc.json|page.html] [--input <doc.json|page.html>] [--out <file.pdf>] [--html]
+  ui pdf init [--out <file.json>] [--force]
 
-Renders with the system Chromium via playwright-core. Install it with
-"npm install playwright-core" and set CHROMIUM_PATH when Chromium is
-not at /usr/bin/chromium.`;
+Writes a JSON template with every field to fill in (or prints it).
+The PDF always renders in light mode; the web copy starts light and
+toggles themes on screen. A Chromium binary is auto-detected in
+common locations; set CHROMIUM_PATH to override.`;
 
 function fail(message) {
   console.error(message);
@@ -105,6 +107,29 @@ function pngCreate(createArgs) {
   console.log(`created ${dest}`);
 }
 
+function pdfInit(initArgs) {
+  let out;
+  let force = false;
+  const rest = [];
+  for (let i = 0; i < initArgs.length; i += 1) {
+    if (initArgs[i] === "--out") out = initArgs[++i];
+    else if (initArgs[i].startsWith("--out=")) out = initArgs[i].slice("--out=".length);
+    else if (initArgs[i] === "--force") force = true;
+    else rest.push(initArgs[i]);
+  }
+  if (initArgs.some((arg) => arg === "--out" || arg.startsWith("--out=")) && !out) fail("ui pdf init: --out needs a file path");
+  if (rest.length) fail(`ui pdf init: unexpected argument "${rest[0]}"`);
+  const content = readFileSync(resolve(ROOT, "ports/pdf/template.json"), "utf8");
+  if (!out) {
+    process.stdout.write(content);
+    return;
+  }
+  const dest = resolve(process.cwd(), out);
+  if (existsSync(dest) && !force) fail(`${dest} already exists (use --force to overwrite)`);
+  writeFileSync(dest, content);
+  console.log(`created ${dest}`);
+}
+
 if (!command || command === "--help" || command === "-h") {
   console.log(usage);
   process.exit(command ? 0 : 1);
@@ -132,11 +157,15 @@ if (command === "pdf") {
     console.log(pdfUsage);
     process.exit(args.length ? 0 : 1);
   }
+  if (args[0] === "init") {
+    pdfInit(args.slice(1));
+    process.exit(0);
+  }
   const require = createRequire(import.meta.url);
   try {
     require.resolve("playwright-core");
   } catch {
-    fail("ui pdf: requires playwright-core and a Chromium binary.\nInstall it with \"npm install playwright-core\" and set CHROMIUM_PATH if Chromium is not at /usr/bin/chromium.");
+    fail("ui pdf: playwright-core is missing. Reinstall ui-library with its dependencies.");
   }
   const forwarded = args[0].startsWith("-") ? args : ["--input", ...args];
   const result = spawnSync(process.execPath, [resolve(ROOT, "ports/pdf/export.mjs"), ...forwarded], { stdio: "inherit" });

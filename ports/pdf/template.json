@@ -1,0 +1,76 @@
+{
+  "lang": "en",
+  "metadata": {
+    "title": "Document title",
+    "titleSecondary": "subtitle",
+    "brand": "Your brand",
+    "authors": [
+      { "name": "Author name", "role": "Role" }
+    ],
+    "publishedAt": "January 1, 2026",
+    "accent": "#236da3",
+    "extra": {
+      "DOI": "10.0000/example",
+      "Team": "Your team"
+    }
+  },
+  "header": {
+    "eyebrow": "Series name",
+    "title": "Document title: subtitle",
+    "intro": "One or two sentences that introduce the document.",
+    "badges": ["Topic 1", "Topic 2"]
+  },
+  "sections": [
+    {
+      "title": "First section",
+      "children": [
+        { "type": "heading", "level": 3, "text": "Subsection" },
+        { "type": "paragraph", "text": "Write your text. Links work like [link text](https://example.com)." },
+        { "type": "list", "ordered": true, "items": ["First item", "Second item"] },
+        {
+          "type": "image",
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%23236da3'/%3E%3C/svg%3E",
+          "alt": "Describe the image",
+          "caption": "Optional caption"
+        },
+        {
+          "type": "chart",
+          "caption": "Optional caption",
+          "config": {
+            "preset": "bar",
+            "title": "Chart title",
+            "data": { "labels": ["A", "B"], "series": [{ "name": "Value", "data": [1, 2] }] }
+          }
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "code": "{\n  \"example\": true\n}",
+          "filename": "example.json",
+          "caption": "Optional caption"
+        },
+        {
+          "type": "table",
+          "headers": ["Column 1", "Column 2"],
+          "rows": [["A", "1"], ["B", "2"]],
+          "caption": "Optional caption"
+        },
+        {
+          "type": "mermaid",
+          "code": "flowchart TD\n  A-->B",
+          "title": "Diagram title",
+          "caption": "Optional caption"
+        },
+        { "type": "html", "html": "<p>Free-form HTML.</p>" },
+        { "type": "divider" }
+      ]
+    },
+    {
+      "title": "Second section",
+      "pageBreakBefore": true,
+      "children": [
+        { "type": "paragraph", "text": "This section starts on a fresh page in the PDF." }
+      ]
+    }
+  ]
+}

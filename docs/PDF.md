@@ -123,8 +123,11 @@ Passed through to `Chart.create`, in either form:
 ## Exporting
 
 - CLI (installed package): `ui pdf <doc.json|page.html> --out <doc.pdf> --html`.
-  Requires `playwright-core` and a Chromium binary (`CHROMIUM_PATH`
-  when it is not at `/usr/bin/chromium`).
+  `ui pdf init --out doc.json` writes a template with every field to
+  fill in. `playwright-core` ships as a dependency; a Chromium binary
+  is auto-detected in common locations (`CHROMIUM_PATH` overrides).
+  There is no theme flag: the PDF always renders in light mode, and
+  the web copy starts light with its own on-page toggle.
 - Browser: print the page.
 - Headless: emulate print media, set the viewport to the full sheet
   (794×1123), wait for any `.mermaid[data-rendered="true"] svg`, then
