@@ -174,6 +174,7 @@ ${uCss}
 main.page {
   max-inline-size: 1024px;
   padding-block-start: calc(var(--u) * 32);
+  padding-block-end: calc(var(--u) * 24);
   --text-sm: calc(var(--u) * 4);
   --text-xs: calc(var(--u) * 3);
 }
@@ -388,18 +389,22 @@ main.page {
   gap: calc(var(--u) * 2);
   padding-block: calc(var(--u) * 1.5);
   line-height: var(--leading-tight);
-  color: var(--foreground);
+  color: var(--muted-foreground);
   font-size: calc(var(--text-sm) * 0.85);
   text-decoration: none;
   box-shadow: inset 0 1px 0 var(--border);
 }
+.doc-web-side-link:hover { color: var(--foreground); }
 .doc-web-side-num {
   flex: none;
   color: var(--muted-foreground);
   font-variant-numeric: tabular-nums;
 }
 .doc-web-side-link-title { overflow-wrap: anywhere; }
-.doc-web-side-list li[aria-current="true"] .doc-web-side-link { font-weight: 600; }
+.doc-web-side-list li[aria-current="true"] .doc-web-side-link {
+  color: var(--foreground);
+  font-weight: 600;
+}
 .doc-web-meta-row {
   display: grid;
   grid-template-columns: calc(var(--u) * 22) minmax(0, 1fr);
@@ -448,7 +453,7 @@ main.page {
     metaRows.push(metaGroup(metaText.themes, themes.map((t) => `<span>${escapeHtml(t)}</span>`).join("")));
   }
   metaRows.push(
-    `<div class="doc-web-meta-row"><span></span><a class="doc-web-meta-download" href="${basename(output)}">${metaText.download}</a></div>`,
+    `<div class="doc-web-meta-row"><span></span><a class="doc-web-meta-download" href="data:application/pdf;base64,${readFileSync(output).toString("base64")}" download="${basename(output)}">${metaText.download}</a></div>`,
   );
   const escapeAttr = (s) => escapeHtml(s).replaceAll('"', "&quot;");
   const heroHtml = snapshotData.hero.src
