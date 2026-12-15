@@ -202,11 +202,12 @@ main.page { max-inline-size: 1024px; }
   align-items: center;
   min-inline-size: 0;
   overflow: hidden;
+  font-size: var(--text-md);
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.doc-web-brand img { block-size: calc(var(--u) * 6); inline-size: auto; }
+.doc-web-brand img { block-size: calc(var(--u) * 7); inline-size: auto; }
 .doc-web-actions { display: flex; align-items: center; gap: var(--spacing-2); }
 .doc-web-icon-button {
   display: grid;
