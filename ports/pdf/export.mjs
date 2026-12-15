@@ -188,7 +188,7 @@ main.page { max-inline-size: 1024px; }
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-4);
-  padding-inline: var(--spacing-6);
+  padding-inline: var(--spacing-8);
   block-size: 56px;
 }
 .doc-web-brand {
@@ -247,7 +247,7 @@ main.page { max-inline-size: 1024px; }
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-4);
-  padding-inline: var(--spacing-6);
+  padding-inline: var(--spacing-8);
   block-size: 52px;
 }
 .doc-web-toc-current {
@@ -262,7 +262,15 @@ main.page { max-inline-size: 1024px; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.doc-web-chevron { flex: none; inline-size: 18px; block-size: 18px; transition: transform 0.18s ease; }
+.doc-web-chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 36px;
+  block-size: 36px;
+  transition: transform 0.18s ease;
+}
+.doc-web-chevron svg { inline-size: 18px; block-size: 18px; }
 .doc-web-toc-bar[aria-expanded="true"] .doc-web-chevron { transform: rotate(180deg); }
 .doc-web-toc-panel {
   background: var(--bg);
@@ -273,7 +281,7 @@ main.page { max-inline-size: 1024px; }
 .doc-web-toc-list {
   margin: 0;
   padding: 0;
-  padding-inline: var(--spacing-6);
+  padding-inline: var(--spacing-8);
   list-style: none;
 }
 .doc-web-toc-link {
@@ -322,7 +330,7 @@ main.page { max-inline-size: 1024px; }
         <span class="doc-web-toc-num" data-web-toc-num>01</span>
         <span class="doc-web-toc-title" data-web-toc-title></span>
       </span>
-      <svg class="doc-web-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <span class="doc-web-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </span>
   </button>
   <div class="doc-web-toc-panel" data-web-toc-panel id="doc-web-toc-panel" hidden>
