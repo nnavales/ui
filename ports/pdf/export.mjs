@@ -202,7 +202,7 @@ main.page { max-inline-size: 1024px; }
   align-items: center;
   min-inline-size: 0;
   overflow: hidden;
-  font-size: var(--text-md);
+  font-size: calc(var(--u) * 4.5);
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
