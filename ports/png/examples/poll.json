@@ -1,4 +1,5 @@
 {
+  "template": "poll",
   "kicker": "EDIT: sección",
   "title": "EDIT: la pregunta de la encuesta",
   "options": [

@@ -1,4 +1,5 @@
 {
+  "template": "market-quote",
   "kicker": "EDIT: COTIZACIÓN · TICKER",
   "price": "$1.234,56",
   "delta": "▲ 2,4% hoy",

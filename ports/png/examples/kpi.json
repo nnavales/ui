@@ -1,4 +1,5 @@
 {
+  "template": "kpi",
   "kicker": "EDIT: sección",
   "label": "EDIT: nombre de la métrica",
   "value": "1.000.000",

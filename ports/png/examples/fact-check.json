@@ -1,4 +1,5 @@
 {
+  "template": "fact-check",
   "kicker": "EDIT: FACT-CHECK",
   "verdict": "FALSO",
   "verdictColor": "var(--accent-red)",

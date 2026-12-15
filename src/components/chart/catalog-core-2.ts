@@ -270,6 +270,12 @@ Object.assign(catalog, {
  const gridTop = marginTop + Math.round((availHeight - side) / 2);
  const gridRight = gridLeft + side;
  const gridBottom = gridTop + side;
+ const resolveImage = (src: string): string => {
+ const base = (window as unknown as Record<string, unknown>).POST_DATA_BASE_URL;
+ const absolute = /^([a-z][a-z0-9+.-]*:|\/)/i.test(src);
+ const url = !absolute && typeof base === "string" && base ? new URL(src, base).href : src;
+ return url.startsWith("image://") ? url : `image://${url}`;
+ };
  const endLabel = (text: string, position: Record<string, unknown>) => ({
  type: "text",
  ...position,
@@ -305,7 +311,7 @@ Object.assign(catalog, {
  name: item.name,
  value: [item.x, item.y],
  symbolSize: item.size ?? circleSize,
- ...(item.image ? { symbol: item.image.startsWith("image://") ? item.image : `image://${item.image}` } : {}),
+ ...(item.image ? { symbol: resolveImage(item.image) } : {}),
  ...(item.hideLabel ? { label: { show: false } } : {}),
  })),
  itemStyle: { color: u.withAlpha(t.mutedForeground, 0.18), borderColor: t.mutedForeground, borderWidth: scaled ? 2 : 1.5 },

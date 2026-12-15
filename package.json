@@ -6,6 +6,9 @@
   "type": "module",
   "main": "./system/dist/esm/index.js",
   "module": "./system/dist/esm/index.js",
+  "bin": {
+    "ui": "./cli.mjs"
+  },
   "types": "./system/dist/esm/index.d.ts",
   "style": "./system/dist/ui-library.css",
   "exports": {
@@ -25,7 +28,12 @@
   },
   "files": [
     "docs/",
-    "system/dist/"
+    "system/dist/",
+    "cli.mjs",
+    "ports/png/*.html",
+    "ports/png/post.css",
+    "ports/png/export.mjs",
+    "ports/png/examples/"
   ],
   "sideEffects": [
     "**/*.css",
@@ -35,9 +43,11 @@
   "engines": {
     "node": ">=20"
   },
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "playwright-core": "^1.65.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"
   },
@@ -52,6 +62,7 @@
     "test": "node system/scripts/run.mjs build && node --test tests/",
     "export": "node system/scripts/run.mjs export",
     "png": "node system/scripts/run.mjs png",
-    "prepack": "node system/scripts/run.mjs dist"
+    "prepack": "node system/scripts/run.mjs dist",
+    "prepare": "node system/scripts/build-vendor.mjs && node system/scripts/build-css.mjs && node system/scripts/build-esm.mjs && node system/scripts/build-js.mjs"
   }
 }

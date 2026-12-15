@@ -31,7 +31,7 @@
       const POST = window.POST_DATA || {};
       if (POST.data) {
         window.UI.Chart.mount(document.getElementById("chart"), {
-          preset: POST.preset,
+          preset: POST.preset || "bar",
           palette: POST.palette,
           data: POST.data,
           legend: false,
