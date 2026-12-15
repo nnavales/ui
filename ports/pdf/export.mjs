@@ -62,11 +62,22 @@ if (args.includes("--html")) {
   // print start inset). Heights and the ambient stay default.
   const webStyle = `<style>
 main.page { max-inline-size: 1024px; }
+.pdf-cover-ambient { opacity: 0.55; }
 .pdf-cover-content { margin-inline: auto; }
 .page > .doc-section,
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
 </style>`;
   html = html.replace("</head>", webStyle + "</head>");
+  // Freeze ambient motion at its initial frame, the same look the
+  // PDF capture lands on: the static copy should not animate into
+  // darker phases the printed page never shows.
+  const freezeMotion = `<script>
+window.matchMedia = ((native) => (query) =>
+  query.includes("prefers-reduced-motion")
+    ? { matches: true, media: query, addEventListener() {}, removeEventListener() {} }
+    : native(query))(window.matchMedia.bind(window));
+</script>`;
+  html = html.replace("<script>", freezeMotion + "<script>");
   writeFileSync(htmlOut, html);
   cpSync(resolve(dist, "pele-esm"), resolve(outDir, "pele-esm"), { recursive: true, force: true });
   cpSync(resolve(dist, "fonts"), resolve(outDir, "fonts"), { recursive: true, force: true });
