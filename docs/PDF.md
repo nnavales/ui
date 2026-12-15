@@ -136,5 +136,7 @@ Passed through to `Chart.create`, in either form:
   reveals the current-section bar, expandable to every section;
   wide screens also get a mini contents list and the cover metadata
   at the sides).
-  The cover page is omitted from the web copy, and nothing needs to
-  load at view time. One run produces both outputs.
+  The cover page is omitted from the web copy; below the header sits
+  the document's first image, or an ambient visual when it has none.
+  Nothing else needs to load at view time. One run produces both
+  outputs.

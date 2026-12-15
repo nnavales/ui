@@ -123,6 +123,13 @@ if (htmlMode) {
         .map((el) => el.textContent.trim())
         .filter(Boolean),
     };
+    const heroImg = Array.from(document.querySelectorAll("main.page img")).find(
+      (img) => !img.closest(".pdf-cover"),
+    );
+    const hero = {
+      src: heroImg?.getAttribute("src") ?? "",
+      alt: heroImg?.getAttribute("alt") ?? "",
+    };
     document.querySelector(".pdf-cover")?.remove();
     // ECharts SVG has no viewBox: without one, its captured pixel
     // coordinates stay glued to the top-left when CSS stretches the
@@ -134,7 +141,7 @@ if (htmlMode) {
       if (w && h && !svg.hasAttribute("viewBox")) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     });
     document.querySelectorAll("script").forEach((script) => script.remove());
-    return { html: "<!doctype html>\n" + document.documentElement.outerHTML, brand, meta };
+    return { html: "<!doctype html>\n" + document.documentElement.outerHTML, brand, meta, hero };
   });
   const snapshot = snapshotData.html;
   const dist = resolve(ROOT, "system/dist");
@@ -169,6 +176,30 @@ main.page {
   padding-block-start: calc(var(--u) * 18);
   --text-sm: calc(var(--u) * 4);
   --text-xs: calc(var(--u) * 3);
+}
+.doc-web-hero {
+  inline-size: 72%;
+  max-inline-size: calc(var(--u) * 180);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto calc(var(--u) * 8);
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.doc-web-hero img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.doc-web-hero-ambient { position: relative; }
+.doc-web-hero-ambient-bg {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.doc-web-hero-ambient-bg .layer {
+  -webkit-mask: none;
+  mask: none;
 }
 .page > .doc-section,
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
@@ -412,6 +443,15 @@ main.page {
   metaRows.push(
     `<div class="doc-web-meta-row"><span></span><a class="doc-web-meta-download" href="${basename(output)}">${metaText.download}</a></div>`,
   );
+  const escapeAttr = (s) => escapeHtml(s).replaceAll('"', "&quot;");
+  const heroHtml = snapshotData.hero.src
+    ? `<figure class="doc-web-hero"><img src="${escapeAttr(snapshotData.hero.src)}" alt="${escapeAttr(snapshotData.hero.alt)}"></figure>`
+    : `<div class="doc-web-hero doc-web-hero-ambient" data-web-hero-ambient></div>`;
+  const inline = (file) =>
+    readFileSync(resolve(dist, file), "utf8").replaceAll("</script", "<\\/script");
+  const ambientBoot = snapshotData.hero.src
+    ? ""
+    : `<script>\n${inline("ui-library-pdf.js")}\n</script>\n<script>\n(function () {\n  var host = document.querySelector("[data-web-hero-ambient]");\n  var UI = window.UI;\n  if (!host || !UI || !UI.AmbientBackground) return;\n  var el = UI.AmbientBackground.create({ className: "doc-web-hero-ambient-bg" });\n  host.replaceChildren(el);\n  UI.AmbientBackground.init(el);\n})();\n</script>`;
   const chromeHtml = `
 <header class="doc-web-header">
   <div class="doc-web-header-inner">
@@ -594,8 +634,9 @@ main.page {
   const chromeScript = `<script>${webChromeJs}</script>`;
   mkdirSync(dirname(htmlOut), { recursive: true });
   const withChrome = finalHtml
+    .replace(/(<main[^>]*>)/, `$1${heroHtml}`)
     .replace(/<body[^>]*>/, (m) => m + chromeHtml)
-    .replace("</body>", chromeScript + "</body>");
+    .replace("</body>", ambientBoot + chromeScript + "</body>");
   writeFileSync(htmlOut, withChrome);
   console.log(`pdf port (html): ${htmlOut}`);
 }
