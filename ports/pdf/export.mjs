@@ -360,8 +360,6 @@ main.page {
 .doc-web-side-toc {
   inset-inline-start: calc(var(--u) * 18);
   inline-size: calc(var(--u) * 60);
-  max-block-size: calc(100dvh - var(--u) * 24);
-  overflow: auto;
 }
 .doc-web-meta {
   inset-inline-end: calc(var(--u) * 18);
@@ -618,13 +616,12 @@ main.page {
     var hero = document.querySelector(".doc-web-hero");
     if (!hero) return;
     var heroTop = hero.getBoundingClientRect().top + window.scrollY;
-    var heroH = hero.getBoundingClientRect().height;
     [sideToc, metaPanel].forEach(function (panel) {
       panel.style.height = "";
       panel.style.top = "";
       if (getComputedStyle(panel).display === "none") return;
       panel.style.top = heroTop + "px";
-      panel.style.height = Math.min(panel.scrollHeight, heroH) + "px";
+      panel.style.height = panel.scrollHeight + "px";
     });
   }
   window.addEventListener("resize", syncSidePanels);
