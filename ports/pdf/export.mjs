@@ -460,8 +460,8 @@ main.page {
     ? `<img src="${snapshotData.brand.logo}" alt="">`
     : escapeHtml(snapshotData.brand.text || snapshotData.brand.title);
   const metaText = snapshotData.meta.lang.toLowerCase().startsWith("es")
-    ? { published: "Publicado", authors: "Autores", download: "Descargar PDF", onThisPage: "En esta página", metadata: "Metadatos del documento", backTop: "Volver arriba" }
-    : { published: "Published", authors: "Authors", download: "Download PDF", onThisPage: "On this page", metadata: "Document metadata", backTop: "Back to top" };
+    ? { published: "Publicado", authors: "Autores", download: "Descargar PDF", onThisPage: "En esta página", metadata: "Metadatos del documento", backTop: "Volver arriba", contents: "Contenido", theme: "Cambiar tema" }
+    : { published: "Published", authors: "Authors", download: "Download PDF", onThisPage: "On this page", metadata: "Document metadata", backTop: "Back to top", contents: "Contents", theme: "Toggle color theme" };
   const metaGroup = (label, values) =>
     `<div class="doc-web-meta-row"><span class="doc-web-meta-label">${label}</span><span class="doc-web-meta-value">${values}</span></div>`;
   const metaRows = [];
@@ -492,10 +492,10 @@ main.page {
   <div class="doc-web-header-inner">
     <span class="doc-web-brand">${brandHtml}</span>
     <span class="doc-web-actions">
-      <button type="button" class="doc-web-icon-button" data-web-toc-button aria-expanded="false" aria-controls="doc-web-toc-panel" aria-label="Contents">
+      <button type="button" class="doc-web-icon-button" data-web-toc-button aria-expanded="false" aria-controls="doc-web-toc-panel" aria-label="${metaText.contents}">
         <svg class="doc-web-icon doc-web-toc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="l1" d="M3 6h10"/><path class="l2" d="M3 12h10"/><path class="l3" d="M3 18h10"/><path class="chev" d="m16.5 9.5 2.5 2.5 2.5-2.5"/></svg>
       </button>
-      <button type="button" class="doc-web-icon-button" data-web-theme aria-label="Toggle color theme">
+      <button type="button" class="doc-web-icon-button" data-web-theme aria-label="${metaText.theme}">
         <svg class="doc-web-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
         <svg class="doc-web-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
