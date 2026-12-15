@@ -23,6 +23,8 @@ export type DocMetadata = {
   logo?: string;
   authors?: DocAuthor[];
   publishedAt?: string;
+  /** Additional string key-values (DOI, series, team...). Shown as-is in the web copy metadata panel, in insertion order. */
+  extra?: Record<string, string>;
   /** Ambient background accent color (hex). Defaults to the theme accent. */
   accent?: string;
 };
@@ -253,6 +255,9 @@ function renderSection(section: DocSection, depth: number, path: string): HTMLEl
 
 function renderCover(metadata: DocMetadata): HTMLElement {
   const cover = h("section", "pdf-cover");
+  if (metadata.extra && Object.keys(metadata.extra).length) {
+    cover.setAttribute("data-metadata-extra", JSON.stringify(metadata.extra));
+  }
   const content = h("div", "ambient-background-content pdf-cover-content");
 
   // Brand is either the logo or the wordmark, never both: a logo

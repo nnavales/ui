@@ -55,6 +55,7 @@ footer on content pages. Opt out of the footer only:
 | `logo?` | `string` (src) | Image mark; replaces `brand` entirely |
 | `authors?` | `{ name: string; role?: string }[]` | Stacked, one per line |
 | `publishedAt?` | `string` | Free-form date text |
+| `extra?` | `Record<string, string>` | Additional key-values shown in the web copy metadata panel, in order |
 | `accent?` | `string` (hex) | Cover ambient color; default is the theme accent |
 
 ### Header

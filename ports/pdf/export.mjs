@@ -112,16 +112,19 @@ if (htmlMode) {
       logo: logoSrc.startsWith("data:") ? logoSrc : "",
       title: document.querySelector(".pdf-cover-title")?.textContent.trim() ?? "",
     };
+    let extra = {};
+    try {
+      extra = JSON.parse(document.querySelector(".pdf-cover")?.dataset.metadataExtra ?? "{}");
+    } catch {
+      extra = {};
+    }
     const meta = {
       lang: document.documentElement.lang || "en",
       published: document.querySelector(".pdf-cover-date")?.textContent.trim() ?? "",
       authors: Array.from(document.querySelectorAll(".pdf-cover-meta-authors .pdf-cover-authors"))
         .map((el) => el.textContent.trim())
         .filter(Boolean),
-      eyebrow: document.querySelector(".doc-header-eyebrow")?.textContent.trim() ?? "",
-      badges: Array.from(document.querySelectorAll(".doc-header-badges .badge"))
-        .map((el) => el.textContent.trim())
-        .filter(Boolean),
+      extra,
     };
     const heroImg = Array.from(document.querySelectorAll("main.page img")).find(
       (img) => !img.closest(".pdf-cover"),
@@ -430,8 +433,8 @@ main.page {
     ? `<img src="${snapshotData.brand.logo}" alt="">`
     : escapeHtml(snapshotData.brand.text || snapshotData.brand.title);
   const metaText = snapshotData.meta.lang.toLowerCase().startsWith("es")
-    ? { published: "Publicado", authors: "Autores", series: "Serie", themes: "Temas", download: "Descargar PDF", onThisPage: "En esta página", metadata: "Metadatos del documento" }
-    : { published: "Published", authors: "Authors", series: "Series", themes: "Topics", download: "Download PDF", onThisPage: "On this page", metadata: "Document metadata" };
+    ? { published: "Publicado", authors: "Autores", download: "Descargar PDF", onThisPage: "En esta página", metadata: "Metadatos del documento" }
+    : { published: "Published", authors: "Authors", download: "Download PDF", onThisPage: "On this page", metadata: "Document metadata" };
   const metaGroup = (label, values) =>
     `<div class="doc-web-meta-row"><span class="doc-web-meta-label">${label}</span><span class="doc-web-meta-value">${values}</span></div>`;
   const metaRows = [];
@@ -441,16 +444,9 @@ main.page {
   if (snapshotData.meta.authors.length) {
     metaRows.push(metaGroup(metaText.authors, snapshotData.meta.authors.map((a) => `<span>${escapeHtml(a)}</span>`).join("")));
   }
-  if (snapshotData.meta.eyebrow) {
-    metaRows.push(metaGroup(metaText.series, `<span>${escapeHtml(snapshotData.meta.eyebrow)}</span>`));
-  }
-  const wordsOf = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const publishedWords = new Set(wordsOf(snapshotData.meta.published));
-  const themes = snapshotData.meta.badges.filter(
-    (b) => !wordsOf(b).every((w) => publishedWords.has(w)),
-  );
-  if (themes.length) {
-    metaRows.push(metaGroup(metaText.themes, themes.map((t) => `<span>${escapeHtml(t)}</span>`).join("")));
+  for (const [key, value] of Object.entries(snapshotData.meta.extra ?? {})) {
+    if (typeof value !== "string" || !value) continue;
+    metaRows.push(metaGroup(escapeHtml(key), `<span>${escapeHtml(value)}</span>`));
   }
   metaRows.push(
     `<div class="doc-web-meta-row"><span></span><a class="doc-web-meta-download" href="data:application/pdf;base64,${readFileSync(output).toString("base64")}" download="${basename(output)}">${metaText.download}</a></div>`,
