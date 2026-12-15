@@ -228,15 +228,6 @@ main.page { max-inline-size: 1024px; }
 [data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .chev { transform: rotate(180deg); }
 [data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .l1 { transform: translateY(calc(var(--u) * -0.3)); }
 [data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .l3 { transform: translateY(calc(var(--u) * 0.3)); }
-@media (prefers-reduced-motion: no-preference) {
-  .doc-web-icon-button { transition: transform 0.15s ease, background 0.15s ease; }
-  .doc-web-toc-icon .chev,
-  .doc-web-toc-icon .l1,
-  .doc-web-toc-icon .l3 { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
-  .doc-web-toc,
-  .doc-web-toc-panel { transition: opacity 0.18s ease, transform 0.18s ease; }
-  .doc-web-toc-bar .doc-web-chevron { transition: transform 0.18s ease; }
-}
 .doc-web-icon.icon-sun { display: none; }
 [data-theme="dark"] .doc-web-icon.icon-sun { display: block; }
 [data-theme="dark"] .doc-web-icon.icon-moon { display: none; }
@@ -245,10 +236,7 @@ main.page { max-inline-size: 1024px; }
   inset-block-start: calc(var(--u) * 14);
   inset-inline: 0;
   z-index: 59;
-  opacity: 0;
-  transform: translateY(calc(var(--u) * -1.5));
 }
-.doc-web-toc.is-open { opacity: 1; transform: none; }
 .doc-web-toc-bar {
   display: block;
   inline-size: 100%;
@@ -285,13 +273,10 @@ main.page { max-inline-size: 1024px; }
 .doc-web-toc-bar[aria-expanded="true"] .doc-web-chevron { transform: rotate(180deg); }
 .doc-web-toc-panel {
   background: var(--bg);
-  box-shadow: var(--shadow);
-  opacity: 0;
-  transform: translateY(calc(var(--u) * -1.5));
+  box-shadow: var(--edge);
   max-block-size: calc(100dvh - var(--u) * 29);
   overflow: auto;
 }
-.doc-web-toc-panel.is-open { opacity: 1; transform: none; }
 .doc-web-toc-list {
   margin: 0;
   padding: 0;
@@ -310,9 +295,6 @@ main.page { max-inline-size: 1024px; }
 .doc-web-toc-link-title { overflow-wrap: anywhere; }
 .doc-web-toc-list li + li .doc-web-toc-link {
   box-shadow: inset 0 1px 0 var(--border);
-}
-.doc-web-toc-list li:last-child .doc-web-toc-link {
-  box-shadow: inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border);
 }
 .doc-web-toc-list li[aria-current="true"] .doc-web-toc-link { font-weight: 600; }
 .doc-web-toc-list li[aria-current="true"] .doc-web-toc-num { color: var(--accent-blue); font-weight: 600; }
@@ -435,36 +417,22 @@ main.page { max-inline-size: 1024px; }
       else link.li.removeAttribute("aria-current");
     });
   }
-  var tocTimer = null;
-  var listTimer = null;
   function openList() {
-    clearTimeout(listTimer);
     panel.hidden = false;
     bar.setAttribute("aria-expanded", "true");
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { panel.classList.add("is-open"); });
-    });
   }
   function closeList() {
-    panel.classList.remove("is-open");
+    panel.hidden = true;
     bar.setAttribute("aria-expanded", "false");
-    clearTimeout(listTimer);
-    listTimer = setTimeout(function () { panel.hidden = true; }, 190);
   }
   function showToc() {
-    clearTimeout(tocTimer);
     toc.hidden = false;
     tocBtn.setAttribute("aria-expanded", "true");
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { toc.classList.add("is-open"); });
-    });
   }
   function hideToc() {
-    toc.classList.remove("is-open");
+    toc.hidden = true;
     tocBtn.setAttribute("aria-expanded", "false");
     closeList();
-    clearTimeout(tocTimer);
-    tocTimer = setTimeout(function () { toc.hidden = true; }, 190);
   }
   var ticking = false;
   function onScroll() {
