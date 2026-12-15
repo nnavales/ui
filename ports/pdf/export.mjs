@@ -258,6 +258,7 @@ main.page { max-inline-size: 1024px; }
   background: var(--bg);
   color: var(--foreground);
   font: inherit;
+  font-size: calc(var(--text-sm) * 0.85);
   cursor: pointer;
 }
 .doc-web-toc-inner {
@@ -302,12 +303,16 @@ main.page { max-inline-size: 1024px; }
   gap: var(--spacing-3);
   padding-block: calc(var(--u) * 2);
   padding-inline: var(--spacing-8);
+  font-size: calc(var(--text-sm) * 0.85);
   color: var(--foreground);
   text-decoration: none;
 }
 .doc-web-toc-link-title { overflow-wrap: anywhere; }
 .doc-web-toc-list li + li .doc-web-toc-link {
   box-shadow: inset 0 1px 0 var(--border);
+}
+.doc-web-toc-list li:last-child .doc-web-toc-link {
+  box-shadow: inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border);
 }
 .doc-web-toc-list li[aria-current="true"] .doc-web-toc-link { font-weight: 600; }
 .doc-web-toc-list li[aria-current="true"] .doc-web-toc-num { color: var(--accent-blue); font-weight: 600; }
