@@ -62,6 +62,7 @@ if (args.includes("--html")) {
   // print start inset), and the live ambient shader is softened
   // toward its printed look. Heights stay exactly as on paper.
   const webStyle = `<style>
+main.page { max-inline-size: 1024px; }
 .pdf-cover-ambient { opacity: 0.55; }
 .pdf-cover-content { margin-inline: auto; }
 .page > .doc-section,
