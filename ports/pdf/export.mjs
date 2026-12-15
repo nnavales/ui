@@ -295,7 +295,6 @@ main.page { max-inline-size: 1024px; }
 .doc-web-toc-list {
   margin: 0;
   padding: 0;
-  padding-inline: var(--spacing-8);
   list-style: none;
 }
 .doc-web-toc-link {
@@ -303,6 +302,7 @@ main.page { max-inline-size: 1024px; }
   align-items: baseline;
   gap: var(--spacing-4);
   padding-block: calc(var(--u) * 3.5);
+  padding-inline: var(--spacing-8);
   color: var(--foreground);
   text-decoration: none;
 }
