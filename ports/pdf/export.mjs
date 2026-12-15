@@ -185,7 +185,7 @@ main.page {
   inline-size: 72%;
   max-inline-size: calc(var(--u) * 180);
   aspect-ratio: 16 / 9;
-  margin: 0 auto calc(var(--u) * 12);
+  margin: 0 auto calc(var(--u) * 16);
   overflow: hidden;
   border-radius: var(--radius);
 }
