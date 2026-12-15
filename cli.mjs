@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,7 +14,7 @@ const usage = `Usage: ui <command> [options]
 
 Commands:
   png   Render a PNG post template (see docs/PNG.md)
-  pdf   Not available yet`;
+  pdf   Render a PDF document (see docs/PDF.md)`;
 
 const pngUsage = `Usage: ui png <command> [options]
 
@@ -24,6 +25,12 @@ Commands:
   (export)                    Render with --data <file.json> (or inline JSON, or - for stdin)
                               [--template <name>] [--out <file.png>] [--theme dark|light|both]
                               [--scale N] [--width N --height N] [--input <file.html>] [--selector <css>]`;
+
+const pdfUsage = `Usage: ui pdf [doc.json|page.html] [--input <doc.json|page.html>] [--out <file.pdf>] [--theme dark|light] [--html]
+
+Renders with the system Chromium via playwright-core. Install it with
+"npm install playwright-core" and set CHROMIUM_PATH when Chromium is
+not at /usr/bin/chromium.`;
 
 function fail(message) {
   console.error(message);
@@ -121,8 +128,19 @@ if (command === "png") {
   process.exit(result.status ?? 1);
 }
 if (command === "pdf") {
-  console.error("ui pdf: not available yet (PNG posts work today)");
-  process.exit(1);
+  if (!args.length || args[0] === "--help" || args[0] === "-h") {
+    console.log(pdfUsage);
+    process.exit(args.length ? 0 : 1);
+  }
+  const require = createRequire(import.meta.url);
+  try {
+    require.resolve("playwright-core");
+  } catch {
+    fail("ui pdf: requires playwright-core and a Chromium binary.\nInstall it with \"npm install playwright-core\" and set CHROMIUM_PATH if Chromium is not at /usr/bin/chromium.");
+  }
+  const forwarded = args[0].startsWith("-") ? args : ["--input", ...args];
+  const result = spawnSync(process.execPath, [resolve(ROOT, "ports/pdf/export.mjs"), ...forwarded], { stdio: "inherit" });
+  process.exit(result.status ?? 1);
 }
 console.error(`ui: unknown command "${command}"\n\n${usage}`);
 process.exit(1);

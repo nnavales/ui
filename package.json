@@ -46,7 +46,8 @@
     "ports/png/*.html",
     "ports/png/post.css",
     "ports/png/export.mjs",
-    "ports/png/examples/"
+    "ports/png/examples/",
+    "ports/pdf/export.mjs"
   ],
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",

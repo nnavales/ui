@@ -122,6 +122,9 @@ Passed through to `Chart.create`, in either form:
 
 ## Exporting
 
+- CLI (installed package): `ui pdf <doc.json|page.html> --out <doc.pdf> --html`.
+  Requires `playwright-core` and a Chromium binary (`CHROMIUM_PATH`
+  when it is not at `/usr/bin/chromium`).
 - Browser: print the page.
 - Headless: emulate print media, set the viewport to the full sheet
   (794×1123), wait for any `.mermaid[data-rendered="true"] svg`, then
