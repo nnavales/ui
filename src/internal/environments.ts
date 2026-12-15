@@ -6,7 +6,9 @@ export const getPeer = <T>(name: string): T | undefined =>
    add peer tags: the script is injected on first use (like Pele's
    lazy modules), resolved from this bundle's own script tag. */
 const bundleBase = (): URL => {
-  const own = Array.from(document.scripts).find((s) => s.src.endsWith("/ui-library.js"));
+  const own = Array.from(document.scripts).find(
+    (s) => s.src.endsWith("/ui-library.js") || s.src.endsWith("/ui-library-pdf.js"),
+  );
   if (own?.src) return new URL(".", own.src);
   const metaUrl = (import.meta as { url?: string }).url;
   if (metaUrl) return new URL("../../", metaUrl);

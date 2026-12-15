@@ -2,7 +2,7 @@
 
 ```html
 <link rel="stylesheet" href="ui-library/pdf.css" />
-<script src="ui-library.js"></script>
+<script src="ui-library/pdf.js"></script>
 <div id="doc"></div>
 ```
 

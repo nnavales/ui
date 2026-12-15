@@ -160,7 +160,7 @@ main.page { max-inline-size: 1024px; }
   // swaps it for the real animated component on load.
   const inline = (file) =>
     readFileSync(resolve(dist, file), "utf8").replaceAll("</script", "<\\/script");
-  const ambientBoot = `<script>\n${inline("ui-library.js")}\n</script>\n<script>\n(function () {\n  var host = document.querySelector(".pdf-cover-ambient");\n  var UI = window.UI;\n  if (!host || !UI || !UI.AmbientBackground) return;\n  var el = UI.AmbientBackground.create({ accent: host.dataset.accent || undefined, className: "pdf-cover-ambient" });\n  host.replaceWith(el);\n  UI.AmbientBackground.init(document);\n})();\n</script>`;
+  const ambientBoot = `<script>\n${inline("ui-library-pdf.js")}\n</script>\n<script>\n(function () {\n  var host = document.querySelector(".pdf-cover-ambient");\n  var UI = window.UI;\n  if (!host || !UI || !UI.AmbientBackground) return;\n  var el = UI.AmbientBackground.create({ accent: host.dataset.accent || undefined, className: "pdf-cover-ambient" });\n  host.replaceWith(el);\n  UI.AmbientBackground.init(document);\n})();\n</script>`;
   mkdirSync(dirname(htmlOut), { recursive: true });
   writeFileSync(htmlOut, finalHtml.replace("</body>", ambientBoot + "</body>"));
   console.log(`pdf port (html): ${htmlOut}`);

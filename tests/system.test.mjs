@@ -30,6 +30,7 @@ describe("system: package and artifacts", () => {
       pkg.exports["./styles.css"],
       pkg.exports["./core.css"],
       pkg.exports["./pdf.css"],
+      pkg.exports["./pdf.js"],
       pkg.exports["./bundle.js"],
       pkg.exports["./react"]["import"],
       pkg.exports["./react"]["types"],
@@ -77,6 +78,17 @@ describe("system: package and artifacts", () => {
     for (const absent of [".modal {", ".sidebar {", ".toast {", ".command {"]) {
       assert.ok(!pdf.includes(absent), `pdf bundle must not carry ${absent}`);
     }
+  });
+
+  it("pdf.js bundles only the document runtime", () => {
+    const pdf = read("system/dist/ui-library-pdf.js");
+    const full = read("system/dist/ui-library.js");
+    assert.ok(pdf.length < full.length, "pdf.js should be smaller than the full bundle");
+    for (const needle of ["AmbientBackground", "Chart", "CodeBlock", "Doc", "Mermaid", "pdf-cover"]) {
+      assert.ok(pdf.includes(needle), `pdf.js missing ${needle}`);
+    }
+    assert.ok(pdf.includes("./pele-esm/lazy.js"), "pdf.js must load Pele next to the bundle");
+    assert.ok(!pdf.includes("../../../vendor/pele-esm/lazy.js"), "pdf.js leaks the source-tree Pele path");
   });
 
   it("every exported component name maps to a component directory", () => {
