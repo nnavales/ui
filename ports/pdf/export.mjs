@@ -153,15 +153,20 @@ if (htmlMode) {
   // its component mask back: the unwrapped print layer removed it so
   // the effect owns the sheet on paper. The web copy also carries a
   // fixed header (brand left, ghost buttons right) whose contents
-  // button opens a panel that spies the current section; the dark
-  // token block is lifted from the full bundle so
-  // the toggle wins over the unwrapped print tokens.
-  const darkThemeCss = ruleBlock(
-    readFileSync(resolve(dist, "ui-library.css"), "utf8"),
-    '[data-theme="dark"]',
-  );
+  // button opens a panel that spies the current section. Theme
+  // colors and the --u scale are the design system's own in both
+  // modes (blocks lifted from the full bundle, after the unwrapped
+  // print layer); print type sizes and spacing rhythm stay, since
+  // the copy replicates the paper layout.
+  const fullCss = readFileSync(resolve(dist, "ui-library.css"), "utf8");
+  const darkThemeCss = ruleBlock(fullCss, '[data-theme="dark"]');
+  const lightThemeCss = ruleBlock(fullCss, '[data-theme="light"]');
+  const uMatch = fullCss.match(/--u:\s*([^;]+);/);
+  const uCss = uMatch ? `:root { --u: ${uMatch[1].trim()}; }` : "";
   const webStyle = `
+${lightThemeCss}
 ${darkThemeCss}
+${uCss}
 main.page { max-inline-size: 1024px; }
 .pdf-cover-ambient .layer {
   -webkit-mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
@@ -211,12 +216,44 @@ main.page { max-inline-size: 1024px; }
   padding: 0;
   border: 0;
   border-radius: var(--radius);
-  background: transparent;
+  background: var(--bg);
   color: var(--foreground);
   cursor: pointer;
 }
-.doc-web-icon-button:hover { background: var(--surface); }
+.doc-web-icon-button:hover,
+[data-web-toc-button][aria-expanded="true"] { background: var(--hover); }
 .doc-web-icon { inline-size: 20px; block-size: 20px; }
+.doc-web-burger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  inline-size: 18px;
+}
+.doc-web-burger > span {
+  display: block;
+  inline-size: 100%;
+  block-size: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.doc-web-burger > span:nth-child(2) { inline-size: 65%; margin-inline-start: auto; }
+[data-web-toc-button][aria-expanded="true"] .doc-web-burger > span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+[data-web-toc-button][aria-expanded="true"] .doc-web-burger > span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.4);
+}
+[data-web-toc-button][aria-expanded="true"] .doc-web-burger > span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .doc-web-icon-button { transition: transform 0.15s ease, background 0.15s ease; }
+  .doc-web-burger > span {
+    transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease;
+  }
+  .doc-web-toc-panel { transition: opacity 0.18s ease, transform 0.18s ease; }
+}
 .doc-web-icon.icon-sun { display: none; }
 [data-theme="dark"] .doc-web-icon.icon-sun { display: block; }
 [data-theme="dark"] .doc-web-icon.icon-moon { display: none; }
@@ -230,9 +267,12 @@ main.page { max-inline-size: 1024px; }
 .doc-web-toc-panel {
   background: var(--bg);
   box-shadow: var(--edge), 0 16px 32px rgb(0 0 0 / 0.08);
+  opacity: 0;
+  transform: translateY(-6px);
   max-block-size: calc(100dvh - 72px);
   overflow: auto;
 }
+.doc-web-toc-panel.is-open { opacity: 1; transform: none; }
 .doc-web-toc-list {
   margin: 0;
   padding: 0;
@@ -272,7 +312,7 @@ main.page { max-inline-size: 1024px; }
     <span class="doc-web-brand" data-web-brand></span>
     <span class="doc-web-actions">
       <button type="button" class="doc-web-icon-button" data-web-toc-button aria-expanded="false" aria-controls="doc-web-toc-panel" aria-label="Contents">
-        <svg class="doc-web-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        <span class="doc-web-burger" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
       <button type="button" class="doc-web-icon-button" data-web-theme aria-label="Toggle color theme">
         <svg class="doc-web-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
@@ -359,9 +399,20 @@ main.page { max-inline-size: 1024px; }
       else link.li.removeAttribute("aria-current");
     });
   }
+  var panelTimer = null;
+  function openPanel() {
+    clearTimeout(panelTimer);
+    panel.hidden = false;
+    tocBtn.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { panel.classList.add("is-open"); });
+    });
+  }
   function closePanel() {
-    panel.hidden = true;
+    panel.classList.remove("is-open");
     tocBtn.setAttribute("aria-expanded", "false");
+    clearTimeout(panelTimer);
+    panelTimer = setTimeout(function () { panel.hidden = true; }, 190);
   }
   var ticking = false;
   function onScroll() {
@@ -378,12 +429,10 @@ main.page { max-inline-size: 1024px; }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   tocBtn.addEventListener("click", function () {
-    var open = panel.hidden;
-    panel.hidden = !open;
-    tocBtn.setAttribute("aria-expanded", String(open));
+    if (panel.hidden) openPanel(); else closePanel();
   });
   document.addEventListener("click", function (e) {
-    if (!panel.hidden && !panel.contains(e.target) && !tocBtn.contains(e.target)) closePanel();
+    if (!panel.hidden && !panel.contains(e.target) && !e.target.closest(".doc-web-header")) closePanel();
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closePanel();
