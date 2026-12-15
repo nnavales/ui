@@ -322,14 +322,9 @@ main.page {
 .doc-web-side-toc,
 .doc-web-meta {
   display: none;
-  position: fixed;
+  position: absolute;
   inset-block-start: calc(var(--u) * 20);
   z-index: 58;
-  inline-size: calc(var(--u) * 52);
-  padding: calc(var(--u) * 4);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--edge);
 }
 .doc-web-side-toc {
   inset-inline-start: calc(var(--u) * 18);
@@ -339,50 +334,46 @@ main.page {
 }
 .doc-web-meta {
   inset-inline-end: calc(var(--u) * 18);
-  inline-size: calc(var(--u) * 56);
+  inline-size: calc(var(--u) * 70);
 }
 @media (min-width: 90em) {
   .doc-web-side-toc,
   .doc-web-meta { display: block; }
 }
-.doc-web-side-title {
-  margin: 0;
-  margin-block-end: calc(var(--u) * 2);
-  color: var(--muted-foreground);
-  font-size: calc(var(--text-sm) * 0.85);
-  font-weight: 600;
-  text-transform: uppercase;
-}
 .doc-web-side-list {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--u) * 0.5);
 }
 .doc-web-side-link {
-  display: block;
-  padding-block: calc(var(--u) * 1);
-  padding-inline-start: calc(var(--u) * 3);
-  color: var(--muted-foreground);
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 3);
+  padding-block: calc(var(--u) * 2);
+  color: var(--foreground);
   font-size: calc(var(--text-sm) * 0.85);
   text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: inset calc(var(--u) * 0.75) 0 0 transparent;
-}
-.doc-web-side-list li[aria-current="true"] .doc-web-side-link {
-  color: var(--foreground);
-  font-weight: 600;
-  box-shadow: inset calc(var(--u) * 0.75) 0 0 var(--accent-blue);
-}
-.doc-web-meta-row + .doc-web-meta-row {
-  margin-block-start: calc(var(--u) * 3);
-  padding-block-start: calc(var(--u) * 3);
   box-shadow: inset 0 1px 0 var(--border);
 }
+.doc-web-side-num {
+  flex: none;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.doc-web-side-link-title { overflow-wrap: anywhere; }
+.doc-web-side-list li[aria-current="true"] .doc-web-side-link { font-weight: 600; }
+.doc-web-meta-row {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 22) minmax(0, 1fr);
+  gap: calc(var(--u) * 4);
+  padding-block: calc(var(--u) * 3);
+  font-size: calc(var(--text-sm) * 0.85);
+  line-height: var(--leading-tight);
+  box-shadow: inset 0 1px 0 var(--border);
+}
+.doc-web-meta-label { font-weight: 600; color: var(--foreground); }
+.doc-web-meta-value { color: var(--muted-foreground); }
+.doc-web-meta-value > span { display: block; }
 .doc-web-meta-download { color: var(--foreground); }
 `;
   const finalHtml = snapshot.replace(
@@ -399,13 +390,13 @@ main.page {
     ? { published: "Publicado", authors: "Autores", series: "Serie", themes: "Temas", download: "Descargar PDF", onThisPage: "En esta página", metadata: "Metadatos del documento" }
     : { published: "Published", authors: "Authors", series: "Series", themes: "Topics", download: "Download PDF", onThisPage: "On this page", metadata: "Document metadata" };
   const metaGroup = (label, values) =>
-    `<div class="doc-web-meta-row pdf-cover-meta-group"><span class="pdf-cover-meta-label">${label}</span>${values}</div>`;
+    `<div class="doc-web-meta-row"><span class="doc-web-meta-label">${label}</span><span class="doc-web-meta-value">${values}</span></div>`;
   const metaRows = [];
   if (snapshotData.meta.published) {
     metaRows.push(metaGroup(metaText.published, `<span>${escapeHtml(snapshotData.meta.published)}</span>`));
   }
   if (snapshotData.meta.authors.length) {
-    metaRows.push(metaGroup(metaText.authors, snapshotData.meta.authors.map((a) => `<span class="pdf-cover-authors">${escapeHtml(a)}</span>`).join("")));
+    metaRows.push(metaGroup(metaText.authors, snapshotData.meta.authors.map((a) => `<span>${escapeHtml(a)}</span>`).join("")));
   }
   if (snapshotData.meta.eyebrow) {
     metaRows.push(metaGroup(metaText.series, `<span>${escapeHtml(snapshotData.meta.eyebrow)}</span>`));
@@ -416,10 +407,10 @@ main.page {
     (b) => !wordsOf(b).every((w) => publishedWords.has(w)),
   );
   if (themes.length) {
-    metaRows.push(metaGroup(metaText.themes, `<span>${escapeHtml(themes.join(" - "))}</span>`));
+    metaRows.push(metaGroup(metaText.themes, themes.map((t) => `<span>${escapeHtml(t)}</span>`).join("")));
   }
   metaRows.push(
-    `<div class="doc-web-meta-row pdf-cover-meta-group"><a class="doc-web-meta-download" href="${basename(output)}">${metaText.download}</a></div>`,
+    `<div class="doc-web-meta-row"><span></span><a class="doc-web-meta-download" href="${basename(output)}">${metaText.download}</a></div>`,
   );
   const chromeHtml = `
 <header class="doc-web-header">
@@ -451,7 +442,6 @@ main.page {
   </div>
 </nav>
 <nav class="doc-web-side-toc" data-web-side-toc aria-label="${metaText.onThisPage}">
-  <p class="doc-web-side-title">${metaText.onThisPage}</p>
   <ol class="doc-web-side-list" data-web-side-list></ol>
 </nav>
 <aside class="doc-web-meta" aria-label="${metaText.metadata}">
@@ -512,7 +502,14 @@ main.page {
       var miniA = document.createElement("a");
       miniA.className = "doc-web-side-link";
       if (section.id) miniA.href = "#" + section.id;
-      miniA.textContent = heading ? heading.textContent.trim() : "";
+      var miniNum = document.createElement("span");
+      miniNum.className = "doc-web-side-num";
+      miniNum.textContent = num;
+      var miniTitle = document.createElement("span");
+      miniTitle.className = "doc-web-side-link-title";
+      miniTitle.textContent = heading ? heading.textContent.trim() : "";
+      miniA.appendChild(miniNum);
+      miniA.appendChild(miniTitle);
       miniLi.appendChild(miniA);
       sideList.appendChild(miniLi);
     }
