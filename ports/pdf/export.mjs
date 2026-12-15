@@ -182,11 +182,8 @@ main.page { max-inline-size: 1024px; }
   inset-inline: 0;
   z-index: 60;
   background: var(--bg);
-  border-block-end: 1px solid var(--border);
 }
 .doc-web-header-inner {
-  max-inline-size: 1024px;
-  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -239,15 +236,13 @@ main.page { max-inline-size: 1024px; }
   inline-size: 100%;
   padding: 0;
   border: 0;
-  border-block-end: 1px solid var(--border);
+  box-shadow: var(--edge);
   background: var(--bg);
   color: var(--foreground);
   font: inherit;
   cursor: pointer;
 }
 .doc-web-toc-inner {
-  max-inline-size: 1024px;
-  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -271,14 +266,12 @@ main.page { max-inline-size: 1024px; }
 .doc-web-toc-bar[aria-expanded="true"] .doc-web-chevron { transform: rotate(180deg); }
 .doc-web-toc-panel {
   background: var(--bg);
-  border-block-end: 1px solid var(--border);
   box-shadow: 0 16px 32px rgb(0 0 0 / 0.08);
   max-block-size: calc(100dvh - 124px);
   overflow: auto;
 }
 .doc-web-toc-list {
-  max-inline-size: 1024px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   padding-inline: var(--spacing-6);
   list-style: none;
@@ -294,7 +287,7 @@ main.page { max-inline-size: 1024px; }
 .doc-web-toc-link:hover { background: var(--surface); }
 .doc-web-toc-link-title { overflow-wrap: anywhere; }
 .doc-web-toc-list li + li .doc-web-toc-link {
-  border-block-start: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 14%, transparent);
 }
 .doc-web-toc-list li[aria-current="true"] .doc-web-toc-link { font-weight: 600; }
 .doc-web-toc-list li[aria-current="true"] .doc-web-toc-num { color: var(--accent-blue); font-weight: 600; }
