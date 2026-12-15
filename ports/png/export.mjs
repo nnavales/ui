@@ -12,17 +12,22 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
 const flag = (name, fallback) => {
   const index = args.indexOf(name);
-  const value = index >= 0 ? args[index + 1] : undefined;
-  return value && !value.startsWith("--") ? value : fallback;
+  if (index >= 0) {
+    const value = args[index + 1];
+    return value && !value.startsWith("--") ? value : fallback;
+  }
+  const eq = args.find((arg) => arg.startsWith(`${name}=`));
+  const value = eq ? eq.slice(name.length + 1) : "";
+  return value || fallback;
 };
-const has = (name) => args.includes(name);
+const has = (name) => args.some((arg) => arg === name || arg.startsWith(`${name}=`));
 
 const WIDTH = 1024;
 const HEIGHT = 576;
 
 const templateFlag = flag("--template", "");
 const inputFlag = flag("--input", "");
-const positionalData = args.find((arg) => arg.endsWith(".json") || arg.trim().startsWith("{")) || "";
+const positionalData = args.find((arg) => !arg.startsWith("--") && (arg.endsWith(".json") || arg.trim().startsWith("{"))) || "";
 const dataFlag = flag("--data", "") || positionalData;
 let postData;
 if (dataFlag) {
@@ -70,28 +75,233 @@ if (!existsSync(input)) {
 // Data is the only input a template takes: required fields per template,
 // unknown fields rejected so typos fail here instead of rendering empty.
 const SCHEMAS = {
-  agenda: [["days"], ["template", "kicker", "title", "subtitle", "footer"]],
-  "breaking-news": [["title"], ["template", "pill", "time", "support", "source", "footer", "ambient"]],
-  chart: [["data"], ["template", "preset", "palette", "labels", "barWidth", "kicker", "title", "subtitle", "footer"]],
-  code: [["code"], ["template", "language", "kicker", "title", "subtitle", "footer"]],
-  diagram: [["source"], ["template", "kicker", "title", "footer"]],
-  "fact-check": [["verdict", "claim"], ["template", "kicker", "verdictColor", "verdictSub", "evidence", "source", "footer"]],
-  hemicycle: [["parties"], ["template", "kicker", "title", "subtitle", "footer"]],
-  kpi: [["label", "value"], ["template", "kicker", "support", "delta", "deltaTone", "footer", "ambient"]],
-  map: [["regions", "list"], ["template", "title", "heading", "footer", "palette"]],
-  "market-quote": [["price", "chart"], ["template", "kicker", "delta", "deltaTone", "stats", "footer", "ambient"]],
-  "myth-vs-reality": [["mito", "realidad"], ["template", "kicker", "title", "footer"]],
-  "open-graph": [["title"], ["template", "pill", "description", "media", "handle", "site", "ambient"]],
-  pictogram: [["filled", "total"], ["template", "kicker", "title", "fraction", "note", "cols", "footer"]],
-  poll: [["options"], ["template", "kicker", "title", "note", "footer"]],
-  quadrant: [["data"], ["template", "labels", "title", "footer"]],
-  quote: [["quote", "name"], ["template", "role", "initials", "footer"]],
-  ranking: [["rows"], ["template", "kicker", "title", "subtitle", "footer"]],
-  table: [["headers", "rows"], ["template", "kicker", "title", "subtitle", "note", "footer"]],
-  "thread-cover": [["title"], ["template", "pill", "support", "handle", "cta", "ambient"]],
-  tierlist: [["rows"], ["template", "title", "footer"]],
-  timeline: [["items"], ["template", "kicker", "title", "footer"]],
+  agenda: [["days"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
+  "breaking-news": [["title"], ["template", "lang", "pill", "time", "support", "source", "footer", "ambient"]],
+  chart: [["data"], ["template", "lang", "preset", "palette", "labels", "barWidth", "kicker", "title", "subtitle", "footer"]],
+  code: [["code"], ["template", "lang", "language", "kicker", "title", "subtitle", "footer"]],
+  diagram: [["source"], ["template", "lang", "kicker", "title", "footer"]],
+  "fact-check": [["verdict", "claim"], ["template", "lang", "kicker", "verdictColor", "verdictSub", "evidence", "source", "footer"]],
+  hemicycle: [["parties"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
+  kpi: [["label", "value"], ["template", "lang", "kicker", "support", "delta", "deltaTone", "footer", "ambient"]],
+  map: [["regions", "list"], ["template", "lang", "title", "heading", "footer", "palette"]],
+  "market-quote": [["price", "chart"], ["template", "lang", "kicker", "delta", "deltaTone", "stats", "footer", "ambient"]],
+  "myth-vs-reality": [["mito", "realidad"], ["template", "lang", "kicker", "title", "footer"]],
+  "open-graph": [["title"], ["template", "lang", "pill", "description", "media", "handle", "site", "ambient"]],
+  pictogram: [["filled", "total"], ["template", "lang", "kicker", "title", "fraction", "note", "cols", "footer"]],
+  poll: [["options"], ["template", "lang", "kicker", "title", "note", "footer"]],
+  quadrant: [["data"], ["template", "lang", "labels", "title", "footer"]],
+  quote: [["quote", "name"], ["template", "lang", "role", "initials", "footer"]],
+  ranking: [["rows"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
+  table: [["headers", "rows"], ["template", "lang", "kicker", "title", "subtitle", "note", "footer"]],
+  "thread-cover": [["title"], ["template", "lang", "pill", "support", "handle", "cta", "ambient"]],
+  tierlist: [["rows"], ["template", "lang", "title", "footer"]],
+  timeline: [["items"], ["template", "lang", "kicker", "title", "footer"]],
 };
+
+// Nested shapes and ranges: a typo inside a list must fail by name here,
+// not render half empty. Chart preset data keeps its own variety, so only
+// the fixed-shape lists get checked key by key.
+const failData = (message) => {
+  console.error(`png port: --data ${message}`);
+  process.exit(1);
+};
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const checkKeys = (obj, allowed, where) => {
+  const bad = Object.keys(obj).filter((key) => !allowed.includes(key));
+  if (bad.length) failData(`"${where}" has unknown field(s): ${bad.join(", ")} (allowed: ${allowed.join(", ")})`);
+};
+const checkType = (value, types, where) => {
+  if (value !== undefined && !types.includes(typeof value)) failData(`"${where}" must be a ${types.join(" or ")}`);
+};
+const checkArrayOf = (value, where) => {
+  if (!Array.isArray(value)) failData(`"${where}" must be an array`);
+  return value;
+};
+const checkRow = (row, allowed, where) => {
+  if (!isObject(row)) failData(`"${where}" must be an object`);
+  checkKeys(row, allowed, where);
+  return row;
+};
+const checkNonEmpty = (value, where) => {
+  const arr = checkArrayOf(value, where);
+  if (!arr.length) failData(`"${where}" must not be empty`);
+  return arr;
+};
+const CHART_PRESETS = ["line", "area", "area-stacked", "bar", "bar-grouped", "bar-stacked", "bar-horizontal-stacked", "waterfall", "scatter", "bubble", "histogram", "boxplot", "quadrant", "regression", "pie", "treemap", "sankey", "funnel", "heatmap-cartesian", "correlation-matrix", "scatter-matrix", "radar", "candlestick", "gauge", "map-argentina"];
+
+function validateData(slug, d) {
+  for (const field of ["kicker", "title", "subtitle", "pill", "time", "support", "source", "label", "quote", "role", "initials", "verdict", "claim", "verdictColor", "verdictSub", "fraction", "note", "delta", "stats", "heading", "handle", "cta", "site", "description", "media", "language", "preset"]) {
+    checkType(d[field], ["string"], field);
+  }
+  checkType(d.code, ["string"], "code");
+  checkType(d.price, ["string", "number"], "price");
+  checkType(d.value, ["string", "number"], "value");
+  checkType(d.labels, ["boolean"], "labels");
+  checkType(d.ambient, ["boolean"], "ambient");
+  if (d.barWidth !== undefined && typeof d.barWidth !== "number" && typeof d.barWidth !== "string") {
+    failData(`"barWidth" must be a number or a string`);
+  }
+  if (d.palette !== undefined) checkArrayOf(d.palette, "palette").forEach((c, i) => checkType(c, ["string"], `palette[${i}]`));
+  if (d.footer !== undefined) {
+    const footer = checkArrayOf(d.footer, "footer");
+    if (footer.length !== 2) failData(`"footer" must have exactly two entries: handle and source`);
+    footer.forEach((entry, i) => checkType(entry, ["string"], `footer[${i}]`));
+  }
+  if (d.evidence !== undefined) checkArrayOf(d.evidence, "evidence").forEach((entry, i) => checkType(entry, ["string"], `evidence[${i}]`));
+
+  if (slug === "agenda") {
+    checkNonEmpty(d.days, "days").forEach((day, i) => {
+      const where = `days[${i}]`;
+      checkRow(day, ["label", "number", "today", "events"], where);
+      checkType(day.label, ["string"], `${where}.label`);
+      checkType(day.number, ["string", "number"], `${where}.number`);
+      checkType(day.today, ["boolean"], `${where}.today`);
+      if (day.events !== undefined) checkArrayOf(day.events, `${where}.events`).forEach((event, j) => {
+        const at = `${where}.events[${j}]`;
+        checkRow(event, ["time", "text"], at);
+        checkType(event.time, ["string"], `${at}.time`);
+        checkType(event.text, ["string"], `${at}.text`);
+      });
+    });
+  }
+  if (slug === "chart") {
+    if (d.preset !== undefined && !CHART_PRESETS.includes(d.preset)) failData(`"preset" "${d.preset}" is not a known chart preset (allowed: ${CHART_PRESETS.join(", ")})`);
+    if (!d.data || typeof d.data !== "object") failData(`"data" must be an object`);
+  }
+  if (slug === "hemicycle") {
+    const parties = checkNonEmpty(d.parties, "parties");
+    parties.forEach((party, i) => {
+      const where = `parties[${i}]`;
+      checkRow(party, ["name", "seats", "color"], where);
+      checkType(party.name, ["string"], `${where}.name`);
+      checkType(party.color, ["string"], `${where}.color`);
+      if (!Number.isInteger(party.seats) || party.seats < 0) failData(`"${where}.seats" must be a non-negative integer`);
+    });
+    if (!parties.some((party) => party.seats > 0)) failData(`"parties" seats must add up to more than 0`);
+  }
+  if (slug === "map") {
+    const regions = checkNonEmpty(d.regions, "regions");
+    regions.forEach((region, i) => {
+      const where = `regions[${i}]`;
+      checkRow(region, ["name", "value"], where);
+      if (region.name === undefined) failData(`"${where}.name" is required`);
+      if (region.value === undefined) failData(`"${where}.value" is required`);
+      checkType(region.name, ["string"], `${where}.name`);
+      checkType(region.value, ["string"], `${where}.value`);
+    });
+    const list = checkNonEmpty(d.list, "list");
+    list.forEach((item, i) => {
+      const where = `list[${i}]`;
+      checkRow(item, ["name", "color"], where);
+      if (item.name === undefined) failData(`"${where}.name" is required`);
+      if (item.color === undefined) failData(`"${where}.color" is required`);
+      checkType(item.name, ["string"], `${where}.name`);
+      checkType(item.color, ["string"], `${where}.color`);
+    });
+    const values = [...new Set(regions.map((region) => region.value))];
+    if (d.palette !== undefined && d.palette.length !== values.length) {
+      failData(`"palette" must have one colour per distinct region value (${values.length}), got ${d.palette.length}`);
+    }
+    list.forEach((item, i) => {
+      if (!values.includes(item.name)) failData(`"list[${i}].name" "${item.name}" does not appear as any region value`);
+    });
+  }
+  if (slug === "market-quote") {
+    if (!isObject(d.chart)) failData(`"chart" must be an object`);
+    checkKeys(d.chart, ["labels", "series"], "chart");
+    checkArrayOf(d.chart.labels, "chart.labels");
+    checkArrayOf(d.chart.series, "chart.series");
+  }
+  if (slug === "myth-vs-reality") {
+    for (const side of ["mito", "realidad"]) {
+      if (!isObject(d[side])) failData(`"${side}" must be an object`);
+      checkKeys(d[side], ["statement", "support", "color"], side);
+      if (d[side].statement === undefined) failData(`"${side}.statement" is required`);
+      checkType(d[side].statement, ["string"], `${side}.statement`);
+      checkType(d[side].support, ["string"], `${side}.support`);
+      checkType(d[side].color, ["string"], `${side}.color`);
+    }
+  }
+  if (slug === "pictogram") {
+    if (!Number.isInteger(d.filled) || d.filled < 0) failData(`"filled" must be a non-negative integer`);
+    if (!Number.isInteger(d.total) || d.total < 1) failData(`"total" must be a positive integer`);
+    if (d.filled > d.total) failData(`"filled" (${d.filled}) must not exceed "total" (${d.total})`);
+    if (d.cols !== undefined && (!Number.isInteger(d.cols) || d.cols < 1)) failData(`"cols" must be a positive integer`);
+  }
+  if (slug === "poll") {
+    checkNonEmpty(d.options, "options").forEach((opt, i) => {
+      const where = `options[${i}]`;
+      checkRow(opt, ["label", "pct", "color"], where);
+      checkType(opt.label, ["string"], `${where}.label`);
+      checkType(opt.color, ["string"], `${where}.color`);
+      if (typeof opt.pct !== "number" || opt.pct < 0 || opt.pct > 100) failData(`"${where}.pct" must be a number between 0 and 100`);
+    });
+  }
+  if (slug === "quadrant") {
+    if (!isObject(d.data)) failData(`"data" must be an object`);
+    checkKeys(d.data, ["items", "xAxis", "yAxis"], "data");
+    checkNonEmpty(d.data.items, "data.items").forEach((item, i) => {
+      const where = `data.items[${i}]`;
+      checkRow(item, ["name", "x", "y", "size", "image", "hideLabel"], where);
+      checkType(item.name, ["string"], `${where}.name`);
+      if (typeof item.x !== "number" || typeof item.y !== "number") failData(`"${where}" needs numeric x and y`);
+      checkType(item.size, ["number"], `${where}.size`);
+      checkType(item.image, ["string"], `${where}.image`);
+      checkType(item.hideLabel, ["boolean"], `${where}.hideLabel`);
+    });
+    if (d.data.xAxis !== undefined) {
+      if (!isObject(d.data.xAxis)) failData(`"data.xAxis" must be an object`);
+      checkKeys(d.data.xAxis, ["left", "right", "min", "max"], "data.xAxis");
+    }
+    if (d.data.yAxis !== undefined) {
+      if (!isObject(d.data.yAxis)) failData(`"data.yAxis" must be an object`);
+      checkKeys(d.data.yAxis, ["top", "bottom", "min", "max"], "data.yAxis");
+    }
+  }
+  if (slug === "ranking") {
+    checkNonEmpty(d.rows, "rows").forEach((row, i) => {
+      const where = `rows[${i}]`;
+      checkRow(row, ["name", "value"], where);
+      checkType(row.name, ["string"], `${where}.name`);
+      checkType(row.value, ["string", "number"], `${where}.value`);
+    });
+  }
+  if (slug === "table") {
+    const headers = checkNonEmpty(d.headers, "headers");
+    headers.forEach((header, i) => checkType(header, ["string"], `headers[${i}]`));
+    checkNonEmpty(d.rows, "rows").forEach((row, i) => {
+      const cells = checkArrayOf(row, `rows[${i}]`);
+      if (cells.length !== headers.length) failData(`"rows[${i}]" must have one cell per header (${headers.length})`);
+      cells.forEach((cell, j) => checkType(cell, ["string", "number"], `rows[${i}][${j}]`));
+    });
+  }
+  if (slug === "tierlist") {
+    checkNonEmpty(d.rows, "rows").forEach((row, i) => {
+      const where = `rows[${i}]`;
+      checkRow(row, ["tier", "color", "tiles"], where);
+      checkType(row.tier, ["string", "number"], `${where}.tier`);
+      checkType(row.color, ["string"], `${where}.color`);
+      checkArrayOf(row.tiles, `${where}.tiles`).forEach((tile, j) => {
+        const at = `${where}.tiles[${j}]`;
+        checkRow(tile, ["text", "image"], at);
+        if (tile.text === undefined && tile.image === undefined) failData(`"${at}" needs text or image`);
+        checkType(tile.text, ["string"], `${at}.text`);
+        checkType(tile.image, ["string"], `${at}.image`);
+      });
+    });
+  }
+  if (slug === "timeline") {
+    checkNonEmpty(d.items, "items").forEach((item, i) => {
+      const where = `items[${i}]`;
+      checkRow(item, ["date", "title", "text", "color"], where);
+      checkType(item.date, ["string", "number"], `${where}.date`);
+      checkType(item.title, ["string"], `${where}.title`);
+      checkType(item.text, ["string"], `${where}.text`);
+      checkType(item.color, ["string"], `${where}.color`);
+    });
+  }
+}
+
 if (templateMode) {
   if (!dataFlag) {
     console.error("png port: --data is required for templates (see ports/png/examples/)");
@@ -111,16 +321,27 @@ if (templateMode) {
       console.error(`png port: missing required --data field(s): ${missing.join(", ")}`);
       process.exit(1);
     }
+    if (postData.lang !== undefined && typeof postData.lang !== "string") {
+      console.error(`png port: lang must be a string (e.g. "en", "es", "pt-BR")`);
+      process.exit(1);
+    }
     if (postData.deltaTone !== undefined && postData.deltaTone !== "up" && postData.deltaTone !== "down") {
       console.error(`png port: deltaTone must be "up" or "down"`);
       process.exit(1);
     }
+    validateData(basename(input, ".html"), postData);
   }
 }
 
-const width = Number(flag("--width", String(templateMode ? WIDTH : 1280)));
-const height = Number(flag("--height", String(templateMode ? HEIGHT : 720)));
-const scale = Number(flag("--scale", "2"));
+// Templates carry their own canvas size; flags only override it.
+const TEMPLATE_CANVAS = { map: [768, 1152], quadrant: [1024, 1024], "open-graph": [1200, 630] };
+const canvas = templateMode ? (TEMPLATE_CANVAS[basename(input, ".html")] || [WIDTH, HEIGHT]) : [1280, 720];
+const width = Number(flag("--width", String(canvas[0])));
+const height = Number(flag("--height", String(canvas[1])));
+const scale = Number(flag("--scale", templateMode && basename(input, ".html") === "open-graph" ? "1" : "2"));
+if (!Number.isInteger(width) || width <= 0) { console.error(`png port: --width must be a positive integer (got "${flag("--width", "")}")`); process.exit(1); }
+if (!Number.isInteger(height) || height <= 0) { console.error(`png port: --height must be a positive integer (got "${flag("--height", "")}")`); process.exit(1); }
+if (!Number.isFinite(scale) || scale <= 0) { console.error(`png port: --scale must be a positive number (got "${flag("--scale", "")}")`); process.exit(1); }
 const selector = flag("--selector", ".post");
 const fullPage = !templateMode && has("--full-page");
 
@@ -152,13 +373,31 @@ const chromiumCandidates = [
   "/usr/bin/chromium-browser",
   "/usr/bin/microsoft-edge",
   "/snap/bin/chromium",
+  "/opt/homebrew/bin/chromium",
+  "/opt/homebrew/bin/google-chrome",
+  "/usr/local/bin/chromium",
+  "/usr/local/bin/google-chrome",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/Applications/Chromium.app/Contents/MacOS/Chromium",
+  "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+  "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
 ].filter(Boolean);
 const chromiumPath = chromiumCandidates.find((path) => existsSync(path)) || "/usr/bin/chromium";
-const browser = await chromium.launch({
-  executablePath: chromiumPath,
-  args: ["--no-sandbox", "--disable-dev-shm-usage", "--allow-file-access-from-files"],
-});
+let browser;
+try {
+  browser = await chromium.launch({
+    executablePath: chromiumPath,
+    args: ["--no-sandbox", "--disable-dev-shm-usage", "--allow-file-access-from-files"],
+  });
+} catch (error) {
+  console.error(`png port: cannot launch Chromium at ${chromiumPath} (${error.message.split("\n")[0]}). Install Chrome or Chromium, or set CHROMIUM_PATH.`);
+  process.exit(1);
+}
 
+let failed = false;
 try {
   for (const theme of themes) {
     const page = await browser.newPage({
@@ -166,36 +405,60 @@ try {
       deviceScaleFactor: scale,
       reducedMotion: "reduce",
     });
+    // A template script error must fail the export, never ship a partial PNG.
+    const pageErrors = [];
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" && !message.text().includes("favicon")) pageErrors.push(message.text());
+    });
     // Pass the theme by URL so templates can set it before their own
     // scripts run (ambient shaders capture theme tokens at init).
     // --data is injected the same way, before any template script.
     if (postData !== undefined) {
-      await page.addInitScript((data) => { window.POST_DATA = data; }, postData);
+      const dataDir = dataFlag && dataFlag !== "-" && !dataFlag.trim().startsWith("{")
+        ? pathToFileURL(resolve(process.cwd(), dirname(dataFlag)) + "/").href
+        : "";
+      await page.addInitScript(({ data, base }) => {
+        window.POST_DATA = data;
+        window.POST_DATA_BASE_URL = base;
+        if (typeof data?.lang === "string") document.documentElement.lang = data.lang;
+      }, { data: postData, base: dataDir });
     }
     const target = pathToFileURL(input);
     if (templateMode) target.searchParams.set("theme", theme);
     await page.goto(target.href, { waitUntil: "networkidle" });
     await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
 
+    let box = null;
     if (templateMode) {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForSelector(selector, { state: "visible" });
       // Charts/cards paint async (peer autoload + ResizeObserver):
       // when a chart or code block is present, wait for its output.
       if (await page.locator(`${selector} .chart-card-canvas, ${selector} .chart-canvas`).count()) {
-        await page.waitForSelector(`${selector} svg`, { timeout: 3000 }).catch(() => {});
+        await page.waitForSelector(`${selector} svg`, { timeout: 3000 }).catch(() => pageErrors.push("chart did not render (check preset and data shape)"));
       }
       if (await page.locator(`${selector} .code-block code`).count()) {
-        await page.waitForSelector(`${selector} .code-block .token`, { timeout: 3000 }).catch(() => {});
+        await page.waitForSelector(`${selector} .code-block .token`, { timeout: 3000 }).catch(() => pageErrors.push("code did not highlight (check the language id)"));
+      }
+      if (basename(input, ".html") === "diagram") {
+        await page.waitForSelector(`${selector} svg`, { timeout: 3000 }).catch(() => pageErrors.push("diagram did not render (check the Mermaid source)"));
       }
       await page.waitForTimeout(600);
 
-      const box = await page.locator(selector).boundingBox();
+      box = await page.locator(selector).boundingBox();
       if (!box || Math.abs(box.width - width) > 1 || Math.abs(box.height - height) > 1) {
         console.warn(
           `png port: warning: ${selector} is ${box ? `${box.width}x${box.height}` : "missing"}, expected ${width}x${height}`,
         );
       }
+    }
+
+    if (pageErrors.length) {
+      console.error(`png port: ${theme} page failed, no PNG written: ${[...new Set(pageErrors)].join(" | ")}`);
+      failed = true;
+      await page.close();
+      break;
     }
 
     const output = withTheme(outputFlag ? resolve(process.cwd(), outputFlag) : defaultOutput, theme);
@@ -206,9 +469,11 @@ try {
     } else {
       await page.screenshot({ path: output, fullPage });
     }
-    console.log(`png port: ${output} (${width}x${height} @ ${scale}x, ${theme})`);
+    const sizeLabel = box ? `${Math.round(box.width * scale)}x${Math.round(box.height * scale)}` : `${width * scale}x${height * scale}`;
+    console.log(`png port: ${output} (${sizeLabel}, ${theme})`);
     await page.close();
   }
 } finally {
   await browser.close();
 }
+if (failed) process.exit(1);

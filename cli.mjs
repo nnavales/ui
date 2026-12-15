@@ -74,14 +74,15 @@ function pngCreate(createArgs) {
   const rest = [];
   for (let i = 0; i < createArgs.length; i += 1) {
     if (createArgs[i] === "--out") out = createArgs[++i];
+    else if (createArgs[i].startsWith("--out=")) out = createArgs[i].slice("--out=".length);
     else if (createArgs[i] === "--force") force = true;
     else rest.push(createArgs[i]);
   }
-  if (createArgs.includes("--out") && !out) fail("ui png create: --out needs a file path");
+  if (createArgs.some((arg) => arg === "--out" || arg.startsWith("--out=")) && !out) fail("ui png create: --out needs a file path");
   const slug = rest[0];
   if (!slug) fail(`ui png create: missing template name\n\n${pngUsage}`);
   if (rest.length > 1) fail(`ui png create: unexpected argument "${rest[1]}"`);
-  if (!listTemplates().includes(slug)) {
+  if (!listTemplates().includes(slug) && !existsSync(resolve(EXAMPLES_DIR, `${slug}.json`))) {
     fail(`ui png create: unknown template "${slug}"\nAvailable: ${listTemplates().join(", ")}`);
   }
   const source = resolve(EXAMPLES_DIR, `${slug}.json`);
@@ -104,6 +105,7 @@ if (!command || command === "--help" || command === "-h") {
 if (command === "png") {
   const [sub, ...subArgs] = args;
   if (sub === "list") {
+    if (subArgs.length) fail(`ui png list: unexpected argument "${subArgs[0]}"`);
     pngList();
     process.exit(0);
   }

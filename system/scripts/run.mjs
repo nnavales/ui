@@ -42,6 +42,13 @@ const publishable = () => {
   buildReact();
   buildSvelte();
 };
+// PNG templates only need the classic bundle, its CSS and the peers.
+const pngBuild = () => {
+  vendor();
+  node("system/scripts/build-css.mjs");
+  node("system/scripts/build-esm.mjs");
+  node("system/scripts/build-js.mjs");
+};
 const web = () => {
   viteBuild();
   node("ports/web/finalize.mjs");
@@ -96,7 +103,7 @@ if (command === "check") {
   node("ports/pdf/export.mjs");
   node("ports/png/export.mjs");
 } else if (command === "png") {
-  publishable();
+  pngBuild();
   node("ports/png/export.mjs", process.argv.slice(3));
 } else if (command === "react") {
   react();

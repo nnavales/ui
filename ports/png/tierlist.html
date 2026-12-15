@@ -58,7 +58,8 @@
               span.className = "tile";
               if (tile.image) {
                 const img = document.createElement("img");
-                img.src = tile.image;
+                const isAbsolute = /^([a-z][a-z0-9+.-]*:|\/)/i.test(tile.image);
+                img.src = !isAbsolute && window.POST_DATA_BASE_URL ? new URL(tile.image, window.POST_DATA_BASE_URL).href : tile.image;
                 img.alt = "";
                 span.append(img);
               } else {

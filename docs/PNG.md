@@ -22,9 +22,13 @@ works from any directory.
 Globally, from GitHub: `npm install -g github:nnavales/ui` provides
 the `ui` command (`ui png …`) from any directory — templates ship
 inside the package, so there is nothing to clone. `--data` and
-`--out` paths resolve relative to where you run it. A Chromium or
-Chrome binary must be available (`CHROMIUM_PATH` overrides the
-search). From a clone, `npm run png` works the same.
+`--out` paths resolve relative to where you run it. The exporter
+drives a system Chromium or Chrome binary through `playwright-core`,
+which installs automatically with the CLI. The binary must already
+exist on the machine (`CHROMIUM_PATH` overrides the search; on
+macOS point it at the app binary, for example
+`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`).
+From a clone, `npm run png` works the same.
 
 `ui png list` shows the available templates. `ui png create <template>
 [--out <file.json>] [--force]` writes (or prints) the example data
@@ -33,13 +37,16 @@ file for a template.
 ## Canvas format
 
 Most templates are `1024x576` (16:9), exported at 2048x1152 — the size
-previews display without cropping. Three exceptions:
+previews display without cropping. Three exceptions carry their own
+canvas size, applied by default so no size flags are needed:
 
 | Template | Canvas | Export |
 | --- | --- | --- |
-| `map` | `768x1152` (vertical) | `--width 768 --height 1152` → 1536x2304 |
-| `quadrant` | `1024x1024` (square) | `--width 1024 --height 1024` → 2048x2048 |
-| `open-graph` | `1200x630` | `--width 1200 --height 630 --scale 1` → 1200x630 |
+| `map` | `768x1152` (vertical) | 1536x2304 |
+| `quadrant` | `1024x1024` (square) | 2048x2048 |
+| `open-graph` | `1200x630` | 1200x630 (at scale 1) |
+
+Pass `--width`, `--height`, or `--scale` only to override a default.
 
 Layout is fixed: the element order in every template must not
 change. Only the fields in your data file change.
@@ -80,16 +87,21 @@ change. Only the fields in your data file change.
    parties, map legend) are generated from the data.
 3. Export (below) and check the result.
 
-Templates default to `lang="es"` in their `<html>` tag. Change it if
-the post is in another language. Colours come from the theme accents
+Templates default to `lang="es"`. Set `"lang"` in the data file
+(e.g. `"en"`, `"pt-BR"`) if the post is in another language — the
+content language is whatever you write in the fields. Colours come
+from the theme accents
 (see Colours below); change sizes only if something overflows.
 
 ## Data fields
 
 Every data file may carry the shared fields below (only where the
 template has that slot). Per-template fields follow. Unknown fields
-and missing required fields fail the export with the field names —
-fix the JSON and re-run.
+and missing required fields fail the export with the field names,
+including fields inside lists (agenda days, poll options, map
+regions, and so on) and range checks such as `filled <= total` in
+pictogram or `pct` between 0 and 100 in poll. Fix the JSON and
+re-run.
 
 ### Shared fields
 
@@ -101,6 +113,7 @@ fix the JSON and re-run.
 | `subtitle` | `string` | Optional line under the title |
 | `footer` | `[string, string]` | Exactly two entries: handle, source |
 | `ambient` | `boolean` (default `true`) | Ambient background on/off. Only for `kpi`, `thread-cover`, `market-quote`, `breaking-news`, `open-graph`. |
+| `lang` | `string` | Document language for this post (BCP 47, e.g. `"en"`, `"pt-BR"`). Default `"es"`. |
 
 ### Colours
 
@@ -133,8 +146,9 @@ Presets usable here: `line`, `area`, `area-stacked`, `bar`,
 `gauge`, `map-argentina`. Horizontal bars use
 `bar-horizontal-stacked` (one series = simple bars; labels may be
 `{ name, description }` objects, description under the name). The
-`quadrant` and `map-argentina` presets have their own templates below
-with fixed layouts.
+`quadrant` and `map-argentina` presets also render here, but their
+own templates below fix the layouts (square canvas, vertical map),
+so prefer those for posts.
 
 ### `code`
 
@@ -314,9 +328,11 @@ The plot area is always square, so quadrants share space equally.
 ```bash
 ui png --data my-post.json --out my-post.png
 npm run png -- --template chart --data ports/png/my-post.json --out ports/png/out/my-post.png
-npm run png -- --template map --width 768 --height 1152
-npm run png -- --template open-graph --width 1200 --height 630 --scale 1
+npm run png -- --data ports/png/examples/map.json --out ports/png/out/map.png
 ```
+
+`map`, `quadrant`, and `open-graph` use their own canvas sizes by
+default. No `--width` or `--height` flags are needed for them.
 
 - `--data <path>` — JSON data file for the template (see
   `ports/png/examples/`). Required for templates: without it the
@@ -328,10 +344,13 @@ npm run png -- --template open-graph --width 1200 --height 630 --scale 1
   positional `.json` file (`ui png my-post.json`). Its `template`
   field selects the template; `--template` must match it if both
   are given.
+- `--input <file.html>` renders a custom template file instead of a
+  built-in one; `--selector <css>` defaults to `.post`.
 - `--theme dark|light|both` — `both` is the default and writes
   `-dark.png` and `-light.png` next to the output.
-- `--scale` defaults to `2` (the 2048px exports); pass `--scale 1`
-  for exact-size cards such as Open Graph.
+- `--scale` defaults to `2` (the 2048px exports); Open Graph
+  defaults to `1` for its exact 1200x630 card. Pass `--scale` to
+  override either default.
 - Output defaults to `ports/png/out/<template>.png` (or `./out/`
   when running the global CLI outside the repo) and is a plain
   static image: ready to publish as-is, no scripts or fonts needed

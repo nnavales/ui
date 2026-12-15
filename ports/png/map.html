@@ -94,8 +94,7 @@
         set(".post-brand", POST.footer?.[0]);
         const srcEl = document.querySelector(".post-footer span:last-child");
         if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
-      }
-      if (Array.isArray(POST.list)) {
+        if (Array.isArray(POST.list)) {
         const list = document.querySelector(".map-list");
         if (list) {
           list.replaceChildren(...POST.list.map((item, i) => {
@@ -111,7 +110,8 @@
           }));
         }
       }
-      if (POST.heading != null) set(".map-heading", POST.heading);
+        if (POST.heading != null) set(".map-heading", POST.heading);
+      }
     </script>
   </body>
 </html>

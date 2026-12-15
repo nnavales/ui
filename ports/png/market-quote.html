@@ -75,13 +75,13 @@
         set(".post-brand", POST.footer?.[0]);
         const srcEl = document.querySelector(".post-footer span:last-child");
         if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
-      }
-      set(".quote-price", POST.price);
-      set(".quote-stats", POST.stats);
-      const delta = document.querySelector(".delta");
-      if (delta) {
-        if (POST.delta != null) delta.textContent = POST.delta;
-        delta.className = "delta " + (POST.deltaTone === "down" ? "down" : "up");
+        set(".quote-price", POST.price);
+        set(".quote-stats", POST.stats);
+        const delta = document.querySelector(".delta");
+        if (delta) {
+          if (POST.delta != null) delta.textContent = POST.delta;
+          delta.className = "delta " + (POST.deltaTone === "down" ? "down" : "up");
+        }
       }
     </script>
   </body>

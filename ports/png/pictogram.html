@@ -18,14 +18,14 @@
     <main class="post">
       <header class="post-header">
         <p class="post-kicker"></p>
-        <h1 class="post-title post-title-sm">EDIT: título del pictograma</h1>
+        <h1 class="post-title post-title-sm"></h1>
       </header>
 
       <div class="pic-body">
-        <p class="pic-fraction">EDIT: 1 de cada 4</p>
+        <p class="pic-fraction"></p>
         <svg id="pictogram" viewBox="0 0 912 304" role="img" aria-label="Pictograma"></svg>
       </div>
-      <p class="pic-note">EDIT: cada figura es una de cada EDIT: 48 personas relevadas.</p>
+      <p class="pic-note"></p>
 
       <footer class="post-footer">
         <span class="post-brand"></span>
@@ -73,9 +73,9 @@
         set(".post-brand", POST.footer?.[0]);
         const srcEl = document.querySelector(".post-footer span:last-child");
         if (srcEl && POST.footer?.[1] != null) srcEl.textContent = POST.footer[1];
+        set(".pic-fraction", POST.fraction);
+        set(".pic-note", POST.note);
       }
-      set(".pic-fraction", POST.fraction);
-      set(".pic-note", POST.note);
     </script>
   </body>
 </html>
