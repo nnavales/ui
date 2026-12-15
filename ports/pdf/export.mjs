@@ -268,6 +268,7 @@ main.page {
   .doc-web-toc,
   .doc-web-toc-panel { transition: opacity 0.18s ease, transform 0.18s ease; }
   .doc-web-toc-bar .doc-web-chevron { transition: transform 0.18s ease; }
+  .doc-web-top-button { transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s; }
 }
 .doc-web-icon.icon-sun { display: none; }
 [data-theme="dark"] .doc-web-icon.icon-sun { display: block; }
@@ -421,6 +422,23 @@ main.page {
 .doc-web-meta-value { color: var(--muted-foreground); }
 .doc-web-meta-value > span { display: block; }
 .doc-web-meta-download { color: var(--foreground); }
+.doc-web-top-button {
+  position: fixed;
+  inset-inline-end: calc(var(--u) * 18);
+  inset-block-end: calc(var(--u) * 8);
+  z-index: 60;
+  box-shadow: var(--edge);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--u) * 1.5));
+  pointer-events: none;
+}
+.doc-web-top-button.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
 `;
   const finalHtml = snapshot.replace(
     /<link[^>]*href="[^"]*ui-library-pdf\.css"[^>]*>/,
@@ -494,7 +512,10 @@ main.page {
 </nav>
 <aside class="doc-web-meta" aria-label="${metaText.metadata}">
   ${metaRows.join("")}
-</aside>`;
+</aside>
+<button type="button" class="doc-web-icon-button doc-web-top-button" data-web-top-button aria-label="Back to top">
+  <svg class="doc-web-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>`;
   const webChromeJs = `
 (function () {
   var root = document.documentElement;
@@ -509,6 +530,13 @@ main.page {
       var next = root.dataset.theme === "dark" ? "light" : "dark";
       root.dataset.theme = next;
       try { localStorage.setItem("doc-web-theme", next); } catch (e) {}
+    });
+  }
+  var topBtn = document.querySelector("[data-web-top-button]");
+  if (topBtn) {
+    topBtn.addEventListener("click", function () {
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     });
   }
   // Contents: the header button reveals the current-section bar;
@@ -633,6 +661,7 @@ main.page {
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
+      if (topBtn) topBtn.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.75);
       var idx = 0;
       links.forEach(function (link, i) {
         if (link.section.getBoundingClientRect().top <= window.innerHeight * 0.45) idx = i;
