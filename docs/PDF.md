@@ -129,6 +129,7 @@ Passed through to `Chart.create`, in either form:
   lazy Pele chunk next to the classic bundle loads.
   Working recipe: `ports/pdf/export.mjs` in this repository.
 - Static web copy: `export.mjs --html` also writes a single-file
-  HTML copy next to the PDF (bundle and peers inlined, Pele chunk
-  and fonts copied alongside) with the print layout applied on
-  screen. One run produces both outputs.
+  HTML copy next to the PDF, serialized from the rendered page
+  (charts, code and diagrams already painted, fonts inlined) with
+  the print layout applied on screen. It needs no runtime packages.
+  One run produces both outputs.

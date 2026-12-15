@@ -4,7 +4,7 @@
 import { chromium } from "playwright-core";
 import { resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -19,76 +19,44 @@ const output = resolve(ROOT, flag("--out", "ports/pdf/out/web.pdf"));
 const theme = flag("--theme", "light");
 mkdirSync(dirname(output), { recursive: true });
 
-// Static web mode (--html): also write a single-file web copy of the
-// same source next to the PDF — print layer applied on screen with
-// the bundle and peers inlined, Pele chunk and fonts copied alongside
-// so diagrams and type still resolve. One run, both outputs.
-if (args.includes("--html")) {
-  const htmlOut = output.replace(/\.pdf$/i, ".html");
-  const outDir = dirname(htmlOut);
-  mkdirSync(outDir, { recursive: true });
+// Static web mode (--html): also write a single-file web copy next
+// to the PDF, serialized from the fully rendered page below (charts,
+// code and diagrams already painted, scripts stripped) with the
+// print layer inlined and applied on screen.
+const htmlMode = args.includes("--html");
+const htmlOut = output.replace(/\.pdf$/i, ".html");
 
-  const unwrapPrint = (css) => {
-    let out = css;
-    for (;;) {
-      const at = out.indexOf("@media print");
-      if (at < 0) return out;
-      const open = out.indexOf("{", at + "@media print".length);
-      if (open < 0) return out;
-      let depth = 0;
-      let close = open;
-      for (; close < out.length; close++) {
-        if (out[close] === "{") depth++;
-        else if (out[close] === "}" && --depth === 0) break;
-      }
-      out = out.slice(0, at) + out.slice(open + 1, close) + out.slice(close + 1);
+const unwrapPrint = (css) => {
+  let out = css;
+  for (;;) {
+    const at = out.indexOf("@media print");
+    if (at < 0) return out;
+    const open = out.indexOf("{", at + "@media print".length);
+    if (open < 0) return out;
+    let depth = 0;
+    let close = open;
+    for (; close < out.length; close++) {
+      if (out[close] === "{") depth++;
+      else if (out[close] === "}" && --depth === 0) break;
     }
-  };
+    out = out.slice(0, at) + out.slice(open + 1, close) + out.slice(close + 1);
+  }
+};
 
-  const dist = resolve(ROOT, "system/dist");
-  const inline = (file) =>
-    readFileSync(resolve(dist, file), "utf8").replaceAll("</script", "<\\/script");
-  let html = readFileSync(input, "utf8").replace(
-    /<link[^>]*href="[^"]*ui-library-pdf\.css"[^>]*>/,
-    () => `<style>\n${unwrapPrint(readFileSync(resolve(dist, "ui-library-pdf.css"), "utf8"))}\n</style>`,
-  );
-  html = html.replace(
-    /<script src="[^"]*ui-library\.js"><\/script>/,
-    () =>
-      `<script>\n${inline("echarts.js")}\n</script>\n<script>\n${inline("prism.js")}\n</script>\n<script>\n${inline("ui-library.js")}\n</script>`,
-  );
-  // Web presentation diverges from paper in exactly two ways: the
-  // content column centers as a block (instead of sitting at the
-  // print start inset), and the ambient keeps the component's own
-  // mask fade (the print layer removes it so the effect owns the
-  // whole sheet; on screen the fade is the component's look).
-  // Heights stay exactly as on paper.
-  const webStyle = `<style>
-main.page { max-inline-size: 1024px; }
-.pdf-cover-ambient .layer {
-  -webkit-mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
-  mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
-}
-.pdf-cover-content { margin-inline: auto; }
-.page > .doc-section,
-.page > .doc-header { inline-size: 72%; margin-inline: auto; }
-</style>`;
-  html = html.replace("</head>", webStyle + "</head>");
-  // Freeze ambient motion at its initial frame, the same look the
-  // PDF capture lands on: the static copy should not animate into
-  // darker phases the printed page never shows.
-  const freezeMotion = `<script>
-window.matchMedia = ((native) => (query) =>
-  query.includes("prefers-reduced-motion")
-    ? { matches: true, media: query, addEventListener() {}, removeEventListener() {} }
-    : native(query))(window.matchMedia.bind(window));
-</script>`;
-  html = html.replace("<script>", freezeMotion + "<script>");
-  writeFileSync(htmlOut, html);
-  cpSync(resolve(dist, "pele-esm"), resolve(outDir, "pele-esm"), { recursive: true, force: true });
-  cpSync(resolve(dist, "fonts"), resolve(outDir, "fonts"), { recursive: true, force: true });
-  console.log(`pdf port (html): ${htmlOut}`);
-}
+const waitForRenders = async (page) => {
+  // Charts, code and diagrams paint async (peer autoload, lazy Pele,
+  // ResizeObserver after the sheet resize): wait for real output.
+  if (await page.locator(".chart-canvas svg, .chart-card-canvas svg").count()) {
+    await page.waitForSelector(".chart-canvas svg, .chart-card-canvas svg", { timeout: 15000 }).catch(() => {});
+  }
+  if (await page.locator(".mermaid").count()) {
+    await page.waitForSelector('.mermaid[data-rendered="true"] svg', { timeout: 15000 }).catch(() => {});
+  }
+  if (await page.locator(".code-block code").count()) {
+    await page.waitForSelector(".code-block .token", { timeout: 15000 }).catch(() => {});
+  }
+  await page.waitForTimeout(300);
+};
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
@@ -105,23 +73,74 @@ await page.emulateMedia({ media: "print" });
 // will use (sections and cover column are sized in vw units of the
 // sheet, so the emulated layout must resolve them at sheet width).
 await page.setViewportSize({ width: 794, height: 1123 });
-// Charts, code and diagrams paint async (peer autoload, lazy Pele,
-// ResizeObserver after the sheet resize): wait for real output.
-if (await page.locator(".chart-canvas svg, .chart-card-canvas svg").count()) {
-  await page.waitForSelector(".chart-canvas svg, .chart-card-canvas svg", { timeout: 15000 }).catch(() => {});
-}
-if (await page.locator(".mermaid").count()) {
-  await page.waitForSelector('.mermaid[data-rendered="true"] svg', { timeout: 15000 }).catch(() => {});
-}
-if (await page.locator(".code-block code").count()) {
-  await page.waitForSelector(".code-block .token", { timeout: 15000 }).catch(() => {});
-}
-await page.waitForTimeout(300);
+await waitForRenders(page);
 await page.pdf({
   path: output,
   format: "A4",
   printBackground: true,
   preferCSSPageSize: true,
 });
+
+if (htmlMode) {
+  // Reload the source and serialize the rendered DOM: charts, code
+  // and diagrams are already painted, so the copy needs no runtime
+  // packages at view time. The ambient canvas cannot serialize, so
+  // it is replaced by a snapshot image of itself, taken under screen
+  // media with reduced motion: the component's own first frame with
+  // its mask fade intact, cover content hidden so no text bakes into
+  // the image. The print pass below then runs as for the PDF.
+  await page.emulateMedia({ media: "screen", reducedMotion: "reduce" });
+  await page.goto(pathToFileURL(input).href, { waitUntil: "networkidle" });
+  await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
+  await page.setViewportSize({ width: 794, height: 1123 });
+  await waitForRenders(page);
+  const ambientHost = page.locator(".pdf-cover-ambient").first();
+  let ambientDataUri = null;
+  if (await ambientHost.count()) {
+    await page.evaluate(() => {
+      document.querySelector(".pdf-cover-content")?.style.setProperty("visibility", "hidden");
+    });
+    ambientDataUri = `data:image/jpeg;base64,${(await ambientHost.screenshot({ type: "jpeg", quality: 85 })).toString("base64")}`;
+    await page.evaluate(() => {
+      document.querySelector(".pdf-cover-content")?.style.removeProperty("visibility");
+    });
+  }
+  await page.emulateMedia({ media: "print", reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 794, height: 1123 });
+  await waitForRenders(page);
+  const snapshot = await page.evaluate((dataUri) => {
+    const host = document.querySelector(".pdf-cover-ambient");
+    if (host && dataUri) {
+      host.innerHTML = `<img src="${dataUri}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;
+    }
+    document.querySelectorAll("script").forEach((script) => script.remove());
+    return "<!doctype html>\n" + document.documentElement.outerHTML;
+  }, ambientDataUri);
+  const dist = resolve(ROOT, "system/dist");
+  const mimeOf = (file) =>
+    file.endsWith(".woff2") ? "font/woff2" : file.endsWith(".woff") ? "font/woff" : "font/ttf";
+  const inlineFonts = (css) =>
+    css.replace(/url\(["']?\.\/fonts\/([^"')]+)["']?\)/g, (_url, file) =>
+      `url("data:${mimeOf(file)};base64,${readFileSync(resolve(dist, "fonts", file)).toString("base64")}")`,
+    );
+  // The chart renderer sized its box to the sheet-width column; on
+  // screen the card is wider, so let the serialized SVG scale to the
+  // card instead of sitting at its captured pixel size.
+  const webStyle = `
+main.page { max-inline-size: 1024px; }
+.pdf-cover-content { margin-inline: auto; }
+.page > .doc-section,
+.page > .doc-header { inline-size: 72%; margin-inline: auto; }
+.chart-card-canvas > div { inline-size: 100% !important; block-size: 100% !important; }
+`;
+  const finalHtml = snapshot.replace(
+    /<link[^>]*href="[^"]*ui-library-pdf\.css"[^>]*>/,
+    () =>
+      `<style>\n${inlineFonts(unwrapPrint(readFileSync(resolve(dist, "ui-library-pdf.css"), "utf8")))}${webStyle}</style>`,
+  );
+  mkdirSync(dirname(htmlOut), { recursive: true });
+  writeFileSync(htmlOut, finalHtml);
+  console.log(`pdf port (html): ${htmlOut}`);
+}
 await browser.close();
 console.log(`pdf port: ${output}`);
