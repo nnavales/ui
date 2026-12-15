@@ -68,9 +68,6 @@
   "engines": {
     "node": ">=20"
   },
-  "dependencies": {
-    "playwright-core": "^1.66.0"
-  },
   "devDependencies": {
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
@@ -79,6 +76,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svelte": "^5.61.0",
