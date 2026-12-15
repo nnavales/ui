@@ -306,7 +306,8 @@ main.page { max-inline-size: 1024px; }
   color: var(--foreground);
   text-decoration: none;
 }
-.doc-web-toc-link:hover { background: var(--surface); }
+.doc-web-toc-link:hover { background: var(--hover); }
+.doc-web-toc-bar:hover { background: var(--hover); }
 .doc-web-toc-link-title { overflow-wrap: anywhere; }
 .doc-web-toc-list li + li .doc-web-toc-link {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 14%, transparent);
