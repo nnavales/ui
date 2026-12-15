@@ -181,7 +181,7 @@ main.page {
   --text-sm: calc(var(--u) * 4);
   --text-xs: calc(var(--u) * 3);
 }
-.doc-header-title { font-size: calc(var(--text-md) * 1.75); }
+.doc-header-title { font-size: calc(var(--text-md) * 2); }
 .doc-web-hero {
   inline-size: 72%;
   max-inline-size: calc(var(--u) * 180);
