@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Render the built web port to PDF using the library's own print layer.
+// Render a Doc page (HTML input, or a JSON DocDocument) to PDF using
+// the library's own print layer, optionally with a standalone web copy.
 // Uses the system Chromium via playwright-core (no browser download).
 import { chromium } from "playwright-core";
 import { basename, relative, resolve, sep, dirname } from "node:path";
@@ -13,6 +14,10 @@ const flag = (name, fallback) => {
   const index = args.indexOf(name);
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 };
+
+const escapeHtml = (s) =>
+  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const escapeAttr = (s) => escapeHtml(s).replaceAll('"', "&quot;");
 
 const input = resolve(ROOT, flag("--input", "ports/web/dist/index.html"));
 const output = resolve(ROOT, flag("--out", "ports/pdf/out/web.pdf"));
@@ -34,10 +39,7 @@ if (isJsonInput) {
   const jsonDir = dirname(input);
   jsonTempHtml = resolve(jsonDir, ".doc-export-input.html");
   const distRel = relative(jsonDir, resolve(ROOT, "system/dist")).split(sep).join("/");
-  const pageTitle = (typeof doc.metadata.title === "string" ? doc.metadata.title : "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+  const pageTitle = escapeHtml(typeof doc.metadata.title === "string" ? doc.metadata.title : "");
   const pageLang = typeof lang === "string" && lang ? lang.replaceAll('"', "") : "en";
   writeFileSync(
     jsonTempHtml,
@@ -115,16 +117,19 @@ const assertNoPageErrors = () => {
     throw new Error(`Page failed to render: ${String(pageErrors[0]?.message ?? pageErrors[0])}`);
   }
 };
-await page.goto(pathToFileURL(inputPath).href, { waitUntil: "networkidle" });
-await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
-await page.emulateMedia({ media: "print" });
-// Match the full A4 sheet width while JS callbacks can still run, so
-// charts and tables resize to the same boxes the paginated layout
-// will use (sections and cover column are sized in vw units of the
-// sheet, so the emulated layout must resolve them at sheet width).
-await page.setViewportSize({ width: 794, height: 1123 });
-await waitForRenders(page);
-assertNoPageErrors();
+const loadRendered = async () => {
+  await page.goto(pathToFileURL(inputPath).href, { waitUntil: "networkidle" });
+  await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
+  await page.emulateMedia({ media: "print" });
+  // Match the full A4 sheet width while JS callbacks can still run, so
+  // charts and tables resize to the same boxes the paginated layout
+  // will use (sections and cover column are sized in vw units of the
+  // sheet, so the emulated layout must resolve them at sheet width).
+  await page.setViewportSize({ width: 794, height: 1123 });
+  await waitForRenders(page);
+  assertNoPageErrors();
+};
+await loadRendered();
 await page.pdf({
   path: output,
   format: "A4",
@@ -137,12 +142,7 @@ if (htmlMode) {
   // omitted: charts, code and diagrams are already painted, so the
   // copy needs no runtime packages at view time. The cover brand is
   // kept for the web header. The print pass runs as for the PDF.
-  await page.goto(pathToFileURL(inputPath).href, { waitUntil: "networkidle" });
-  await page.evaluate((name) => { document.documentElement.dataset.theme = name; }, theme);
-  await page.emulateMedia({ media: "print" });
-  await page.setViewportSize({ width: 794, height: 1123 });
-  await waitForRenders(page);
-  assertNoPageErrors();
+  await loadRendered();
   const snapshotData = await page.evaluate(async () => {
     // Embed document images: the web copy must stand alone, so
     // relative sources become data URIs. Failures keep the original.
@@ -213,13 +213,12 @@ if (htmlMode) {
   // screen the card is wider, so let the serialized SVG scale to the
   // card instead of sitting at its captured pixel size (the viewBox
   // added above makes that scaling proportional). The web copy also
-  // carries a fixed header (brand left, ghost buttons right) whose contents
-  // button reveals the current-section bar, expandable to the full
-  // list. Theme
-  // colors and the --u scale are the design system's own in both
-  // modes (blocks lifted from the full bundle, after the unwrapped
-  // print layer); print type sizes and spacing rhythm stay, since
-  // the copy replicates the paper layout.
+  // carries a fixed header (brand left, ghost buttons right) whose
+  // contents button reveals the current-section bar, expandable to
+  // the full list. Theme colors and the --u scale are the design
+  // system's own in both modes (blocks lifted from the full bundle,
+  // after the unwrapped print layer); print type sizes and spacing
+  // rhythm stay, since the copy replicates the paper layout.
   const fullCss = readFileSync(resolve(dist, "ui-library.css"), "utf8");
   const darkThemeCss = ruleBlock(fullCss, '[data-theme="dark"]');
   const lightThemeCss = ruleBlock(fullCss, '[data-theme="light"]');
@@ -515,8 +514,9 @@ main.page {
     () =>
       `<style>\n${inlineFonts(unwrapPrint(readFileSync(resolve(dist, "ui-library-pdf.css"), "utf8")))}${webStyle}</style>`,
   );
-  const escapeHtml = (s) =>
-    s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  if (finalHtml === snapshot) {
+    throw new Error("Input page must link ui-library-pdf.css for the web copy");
+  }
   const brandHtml = snapshotData.brand.logo
     ? `<img src="${snapshotData.brand.logo}" alt="">`
     : escapeHtml(snapshotData.brand.text || snapshotData.brand.title);
@@ -539,7 +539,6 @@ main.page {
   metaRows.push(
     `<div class="doc-web-meta-row"><span></span><a class="doc-web-meta-download" href="data:application/pdf;base64,${readFileSync(output).toString("base64")}" download="${basename(output).replaceAll('"', "_")}">${metaText.download}</a></div>`,
   );
-  const escapeAttr = (s) => escapeHtml(s).replaceAll('"', "&quot;");
   const heroHtml = snapshotData.hero.src
     ? `<figure class="doc-web-hero"><img src="${escapeAttr(snapshotData.hero.src)}" alt="${escapeAttr(snapshotData.hero.alt)}"></figure>`
     : `<div class="doc-web-hero doc-web-hero-ambient" data-web-hero-ambient></div>`;
@@ -629,7 +628,7 @@ main.page {
   }
   var links = sections.map(function (section, i) {
     var heading = section.querySelector(":scope > h2");
-    var num = ("0" + (i + 1)).slice(-2);
+    var num = String(i + 1).padStart(2, "0");
     var li = document.createElement("li");
     var a = document.createElement("a");
     a.className = "doc-web-toc-link";
@@ -679,6 +678,7 @@ main.page {
       }
     });
   }
+  var FADE_MS = 190;
   var tocTimer = null;
   var listTimer = null;
   function openList() {
@@ -693,7 +693,7 @@ main.page {
     panel.classList.remove("is-open");
     bar.setAttribute("aria-expanded", "false");
     clearTimeout(listTimer);
-    listTimer = setTimeout(function () { panel.hidden = true; }, 190);
+    listTimer = setTimeout(function () { panel.hidden = true; }, FADE_MS);
   }
   function showToc() {
     clearTimeout(tocTimer);
@@ -708,9 +708,9 @@ main.page {
     tocBtn.setAttribute("aria-expanded", "false");
     closeList();
     clearTimeout(tocTimer);
-    tocTimer = setTimeout(function () { toc.hidden = true; }, 190);
+    tocTimer = setTimeout(function () { toc.hidden = true; }, FADE_MS);
   }
-  // Align both side panels with the hero visual: same top, same height.
+  // Align both side panels with the hero visual top; heights stay natural.
   function syncSidePanels() {
     if (!sideToc || !metaPanel) return;
     var hero = document.querySelector(".doc-web-hero");
