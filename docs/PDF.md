@@ -133,6 +133,8 @@ Passed through to `Chart.create`, in either form:
   (charts, code and diagrams already painted, fonts inlined) with
   the print layout applied on screen, plus a fixed header (brand
   left, contents and theme buttons right; the contents button
-  reveals the current-section bar, expandable to every section).
+  reveals the current-section bar, expandable to every section;
+  wide screens also get a mini contents list and the cover metadata
+  at the sides).
   The cover page is omitted from the web copy, and nothing needs to
   load at view time. One run produces both outputs.

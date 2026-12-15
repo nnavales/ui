@@ -2,7 +2,7 @@
 // Render the built web port to PDF using the library's own print layer.
 // Uses the system Chromium via playwright-core (no browser download).
 import { chromium } from "playwright-core";
-import { resolve, dirname } from "node:path";
+import { basename, resolve, dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -112,6 +112,17 @@ if (htmlMode) {
       logo: logoSrc.startsWith("data:") ? logoSrc : "",
       title: document.querySelector(".pdf-cover-title")?.textContent.trim() ?? "",
     };
+    const meta = {
+      lang: document.documentElement.lang || "en",
+      published: document.querySelector(".pdf-cover-date")?.textContent.trim() ?? "",
+      authors: Array.from(document.querySelectorAll(".pdf-cover-meta-authors .pdf-cover-authors"))
+        .map((el) => el.textContent.trim())
+        .filter(Boolean),
+      eyebrow: document.querySelector(".doc-header-eyebrow")?.textContent.trim() ?? "",
+      badges: Array.from(document.querySelectorAll(".doc-header-badges .badge"))
+        .map((el) => el.textContent.trim())
+        .filter(Boolean),
+    };
     document.querySelector(".pdf-cover")?.remove();
     // ECharts SVG has no viewBox: without one, its captured pixel
     // coordinates stay glued to the top-left when CSS stretches the
@@ -123,7 +134,7 @@ if (htmlMode) {
       if (w && h && !svg.hasAttribute("viewBox")) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
     });
     document.querySelectorAll("script").forEach((script) => script.remove());
-    return { html: "<!doctype html>\n" + document.documentElement.outerHTML, brand };
+    return { html: "<!doctype html>\n" + document.documentElement.outerHTML, brand, meta };
   });
   const snapshot = snapshotData.html;
   const dist = resolve(ROOT, "system/dist");
@@ -308,6 +319,71 @@ main.page {
 }
 .doc-web-toc-list li[aria-current="true"] .doc-web-toc-link { font-weight: 600; }
 .doc-web-toc-list li[aria-current="true"] .doc-web-toc-num { color: var(--accent-blue); font-weight: 600; }
+.doc-web-side-toc,
+.doc-web-meta {
+  display: none;
+  position: fixed;
+  inset-block-start: calc(var(--u) * 20);
+  z-index: 58;
+  inline-size: calc(var(--u) * 52);
+  padding: calc(var(--u) * 4);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--edge);
+}
+.doc-web-side-toc {
+  inset-inline-start: calc(var(--u) * 18);
+  inline-size: calc(var(--u) * 60);
+  max-block-size: calc(100dvh - var(--u) * 24);
+  overflow: auto;
+}
+.doc-web-meta {
+  inset-inline-end: calc(var(--u) * 18);
+  inline-size: calc(var(--u) * 56);
+}
+@media (min-width: 90em) {
+  .doc-web-side-toc,
+  .doc-web-meta { display: block; }
+}
+.doc-web-side-title {
+  margin: 0;
+  margin-block-end: calc(var(--u) * 2);
+  color: var(--muted-foreground);
+  font-size: calc(var(--text-sm) * 0.85);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.doc-web-side-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.5);
+}
+.doc-web-side-link {
+  display: block;
+  padding-block: calc(var(--u) * 1);
+  padding-inline-start: calc(var(--u) * 3);
+  color: var(--muted-foreground);
+  font-size: calc(var(--text-sm) * 0.85);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: inset calc(var(--u) * 0.75) 0 0 transparent;
+}
+.doc-web-side-list li[aria-current="true"] .doc-web-side-link {
+  color: var(--foreground);
+  font-weight: 600;
+  box-shadow: inset calc(var(--u) * 0.75) 0 0 var(--accent-blue);
+}
+.doc-web-meta-row + .doc-web-meta-row {
+  margin-block-start: calc(var(--u) * 3);
+  padding-block-start: calc(var(--u) * 3);
+  box-shadow: inset 0 1px 0 var(--border);
+}
+.doc-web-meta-download { color: var(--foreground); }
 `;
   const finalHtml = snapshot.replace(
     /<link[^>]*href="[^"]*ui-library-pdf\.css"[^>]*>/,
@@ -319,6 +395,32 @@ main.page {
   const brandHtml = snapshotData.brand.logo
     ? `<img src="${snapshotData.brand.logo}" alt="">`
     : escapeHtml(snapshotData.brand.text || snapshotData.brand.title);
+  const metaText = snapshotData.meta.lang.toLowerCase().startsWith("es")
+    ? { published: "Publicado", authors: "Autores", series: "Serie", themes: "Temas", download: "Descargar PDF", onThisPage: "En esta página", metadata: "Metadatos del documento" }
+    : { published: "Published", authors: "Authors", series: "Series", themes: "Topics", download: "Download PDF", onThisPage: "On this page", metadata: "Document metadata" };
+  const metaGroup = (label, values) =>
+    `<div class="doc-web-meta-row pdf-cover-meta-group"><span class="pdf-cover-meta-label">${label}</span>${values}</div>`;
+  const metaRows = [];
+  if (snapshotData.meta.published) {
+    metaRows.push(metaGroup(metaText.published, `<span>${escapeHtml(snapshotData.meta.published)}</span>`));
+  }
+  if (snapshotData.meta.authors.length) {
+    metaRows.push(metaGroup(metaText.authors, snapshotData.meta.authors.map((a) => `<span class="pdf-cover-authors">${escapeHtml(a)}</span>`).join("")));
+  }
+  if (snapshotData.meta.eyebrow) {
+    metaRows.push(metaGroup(metaText.series, `<span>${escapeHtml(snapshotData.meta.eyebrow)}</span>`));
+  }
+  const wordsOf = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const publishedWords = new Set(wordsOf(snapshotData.meta.published));
+  const themes = snapshotData.meta.badges.filter(
+    (b) => !wordsOf(b).every((w) => publishedWords.has(w)),
+  );
+  if (themes.length) {
+    metaRows.push(metaGroup(metaText.themes, `<span>${escapeHtml(themes.join(" - "))}</span>`));
+  }
+  metaRows.push(
+    `<div class="doc-web-meta-row pdf-cover-meta-group"><a class="doc-web-meta-download" href="${basename(output)}">${metaText.download}</a></div>`,
+  );
   const chromeHtml = `
 <header class="doc-web-header">
   <div class="doc-web-header-inner">
@@ -347,7 +449,14 @@ main.page {
   <div class="doc-web-toc-panel" data-web-toc-panel id="doc-web-toc-panel" hidden>
     <ol class="doc-web-toc-list" data-web-toc-list></ol>
   </div>
-</nav>`;
+</nav>
+<nav class="doc-web-side-toc" data-web-side-toc aria-label="${metaText.onThisPage}">
+  <p class="doc-web-side-title">${metaText.onThisPage}</p>
+  <ol class="doc-web-side-list" data-web-side-list></ol>
+</nav>
+<aside class="doc-web-meta" aria-label="${metaText.metadata}">
+  ${metaRows.join("")}
+</aside>`;
   const webChromeJs = `
 (function () {
   var root = document.documentElement;
@@ -371,6 +480,7 @@ main.page {
   var bar = document.querySelector("[data-web-toc-bar]");
   var panel = document.querySelector("[data-web-toc-panel]");
   var list = document.querySelector("[data-web-toc-list]");
+  var sideList = document.querySelector("[data-web-side-list]");
   var numEl = document.querySelector("[data-web-toc-num]");
   var titleEl = document.querySelector("[data-web-toc-title]");
   var sections = Array.prototype.slice.call(document.querySelectorAll("main.page > .doc-section"));
@@ -396,7 +506,17 @@ main.page {
     li.appendChild(a);
     list.appendChild(li);
     a.addEventListener("click", function () { closeList(); });
-    return { section: section, li: li, num: num, title: t.textContent };
+    var miniLi = null;
+    if (sideList) {
+      miniLi = document.createElement("li");
+      var miniA = document.createElement("a");
+      miniA.className = "doc-web-side-link";
+      if (section.id) miniA.href = "#" + section.id;
+      miniA.textContent = heading ? heading.textContent.trim() : "";
+      miniLi.appendChild(miniA);
+      sideList.appendChild(miniLi);
+    }
+    return { section: section, li: li, miniLi: miniLi, num: num, title: t.textContent };
   });
   var current = -1;
   function setCurrent(i) {
@@ -407,6 +527,10 @@ main.page {
     links.forEach(function (link, j) {
       if (j === i) link.li.setAttribute("aria-current", "true");
       else link.li.removeAttribute("aria-current");
+      if (link.miniLi) {
+        if (j === i) link.miniLi.setAttribute("aria-current", "true");
+        else link.miniLi.removeAttribute("aria-current");
+      }
     });
   }
   var tocTimer = null;
