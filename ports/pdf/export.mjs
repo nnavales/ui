@@ -395,7 +395,6 @@ main.page {
     a.appendChild(t);
     li.appendChild(a);
     list.appendChild(li);
-    a.addEventListener("click", function () { hideToc(); });
     return { section: section, li: li, num: num, title: t.textContent };
   });
   var current = -1;
