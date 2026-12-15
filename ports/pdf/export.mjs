@@ -57,12 +57,18 @@ if (args.includes("--html")) {
     () =>
       `<script>\n${inline("echarts.js")}\n</script>\n<script>\n${inline("prism.js")}\n</script>\n<script>\n${inline("ui-library.js")}\n</script>`,
   );
-  // Web presentation diverges from paper in exactly one way: the
+  // Web presentation diverges from paper in exactly two ways: the
   // content column centers as a block (instead of sitting at the
-  // print start inset). Heights and the ambient stay default.
+  // print start inset), and the ambient keeps the component's own
+  // mask fade (the print layer removes it so the effect owns the
+  // whole sheet; on screen the fade is the component's look).
+  // Heights stay exactly as on paper.
   const webStyle = `<style>
 main.page { max-inline-size: 1024px; }
-.pdf-cover-ambient { opacity: 0.55; }
+.pdf-cover-ambient .layer {
+  -webkit-mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
+  mask: linear-gradient(#000000fc 0%, #000000e8 8.98%, transparent 100%);
+}
 .pdf-cover-content { margin-inline: auto; }
 .page > .doc-section,
 .page > .doc-header { inline-size: 72%; margin-inline: auto; }
