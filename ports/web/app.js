@@ -10,13 +10,19 @@ if (storedLang) document.documentElement.lang = storedLang;
 const modules = import.meta.glob("../../examples/**/*.stories.js", { eager: true });
 
 const only = new URLSearchParams(location.search).get("only");
+// Doc lives outside the catalog in both ports; its story stays in
+// examples/ but does not render as a catalog entry.
+const EXCLUDED_TITLES = new Set(["Structure/Doc"]);
 const entries = Object.entries(modules)
   .flatMap(([path, module]) =>
     Object.entries(module)
       .filter(([name]) => name !== "default")
       .map(([name, story]) => ({ title: module.default?.title ?? path, name, story })),
   )
-  .filter(({ title }) => matchesOnly(title, only))
+  // Excluded titles stay out of the default listing but remain
+  // reachable when requested explicitly (?only=…), which is how
+  // deep links and the test suite load them.
+  .filter(({ title }) => matchesOnly(title, only) && (!EXCLUDED_TITLES.has(title) || only))
   .map((entry) => ({ ...entry, ...groupOf(entry.title) }))
   .sort((a, b) =>
     a.level - b.level || a.order - b.order ||

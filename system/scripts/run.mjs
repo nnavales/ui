@@ -24,15 +24,54 @@ const validate = () => node("system/scripts/validate-tokens.mjs");
 const checkLocale = () => node("system/scripts/check-locale.mjs");
 const typecheck = () => tsc();
 const vendor = () => node("system/scripts/build-vendor.mjs");
+const buildReact = () => node("system/scripts/build-react.mjs");
+const react = () => {
+  node("system/scripts/build-esm.mjs");
+  buildReact();
+};
+const buildSvelte = () => node("system/scripts/build-svelte.mjs");
+const svelteBuild = () => {
+  node("system/scripts/build-esm.mjs");
+  buildSvelte();
+};
 const publishable = () => {
   vendor();
   node("system/scripts/build-css.mjs");
   node("system/scripts/build-esm.mjs");
   node("system/scripts/build-js.mjs");
+  buildReact();
+  buildSvelte();
 };
 const web = () => {
   viteBuild();
   node("ports/web/finalize.mjs");
+};
+const reactDemo = () => {
+  run(process.execPath, [
+    resolve(ROOT, "node_modules/vite/bin/vite.js"),
+    "build",
+    "--config",
+    resolve(ROOT, "ports/react/demo/vite.config.js"),
+  ]);
+  node("ports/react/demo/finalize.mjs");
+};
+const svelteDemo = () => {
+  run(process.execPath, [
+    resolve(ROOT, "node_modules/vite/bin/vite.js"),
+    "build",
+    "--config",
+    resolve(ROOT, "ports/svelte/demo/vite.config.js"),
+  ]);
+  node("ports/svelte/demo/finalize.mjs");
+};
+const docsDemo = () => {
+  run(process.execPath, [
+    resolve(ROOT, "node_modules/vite/bin/vite.js"),
+    "build",
+    "--config",
+    resolve(ROOT, "ports/docs/vite.config.js"),
+  ]);
+  node("ports/docs/finalize.mjs");
 };
 
 if (command === "check") {
@@ -48,6 +87,9 @@ if (command === "check") {
   publishable();
   web();
   node("ports/web/check.mjs");
+  reactDemo();
+  svelteDemo();
+  docsDemo();
 } else if (command === "export") {
   vendor();
   web();
@@ -56,7 +98,15 @@ if (command === "check") {
 } else if (command === "png") {
   publishable();
   node("ports/png/export.mjs", process.argv.slice(3));
+} else if (command === "react") {
+  react();
+} else if (command === "svelte") {
+  svelteBuild();
+} else if (command === "docs") {
+  docsDemo();
+} else if (command === "api") {
+  node("system/scripts/build-api.mjs");
 } else {
-  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png>");
+  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png|react|svelte|docs|api>");
   process.exit(1);
 }

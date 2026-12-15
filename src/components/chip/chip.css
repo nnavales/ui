@@ -1,0 +1,53 @@
+.chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-1);
+    height: calc(var(--u) * 6);
+    padding: 0 var(--spacing-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    color: var(--foreground);
+    background: var(--surface);
+    background-clip: padding-box;
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--edge);
+    user-select: none;
+}
+
+button.chip {
+    font-family: var(--font-mono);
+    cursor: pointer;
+}
+
+button.chip:hover {
+    background: var(--hover);
+}
+
+.chip svg {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+    display: block;
+}
+
+.chip-accent {
+    color: var(--info);
+    background: color-mix(in srgb, var(--info) 12%, transparent);
+}
+
+.chip-success {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+}
+
+.chip-danger {
+    color: var(--destructive);
+    background: color-mix(in srgb, var(--destructive) 12%, transparent);
+}

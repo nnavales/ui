@@ -52,6 +52,8 @@ write("system/dist/pele-esm/core.js", read("system/dist/pele-esm/core.js") + "\n
 // as ES imports Vite would tree-shake them and the peer globals would be lost.
 copyTo("system/dist/prism.js", "ports/web/public/prism.js");
 copyTo("system/dist/echarts.js", "ports/web/public/echarts.js");
+copyTo("system/dist/prism.js", "ports/docs/public/prism.js");
+copyTo("system/dist/echarts.js", "ports/docs/public/echarts.js");
 
 console.log(
   `build-vendor: wrote system/dist/prism.js (${prism.length} bytes, ${prismFiles.length} sources), system/dist/echarts.js and system/dist/pele-esm/`,

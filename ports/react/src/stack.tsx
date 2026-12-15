@@ -1,0 +1,26 @@
+import { forwardRef } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { cx } from "./internal.js";
+
+export type StackProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
+  /** Spacing token step, applied as gap: var(--spacing-{gap}). */
+  gap?: number;
+  className?: string;
+  children?: ReactNode;
+};
+
+/** Vertical flex layout utility. The container owns the spacing. */
+export const Stack = forwardRef<HTMLDivElement, StackProps>(function Stack(
+  { gap, style, className, children, ...rest },
+  ref,
+) {
+  const mergedStyle: CSSProperties = {
+    ...(gap !== undefined ? { gap: `var(--spacing-${gap})` } : {}),
+    ...style,
+  };
+  return (
+    <div ref={ref} className={cx("stack", className)} style={mergedStyle} {...rest}>
+      {children}
+    </div>
+  );
+});

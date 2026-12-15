@@ -1,4 +1,20 @@
-import { DataTable, Icons } from "ui-library";
+import { DataTable } from "ui-library";
+
+const svg = (body) =>
+  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const GLYPHS = {
+  trash: svg('<path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path>'),
+  sort: svg('<path d="m17 11-5-5-5 5"></path><path d="m17 13-5 5-5-5"></path>'),
+  chevronUp: svg('<path d="m18 15-6-6-6 6"></path>'),
+};
+const createIcon = (name, className = "") => {
+  const host = document.createElement("span");
+  host.dataset.icon = name;
+  host.setAttribute("aria-hidden", "true");
+  if (className) host.className = className;
+  host.innerHTML = GLYPHS[name] ?? "";
+  return host;
+};
 
 const cell = (title, node) => {
   const wrap = document.createElement("div");
@@ -110,7 +126,7 @@ const iconButton = (label, content, action) => {
 const actionsSpan = (description) => {
   const actions = document.createElement("span");
   actions.className = "data-table-actions";
-  actions.append(iconButton(`Delete row: ${description}`, Icons.create("trash"), "delete"));
+  actions.append(iconButton(`Delete row: ${description}`, createIcon("trash"), "delete"));
   return actions;
 };
 
@@ -157,8 +173,8 @@ const sortableHeader = (text, sort, key, numeric = false) => {
   button.className = "data-table-sort";
   // Numeric headers put the icon before the label so the label's right
   // edge aligns with the values below it.
-  if (numeric) button.append(Icons.create("sort", "data-table-sort-icon"), text);
-  else button.append(`${text} `, Icons.create("sort", "data-table-sort-icon"));
+  if (numeric) button.append(createIcon("sort", "data-table-sort-icon"), text);
+  else button.append(`${text} `, createIcon("sort", "data-table-sort-icon"));
   th.append(button);
   return th;
 };
@@ -265,7 +281,7 @@ function createToTopButton() {
   button.className = "btn btn-icon btn-action data-table-to-top";
   button.hidden = true;
   button.setAttribute("aria-label", "Back to top");
-  button.append(Icons.create("chevronUp"));
+  button.append(createIcon("chevronUp"));
   return button;
 }
 

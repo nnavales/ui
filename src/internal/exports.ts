@@ -31,9 +31,11 @@ import { Slider } from "../components/slider/slider.js";
 import { Tabs } from "../components/tabs/tabs.js";
 import { Textarea } from "../components/textarea/textarea.js";
 import { Toast } from "../components/toast/toast.js";
+import { Toc } from "../components/toc/toc.js";
+import { Preview } from "../components/preview/preview.js";
 
 
-export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DataTable, DatePicker, DropdownMenu, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Doc, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup };
+export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DataTable, DatePicker, DropdownMenu, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Doc, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup, Toc, Preview };
 export type { AccordionApi, AccordionChangeDetail, AccordionController, AccordionItemOptions, AccordionOptions } from "../components/accordion/accordion.js";
 export type { AmbientBackgroundOptions, AmbientComponent, AmbientHost } from "../components/ambient-background/ambient-background.js";
 export type { CalendarApi, CalendarChangeDetail, CalendarController, CalendarFocusMoveDetail, CalendarHoverDetail, CalendarMode, CalendarNavigateDetail, CalendarSettings, CalendarState, DateInput, DateRange } from "../components/calendar/calendar.js";
@@ -67,3 +69,5 @@ export type { PromiseToastOptions, ToastAPI, ToastActionOptions, ToastController
 export type { ToggleGroupApi, ToggleGroupChangeDetail, ToggleGroupController } from "../components/toggle-group/toggle-group.js";
 export type { ComponentApi, ComponentController, ElementController, OpenableController, ValueController } from "./component.js";
 export type { ControlChangeDetail } from "../components/chart/chart-chrome.js";
+export type { TocController } from "../components/toc/toc.js";
+export type { PreviewController } from "../components/preview/preview.js";

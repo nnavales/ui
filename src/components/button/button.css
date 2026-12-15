@@ -70,6 +70,7 @@
 .btn-destructive:hover,
 .btn-destructive[aria-expanded="true"] {
     background: color-mix(in srgb, var(--destructive) 20%, transparent);
+    color: color-mix(in srgb, var(--destructive) 65%, var(--foreground));
 }
 
 .btn-action {
@@ -175,3 +176,45 @@
 }
 .btn-lg.btn-icon { padding-inline: 0; }
 .btn-lg.btn-link { padding-inline: 0; }
+
+/* Forced states for documentation matrices and visual tests. */
+.btn[data-state="hover"],
+.btn-default[data-state="hover"] {
+    background: var(--hover);
+}
+
+.btn-ghost[data-state="hover"] {
+    background: var(--hover);
+}
+
+.btn-destructive[data-state="hover"] {
+    background: color-mix(in srgb, var(--destructive) 20%, transparent);
+    color: color-mix(in srgb, var(--destructive) 65%, var(--foreground));
+}
+
+.btn-action[data-state="hover"] {
+    background: color-mix(in srgb, var(--foreground) 85%, var(--bg));
+}
+
+.btn-link[data-state="hover"] {
+    background: transparent;
+}
+
+.btn-link[data-state="hover"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(-1 * var(--u) * 1);
+    height: 1px;
+    background: currentColor;
+}
+
+.btn-link.btn-icon[data-state="hover"]::after {
+    content: none;
+}
+
+.btn[data-state="focus"] {
+    outline: 1px solid color-mix(in srgb, var(--foreground) 60%, transparent);
+    outline-offset: 1px;
+}

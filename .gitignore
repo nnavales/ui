@@ -2,5 +2,12 @@ node_modules/
 system/dist/
 ports/web/public/
 ports/web/dist/
+ports/react/dist/
+ports/docs/dist/
+ports/docs/public/
+ports/react/demo/dist/
+ports/svelte/dist/
+ports/svelte/demo/dist/
+.svelte-kit/
 ports/pdf/out/
 ports/png/out/

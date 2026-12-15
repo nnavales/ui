@@ -35,7 +35,7 @@ const GROUPS = [
     components: [
       "Accordion", "Tabs", "Pagination", "Dialog", "Sheet",
       "Tooltip", "HoverCard", "Carousel", "Resizable", "Sidebar", "Combobox",
-      "Command", "DropdownMenu", "ContextMenu", "NavigationMenu", "Paper",
+      "Command", "DropdownMenu", "ContextMenu", "NavigationMenu",
     ],
   },
   {

@@ -1,0 +1,6004 @@
+{
+  "version": "0.0.1",
+  "components": {
+    "Accordion": {
+      "name": "Accordion",
+      "description": "Accordion with engine-owned height animation and ARIA wiring. Initial open state comes from each trigger's `aria-expanded`.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "create",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "mount",
+          "type": "ElementController<AccordionController> | null"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "getValue",
+          "type": "string[]"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "accordionchange"
+      ],
+      "detailTypes": [
+        "AccordionChangeDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--font-medium",
+        "--foreground",
+        "--leading-normal",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm",
+        "--u"
+      ],
+      "cssClasses": [
+        "accordion",
+        "accordion-content",
+        "accordion-item",
+        "accordion-trigger"
+      ],
+      "dataAttributes": [
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "AmbientBackground": {
+      "name": "AmbientBackground",
+      "description": "Animated shader and grid backdrop layers prepended by the engine\nto this section host. Children render above the layers. Accent\nchanges are pushed through the controller without remounting.",
+      "jsApi": [
+        {
+          "name": "create",
+          "type": "AmbientHost"
+        },
+        {
+          "name": "mount",
+          "type": "AmbientComponent | null"
+        },
+        {
+          "name": "init",
+          "type": "AmbientComponent[]"
+        },
+        {
+          "name": "of",
+          "type": "AmbientComponent | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "setAccent",
+          "type": "boolean"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "element",
+          "type": "AmbientHost"
+        },
+        {
+          "name": "ready",
+          "type": "Promise<boolean>"
+        },
+        {
+          "name": "canvas",
+          "type": "HTMLCanvasElement | null"
+        },
+        {
+          "name": "setAccent",
+          "type": "boolean"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--accent-blue",
+        "--bg",
+        "--z-base",
+        "--z-floating",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "ambient-background-content",
+        "hero",
+        "layer",
+        "layer-grid",
+        "layer-shader"
+      ],
+      "dataAttributes": [
+        "data-accent"
+      ],
+      "cssVars": []
+    },
+    "Attachment": {
+      "name": "Attachment",
+      "description": "CSS-only file attachment row. State styling follows the `state` prop. The optional trigger makes the whole card clickable on hover.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--destructive",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--success",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-base",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "attachment",
+        "attachment-actions",
+        "attachment-content",
+        "attachment-description",
+        "attachment-done",
+        "attachment-error",
+        "attachment-media",
+        "attachment-title",
+        "attachment-trigger",
+        "attachment-uploading"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Avatar": {
+      "name": "Avatar",
+      "description": "CSS-only avatar with image or initials content and an optional status dot.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--edge",
+        "--font-medium",
+        "--muted-foreground",
+        "--radius-full",
+        "--size",
+        "--spacing-2",
+        "--surface",
+        "--u"
+      ],
+      "cssClasses": [
+        "avatar",
+        "avatar-group",
+        "avatar-lg",
+        "avatar-more",
+        "avatar-sm",
+        "avatar-status"
+      ],
+      "dataAttributes": [],
+      "cssVars": [
+        "--size"
+      ]
+    },
+    "AvatarGroup": {
+      "name": "AvatarGroup",
+      "description": "Overlapping row of avatars.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--edge",
+        "--font-medium",
+        "--muted-foreground",
+        "--radius-full",
+        "--size",
+        "--spacing-2",
+        "--surface",
+        "--u"
+      ],
+      "cssClasses": [
+        "avatar",
+        "avatar-group",
+        "avatar-lg",
+        "avatar-more",
+        "avatar-sm",
+        "avatar-status"
+      ],
+      "dataAttributes": [],
+      "cssVars": [
+        "--size"
+      ]
+    },
+    "AvatarMore": {
+      "name": "AvatarMore",
+      "description": "Trailing \"+N\" tile inside an `AvatarGroup`.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--edge",
+        "--font-medium",
+        "--muted-foreground",
+        "--radius-full",
+        "--size",
+        "--spacing-2",
+        "--surface",
+        "--u"
+      ],
+      "cssClasses": [
+        "avatar",
+        "avatar-group",
+        "avatar-lg",
+        "avatar-more",
+        "avatar-sm",
+        "avatar-status"
+      ],
+      "dataAttributes": [],
+      "cssVars": [
+        "--size"
+      ]
+    },
+    "Badge": {
+      "name": "Badge",
+      "description": "CSS-only badge. For a link badge, use a real anchor with class `badge` in markup.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--destructive",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--info",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--success",
+        "--surface",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "badge",
+        "badge-custom",
+        "badge-danger",
+        "badge-info",
+        "badge-success"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Breadcrumb": {
+      "name": "Breadcrumb",
+      "description": "CSS-only breadcrumb trail. The entry marked `current` renders as plain text with `aria-current=\"page\"`.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "breadcrumb",
+        "breadcrumb-current",
+        "breadcrumb-ellipsis",
+        "breadcrumb-item",
+        "breadcrumb-link",
+        "breadcrumb-list",
+        "breadcrumb-separator"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Button": {
+      "name": "Button",
+      "description": "CSS-only button. Renders a native `<button>` with the library classes;\nthere is no engine to mount. Link-styled buttons should use a real\nanchor with class `btn btn-link` in markup instead.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--destructive",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--edge",
+        "--edge-destructive",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--spacing-3",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--u"
+      ],
+      "cssClasses": [
+        "btn",
+        "btn-action",
+        "btn-between",
+        "btn-block",
+        "btn-default",
+        "btn-destructive",
+        "btn-ghost",
+        "btn-icon",
+        "btn-lg",
+        "btn-link",
+        "btn-sm",
+        "btn-start"
+      ],
+      "dataAttributes": [
+        "aria-disabled",
+        "aria-expanded",
+        "data-state"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "Calendar": {
+      "name": "Calendar",
+      "description": "Calendar fully rendered by the engine inside an empty host. Mount and teardown are owned here rather than through the generic\nhook: the engine appends its grid element to the host and its\ndestroy does not remove it, so cleanup removes it explicitly. That keeps StrictMode remounts from stacking duplicate grids.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "date",
+          "type": "typeof date"
+        },
+        {
+          "name": "mount",
+          "type": "typeof mount"
+        },
+        {
+          "name": "months",
+          "type": "typeof MONTHS"
+        },
+        {
+          "name": "weekdays",
+          "type": "typeof WEEKDAYS"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "getValue",
+          "type": "string | null"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        },
+        {
+          "name": "element",
+          "type": "HTMLDivElement"
+        },
+        {
+          "name": "render",
+          "type": "void"
+        },
+        {
+          "name": "preview",
+          "type": "void"
+        },
+        {
+          "name": "moveFocus",
+          "type": "void"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "calendarchange",
+        "calendarfocusmove",
+        "calendarhover",
+        "calendarnavigate"
+      ],
+      "detailTypes": [
+        "CalendarChangeDetail"
+      ],
+      "tokensUsed": [
+        "--bg",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-normal",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--muted-foreground",
+        "--radius",
+        "--radius-full",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "calendar",
+        "calendar-basic",
+        "calendar-basic-secondary",
+        "calendar-caption",
+        "calendar-caption-month",
+        "calendar-caption-year",
+        "calendar-day",
+        "calendar-day-number",
+        "calendar-day-outside",
+        "calendar-day-range-end",
+        "calendar-grid",
+        "calendar-header",
+        "calendar-nav",
+        "calendar-weekday",
+        "calendar-weekdays"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "aria-pressed",
+        "data-calendar",
+        "data-max",
+        "data-min",
+        "data-mode",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "Card": {
+      "name": "Card",
+      "description": "Presentational card with header, content and footer slots.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "create",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "render",
+          "type": "HTMLElement | null"
+        },
+        {
+          "name": "mount",
+          "type": "ElementController<CardController> | null"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--edge",
+        "--radius",
+        "--spacing-1",
+        "--spacing-3",
+        "--spacing-4",
+        "--surface",
+        "--u"
+      ],
+      "cssClasses": [
+        "card",
+        "card-content",
+        "card-cover",
+        "card-footer",
+        "card-header",
+        "card-image"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Carousel": {
+      "name": "Carousel",
+      "description": "Carousel with engine-owned transform, drag and measurement. Controls and dots are pre-rendered empty so the engine only fills\nthem. Changing slides requires a new key on this component, because\nthe engine snapshots the slide list at mount.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "getValue",
+          "type": "number"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        },
+        {
+          "name": "element",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "next",
+          "type": "() => void"
+        },
+        {
+          "name": "prev",
+          "type": "() => void"
+        },
+        {
+          "name": "goTo",
+          "type": "(index: number) => void"
+        },
+        {
+          "name": "getIndex",
+          "type": "() => number"
+        },
+        {
+          "name": "getCount",
+          "type": "() => number"
+        }
+      ],
+      "coreEvents": [
+        "carouselchange"
+      ],
+      "detailTypes": [
+        "CarouselChangeDetail"
+      ],
+      "tokensUsed": [
+        "--carousel-spacing",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--foreground",
+        "--height",
+        "--muted-foreground",
+        "--radius-full",
+        "--spacing-2",
+        "--spacing-3",
+        "--u",
+        "--width"
+      ],
+      "cssClasses": [
+        "carousel",
+        "carousel-content",
+        "carousel-controls",
+        "carousel-controls-between",
+        "carousel-controls-end",
+        "carousel-dot",
+        "carousel-dots",
+        "carousel-item",
+        "carousel-viewport"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-dragging",
+        "data-goto"
+      ],
+      "cssVars": [
+        "--carousel-per-view",
+        "--carousel-spacing",
+        "--height",
+        "--width"
+      ]
+    },
+    "CarouselItem": {
+      "name": "CarouselItem",
+      "description": "CarouselItem part of Carousel. See the Carousel page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "getValue",
+          "type": "number"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        },
+        {
+          "name": "element",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "next",
+          "type": "() => void"
+        },
+        {
+          "name": "prev",
+          "type": "() => void"
+        },
+        {
+          "name": "goTo",
+          "type": "(index: number) => void"
+        },
+        {
+          "name": "getIndex",
+          "type": "() => number"
+        },
+        {
+          "name": "getCount",
+          "type": "() => number"
+        }
+      ],
+      "coreEvents": [
+        "carouselchange"
+      ],
+      "detailTypes": [
+        "CarouselChangeDetail"
+      ],
+      "tokensUsed": [
+        "--carousel-spacing",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--foreground",
+        "--height",
+        "--muted-foreground",
+        "--radius-full",
+        "--spacing-2",
+        "--spacing-3",
+        "--u",
+        "--width"
+      ],
+      "cssClasses": [
+        "carousel",
+        "carousel-content",
+        "carousel-controls",
+        "carousel-controls-between",
+        "carousel-controls-end",
+        "carousel-dot",
+        "carousel-dots",
+        "carousel-item",
+        "carousel-viewport"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-dragging",
+        "data-goto"
+      ],
+      "cssVars": [
+        "--carousel-per-view",
+        "--carousel-spacing",
+        "--height",
+        "--width"
+      ]
+    },
+    "Chart": {
+      "name": "Chart",
+      "description": "ECharts chart mounted by the engine into an empty container. Config changes are pushed through `controller.update`, except when\nthe card chrome appears or disappears, which needs a fresh mount. Updates with content equal to the previous config are skipped, so\ninline config objects do not repaint on unrelated re-renders.",
+      "jsApi": [
+        {
+          "name": "create",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "mount",
+          "type": "ChartController | null"
+        },
+        {
+          "name": "init",
+          "type": "ChartController[]"
+        },
+        {
+          "name": "of",
+          "type": "ChartController | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "validate",
+          "type": "string | null"
+        },
+        {
+          "name": "refresh",
+          "type": "Tokens"
+        },
+        {
+          "name": "expand",
+          "type": "void"
+        },
+        {
+          "name": "collapse",
+          "type": "void"
+        },
+        {
+          "name": "presets",
+          "type": "RegistryCatalog"
+        },
+        {
+          "name": "theme",
+          "type": "Tokens"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "element",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "canvas",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "chart",
+          "type": "EChartsInstance | null"
+        },
+        {
+          "name": "update",
+          "type": "void"
+        },
+        {
+          "name": "resize",
+          "type": "void"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "chartchange"
+      ],
+      "detailTypes": [
+        "ControlChangeDetail"
+      ],
+      "tokensUsed": [
+        "--destructive",
+        "--edge",
+        "--font-mono",
+        "--font-semibold",
+        "--foreground",
+        "--height",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--surface",
+        "--text-lg",
+        "--text-sm",
+        "--text-xs",
+        "--token",
+        "--u",
+        "--width",
+        "--z-dialog"
+      ],
+      "cssClasses": [
+        "btn",
+        "chart-card",
+        "chart-card-canvas",
+        "chart-card-control",
+        "chart-card-control-label",
+        "chart-card-controls",
+        "chart-card-desc",
+        "chart-card-error",
+        "chart-card-expand",
+        "chart-card-header",
+        "chart-card-legend",
+        "chart-card-legend-item",
+        "chart-card-legend-strip",
+        "chart-card-modal",
+        "chart-card-modal-panel",
+        "chart-card-title",
+        "chart-chrome",
+        "modal-close"
+      ],
+      "dataAttributes": [
+        "aria-pressed",
+        "data-chart",
+        "data-chart-config",
+        "data-value"
+      ],
+      "cssVars": [
+        "--height",
+        "--icon-size",
+        "--width"
+      ]
+    },
+    "ChartCatalog": {
+      "name": "ChartCatalog",
+      "description": "ChartCatalog component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Checkbox": {
+      "name": "Checkbox",
+      "description": "CSS-only native checkbox. Renders the bare input; pair it with `Label`\nfor the wrapped-label pattern from the stories.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-box",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--foreground",
+        "--hover",
+        "--spacing-6",
+        "--surface",
+        "--u"
+      ],
+      "cssClasses": [
+        "checkbox"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "CodeBlock": {
+      "name": "CodeBlock",
+      "description": "Syntax-highlighted code block. The source renders as plain text on\nthe server, then Prism rewrites it on the client. Source changes\nremount the subtree, because highlighting replaces the code node's\nchildren.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--accent-blue",
+        "--accent-cyan",
+        "--accent-green",
+        "--accent-lilac",
+        "--accent-red",
+        "--accent-rose",
+        "--border",
+        "--code-block-padding",
+        "--destructive",
+        "--edge",
+        "--font-mono",
+        "--font-semibold",
+        "--foreground",
+        "--info",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--selection",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--success",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "code-block",
+        "code-block-content",
+        "code-block-copy",
+        "code-block-filename",
+        "code-block-header",
+        "code-block-show-more",
+        "line-highlight",
+        "line-numbers-rows",
+        "token"
+      ],
+      "dataAttributes": [
+        "data-line",
+        "data-line-end"
+      ],
+      "cssVars": [
+        "--code-block-collapsed-height",
+        "--code-block-padding"
+      ]
+    },
+    "Combobox": {
+      "name": "Combobox",
+      "description": "Combobox with engine-owned filtering, chips and clear button. Changing the item set requires a new\nkey on this component.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "getValue",
+          "type": "string | null"
+        },
+        {
+          "name": "getValues",
+          "type": "string[]"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "comboboxchange"
+      ],
+      "detailTypes": [
+        "ComboboxChangeDetail"
+      ],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--edge",
+        "--edge-destructive",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "combobox",
+        "combobox-check",
+        "combobox-chip",
+        "combobox-chip-label",
+        "combobox-chip-remove",
+        "combobox-chips",
+        "combobox-chips-input",
+        "combobox-chips-secondary",
+        "combobox-clear",
+        "combobox-content",
+        "combobox-empty",
+        "combobox-group",
+        "combobox-hint",
+        "combobox-input",
+        "combobox-item",
+        "combobox-label",
+        "combobox-lg",
+        "combobox-list",
+        "combobox-selected-icon",
+        "combobox-sm",
+        "input"
+      ],
+      "dataAttributes": [
+        "aria-disabled",
+        "aria-invalid",
+        "aria-selected",
+        "data-highlighted",
+        "data-icon",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "ComboboxEmpty": {
+      "name": "ComboboxEmpty",
+      "description": "ComboboxEmpty component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ComboboxGroup": {
+      "name": "ComboboxGroup",
+      "description": "ComboboxGroup part of Combobox. See the Combobox page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "getValue",
+          "type": "string | null"
+        },
+        {
+          "name": "getValues",
+          "type": "string[]"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "comboboxchange"
+      ],
+      "detailTypes": [
+        "ComboboxChangeDetail"
+      ],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--edge",
+        "--edge-destructive",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "combobox",
+        "combobox-check",
+        "combobox-chip",
+        "combobox-chip-label",
+        "combobox-chip-remove",
+        "combobox-chips",
+        "combobox-chips-input",
+        "combobox-chips-secondary",
+        "combobox-clear",
+        "combobox-content",
+        "combobox-empty",
+        "combobox-group",
+        "combobox-hint",
+        "combobox-input",
+        "combobox-item",
+        "combobox-label",
+        "combobox-lg",
+        "combobox-list",
+        "combobox-selected-icon",
+        "combobox-sm",
+        "input"
+      ],
+      "dataAttributes": [
+        "aria-disabled",
+        "aria-invalid",
+        "aria-selected",
+        "data-highlighted",
+        "data-icon",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "ComboboxItem": {
+      "name": "ComboboxItem",
+      "description": "ComboboxItem part of Combobox. See the Combobox page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "getValue",
+          "type": "string | null"
+        },
+        {
+          "name": "getValues",
+          "type": "string[]"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "comboboxchange"
+      ],
+      "detailTypes": [
+        "ComboboxChangeDetail"
+      ],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--edge",
+        "--edge-destructive",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "combobox",
+        "combobox-check",
+        "combobox-chip",
+        "combobox-chip-label",
+        "combobox-chip-remove",
+        "combobox-chips",
+        "combobox-chips-input",
+        "combobox-chips-secondary",
+        "combobox-clear",
+        "combobox-content",
+        "combobox-empty",
+        "combobox-group",
+        "combobox-hint",
+        "combobox-input",
+        "combobox-item",
+        "combobox-label",
+        "combobox-lg",
+        "combobox-list",
+        "combobox-selected-icon",
+        "combobox-sm",
+        "input"
+      ],
+      "dataAttributes": [
+        "aria-disabled",
+        "aria-invalid",
+        "aria-selected",
+        "data-highlighted",
+        "data-icon",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "Command": {
+      "name": "Command",
+      "description": "Command palette list with local filtering. Rendered in its canonical\nsearch and list structure so the engine moves no nodes. Intended to\nlive inside `Modal` or `Dialog`, which the engine closes on action.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        }
+      ],
+      "coreEvents": [
+        "commandaction"
+      ],
+      "detailTypes": [
+        "CommandActionDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "command",
+        "command-empty",
+        "command-footer",
+        "command-footer-hint",
+        "command-group",
+        "command-item",
+        "command-item-icon",
+        "command-label",
+        "command-list",
+        "command-search",
+        "command-search-icon",
+        "command-shortcut",
+        "dialog",
+        "input"
+      ],
+      "dataAttributes": [
+        "aria-disabled",
+        "data-empty-text",
+        "data-highlighted",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "CommandEntry": {
+      "name": "CommandEntry",
+      "description": "Single command entry for compositional use inside `Command`.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        }
+      ],
+      "coreEvents": [
+        "commandaction"
+      ],
+      "detailTypes": [
+        "CommandActionDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "command",
+        "command-empty",
+        "command-footer",
+        "command-footer-hint",
+        "command-group",
+        "command-item",
+        "command-item-icon",
+        "command-label",
+        "command-list",
+        "command-search",
+        "command-search-icon",
+        "command-shortcut",
+        "dialog",
+        "input"
+      ],
+      "dataAttributes": [
+        "aria-disabled",
+        "data-empty-text",
+        "data-highlighted",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "CommandGroup": {
+      "name": "CommandGroup",
+      "description": "CommandGroup part of Command. See the Command page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        }
+      ],
+      "coreEvents": [
+        "commandaction"
+      ],
+      "detailTypes": [
+        "CommandActionDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "command",
+        "command-empty",
+        "command-footer",
+        "command-footer-hint",
+        "command-group",
+        "command-item",
+        "command-item-icon",
+        "command-label",
+        "command-list",
+        "command-search",
+        "command-search-icon",
+        "command-shortcut",
+        "dialog",
+        "input"
+      ],
+      "dataAttributes": [
+        "aria-disabled",
+        "data-empty-text",
+        "data-highlighted",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "ContextMenu": {
+      "name": "ContextMenu",
+      "description": "Right-click menu composed from the `ContextMenu*` parts below.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "ContextMenuActionDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height",
+        "--destructive",
+        "--edge",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "context-menu",
+        "context-menu-checkbox-item",
+        "context-menu-content",
+        "context-menu-group",
+        "context-menu-indicator",
+        "context-menu-item",
+        "context-menu-item-destructive",
+        "context-menu-label",
+        "context-menu-radio-group",
+        "context-menu-radio-item",
+        "context-menu-separator",
+        "context-menu-shortcut",
+        "context-menu-sub",
+        "context-menu-sub-content",
+        "context-menu-sub-trigger"
+      ],
+      "dataAttributes": [
+        "aria-checked",
+        "aria-disabled",
+        "data-highlighted",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "ContextMenuCheckboxItem": {
+      "name": "ContextMenuCheckboxItem",
+      "description": "ContextMenuCheckboxItem part of ContextMenuCheckbox. See the ContextMenuCheckbox page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ContextMenuItem": {
+      "name": "ContextMenuItem",
+      "description": "ContextMenuItem part of ContextMenu. See the ContextMenu page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "ContextMenuActionDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height",
+        "--destructive",
+        "--edge",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "context-menu",
+        "context-menu-checkbox-item",
+        "context-menu-content",
+        "context-menu-group",
+        "context-menu-indicator",
+        "context-menu-item",
+        "context-menu-item-destructive",
+        "context-menu-label",
+        "context-menu-radio-group",
+        "context-menu-radio-item",
+        "context-menu-separator",
+        "context-menu-shortcut",
+        "context-menu-sub",
+        "context-menu-sub-content",
+        "context-menu-sub-trigger"
+      ],
+      "dataAttributes": [
+        "aria-checked",
+        "aria-disabled",
+        "data-highlighted",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "ContextMenuLabel": {
+      "name": "ContextMenuLabel",
+      "description": "ContextMenuLabel component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ContextMenuRadioGroup": {
+      "name": "ContextMenuRadioGroup",
+      "description": "ContextMenuRadioGroup part of ContextMenuRadio. See the ContextMenuRadio page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ContextMenuRadioItem": {
+      "name": "ContextMenuRadioItem",
+      "description": "ContextMenuRadioItem part of ContextMenuRadio. See the ContextMenuRadio page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ContextMenuSeparator": {
+      "name": "ContextMenuSeparator",
+      "description": "ContextMenuSeparator component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ContextMenuShortcut": {
+      "name": "ContextMenuShortcut",
+      "description": "ContextMenuShortcut component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ContextMenuSub": {
+      "name": "ContextMenuSub",
+      "description": "ContextMenuSub component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ContextMenuSubContent": {
+      "name": "ContextMenuSubContent",
+      "description": "ContextMenuSubContent part of ContextMenuSub. See the ContextMenuSub page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ContextMenuSubTrigger": {
+      "name": "ContextMenuSubTrigger",
+      "description": "ContextMenuSubTrigger part of ContextMenuSub. See the ContextMenuSub page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DataTable": {
+      "name": "DataTable",
+      "description": "Data table enhancement over consumer-rendered table markup. Selection, sorting state and infinite-scroll sentinel are owned by\nthe engine.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "setSortComparators",
+          "type": "void"
+        },
+        {
+          "name": "setSort",
+          "type": "void"
+        },
+        {
+          "name": "getSort",
+          "type": "{ key: string | null; direction: DataTableSortDirection }"
+        },
+        {
+          "name": "getSelectedIds",
+          "type": "string[]"
+        },
+        {
+          "name": "setSelectedIds",
+          "type": "void"
+        },
+        {
+          "name": "clearSelection",
+          "type": "void"
+        },
+        {
+          "name": "highlight",
+          "type": "void"
+        },
+        {
+          "name": "scrollToTop",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "DataTableSortChangeDetail",
+        "DataTableSelectionChangeDetail",
+        "DataTableRowActionDetail"
+      ],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--border-width",
+        "--control-h",
+        "--control-height-md",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--height",
+        "--hover",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-8",
+        "--surface",
+        "--text-table",
+        "--u",
+        "--width",
+        "--z-floating",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "badge",
+        "btn",
+        "btn-link",
+        "checkbox",
+        "data-table",
+        "data-table-actions",
+        "data-table-empty",
+        "data-table-primary",
+        "data-table-scroll",
+        "data-table-sort",
+        "data-table-sort-icon",
+        "data-table-to-top",
+        "data-table-truncate",
+        "input",
+        "native-select",
+        "table",
+        "table-cell",
+        "table-head"
+      ],
+      "dataAttributes": [
+        "aria-sort",
+        "data-action",
+        "data-check",
+        "data-highlighted",
+        "data-id",
+        "data-numeric",
+        "data-options",
+        "data-selected",
+        "data-sort-key"
+      ],
+      "cssVars": [
+        "--control-h",
+        "--height",
+        "--width"
+      ]
+    },
+    "DataTableScroll": {
+      "name": "DataTableScroll",
+      "description": "Scrollable region that wraps the table. Pass an `aria-label`.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "setSortComparators",
+          "type": "void"
+        },
+        {
+          "name": "setSort",
+          "type": "void"
+        },
+        {
+          "name": "getSort",
+          "type": "{ key: string | null; direction: DataTableSortDirection }"
+        },
+        {
+          "name": "getSelectedIds",
+          "type": "string[]"
+        },
+        {
+          "name": "setSelectedIds",
+          "type": "void"
+        },
+        {
+          "name": "clearSelection",
+          "type": "void"
+        },
+        {
+          "name": "highlight",
+          "type": "void"
+        },
+        {
+          "name": "scrollToTop",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "DataTableSortChangeDetail",
+        "DataTableSelectionChangeDetail",
+        "DataTableRowActionDetail"
+      ],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--border-width",
+        "--control-h",
+        "--control-height-md",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--height",
+        "--hover",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-8",
+        "--surface",
+        "--text-table",
+        "--u",
+        "--width",
+        "--z-floating",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "badge",
+        "btn",
+        "btn-link",
+        "checkbox",
+        "data-table",
+        "data-table-actions",
+        "data-table-empty",
+        "data-table-primary",
+        "data-table-scroll",
+        "data-table-sort",
+        "data-table-sort-icon",
+        "data-table-to-top",
+        "data-table-truncate",
+        "input",
+        "native-select",
+        "table",
+        "table-cell",
+        "table-head"
+      ],
+      "dataAttributes": [
+        "aria-sort",
+        "data-action",
+        "data-check",
+        "data-highlighted",
+        "data-id",
+        "data-numeric",
+        "data-options",
+        "data-selected",
+        "data-sort-key"
+      ],
+      "cssVars": [
+        "--control-h",
+        "--height",
+        "--width"
+      ]
+    },
+    "DataTableSortButton": {
+      "name": "DataTableSortButton",
+      "description": "Sort button for a sortable header cell. Put it inside a `th` with data-sort-key.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DatePicker": {
+      "name": "DatePicker",
+      "description": "Date picker whose trigger, popover and calendar are built by the\nengine inside an empty container. Structural prop changes rebuild\nthe picker from scratch.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "format",
+          "type": "string"
+        },
+        {
+          "name": "create",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "mount",
+          "type": "ElementController<DatePickerController> | null"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "getValue",
+          "type": "PickerValue"
+        },
+        {
+          "name": "getText",
+          "type": "string"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "datepickerchange"
+      ],
+      "detailTypes": [
+        "DatePickerChangeDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--duration-fast",
+        "--ease-out",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--surface",
+        "--text-md",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "calendar-basic",
+        "date-picker",
+        "date-picker-chevron",
+        "date-picker-content",
+        "date-picker-layout",
+        "date-picker-lg",
+        "date-picker-main",
+        "date-picker-preset",
+        "date-picker-presets",
+        "date-picker-sm",
+        "date-picker-trigger",
+        "date-picker-value",
+        "popover-content"
+      ],
+      "dataAttributes": [
+        "aria-expanded",
+        "aria-pressed",
+        "data-format",
+        "data-max",
+        "data-min",
+        "data-mode",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "Dialog": {
+      "name": "Dialog",
+      "description": "Structured dialog built on the modal engine: header with optional\nicon, scrollable content and footer actions.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--destructive",
+        "--edge",
+        "--font-semibold",
+        "--foreground",
+        "--height",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--u",
+        "--width",
+        "--z-dialog"
+      ],
+      "cssClasses": [
+        "btn",
+        "dialog",
+        "dialog-centered",
+        "dialog-content",
+        "dialog-description",
+        "dialog-destructive",
+        "dialog-footer",
+        "dialog-header",
+        "dialog-icon",
+        "dialog-title"
+      ],
+      "dataAttributes": [],
+      "cssVars": [
+        "--height",
+        "--width"
+      ]
+    },
+    "Modal": {
+      "name": "Modal",
+      "description": "Modal dialog primitive. The host stays mounted and the engine\ntoggles its visibility, so never gate it with conditional\nrendering. Buttons inside with class `modal-close` close it\nwithout an `onClick`. The host carries no panel styling of its\nown: give the inner content the fixed panel treatment, as the\nvanilla stories do, or use `Dialog` for the styled variant.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "create",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "mount",
+          "type": "ElementController<ModalController> | null"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "modalchange"
+      ],
+      "detailTypes": [
+        "ModalChangeDetail"
+      ],
+      "tokensUsed": [
+        "--overlay",
+        "--spacing-3",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "dialog",
+        "modal",
+        "modal-overlay"
+      ],
+      "dataAttributes": [
+        "data-open"
+      ],
+      "cssVars": []
+    },
+    "DropdownMenu": {
+      "name": "DropdownMenu",
+      "description": "Dropdown menu composed from the `DropdownMenu*` parts below.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "DropdownMenuActionDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height",
+        "--destructive",
+        "--edge",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "dropdown-menu",
+        "dropdown-menu-checkbox-item",
+        "dropdown-menu-content",
+        "dropdown-menu-group",
+        "dropdown-menu-indicator",
+        "dropdown-menu-item",
+        "dropdown-menu-item-destructive",
+        "dropdown-menu-label",
+        "dropdown-menu-radio-group",
+        "dropdown-menu-radio-item",
+        "dropdown-menu-separator",
+        "dropdown-menu-shortcut",
+        "dropdown-menu-sub",
+        "dropdown-menu-sub-content",
+        "dropdown-menu-sub-trigger"
+      ],
+      "dataAttributes": [
+        "aria-checked",
+        "aria-disabled",
+        "data-align",
+        "data-highlighted",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "DropdownMenuCheckboxItem": {
+      "name": "DropdownMenuCheckboxItem",
+      "description": "DropdownMenuCheckboxItem part of DropdownMenuCheckbox. See the DropdownMenuCheckbox page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuItem": {
+      "name": "DropdownMenuItem",
+      "description": "DropdownMenuItem part of DropdownMenu. See the DropdownMenu page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "DropdownMenuActionDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height",
+        "--destructive",
+        "--edge",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "dropdown-menu",
+        "dropdown-menu-checkbox-item",
+        "dropdown-menu-content",
+        "dropdown-menu-group",
+        "dropdown-menu-indicator",
+        "dropdown-menu-item",
+        "dropdown-menu-item-destructive",
+        "dropdown-menu-label",
+        "dropdown-menu-radio-group",
+        "dropdown-menu-radio-item",
+        "dropdown-menu-separator",
+        "dropdown-menu-shortcut",
+        "dropdown-menu-sub",
+        "dropdown-menu-sub-content",
+        "dropdown-menu-sub-trigger"
+      ],
+      "dataAttributes": [
+        "aria-checked",
+        "aria-disabled",
+        "data-align",
+        "data-highlighted",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "DropdownMenuLabel": {
+      "name": "DropdownMenuLabel",
+      "description": "DropdownMenuLabel component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuRadioGroup": {
+      "name": "DropdownMenuRadioGroup",
+      "description": "DropdownMenuRadioGroup part of DropdownMenuRadio. See the DropdownMenuRadio page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuRadioItem": {
+      "name": "DropdownMenuRadioItem",
+      "description": "DropdownMenuRadioItem part of DropdownMenuRadio. See the DropdownMenuRadio page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuSeparator": {
+      "name": "DropdownMenuSeparator",
+      "description": "DropdownMenuSeparator component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuShortcut": {
+      "name": "DropdownMenuShortcut",
+      "description": "DropdownMenuShortcut component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuSub": {
+      "name": "DropdownMenuSub",
+      "description": "DropdownMenuSub component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuSubContent": {
+      "name": "DropdownMenuSubContent",
+      "description": "DropdownMenuSubContent part of DropdownMenuSub. See the DropdownMenuSub page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuSubTrigger": {
+      "name": "DropdownMenuSubTrigger",
+      "description": "DropdownMenuSubTrigger part of DropdownMenuSub. See the DropdownMenuSub page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "DropdownMenuTrigger": {
+      "name": "DropdownMenuTrigger",
+      "description": "Default trigger button. Any element works as a trigger when passed to the `trigger` prop.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "DropdownMenuActionDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height",
+        "--destructive",
+        "--edge",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "dropdown-menu",
+        "dropdown-menu-checkbox-item",
+        "dropdown-menu-content",
+        "dropdown-menu-group",
+        "dropdown-menu-indicator",
+        "dropdown-menu-item",
+        "dropdown-menu-item-destructive",
+        "dropdown-menu-label",
+        "dropdown-menu-radio-group",
+        "dropdown-menu-radio-item",
+        "dropdown-menu-separator",
+        "dropdown-menu-shortcut",
+        "dropdown-menu-sub",
+        "dropdown-menu-sub-content",
+        "dropdown-menu-sub-trigger"
+      ],
+      "dataAttributes": [
+        "aria-checked",
+        "aria-disabled",
+        "data-align",
+        "data-highlighted",
+        "data-open",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "Empty": {
+      "name": "Empty",
+      "description": "CSS-only empty state block.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--font-semibold",
+        "--foreground",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
+        "--radius",
+        "--radius-full",
+        "--spacing-2",
+        "--spacing-8",
+        "--text-md",
+        "--text-sm",
+        "--u"
+      ],
+      "cssClasses": [
+        "empty",
+        "empty-content",
+        "empty-description",
+        "empty-media",
+        "empty-title"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Field": {
+      "name": "Field",
+      "description": "CSS-only form field shell.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--destructive",
+        "--font-medium",
+        "--foreground",
+        "--leading-normal",
+        "--muted-foreground",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-6",
+        "--text-sm",
+        "--text-xs"
+      ],
+      "cssClasses": [
+        "field",
+        "field-content",
+        "field-description",
+        "field-error",
+        "field-group",
+        "field-horizontal",
+        "field-title",
+        "label"
+      ],
+      "dataAttributes": [
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "FieldGroup": {
+      "name": "FieldGroup",
+      "description": "CSS-only stack for a group of related fields.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--destructive",
+        "--font-medium",
+        "--foreground",
+        "--leading-normal",
+        "--muted-foreground",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-6",
+        "--text-sm",
+        "--text-xs"
+      ],
+      "cssClasses": [
+        "field",
+        "field-content",
+        "field-description",
+        "field-error",
+        "field-group",
+        "field-horizontal",
+        "field-title",
+        "label"
+      ],
+      "dataAttributes": [
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "HoverCard": {
+      "name": "HoverCard",
+      "description": "Hover and focus preview card.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--edge",
+        "--foreground",
+        "--leading-normal",
+        "--radius",
+        "--shadow",
+        "--spacing-3",
+        "--spacing-4",
+        "--surface",
+        "--text-sm",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "alert",
+        "chart-card",
+        "combobox-content",
+        "command",
+        "context-menu-content",
+        "dialog",
+        "dropdown-menu-content",
+        "empty",
+        "field-description",
+        "hover-card",
+        "hover-card-content",
+        "metric-card",
+        "navigation-menu-content",
+        "popover-content",
+        "resizable-group",
+        "select-content",
+        "sheet",
+        "tabs-list"
+      ],
+      "dataAttributes": [
+        "data-open"
+      ],
+      "cssVars": []
+    },
+    "Popover": {
+      "name": "Popover",
+      "description": "Click-driven popover panel anchored to its trigger.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "create",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "mount",
+          "type": "ElementController<PopoverController> | null"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        }
+      ],
+      "coreEvents": [
+        "popoverchange"
+      ],
+      "detailTypes": [
+        "PopoverChangeDetail"
+      ],
+      "tokensUsed": [
+        "--edge",
+        "--height",
+        "--radius",
+        "--shadow",
+        "--spacing-4",
+        "--surface",
+        "--u",
+        "--width",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "popover",
+        "popover-content"
+      ],
+      "dataAttributes": [
+        "data-align",
+        "data-open",
+        "data-side"
+      ],
+      "cssVars": [
+        "--height",
+        "--width"
+      ]
+    },
+    "Tooltip": {
+      "name": "Tooltip",
+      "description": "Hover and focus tooltip.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--font-normal",
+        "--foreground",
+        "--leading-normal",
+        "--radius",
+        "--shadow",
+        "--spacing-2",
+        "--spacing-4",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "tooltip",
+        "tooltip-content"
+      ],
+      "dataAttributes": [
+        "data-open"
+      ],
+      "cssVars": []
+    },
+    "Input": {
+      "name": "Input",
+      "description": "CSS-only native input. Invalid styling follows `aria-invalid` or `:user-invalid`, as in markup.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--edge-destructive",
+        "--font-normal",
+        "--foreground",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--spacing-3",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--u"
+      ],
+      "cssClasses": [
+        "input",
+        "input-lg",
+        "input-sm"
+      ],
+      "dataAttributes": [
+        "aria-invalid"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "Item": {
+      "name": "Item",
+      "description": "CSS-only list item. Renders an anchor when `href` is provided, a plain div otherwise.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--text-sm",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "item",
+        "item-actions",
+        "item-description",
+        "item-link",
+        "item-media",
+        "item-media-icon",
+        "item-media-image",
+        "item-title"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Kbd": {
+      "name": "Kbd",
+      "description": "CSS-only keyboard key hint.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--radius",
+        "--spacing-1",
+        "--surface",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "kbd"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Label": {
+      "name": "Label",
+      "description": "CSS-only label. Associate it with a control through `htmlFor` or by wrapping the control.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--destructive",
+        "--font-medium",
+        "--foreground",
+        "--leading-normal",
+        "--spacing-1",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "label",
+        "label-required"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Mermaid": {
+      "name": "Mermaid",
+      "description": "Diagram rendered lazily by the engine's bundled renderer. The source text stays visible until the diagram replaces it,\nand also on the server and on failure. Changing `source`\nre-renders through the engine controller.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "render",
+          "type": "Promise<void>"
+        },
+        {
+          "name": "source",
+          "type": "string"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--accent-blue",
+        "--accent-cyan",
+        "--accent-green",
+        "--accent-lilac",
+        "--accent-orange",
+        "--accent-red",
+        "--accent-rose",
+        "--accent-yellow",
+        "--bg",
+        "--destructive",
+        "--edge",
+        "--font-mono",
+        "--font-sans",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--surface",
+        "--text-sm",
+        "--u"
+      ],
+      "cssClasses": [
+        "mermaid",
+        "mermaid-error",
+        "mermaid-render",
+        "mermaid-source",
+        "pele-error"
+      ],
+      "dataAttributes": [
+        "data-theme"
+      ],
+      "cssVars": [
+        "--pele-accent",
+        "--pele-bg",
+        "--pele-border",
+        "--pele-critical",
+        "--pele-error",
+        "--pele-fg",
+        "--pele-fg-on-dark",
+        "--pele-fg-on-light",
+        "--pele-font",
+        "--pele-font-mono",
+        "--pele-line",
+        "--pele-muted",
+        "--pele-radius",
+        "--pele-series-1",
+        "--pele-series-2",
+        "--pele-series-3",
+        "--pele-series-4",
+        "--pele-series-5",
+        "--pele-series-6",
+        "--pele-series-7",
+        "--pele-series-8",
+        "--pele-surface",
+        "--pele-surface-alt",
+        "--pele-zoom-bottom",
+        "--pele-zoom-left",
+        "--pele-zoom-right",
+        "--pele-zoom-top"
+      ]
+    },
+    "MetricCard": {
+      "name": "MetricCard",
+      "description": "Metric summary card. Click handling is delegated by the engine, so\ndynamically rendered action buttons keep working.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "MetricCardActionDetail"
+      ],
+      "tokensUsed": [
+        "--destructive",
+        "--edge",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--height",
+        "--hover",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--success",
+        "--surface",
+        "--text-xs",
+        "--u",
+        "--width"
+      ],
+      "cssClasses": [
+        "btn",
+        "metric-card",
+        "metric-card-accent",
+        "metric-card-accent-bar",
+        "metric-card-actions",
+        "metric-card-change",
+        "metric-card-error",
+        "metric-card-footer",
+        "metric-card-header",
+        "metric-card-inverse",
+        "metric-card-media",
+        "metric-card-title",
+        "metric-card-trend-down",
+        "metric-card-trend-up",
+        "metric-card-value",
+        "skeleton",
+        "tooltip"
+      ],
+      "dataAttributes": [
+        "data-action",
+        "data-icon"
+      ],
+      "cssVars": [
+        "--change-color",
+        "--height",
+        "--width"
+      ]
+    },
+    "NativeSelect": {
+      "name": "NativeSelect",
+      "description": "Native select in its layout wrapper.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--edge",
+        "--edge-destructive",
+        "--font-normal",
+        "--foreground",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--surface",
+        "--text-md",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "native-select",
+        "native-select-lg",
+        "native-select-sm",
+        "native-select-wrapper"
+      ],
+      "dataAttributes": [
+        "aria-invalid"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "NavigationMenu": {
+      "name": "NavigationMenu",
+      "description": "Navigation menu with hover and keyboard driven dropdown panels. Compose items with the parts below.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "NavigationMenuChangeDetail"
+      ],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--font-normal",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--radius-full",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "navigation-menu",
+        "navigation-menu-content",
+        "navigation-menu-content-grid",
+        "navigation-menu-group",
+        "navigation-menu-indicator",
+        "navigation-menu-item",
+        "navigation-menu-link",
+        "navigation-menu-link-description",
+        "navigation-menu-link-title",
+        "navigation-menu-list",
+        "navigation-menu-trigger"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-open"
+      ],
+      "cssVars": []
+    },
+    "NavigationMenuContent": {
+      "name": "NavigationMenuContent",
+      "description": "NavigationMenuContent part of NavigationMenu. See the NavigationMenu page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "NavigationMenuChangeDetail"
+      ],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--font-normal",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--radius-full",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "navigation-menu",
+        "navigation-menu-content",
+        "navigation-menu-content-grid",
+        "navigation-menu-group",
+        "navigation-menu-indicator",
+        "navigation-menu-item",
+        "navigation-menu-link",
+        "navigation-menu-link-description",
+        "navigation-menu-link-title",
+        "navigation-menu-list",
+        "navigation-menu-trigger"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-open"
+      ],
+      "cssVars": []
+    },
+    "NavigationMenuItem": {
+      "name": "NavigationMenuItem",
+      "description": "NavigationMenuItem part of NavigationMenu. See the NavigationMenu page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "NavigationMenuChangeDetail"
+      ],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--font-normal",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--radius-full",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "navigation-menu",
+        "navigation-menu-content",
+        "navigation-menu-content-grid",
+        "navigation-menu-group",
+        "navigation-menu-indicator",
+        "navigation-menu-item",
+        "navigation-menu-link",
+        "navigation-menu-link-description",
+        "navigation-menu-link-title",
+        "navigation-menu-list",
+        "navigation-menu-trigger"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-open"
+      ],
+      "cssVars": []
+    },
+    "NavigationMenuLink": {
+      "name": "NavigationMenuLink",
+      "description": "NavigationMenuLink part of NavigationMenu. See the NavigationMenu page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "NavigationMenuChangeDetail"
+      ],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--font-normal",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--radius-full",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "navigation-menu",
+        "navigation-menu-content",
+        "navigation-menu-content-grid",
+        "navigation-menu-group",
+        "navigation-menu-indicator",
+        "navigation-menu-item",
+        "navigation-menu-link",
+        "navigation-menu-link-description",
+        "navigation-menu-link-title",
+        "navigation-menu-list",
+        "navigation-menu-trigger"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-open"
+      ],
+      "cssVars": []
+    },
+    "NavigationMenuTrigger": {
+      "name": "NavigationMenuTrigger",
+      "description": "NavigationMenuTrigger part of NavigationMenu. See the NavigationMenu page for the full API.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [
+        "NavigationMenuChangeDetail"
+      ],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--font-normal",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--radius-full",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-8",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "navigation-menu",
+        "navigation-menu-content",
+        "navigation-menu-content-grid",
+        "navigation-menu-group",
+        "navigation-menu-indicator",
+        "navigation-menu-item",
+        "navigation-menu-link",
+        "navigation-menu-link-description",
+        "navigation-menu-link-title",
+        "navigation-menu-list",
+        "navigation-menu-trigger"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-open"
+      ],
+      "cssVars": []
+    },
+    "Pagination": {
+      "name": "Pagination",
+      "description": "CSS-only pagination nav. Compose it with the parts below.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--surface",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "pagination",
+        "pagination-content",
+        "pagination-ellipsis",
+        "pagination-item",
+        "pagination-link",
+        "pagination-next",
+        "pagination-previous",
+        "pagination-rows",
+        "pagination-rows-per-page"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "PaginationContent": {
+      "name": "PaginationContent",
+      "description": "PaginationContent part of Pagination. See the Pagination page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--surface",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "pagination",
+        "pagination-content",
+        "pagination-ellipsis",
+        "pagination-item",
+        "pagination-link",
+        "pagination-next",
+        "pagination-previous",
+        "pagination-rows",
+        "pagination-rows-per-page"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "PaginationEllipsis": {
+      "name": "PaginationEllipsis",
+      "description": "PaginationEllipsis part of Pagination. See the Pagination page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--surface",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "pagination",
+        "pagination-content",
+        "pagination-ellipsis",
+        "pagination-item",
+        "pagination-link",
+        "pagination-next",
+        "pagination-previous",
+        "pagination-rows",
+        "pagination-rows-per-page"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "PaginationItem": {
+      "name": "PaginationItem",
+      "description": "PaginationItem part of Pagination. See the Pagination page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--surface",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "pagination",
+        "pagination-content",
+        "pagination-ellipsis",
+        "pagination-item",
+        "pagination-link",
+        "pagination-next",
+        "pagination-previous",
+        "pagination-rows",
+        "pagination-rows-per-page"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "PaginationLink": {
+      "name": "PaginationLink",
+      "description": "Page link. `current` adds `aria-current=\"page\"`, `disabled` adds `aria-disabled=\"true\"`.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--surface",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "pagination",
+        "pagination-content",
+        "pagination-ellipsis",
+        "pagination-item",
+        "pagination-link",
+        "pagination-next",
+        "pagination-previous",
+        "pagination-rows",
+        "pagination-rows-per-page"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "PaginationNext": {
+      "name": "PaginationNext",
+      "description": "Next-page button. The chevron comes from CSS, so children are optional.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--surface",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "pagination",
+        "pagination-content",
+        "pagination-ellipsis",
+        "pagination-item",
+        "pagination-link",
+        "pagination-next",
+        "pagination-previous",
+        "pagination-rows",
+        "pagination-rows-per-page"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "PaginationPrevious": {
+      "name": "PaginationPrevious",
+      "description": "Previous-page button. The chevron comes from CSS, so children are optional.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-height",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--surface",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "pagination",
+        "pagination-content",
+        "pagination-ellipsis",
+        "pagination-item",
+        "pagination-link",
+        "pagination-next",
+        "pagination-previous",
+        "pagination-rows",
+        "pagination-rows-per-page"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "aria-disabled"
+      ],
+      "cssVars": []
+    },
+    "Doc": {
+      "name": "Doc",
+      "description": "Printed document page rendered by the engine into a plain\ncontainer. There is no per-block update API, so a document change\ntears down and rebuilds the page, including its charts, diagrams\nand ambient cover.",
+      "jsApi": [
+        {
+          "name": "render",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "mount",
+          "type": "HTMLElement"
+        }
+      ],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--font-semibold",
+        "--leading-tight",
+        "--muted-foreground",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "doc-figure",
+        "doc-header",
+        "doc-header-badges",
+        "doc-header-eyebrow",
+        "doc-header-title",
+        "doc-html",
+        "doc-image",
+        "doc-mermaid-title",
+        "doc-section"
+      ],
+      "dataAttributes": [
+        "data-numeric"
+      ],
+      "cssVars": []
+    },
+    "PdfCover": {
+      "name": "PdfCover",
+      "description": "Print cover page matching the Doc metadata layout. A logo takes\nprecedence over the text brand. Labels default to the English\nengine strings; pass localized labels for other languages.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--accent-blue",
+        "--bg",
+        "--border",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--leading-tight",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--text-md",
+        "--text-sm",
+        "--text-xl",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "pdf-cover",
+        "pdf-cover-ambient",
+        "pdf-cover-authors",
+        "pdf-cover-brand",
+        "pdf-cover-content",
+        "pdf-cover-date",
+        "pdf-cover-logo",
+        "pdf-cover-main",
+        "pdf-cover-mark",
+        "pdf-cover-meta",
+        "pdf-cover-meta-authors",
+        "pdf-cover-meta-group",
+        "pdf-cover-meta-label",
+        "pdf-cover-rule",
+        "pdf-cover-title",
+        "pdf-cover-title-secondary"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Progress": {
+      "name": "Progress",
+      "description": "Progress bar with label and percentage output owned by the engine.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "getValue",
+          "type": "number"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "progresschange"
+      ],
+      "detailTypes": [
+        "ProgressChangeDetail"
+      ],
+      "tokensUsed": [
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius-full",
+        "--spacing-2",
+        "--spacing-3",
+        "--surface",
+        "--text-sm",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "progress",
+        "progress-header",
+        "progress-label",
+        "progress-value",
+        "progress-wrapper"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Radio": {
+      "name": "Radio",
+      "description": "CSS-only native radio. Renders the bare input; group radios with a shared `name`.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--control-box",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--foreground",
+        "--hover",
+        "--radius-full",
+        "--spacing-6",
+        "--surface",
+        "--u"
+      ],
+      "cssClasses": [
+        "radio"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ResizableGroup": {
+      "name": "ResizableGroup",
+      "description": "Split panels with draggable handles.",
+      "jsApi": [],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--foreground",
+        "--muted-foreground",
+        "--radius-full",
+        "--resizable-handles-total",
+        "--u"
+      ],
+      "cssClasses": [
+        "resizable-group",
+        "resizable-handle",
+        "resizable-handle-visible",
+        "resizable-panel",
+        "resizable-vertical"
+      ],
+      "dataAttributes": [
+        "data-default-size",
+        "data-dragging"
+      ],
+      "cssVars": []
+    },
+    "ResizableHandle": {
+      "name": "ResizableHandle",
+      "description": "ResizableHandle component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ResizablePanel": {
+      "name": "ResizablePanel",
+      "description": "ResizablePanel component from UI Library.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "ScrollArea": {
+      "name": "ScrollArea",
+      "description": "Scrollable region. Overflow defaults are rendered by the wrapper so\norientation changes apply immediately; the engine fills in the\nlocalized accessible name on mount when none is provided.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--muted-foreground",
+        "--radius-full",
+        "--u"
+      ],
+      "cssClasses": [
+        "scroll-area"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Select": {
+      "name": "Select",
+      "description": "Select listbox rendered in the engine's canonical structure. Item and group changes remount the subtree on a fresh DOM node,\nbecause the engine moves list items into its own scroll wrapper\nand caches them at mount.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "create",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "mount",
+          "type": "ElementController<SelectController> | null"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        },
+        {
+          "name": "getValue",
+          "type": "string | null"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "selectchange"
+      ],
+      "detailTypes": [
+        "SelectChangeDetail"
+      ],
+      "tokensUsed": [
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--edge-destructive",
+        "--font-normal",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--icon-size",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-8",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--z-floating"
+      ],
+      "cssClasses": [
+        "input",
+        "select",
+        "select-check",
+        "select-chevron",
+        "select-content",
+        "select-empty",
+        "select-group",
+        "select-group-label",
+        "select-hint",
+        "select-item",
+        "select-lg",
+        "select-scroll",
+        "select-search",
+        "select-search-icon",
+        "select-sm",
+        "select-trigger",
+        "select-value"
+      ],
+      "dataAttributes": [
+        "aria-invalid",
+        "aria-selected",
+        "data-highlighted",
+        "data-icon",
+        "data-open",
+        "data-placeholder",
+        "data-value"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "Separator": {
+      "name": "Separator",
+      "description": "CSS-only separator. Without children it renders a plain `<hr>`. With children it renders a ruled `div` with the content centered\nbetween the two lines.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--muted-foreground",
+        "--spacing-4",
+        "--text-xs"
+      ],
+      "cssClasses": [
+        "separator",
+        "separator-vertical"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Sheet": {
+      "name": "Sheet",
+      "description": "Edge sheet built on the modal engine. The close button is created\nby the engine, so it is never rendered here. The host stays mounted\nand visibility is engine-owned.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "open",
+          "type": "void"
+        },
+        {
+          "name": "close",
+          "type": "void"
+        },
+        {
+          "name": "toggle",
+          "type": "void"
+        },
+        {
+          "name": "isOpen",
+          "type": "boolean"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--edge",
+        "--font-semibold",
+        "--foreground",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--u",
+        "--z-dialog"
+      ],
+      "cssClasses": [
+        "sheet",
+        "sheet-bottom",
+        "sheet-close",
+        "sheet-content",
+        "sheet-description",
+        "sheet-floating",
+        "sheet-footer",
+        "sheet-header",
+        "sheet-left",
+        "sheet-right",
+        "sheet-title",
+        "sheet-top"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Sidebar": {
+      "name": "Sidebar",
+      "description": "Application sidebar shell with collapsible groups. Change the group structure\nunder a mounted sidebar by remounting it with a new key.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--border-width",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
+        "--overlay",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--width",
+        "--z-dialog",
+        "--z-floating",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "btn-icon",
+        "sidebar",
+        "sidebar-backdrop",
+        "sidebar-footer",
+        "sidebar-group",
+        "sidebar-group-content",
+        "sidebar-group-label",
+        "sidebar-group-label-text",
+        "sidebar-header",
+        "sidebar-link",
+        "sidebar-nav",
+        "sidebar-title"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-open",
+        "data-sidebar-open"
+      ],
+      "cssVars": [
+        "--width"
+      ]
+    },
+    "SidebarGroup": {
+      "name": "SidebarGroup",
+      "description": "SidebarGroup part of Sidebar. See the Sidebar page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--border-width",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
+        "--overlay",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--width",
+        "--z-dialog",
+        "--z-floating",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "btn-icon",
+        "sidebar",
+        "sidebar-backdrop",
+        "sidebar-footer",
+        "sidebar-group",
+        "sidebar-group-content",
+        "sidebar-group-label",
+        "sidebar-group-label-text",
+        "sidebar-header",
+        "sidebar-link",
+        "sidebar-nav",
+        "sidebar-title"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-open",
+        "data-sidebar-open"
+      ],
+      "cssVars": [
+        "--width"
+      ]
+    },
+    "SidebarLink": {
+      "name": "SidebarLink",
+      "description": "SidebarLink part of Sidebar. See the Sidebar page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--border-width",
+        "--duration-fast",
+        "--duration-normal",
+        "--ease-out",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--hover",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
+        "--overlay",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--text-md",
+        "--text-sm",
+        "--text-xs",
+        "--u",
+        "--width",
+        "--z-dialog",
+        "--z-floating",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "btn-icon",
+        "sidebar",
+        "sidebar-backdrop",
+        "sidebar-footer",
+        "sidebar-group",
+        "sidebar-group-content",
+        "sidebar-group-label",
+        "sidebar-group-label-text",
+        "sidebar-header",
+        "sidebar-link",
+        "sidebar-nav",
+        "sidebar-title"
+      ],
+      "dataAttributes": [
+        "aria-current",
+        "data-open",
+        "data-sidebar-open"
+      ],
+      "cssVars": [
+        "--width"
+      ]
+    },
+    "Skeleton": {
+      "name": "Skeleton",
+      "description": "CSS-only loading placeholder. Size it through `style` width and height.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--foreground",
+        "--radius",
+        "--u"
+      ],
+      "cssClasses": [
+        "skeleton"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Slider": {
+      "name": "Slider",
+      "description": "Slider whose track, fill and thumbs are built by the engine inside\nan empty host. The thumb count comes from the initial value arity.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "getValue",
+          "type": "number[]"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        },
+        {
+          "name": "getValues",
+          "type": "number[]"
+        },
+        {
+          "name": "setValues",
+          "type": "void"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "sliderchange"
+      ],
+      "detailTypes": [
+        "SliderChangeDetail"
+      ],
+      "tokensUsed": [
+        "--edge",
+        "--foreground",
+        "--icon-size",
+        "--radius-full",
+        "--surface",
+        "--u",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "slider",
+        "slider-fill",
+        "slider-thumb",
+        "slider-track"
+      ],
+      "dataAttributes": [
+        "aria-disabled",
+        "aria-orientation",
+        "data-max",
+        "data-min",
+        "data-value"
+      ],
+      "cssVars": []
+    },
+    "Spinner": {
+      "name": "Spinner",
+      "description": "CSS-only loading spinner with `role=\"status\"`. Add `aria-label` when it needs a name.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--foreground",
+        "--radius-full",
+        "--surface",
+        "--u"
+      ],
+      "cssClasses": [
+        "spinner",
+        "spinner-custom",
+        "spinner-lg",
+        "spinner-sm"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Switch": {
+      "name": "Switch",
+      "description": "CSS-only switch. State comes from the native `checked` property, so\nno `aria-checked` is rendered. Renders the bare input.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--foreground",
+        "--hover",
+        "--muted-foreground",
+        "--radius-full",
+        "--surface",
+        "--u"
+      ],
+      "cssClasses": [
+        "switch"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Table": {
+      "name": "Table",
+      "description": "CSS-only table composed from the `Table*` parts in this file.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "TableBody": {
+      "name": "TableBody",
+      "description": "TableBody part of Table. See the Table page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "TableCaption": {
+      "name": "TableCaption",
+      "description": "TableCaption part of Table. See the Table page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "TableCell": {
+      "name": "TableCell",
+      "description": "TableCell part of Table. See the Table page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "TableFooter": {
+      "name": "TableFooter",
+      "description": "TableFooter part of Table. See the Table page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "TableHead": {
+      "name": "TableHead",
+      "description": "TableHead part of Table. See the Table page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "TableHeader": {
+      "name": "TableHeader",
+      "description": "TableHeader part of Table. See the Table page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "TableRow": {
+      "name": "TableRow",
+      "description": "TableRow part of Table. See the Table page for the full API.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "TableScroll": {
+      "name": "TableScroll",
+      "description": "Horizontally scrollable, keyboard-focusable table region. Pass an `aria-label`.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "table",
+        "table-cell",
+        "table-footer",
+        "table-head",
+        "table-header",
+        "table-row"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Tabs": {
+      "name": "Tabs",
+      "description": "Tabs with engine-owned roving tabindex and panel visibility.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "create",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "mount",
+          "type": "ElementController<TabsController> | null"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "getValue",
+          "type": "string"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "tabschange"
+      ],
+      "detailTypes": [
+        "TabsChangeDetail"
+      ],
+      "tokensUsed": [
+        "--border",
+        "--control-height-sm",
+        "--duration-fast",
+        "--ease-out",
+        "--font-medium",
+        "--foreground",
+        "--icon-size",
+        "--leading-normal",
+        "--muted-foreground",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--text-md",
+        "--text-sm",
+        "--u"
+      ],
+      "cssClasses": [
+        "tabs",
+        "tabs-content",
+        "tabs-lg",
+        "tabs-line",
+        "tabs-line-full",
+        "tabs-list",
+        "tabs-sm",
+        "tabs-trigger"
+      ],
+      "dataAttributes": [
+        "aria-selected",
+        "data-value"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "Textarea": {
+      "name": "Textarea",
+      "description": "Textarea with the engine's drag-to-resize grip. The wrapper and grip\nare pre-rendered so the engine moves nothing. Changing `disabled`\nremounts the subtree, because the engine reads it once at mount.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--edge",
+        "--edge-destructive",
+        "--font-normal",
+        "--foreground",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-8",
+        "--surface",
+        "--text-md",
+        "--text-sm",
+        "--u"
+      ],
+      "cssClasses": [
+        "textarea",
+        "textarea-grip",
+        "textarea-lg",
+        "textarea-sm",
+        "textarea-wrapper"
+      ],
+      "dataAttributes": [
+        "aria-invalid"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "Toast": {
+      "name": "Toast",
+      "description": "Transient stacked notifications. Show a message with Toast.show(options) and dismiss it with Toast.dismiss(id).",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "show",
+          "type": "(options?: ToastOptions) => string"
+        },
+        {
+          "name": "dismiss",
+          "type": "(id: ToastTarget) => void"
+        },
+        {
+          "name": "promise",
+          "type": "<T>(\n promise: PromiseLike<T> | null | undefined,\n options?: PromiseToastOptions,\n ) => PromiseLike<T>"
+        },
+        {
+          "name": "update",
+          "type": "(id: ToastTarget, options: ToastOptions) => void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--destructive",
+        "--duration-normal",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--height",
+        "--info",
+        "--leading-normal",
+        "--muted-foreground",
+        "--radius",
+        "--shadow",
+        "--spacing-1",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-8",
+        "--success",
+        "--surface",
+        "--text-sm",
+        "--u",
+        "--warning",
+        "--width",
+        "--z-base",
+        "--z-floating",
+        "--z-toast"
+      ],
+      "cssClasses": [
+        "btn",
+        "btn-icon",
+        "toast",
+        "toast-actions",
+        "toast-content",
+        "toast-default",
+        "toast-description",
+        "toast-error",
+        "toast-icon",
+        "toast-info",
+        "toast-loading",
+        "toast-success",
+        "toast-title",
+        "toast-viewport",
+        "toast-warning"
+      ],
+      "dataAttributes": [
+        "data-leaving"
+      ],
+      "cssVars": [
+        "--height",
+        "--width"
+      ]
+    },
+    "ToggleGroup": {
+      "name": "ToggleGroup",
+      "description": "Single-select toggle group. The engine owns `aria-pressed` after\nmount.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        },
+        {
+          "name": "getValue",
+          "type": "string | null"
+        },
+        {
+          "name": "setValue",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [
+        "togglegroupchange"
+      ],
+      "detailTypes": [
+        "ToggleGroupChangeDetail"
+      ],
+      "tokensUsed": [
+        "--bg",
+        "--control-height-lg",
+        "--control-height-md",
+        "--control-height-sm",
+        "--duration-fast",
+        "--ease-out",
+        "--edge",
+        "--font-medium",
+        "--foreground",
+        "--hover",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--spacing-3",
+        "--surface",
+        "--text-md",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "toggle-group",
+        "toggle-group-item",
+        "toggle-group-lg",
+        "toggle-group-sm",
+        "toggle-group-vertical"
+      ],
+      "dataAttributes": [
+        "aria-pressed"
+      ],
+      "cssVars": [
+        "--control-h"
+      ]
+    },
+    "Callout": {
+      "name": "Callout",
+      "description": "CSS-only callout notice with optional icon and title.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--destructive",
+        "--font-semibold",
+        "--foreground",
+        "--info",
+        "--radius",
+        "--spacing-1",
+        "--spacing-3",
+        "--spacing-4",
+        "--success",
+        "--text-sm",
+        "--u",
+        "--warning"
+      ],
+      "cssClasses": [
+        "callout",
+        "callout-body",
+        "callout-danger",
+        "callout-icon",
+        "callout-success",
+        "callout-title",
+        "callout-warning"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Center": {
+      "name": "Center",
+      "description": "Centers content on both axes.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [],
+      "cssClasses": [
+        "center",
+        "center-screen"
+      ],
+      "dataAttributes": [
+        "data-icon",
+        "data-theme"
+      ],
+      "cssVars": []
+    },
+    "Chip": {
+      "name": "Chip",
+      "description": "CSS-only small mono label, used for types, tokens and status markers.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--destructive",
+        "--edge",
+        "--font-medium",
+        "--font-mono",
+        "--foreground",
+        "--hover",
+        "--info",
+        "--radius",
+        "--spacing-1",
+        "--spacing-2",
+        "--success",
+        "--surface",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "chip",
+        "chip-accent",
+        "chip-danger",
+        "chip-success"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Cluster": {
+      "name": "Cluster",
+      "description": "Wrapping horizontal row for related items.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--spacing-2"
+      ],
+      "cssClasses": [
+        "cluster"
+      ],
+      "dataAttributes": [
+        "data-icon",
+        "data-theme"
+      ],
+      "cssVars": []
+    },
+    "CodeInline": {
+      "name": "CodeInline",
+      "description": "CSS-only inline code on a subtle surface.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--font-mono",
+        "--foreground",
+        "--radius",
+        "--text-xs",
+        "--u"
+      ],
+      "cssClasses": [
+        "code-inline"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Container": {
+      "name": "Container",
+      "description": "Caps width and centers horizontally.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--u"
+      ],
+      "cssClasses": [
+        "container"
+      ],
+      "dataAttributes": [
+        "data-icon",
+        "data-theme"
+      ],
+      "cssVars": []
+    },
+    "Grid": {
+      "name": "Grid",
+      "description": "Responsive grid utility with intrinsic columns.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--spacing-4",
+        "--u",
+        "--grid-min"
+      ],
+      "cssClasses": [
+        "grid",
+        "grid-cards"
+      ],
+      "dataAttributes": [
+        "data-icon",
+        "data-theme"
+      ],
+      "cssVars": []
+    },
+    "Heading": {
+      "name": "Heading",
+      "description": "Typography heading from the library scale.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--text-xl",
+        "--text-md",
+        "--text-sm",
+        "--leading-tight",
+        "--font-semibold"
+      ],
+      "cssClasses": [
+        "heading-1",
+        "heading-2",
+        "heading-3"
+      ],
+      "dataAttributes": [
+        "data-icon",
+        "data-theme"
+      ],
+      "cssVars": []
+    },
+    "PageLayout": {
+      "name": "PageLayout",
+      "description": "Three-column app shell: sidebar, centered content and right rail. The sidebar keeps its own mobile off-canvas behavior.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--bg",
+        "--border",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--spacing-8",
+        "--u",
+        "--z-sticky"
+      ],
+      "cssClasses": [
+        "page-layout",
+        "page-layout-bar",
+        "page-layout-content",
+        "page-layout-main",
+        "page-layout-toc"
+      ],
+      "dataAttributes": [],
+      "cssVars": []
+    },
+    "Preview": {
+      "name": "Preview",
+      "description": "Isolated example frame that fills its container and mirrors\nthe host theme. Width and theme are owned by the container and\nthe app shell, not by the preview. Pass the library stylesheet text through `stylesheet` so the\nframe document renders with the design system.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--duration-fast",
+        "--ease-out",
+        "--font-medium",
+        "--foreground",
+        "--muted-foreground",
+        "--radius",
+        "--spacing-2",
+        "--spacing-3",
+        "--spacing-4",
+        "--spacing-6",
+        "--surface",
+        "--text-sm",
+        "--u"
+      ],
+      "cssClasses": [
+        "code-block",
+        "code-block-content",
+        "preview",
+        "preview-code",
+        "preview-code-body",
+        "preview-code-toggle",
+        "preview-demo-block",
+        "preview-frame",
+        "preview-stage"
+      ],
+      "dataAttributes": [
+        "data-theme"
+      ],
+      "cssVars": []
+    },
+    "Stack": {
+      "name": "Stack",
+      "description": "Vertical flex layout utility. The container owns the spacing.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--spacing-2",
+        "--spacing-4",
+        "--spacing-8"
+      ],
+      "cssClasses": [
+        "stack",
+        "stack-md",
+        "stack-lg"
+      ],
+      "dataAttributes": [
+        "data-icon",
+        "data-theme"
+      ],
+      "cssVars": []
+    },
+    "Text": {
+      "name": "Text",
+      "description": "Text in the library type scale.",
+      "jsApi": [],
+      "controllerApi": [],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--text-sm",
+        "--text-xs",
+        "--leading-normal",
+        "--muted-foreground"
+      ],
+      "cssClasses": [
+        "body",
+        "detail",
+        "caption"
+      ],
+      "dataAttributes": [
+        "data-icon",
+        "data-theme"
+      ],
+      "cssVars": []
+    },
+    "Toc": {
+      "name": "Toc",
+      "description": "Scroll-spy table of contents. The engine marks the link whose\nsection is in view with aria-current.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--font-medium",
+        "--font-semibold",
+        "--foreground",
+        "--muted-foreground",
+        "--spacing-1",
+        "--spacing-3",
+        "--spacing-6",
+        "--text-sm"
+      ],
+      "cssClasses": [
+        "toc",
+        "toc-link",
+        "toc-list",
+        "toc-title"
+      ],
+      "dataAttributes": [
+        "aria-current"
+      ],
+      "cssVars": []
+    },
+    "Resizable": {
+      "name": "Resizable",
+      "description": "Split panels separated by draggable handles. Drag a handle, or focus it and use the keyboard, to resize the panels.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "ElementController<TController, TElement>[]"
+        },
+        {
+          "name": "of",
+          "type": "ElementController<TController, TElement> | undefined"
+        },
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "controllerApi": [
+        {
+          "name": "destroy",
+          "type": "void"
+        }
+      ],
+      "coreEvents": [],
+      "detailTypes": [],
+      "tokensUsed": [
+        "--border",
+        "--foreground",
+        "--muted-foreground",
+        "--radius-full",
+        "--resizable-handles-total",
+        "--u"
+      ],
+      "cssClasses": [
+        "resizable-group",
+        "resizable-handle",
+        "resizable-handle-visible",
+        "resizable-panel",
+        "resizable-vertical"
+      ],
+      "dataAttributes": [
+        "data-default-size",
+        "data-dragging"
+      ],
+      "cssVars": []
+    }
+  },
+  "tokens": [
+    {
+      "name": "--font-sans",
+      "value": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
+    },
+    {
+      "name": "--font-mono",
+      "value": "\"Ioskeley Mono\", ui-monospace, SFMono-Regular, monospace"
+    },
+    {
+      "name": "--u",
+      "value": "0.25rem"
+    },
+    {
+      "name": "--page-width-xs",
+      "value": "480px"
+    },
+    {
+      "name": "--page-width-sm",
+      "value": "640px"
+    },
+    {
+      "name": "--page-width-md",
+      "value": "768px"
+    },
+    {
+      "name": "--page-width-lg",
+      "value": "1024px"
+    },
+    {
+      "name": "--page-width-xl",
+      "value": "1280px"
+    },
+    {
+      "name": "--page-width-2xl",
+      "value": "1536px"
+    },
+    {
+      "name": "--page-width-full",
+      "value": "none"
+    },
+    {
+      "name": "--page-width",
+      "value": "var(--page-width-lg)"
+    },
+    {
+      "name": "--text-xs",
+      "value": "calc(var(--u) * 3)"
+    },
+    {
+      "name": "--text-table",
+      "value": "calc(var(--u) * 3.25)"
+    },
+    {
+      "name": "--text-sm",
+      "value": "calc(var(--u) * 3.5)"
+    },
+    {
+      "name": "--text-md",
+      "value": "calc(var(--u) * 4)"
+    },
+    {
+      "name": "--text-lg",
+      "value": "calc(var(--u) * 5)"
+    },
+    {
+      "name": "--text-xl",
+      "value": "calc(var(--u) * 6)"
+    },
+    {
+      "name": "--font-normal",
+      "value": "400"
+    },
+    {
+      "name": "--font-medium",
+      "value": "500"
+    },
+    {
+      "name": "--font-semibold",
+      "value": "600"
+    },
+    {
+      "name": "--leading-tight",
+      "value": "1.2"
+    },
+    {
+      "name": "--leading-normal",
+      "value": "1.5"
+    },
+    {
+      "name": "--control-height-sm",
+      "value": "calc(var(--u) * 6)"
+    },
+    {
+      "name": "--control-height-md",
+      "value": "calc(var(--u) * 7)"
+    },
+    {
+      "name": "--control-height-lg",
+      "value": "calc(var(--u) * 8.5)"
+    },
+    {
+      "name": "--control-height",
+      "value": "var(--control-height-md)"
+    },
+    {
+      "name": "--control-box",
+      "value": "calc(var(--u) * 4)"
+    },
+    {
+      "name": "--icon-size",
+      "value": "calc(var(--u) * 3.5)"
+    },
+    {
+      "name": "--border-width",
+      "value": "1px"
+    },
+    {
+      "name": "--spacing-1",
+      "value": "calc(var(--u) * 1)"
+    },
+    {
+      "name": "--spacing-2",
+      "value": "calc(var(--u) * 2)"
+    },
+    {
+      "name": "--spacing-3",
+      "value": "calc(var(--u) * 3)"
+    },
+    {
+      "name": "--spacing-4",
+      "value": "calc(var(--u) * 4)"
+    },
+    {
+      "name": "--spacing-6",
+      "value": "calc(var(--u) * 6)"
+    },
+    {
+      "name": "--spacing-8",
+      "value": "calc(var(--u) * 8)"
+    },
+    {
+      "name": "--radius",
+      "value": "calc(var(--u) * 2)"
+    },
+    {
+      "name": "--radius-full",
+      "value": "999px"
+    },
+    {
+      "name": "--duration-fast",
+      "value": "120ms"
+    },
+    {
+      "name": "--duration-normal",
+      "value": "200ms"
+    },
+    {
+      "name": "--ease-out",
+      "value": "cubic-bezier(0, 0, 0.2, 1)"
+    },
+    {
+      "name": "--z-base",
+      "value": "0"
+    },
+    {
+      "name": "--z-sticky",
+      "value": "10"
+    },
+    {
+      "name": "--z-floating",
+      "value": "20"
+    },
+    {
+      "name": "--z-dialog",
+      "value": "30"
+    },
+    {
+      "name": "--z-toast",
+      "value": "40"
+    },
+    {
+      "name": "--bg",
+      "value": "#212527"
+    },
+    {
+      "name": "--foreground",
+      "value": "#d3d9da"
+    },
+    {
+      "name": "--surface",
+      "value": "#2a2f32"
+    },
+    {
+      "name": "--muted-foreground",
+      "value": "#98a4a6"
+    },
+    {
+      "name": "--accent-rose",
+      "value": "#f7abd1"
+    },
+    {
+      "name": "--accent-blue",
+      "value": "#79bcf6"
+    },
+    {
+      "name": "--accent-sky",
+      "value": "#aceafe"
+    },
+    {
+      "name": "--accent-cyan",
+      "value": "#34daca"
+    },
+    {
+      "name": "--accent-green",
+      "value": "#89e28d"
+    },
+    {
+      "name": "--accent-lilac",
+      "value": "#bfbafa"
+    },
+    {
+      "name": "--accent-yellow",
+      "value": "#e3b341"
+    },
+    {
+      "name": "--accent-orange",
+      "value": "#eca25c"
+    },
+    {
+      "name": "--accent-red",
+      "value": "#ff7a7a"
+    },
+    {
+      "name": "--info",
+      "value": "var(--accent-blue)"
+    },
+    {
+      "name": "--destructive",
+      "value": "var(--accent-red)"
+    },
+    {
+      "name": "--success",
+      "value": "var(--accent-green)"
+    },
+    {
+      "name": "--warning",
+      "value": "var(--accent-yellow)"
+    },
+    {
+      "name": "--border",
+      "value": "#363b3e"
+    },
+    {
+      "name": "--hover",
+      "value": "#32383b"
+    },
+    {
+      "name": "--chart-grid",
+      "value": "#4a5558"
+    },
+    {
+      "name": "--overlay",
+      "value": "rgb(0 0 0 / 0.35)"
+    },
+    {
+      "name": "--selection",
+      "value": "#394b5b"
+    },
+    {
+      "name": "--selection-foreground",
+      "value": "var(--foreground)"
+    },
+    {
+      "name": "--edge",
+      "value": "inset 0 0 0 1px rgba(211, 217, 218, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.04)"
+    },
+    {
+      "name": "--edge-destructive",
+      "value": "inset 0 0 0 1px color-mix(in srgb, var(--destructive) 28%, transparent),\n        inset 0 1px 0 color-mix(in srgb, var(--destructive) 6%, transparent)"
+    },
+    {
+      "name": "--shadow",
+      "value": "0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 0 0 / 0.45)"
+    }
+  ]
+}

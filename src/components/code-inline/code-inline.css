@@ -1,0 +1,9 @@
+.code-inline {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
+    padding: calc(var(--u) * 0.5) calc(var(--u) * 1.5);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--foreground) 8%, transparent);
+    color: var(--foreground);
+}

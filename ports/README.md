@@ -7,6 +7,7 @@ One design system, one renderer, one directory per delivery target.
 | `web/` | `index.html`, `app.js` | `npm run dev` / `npm run build` | `ports/web/dist/` |
 | `pdf/` | `export.mjs` | `npm run export` | `ports/pdf/out/web.pdf` |
 | `png/` | `export.mjs` | `npm run export` (catalog), `npm run png -- --template code` (posts) | `ports/png/out/` |
+| `react/` | `src/*.tsx` wrappers over the built ESM engine | `npm run build:react`, demo via `npm run dev:react` | `ports/react/dist/` |
 
 `ports/web/dist/` is the shared artifact: PDF and PNG consume it, so a
 component change reaches both without per-port edits. The examples in

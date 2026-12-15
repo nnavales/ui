@@ -35,12 +35,12 @@ Three CSS entry points ship:
 - `styles.css`: the full bundle, tokens plus every component.
 - `core.css`: tokens, themes and base only. Import it once if you load
   component CSS yourself.
-- `pdf.css`: the PDF bundle. Foundation plus document components only
-  (tables, cards, charts, code blocks, figures), with the print layer
-  applied last: white paper, physical `--u` scale, page-break rules.
-  Use it alone when generating documents, no screen-only CSS ships.
-  It also carries the optional `pdf-cover` utility: brand or logo, title,
-  authors, publish date and acknowledgments, every slot optional.
+- `pdf.css`: the PDF bundle for documents. Foundation plus the document
+  components only (paper, cover, tables, cards, charts, code blocks,
+  diagrams), with the print layer last: white paper, the library-owned
+  A4 page format, a centered page-number footer, pairwise section
+  rhythm and page-break rules. Use it alone when generating documents;
+  no screen-only CSS ships. See "PDF documents" below.
 
 Themes are scopes, not builds. Dark is the default. Light is opt-in:
 
@@ -50,6 +50,47 @@ Themes are scopes, not builds. Dark is the default. Light is opt-in:
 
 Sizes are per control: `sm` / `lg` classes such as `.btn-sm`, `.input-lg`,
 `.select-sm`. Default is `md`, with no class.
+
+## PDF documents
+
+Documents are built from the `Doc` model and rendered with
+`pdf.css` — see [docs/PDF.md](docs/PDF.md) for the quickstart, the
+full model (metadata, header, sections, blocks, inline links, page
+breaks) and the library-owned page format.
+
+## PNG posts
+
+Social post images are HTML templates in `ports/png/`, exported with
+`npm run png` — see [docs/PNG.md](docs/PNG.md) for the templates,
+canvas sizes, fixed layout and export flags.
+
+## React
+
+The React entry (`ui-library/react`, requires the `react` peer) wraps the
+same engine. Import the CSS once as above, then use components:
+
+```tsx
+import { Select, Modal, Toast } from "ui-library/react";
+import "ui-library/styles.css";
+
+<Select
+  placeholder="Pick a fruit"
+  items={[{ value: "apple", label: "Apple" }]}
+  onValueChange={(detail) => detail.value}
+  ref={selectControllerRef}
+/>
+```
+
+Wrappers consume the component API: refs expose the engine controller
+(`open`, `getValue`, `setValue`, and so on), change events arrive as
+`onValueChange` / `onAction` / `onOpenChange` callbacks with the same
+detail the vanilla events carry, and imperative APIs such as
+`Toast.show` are unchanged. `Chart` and `CodeBlock` load their optional
+peers (ECharts, Prism) on the client when they mount, so no extra
+scripts are needed. Wrappers render their markup on the server and
+mount the engine in effects, so server rendering works out of the box.
+`Modal` is the unstyled primitive (give its inner content the fixed
+panel treatment shown in the stories); `Dialog` is the styled variant.
 
 ## Optional peers
 
@@ -82,10 +123,12 @@ for pages that do not use modules.
 
 ```bash
 npm run dev      # catalog with hot reload
+npm run dev:react # React demo with hot reload
 npm run check    # token contract, locale and types
 npm test         # rebuild, check-web, then the browser suite
 npm run build    # every artifact plus browser assertions
 npm run export   # PDF and PNG from the built catalog
+npm run png -- --template code   # social post PNGs (2048x1152, both themes)
 ```
 
 Design rules, architecture and responsive guidance live in `docs/`.

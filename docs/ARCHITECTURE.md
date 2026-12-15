@@ -4,7 +4,7 @@
 |---|---|---|
 | `src/` | Tokens, styles, components, public API | Yes |
 | `examples/` | Stories consumed by the catalog | Yes |
-| `ports/` | Delivery targets: web, PDF, PNG | Yes |
+| `ports/` | Delivery targets: web, PDF, PNG, React wrappers | Yes |
 | `system/` | Generated artifacts, build scripts | Only `scripts/` |
 | `docs/` | This documentation and license texts | Yes |
 | `vendor/` | Frozen third-party files | No |
@@ -98,6 +98,7 @@ not copied to `dist`.
 | `npm test` | Rebuilds, runs `check-web`, then the browser suite in `tests/` |
 | `npm run build` | Regenerates every artifact and asserts computed sizes in a browser |
 | `npm run export` | Produces PDF and PNG from the built catalog |
+| `npm run png` | Produces social post PNGs (2048x1152, both themes) from `ports/png/` templates |
 | `npm run dist` | Builds only publishable artifacts (no browser, no catalog) |
 
 PDF and PNG render the same built page with `@media print`, `@page`

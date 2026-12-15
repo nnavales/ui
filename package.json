@@ -1,6 +1,6 @@
 {
   "name": "ui-library",
-  "version": "2.0.0",
+  "version": "0.0.1",
   "description": "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system.",
   "author": "Nahuel Navales",
   "type": "module",
@@ -24,17 +24,42 @@
     "./prism.js": "./system/dist/prism.js",
     "./echarts.js": "./system/dist/echarts.js",
     "./package.json": "./package.json",
-    "./bundle.js": "./system/dist/ui-library.js"
+    "./bundle.js": "./system/dist/ui-library.js",
+    "./react": {
+      "types": "./ports/react/dist/index.d.ts",
+      "import": "./ports/react/dist/index.js",
+      "default": "./ports/react/dist/index.js"
+    },
+    "./svelte": {
+      "types": "./ports/svelte/dist/index.d.ts",
+      "svelte": "./ports/svelte/dist/index.js",
+      "import": "./ports/svelte/dist/index.js",
+      "default": "./ports/svelte/dist/index.js"
+    }
   },
   "files": [
     "docs/",
     "system/dist/",
+    "ports/react/dist/",
+    "ports/svelte/dist/",
     "cli.mjs",
     "ports/png/*.html",
     "ports/png/post.css",
     "ports/png/export.mjs",
     "ports/png/examples/"
   ],
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "svelte": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
+  },
   "sideEffects": [
     "**/*.css",
     "system/dist/esm/vendor-modules.js"
@@ -43,12 +68,20 @@
   "engines": {
     "node": ">=20"
   },
-  "dependencies": {
-    "playwright-core": "^1.65.1"
-  },
   "devDependencies": {
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svelte": "^5.61.0",
     "typescript": "^7.0.2",
+    "typescript5": "npm:typescript@^5.9.3",
     "vite": "^8.3.8"
   },
   "allowScripts": {
@@ -56,6 +89,14 @@
   },
   "scripts": {
     "dev": "node system/scripts/run.mjs dist && vite --config ports/web/vite.config.js",
+    "dev:react": "node system/scripts/run.mjs dist && vite --config ports/react/demo/vite.config.js",
+    "build:react": "node system/scripts/run.mjs react",
+    "build:svelte": "node system/scripts/run.mjs svelte",
+    "dev:svelte": "node system/scripts/run.mjs dist && vite --config ports/svelte/demo/vite.config.js",
+    "dev:docs": "node system/scripts/run.mjs dist && vite --config ports/docs/vite.config.js",
+    "build:docs": "node system/scripts/run.mjs docs",
+    "build:api": "node system/scripts/run.mjs api",
+    "lint:docs": "node system/scripts/lint-docs.mjs",
     "check": "node system/scripts/run.mjs check",
     "audit:attributes": "node system/scripts/audit-attributes.mjs",
     "build": "node system/scripts/run.mjs build",

@@ -117,8 +117,58 @@ const ensureDetachObserver = (): void => {
  detachObserver.observe(document.body, { childList: true, subtree: true });
 };
 
+// Registered on first open, not at import time, so the module stays
+// importable in non-DOM environments (SSR). The handler is a no-op
+// while the stack is empty, so late registration changes no behavior.
+let globalKeydownRegistered = false;
+const ensureGlobalKeydown = (): void => {
+ if (globalKeydownRegistered) return;
+ globalKeydownRegistered = true;
+ document.addEventListener("keydown", (event: KeyboardEvent) => {
+  prune();
+  if (!stack.length) return;
+  const host = stack[stack.length - 1];
+
+  if (event.key === "Escape") {
+  // A floating layer inside the dialog owns Escape first; closing the
+  // dialog at the same time leaves focus on a removed element.
+  const openLayer = document.querySelector(
+  '.dropdown-menu[data-open], .context-menu[data-open], .popover[data-open], ' +
+  '.tooltip[data-open], .hover-card[data-open], ' +
+  '.select[data-open], .combobox[data-open]'
+  );
+  if (openLayer && host.contains(openLayer)) return;
+  event.preventDefault();
+  close(host);
+  return;
+  }
+
+  if (event.key === "Tab") {
+  const items = focusable(host);
+  if (!items.length) {
+  event.preventDefault();
+  return;
+  }
+  const first = items[0];
+  const last = items[items.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+  event.preventDefault();
+  last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+  event.preventDefault();
+  first.focus();
+  } else if (!host.contains(document.activeElement)) {
+  event.preventDefault();
+  first.focus();
+  }
+  }
+ });
+};
+
 const open = (host: HTMLElement | null | undefined, trigger?: HTMLElement | null): void => {
  if (!host) return;
+ ensureGlobalKeydown();
  const modalHost = host;
  if (stack.includes(modalHost)) return;
  ensureDetachObserver();
@@ -181,47 +231,6 @@ const close = (host: HTMLElement | null | undefined): void => {
 
  emit(modalHost, "modalchange", { open: false } satisfies ModalChangeDetail);
 };
-
-document.addEventListener("keydown", (event: KeyboardEvent) => {
- prune();
- if (!stack.length) return;
- const host = stack[stack.length - 1];
-
- if (event.key === "Escape") {
- // A floating layer inside the dialog owns Escape first; closing the
- // dialog at the same time leaves focus on a removed element.
- const openLayer = document.querySelector(
- '.dropdown-menu[data-open], .context-menu[data-open], .popover[data-open], ' +
- '.tooltip[data-open], .hover-card[data-open], ' +
- '.select[data-open], .combobox[data-open]'
- );
- if (openLayer && host.contains(openLayer)) return;
- event.preventDefault();
- close(host);
- return;
- }
-
- if (event.key === "Tab") {
- const items = focusable(host);
- if (!items.length) {
- event.preventDefault();
- return;
- }
- const first = items[0];
- const last = items[items.length - 1];
-
- if (event.shiftKey && document.activeElement === first) {
- event.preventDefault();
- last.focus();
- } else if (!event.shiftKey && document.activeElement === last) {
- event.preventDefault();
- first.focus();
- } else if (!host.contains(document.activeElement)) {
- event.preventDefault();
- first.focus();
- }
- }
-});
 
 export type ModalApi = ComponentApi<ModalHost, ModalController> & {
  open(host: HTMLElement | null | undefined, trigger?: HTMLElement | null): void;

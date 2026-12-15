@@ -1,0 +1,87 @@
+/* One container, one surface. The stage and the code area share the
+   same background; only a hairline separates the collapsible code. */
+.preview {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 2px);
+    background: var(--surface);
+}
+
+.preview-stage {
+    display: grid;
+    place-items: center;
+    padding: var(--spacing-6);
+}
+
+.preview-frame {
+    display: block;
+    width: 100%;
+    height: calc(var(--u) * 50);
+    border: 0;
+    background: transparent;
+}
+
+.preview-code {
+    border-block-start: 1px solid var(--border);
+}
+
+.preview-code-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-4);
+    cursor: pointer;
+    list-style: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--muted-foreground);
+    user-select: none;
+}
+
+.preview-code-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.preview-code-toggle:hover {
+    color: var(--foreground);
+}
+
+.preview-code-toggle svg {
+    width: calc(var(--u) * 4);
+    height: calc(var(--u) * 4);
+    transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.preview-code[open] .preview-code-toggle svg {
+    transform: rotate(180deg);
+}
+
+.preview-code-body {
+    padding: 0 var(--spacing-4) var(--spacing-4);
+}
+
+.preview-code .code-block {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.preview-code .code-block-content {
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+}
+
+.preview-code .code-block-content code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.preview-demo-block {
+    width: min(100%, calc(var(--u) * 90));
+}
