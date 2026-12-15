@@ -368,13 +368,21 @@ main.page {
   inline-size: calc(var(--u) * 70);
 }
 @media (min-width: 90em) {
-  .doc-web-side-toc,
-  .doc-web-meta { display: block; }
+  .doc-web-side-toc { display: block; }
+  .doc-web-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
 }
 .doc-web-side-list {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  block-size: 100%;
 }
 .doc-web-side-link {
   display: flex;
@@ -512,6 +520,8 @@ main.page {
   var panel = document.querySelector("[data-web-toc-panel]");
   var list = document.querySelector("[data-web-toc-list]");
   var sideList = document.querySelector("[data-web-side-list]");
+  var sideToc = document.querySelector("[data-web-side-toc]");
+  var metaPanel = document.querySelector(".doc-web-meta");
   var numEl = document.querySelector("[data-web-toc-num]");
   var titleEl = document.querySelector("[data-web-toc-title]");
   var sections = Array.prototype.slice.call(document.querySelectorAll("main.page > .doc-section"));
@@ -602,6 +612,23 @@ main.page {
     clearTimeout(tocTimer);
     tocTimer = setTimeout(function () { toc.hidden = true; }, 190);
   }
+  // Align both side panels with the hero visual: same top, same height.
+  function syncSidePanels() {
+    if (!sideToc || !metaPanel) return;
+    var hero = document.querySelector(".doc-web-hero");
+    if (!hero) return;
+    var heroTop = hero.getBoundingClientRect().top + window.scrollY;
+    var heroH = hero.getBoundingClientRect().height;
+    [sideToc, metaPanel].forEach(function (panel) {
+      panel.style.height = "";
+      panel.style.top = "";
+      if (getComputedStyle(panel).display === "none") return;
+      panel.style.top = heroTop + "px";
+      panel.style.height = Math.min(panel.scrollHeight, heroH) + "px";
+    });
+  }
+  window.addEventListener("resize", syncSidePanels);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncSidePanels);
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -629,6 +656,7 @@ main.page {
     if (e.key !== "Escape") return;
     if (!panel.hidden) closeList(); else hideToc();
   });
+  syncSidePanels();
   onScroll();
 })();
 `;
