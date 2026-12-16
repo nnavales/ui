@@ -1,5 +1,7 @@
 /* Sidebar: sticky documentation navigation that turns into an off-canvas
-   panel on narrow screens. The open state lives on body[data-sidebar-open]. */
+   panel on narrow screens. Open state lives on body[data-sidebar-open]
+   (narrow screens) and collapsed state on body[data-sidebar-collapsed]
+   (wide screens, where the panel is hidden entirely). */
 
 .sidebar {
     --width: calc(var(--u) * 60);
@@ -13,6 +15,36 @@
     height: 100dvh;
     background: var(--bg);
     border-inline-end: 1px solid var(--border);
+}
+
+@media (min-width: 801px) {
+    body[data-sidebar-collapsed] .sidebar {
+        --width: calc(var(--u) * 13);
+    }
+
+    body[data-sidebar-collapsed] .sidebar-title,
+    body[data-sidebar-collapsed] .sidebar-footer,
+    body[data-sidebar-collapsed] .sidebar-group-label {
+        display: none;
+    }
+
+    body[data-sidebar-collapsed] .sidebar-header {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    body[data-sidebar-collapsed] .sidebar-link:not(:has(svg)) {
+        display: none;
+    }
+
+    body[data-sidebar-collapsed] .sidebar-link:has(svg) {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    body[data-sidebar-collapsed] .sidebar-link:has(svg) > span:not(:has(> svg)) {
+        display: none;
+    }
 }
 
 .sidebar-header {
@@ -31,6 +63,12 @@
 
 .sidebar-header .btn-icon:hover {
     color: var(--foreground);
+}
+
+/* The collapse toggle carries aria-expanded like a popup trigger, but it
+   is a layout toggle: it must not keep the hover background at rest. */
+.sidebar-header .btn[aria-expanded="true"]:not(:hover) {
+    background: transparent;
 }
 
 .sidebar-header .btn-icon > svg {
@@ -190,7 +228,7 @@ button.sidebar-group-label:focus-visible::after {
     background: var(--overlay);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 800px) {
     .sidebar {
         position: fixed;
         inset-block: 0;

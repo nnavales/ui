@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Docs dogfooding lint, adapted from the spec to this vanilla codebase:
-// - ports/docs ships no CSS files of its own and no <style> blocks.
+// - apps/docs ships no CSS files of its own and no <style> blocks.
 // - Docs code carries no style= attributes. Styling and layout come
 //   from library classes and layout primitives only.
 // - Every class used in docs markup must exist in the library CSS
@@ -12,7 +12,7 @@ import { resolve, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const DOCS = resolve(ROOT, "ports/docs");
+const DOCS = resolve(ROOT, "apps/docs");
 const errors = [];
 
 const walk = (dir) =>
@@ -26,7 +26,7 @@ const cssFiles = walk(DOCS).filter((f) => f.endsWith(".css"));
 for (const file of cssFiles) errors.push(`css file in docs: ${relative(ROOT, file)}`);
 
 const indexHtml = readFileSync(resolve(DOCS, "index.html"), "utf8");
-if (/<style[\s>]/i.test(indexHtml)) errors.push("ports/docs/index.html contains a <style> block");
+if (/<style[\s>]/i.test(indexHtml)) errors.push("apps/docs/index.html contains a <style> block");
 
 const libraryCss = readFileSync(resolve(ROOT, "system/dist/ui-library.css"), "utf8");
 const libraryClasses = new Set(

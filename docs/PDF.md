@@ -43,10 +43,13 @@ footer on content pages. Opt out of the footer only:
 
 ## Data fields
 
-A data file is one DocDocument: `{ metadata, header?, sections[] }`
-plus the shared fields below. Unknown fields and missing required
-fields fail the export with the field names, including fields inside
-sections and blocks — fix the JSON and re-run.
+A data file is one DocDocument: `{ header, sections[], metadata? }`
+plus the shared fields below. `header` (with its `title`) and
+`sections` are required on every document. `metadata` is optional:
+without it the cover shows only the header title. Unknown fields and
+missing required fields fail the export with the field names,
+including fields inside sections and blocks — fix the JSON and
+re-run.
 
 - `sections[]`: `{ id?, title?, children[] }`, nestable without limit.
   Sections without `id` get a generated anchor (`sec-2-1`, by position)
@@ -70,10 +73,14 @@ resolve from the theme at render time; hex stays fixed.
 
 ### Metadata
 
+Optional. Cover extras only: brand or logo, subtitle, authors, date,
+web panel extras, accent, and the web copy hero image. The document
+title itself lives in `header.title`, and the print cover takes its
+title from there, so nothing repeats.
+
 | Field | Type | Notes |
 | --- | --- | --- |
-| `title` | `string` (required) | Cover title, primary color |
-| `subtitle?` | `string` | Continues the title, secondary color, joined with `": "` |
+| `subtitle?` | `string` | Continues the header title on the print cover, secondary color, joined with `": "` |
 | `brand?` | `string` | Text mark, shown only when `logo` is absent |
 | `logo?` | `string` (src) | Image mark; replaces `brand` entirely |
 | `cover?` | `string` (src) | Cover image for the web copy hero. Body images are never reused as hero; without `cover` the hero is the ambient visual |
@@ -84,12 +91,14 @@ resolve from the theme at render time; hex stays fixed.
 
 ### Header
 
-Optional block after the cover, outside the sections:
+Required opening block after the cover, outside the sections. Its
+title is the document title everywhere: print cover, web copy
+heading, and browser tab.
 
 | Field | Type | Notes |
 | --- | --- | --- |
 | `kicker?` | `string` | Small caps label above the title |
-| `title` | `string` (required) | Block title |
+| `title` | `string` (required) | Document title. Also rendered as the print cover title |
 | `intro?` | `string` | Opening paragraph |
 | `badges?` | `string[]` | Pill badges under the intro |
 
@@ -196,11 +205,11 @@ npm run pdf -- --data ports/pdf/template.json --out ports/pdf/out/doc.pdf --html
 ```js
 UI.Doc.mount(document.getElementById("doc"), {
   metadata: {
-    title: "Labor market impacts of AI",
     subtitle: "A new measure and early evidence",
     authors: [{ name: "Maxim Massenkoff" }, { name: "Peter McCrory" }],
     publishedAt: "March 5, 2026",
   },
+  header: { title: "Labor market impacts of AI" },
   sections: [
     {
       title: "Key findings",

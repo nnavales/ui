@@ -1,0 +1,204 @@
+<script lang="ts">
+  import * as UiSvelte from "ui-library/svelte";
+
+  export interface SpecimenHostProps {
+    componentName: string;
+    targetComponent: string | null;
+    props: Record<string, unknown>;
+    children?: string | null;
+    html?: string | null;
+  }
+
+  let { componentName, targetComponent, props, children = null, html = null }: SpecimenHostProps = $props();
+  let overlayOpen = $state(false);
+
+  const Resolved = $derived(
+    targetComponent ? ((UiSvelte as Record<string, unknown>)[targetComponent] as never) : null,
+  );
+</script>
+
+{#snippet triggerBtn()}
+  <UiSvelte.Button>Trigger</UiSvelte.Button>
+{/snippet}
+
+{#snippet popoverContent()}
+  <span>{componentName} content</span>
+{/snippet}
+
+{#snippet textChild()}
+  {children}
+{/snippet}
+
+{#snippet accOne()}
+  Content one
+{/snippet}
+
+{#snippet accTwo()}
+  Content two
+{/snippet}
+
+{#snippet tabOne()}
+  First panel
+{/snippet}
+
+{#snippet tabTwo()}
+  Second panel
+{/snippet}
+
+{#if targetComponent === null || html}
+  <div>
+    {@html html ?? ""}
+  </div>
+{:else if componentName === "Stack" || componentName === "Center" || componentName === "Grid" || componentName === "Cluster" || componentName === "Container"}
+  {@const LayoutComp = Resolved as any}
+  <LayoutComp {...props}>
+    <UiSvelte.Badge>One</UiSvelte.Badge>
+    <UiSvelte.Badge>Two</UiSvelte.Badge>
+  </LayoutComp>
+{:else if componentName === "Toast"}
+  <UiSvelte.Button
+    onclick={() =>
+      UiSvelte.Toast.show({
+        title: "Saved",
+        ...(props.type ? { type: props.type as UiSvelte.ToastType } : {}),
+      })}
+  >
+    Show toast
+  </UiSvelte.Button>
+{:else if componentName === "Resizable"}
+  <UiSvelte.ResizableGroup {...props}>
+    <UiSvelte.ResizablePanel defaultSize={50}>Panel A</UiSvelte.ResizablePanel>
+    <UiSvelte.ResizableHandle />
+    <UiSvelte.ResizablePanel defaultSize={50}>Panel B</UiSvelte.ResizablePanel>
+  </UiSvelte.ResizableGroup>
+{:else if componentName === "Dialog" || componentName === "Modal" || componentName === "Sheet"}
+  {@const Overlay = Resolved as any}
+  <UiSvelte.Button onclick={() => (overlayOpen = true)}>Open {componentName}</UiSvelte.Button>
+  <Overlay
+    {...props}
+    open={overlayOpen}
+    onOpenChange={(detail: { open: boolean }) => (overlayOpen = detail.open)}
+  >
+    {children ?? `${componentName} content.`}
+  </Overlay>
+{:else if componentName === "Accordion"}
+  <UiSvelte.Accordion
+    {...props}
+    items={[
+      { value: "one", trigger: "Section one", content: accOne },
+      { value: "two", trigger: "Section two", content: accTwo },
+    ]}
+  />
+{:else if componentName === "Tabs"}
+  <UiSvelte.Tabs
+    {...props}
+    items={[
+      { value: "alpha", label: "Alpha", content: tabOne },
+      { value: "beta", label: "Beta", content: tabTwo },
+    ]}
+  />
+{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+  {@const Floating = Resolved as any}
+  <Floating {...props} trigger={triggerBtn} content={popoverContent} />
+{:else if componentName === "Table"}
+  <UiSvelte.Table {...props}>
+    <UiSvelte.TableHeader>
+      <UiSvelte.TableRow>
+        <UiSvelte.TableHead>Name</UiSvelte.TableHead>
+        <UiSvelte.TableHead>Role</UiSvelte.TableHead>
+      </UiSvelte.TableRow>
+    </UiSvelte.TableHeader>
+    <UiSvelte.TableBody>
+      <UiSvelte.TableRow>
+        <UiSvelte.TableCell>Ada</UiSvelte.TableCell>
+        <UiSvelte.TableCell>Engineer</UiSvelte.TableCell>
+      </UiSvelte.TableRow>
+    </UiSvelte.TableBody>
+  </UiSvelte.Table>
+{:else if componentName === "DataTable"}
+  <UiSvelte.DataTable {...props}>
+    <UiSvelte.DataTableScroll>
+      <UiSvelte.Table>
+        <UiSvelte.TableHeader>
+          <UiSvelte.TableRow>
+            <UiSvelte.TableHead data-sort-key="name">
+              <UiSvelte.DataTableSortButton>Name</UiSvelte.DataTableSortButton>
+            </UiSvelte.TableHead>
+            <UiSvelte.TableHead>Role</UiSvelte.TableHead>
+          </UiSvelte.TableRow>
+        </UiSvelte.TableHeader>
+        <UiSvelte.TableBody>
+          <UiSvelte.TableRow data-id="1">
+            <UiSvelte.TableCell>Ada</UiSvelte.TableCell>
+            <UiSvelte.TableCell>Engineer</UiSvelte.TableCell>
+          </UiSvelte.TableRow>
+        </UiSvelte.TableBody>
+      </UiSvelte.Table>
+    </UiSvelte.DataTableScroll>
+  </UiSvelte.DataTable>
+{:else if componentName === "Carousel"}
+  <UiSvelte.Carousel {...props}>
+    <UiSvelte.CarouselItem>Slide 1</UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem>Slide 2</UiSvelte.CarouselItem>
+  </UiSvelte.Carousel>
+{:else if componentName === "Pagination"}
+  <UiSvelte.Pagination {...props}>
+    <UiSvelte.PaginationContent>
+      <UiSvelte.PaginationItem>
+        <UiSvelte.PaginationLink href="#">1</UiSvelte.PaginationLink>
+      </UiSvelte.PaginationItem>
+      <UiSvelte.PaginationItem>
+        <UiSvelte.PaginationLink href="#" active>2</UiSvelte.PaginationLink>
+      </UiSvelte.PaginationItem>
+    </UiSvelte.PaginationContent>
+  </UiSvelte.Pagination>
+{:else if componentName === "DropdownMenu"}
+  <UiSvelte.DropdownMenu {...props}>
+    <UiSvelte.DropdownMenuTrigger>
+      <UiSvelte.Button>Menu</UiSvelte.Button>
+    </UiSvelte.DropdownMenuTrigger>
+    <UiSvelte.DropdownMenuItem>Action</UiSvelte.DropdownMenuItem>
+  </UiSvelte.DropdownMenu>
+{:else if componentName === "ContextMenu"}
+  <UiSvelte.ContextMenu {...props}>
+    {#snippet target()}
+      <UiSvelte.Button>Right click</UiSvelte.Button>
+    {/snippet}
+    <UiSvelte.ContextMenuItem>Action</UiSvelte.ContextMenuItem>
+  </UiSvelte.ContextMenu>
+{:else if componentName === "NavigationMenu"}
+  <UiSvelte.NavigationMenu {...props}>
+    <UiSvelte.NavigationMenuItem>
+      <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
+    </UiSvelte.NavigationMenuItem>
+  </UiSvelte.NavigationMenu>
+{:else if componentName === "Sidebar"}
+  <UiSvelte.Sidebar {...props}>
+    <UiSvelte.SidebarGroup label="Menu">
+      <UiSvelte.SidebarLink href="#">Dashboard</UiSvelte.SidebarLink>
+    </UiSvelte.SidebarGroup>
+  </UiSvelte.Sidebar>
+{:else if componentName === "Combobox"}
+  <UiSvelte.Combobox {...props}>
+    <UiSvelte.ComboboxItem value="apple">Apple</UiSvelte.ComboboxItem>
+    <UiSvelte.ComboboxItem value="banana">Banana</UiSvelte.ComboboxItem>
+  </UiSvelte.Combobox>
+{:else if componentName === "Command"}
+  <UiSvelte.Command {...props}>
+    <UiSvelte.CommandGroup heading="Suggestions">
+      <UiSvelte.CommandEntry value="one">Option one</UiSvelte.CommandEntry>
+    </UiSvelte.CommandGroup>
+  </UiSvelte.Command>
+{:else if componentName === "NativeSelect"}
+  <UiSvelte.NativeSelect {...props} aria-label="Fruit">
+    <option value="apple">Apple</option>
+    <option value="banana">Banana</option>
+  </UiSvelte.NativeSelect>
+{:else if Resolved}
+  {@const Comp = Resolved as any}
+  {#if children}
+    <Comp {...props} children={textChild} />
+  {:else}
+    <Comp {...props} />
+  {/if}
+{/if}

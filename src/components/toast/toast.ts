@@ -174,10 +174,7 @@ const component = createComponent<HTMLElement, ToastController>(".toast", (el) =
 });
 
 const setType = (el: Element, type: string): void => {
- for (const name of Array.from(el.classList)) {
-  if (name.startsWith("toast-")) el.classList.remove(name);
- }
- el.classList.add(`toast-${type}`);
+ (el as HTMLElement).dataset.type = type;
  el.setAttribute("role", type === "error" ? "alert" : "status");
 };
 

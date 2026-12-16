@@ -40,6 +40,12 @@
     --edge-destructive:
         inset 0 0 0 1px color-mix(in srgb, var(--destructive) 28%, transparent),
         inset 0 1px 0 color-mix(in srgb, var(--destructive) 6%, transparent);
+    --edge-success:
+        inset 0 0 0 1px color-mix(in srgb, var(--success) 28%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--success) 6%, transparent);
+    --edge-info:
+        inset 0 0 0 1px color-mix(in srgb, var(--info) 28%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--info) 6%, transparent);
 
     /* One elevation for overlays, tuned for a dark backdrop. */
     --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 0 0 / 0.45);
@@ -86,6 +92,12 @@
     --edge-destructive:
         inset 0 0 0 1px color-mix(in srgb, var(--destructive) 44%, transparent),
         0 1px 2px color-mix(in srgb, var(--destructive) 6%, transparent);
+    --edge-success:
+        inset 0 0 0 1px color-mix(in srgb, var(--success) 44%, transparent),
+        0 1px 2px color-mix(in srgb, var(--success) 6%, transparent);
+    --edge-info:
+        inset 0 0 0 1px color-mix(in srgb, var(--info) 44%, transparent),
+        0 1px 2px color-mix(in srgb, var(--info) 6%, transparent);
 
     /* One elevation for overlays, tuned for a light backdrop. */
     --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) calc(var(--u) * -0.5) rgb(28 31 33 / 0.12);

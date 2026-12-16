@@ -1,0 +1,49 @@
+{
+  "lang": "es",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "template": "table",
+  "kicker": "Datos",
+  "title": "Salarios por sector, en números índice",
+  "subtitle": "Base 100 en 2023. La segunda columna va destacada.",
+  "headers": [
+    "Sector",
+    "2023",
+    "2024",
+    "2025",
+    "Variación"
+  ],
+  "rows": [
+    [
+      "Tecnología",
+      "100",
+      "112",
+      "121",
+      "+21%"
+    ],
+    [
+      "Comercio",
+      "100",
+      "103",
+      "106",
+      "+6%"
+    ],
+    [
+      "Industria",
+      "100",
+      "98",
+      "104",
+      "+4%"
+    ],
+    [
+      "Salud",
+      "100",
+      "107",
+      "115",
+      "+15%"
+    ]
+  ],
+  "note": "Índice de salarios reales. Fuente: ejemplo estadístico."
+}

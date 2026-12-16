@@ -1,0 +1,58 @@
+{
+  "lang": "es",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "template": "chart",
+  "kicker": "Tendencias",
+  "preset": "line",
+  "labels": true,
+  "title": "Tres líneas que se cruzan",
+  "subtitle": "Sin palette explícita: mandan los tokens del tema.",
+  "data": {
+    "labels": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio"
+    ],
+    "series": [
+      {
+        "name": "Alpha",
+        "data": [
+          10,
+          14,
+          12,
+          18,
+          16,
+          21
+        ]
+      },
+      {
+        "name": "Beta",
+        "data": [
+          8,
+          11,
+          15,
+          13,
+          17,
+          15
+        ]
+      },
+      {
+        "name": "Gamma",
+        "data": [
+          5,
+          7,
+          9,
+          12,
+          11,
+          14
+        ]
+      }
+    ]
+  }
+}

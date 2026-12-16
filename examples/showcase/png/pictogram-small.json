@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "template": "pictogram",
+  "kicker": "Dato",
+  "title": "Tres de cada diez",
+  "fraction": "3 de cada 10",
+  "note": "Cada figura es una persona relevada, diez en total.",
+  "filled": 3,
+  "total": 10,
+  "cols": 5
+}

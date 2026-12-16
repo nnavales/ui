@@ -1,0 +1,28 @@
+{
+  "lang": "es",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "template": "hemicycle",
+  "kicker": "Concejo",
+  "title": "Composición del concejo deliberante",
+  "subtitle": "Cien bancas en tres bloques.",
+  "parties": [
+    {
+      "name": "Bloque Centro",
+      "seats": 40,
+      "color": "var(--accent-sky)"
+    },
+    {
+      "name": "Bloque Sur",
+      "seats": 35,
+      "color": "var(--accent-red)"
+    },
+    {
+      "name": "Bloque Norte",
+      "seats": 25,
+      "color": "var(--accent-lilac)"
+    }
+  ]
+}

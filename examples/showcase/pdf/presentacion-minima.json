@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "subtitle": "Lo justo y necesario"
+  },
+  "header": {
+    "title": "Documento mínimo"
+  },
+  "sections": [
+    {
+      "title": "Única sección",
+      "children": [
+        {
+          "type": "paragraph",
+          "text": "Este documento ejercita el mínimo válido: el título requerido del header, un subtítulo de portada y un párrafo. Sin metadata completa, sin autores y sin lang, porque el default ya es inglés."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sin metadata obligatoria: el título vive en el header.",
+            "Sin imagen de portada: la copia web usa el ambient."
+          ]
+        }
+      ]
+    }
+  ]
+}

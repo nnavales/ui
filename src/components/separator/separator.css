@@ -1,6 +1,7 @@
 .separator {
     display: flex;
     align-items: center;
+    inline-size: 100%;
     gap: var(--spacing-4);
     border: 0;
     font-size: var(--text-xs);

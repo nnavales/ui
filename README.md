@@ -122,12 +122,11 @@ for pages that do not use modules.
 ## Develop
 
 ```bash
-npm run dev      # catalog with hot reload
 npm run dev:react # React demo with hot reload
 npm run check    # token contract, locale and types
-npm test         # rebuild, check-web, then the browser suite
+npm test         # rebuild, then the browser suite
 npm run build    # every artifact plus browser assertions
-npm run export   # PDF and PNG from the built catalog
+npm run export   # PDF and PNG exports
 npm run png -- --template code   # social post PNGs (2048x1152, both themes)
 ```
 

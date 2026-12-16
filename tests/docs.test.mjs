@@ -28,24 +28,24 @@ describe("docs: site", () => {
       assert.equal(await page.locator(".page-layout-main h1").textContent(), "Button");
       assert.match(await page.locator(".page-layout-main").textContent(), /Triggers an action/);
 
-      const overviewButtons = page.locator("#overview table tbody button");
-      assert.equal(await overviewButtons.count(), 25);
-      const hoverButton = page.locator('#overview [data-state="hover"]').first();
-      assert.equal(await hoverButton.getAttribute("data-state"), "hover");
+      const overviewCases = page.locator("#generic-overview [data-matrix-case]");
+      assert.equal(await overviewCases.count(), 20);
+      assert.equal(await page.locator("#generic-overview").getAttribute("data-fw-mounted"), "vanilla");
 
-      const preview = page.locator("#examples .preview-frame").first();
-      assert.equal(await preview.count(), 1);
-      const srcdoc = await preview.getAttribute("srcdoc");
-      assert.match(srcdoc, /btn/);
+      const exampleCases = page.locator("#generic-example-preview [data-matrix-case]");
+      assert.equal(await exampleCases.count(), 20);
+      assert.equal(await page.locator("#generic-example-preview").getAttribute("data-fw-mounted"), "vanilla");
+      assert.equal(await page.locator('#generic-example-preview [data-featured-examples="true"]').count(), 1);
 
       const apiText = await page.locator("section:has(#api)").textContent();
-      assert.match(apiText, /Markup classes/);
+      assert.match(apiText, /\.btn-sm/);
       assert.match(apiText, /btn-destructive/);
       assert.match(apiText, /data-state/);
-      assert.doesNotMatch(apiText, /ReactNode|variant/);
+      assert.doesNotMatch(apiText, /ReactNode/);
 
       const tocLinks = page.locator(".toc-link");
-      assert.equal(await tocLinks.count(), 5);
+      assert.equal(await tocLinks.count(), 3);
+      assert.equal(await page.locator(".page-nav-link").count(), 2);
       assert.deepEqual(loaded.errors, []);
     } finally {
       await loaded.close();
@@ -81,7 +81,7 @@ describe("docs: site", () => {
         [...new Set([...document.querySelectorAll("[data-page]")].map((a) => a.dataset.page))],
       );
       assert.ok(slugs.length >= 70, `expected at least 70 sidebar pages, got ${slugs.length}`);
-      const base = `file://${resolve(ROOT, "ports/docs/dist/index.html")}`;
+      const base = `file://${resolve(ROOT, "apps/docs/dist/index.html")}`;
       for (const slug of slugs) {
         await page.goto(`${base}?page=${slug}`, { waitUntil: "networkidle" });
         const h1 = await page.locator(".page-layout-main h1").textContent();
@@ -90,6 +90,31 @@ describe("docs: site", () => {
         assert.doesNotMatch(text, /ReactNode/, `page ${slug} leaks React API`);
       }
       assert.deepEqual(loaded.errors, []);
+    } finally {
+      await loaded.close();
+    }
+  });
+
+  it("has no horizontal overflow at mobile width on representative pages", async () => {
+    const loaded = await loadDocs(browser, { viewport: { width: 390, height: 844 } });
+    try {
+      const { page } = loaded;
+      const base = `file://${resolve(ROOT, "apps/docs/dist/index.html")}`;
+      for (const slug of ["button", "select", "datatable", "table", "chart", "calendar", "combobox", "sidebar"]) {
+        await page.goto(`${base}?page=${slug}`, { waitUntil: "networkidle" });
+        await page.locator(".page-layout-main h1").waitFor({ state: "attached", timeout: 15000 });
+        await page.waitForTimeout(1200);
+        const overflow = await page.evaluate(() => {
+          const doc = document.documentElement;
+          const main = document.querySelector(".page-layout-main");
+          return {
+            doc: doc.scrollWidth - doc.clientWidth,
+            main: main ? main.scrollWidth - main.clientWidth : 0,
+          };
+        });
+        assert.ok(overflow.doc <= 1 && overflow.main <= 1, `${slug} overflows at mobile width: ${JSON.stringify(overflow)}`);
+      }
+      assert.deepEqual(loaded.errors.filter((e) => !e.includes("favicon")), []);
     } finally {
       await loaded.close();
     }

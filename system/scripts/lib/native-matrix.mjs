@@ -1,0 +1,486 @@
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const kebab = (name) =>
+  name
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+    .toLowerCase();
+
+const slugOf = (str) =>
+  String(str)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const escapeHtml = (str) =>
+  String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+const SVELTE_CSS_ONLY = new Set(["Spacer"]);
+
+const REACT_CSS_ONLY = new Set(["Spacer"]);
+
+const LAYOUT_CHILD_COMPONENTS = new Set(["Stack", "Center", "Grid", "Cluster", "Container"]);
+
+// Signature props required for valid rendering across React & Svelte.
+const SIGNATURE_PROPS = {
+  Slider: { defaultValue: 35, "aria-label": "Volume" },
+  Switch: { "aria-label": "Wi-Fi" },
+  Input: { placeholder: "you@example.com", "aria-label": "Email" },
+  Textarea: { placeholder: "Write a message...", "aria-label": "Message" },
+  Chart: {
+    config: {
+      preset: "line",
+      data: {
+        labels: ["Jan", "Feb", "Mar"],
+        series: [{ name: "Sales", data: [40, 65, 50] }],
+      },
+    },
+  },
+  Select: {
+    items: [
+      { value: "apple", label: "Apple" },
+      { value: "banana", label: "Banana" },
+      { value: "cherry", label: "Cherry" },
+    ],
+    placeholder: "Select a fruit",
+  },
+  Tabs: {
+    items: [
+      { value: "alpha", label: "Alpha", content: "First panel" },
+      { value: "beta", label: "Beta", content: "Second panel" },
+    ],
+  },
+  Accordion: {
+    items: [
+      { value: "one", trigger: "Section one", content: "Content one" },
+      { value: "two", trigger: "Section two", content: "Content two" },
+    ],
+  },
+  ToggleGroup: {
+    items: [
+      { value: "left", label: "Left" },
+      { value: "center", label: "Center" },
+      { value: "right", label: "Right" },
+    ],
+    defaultValue: "left",
+  },
+  Breadcrumb: {
+    items: [
+      { label: "Home", href: "#" },
+      { label: "Library", href: "#" },
+      { label: "Component" },
+    ],
+  },
+  CodeBlock: {
+    code: 'import { Button } from "ui-library";\n\nButton.init(document);',
+    language: "js",
+  },
+  Mermaid: {
+    source: "graph LR\n  A[Start] --> B[End]",
+  },
+  Toc: {
+    items: [
+      { id: "overview", label: "Overview" },
+      { id: "examples", label: "Examples" },
+      { id: "api", label: "API" },
+    ],
+  },
+  Avatar: { fallback: "NN", alt: "Nahuel Navales" },
+  Badge: {},
+  Button: {},
+  Callout: { title: "Heads up" },
+  Empty: { title: "No results", description: "Try adjusting your search." },
+  MetricCard: { label: "Revenue", value: "$12,400" },
+  Attachment: { name: "report.pdf", meta: "240 KB" },
+  Progress: { value: 60 },
+  DatePicker: { label: "Date", placeholder: "Select a date" },
+  Dialog: { title: "Dialog title" },
+  Modal: { title: "Modal title" },
+  Sheet: { title: "Sheet title" },
+  Field: { label: "Email" },
+};
+
+const CHILDREN_DEFAULTS = {
+  Button: "Save changes",
+  Badge: "Badge",
+  Label: "Email",
+  Kbd: "⌘K",
+  CodeInline: "npm install ui-library",
+  Callout: "This notice stays visible next to the content it describes.",
+  Card: "Card body content.",
+  Item: "Item description.",
+  Container: "Container content",
+  Center: "Centered content",
+  Cluster: "Cluster items",
+  Grid: "Grid items",
+  Stack: "Stack items",
+  ScrollArea: "Scrollable content area.",
+  Dialog: "Dialog content.",
+  Modal: "Modal content.",
+  Sheet: "Sheet content.",
+  AmbientBackground: "Ambient background hero",
+};
+
+const placeholderFor = (prop) => {
+  if (prop.type.includes("=>")) return undefined;
+  if (prop.type.includes("[]") || prop.type.includes("Array<")) return prop.optional ? undefined : [];
+  if (/boolean/.test(prop.type)) return prop.optional ? undefined : true;
+  if (/number/.test(prop.type)) return prop.optional ? undefined : 0;
+  if (prop.type.includes("string")) {
+    if (prop.optional) return undefined;
+    if (prop.name === "placeholder") return "Placeholder";
+    if (prop.name === "label") return "Label";
+    if (prop.name === "title") return "Title";
+    if (prop.name === "value") return "value";
+    return "Content";
+  }
+  return undefined;
+};
+
+const specPropsFor = (componentName, frameworkEntry) => {
+  const props = {};
+  for (const prop of frameworkEntry?.props ?? []) {
+    if (prop.name === "className" || prop.name === "class" || prop.name === "controller") continue;
+    const value = SIGNATURE_PROPS[componentName]?.[prop.name] ?? placeholderFor(prop);
+    if (value !== undefined) props[prop.name] = value;
+  }
+  for (const [k, v] of Object.entries(SIGNATURE_PROPS[componentName] ?? {})) {
+    if (props[k] === undefined) props[k] = v;
+  }
+  return props;
+};
+
+const jsxAttr = (key, value) => {
+  if (value === true) return ` ${key}`;
+  if (typeof value === "string") return ` ${key}="${escapeHtml(value)}"`;
+  return ` ${key}={${JSON.stringify(value)}}`;
+};
+
+const svelteAttr = (key, value) => {
+  if (value === true) return ` ${key}`;
+  if (typeof value === "string") return ` ${key}="${escapeHtml(value)}"`;
+  return ` ${key}={${JSON.stringify(value)}}`;
+};
+
+const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
+  const cls = [primaryClass, classModifier].filter(Boolean).join(" ");
+  const variant = propOverrides.variant ? ` ${primaryClass}-${propOverrides.variant}` : "";
+  const size = propOverrides.size && propOverrides.size !== "md" ? ` ${primaryClass}-${propOverrides.size}` : "";
+  const tone = propOverrides.tone ? ` ${primaryClass}-${propOverrides.tone}` : "";
+  const modeAttr = propOverrides.mode ? ` data-mode="${escapeHtml(propOverrides.mode)}"` : "";
+  const orientAttr = propOverrides.orientation ? ` aria-orientation="${escapeHtml(propOverrides.orientation)}"` : "";
+  const sideAttr = propOverrides.side ? ` data-side="${escapeHtml(propOverrides.side)}"` : "";
+  const alignAttr = propOverrides.align ? ` data-align="${escapeHtml(propOverrides.align)}"` : "";
+  const fullCls = [cls + variant + size + tone].join(" ").trim();
+
+  const wrap = (html, init = false) => ({
+    html,
+    code: init ? `${html}\n\n<script>\n  import { ${name} } from "ui-library";\n  ${name}.init(document);\n</script>` : html,
+  });
+
+  switch (name) {
+    case "Button":
+      return wrap(`<button type="button" class="${fullCls}">Save changes</button>`);
+    case "Badge":
+      return wrap(`<span class="${fullCls}">Badge</span>`);
+    case "Label":
+      return wrap(`<label class="${fullCls}">Email</label>`);
+    case "Kbd":
+      return wrap(`<kbd class="${fullCls}">⌘K</kbd>`);
+    case "CodeInline":
+      return wrap(`<code class="${fullCls}">npm install ui-library</code>`);
+    case "Separator":
+      return wrap(`<hr class="${fullCls}"${orientAttr}>`);
+    case "Skeleton":
+      return wrap(`<div class="${fullCls}" aria-hidden="true"></div>`);
+    case "Spinner":
+      return wrap(`<span class="${fullCls}" role="status" aria-label="Loading"></span>`);
+    case "Input":
+      return wrap(`<input class="${fullCls}" type="text" placeholder="you@example.com" aria-label="Email">`);
+    case "Textarea":
+      return wrap(`<textarea class="${fullCls}" placeholder="Write a message..." aria-label="Message"></textarea>`);
+    case "Checkbox":
+      return wrap(`<label class="label"><input type="checkbox" class="${fullCls}"> Accept terms</label>`);
+    case "Radio":
+      return wrap(`<label class="label"><input type="radio" class="${fullCls}" name="radio-demo"> Option A</label>`);
+    case "Switch":
+      return wrap(`<label class="label"><input type="checkbox" class="${fullCls}" role="switch" aria-label="Wi-Fi"> Wi-Fi</label>`);
+    case "Slider":
+      return wrap(`<div class="${fullCls}" data-min="0" data-max="100" data-value="35" aria-label="Volume"></div>`, true);
+    case "Progress":
+      return wrap(`<progress class="${fullCls}" value="60" max="100">60%</progress>`);
+    case "Spacer":
+      return wrap(`<div class="cluster"><span>Left</span><div class="${fullCls}"></div><span>Right</span></div>`);
+    case "Stack":
+    case "Grid":
+    case "Cluster":
+    case "Container":
+      return wrap(`<div class="${fullCls}"><span class="badge">One</span><span class="badge">Two</span></div>`);
+    case "Center": {
+      const minH = classModifier === "center-screen" ? "min-height:calc(var(--u) * 28);" : "min-height:calc(var(--u) * 20);";
+      return wrap(`<div class="${fullCls}" style="${minH} border:1px dashed var(--border); border-radius:var(--radius);"><span class="badge">Centered</span></div>`);
+    }
+    case "Callout":
+      return wrap(`<div class="${fullCls}" role="note"><div class="callout-body"><p class="callout-title">Heads up</p><p>Notice content.</p></div></div>`);
+    case "Empty":
+      return wrap(`<div class="${fullCls}"><p class="empty-title">No results</p><p class="empty-description">Try another query.</p></div>`);
+    case "Avatar":
+      return wrap(`<span class="${fullCls}"><span class="avatar-fallback">NN</span></span>`);
+    case "MetricCard":
+      return wrap(`<div class="${fullCls}"><span class="metric-card-label">Revenue</span><span class="metric-card-value">$12,400</span><span class="metric-card-meta">+12% from last month</span></div>`);
+    case "Attachment":
+      return wrap(`<div class="${fullCls}"><span class="attachment-icon" aria-hidden="true"></span><div class="attachment-body"><span class="attachment-name">report.pdf</span><span class="attachment-meta">240 KB</span></div></div>`);
+    case "Card":
+      return wrap(`<div class="${fullCls}"><div class="card-header"><h4 class="card-title">Card title</h4><p class="card-description">Short description.</p></div><div class="card-body"><p>Card content.</p></div></div>`);
+    case "Item":
+      return wrap(`<div class="${fullCls}"><div class="item-content"><p class="item-title">Item title</p><p class="item-description">Item description.</p></div></div>`);
+    case "Field":
+      return wrap(`<div class="${fullCls}"><label class="field-title" for="field-demo">Email</label><p class="field-description">We will never share your email.</p><input id="field-demo" class="input" type="email" placeholder="you@example.com"></div>`);
+    case "ScrollArea":
+      return wrap(`<div class="${fullCls}" style="max-height:calc(var(--u) * 24);"><div class="stack"><p>Scrollable content line 1</p><p>Scrollable content line 2</p><p>Scrollable content line 3</p><p>Scrollable content line 4</p><p>Scrollable content line 5</p><p>Scrollable content line 6</p></div></div>`);
+    case "Breadcrumb":
+      return wrap(`<nav class="${fullCls}" aria-label="Breadcrumb"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li><li class="breadcrumb-item"><span class="breadcrumb-separator" aria-hidden="true">/</span></li><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Library</a></li><li class="breadcrumb-item"><span class="breadcrumb-separator" aria-hidden="true">/</span></li><li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Component</span></li></ol></nav>`);
+    case "Pagination":
+      return wrap(`<nav class="${fullCls}" aria-label="Pagination"><ul class="pagination-content"><li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous page">Prev</button></li><li class="pagination-item"><a class="pagination-link" href="#">1</a></li><li class="pagination-item"><a class="pagination-link is-active" href="#" aria-current="page">2</a></li><li class="pagination-item"><a class="pagination-link" href="#">3</a></li><li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next page">Next</button></li></ul></nav>`, true);
+    case "Table":
+      return wrap(`<div class="table-scroll"><table class="${fullCls}"><thead class="table-header"><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th></tr></thead><tbody><tr class="table-row"><td class="table-cell">Ada</td><td class="table-cell">Engineer</td></tr><tr class="table-row"><td class="table-cell">Linus</td><td class="table-cell">Maintainer</td></tr></tbody></table></div>`);
+    case "DataTable":
+      return wrap(`<div class="${fullCls}" data-page-size="5"><div class="data-table-toolbar"><span class="caption">2 rows</span></div><div class="data-table-scroll"><table class="table"><thead class="table-header"><tr class="table-row"><th class="table-head" data-sort-key="name"><button type="button" class="data-table-sort-button" data-sort="none">Name</button></th><th class="table-head" data-sort-key="role"><button type="button" class="data-table-sort-button" data-sort="none">Role</button></th></tr></thead><tbody class="data-table-body"><tr class="table-row"><td class="table-cell" data-key="name">Ada</td><td class="table-cell" data-key="role">Engineer</td></tr><tr class="table-row"><td class="table-cell" data-key="name">Linus</td><td class="table-cell" data-key="role">Maintainer</td></tr></tbody></table></div></div>`, true);
+    case "NativeSelect":
+      return wrap(`<div class="native-select-wrapper"><select class="${fullCls}" aria-label="Fruit"><option value="apple">Apple</option><option value="banana">Banana</option><option value="cherry">Cherry</option></select></div>`);
+    case "Select":
+      return wrap(`<div class="${fullCls}"><button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="select-value" data-placeholder="">Select a fruit</span><span class="select-chevron" aria-hidden="true"></span></button><div class="select-content" role="listbox"><div class="select-item" role="option" data-value="apple">Apple</div><div class="select-item" role="option" data-value="banana">Banana</div><div class="select-item" role="option" data-value="cherry">Cherry</div></div></div>`, true);
+    case "Combobox":
+      return wrap(`<div class="${fullCls}"><div class="combobox-control"><input class="combobox-input" placeholder="Search fruit..." aria-label="Fruit" role="combobox" aria-expanded="false"><button type="button" class="combobox-trigger" aria-label="Toggle"></button></div><div class="combobox-content" role="listbox"><div class="combobox-item" role="option" data-value="apple">Apple</div><div class="combobox-item" role="option" data-value="banana">Banana</div><div class="combobox-item" role="option" data-value="cherry">Cherry</div></div></div>`, true);
+    case "ToggleGroup":
+      return wrap(`<div class="${fullCls}" role="group"${orientAttr}><button type="button" class="toggle-group-item" data-value="left" aria-pressed="true">Left</button><button type="button" class="toggle-group-item" data-value="center" aria-pressed="false">Center</button><button type="button" class="toggle-group-item" data-value="right" aria-pressed="false">Right</button></div>`, true);
+    case "Accordion":
+      return wrap(`<div class="${fullCls}"><div class="accordion-item"><button type="button" class="accordion-trigger" aria-expanded="false">Section one</button><div class="accordion-content" hidden>Content one</div></div><div class="accordion-item"><button type="button" class="accordion-trigger" aria-expanded="false">Section two</button><div class="accordion-content" hidden>Content two</div></div></div>`, true);
+    case "Tabs":
+      return wrap(`<div class="${fullCls}"><div class="tabs-list" role="tablist"><button type="button" class="tabs-trigger" role="tab" data-value="alpha" aria-selected="true">Alpha</button><button type="button" class="tabs-trigger" role="tab" data-value="beta" aria-selected="false">Beta</button></div><div class="tabs-content" data-value="alpha">First panel</div><div class="tabs-content" data-value="beta" hidden>Second panel</div></div>`, true);
+    case "Calendar":
+      return wrap(`<div class="${fullCls}"${modeAttr}></div>`, true);
+    case "DatePicker":
+      return wrap(`<div class="${fullCls}"${modeAttr}><button type="button" class="date-picker-trigger"><span class="date-picker-value">Select a date</span><span class="date-picker-chevron" aria-hidden="true"></span></button><div class="date-picker-content" hidden></div></div>`, true);
+    case "Toast": {
+      const type = propOverrides.type ? `, type: "${propOverrides.type}"` : "";
+      return {
+        html: `<button type="button" class="btn" data-toast-type="${escapeHtml(propOverrides.type ?? "default")}">Show toast</button>`,
+        code: `<button type="button" class="btn" id="toast-btn">Show toast</button>\n\n<script>\n  import { Toast } from "ui-library";\n  document.getElementById("toast-btn")?.addEventListener("click", () => {\n    Toast.show({ title: "Saved"${type} });\n  });\n</script>`,
+      };
+    }
+    case "Dialog": {
+      const id = `demo-dialog-${slugOf(classModifier || propOverrides.variant || propOverrides.size || 'base')}`;
+      return wrap(`<button type="button" class="btn modal-open" data-modal-target="${id}">Open dialog</button><div class="dialog modal ${classModifier ? classModifier : ''}" id="${id}" role="dialog" aria-modal="true" aria-label="Dialog"><div class="dialog-header"><h2 class="dialog-title">Dialog title</h2><p class="dialog-description detail">Dialog description.</p></div><div class="dialog-content">Dialog content.</div><div class="dialog-footer"><button type="button" class="btn modal-close">Cancel</button><button type="button" class="btn btn-action modal-close">Confirm</button></div></div>`, true);
+    }
+    case "Modal": {
+      const id = `demo-modal-${slugOf(classModifier || propOverrides.variant || propOverrides.size || 'base')}`;
+      return wrap(`<button type="button" class="btn modal-open" data-modal-target="${id}">Open modal</button><div class="${fullCls}" id="${id}" role="dialog" aria-modal="true" aria-label="Modal"><div style="padding:var(--spacing-4);background:var(--surface);border-radius:var(--radius);box-shadow:var(--edge),var(--shadow);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;position:fixed;inset:0;height:max-content;max-block-size:calc(100dvh - var(--spacing-8));overflow:auto;z-index:var(--z-dialog)"><div class="stack" style="gap:var(--spacing-3)"><p class="detail">Modal content</p><p class="body">Modal body.</p><div class="cluster"><button type="button" class="btn modal-close">Close</button></div></div></div></div>`, true);
+    }
+    case "Sheet": {
+      const side = propOverrides.side || (classModifier?.includes('left') ? 'left' : classModifier?.includes('top') ? 'top' : classModifier?.includes('bottom') ? 'bottom' : 'right');
+      const id = `demo-sheet-${slugOf(classModifier || side || 'base')}`;
+      const sideClass = classModifier?.match(/sheet-(left|right|top|bottom)/) ? '' : ` sheet-${side}`;
+      return wrap(`<button type="button" class="btn modal-open" data-modal-target="${id}">Open sheet</button><aside class="sheet${sideClass} ${classModifier ? classModifier : ''} modal" id="${id}" role="dialog" aria-modal="true" aria-label="Sheet"><div class="sheet-header"><h2 class="sheet-title">Sheet title</h2><p class="sheet-description detail">A short description.</p></div><div class="sheet-content">Sheet content.</div><div class="sheet-footer"><button type="button" class="btn modal-close">Close</button></div></aside>`, true);
+    }
+    case "Popover":
+      return wrap(`<div class="${fullCls}"${sideAttr}${alignAttr}><button type="button" class="btn popover-trigger">Open popover</button><div class="popover-content" hidden>Popover content</div></div>`, true);
+    case "Tooltip":
+      return wrap(`<div class="${fullCls}"${sideAttr}${alignAttr}><button type="button" class="btn tooltip-trigger">Hover me</button><div class="tooltip-content" role="tooltip">Tooltip content</div></div>`, true);
+    case "HoverCard":
+      return wrap(`<div class="${fullCls}"${sideAttr}${alignAttr}><a href="#" class="link hovercard-trigger">Hover card trigger</a><div class="hovercard-content" hidden>Hover card content</div></div>`, true);
+    case "DropdownMenu":
+      return wrap(`<div class="${fullCls}"${alignAttr}><button type="button" class="btn dropdown-menu-trigger">Open menu</button><div class="dropdown-menu-content" hidden><button type="button" class="dropdown-menu-item" data-value="profile">Profile</button><button type="button" class="dropdown-menu-item" data-value="settings">Settings</button></div></div>`, true);
+    case "ContextMenu":
+      return wrap(`<div class="${fullCls}"><div class="context-menu-trigger" style="padding:var(--spacing-4); border:1px dashed var(--border); border-radius:var(--radius);">Right click here</div><div class="context-menu-content" hidden><button type="button" class="context-menu-item" data-value="copy">Copy</button><button type="button" class="context-menu-item" data-value="paste">Paste</button></div></div>`, true);
+    case "Command":
+      return wrap(`<div class="${fullCls}"><div class="command-header"><input class="command-input" placeholder="Search..." aria-label="Command"></div><div class="command-list"><div class="command-item" data-value="calendar">Calendar</div><div class="command-item" data-value="settings">Settings</div></div></div>`, true);
+    case "Sidebar":
+      return wrap(`<aside class="${fullCls}" style="min-height:calc(var(--u) * 40);"><nav class="sidebar-nav"><div class="sidebar-group"><a class="sidebar-link active" href="#">Dashboard</a><a class="sidebar-link" href="#">Settings</a></div></nav></aside>`, true);
+    case "NavigationMenu":
+      return wrap(`<nav class="${fullCls}"><ul class="navigation-menu-list"><li class="navigation-menu-item"><button type="button" class="navigation-menu-trigger">Getting started</button><div class="navigation-menu-content" hidden><a class="navigation-menu-link" href="#">Introduction</a></div></li><li class="navigation-menu-item"><a class="navigation-menu-link" href="#">Docs</a></li></ul></nav>`, true);
+    case "Chart":
+      return wrap(`<div class="${fullCls}" data-chart-preset="line" style="min-height:260px;"></div>`, true);
+    case "Carousel":
+      return wrap(`<div class="${fullCls}"><div class="carousel-viewport"><div class="carousel-track"><div class="carousel-item">Slide 1</div><div class="carousel-item">Slide 2</div><div class="carousel-item">Slide 3</div></div></div><div class="carousel-controls"><button type="button" class="carousel-prev btn btn-ghost btn-icon" aria-label="Previous">‹</button><button type="button" class="carousel-next btn btn-ghost btn-icon" aria-label="Next">›</button></div></div>`, true);
+    case "Resizable":
+      return wrap(`<div class="${fullCls}"${orientAttr} style="min-height:calc(var(--u) * 24);"><div class="resizable-panel" data-default-size="50"><div style="padding:var(--spacing-3)">Panel A</div></div><div class="resizable-handle resizable-handle-visible"></div><div class="resizable-panel" data-default-size="50"><div style="padding:var(--spacing-3)">Panel B</div></div></div>`, true);
+    case "AmbientBackground":
+      return wrap(`<div class="${fullCls}" style="min-height:calc(var(--u) * 40);"><div class="hero-content"><p class="heading-3">Ambient Background</p><p class="caption">Subtle motion backdrop.</p></div></div>`, true);
+    case "Mermaid":
+      return wrap(`<div class="${fullCls}"><pre class="mermaid-source">graph LR\n  A[Start] --> B[End]</pre></div>`, true);
+    case "CodeBlock":
+      return wrap(`<div class="${fullCls}"><pre class="code-block-content"><code class="language-js">const x = 1;</code></pre></div>`, true);
+    case "Toc":
+      return wrap(`<nav class="${fullCls}" aria-label="On this page"><p class="toc-title">On this page</p><ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#overview">Overview</a></li><li class="toc-item"><a class="toc-link" href="#examples">Examples</a></li></ul></nav>`, true);
+    default:
+      return wrap(`<div class="${fullCls}">${escapeHtml(name)}</div>`);
+  }
+};
+const buildReactCode = (name, props, children, classModifier) => {
+  if (REACT_CSS_ONLY.has(name)) {
+    const cls = [name === "Spacer" ? "spacer" : kebab(name), classModifier].filter(Boolean).join(" ");
+    return `<div className="cluster">\n  <span>Left</span>\n  <div className="${cls}" />\n  <span>Right</span>\n</div>`;
+  }
+  if (LAYOUT_CHILD_COMPONENTS.has(name)) {
+    const attrs = Object.entries(props)
+      .map(([k, v]) => jsxAttr(k, v))
+      .join("");
+    return `import { ${name}, Badge } from "ui-library/react";\n\n<${name}${attrs}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</${name}>`;
+  }
+  if (name === "Resizable") {
+    const attrs = Object.entries(props)
+      .map(([k, v]) => jsxAttr(k, v))
+      .join("");
+    return `import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/react";\n\n<ResizableGroup${attrs}>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>`;
+  }
+  if (name === "Toast") {
+    const typeArg = props.type ? `, type: ${JSON.stringify(props.type)}` : "";
+    return `import { Button, Toast } from "ui-library/react";\n\n<Button onClick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
+  }
+  const attrs = Object.entries(props)
+    .map(([k, v]) => jsxAttr(k, v))
+    .join("");
+  const tag = children ? `<${name}${attrs}>${children}</${name}>` : `<${name}${attrs} />`;
+  return `import { ${name} } from "ui-library/react";\n\n${tag}`;
+};
+
+const buildSvelteCode = (name, props, children, vanillaHtml, classModifier) => {
+  if (SVELTE_CSS_ONLY.has(name)) {
+    const cls = [name === "Spacer" ? "spacer" : kebab(name), classModifier].filter(Boolean).join(" ");
+    return `<div class="cluster">\n  <span>Left</span>\n  <div class="${cls}"></div>\n  <span>Right</span>\n</div>`;
+  }
+  if (LAYOUT_CHILD_COMPONENTS.has(name)) {
+    const attrs = Object.entries(props)
+      .map(([k, v]) => svelteAttr(k, v))
+      .join("");
+    return `<script>\n  import { ${name}, Badge } from "ui-library/svelte";\n</script>\n\n<${name}${attrs}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</${name}>`;
+  }
+  if (name === "Resizable") {
+    const attrs = Object.entries(props)
+      .map(([k, v]) => svelteAttr(k, v))
+      .join("");
+    return `<script>\n  import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/svelte";\n</script>\n\n<ResizableGroup${attrs}>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>`;
+  }
+  if (name === "Toast") {
+    const typeArg = props.type ? `, type: ${JSON.stringify(props.type)}` : "";
+    return `<script>\n  import { Button, Toast } from "ui-library/svelte";\n</script>\n\n<Button onclick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
+  }
+  const attrs = Object.entries(props)
+    .map(([k, v]) => svelteAttr(k, v))
+    .join("");
+  const tag = children ? `<${name}${attrs}>${children}</${name}>` : `<${name}${attrs} />`;
+  return `<script>\n  import { ${name} } from "ui-library/svelte";\n</script>\n\n${tag}`;
+};
+
+export const buildCanonicalMatrix = ({ components, reactComponents, svelteComponents, primaryClasses }) => {
+  const matrix = {};
+  for (const [name, coreEntry] of Object.entries(components)) {
+    const rEntry = reactComponents[name] ?? { props: [], events: [], slots: [] };
+    const sEntry = svelteComponents[name] ?? { props: [], events: [], slots: [] };
+    const baseReactProps = specPropsFor(name, rEntry);
+    const baseSvelteProps = specPropsFor(name, sEntry);
+    const reactChildren =
+      CHILDREN_DEFAULTS[name] ?? (rEntry.slots?.some((s) => s.name === "children") ? "Content" : null);
+    const svelteChildren =
+      CHILDREN_DEFAULTS[name] ?? (sEntry.slots?.some((s) => s.name === "children") ? "Content" : null);
+    const primaryClass = primaryClasses[name] ?? kebab(name);
+
+    const cases = [];
+    const seen = new Set();
+
+    const addCase = (title, classModifier, propOverrides) => {
+      const key = JSON.stringify([classModifier ?? null, propOverrides ?? {}]);
+      if (seen.has(key)) return;
+      seen.add(key);
+
+      const id =
+        cases.length === 0
+          ? "base"
+          : classModifier
+            ? `class-${slugOf(classModifier)}`
+            : `prop-${slugOf(Object.entries(propOverrides).map(([k, v]) => `${k}-${v}`).join("-"))}`;
+
+      const rProps = { ...baseReactProps, ...propOverrides };
+      if (classModifier) rProps.className = classModifier;
+
+      const sProps = { ...baseSvelteProps, ...propOverrides };
+      if (classModifier) sProps.class = classModifier;
+
+      const vanilla = buildVanillaCase(name, primaryClass, classModifier, propOverrides);
+      const reactCode = buildReactCode(name, rProps, reactChildren, classModifier);
+      const svelteCode = buildSvelteCode(name, sProps, svelteChildren, vanilla.html, classModifier);
+
+      cases.push({
+        id,
+        title,
+        vanilla,
+        react: {
+          component: REACT_CSS_ONLY.has(name) ? null : name === "Resizable" ? "ResizableGroup" : name,
+          props: rProps,
+          children: reactChildren,
+          code: reactCode,
+        },
+        svelte: {
+          component: SVELTE_CSS_ONLY.has(name) ? null : name === "Resizable" ? "ResizableGroup" : name,
+          props: sProps,
+          children: svelteChildren,
+          html: SVELTE_CSS_ONLY.has(name) ? vanilla.html : undefined,
+          code: svelteCode,
+        },
+      });
+    };
+
+    // 1. Base case
+    addCase(name, null, {});
+
+    // 2. All declared class variants (Size / Variant / Layout)
+    for (const cls of coreEntry.classes ?? []) {
+      if (cls.kind === "Size" || cls.kind === "Variant" || cls.kind === "Layout") {
+        addCase(cls.name, cls.name, {});
+      }
+    }
+
+    // 3. All literal/enum prop values across React, Svelte, and Core options
+    const propValueMap = new Map();
+    const collectPropValues = (list) => {
+      for (const prop of list ?? []) {
+        if (prop.name === "className" || prop.name === "class" || prop.name === "controller") continue;
+        if (!prop.values?.length) continue;
+        if (!propValueMap.has(prop.name)) propValueMap.set(prop.name, new Set());
+        const set = propValueMap.get(prop.name);
+        for (const v of prop.values) set.add(v);
+      }
+    };
+    collectPropValues(rEntry.props);
+    collectPropValues(sEntry.props);
+    collectPropValues(coreEntry.options);
+
+    for (const [propName, values] of propValueMap.entries()) {
+      for (const value of values) {
+        addCase(`${propName}: ${value}`, null, { [propName]: value });
+      }
+    }
+
+    matrix[name] = cases;
+  }
+  return matrix;
+};
+
+export const generateSvelteAutoFixtures = ({ matrix, rootDir }) => {
+  const autoDir = resolve(rootDir, "apps/docs/src/native-svelte/auto");
+  mkdirSync(autoDir, { recursive: true });
+  for (const [name, cases] of Object.entries(matrix)) {
+    const slug = kebab(name);
+    const handPath = resolve(rootDir, "apps/docs/src/native-svelte", `${slug}.svelte`);
+    if (existsSync(handPath)) continue;
+    const baseCase = cases[0];
+    if (!baseCase) continue;
+    writeFileSync(resolve(autoDir, `${slug}.svelte`), `${baseCase.svelte.code}\n`);
+  }
+};

@@ -1,0 +1,128 @@
+{
+  "lang": "es",
+  "metadata": {
+    "subtitle": "Tablas y dispersión",
+    "brand": "DATOS",
+    "accent": "#176b85"
+  },
+  "header": {
+    "title": "Boletín de datos"
+  },
+  "sections": [
+    {
+      "title": "Dispersión",
+      "children": [
+        {
+          "type": "chart",
+          "caption": "Figura 1. Población contra velocidad de conexión.",
+          "config": {
+            "preset": "scatter",
+            "data": {
+              "labels": [
+                "Resistencia",
+                "Paraná",
+                "Posadas",
+                "Formosa",
+                "Corrientes",
+                "Iguazú"
+              ],
+              "points": [
+                [
+                  120,
+                  210
+                ],
+                [
+                  340,
+                  420
+                ],
+                [
+                  260,
+                  380
+                ],
+                [
+                  180,
+                  290
+                ],
+                [
+                  410,
+                  520
+                ],
+                [
+                  90,
+                  160
+                ]
+              ],
+              "seriesName": "Ciudades",
+              "xLabel": "Población (miles)",
+              "yLabel": "Mbps"
+            }
+          }
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ciudad",
+            "Población",
+            "Mbps"
+          ],
+          "align": [
+            "left",
+            "right",
+            "right"
+          ],
+          "rows": [
+            [
+              "Corrientes",
+              "410",
+              "520"
+            ],
+            [
+              "Paraná",
+              "340",
+              "420"
+            ],
+            [
+              "Posadas",
+              "260",
+              "380"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Series mensuales",
+      "children": [
+        {
+          "type": "table",
+          "headers": [
+            "Mes",
+            "Ventas",
+            "Devoluciones"
+          ],
+          "rows": [
+            [
+              "Enero",
+              "120",
+              "4"
+            ],
+            [
+              "Febrero",
+              "135",
+              "3"
+            ],
+            [
+              "Marzo",
+              "128",
+              "5"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Las devoluciones se mantienen por debajo del 4% en todos los meses."
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,8 @@
 node_modules/
 system/dist/
-ports/web/public/
-ports/web/dist/
 ports/react/dist/
-ports/docs/dist/
-ports/docs/public/
+apps/docs/dist/
+apps/docs/public/
 ports/react/demo/dist/
 ports/svelte/dist/
 ports/svelte/demo/dist/
@@ -15,3 +13,4 @@ examples/showcase/png/out/
 examples/showcase/pdf/out/
 .doc-export-*.html
 .DS_Store
+apps/docs/src/native-svelte/auto/

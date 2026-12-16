@@ -1,0 +1,2719 @@
+{
+  "version": "0.0.1",
+  "components": {
+    "Stack": {
+      "props": [
+        {
+          "name": "gap",
+          "type": "number",
+          "optional": true,
+          "description": "Spacing token step, applied as gap: var(--spacing-{gap}).",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Center": {
+      "props": [
+        {
+          "name": "screen",
+          "type": "boolean",
+          "optional": true,
+          "description": "Centers in the viewport (min-height 100dvh).",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Grid": {
+      "props": [
+        {
+          "name": "min",
+          "type": "string",
+          "optional": true,
+          "description": "Minimum track size for --grid-min, for example \"calc(var(--u) * 80)\".",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "optional": true,
+          "description": "Spacing token step, applied as gap: var(--spacing-{gap}).",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "cards",
+          "type": "boolean",
+          "optional": true,
+          "description": "Cards variant: responsive grid capped at four columns.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Container": {
+      "props": [
+        {
+          "name": "width",
+          "type": "string",
+          "optional": true,
+          "description": "Max width via --width, for example \"calc(var(--u) * 80)\" or \"100%\".",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Cluster": {
+      "props": [
+        {
+          "name": "gap",
+          "type": "number",
+          "optional": true,
+          "description": "Spacing token step, applied as gap: var(--spacing-{gap}).",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Spacer": {
+      "props": [],
+      "events": [],
+      "slots": [],
+      "controller": false,
+      "cssOnly": true
+    },
+    "Separator": {
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "defaultValue": "\"horizontal\""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "ScrollArea": {
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "defaultValue": "\"vertical\""
+        },
+        {
+          "name": "tabindex",
+          "type": "number",
+          "optional": true,
+          "values": [],
+          "defaultValue": "0"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "\"region\""
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<ScrollAreaHandle, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    },
+    "Kbd": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "CodeInline": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Callout": {
+      "props": [
+        {
+          "name": "tone",
+          "type": "CalloutTone",
+          "optional": true,
+          "values": [
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ],
+          "defaultValue": "\"info\""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "icon",
+          "type": "Snippet"
+        }
+      ],
+      "controller": false
+    },
+    "Empty": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "media",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "description",
+          "type": "Snippet | string"
+        }
+      ],
+      "controller": false
+    },
+    "Button": {
+      "props": [
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "optional": true,
+          "values": [
+            "default",
+            "ghost",
+            "destructive",
+            "action",
+            "link"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "size",
+          "type": "ButtonSize",
+          "optional": true,
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "\"md\""
+        },
+        {
+          "name": "icon",
+          "type": "boolean",
+          "optional": true,
+          "description": "Square padding for an icon-only button. Requires an accessible name such as aria-label.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "block",
+          "type": "boolean",
+          "optional": true,
+          "description": "Full width.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "between",
+          "type": "boolean",
+          "optional": true,
+          "description": "Pushes the first and last children to opposite edges.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "start",
+          "type": "boolean",
+          "optional": true,
+          "description": "Aligns children to the start edge.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Label": {
+      "props": [
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true,
+          "description": "Decorative asterisk. The control itself must carry required or aria-required.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Field": {
+      "props": [
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "horizontal",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "description",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "error",
+          "type": "Snippet | string"
+        }
+      ],
+      "controller": false
+    },
+    "Input": {
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "\"md\""
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Textarea": {
+      "props": [
+        {
+          "name": "size",
+          "type": "TextareaSize",
+          "optional": true,
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "\"md\""
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<TextareaController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    },
+    "Checkbox": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Radio": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Switch": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Slider": {
+      "props": [
+        {
+          "name": "value",
+          "type": "number | readonly number[]",
+          "optional": true,
+          "description": "Controlled value: one number per thumb. Synced through the engine when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number | readonly number[]",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "values": [],
+          "defaultValue": "0"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "values": [],
+          "defaultValue": "100"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "defaultValue": "\"horizontal\""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<SliderController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: SliderChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Select": {
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly SelectItemData[]",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "groups",
+          "type": "readonly SelectGroupData[]",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": "Custom list content. Rendered inside the listbox instead of `items`/`groups`, using the documented classes. \n Controlled value. Synced through the engine controller when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "\"\""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the trigger.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "searchInputProps",
+          "type": "Omit<HTMLInputAttributes, \"class\" | \"type\">",
+          "optional": true,
+          "values": [
+            "class",
+            "type"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<SelectController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: SelectChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "NativeSelect": {
+      "props": [
+        {
+          "name": "size",
+          "type": "NativeSelectSize",
+          "optional": true,
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "\"md\""
+        },
+        {
+          "name": "options",
+          "type": "readonly NativeSelectOption[]",
+          "optional": true,
+          "description": "Convenience options. When omitted, render option elements as children.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<ComponentController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    },
+    "Calendar": {
+      "props": [
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled selected date key (`YYYY-MM-DD`). Synced through the engine when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "mode",
+          "type": "CalendarMode",
+          "optional": true,
+          "values": [
+            "single",
+            "range"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "min",
+          "type": "CalendarDateValue",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "max",
+          "type": "CalendarDateValue",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "locale",
+          "type": "CalendarLocale",
+          "optional": true,
+          "values": [
+            "en",
+            "es"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<CalendarController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "type": "(detail: CalendarChangeDetail) => void",
+          "description": ""
+        },
+        {
+          "name": "onNavigate",
+          "type": "(detail: CalendarNavigateDetail) => void",
+          "description": ""
+        },
+        {
+          "name": "onHover",
+          "type": "(detail: CalendarHoverDetail) => void",
+          "description": ""
+        },
+        {
+          "name": "onFocusMove",
+          "type": "(detail: CalendarFocusMoveDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Combobox": {
+      "props": [
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "inputProps",
+          "type": "Omit<HTMLInputAttributes, \"class\" | \"value\" | \"onchange\" | \"placeholder\" | \"disabled\">",
+          "optional": true,
+          "values": [
+            "class",
+            "value",
+            "onchange",
+            "placeholder",
+            "disabled"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<ComboboxController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ComboboxChangeDetail) => void",
+          "description": "Item markup, composed with `ComboboxItem` and `ComboboxGroup`."
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "ToggleGroup": {
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly ToggleGroupItem[]",
+          "optional": false,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled value. Synced through the engine when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "defaultValue": "\"horizontal\""
+        },
+        {
+          "name": "size",
+          "type": "ToggleGroupSize",
+          "optional": true,
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "\"md\""
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<ToggleGroupController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ToggleGroupChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Badge": {
+      "props": [
+        {
+          "name": "custom",
+          "type": "boolean",
+          "optional": true,
+          "description": "Renders with `currentColor`, so set the color through `style`.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Avatar": {
+      "props": [
+        {
+          "name": "size",
+          "type": "AvatarSize",
+          "optional": true,
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "\"md\""
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true,
+          "description": "When set, renders a bare `<img>` instead of children.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "\"\""
+        },
+        {
+          "name": "status",
+          "type": "boolean",
+          "optional": true,
+          "description": "Presence dot. Its color is set through `statusColor`.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "statusColor",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Progress": {
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled value. When set, changes are synced through the engine controller.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "values": [],
+          "defaultValue": "0"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "values": [],
+          "defaultValue": "100"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "true"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<ProgressController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ProgressChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "label",
+          "type": "Snippet | string"
+        }
+      ],
+      "controller": true
+    },
+    "Skeleton": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Spinner": {
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "defaultValue": "\"md\""
+        },
+        {
+          "name": "custom",
+          "type": "boolean",
+          "optional": true,
+          "description": "Paints the ring with `currentColor`, so set the color through `style`.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Toast": {
+      "props": [],
+      "events": [],
+      "slots": [],
+      "controller": false,
+      "cssOnly": false
+    },
+    "MetricCard": {
+      "props": [
+        {
+          "name": "trend",
+          "type": "\"up\" | \"down\"",
+          "optional": true,
+          "values": [
+            "up",
+            "down"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "accent",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "inverse",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "optional": true,
+          "description": "When set, the whole card acts as a button with this action name.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<MetricCardController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onAction",
+          "type": "(detail: MetricCardActionDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "value",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "icon",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "actions",
+          "type": "Snippet"
+        },
+        {
+          "name": "change",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "error",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "footer",
+          "type": "Snippet"
+        }
+      ],
+      "controller": true
+    },
+    "Card": {
+      "props": [
+        {
+          "name": "cover",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "image",
+          "type": "Snippet"
+        },
+        {
+          "name": "header",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "footer",
+          "type": "Snippet"
+        }
+      ],
+      "controller": false
+    },
+    "Item": {
+      "props": [
+        {
+          "name": "imageSrc",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "\"\""
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true,
+          "description": "When set, the whole item is a link.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "media",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "description",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "actions",
+          "type": "Snippet | string"
+        }
+      ],
+      "controller": false
+    },
+    "Table": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "DataTable": {
+      "props": [
+        {
+          "name": "sortComparators",
+          "type": "Partial<Record<string, DataTableSortComparator>>",
+          "optional": true,
+          "description": "Full table markup: scroll region, table, head and body, as in the stories. \nPer-column row comparators, registered with the engine after mount.\nWhen given, the engine reorders existing row nodes on sort. Without\nthem, sorting only updates `aria-sort` and emits for you to re-render.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<DataTableController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onSortChange",
+          "type": "(detail: DataTableSortChangeDetail) => void",
+          "description": ""
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(detail: DataTableSelectionChangeDetail) => void",
+          "description": ""
+        },
+        {
+          "name": "onRowAction",
+          "type": "(detail: DataTableActionDetail) => void",
+          "description": ""
+        },
+        {
+          "name": "onLoadMore",
+          "type": "(detail: DataTableLoadMoreDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Attachment": {
+      "props": [
+        {
+          "name": "state",
+          "type": "AttachmentState",
+          "optional": true,
+          "values": [
+            "done",
+            "uploading",
+            "error"
+          ],
+          "defaultValue": "\"done\""
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "optional": true,
+          "description": "When set, renders the full-card overlay link or button.\nProvide `triggerHref` for a link, otherwise a button is rendered.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "triggerHref",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "media",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "description",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "actions",
+          "type": "Snippet | string"
+        }
+      ],
+      "controller": false
+    },
+    "Accordion": {
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly AccordionItem[]",
+          "optional": false,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "openValue",
+          "type": "readonly string[] | string | null",
+          "optional": true,
+          "description": "Controlled open values. Synced through the engine controller when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultOpenValue",
+          "type": "readonly string[] | string | null",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<AccordionController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onChange",
+          "type": "(detail: AccordionChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Tabs": {
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly TabsItem[]",
+          "optional": false,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Controlled active value. Synced through the engine when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "listLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the tab list.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<TabsController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: TabsChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Breadcrumb": {
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly BreadcrumbEntry[]",
+          "optional": false,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Pagination": {
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": false
+    },
+    "Sidebar": {
+      "props": [
+        {
+          "name": "navId",
+          "type": "string",
+          "optional": true,
+          "description": "Id applied to the inner `<nav>` element.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<SidebarController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "header",
+          "type": "Snippet"
+        },
+        {
+          "name": "nav",
+          "type": "Snippet"
+        },
+        {
+          "name": "footer",
+          "type": "Snippet"
+        }
+      ],
+      "controller": true
+    },
+    "NavigationMenu": {
+      "props": [
+        {
+          "name": "indicator",
+          "type": "boolean",
+          "optional": true,
+          "description": "Renders the animated active-item indicator as the first child.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<NavigationMenuController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: NavigationMenuChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Modal": {
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name when no visible title is rendered inside.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled visibility. The engine toggles hidden; keep the host mounted.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ModalHandle",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: ModalChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Dialog": {
+      "props": [
+        {
+          "name": "centered",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled visibility. The engine toggles hidden; keep the host mounted.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ModalHandle",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: ModalChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "description",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "icon",
+          "type": "Snippet"
+        },
+        {
+          "name": "footer",
+          "type": "Snippet"
+        }
+      ],
+      "controller": true
+    },
+    "Sheet": {
+      "props": [
+        {
+          "name": "side",
+          "type": "SheetSide",
+          "optional": true,
+          "values": [
+            "right",
+            "left",
+            "top",
+            "bottom"
+          ],
+          "defaultValue": "\"right\""
+        },
+        {
+          "name": "floating",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true,
+          "description": "When false, no overlay or scroll lock. Defaults to true.",
+          "values": [],
+          "defaultValue": "true"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state. Synced through the engine when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ModalHandle",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: ModalChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "title",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "description",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "footer",
+          "type": "Snippet"
+        }
+      ],
+      "controller": true
+    },
+    "Popover": {
+      "props": [
+        {
+          "name": "side",
+          "type": "PopoverSide",
+          "optional": true,
+          "values": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "align",
+          "type": "PopoverAlign",
+          "optional": true,
+          "values": [
+            "start",
+            "center",
+            "end"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state. Synced through the engine controller when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<PopoverController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: PopoverChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "content",
+          "type": "Snippet | string"
+        }
+      ],
+      "controller": true
+    },
+    "Tooltip": {
+      "props": [
+        {
+          "name": "side",
+          "type": "PopoverSide",
+          "optional": true,
+          "values": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "align",
+          "type": "PopoverAlign",
+          "optional": true,
+          "values": [
+            "start",
+            "center",
+            "end"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state. Synced through the engine controller when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<PopoverController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: PopoverChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "content",
+          "type": "Snippet | string"
+        }
+      ],
+      "controller": true
+    },
+    "HoverCard": {
+      "props": [
+        {
+          "name": "side",
+          "type": "PopoverSide",
+          "optional": true,
+          "values": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "align",
+          "type": "PopoverAlign",
+          "optional": true,
+          "values": [
+            "start",
+            "center",
+            "end"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state. Synced through the engine controller when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<PopoverController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: PopoverChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger",
+          "type": "Snippet | string"
+        },
+        {
+          "name": "content",
+          "type": "Snippet | string"
+        }
+      ],
+      "controller": true
+    },
+    "DropdownMenu": {
+      "props": [
+        {
+          "name": "align",
+          "type": "DropdownMenuAlign",
+          "optional": true,
+          "values": [
+            "start",
+            "center",
+            "end"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<DropdownMenuController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onAction",
+          "type": "(detail: DropdownMenuActionDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger",
+          "type": "Snippet"
+        }
+      ],
+      "controller": true
+    },
+    "ContextMenu": {
+      "props": [
+        {
+          "name": "controller",
+          "type": "ElementController<ContextMenuController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onAction",
+          "type": "(detail: ContextMenuActionDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger",
+          "type": "Snippet"
+        }
+      ],
+      "controller": true
+    },
+    "Command": {
+      "props": [
+        {
+          "name": "groups",
+          "type": "readonly CommandGroupData[]",
+          "optional": true,
+          "description": "Grouped entries rendered into the list. Ignored when `children` are provided.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "items",
+          "type": "readonly CommandItemData[]",
+          "optional": true,
+          "description": "Flat entries rendered into the list. Ignored when `children` are provided.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "inputProps",
+          "type": "Omit<HTMLInputAttributes, \"class\" | \"value\" | \"onchange\" | \"placeholder\" | \"type\">",
+          "optional": true,
+          "values": [
+            "class",
+            "value",
+            "onchange",
+            "placeholder",
+            "type"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<CommandController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onAction",
+          "type": "(detail: CommandActionDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [
+        {
+          "name": "footer",
+          "type": "Snippet"
+        }
+      ],
+      "controller": true
+    },
+    "DatePicker": {
+      "props": [
+        {
+          "name": "value",
+          "type": "ValueInput",
+          "optional": true,
+          "description": "Controlled value. Synced through the engine controller when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "ValueInput",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "mode",
+          "type": "\"single\" | \"range\"",
+          "optional": true,
+          "values": [
+            "single",
+            "range"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "min",
+          "type": "string | Date | null",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "max",
+          "type": "string | Date | null",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "locale",
+          "type": "\"en\" | \"es\"",
+          "optional": true,
+          "values": [
+            "en",
+            "es"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "presets",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "true"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<DatePickerController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: PickerValue) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Chart": {
+      "props": [
+        {
+          "name": "config",
+          "type": "ChartConfig",
+          "optional": false,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "canvasStyle",
+          "type": "string",
+          "optional": true,
+          "description": "Inline style applied to the chart canvas element after mount, for example a minHeight.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "import(\"../../../system/dist/esm/components/chart/chart.js\").ChartController | null",
+          "optional": true,
+          "values": [
+            "../../../system/dist/esm/components/chart/chart.js"
+          ],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    },
+    "Carousel": {
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled index. Synced through the engine when changed.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "perView",
+          "type": "number",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "spacing",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "\"Previous slide\""
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "\"Next slide\""
+        },
+        {
+          "name": "showControls",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "true"
+        },
+        {
+          "name": "controlsEnd",
+          "type": "boolean",
+          "optional": true,
+          "description": "Aligns the controls row to the end instead of centered.",
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "showDots",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "true"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<CarouselController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: CarouselChangeDetail) => void",
+          "description": ""
+        }
+      ],
+      "slots": [],
+      "controller": true
+    },
+    "Resizable": {
+      "props": [
+        {
+          "name": "vertical",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<ResizableController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    },
+    "AmbientBackground": {
+      "props": [
+        {
+          "name": "accent",
+          "type": "string | null",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<AmbientComponent, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    },
+    "Mermaid": {
+      "props": [
+        {
+          "name": "source",
+          "type": "string",
+          "optional": false,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<MermaidController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    },
+    "CodeBlock": {
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "optional": false,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "lineNumbers",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "false"
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "optional": true,
+          "description": "Line range specifier such as \"2-3\", read by the engine.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "collapsedHeight",
+          "type": "number",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "header",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "true"
+        },
+        {
+          "name": "copy",
+          "type": "boolean",
+          "optional": true,
+          "values": [],
+          "defaultValue": "true"
+        },
+        {
+          "name": "copyLabel",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "\"Copy\""
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<CodeBlockController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    },
+    "Toc": {
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly TocItem[]",
+          "optional": false,
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "\"On this page\""
+        },
+        {
+          "name": "controller",
+          "type": "ElementController<TocController, HTMLElement>",
+          "optional": true,
+          "values": [],
+          "defaultValue": "$bindable(undefined)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "values": [],
+          "defaultValue": "-"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "controller": true
+    }
+  }
+}

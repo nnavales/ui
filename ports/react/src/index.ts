@@ -29,7 +29,7 @@ export type {
 } from "./avatar.js";
 
 export { Badge } from "./badge.js";
-export type { BadgeProps, BadgeTone } from "./badge.js";
+export type { BadgeProps } from "./badge.js";
 
 export { Breadcrumb } from "./breadcrumb.js";
 export type { BreadcrumbEntry, BreadcrumbProps } from "./breadcrumb.js";
@@ -383,8 +383,6 @@ export type { CalloutProps, CalloutTone } from "./callout.js";
 export { Center } from "./center.js";
 export type { CenterProps } from "./center.js";
 
-export { Chip } from "./chip.js";
-export type { ChipProps, ChipTone } from "./chip.js";
 
 export { Cluster } from "./cluster.js";
 export type { ClusterProps } from "./cluster.js";

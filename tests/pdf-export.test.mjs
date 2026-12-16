@@ -29,11 +29,11 @@ describe("pdf port: exporter", () => {
     writeFileSync(input, JSON.stringify({
       lang: "en",
       metadata: {
-        title: "Export test",
         brand: "TEST",
         publishedAt: "1 de enero de 2026",
         extra: { DOI: "10.1/test" },
       },
+      header: { title: "Export test" },
       sections: [
         { title: "One", children: [{ type: "paragraph", text: "Hello export." }] },
       ],
@@ -66,7 +66,7 @@ describe("pdf port: exporter", () => {
 
   it("rejects unknown fields by name", { timeout: 60000 }, async () => {
     const { input, out } = writeDoc({
-      metadata: { title: "T" },
+      header: { title: "T" },
       sections: [],
       bogus: 1,
     });
@@ -79,7 +79,7 @@ describe("pdf port: exporter", () => {
 
   it("rejects an unknown block type by path", { timeout: 60000 }, async () => {
     const { input, out } = writeDoc({
-      metadata: { title: "T" },
+      header: { title: "T" },
       sections: [{ title: "S", children: [{ type: "wat", text: "x" }] }],
     });
     await failsWith(
@@ -89,21 +89,22 @@ describe("pdf port: exporter", () => {
     assert.ok(!existsSync(out), "no PDF is written on failure");
   });
 
-  it("rejects a missing metadata title", { timeout: 60000 }, async () => {
+  it("rejects a missing header", { timeout: 60000 }, async () => {
     const { input, out } = writeDoc({
       metadata: {},
-      sections: [],
+      sections: [{ title: "S", children: [{ type: "paragraph", text: "x" }] }],
     });
     await failsWith(
       run("node", ["ports/pdf/export.mjs", "--data", input, "--out", out], { timeout: 30000 }),
-      /"metadata\.title" is required/,
+      /"header" is required/,
     );
     assert.ok(!existsSync(out), "no PDF is written on failure");
   });
 
   it("rejects an unknown accent token", { timeout: 60000 }, async () => {
     const { input, out } = writeDoc({
-      metadata: { title: "T", accent: "var(--accent-wat)" },
+      header: { title: "T" },
+      metadata: { accent: "var(--accent-wat)" },
       sections: [],
     });
     await failsWith(
@@ -115,7 +116,7 @@ describe("pdf port: exporter", () => {
 
   it("rejects a code language outside the bundled Prism set", { timeout: 60000 }, async () => {
     const { input, out } = writeDoc({
-      metadata: { title: "T" },
+      header: { title: "T" },
       sections: [
         { title: "S", children: [{ type: "code", language: "bibtex", code: "@article{x,}" }] },
       ],
@@ -129,8 +130,8 @@ describe("pdf port: exporter", () => {
 
   it("renders subtitle, kicker and an accent token", { timeout: 180000 }, async () => {
     const { input, out } = writeDoc({
-      metadata: { title: "T", subtitle: "SubMarker123", accent: "var(--accent-sky)" },
-      header: { kicker: "KickMarker123", title: "Header title" },
+      header: { kicker: "KickMarker123", title: "T" },
+      metadata: { subtitle: "SubMarker123", accent: "var(--accent-sky)" },
       sections: [
         { title: "One", children: [{ type: "paragraph", text: "Hello export." }] },
       ],
@@ -146,7 +147,7 @@ describe("pdf port: exporter", () => {
 
   it("exports through the ui CLI with --data", { timeout: 180000 }, async () => {
     const { input, out } = writeDoc({
-      metadata: { title: "CLI test" },
+      header: { title: "CLI test" },
       sections: [
         { title: "One", children: [{ type: "paragraph", text: "Hello CLI." }] },
       ],

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// Rasterize a template (or, without one, the built catalog) to PNG.
+// Rasterize a template to PNG.
 // Template mode (--input/--template) captures `.post` at --scale in
-// both themes; legacy mode screenshots the built catalog for
-// `npm run export`. See docs/PNG.md.
+// both themes. See docs/PNG.md.
 import { chromium } from "playwright-core";
 import { parse, resolve, dirname, basename, delimiter, join } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -62,7 +61,10 @@ if (dataFlag && !templateFlag && !inputFlag && !dataSlug) {
 }
 
 const resolveTemplate = (value) => {
-  if (!value) return resolve(ROOT, "ports/web/dist/index.html");
+  if (!value) {
+    console.error(`png port: pass --template <name> or --input <page.html>`);
+    process.exit(1);
+  }
   if (value.includes("/") || value.endsWith(".html")) return resolve(process.cwd(), value);
   return resolve(ROOT, "ports/png", `${value}.html`);
 };

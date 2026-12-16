@@ -92,12 +92,11 @@
     "esbuild@0.28.2": true
   },
   "scripts": {
-    "dev": "node system/scripts/run.mjs dist && vite --config ports/web/vite.config.js",
     "dev:react": "node system/scripts/run.mjs dist && vite --config ports/react/demo/vite.config.js",
     "build:react": "node system/scripts/run.mjs react",
     "build:svelte": "node system/scripts/run.mjs svelte",
     "dev:svelte": "node system/scripts/run.mjs dist && vite --config ports/svelte/demo/vite.config.js",
-    "dev:docs": "node system/scripts/run.mjs dist && vite --config ports/docs/vite.config.js",
+    "dev:docs": "node system/scripts/run.mjs dist && vite --config apps/docs/vite.config.js",
     "build:docs": "node system/scripts/run.mjs docs",
     "build:api": "node system/scripts/run.mjs api",
     "lint:docs": "node system/scripts/lint-docs.mjs",

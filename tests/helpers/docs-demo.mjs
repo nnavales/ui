@@ -3,7 +3,7 @@ import { ROOT } from "./catalog.mjs";
 
 export { launchBrowser, ROOT } from "./catalog.mjs";
 
-const DOCS_URL = `file://${resolve(ROOT, "ports/docs/dist/index.html")}`;
+const DOCS_URL = `file://${resolve(ROOT, "apps/docs/dist/index.html")}`;
 
 /**
  * Load the built documentation site. Returns the page plus every

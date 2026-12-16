@@ -1,0 +1,13 @@
+{
+  "lang": "es",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "template": "code",
+  "kicker": "Código",
+  "language": "python",
+  "title": "Lo mismo, en Python",
+  "subtitle": "El total con `sum`, sin reduce.",
+  "code": "precios = [12, 19, 14, 23]\ntotal = sum(precios)\npromedio = total / len(precios)\n\nif total > 40:\n    print('Total:', total, 'Promedio:', promedio)"
+}

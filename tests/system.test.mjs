@@ -1,14 +1,9 @@
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { resolve, basename } from "node:path";
-import {
-  ROOT,
-  launchBrowser,
-  loadCatalog,
-  storyBodyOverflow,
-  pageHorizontalOverflow,
-} from "./helpers/catalog.mjs";
+import { dirname, resolve, basename } from "node:path";
+import { fileURLToPath } from "node:url";
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const read = (rel) => readFileSync(resolve(ROOT, rel), "utf8");
 
@@ -116,20 +111,7 @@ describe("system: package and artifacts", () => {
     }
   });
 
-  it("every catalog entry in groups.js has a story file", () => {
-    const groupsSource = read("ports/web/groups.js");
-    const names = [...groupsSource.matchAll(/"([A-Za-z]+)"/g)]
-      .map((m) => m[1])
-      .filter((n) => /^[A-Z]/.test(n));
-    const storyFiles = new Set(
-      walk(resolve(ROOT, "examples"))
-        .filter((f) => f.endsWith(".stories.js"))
-        .map((f) => basename(f)),
-    );
-    for (const name of new Set(names)) {
-      assert.ok(storyFiles.has(`${kebab(name)}.stories.js`), `no story file for ${name}`);
-    }
-  });
+
 });
 
 describe("system: tokens and scales", () => {
@@ -160,117 +142,3 @@ describe("system: tokens and scales", () => {
   });
 });
 
-describe("system: catalog integration", () => {
-  let browser;
-  before(async () => {
-    browser = await launchBrowser();
-  });
-  after(async () => {
-    await browser.close();
-  });
-
-  it("renders every story with no errors and no sideways scroll on desktop or mobile", async () => {
-    for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-      const loaded = await loadCatalog(browser, { viewport });
-      try {
-        const count = await loaded.page.locator(".story").count();
-        assert.ok(count >= 61, `expected at least 61 stories at ${viewport.width}px, got ${count}`);
-        assert.deepEqual(loaded.errors, []);
-        assert.equal(await pageHorizontalOverflow(loaded.page), 0);
-        const overflows = await storyBodyOverflow(loaded.page);
-        assert.ok(
-          overflows.every((v) => v <= 1),
-          `story-body overflow at ${viewport.width}px: ${JSON.stringify(overflows.filter((v) => v > 1))}`,
-        );
-      } finally {
-        await loaded.close();
-      }
-    }
-  });
-
-  it("sidebar settings drive layout, scale and theme", async () => {
-    const loaded = await loadCatalog(browser, { viewport: { width: 1440, height: 900 } });
-    const { page } = loaded;
-    try {
-      const layout = page.locator("#page-layout");
-      assert.ok(await page.locator('aside #sidebar-controls #page-layout.native-select').count() === 1);
-      assert.equal(await layout.locator("xpath=ancestor::*[contains(@class,'native-select-wrapper')]").count(), 1);
-      await page.selectOption("#page-layout", "page-xs");
-      assert.ok(await page.locator("#catalog.page-xs").count() === 1);
-      await page.selectOption("#page-layout", "page-lg");
-      assert.ok(await page.locator("#catalog.page-lg").count() === 1);
-
-      const langOptions = await page.locator("#lang-select option").evaluateAll((els) =>
-        els.map((el) => el.value),
-      );
-      assert.deepEqual(langOptions, ["en-US", "en", "es", "es-AR", "es-ES"]);
-
-      await page.fill("#u-input", "6");
-      assert.equal(await page.locator("#readout").textContent(), "u = 6px");
-      assert.equal(await page.evaluate(() => document.documentElement.dataset.u), "6");
-      await page.fill("#u-input", "4");
-
-      const probeHeight = () =>
-        page.evaluate(() => {
-          const el = document.createElement("button");
-          el.className = "btn";
-          el.type = "button";
-          el.textContent = "Probe";
-          document.body.append(el);
-          const h = el.getBoundingClientRect().height;
-          el.remove();
-          return Math.round(h);
-        });
-
-      assert.equal(await probeHeight(), 28);
-      assert.equal(await probeHeight(), 28);
-
-      const beforeTheme = await page.evaluate(() => document.documentElement.dataset.theme);
-      await page.click("#theme");
-      const afterTheme = await page.evaluate(() => document.documentElement.dataset.theme);
-      assert.notEqual(afterTheme, beforeTheme);
-      await page.click("#theme");
-      assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), beforeTheme);
-
-      assert.deepEqual(loaded.errors, []);
-    } finally {
-      await loaded.close();
-    }
-  });
-
-  it("search opens the Command dialog and collapses through group toggles", async () => {
-    const loaded = await loadCatalog(browser, { viewport: { width: 1440, height: 900 } });
-    const { page } = loaded;
-    try {
-      await page.click("#search-cmd");
-      await page.waitForTimeout(250);
-      const dialogVisible = await page.evaluate(() => {
-        const el = document.querySelector("#component-search-dialog");
-        return Boolean(el && !el.hidden && el.getBoundingClientRect().width > 0);
-      });
-      assert.ok(dialogVisible, "search dialog should open");
-      await page.fill("#component-search-dialog .command-input", "zzzznope");
-      await page.waitForTimeout(200);
-      assert.equal(await page.locator("#component-search-dialog .command-item:visible").count(), 0);
-      await page.keyboard.press("Escape");
-      await page.waitForTimeout(250);
-      const closed = await page.evaluate(() => {
-        const el = document.querySelector("#component-search-dialog");
-        return Boolean(el?.hidden) || getComputedStyle(el).display === "none";
-      });
-      assert.ok(closed, "Escape should close the search dialog");
-
-      await page.click("#sidebar-collapse");
-      await page.waitForTimeout(150);
-      assert.ok(await page.evaluate(() => document.body.hasAttribute("data-sidebar-collapsed")));
-      assert.equal(
-        await page.evaluate(() => getComputedStyle(document.querySelector("#sidebar-controls")).display),
-        "none",
-      );
-      await page.click("#sidebar-collapse");
-      assert.deepEqual(loaded.errors, []);
-    } finally {
-      await loaded.close();
-    }
-  });
-});

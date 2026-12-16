@@ -31,6 +31,25 @@
     display: none;
 }
 
+/* Same toggle as the sidebar header: no permanent hover paint. */
+.page-layout-bar .btn[aria-expanded="true"]:not(:hover) {
+    background: transparent;
+}
+
+.page-layout-bar .btn-icon {
+    color: var(--muted-foreground);
+}
+
+.page-layout-bar .btn-icon:hover {
+    color: var(--foreground);
+}
+
+.page-layout-bar .btn-icon > svg {
+    width: calc(var(--u) * 5);
+    height: calc(var(--u) * 5);
+}
+
+
 @media (max-width: 1100px) {
     .page-layout {
         grid-template-columns: auto minmax(0, 1fr);
@@ -41,7 +60,7 @@
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 800px) {
     .page-layout {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -56,4 +75,42 @@
         background: var(--bg);
         border-bottom: 1px solid var(--border);
     }
+}
+
+/* Previous/next footer navigation between documentation pages. */
+.page-nav {
+    display: flex;
+    gap: var(--spacing-4);
+    padding-block-start: var(--spacing-6);
+    border-block-start: 1px solid var(--border);
+}
+
+.page-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 1);
+    min-width: 0;
+    text-decoration: none;
+}
+
+.page-nav-next {
+    margin-inline-start: auto;
+    align-items: flex-end;
+    text-align: end;
+}
+
+.page-nav-label {
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--muted-foreground);
+}
+
+.page-nav-title {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--foreground);
+}
+
+.page-nav-link:hover .page-nav-title {
+    text-decoration: underline;
 }

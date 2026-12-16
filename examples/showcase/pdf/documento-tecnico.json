@@ -1,7 +1,6 @@
 {
   "lang": "es",
   "metadata": {
-    "title": "Arquitectura del exportador",
     "subtitle": "Del JSON al PDF en un proceso local",
     "brand": "INGENIERÍA",
     "accent": "var(--accent-lilac)",
@@ -11,7 +10,7 @@
   },
   "header": {
     "kicker": "Documento técnico",
-    "title": "Arquitectura del exportador: del JSON al PDF",
+    "title": "Arquitectura del exportador",
     "intro": "Cómo un archivo JSON se convierte en PDF y copia web sin servidor intermedio."
   },
   "sections": [

@@ -1,0 +1,12 @@
+{
+  "template": "breaking-news",
+  "lang": "es",
+  "pill": "ÚLTIMA HORA",
+  "time": "09:15",
+  "title": "Se suspende la sesión por falta de quórum",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "ambient": true
+}

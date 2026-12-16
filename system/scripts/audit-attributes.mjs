@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Inventory data-* usage across source, examples and the web port.
+// Inventory data-* usage across source and examples.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const DIRS = ["src", "examples", "ports/web"];
+const DIRS = ["src", "examples"];
 const SKIP = new Set(["node_modules", "dist", ".git", "vendor"]);
-const SKIP_FILES = new Set([resolve(ROOT, "ports/web/public/prism.js")]);
+const SKIP_FILES = new Set();
 
 const FOREIGN_NAMES = new Set(["data-manual", "data-line", "data-line-end"]);
 const FOREIGN_PREFIXES = ["data-zr-"];

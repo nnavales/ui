@@ -29,7 +29,6 @@ const sampleDocument = {
   metadata: {
     brand: "marca-de-ejemplo",
     logo: LOGO,
-    title: "Título primario",
     subtitle: "secundario en gris",
     authors: [{ name: "Autora Uno", role: "rol de ejemplo" }, { name: "Autor Dos" }],
     publishedAt: "fecha de ejemplo",
@@ -37,7 +36,7 @@ const sampleDocument = {
   },
   header: {
     kicker: "Kicker de ejemplo",
-    title: "Título del bloque inicial (header)",
+    title: "Título primario",
     intro: "Esto es la intro: el párrafo de apertura del documento, fuera de las secciones.",
     badges: ["badge de ejemplo", "otro badge"],
   },
@@ -221,7 +220,7 @@ export const Overview = {
               ${apiRow("Modelo", "DocDocument / DocSection / DocBlock", "Metadata del documento, secciones anidables y bloques de contenido. El texto siempre se escapa como texto plano. <code>pageBreakBefore: true</code> en una sección o bloque fuerza que empiece en la página siguiente. Links inline con <code>[texto](url)</code> en cualquier campo de texto.")}
               ${apiRow("Bloques", "heading / paragraph / list / image / table / chart / code / divider / html / mermaid", "Unidades de contenido. Image, chart y code aceptan caption: va debajo, en chico, agrupado con el bloque.")}
               ${apiRow("Header", "DocDocument.header", "Bloque inicial opcional fuera de las secciones: kicker, título, intro, badges.")}
-              ${apiRow("Portada", "metadata: brand / logo / title / subtitle / authors / publishedAt / accent", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>subtitle</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
+              ${apiRow("Portada", "metadata: brand / logo / subtitle / authors / publishedAt / accent", "Cada campo es opcional y alimenta el slot correspondiente de <code>.pdf-cover</code>. Brand y logo son excluyentes: si hay logo, la marca en texto no se muestra. <code>subtitle</code> continúa el título en color secundario dentro del mismo <code>h1</code>; lo decidís vos.")}
               ${apiRow("Peers", "Chart.create / CodeBlock.init / Mermaid.init", "El renderer crea gráficos al instante e inicializa código y diagramas al renderizar; no hace falta llamarlos a mano.")}
             </tbody>
           </table>

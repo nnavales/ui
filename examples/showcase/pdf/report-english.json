@@ -1,6 +1,5 @@
 {
   "metadata": {
-    "title": "Quarterly market report",
     "subtitle": "Q1 2026",
     "authors": [
       {
@@ -10,6 +9,9 @@
     ],
     "publishedAt": "March 31, 2026",
     "accent": "var(--accent-sky)"
+  },
+  "header": {
+    "title": "Quarterly market report"
   },
   "sections": [
     {

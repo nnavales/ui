@@ -16,9 +16,6 @@ const node = (script, args = []) => run(process.execPath, [resolve(ROOT, script)
 const tsc = () => run(process.execPath, [
   resolve(ROOT, "node_modules/typescript/bin/tsc"), "--noEmit",
 ]);
-const viteBuild = () => run(process.execPath, [
-  resolve(ROOT, "node_modules/vite/bin/vite.js"), "build", "--config", "ports/web/vite.config.js",
-]);
 
 const validate = () => node("system/scripts/validate-tokens.mjs");
 const checkLocale = () => node("system/scripts/check-locale.mjs");
@@ -50,10 +47,6 @@ const leanBuild = () => {
   node("system/scripts/build-esm.mjs");
   node("system/scripts/build-js.mjs");
 };
-const web = () => {
-  viteBuild();
-  node("ports/web/finalize.mjs");
-};
 const reactDemo = () => {
   run(process.execPath, [
     resolve(ROOT, "node_modules/vite/bin/vite.js"),
@@ -77,9 +70,9 @@ const docsDemo = () => {
     resolve(ROOT, "node_modules/vite/bin/vite.js"),
     "build",
     "--config",
-    resolve(ROOT, "ports/docs/vite.config.js"),
+    resolve(ROOT, "apps/docs/vite.config.js"),
   ]);
-  node("ports/docs/finalize.mjs");
+  node("apps/docs/finalize.mjs");
 };
 
 if (command === "check") {
@@ -93,14 +86,11 @@ if (command === "check") {
   checkLocale();
   typecheck();
   publishable();
-  web();
-  node("ports/web/check.mjs");
   reactDemo();
   svelteDemo();
   docsDemo();
 } else if (command === "export") {
   vendor();
-  web();
   node("ports/pdf/export.mjs");
   node("ports/png/export.mjs");
 } else if (command === "png") {

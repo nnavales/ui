@@ -7,6 +7,7 @@ import { basename, delimiter, join, relative, resolve, sep, dirname } from "node
 import { pathToFileURL } from "node:url";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { Icons } from "../../system/dist/esm/components/icon/icons.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -61,11 +62,9 @@ function validateDocDocument(doc, source) {
   if (!isObj(doc)) fail(`must be a DocDocument object`);
   checkKeys(doc, ["lang", "metadata", "header", "sections"], "document");
   optString(doc.lang, "lang");
-  if (doc.metadata === undefined) fail(`"metadata" is required`);
-  if (!isObj(doc.metadata)) fail(`"metadata" must be an object`);
-  checkKeys(doc.metadata, ["title", "subtitle", "brand", "logo", "cover", "authors", "publishedAt", "extra", "accent"], "metadata");
-  if (doc.metadata.title === undefined) fail(`"metadata.title" is required`);
-  reqString(doc.metadata.title, "metadata.title");
+  if (doc.metadata !== undefined) {
+    if (!isObj(doc.metadata)) fail(`"metadata" must be an object`);
+    checkKeys(doc.metadata, ["subtitle", "brand", "logo", "cover", "authors", "publishedAt", "extra", "accent"], "metadata");
   optString(doc.metadata.subtitle, "metadata.subtitle");
   optString(doc.metadata.brand, "metadata.brand");
   optString(doc.metadata.logo, "metadata.logo");
@@ -91,17 +90,18 @@ function validateDocDocument(doc, source) {
       fail(`"metadata.accent" must be a hex color or a var(--accent-*) token`);
     }
   }
-  if (doc.header !== undefined) {
-    if (!isObj(doc.header)) fail(`"header" must be an object`);
+  }
+  if (doc.header === undefined) fail(`"header" is required`);
+  if (!isObj(doc.header)) fail(`"header" must be an object`);
     checkKeys(doc.header, ["kicker", "title", "intro", "badges"], "header");
     if (doc.header.title === undefined) fail(`"header.title" is required`);
     reqString(doc.header.title, "header.title");
     optString(doc.header.kicker, "header.kicker");
     optString(doc.header.intro, "header.intro");
     if (doc.header.badges !== undefined) stringArray(doc.header.badges, "header.badges");
-  }
   if (doc.sections === undefined) fail(`"sections" is required`);
   const sections = reqArray(doc.sections, "sections");
+  if (!sections.length) fail(`"sections" must not be empty`);
 
   const BLOCKS = {
     heading: ["type", "level", "text", "pageBreakBefore"],
@@ -231,7 +231,9 @@ if (dataFlag) {
   }
   if (!isInline && dataFlag !== "-") docJsonDir = dirname(resolve(process.cwd(), dataFlag));
 } else {
-  inputPath = resolve(process.cwd(), inputFlag || positionalInput || "ports/web/dist/index.html");
+  const requestedInput = inputFlag || positionalInput;
+  if (!requestedInput) throw new Error("pass --input <document.html> or --data <doc.json>");
+  inputPath = resolve(process.cwd(), requestedInput);
   if (inputPath.toLowerCase().endsWith(".json")) {
     try {
       parsedDoc = JSON.parse(readFileSync(inputPath, "utf8"));
@@ -252,7 +254,7 @@ if (parsedDoc !== null) {
   const jsonDir = docJsonDir;
   jsonTempHtml = resolve(jsonDir, ".doc-export-input.html");
   const distRel = relative(jsonDir, resolve(ROOT, "system/dist")).split(sep).join("/");
-  const pageTitle = escapeHtml(typeof doc.metadata.title === "string" ? doc.metadata.title : "");
+  const pageTitle = escapeHtml(doc.header.title);
   const pageLang = typeof lang === "string" && lang ? lang.replaceAll('"', "") : "en";
   writeFileSync(
     jsonTempHtml,
@@ -526,7 +528,7 @@ if (htmlMode) {
         src = `data:${mime};base64,${readFileSync(file).toString("base64")}`;
       }
     }
-    snapshotData.hero = { src, alt: typeof parsedDoc.metadata.title === "string" ? parsedDoc.metadata.title : "" };
+    snapshotData.hero = { src, alt: parsedDoc.header.title };
   }
   const snapshot = snapshotData.html.replace('data-theme="dark"', 'data-theme="light"');
   const dist = resolve(ROOT, "system/dist");
@@ -578,6 +580,19 @@ main.page {
   object-fit: cover;
 }
 .doc-web-hero-ambient { position: relative; }
+.doc-web-doc-header {
+  inline-size: 72%;
+  max-inline-size: calc(var(--u) * 180);
+  margin-inline: auto;
+  margin-block-end: calc(var(--u) * 6);
+}
+.doc-web-doc-title {
+  margin: 0;
+  font-size: calc(var(--text-md) * 2);
+  line-height: var(--leading-tight);
+}
+.doc-web-no-header .doc-web-hero { margin-block-end: calc(var(--u) * 6); }
+.doc-web-no-header > .doc-section:first-of-type { margin-block-start: calc(var(--u) * 4); }
 .doc-web-hero-ambient-bg {
   position: absolute;
   inset: 0;
@@ -649,25 +664,13 @@ main.page {
   outline-offset: calc(var(--u) * 0.5);
 }
 .doc-web-icon { inline-size: calc(var(--u) * 5); block-size: calc(var(--u) * 5); }
-.doc-web-toc-icon .chev,
-.doc-web-toc-icon .l1,
-.doc-web-toc-icon .l3 { transform-box: fill-box; transform-origin: center; }
-[data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .chev { transform: rotate(180deg); }
-[data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .l1 { transform: translateY(calc(var(--u) * -0.3)); }
-[data-web-toc-button][aria-expanded="true"] .doc-web-toc-icon .l3 { transform: translateY(calc(var(--u) * 0.3)); }
 @media (prefers-reduced-motion: no-preference) {
   .doc-web-icon-button { transition: transform 0.15s ease, background 0.15s ease; }
-  .doc-web-toc-icon .chev,
-  .doc-web-toc-icon .l1,
-  .doc-web-toc-icon .l3 { transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1); }
   .doc-web-toc,
   .doc-web-toc-panel { transition: opacity 0.18s ease, transform 0.18s ease; }
   .doc-web-toc-bar .doc-web-chevron { transition: transform 0.18s ease; }
   .doc-web-top-button { transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s; }
 }
-.doc-web-icon.icon-sun { display: none; }
-[data-theme="dark"] .doc-web-icon.icon-sun { display: block; }
-[data-theme="dark"] .doc-web-icon.icon-moon { display: none; }
 .doc-web-toc {
   position: fixed;
   inset-block-start: calc(var(--u) * 14);
@@ -881,17 +884,17 @@ main.page {
   const ambientBoot = snapshotData.hero.src
     ? ""
     : `<script>\n${inline("ui-library-pdf.js")}\n</script>\n<script>\n(function () {\n  var host = document.querySelector("[data-web-hero-ambient]");\n  var UI = window.UI;\n  if (!host || !UI || !UI.AmbientBackground) return;\n  var el = UI.AmbientBackground.create({ className: "doc-web-hero-ambient-bg" });\n  host.replaceChildren(el);\n  UI.AmbientBackground.init(el);\n})();\n</script>`;
+  const iconWithClass = (markup, cls) => markup.replace("<svg ", `<svg class="${cls}" `);
   const chromeHtml = `
 <header class="doc-web-header">
   <div class="doc-web-header-inner">
     <span class="doc-web-brand">${brandHtml}</span>
     <span class="doc-web-actions">
       <button type="button" class="doc-web-icon-button" data-web-toc-button aria-expanded="false" aria-controls="doc-web-toc-panel" aria-label="${metaText.contents}">
-        <svg class="doc-web-icon doc-web-toc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="l1" d="M3 6h10"/><path class="l2" d="M3 12h10"/><path class="l3" d="M3 18h10"/><path class="chev" d="m16.5 9.5 2.5 2.5 2.5-2.5"/></svg>
+        ${iconWithClass(Icons.menu, "doc-web-icon")}
       </button>
       <button type="button" class="doc-web-icon-button" data-web-theme aria-label="${metaText.theme}">
-        <svg class="doc-web-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-        <svg class="doc-web-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        ${iconWithClass(Icons.theme, "doc-web-icon")}
       </button>
     </span>
   </div>
@@ -903,7 +906,7 @@ main.page {
         <span class="doc-web-toc-num" data-web-toc-num>01</span>
         <span class="doc-web-toc-title" data-web-toc-title></span>
       </span>
-      <span class="doc-web-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      <span class="doc-web-chevron">${Icons.chevronDown}</span>
     </span>
   </button>
   <div class="doc-web-toc-panel" data-web-toc-panel id="doc-web-toc-panel" hidden>
@@ -917,7 +920,7 @@ main.page {
   ${metaRows.join("")}
 </aside>
 <button type="button" class="doc-web-icon-button doc-web-top-button" data-web-top-button aria-label="${metaText.backTop}">
-  <svg class="doc-web-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  ${iconWithClass(Icons.arrowUp, "doc-web-icon")}
   <span>${metaText.backTop}</span>
 </button>`;
   const webChromeJs = `
@@ -1104,9 +1107,19 @@ main.page {
 `;
   const chromeScript = `<script>${webChromeJs}</script>`;
   mkdirSync(dirname(htmlOut), { recursive: true });
-  const withHero = /<header class="doc-header">/.test(finalHtml)
+  // Without a header block the cover title would vanish from the copy
+  // (the cover is omitted), leaving the hero floating over a gap.
+  // Synthesize a document title block in its place, hero after it,
+  // with tighter first-section spacing via the no-header class.
+  const hasDocHeader = /<header class="doc-header">/.test(finalHtml);
+  const docTitleHtml = !hasDocHeader && snapshotData.brand.title
+    ? `<header class="doc-web-doc-header"><h1 class="doc-web-doc-title">${escapeHtml(snapshotData.brand.title)}</h1></header>`
+    : "";
+  const withHero = hasDocHeader
     ? finalHtml.replace(/(<header class="doc-header">[\s\S]*?<\/header>)/, `$1${heroHtml}`)
-    : finalHtml.replace(/(<main[^>]*>)/, `$1${heroHtml}`);
+    : finalHtml
+        .replace(/(<main[^>]*class="[^"]*page[^"]*"[^>]*>)/, `$1${docTitleHtml}${heroHtml}`)
+        .replace(/<main([^>]*?)class="([^"]*)"/, `<main$1class="$2 doc-web-no-header"`);
   const withChrome = withHero
     .replace(/<body[^>]*>/, (m) => m + chromeHtml)
     .replace("</body>", ambientBoot + chromeScript + "</body>");

@@ -16,8 +16,7 @@ export type DocAuthor = {
 };
 
 export type DocMetadata = {
-  title: string;
-  /** Optional continuation of the title, rendered in the secondary color inside the same heading. The consumer decides the split. */
+  /** Optional continuation of the cover title, rendered in the secondary color inside the same heading. The consumer decides the split. */
   subtitle?: string;
   brand?: string;
   logo?: string;
@@ -68,8 +67,8 @@ export type DocSection = PageBreakable & {
   children: Array<DocBlock | DocSection>;
 };
 
-/** Optional opening block between cover and sections: document
- *  title, intro paragraph and badges. */
+/** Required opening block between cover and sections. Its title is
+ *  the document title everywhere, including the print cover. */
 export type DocHeader = {
   kicker?: string;
   title: string;
@@ -78,8 +77,8 @@ export type DocHeader = {
 };
 
 export type DocDocument = {
-  metadata: DocMetadata;
-  header?: DocHeader;
+  metadata?: DocMetadata;
+  header: DocHeader;
   sections: DocSection[];
 };
 
@@ -314,7 +313,7 @@ function renderSection(section: DocSection, depth: number, path: string): HTMLEl
   return el;
 }
 
-function renderCover(metadata: DocMetadata): HTMLElement {
+function renderCover(metadata: DocMetadata, title: string): HTMLElement {
   const cover = h("section", "pdf-cover");
   if (metadata.extra && Object.keys(metadata.extra).length) {
     cover.setAttribute("data-metadata-extra", JSON.stringify(metadata.extra));
@@ -341,9 +340,9 @@ function renderCover(metadata: DocMetadata): HTMLElement {
   // subtitle, when present, continues it in secondary color
   // within the same heading.
   const titleEl = h("h1", "pdf-cover-title");
-  titleEl.textContent = metadata.title;
+  titleEl.textContent = title;
   if (metadata.subtitle) {
-    titleEl.append(document.createTextNode(metadata.title.endsWith(":") ? " " : ": "));
+    titleEl.append(document.createTextNode(title.endsWith(":") ? " " : ": "));
     titleEl.append(h("span", "pdf-cover-title-secondary", metadata.subtitle));
   }
   main.append(titleEl);
@@ -405,10 +404,8 @@ function renderHeader(header: DocHeader): HTMLElement {
 
 function render(document: DocDocument): HTMLElement {
   const root = h("main", "page");
-  root.append(renderCover(document.metadata));
-  if (document.header) {
-    root.append(renderHeader(document.header));
-  }
+  root.append(renderCover(document.metadata ?? {}, document.header.title));
+  root.append(renderHeader(document.header));
   document.sections.forEach((section, index) => {
     root.append(renderSection(section, 0, String(index + 1)));
   });

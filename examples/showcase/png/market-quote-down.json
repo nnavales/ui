@@ -1,0 +1,37 @@
+{
+  "lang": "es",
+  "footer": [
+    "@nahuelinforma",
+    "Fuente: datos propios"
+  ],
+  "template": "market-quote",
+  "kicker": "Cotización · TICKER",
+  "price": "$980,10",
+  "delta": "▼ 3,1% hoy",
+  "deltaTone": "down",
+  "stats": "Apertura $1.020 · Máx $1.035 · Mín $972",
+  "ambient": true,
+  "chart": {
+    "labels": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio"
+    ],
+    "series": [
+      {
+        "name": "Activo",
+        "data": [
+          1235,
+          1180,
+          1130,
+          1085,
+          1042,
+          1020
+        ]
+      }
+    ]
+  }
+}

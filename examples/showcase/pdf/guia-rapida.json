@@ -1,9 +1,11 @@
 {
   "lang": "es",
   "metadata": {
-    "title": "Guía rápida de exportación",
     "brand": "DOCS",
     "cover": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450'%3E%3Crect width='800' height='450' fill='%237045a5'/%3E%3Ccircle cx='400' cy='225' r='110' fill='%23f7abd1'/%3E%3C/svg%3E"
+  },
+  "header": {
+    "title": "Guía rápida de exportación"
   },
   "sections": [
     {

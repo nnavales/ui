@@ -1,0 +1,328 @@
+import { createElement, useState } from "react";
+import type { ReactNode } from "react";
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  Input,
+  Select,
+  Slider,
+  Switch,
+  Tabs,
+  Toast,
+} from "ui-library/react";
+import * as UiReact from "ui-library/react";
+
+export interface NativeExample {
+  title: string;
+  code: string;
+  render: () => ReactNode;
+}
+
+function DialogExample(): ReactNode {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <Dialog open={open} onOpenChange={(detail) => setOpen(detail.open)} title="Dialog title">
+        Dialog content
+      </Dialog>
+    </>
+  );
+}
+
+export const REACT_EXAMPLES: Record<string, NativeExample> = {
+  button: {
+    title: "Button",
+    code: `<Button>Save changes</Button>\n<Button variant="ghost">Cancel</Button>`,
+    render: () => (
+      <>
+        <Button>Save changes</Button>{" "}
+        <Button variant="ghost">Cancel</Button>
+      </>
+    ),
+  },
+  input: {
+    title: "Input",
+    code: `<Input placeholder="you@example.com" aria-label="Email" />`,
+    render: () => <Input placeholder="you@example.com" aria-label="Email" />,
+  },
+  checkbox: {
+    title: "Checkbox",
+    code: `<label className="label">\n  <Checkbox /> Accept terms\n</label>`,
+    render: () => (
+      <label className="label">
+        <Checkbox /> Accept terms
+      </label>
+    ),
+  },
+  switch: {
+    title: "Switch",
+    code: `<Switch aria-label="Wi-Fi" />`,
+    render: () => <Switch aria-label="Wi-Fi" />,
+  },
+  slider: {
+    title: "Slider",
+    code: `<Slider defaultValue={35} aria-label="Volume" />`,
+    render: () => <Slider defaultValue={35} aria-label="Volume" />,
+  },
+  select: {
+    title: "Select",
+    code: `<Select\n  items={[\n    { value: "apple", label: "Apple" },\n    { value: "banana", label: "Banana" },\n  ]}\n  placeholder="Select a fruit"\n/>`,
+    render: () => (
+      <Select
+        items={[
+          { value: "apple", label: "Apple" },
+          { value: "banana", label: "Banana" },
+          { value: "cherry", label: "Cherry" },
+        ]}
+        placeholder="Select a fruit"
+      />
+    ),
+  },
+  tabs: {
+    title: "Tabs",
+    code: `<Tabs\n  items={[\n    { value: "alpha", label: "Alpha", content: "First panel" },\n    { value: "beta", label: "Beta", content: "Second panel" },\n  ]}\n/>`,
+    render: () => (
+      <Tabs
+        items={[
+          { value: "alpha", label: "Alpha", content: "First panel" },
+          { value: "beta", label: "Beta", content: "Second panel" },
+        ]}
+      />
+    ),
+  },
+  dialog: {
+    title: "Dialog",
+    code: `const [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open dialog</Button>\n<Dialog open={open} onOpenChange={(d) => setOpen(d.open)} title="Dialog title">\n  Dialog content\n</Dialog>`,
+    render: () => <DialogExample />,
+  },
+  toast: {
+    title: "Toast",
+    code: `<Button onClick={() => Toast.show({ title: "Saved" })}>Show toast</Button>`,
+    render: () => (
+      <Button onClick={() => Toast.show({ title: "Saved" })}>Show toast</Button>
+    ),
+  },
+};
+
+export interface AutoNativeSpec {
+  component?: string | null;
+  props: Record<string, unknown>;
+  children: string | null;
+}
+
+function OverlaySpecimen({
+  componentName,
+  props,
+  children,
+}: {
+  componentName: string;
+  props: Record<string, unknown>;
+  children: string | null;
+}): ReactNode {
+  const [open, setOpen] = useState(false);
+  const C = (UiReact as unknown as Record<string, unknown>)[componentName];
+  if (!C) return null;
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open {componentName}</Button>
+      {createElement(
+        C as never,
+        {
+          ...props,
+          open,
+          onOpenChange: (detail: { open: boolean }) => setOpen(detail.open),
+        } as never,
+        children ?? `${componentName} content.`,
+      )}
+    </>
+  );
+}
+
+export function renderAutoReactExample(component: string, spec: AutoNativeSpec): ReactNode {
+  const target = spec.component === undefined ? component : spec.component;
+  if (component === "Spacer" || target === null) {
+    return (
+      <div className="cluster">
+        <span>Left</span>
+        <div className={(spec.props.className as string) || "spacer"} />
+        <span>Right</span>
+      </div>
+    );
+  }
+  if (component === "Toast") {
+    const toastType = spec.props.type as UiReact.ToastType | undefined;
+    return (
+      <Button onClick={() => Toast.show({ title: "Saved", ...(toastType ? { type: toastType } : {}) })}>
+        Show toast
+      </Button>
+    );
+  }
+  if (component === "Resizable") {
+    return (
+      <UiReact.ResizableGroup {...(spec.props as UiReact.ResizableGroupProps)}>
+        <UiReact.ResizablePanel defaultSize={50}>Panel A</UiReact.ResizablePanel>
+        <UiReact.ResizableHandle />
+        <UiReact.ResizablePanel defaultSize={50}>Panel B</UiReact.ResizablePanel>
+      </UiReact.ResizableGroup>
+    );
+  }
+  if (component === "Dialog" || component === "Modal" || component === "Sheet") {
+    return <OverlaySpecimen componentName={component} props={spec.props} children={spec.children} />;
+  }
+  if (component === "Popover" || component === "Tooltip" || component === "HoverCard") {
+    const C = (UiReact as unknown as Record<string, unknown>)[component];
+    if (!C) return null;
+    return createElement(C as never, {
+      ...spec.props,
+      trigger: <Button>Trigger</Button>,
+      content: `${component} content`,
+    } as never);
+  }
+  if (component === "Table") {
+    return (
+      <UiReact.Table {...(spec.props as UiReact.TableProps)}>
+        <UiReact.TableHeader>
+          <UiReact.TableRow>
+            <UiReact.TableHead>Name</UiReact.TableHead>
+            <UiReact.TableHead>Role</UiReact.TableHead>
+          </UiReact.TableRow>
+        </UiReact.TableHeader>
+        <UiReact.TableBody>
+          <UiReact.TableRow>
+            <UiReact.TableCell>Ada</UiReact.TableCell>
+            <UiReact.TableCell>Engineer</UiReact.TableCell>
+          </UiReact.TableRow>
+        </UiReact.TableBody>
+      </UiReact.Table>
+    );
+  }
+  if (component === "DataTable") {
+    return (
+      <UiReact.DataTable {...(spec.props as UiReact.DataTableProps)}>
+        <UiReact.DataTableScroll>
+          <UiReact.Table>
+            <UiReact.TableHeader>
+              <UiReact.TableRow>
+                <UiReact.TableHead data-sort-key="name">
+                  <UiReact.DataTableSortButton>Name</UiReact.DataTableSortButton>
+                </UiReact.TableHead>
+                <UiReact.TableHead>Role</UiReact.TableHead>
+              </UiReact.TableRow>
+            </UiReact.TableHeader>
+            <UiReact.TableBody>
+              <UiReact.TableRow data-id="1">
+                <UiReact.TableCell>Ada</UiReact.TableCell>
+                <UiReact.TableCell>Engineer</UiReact.TableCell>
+              </UiReact.TableRow>
+            </UiReact.TableBody>
+          </UiReact.Table>
+        </UiReact.DataTableScroll>
+      </UiReact.DataTable>
+    );
+  }
+  if (component === "Carousel") {
+    return (
+      <UiReact.Carousel {...(spec.props as UiReact.CarouselProps)}>
+        <UiReact.CarouselItem>Slide 1</UiReact.CarouselItem>
+        <UiReact.CarouselItem>Slide 2</UiReact.CarouselItem>
+      </UiReact.Carousel>
+    );
+  }
+  if (component === "Pagination") {
+    return (
+      <UiReact.Pagination {...(spec.props as UiReact.PaginationProps)}>
+        <UiReact.PaginationContent>
+          <UiReact.PaginationItem>
+            <UiReact.PaginationLink href="#">1</UiReact.PaginationLink>
+          </UiReact.PaginationItem>
+          <UiReact.PaginationItem>
+            <UiReact.PaginationLink href="#" active>
+              2
+            </UiReact.PaginationLink>
+          </UiReact.PaginationItem>
+        </UiReact.PaginationContent>
+      </UiReact.Pagination>
+    );
+  }
+  if (component === "DropdownMenu") {
+    return (
+      <UiReact.DropdownMenu {...(spec.props as UiReact.DropdownMenuProps)}>
+        <UiReact.DropdownMenuTrigger>
+          <Button>Menu</Button>
+        </UiReact.DropdownMenuTrigger>
+        <UiReact.DropdownMenuItem>Action</UiReact.DropdownMenuItem>
+      </UiReact.DropdownMenu>
+    );
+  }
+  if (component === "ContextMenu") {
+    return (
+      <UiReact.ContextMenu {...(spec.props as UiReact.ContextMenuProps)} target={<Button>Right click</Button>}>
+        <UiReact.ContextMenuItem>Action</UiReact.ContextMenuItem>
+      </UiReact.ContextMenu>
+    );
+  }
+  if (component === "NavigationMenu") {
+    return (
+      <UiReact.NavigationMenu {...(spec.props as UiReact.NavigationMenuProps)}>
+        <UiReact.NavigationMenuItem>
+          <UiReact.NavigationMenuLink href="#">Docs</UiReact.NavigationMenuLink>
+        </UiReact.NavigationMenuItem>
+      </UiReact.NavigationMenu>
+    );
+  }
+  if (component === "Sidebar") {
+    return (
+      <UiReact.Sidebar {...(spec.props as UiReact.SidebarProps)}>
+        <UiReact.SidebarGroup label="Menu">
+          <UiReact.SidebarLink href="#">Dashboard</UiReact.SidebarLink>
+        </UiReact.SidebarGroup>
+      </UiReact.Sidebar>
+    );
+  }
+  if (component === "Combobox") {
+    return (
+      <UiReact.Combobox {...(spec.props as UiReact.ComboboxProps)}>
+        <UiReact.ComboboxItem value="apple">Apple</UiReact.ComboboxItem>
+        <UiReact.ComboboxItem value="banana">Banana</UiReact.ComboboxItem>
+      </UiReact.Combobox>
+    );
+  }
+  if (component === "Command") {
+    return (
+      <UiReact.Command {...(spec.props as UiReact.CommandProps)}>
+        <UiReact.CommandGroup heading="Suggestions">
+          <UiReact.CommandEntry value="one">Option one</UiReact.CommandEntry>
+        </UiReact.CommandGroup>
+      </UiReact.Command>
+    );
+  }
+  if (component === "NativeSelect") {
+    return (
+      <UiReact.NativeSelect {...(spec.props as UiReact.NativeSelectProps)} aria-label="Fruit">
+        <option value="apple">Apple</option>
+        <option value="banana">Banana</option>
+      </UiReact.NativeSelect>
+    );
+  }
+  if (
+    component === "Stack" ||
+    component === "Center" ||
+    component === "Grid" ||
+    component === "Cluster" ||
+    component === "Container"
+  ) {
+    const C = (UiReact as unknown as Record<string, unknown>)[target];
+    if (!C) return null;
+    return createElement(
+      C as never,
+      spec.props,
+      <UiReact.Badge key="1">One</UiReact.Badge>,
+      <UiReact.Badge key="2">Two</UiReact.Badge>,
+    );
+  }
+  const C = (UiReact as unknown as Record<string, unknown>)[target];
+  if (!C) return null;
+  return createElement(C as never, spec.props, spec.children ?? undefined);
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates ports/docs/src/api.json from the vanilla core library's
+// Generates apps/docs/src/api.json from the vanilla core library's
 // CSS/TS sources: markup classes, data attributes, CSS variables,
 // CustomEvents and the JS API (init/of/destroy). Component
 // descriptions come from the wrapper JSDoc via the React barrel.
@@ -8,11 +8,12 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript5";
+import { buildCanonicalMatrix, generateSvelteAutoFixtures } from "./lib/native-matrix.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const REACT_SRC = resolve(ROOT, "ports/react/src");
 const CORE_SRC = resolve(ROOT, "src");
-const OUT = resolve(ROOT, "ports/docs/src/api.json");
+const OUT = resolve(ROOT, "apps/docs/src/api.json");
 
 const printNode = (node) => node.getText();
 
@@ -96,23 +97,47 @@ const scanCoreDir = (dir) => {
     .filter((f) => /\.(css|ts)$/.test(f));
   const tokens = new Set();
   const classes = new Set();
-  const dataAttrs = new Set();
+  const dataAttrs = new Map();
   const cssVars = new Set();
+  const varValues = new Map();
   const events = new Set();
+  const booleanAttrs = new Set();
+  const attrDefaults = new Map();
+  const addAttrDefault = (name, value) => {
+    if (!attrDefaults.has(name)) attrDefaults.set(name, value);
+  };
+  const addDataAttr = (name, value) => {
+    if (!dataAttrs.has(name)) dataAttrs.set(name, new Set());
+    if (value) dataAttrs.get(name).add(value);
+  };
   for (const file of files) {
     const text = readFileSync(file, "utf8");
     const isCss = file.endsWith(".css");
     for (const match of text.matchAll(/var\((--[\w-]+)\)/g)) tokens.add(match[1]);
     if (isCss) {
-      const cssText = text.replace(/\/\*[\s\S]*?\*\//g, "");
-      for (const match of cssText.matchAll(/(^|[\s:{,])(--[\w-]+)\s*:/g)) cssVars.add(match[2]);
-      for (const match of cssText.matchAll(/(^|[\s:{,])\.([a-z][\w-]*)/g)) classes.add(match[2]);
+      const cssText = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/url\([^)]*\)/g, "");
+      for (const match of cssText.matchAll(/(^|[\s:{,])(--[\w-]+)\s*:\s*([^;]+);/g)) {
+        cssVars.add(match[2]);
+        if (!varValues.has(match[2])) varValues.set(match[2], new Set());
+        varValues.get(match[2]).add(match[3].trim());
+      }
+      for (const match of cssText.matchAll(/\.([a-z][\w-]*)/g)) classes.add(match[1]);
     }
-    for (const match of text.matchAll(/\[((?:data|aria)-[\w-]+)/g)) dataAttrs.add(match[1]);
-    for (const match of text.matchAll(/dataset\.(\w+)/g)) dataAttrs.add(`data-${match[1].replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`);
-    for (const match of text.matchAll(/emit\([^,]+,\s*"([\w-]+)"/g)) events.add(match[1]);
+    for (const match of text.matchAll(/\[((?:data|aria)-[\w-]+)(?:="([^"]*)")?/g)) addDataAttr(match[1], match[2]);
+    for (const match of text.matchAll(/dataset\.(\w+)/g)) addDataAttr(`data-${match[1].replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`);
+    for (const match of text.matchAll(/dataset\.(\w+)\s*===\s*["']([\w-]+)["']/g)) addDataAttr(`data-${kebab(match[1])}`, match[2]);
+    for (const match of text.matchAll(/setAttribute\(["'](data-[\w-]+)["']\s*,\s*["']([^"']+)["']\)/g)) addDataAttr(match[1], match[2]);
+    for (const match of text.matchAll(/setAttribute\(["'](data-[\w-]+)["']/g)) addDataAttr(match[1]);
+    for (const match of text.matchAll(/getAttribute\(["'](aria-[\w-]+)["']\)\s*===\s*["']([^"']+)["']/g)) addDataAttr(match[1], match[2]);
+    for (const match of text.matchAll(/toggleAttribute\(["'](data-[\w-]+)["']/g)) { addDataAttr(match[1], "true"); booleanAttrs.add(match[1]); }
+    for (const match of text.matchAll(/setAttribute\(["'](data-[\w-]+)["']\s*,\s*String\(/g)) { addDataAttr(match[1], "true"); booleanAttrs.add(match[1]); }
+    for (const match of text.matchAll(/dataset\.(\w+)\s*(?:\|\||\?\?)\s*["']([^"']+)["']/g)) addAttrDefault(`data-${kebab(match[1])}`, match[2]);
+    for (const match of text.matchAll(/getAttribute\(["'](data-[\w-]+)["']\)\s*(?:\|\||\?\?)\s*["']([^"']+)["']/g)) addAttrDefault(match[1], match[2]);
+    for (const match of text.matchAll(/getAttribute\(["'](aria-[\w-]+)["']\)\s*(?:\|\||\?\?)\s*["']([^"']+)["']/g)) addAttrDefault(match[1], match[2]);
+    for (const match of text.matchAll(/emit(?:<[^>]+>)?\([^,]+,\s*"([\w-]+)"/g)) events.add(match[1]);
+    for (const match of text.matchAll(/CustomEvent\(\s*["']([\w:-]+)["']/g)) events.add(match[1]);
     if (file.endsWith(".ts")) {
-      for (const match of text.matchAll(/export (?:type|interface) (\w*(?:ChangeDetail|ActionDetail))\b/g)) {
+      for (const match of text.matchAll(/export (?:type|interface) (\w*Detail)\b/g)) {
         result.detailTypes.push(match[1]);
       }
     }
@@ -120,8 +145,28 @@ const scanCoreDir = (dir) => {
   return {
     tokensUsed: [...tokens].sort(),
     cssClasses: [...classes].sort(),
-    dataAttributes: [...dataAttrs].sort(),
-    cssVars: [...cssVars].sort(),
+    dataAttributes: [...dataAttrs.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, values]) => {
+        const list = new Set(values);
+        const suffix = name.split("-").pop();
+        const booleanSuffixes = new Set([
+          "open", "selected", "highlighted", "checked", "disabled", "expanded", "active", "pressed", "multiple", "clearable", "dragging", "empty",
+        ]);
+        const booleanAria = new Set([
+          "aria-expanded", "aria-selected", "aria-pressed", "aria-disabled", "aria-checked", "aria-hidden", "aria-multiselectable", "aria-invalid",
+        ]);
+        if (booleanAttrs.has(name) || booleanSuffixes.has(suffix) || booleanAria.has(name)) {
+          list.add("false");
+          list.add("true");
+        } else if (name.startsWith("aria-") && list.has("true") && booleanAria.has(name)) {
+          list.add("false");
+        }
+        const defaultValue =
+          attrDefaults.get(name) ?? (list.has("false") && list.has("true") ? "false" : "-");
+        return { name, values: [...list].sort(), defaultValue };
+      }),
+    cssVars: [...cssVars].sort().map((name) => ({ name, value: [...(varValues.get(name) ?? [])].join(" | ") || "-" })),
     events: [...events].sort(),
     detailTypes: [...new Set(result.detailTypes)],
   };
@@ -129,11 +174,22 @@ const scanCoreDir = (dir) => {
 
 // --- JS API and controller API from core Api/Controller types ----------------
 const collectMembersOfType = (tsFiles, typeName) => {
-  const memberType = (member) => (member.type ? printNode(member.type) : "");
-  const collectLiteral = (typeLiteral, out) => {
+  const memberType = (member) => {
+    if (ts.isMethodSignature(member)) {
+      const params = member.parameters.map((param) => printNode(param)).join(", ");
+      return `(${params}) => ${member.type ? printNode(member.type) : "unknown"}`;
+    }
+    return member.type ? printNode(member.type) : "";
+  };
+  const collectLiteral = (typeLiteral, out, sf) => {
     for (const member of typeLiteral.members) {
       if (ts.isMethodSignature(member) || ts.isPropertySignature(member)) {
-        out.push({ name: member.name.getText(), type: memberType(member) });
+        out.push({
+          name: member.name.getText(),
+          type: memberType(member),
+          optional: Boolean(member.questionToken),
+          description: sf ? jsdocOf(member, sf) ?? "" : "",
+        });
       }
     }
   };
@@ -145,11 +201,11 @@ const collectMembersOfType = (tsFiles, typeName) => {
       const sf = parseFile(candidate);
       for (const stmt of sf.statements) {
         if (ts.isTypeAliasDeclaration(stmt) && stmt.name.getText() === name) {
-          collectType(stmt.type, out, seen);
+          collectType(stmt.type, out, seen, sf);
           return;
         }
         if (ts.isInterfaceDeclaration(stmt) && stmt.name.getText() === name) {
-          collectLiteral(stmt, out);
+          collectLiteral(stmt, out, sf);
           for (const clause of stmt.heritageClauses ?? []) {
             for (const type of clause.types) collectNamed(type.expression.getText(), out, seen);
           }
@@ -158,15 +214,15 @@ const collectMembersOfType = (tsFiles, typeName) => {
       }
     }
   };
-  const collectType = (typeNode, out, seen = new Set()) => {
+  const collectType = (typeNode, out, seen = new Set(), sf) => {
     if (!typeNode) return;
-    if (ts.isTypeLiteralNode(typeNode)) collectLiteral(typeNode, out);
-    else if (ts.isIntersectionTypeNode(typeNode)) typeNode.types.forEach((part) => collectType(part, out, seen));
+    if (ts.isTypeLiteralNode(typeNode)) collectLiteral(typeNode, out, sf);
+    else if (ts.isIntersectionTypeNode(typeNode) || ts.isUnionTypeNode(typeNode)) typeNode.types.forEach((part) => collectType(part, out, seen, sf));
     else if (ts.isTypeReferenceNode(typeNode)) {
       const refName = typeNode.typeName.getText();
       if (refName === "ValueController" && typeNode.typeArguments?.[0]) {
-        out.push({ name: "getValue", type: printNode(typeNode.typeArguments[0]) });
-        out.push({ name: "setValue", type: "void" });
+        out.push({ name: "getValue", type: printNode(typeNode.typeArguments[0]), optional: false, description: "" });
+        out.push({ name: "setValue", type: "void", optional: false, description: "" });
       } else {
         collectNamed(refName, out, seen);
       }
@@ -180,9 +236,9 @@ const collectMembersOfType = (tsFiles, typeName) => {
       const isIface = ts.isInterfaceDeclaration(stmt) && stmt.name.getText() === typeName;
       if (!isAlias && !isIface) continue;
       const out = [];
-      if (isAlias) collectType(stmt.type, out);
+      if (isAlias) collectType(stmt.type, out, new Set(), sf);
       else {
-        collectLiteral(stmt, out);
+        collectLiteral(stmt, out, sf);
         for (const clause of stmt.heritageClauses ?? []) {
           for (const type of clause.types) collectNamed(type.expression.getText(), out);
         }
@@ -243,6 +299,213 @@ const controllerMembersOf = (dir, componentName) => {
   return [];
 };
 
+const shortenDescription = (text, max = 110) => {
+  const flat = text.replace(/\s+/g, " ").trim();
+  const sentences = flat.split(/(?<=\.)\s+/);
+  let out = sentences[0] ?? flat;
+  for (const sentence of sentences.slice(1)) {
+    if (out.length + 1 + sentence.length > max) break;
+    out += ` ${sentence}`;
+  }
+  if (out.length <= max) return out;
+  const cut = out.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim()}...`;
+};
+
+const literalValuesOfType = (typeText, tsFiles) => {
+  const inline = [...typeText.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  if (inline.length) return [...new Set(inline)];
+  const name = typeText.trim();
+  if (!/^[A-Za-z][\w]*$/.test(name)) return [];
+  const toSf = (entry) => (typeof entry === "string" ? parseFile(entry) : entry);
+  const collect = (typeNode, seen) => {
+    if (!typeNode || seen.has(typeNode)) return [];
+    seen.add(typeNode);
+    if (ts.isUnionTypeNode(typeNode) || ts.isIntersectionTypeNode(typeNode)) {
+      return typeNode.types.flatMap((part) => collect(part, seen));
+    }
+    if (ts.isLiteralTypeNode(typeNode) && ts.isStringLiteral(typeNode.literal)) {
+      return [typeNode.literal.text];
+    }
+    if (ts.isTypeReferenceNode(typeNode)) {
+      const refName = typeNode.typeName.getText();
+      const files = [...tsFiles, resolve(CORE_SRC, "internal/component.ts")];
+      for (const file of files) {
+        const sf = toSf(file);
+        for (const stmt of sf.statements) {
+          if (
+            (ts.isTypeAliasDeclaration(stmt) || ts.isInterfaceDeclaration(stmt)) &&
+            stmt.name.getText() === refName
+          ) {
+            return collect(stmt.type ?? null, seen);
+          }
+        }
+      }
+    }
+    return [];
+  };
+  const files = [...tsFiles, resolve(CORE_SRC, "internal/component.ts")];
+  for (const file of files) {
+    const sf = toSf(file);
+    for (const stmt of sf.statements) {
+      if (
+        (ts.isTypeAliasDeclaration(stmt) || ts.isInterfaceDeclaration(stmt)) &&
+        stmt.name.getText() === name
+      ) {
+        return [...new Set(collect(stmt.type ?? null, new Set()))];
+      }
+    }
+  }
+  return [];
+};
+
+const literalConstsOf = (texts) => {
+  const consts = new Map();
+  for (const text of texts) {
+    for (const match of text.matchAll(/\bconst\s+([A-Za-z_][\w]*)\s*=\s*("[^"]*"|'[^']*'|\d+(?:\.\d+)?|true|false|null)\s*;/g)) {
+      if (!consts.has(match[1])) consts.set(match[1], match[2]);
+    }
+  }
+  return consts;
+};
+
+const runtimeDefaultsOf = (tsFiles, fieldNames) => {
+  const texts = tsFiles.map((f) => readFileSync(f, "utf8"));
+  const consts = literalConstsOf(texts);
+  const defaults = new Map();
+  const resolveTokenText = (raw) => {
+    const v = raw.trim();
+    if (consts.has(v)) return consts.get(v);
+    return /^("[^"]*"|'[^']*'|\d+(?:\.\d+)?|true|false|null)$/.test(v) ? v : null;
+  };
+  for (const text of texts) {
+    for (const match of text.matchAll(/\{([^}]*)\}\s*=\s*(?:options|settings|config|params)\b/g)) {
+      for (const part of match[1].split(",")) {
+        const m = part.match(/^\s*([A-Za-z_][\w]*)\s*=\s*(.+)$/);
+        if (!m || !fieldNames.has(m[1]) || defaults.has(m[1])) continue;
+        const resolved = resolveTokenText(m[2]);
+        if (resolved) defaults.set(m[1], resolved);
+      }
+    }
+  }
+  for (const field of fieldNames) {
+    if (defaults.has(field)) continue;
+    const re = new RegExp(`\\b${field}\\s*\\?\\?\\s*([^,;)}]+)`, "g");
+    for (const text of texts) {
+      let done = false;
+      for (const match of text.matchAll(re)) {
+        const resolved = resolveTokenText(match[1]);
+        if (resolved) {
+          defaults.set(field, resolved);
+          done = true;
+          break;
+        }
+      }
+      if (done) break;
+    }
+  }
+  return defaults;
+};
+
+const toOptionField = (member, tsFiles = []) => {
+  const description = member.description ?? "";
+  const defaultMatch = description.match(/@default\s+(\S+)/);
+  return {
+    name: member.name,
+    type: member.type,
+    values: literalValuesOfType(member.type, tsFiles),
+    optional: Boolean(member.optional),
+    defaultValue: defaultMatch ? defaultMatch[1] : "-",
+    description: shortenDescription(description.replace(/@default\s+\S+/, "")),
+  };
+};
+
+const optionsMembersOf = (dir, componentName, jsApiTypes = []) => {
+  if (!dir) return { main: [], nested: {} };
+  const tsFiles = readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => resolve(dir, f));
+  const candidateNames = new Set();
+  for (const file of tsFiles) {
+    const text = readFileSync(file, "utf8");
+    for (const match of text.matchAll(/\b([A-Z][A-Za-z]*Options)\b/g)) candidateNames.add(match[1]);
+  }
+  for (const typeText of jsApiTypes) {
+    for (const match of typeText.matchAll(/\b([A-Z][A-Za-z]*Options)\b/g)) candidateNames.add(match[1]);
+  }
+  const collect = (typeName) => {
+    const members = collectMembersOfType(tsFiles, typeName);
+    if (!members) return null;
+    const fields = members.map((m) => toOptionField(m, tsFiles));
+    const defaults = runtimeDefaultsOf(tsFiles, new Set(fields.map((f) => f.name)));
+    for (const field of fields) {
+      if (field.defaultValue === "-" && defaults.has(field.name)) field.defaultValue = defaults.get(field.name);
+    }
+    return fields;
+  };
+  const main = [];
+  const mainSeen = new Set();
+  let apiSignatureText = "";
+  for (const file of tsFiles) {
+    const sf = parseFile(file);
+    for (const stmt of sf.statements) {
+      if (!ts.isTypeAliasDeclaration(stmt) && !ts.isInterfaceDeclaration(stmt)) continue;
+      const stmtName = stmt.name.getText();
+      if (stmtName === `${componentName}Api` || stmtName === `${componentName}API`) {
+        apiSignatureText += printNode(stmt);
+      }
+    }
+  }
+  const apiOptionNames = new Set();
+  for (const match of apiSignatureText.matchAll(/\b([A-Z][A-Za-z]*Options)\b/g)) apiOptionNames.add(match[1]);
+  for (const match of apiSignatureText.matchAll(/\b(?:options|config|settings|params)\??:\s*([A-Z][A-Za-z]*)/g)) apiOptionNames.add(match[1]);
+  for (const file of tsFiles) {
+    const text = readFileSync(file, "utf8");
+    for (const match of text.matchAll(/\b(?:options|config|settings|params)\??:\s*([A-Z][A-Za-z]*)/g)) apiOptionNames.add(match[1]);
+  }
+  const mainCandidates = [
+    `${componentName}Options`,
+    ...apiOptionNames,
+    ...[...candidateNames].filter((n) => jsApiTypes.some((typeText) => typeText.includes(n))),
+  ];
+  for (const typeName of mainCandidates) {
+    const fields = collect(typeName);
+    if (!fields || mainSeen.has(typeName)) continue;
+    mainSeen.add(typeName);
+    for (const field of fields) {
+      if (!main.some((f) => f.name === field.name)) main.push(field);
+    }
+  }
+  const nested = {};
+  const referenced = new Set();
+  for (const field of main) {
+    for (const match of field.type.matchAll(/\b([A-Z][A-Za-z]*Options)\b/g)) referenced.add(match[1]);
+  }
+  for (const typeName of referenced) {
+    if (mainSeen.has(typeName)) continue;
+    const fields = collect(typeName);
+    if (fields) nested[typeName] = fields;
+  }
+  return { main, nested };
+};
+
+const detailFieldsOf = (dir) => {
+  if (!dir) return {};
+  const tsFiles = readdirSync(dir, { recursive: true })
+    .map((f) => resolve(dir, f.toString()))
+    .filter((f) => f.endsWith(".ts"));
+  const typeNames = new Set();
+  for (const file of tsFiles) {
+    const text = readFileSync(file, "utf8");
+    for (const match of text.matchAll(/export (?:type|interface) (\w*Detail)\b/g)) typeNames.add(match[1]);
+  }
+  const result = {};
+  for (const typeName of typeNames) {
+    const members = collectMembersOfType(tsFiles, typeName);
+    if (members) result[typeName] = members.map((m) => toOptionField(m, tsFiles));
+  }
+  return result;
+};
+
 const UTILITIES_COMPONENTS = new Set([
   "Stack", "Center", "Grid", "GridCards", "Cluster", "Container", "Spacer", "Heading", "Text", "Page",
 ]);
@@ -272,13 +535,29 @@ const TOKENS_OVERRIDES = {
 };
 
 const DESCRIPTION_OVERRIDES = {
+  Label:
+    "CSS-only label. Associate it with a control through the for attribute or by wrapping the control.",
+  Label:
+    "CSS-only label. Associate it with a control through the for attribute or by wrapping the control. It dims when the following control is disabled.",
+  Field:
+    "CSS-only form field shell. Title, description and error stack around the control in visual order. Wire the title label to the control with for and id, and the error with aria-describedby.",
+  Item:
+    "Row item with media, title and actions. Use an anchor with .item-link for the interactive form, a div otherwise.",
+  Breadcrumb:
+    "Navigation trail for the current location. Mark the current page with .breadcrumb-current and aria-current=\"page\".",
+  Separator:
+    "Rule that separates content. Use an hr element, or a div with role separator for a labeled rule.",
+  Callout:
+    "Highlighted note box. The bare .callout class is the info tone. Add .callout-success, .callout-warning or .callout-danger for other tones.",
+  Spacer:
+    "Flexible empty space for flex layouts. It pushes siblings apart inside a Cluster.",
   Toast:
     "Transient stacked notifications. Show a message with Toast.show(options) and dismiss it with Toast.dismiss(id).",
   Resizable:
     "Split panels separated by draggable handles. Drag a handle, or focus it and use the keyboard, to resize the panels.",
 };
 
-const REACT_SENTENCE = /\bref\b|JSX|\bprops\b|React|Snippet|forwardRef|uncontrolled|controlled|conditional rendering/i;
+const REACT_SENTENCE = /\bref\b|JSX|\bprops\b|htmlFor|React|Snippet|forwardRef|uncontrolled|controlled|conditional rendering/i;
 
 const sanitizeDescription = (text) =>
   text
@@ -295,6 +574,185 @@ const fallbackDescription = (name) => {
   return base !== name
     ? `${name} part of ${base}. See the ${base} page for the full API.`
     : `${name} component from UI Library.`;
+};
+
+const PRIMARY_CLASS = { Button: "btn", Resizable: "resizable-group", Chart: "chart-card", AmbientBackground: "hero", Heading: "heading-1", Text: "body" };
+
+const CLASS_KIND_ORDER = { Base: 0, Size: 1, Variant: 2, Layout: 3, State: 4, Part: 5 };
+
+const CLASS_KIND_SUFFIXES = {
+  Size: new Set(["xs", "sm", "md", "lg", "xl", "2xl"]),
+  Variant: new Set(["default", "ghost", "destructive", "action", "link", "primary", "secondary", "outline", "solid", "success", "warning", "danger", "info", "accent", "required", "cards", "custom", "inverse"]),
+  Layout: new Set(["block", "between", "start", "center", "full", "square", "vertical", "horizontal", "screen"]),
+  State: new Set(["open", "active", "selected", "highlighted", "disabled", "checked", "indeterminate", "expanded", "collapsed", "loading", "invalid", "valid", "error", "pending", "current", "pressed", "hidden", "visible", "done", "uploading"]),
+};
+
+const SUFFIX_TEXT = {
+  xs: "Extra small size.", sm: "Small size.", md: "Medium size.", lg: "Large size.", xl: "Extra large size.",
+  default: "Default variant.", ghost: "Ghost variant.", destructive: "Destructive variant.", action: "Action variant.",
+  link: "Link variant.", primary: "Primary variant.", secondary: "Secondary variant.", outline: "Outline variant.",
+  solid: "Solid variant.", success: "Success tone.", warning: "Warning tone.", danger: "Danger tone.", info: "Info tone.",
+  accent: "Accent tone.", required: "Marks the field as required.", icon: "Icon element.", block: "Full-width block layout.", vertical: "Vertical orientation.", horizontal: "Horizontal layout.", screen: "Full viewport height.", cards: "Card grid layout.", custom: "Custom variant.", inverse: "Inverse variant.", done: "Done state.", uploading: "Uploading state.", basic: "Basic variant.", secondary: "Secondary variant.", cover: "Cover layout variant.",
+  between: "Space-between layout for children.", start: "Start-aligned layout.", end: "End-aligned layout.",
+  center: "Centered layout.", full: "Full-size layout.", square: "Square layout.",
+  open: "Open state.", active: "Active state.", selected: "Selected state.", highlighted: "Highlighted state.",
+  disabled: "Disabled state.", checked: "Checked state.", indeterminate: "Indeterminate state.",
+  expanded: "Expanded state.", collapsed: "Collapsed state.", loading: "Loading state.", invalid: "Invalid state.",
+  valid: "Valid state.", error: "Error state.", pending: "Pending state.", current: "Current state.",
+  pressed: "Pressed state.", hidden: "Hidden state.", visible: "Visible state.",
+};
+
+const CLASS_KIND_OVERRIDES = {
+  "btn-icon": "Layout",
+  "item-media-icon": "Part",
+  "callout-icon": "Part",
+  "field-error": "Part",
+  "calendar-day-range-end": "State",
+  "calendar-basic": "Variant",
+  "card-cover": "Variant",
+  "metric-card-error": "Part",
+};
+
+const MANUAL_CLASSES = {
+  Modal: ["modal-close"],
+  Calendar: ["calendar-nav-previous", "calendar-nav-next"],
+  DataTable: ["data-table-sentinel"],
+};
+
+const MANUAL_ATTRIBUTES = {
+  Separator: [
+    { name: "aria-orientation", values: ["horizontal", "vertical"], defaultValue: "horizontal" },
+    { name: "role", values: ["separator"], defaultValue: "-" },
+  ],
+  Breadcrumb: [
+    { name: "aria-current", values: ["page"], defaultValue: "-" },
+    { name: "aria-label", values: ["Breadcrumb"], defaultValue: "Breadcrumb" },
+    { name: "aria-hidden", values: ["true"], defaultValue: "-" },
+  ],
+  Label: [{ name: "for", values: ["control id"], defaultValue: "-" }],
+  Popover: [
+    { name: "data-side", values: ["top", "bottom", "left", "right"], defaultValue: "bottom" },
+    { name: "data-align", values: ["start", "center", "end"], defaultValue: "center" },
+    { name: "data-placement", values: ["top", "bottom", "left", "right"], defaultValue: "-" },
+  ],
+  Tooltip: [
+    { name: "data-side", values: ["top", "bottom", "left", "right"], defaultValue: "top" },
+    { name: "data-align", values: ["start", "center", "end"], defaultValue: "center" },
+    { name: "data-placement", values: ["top", "bottom", "left", "right"], defaultValue: "-" },
+  ],
+  HoverCard: [
+    { name: "data-side", values: ["top", "bottom", "left", "right"], defaultValue: "bottom" },
+    { name: "data-align", values: ["start", "center", "end"], defaultValue: "center" },
+    { name: "data-placement", values: ["top", "bottom", "left", "right"], defaultValue: "-" },
+  ],
+  DropdownMenu: [{ name: "data-align", values: ["start", "center", "end"], defaultValue: "start" }],
+  Slider: [
+    { name: "aria-orientation", values: ["horizontal", "vertical"], defaultValue: "horizontal" },
+    { name: "data-min", values: ["number"], defaultValue: "0" },
+    { name: "data-max", values: ["number"], defaultValue: "100" },
+    { name: "data-value", values: ["number"], defaultValue: "0" },
+  ],
+  Calendar: [
+    { name: "data-mode", values: ["single", "range"], defaultValue: "single" },
+    { name: "data-value", values: ["YYYY-MM-DD"], defaultValue: "-" },
+    { name: "data-min", values: ["YYYY-MM-DD"], defaultValue: "-" },
+    { name: "data-max", values: ["YYYY-MM-DD"], defaultValue: "-" },
+    { name: "data-calendar", values: ["true"], defaultValue: "-" },
+  ],
+  Select: [
+    { name: "data-placement", values: ["up", "down"], defaultValue: "-" },
+    { name: "data-value", values: ["any string"], defaultValue: "-" },
+  ],
+  Combobox: [
+    { name: "data-multiple", values: ["false", "true"], defaultValue: "false" },
+    { name: "data-clearable", values: ["false", "true"], defaultValue: "false" },
+    { name: "data-placement", values: ["up", "down"], defaultValue: "-" },
+  ],
+  DataTable: [
+    { name: "aria-sort", values: ["ascending", "descending"], defaultValue: "-" },
+    { name: "data-id", values: ["any string"], defaultValue: "-" },
+    { name: "data-sort-key", values: ["any string"], defaultValue: "-" },
+    { name: "data-action", values: ["any string"], defaultValue: "-" },
+  ],
+};
+
+const CSSVAR_OVERRIDES = {
+  Grid: ["--grid-min"],
+  Container: ["--width", "--height"],
+};
+
+const CLASS_DESCRIPTIONS = {
+  btn: "Required base class on a native button element. Default size is medium.",
+  "btn-sm": "Small control height from the --control-height-sm token.",
+  "btn-lg": "Large control height from the --control-height-lg token.",
+  "btn-default": "Explicit default variant. A bare .btn is already the default.",
+  "btn-ghost": "Transparent background that appears on hover.",
+  "btn-destructive": "Destructive styling for dangerous actions.",
+  "btn-action": "Filled foreground background for the primary action.",
+  "btn-link": "Link styling. Use it on a real anchor element instead of a button.",
+  "btn-icon": "Square padding for icon-only buttons. Requires an accessible name such as aria-label.",
+  "btn-block": "Full width of the container.",
+  "btn-between": "Pushes the first and last children to opposite edges.",
+  "btn-start": "Aligns children to the start edge.",
+  "heading-1": "Largest heading level.",
+  "heading-2": "Section heading level.",
+  "heading-3": "Subsection heading level.",
+  stack: "Vertical stack with a --spacing-2 gap.",
+  "stack-md": "Vertical stack with a --spacing-4 gap.",
+  "stack-lg": "Vertical stack with a --spacing-8 gap.",
+  "center-screen": "Centers content and fills the viewport height.",
+  "grid-cards": "Alternative grid with at most four columns. Use instead of .grid, not with it.",
+  "callout-icon": "Leading icon slot at the start of the callout.",
+  "field-error": "Error text below the control. Wire it with aria-describedby.",
+  "item-media-icon": "Square media box that holds an icon.",
+  "separator-vertical": "Vertical orientation for use inside a row.",
+  "calendar-day-range-end": "Last day of a selected range.",
+  "calendar-basic": "Basic calendar host variant.",
+  "calendar-basic-secondary": "Secondary basic calendar variant.",
+  "card-cover": "Cover layout variant. The image fills the card as a background.",
+  "toast-icon": "Generated icon container.",
+  "line-numbers": "Shows line numbers next to the code.",
+  "no-header": "Hides the header bar of the code block.",
+  "line-numbers-rows": "Rows generated by the engine to hold line numbers.",
+};
+
+const primaryClassOf = (componentName) => PRIMARY_CLASS[componentName] ?? kebab(componentName);
+
+const classKind = (componentName, className) => {
+  if (CLASS_KIND_OVERRIDES[className]) return CLASS_KIND_OVERRIDES[className];
+  if (className === primaryClassOf(componentName)) return "Base";
+  const tail = className.split("-").pop();
+  if (tail === "link") return ["Button", "Badge"].includes(componentName) ? "Variant" : "Part";
+  const suffix = className.split("-").pop();
+  for (const [kind, suffixes] of Object.entries(CLASS_KIND_SUFFIXES)) {
+    if (suffixes.has(suffix)) return kind;
+  }
+  return "Part";
+};
+
+const classDescription = (componentName, className, componentDescription) => {
+  let text;
+  if (CLASS_DESCRIPTIONS[className]) {
+    text = CLASS_DESCRIPTIONS[className];
+  } else if (className === primaryClassOf(componentName)) {
+    const first = componentDescription.split(". ")[0].trim();
+    text = first ? (first.endsWith(".") ? first : `${first}.`) : `${componentName} base class.`;
+  } else {
+    const suffix = className.split("-").pop();
+    if (SUFFIX_TEXT[suffix]) {
+      text = SUFFIX_TEXT[suffix];
+    } else {
+      const primary = primaryClassOf(componentName);
+      const rest = className.startsWith(`${primary}-`) ? className.slice(primary.length + 1) : className;
+      const words = rest.replaceAll("-", " ").trim();
+      const capitalized = words.charAt(0).toUpperCase() + words.slice(1);
+      text =
+        classKind(componentName, className) === "Part"
+          ? `${capitalized} part of ${componentName}.`
+          : `${capitalized} modifier.`;
+    }
+  }
+  return shortenDescription(text);
 };
 
 // --- barrel: component name -> wrapper source file (descriptions only) ------
@@ -315,6 +773,8 @@ for (const stmt of barrel.statements) {
     componentFiles.set(exported, existsSync(tsx) ? tsx : tsFile);
   }
 }
+
+const ALL_PRIMARY_CLASSES = new Set([...componentFiles.keys()].map((n) => primaryClassOf(n)));
 
 const components = {};
 for (const [name, file] of componentFiles) {
@@ -339,17 +799,72 @@ for (const [name, file] of componentFiles) {
     : scanCoreDir(coreDirFor(name));
   if (CLASS_OVERRIDES[name]) core.cssClasses = CLASS_OVERRIDES[name].filter((c) => core.cssClasses.includes(c));
   if (TOKENS_OVERRIDES[name]) core.tokensUsed = TOKENS_OVERRIDES[name];
-  if (UTILITIES_COMPONENTS.has(name)) core.cssVars = [];
+  if (UTILITIES_COMPONENTS.has(name)) {
+    const allowedVars = CSSVAR_OVERRIDES[name] ?? [];
+    core.cssVars = core.cssVars.filter((v) => allowedVars.includes(v.name));
+    if (name === "Grid" && !core.cssVars.some((v) => v.name === "--grid-min")) {
+      core.cssVars.push({ name: "--grid-min", value: "calc(var(--u) * 60)" });
+    }
+    core.cssVars.sort((a, b) => a.name.localeCompare(b.name));
+    core.dataAttributes = [];
+  }
+  if (name === "Field") core.cssClasses = core.cssClasses.filter((c) => c !== "label");
+  if (name === "CodeBlock") core.cssClasses = core.cssClasses.filter((c) => !c.startsWith("token"));
+  for (const manual of MANUAL_CLASSES[name] ?? []) {
+    if (!core.cssClasses.includes(manual)) core.cssClasses.push(manual);
+  }
+  for (const attr of MANUAL_ATTRIBUTES[name] ?? []) {
+    const existing = core.dataAttributes.find((a) => a.name === attr.name);
+    if (existing) {
+      existing.values = [...new Set([...existing.values, ...attr.values])].sort();
+      if (attr.defaultValue && attr.defaultValue !== "-") existing.defaultValue = attr.defaultValue;
+    } else {
+      core.dataAttributes.push({ name: attr.name, values: [...attr.values], defaultValue: attr.defaultValue ?? "-" });
+    }
+  }
+  core.dataAttributes.sort((a, b) => a.name.localeCompare(b.name));
+  {
+    const ownPrimary = primaryClassOf(name);
+    core.cssClasses = core.cssClasses.filter((c) => {
+      if (c === ownPrimary || c.startsWith(`${ownPrimary}-`)) return true;
+      for (const primary of ALL_PRIMARY_CLASSES) {
+        if (primary !== ownPrimary && (c === primary || c.startsWith(`${primary}-`))) return false;
+      }
+      return true;
+    });
+  }
 
+  const descriptionText =
+    (DESCRIPTION_OVERRIDES[name] ?? sanitizeDescription(description ?? "")) || fallbackDescription(name);
+  const jsApi = apiMembersOf(coreDirFor(name), name);
+  const options = optionsMembersOf(coreDirFor(name), name, jsApi.map((m) => m.type));
+  for (const field of options.main) {
+    if (!field.values.length) continue;
+    const attrName = `data-${kebab(field.name)}`;
+    const existing = core.dataAttributes.find((a) => a.name === attrName);
+    if (!existing) continue;
+    existing.values = [...new Set([...existing.values, ...field.values])].sort();
+    if (existing.defaultValue === "-" && field.defaultValue !== "-") existing.defaultValue = field.defaultValue;
+  }
   components[name] = {
     name,
-    description: (DESCRIPTION_OVERRIDES[name] ?? sanitizeDescription(description ?? "")) || fallbackDescription(name),
-    jsApi: apiMembersOf(coreDirFor(name), name),
+    description: descriptionText,
+    jsApi,
     controllerApi: controllerMembersOf(coreDirFor(name), name),
+    options: options.main,
+    nestedOptions: options.nested,
+    detailFields: detailFieldsOf(coreDirFor(name)),
     coreEvents: core.events,
     detailTypes: core.detailTypes,
     tokensUsed: core.tokensUsed,
     cssClasses: core.cssClasses,
+    classes: core.cssClasses
+      .map((className) => ({
+        name: className,
+        kind: classKind(name, className),
+        description: classDescription(name, className, descriptionText),
+      }))
+      .sort((a, b) => CLASS_KIND_ORDER[a.kind] - CLASS_KIND_ORDER[b.kind] || a.name.localeCompare(b.name)),
     dataAttributes: core.dataAttributes,
     cssVars: core.cssVars,
   };
@@ -361,17 +876,60 @@ const exportMatch = exportsText.match(/export \{([^}]*Accordion[^}]*)\};/);
 for (const exported of (exportMatch?.[1] ?? "").split(",").map((s) => s.trim()).filter(Boolean)) {
   if (!/^[A-Z]/.test(exported) || components[exported] || !coreDirFor(exported)) continue;
   const core = scanCoreDir(coreDirFor(exported));
+  const descriptionText =
+    DESCRIPTION_OVERRIDES[exported] ?? fallbackDescription(exported);
+  const jsApi = apiMembersOf(coreDirFor(exported), exported);
+  const options = optionsMembersOf(coreDirFor(exported), exported, jsApi.map((m) => m.type));
   components[exported] = {
     name: exported,
-    description: DESCRIPTION_OVERRIDES[exported] ?? fallbackDescription(exported),
-    jsApi: apiMembersOf(coreDirFor(exported), exported),
+    description: descriptionText,
+    jsApi,
     controllerApi: controllerMembersOf(coreDirFor(exported), exported),
+    options: options.main,
+    nestedOptions: options.nested,
+    detailFields: detailFieldsOf(coreDirFor(exported)),
     coreEvents: core.events,
     detailTypes: core.detailTypes,
     tokensUsed: core.tokensUsed,
     cssClasses: core.cssClasses,
+    classes: core.cssClasses
+      .map((className) => ({
+        name: className,
+        kind: classKind(exported, className),
+        description: classDescription(exported, className, descriptionText),
+      }))
+      .sort((a, b) => CLASS_KIND_ORDER[a.kind] - CLASS_KIND_ORDER[b.kind] || a.name.localeCompare(b.name)),
     dataAttributes: core.dataAttributes,
     cssVars: core.cssVars,
+  };
+}
+
+for (const exported of UTILITIES_COMPONENTS) {
+  if (components[exported]) continue;
+  const core = scanCoreDir(resolve(CORE_SRC, "styles"));
+  if (CLASS_OVERRIDES[exported]) core.cssClasses = CLASS_OVERRIDES[exported].filter((c) => core.cssClasses.includes(c));
+  const descriptionText = DESCRIPTION_OVERRIDES[exported] ?? fallbackDescription(exported);
+  components[exported] = {
+    name: exported,
+    description: descriptionText,
+    jsApi: [],
+    controllerApi: [],
+    options: [],
+    nestedOptions: {},
+    detailFields: {},
+    coreEvents: [],
+    detailTypes: [],
+    tokensUsed: TOKENS_OVERRIDES[exported] ?? [],
+    cssClasses: core.cssClasses,
+    classes: core.cssClasses
+      .map((className) => ({
+        name: className,
+        kind: classKind(exported, className),
+        description: classDescription(exported, className, descriptionText),
+      }))
+      .sort((a, b) => CLASS_KIND_ORDER[a.kind] - CLASS_KIND_ORDER[b.kind] || a.name.localeCompare(b.name)),
+    dataAttributes: [],
+    cssVars: [],
   };
 }
 
@@ -386,9 +944,171 @@ for (const rel of ["src/styles/tokens.css", "src/styles/themes.css"]) {
   }
 }
 
+// Keep only components that have a documentation page. The React barrel
+// also exports every subcomponent part (SelectContent, TableCell, ...),
+// which inflated the file with entries no page ever renders.
+const docsGroupsText = readFileSync(resolve(ROOT, "apps/docs/src/groups.ts"), "utf8");
+const docsGroupsBlock = docsGroupsText.slice(
+  docsGroupsText.indexOf("export const GROUPS"),
+  docsGroupsText.indexOf("export const GUIDES"),
+);
+const documented = new Set(
+  [...docsGroupsBlock.matchAll(/components:\s*\[([^\]]+)\]/g)].flatMap((m) =>
+    [...m[1].matchAll(/"([A-Za-z]+)"/g)].map((n) => n[1]),
+  ),
+);
+for (const name of Object.keys(components)) {
+  if (!documented.has(name)) delete components[name];
+}
+
+// --- framework APIs: React props/events/slots and Svelte props --------------
+// The vanilla docs switch between these datasets. React data comes from the
+// wrapper *Props types; Svelte data from the Props interfaces and $props()
+// destructuring defaults in each .svelte file. Only documented names (the
+// sidebar list computed above) are emitted.
+const classifyFrameworkProps = (props) => {
+  const unique = [...new Map(props.map((pr) => [pr.name, pr])).values()];
+  const isEvent = (pr) => /^on[A-Z]/.test(pr.name) && pr.type.includes("=>");
+  const isSlot = (pr) => pr.name === "children" || pr.type.includes("Snippet") || pr.type.includes("ReactNode");
+  return {
+    props: unique.filter((pr) => !isEvent(pr) && !isSlot(pr)),
+    events: unique.filter(isEvent).map((pr) => ({ name: pr.name, type: pr.type, description: pr.description ?? "" })),
+    slots: unique.filter(isSlot).map((pr) => ({ name: pr.name, type: pr.type })),
+  };
+};
+
+const isExportedStmt = (stmt) =>
+  Boolean(stmt.modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword));
+
+const coreTsFilesFor = (componentName) => {
+  const dir = coreDirFor(componentName);
+  if (!dir || !existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => resolve(dir, f));
+};
+
+const extractPropsFromSourceFile = (sf, componentName, defaults, typeSources) => {
+  const targetNames = new Set([`${componentName}Props`]);
+  if (componentName === "Resizable") targetNames.add("ResizableGroupProps");
+  const allExported = [];
+  const primary = [];
+  for (const stmt of sf.statements) {
+    if (!isExportedStmt(stmt)) continue;
+    const isIface = ts.isInterfaceDeclaration(stmt) && stmt.name.getText().endsWith("Props");
+    const isAlias = ts.isTypeAliasDeclaration(stmt) && stmt.name.getText().endsWith("Props") && stmt.type;
+    if (!isIface && !isAlias) continue;
+    const stmtName = stmt.name.getText();
+    const collected = [];
+    if (isIface) {
+      for (const member of membersOf(stmt.members, sf)) {
+        collected.push({
+          ...member,
+          values: literalValuesOfType(member.type, typeSources),
+          defaultValue: defaults.get(member.name) ?? "-",
+        });
+      }
+    } else if (isAlias) {
+      const parts = ts.isIntersectionTypeNode(stmt.type) ? stmt.type.types : [stmt.type];
+      for (const part of parts) {
+        if (ts.isTypeLiteralNode(part)) {
+          for (const member of membersOf(part.members, sf)) {
+            collected.push({
+              ...member,
+              values: literalValuesOfType(member.type, typeSources),
+              defaultValue: defaults.get(member.name) ?? "-",
+            });
+          }
+        }
+      }
+    }
+    if (targetNames.has(stmtName)) primary.push(...collected);
+    else allExported.push(...collected);
+  }
+  return primary.length ? primary : allExported;
+};
+
+const reactComponents = {};
+for (const name of documented) {
+  const file =
+    componentFiles.get(name) ??
+    (name === "Resizable" ? resolve(REACT_SRC, "resizable.tsx") : undefined);
+  if (!file || !existsSync(file)) {
+    reactComponents[name] = { props: [], events: [], slots: [], cssOnly: true };
+    continue;
+  }
+  const sf = parseFile(file);
+  const defaults = defaultsOf(sf);
+  const typeSources = [sf, ...coreTsFilesFor(name)];
+  const props = extractPropsFromSourceFile(sf, name, defaults, typeSources);
+  reactComponents[name] = classifyFrameworkProps(props);
+}
+writeFileSync(
+  resolve(ROOT, "apps/docs/src/api-react.json"),
+  JSON.stringify({ version: pkgVersion(), components: reactComponents }, null, 2),
+);
+
+const svelteComponents = {};
+for (const name of documented) {
+  const svelteFile =
+    name === "Resizable"
+      ? resolve(ROOT, "ports/svelte/src/resizable-group.svelte")
+      : resolve(ROOT, "ports/svelte/src", `${kebab(name)}.svelte`);
+  if (!existsSync(svelteFile)) {
+    svelteComponents[name] = {
+      props: [],
+      events: [],
+      slots: [],
+      controller: false,
+      cssOnly: name !== "Toast",
+    };
+    continue;
+  }
+  const text = readFileSync(svelteFile, "utf8");
+  const scriptSfs = [...text.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((match) =>
+    ts.createSourceFile(svelteFile, match[1], ts.ScriptTarget.Latest, true),
+  );
+  const defaults = new Map();
+  for (const match of text.matchAll(/let\s*\{([^}]*)\}[^=]*=\s*\$props\(\)/g)) {
+    for (const part of match[1].split(",")) {
+      const m = part.match(/^\s*([A-Za-z_][\w]*)(?:\s*:\s*([A-Za-z_][\w]*))?\s*=\s*(.+)$/);
+      if (m) defaults.set(m[2] ?? m[1], m[3].trim());
+    }
+  }
+  const typeSources = [...scriptSfs, ...coreTsFilesFor(name)];
+  const props = [];
+  for (const sf of scriptSfs) {
+    props.push(...extractPropsFromSourceFile(sf, name, defaults, typeSources));
+  }
+  svelteComponents[name] = {
+    ...classifyFrameworkProps(props),
+    controller: /\$bindable/.test(text) && /\bcontroller\b/.test(text),
+  };
+}
+writeFileSync(
+  resolve(ROOT, "apps/docs/src/api-svelte.json"),
+  JSON.stringify({ version: pkgVersion(), components: svelteComponents }, null, 2),
+);
+
+function pkgVersion() {
+  return JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8")).version;
+}
+
+const matrix = buildCanonicalMatrix({
+  components,
+  reactComponents,
+  svelteComponents,
+  primaryClasses: PRIMARY_CLASS,
+});
+
+writeFileSync(
+  resolve(ROOT, "apps/docs/src/api-native.json"),
+  JSON.stringify({ matrix }, null, 2),
+);
+
+generateSvelteAutoFixtures({ matrix, rootDir: ROOT });
+
 const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify({ version: pkg.version, components, tokens }, null, 2));
 console.log(
-  `build-api: wrote ${Object.keys(components).length} components, ${tokens.length} tokens -> ports/docs/src/api.json`,
+  `build-api: wrote ${Object.keys(components).length} components, ${tokens.length} tokens -> apps/docs/src/api.json`,
 );
