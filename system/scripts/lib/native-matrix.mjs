@@ -568,10 +568,10 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       const last = cases[cases.length - 1];
       if (last) {
         last.react.children = "Retry";
-        last.react.code = `import { Empty, Button } from "ui-library/react";\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n</Empty>`;
+        last.react.code = `import { Empty, Button } from "ui-library/react";\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n  <Button variant="secondary">Learn more</Button>\n</Empty>`;
         last.svelte.children = "Retry";
-        last.svelte.code = `<script>\n  import { Empty, Button } from "ui-library/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n</Empty>`;
-        last.vanilla.html = `<div class="empty"><p class="empty-title">No results</p><p class="empty-description">Try another query.</p><div class="empty-actions"><button type="button" class="btn">Retry</button></div></div>`;
+        last.svelte.code = `<script>\n  import { Empty, Button } from "ui-library/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n  <Button variant="secondary">Learn more</Button>\n</Empty>`;
+        last.vanilla.html = `<div class="empty"><p class="empty-title">No results</p><p class="empty-description">Try another query.</p><div class="empty-actions"><button type="button" class="btn">Retry</button><button type="button" class="btn btn-secondary">Learn more</button></div></div>`;
         last.vanilla.code = last.vanilla.html;
       }
     }

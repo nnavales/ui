@@ -169,7 +169,12 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     ) : undefined;
     return (
       <EmptyComp {...(spec.props as UiReact.EmptyProps)} icon={icon}>
-        {spec.children ? <Btn>{spec.children}</Btn> : undefined}
+        {spec.children ? (
+          <>
+            <Btn>{spec.children}</Btn>
+            <Btn variant="secondary">Learn more</Btn>
+          </>
+        ) : undefined}
       </EmptyComp>
     );
   }

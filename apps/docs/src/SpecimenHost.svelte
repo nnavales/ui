@@ -85,6 +85,7 @@
   {#if children}
     <UiSvelte.Empty {...props} icon={props.icon ? emptyIcon : undefined}>
       <UiSvelte.Button>{children}</UiSvelte.Button>
+      <UiSvelte.Button variant="secondary">Learn more</UiSvelte.Button>
     </UiSvelte.Empty>
   {:else}
     <UiSvelte.Empty {...props} icon={props.icon ? emptyIcon : undefined} />
