@@ -237,7 +237,8 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
     case "Callout":
       return wrap(`<div class="${fullCls}" role="note"><p class="callout-title">Heads up</p><p>Notice content.</p></div>`);
     case "Empty": {
-      const icon = propOverrides.icon ? `<span class="empty-icon"><span>${escapeHtml(String(propOverrides.icon))}</span></span>` : "";
+      const iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>';
+      const icon = propOverrides.icon ? `<span class="empty-icon"><span>${iconSvg}</span></span>` : "";
       return wrap(`<div class="${fullCls}">${icon}<p class="empty-title">No results</p><p class="empty-description">Try another query.</p></div>`);
     }
     case "Avatar":
@@ -556,11 +557,16 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       addCase("danger", "callout-danger", { tone: "danger", title: "Heads up" }, "variant", { frameworkClass: null });
     }
     if (name === "Empty") {
-      addCase("with icon", null, { title: "No results", description: "Try adjusting your search.", icon: "?" }, "prop", { frameworkClass: null });
-      addCase("with actions", null, { title: "No results", description: "Try adjusting your search." }, "example", { frameworkClass: null });
+      addCase("with icon", null, { title: "No results", description: "Try adjusting your search.", icon: "search" }, "prop", { frameworkClass: null });
+      const iconCase = cases[cases.length - 1];
+      if (iconCase) {
+        iconCase.react.code = `import { Empty } from "ui-library/react";\n\n<Empty\n  icon={\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="7" />\n      <path d="m20 20-3.5-3.5" />\n    </svg>\n  }\n  title="No results"\n  description="Try adjusting your search."\n/>`;
+        iconCase.svelte.code = `<script>\n  import { Empty } from "ui-library/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  {#snippet icon()}\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="7" />\n      <path d="m20 20-3.5-3.5" />\n    </svg>\n  {/snippet}\n</Empty>`;
+      }
+      addCase("with actions", null, { title: "No results", description: "Try adjusting your search." }, "prop", { frameworkClass: null });
       // patch the last case for custom children/code
       const last = cases[cases.length - 1];
-      if (last && last.id.includes("with-actions")) {
+      if (last) {
         last.react.children = "Retry";
         last.react.code = `import { Empty, Button } from "ui-library/react";\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n</Empty>`;
         last.svelte.children = "Retry";

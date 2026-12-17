@@ -665,7 +665,7 @@ const mountComponentMatrix = async (
     return;
   }
 
-  const overviewCases = cases.filter((c) => c.kind !== "example");
+  const overviewCases = cases.filter((c) => c.kind !== "example" && !(componentName === "Empty" && c.title === "with actions"));
 
   const language = framework === "react" ? "jsx" : "html";
   const codeFor = (c: MatrixCase): string =>
@@ -696,6 +696,11 @@ const mountComponentMatrix = async (
     if (props.length === 0 && extras.length === 0) {
       const alt = cases.find((c) => c.id !== base?.id);
       if (alt && !picked.some((p) => p.id === alt.id)) picked.push(alt);
+    }
+    if (componentName === "Empty") {
+      for (const c of cases) {
+        if (!picked.some((p) => p.id === c.id)) picked.push(c);
+      }
     }
     return picked.length ? picked : cases.slice(0, 1);
   })();

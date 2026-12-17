@@ -75,10 +75,20 @@
       </div>
     {/if}
   </UiSvelte.ScrollArea>
-{:else if componentName === "Empty" && children}
-  <UiSvelte.Empty {...props}>
-    <UiSvelte.Button>{children}</UiSvelte.Button>
-  </UiSvelte.Empty>
+{:else if componentName === "Empty"}
+  {#snippet emptyIcon()}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  {/snippet}
+  {#if children}
+    <UiSvelte.Empty {...props} icon={props.icon ? emptyIcon : undefined}>
+      <UiSvelte.Button>{children}</UiSvelte.Button>
+    </UiSvelte.Empty>
+  {:else}
+    <UiSvelte.Empty {...props} icon={props.icon ? emptyIcon : undefined} />
+  {/if}
 {:else if componentName === "Toast"}
   <UiSvelte.Button
     onclick={() =>
