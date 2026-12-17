@@ -111,7 +111,7 @@ const CHILDREN_DEFAULTS = {
   Label: "Email",
   Kbd: "⌘K",
   CodeInline: "npm install ui-library",
-  Callout: "This notice stays visible next to the content it describes.",
+  Callout: "Notice content.",
   Card: "Card body content.",
   Item: "Item description.",
   Container: "Container content",
@@ -235,7 +235,7 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
       return wrap(`<div class="${fullCls}" style="${minH} border:1px dashed var(--border); border-radius:var(--radius);"><span class="badge">Centered</span></div>`);
     }
     case "Callout":
-      return wrap(`<div class="${fullCls}" role="note"><div class="callout-body"><p class="callout-title">Heads up</p><p>Notice content.</p></div></div>`);
+      return wrap(`<div class="${fullCls}" role="note"><p class="callout-title">Heads up</p><p>Notice content.</p></div>`);
     case "Empty":
       return wrap(`<div class="${fullCls}"><p class="empty-title">No results</p><p class="empty-description">Try another query.</p></div>`);
     case "Avatar":
@@ -415,10 +415,11 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     const sEntry = svelteComponents[name] ?? { props: [], events: [], slots: [] };
     const baseReactProps = specPropsFor(name, rEntry);
     const baseSvelteProps = specPropsFor(name, sEntry);
+    const noDefaultChildren = new Set(["Empty"]);
     const reactChildren =
-      CHILDREN_DEFAULTS[name] ?? (rEntry.slots?.some((s) => s.name === "children") ? "Content" : null);
+      CHILDREN_DEFAULTS[name] ?? (!noDefaultChildren.has(name) && rEntry.slots?.some((s) => s.name === "children") ? "Content" : null);
     const svelteChildren =
-      CHILDREN_DEFAULTS[name] ?? (sEntry.slots?.some((s) => s.name === "children") ? "Content" : null);
+      CHILDREN_DEFAULTS[name] ?? (!noDefaultChildren.has(name) && sEntry.slots?.some((s) => s.name === "children") ? "Content" : null);
     const primaryClass = primaryClasses[name] ?? kebab(name);
 
     const cases = [];
@@ -500,7 +501,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       }
       // Any other class kinds (keep after main groups).
       for (const cls of coreEntry.classes ?? []) {
-        if (!["Size", "Variant", "Layout", "Base"].includes(cls.kind)) {
+        if (!["Size", "Variant", "Layout", "Base", "Part"].includes(cls.kind)) {
           addCase(cls.name, cls.name, {}, "other");
         }
       }

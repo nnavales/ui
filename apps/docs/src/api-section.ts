@@ -233,16 +233,33 @@ export const apiSection = (component: string): string => {
     const visibleProps = fwEntry.props.filter((field) => !["controller", "className", "class"].includes(field.name));
     let simpleSlots = fwEntry.slots.filter((slot) => slot.name === "children");
     const namedSlots = fwEntry.slots.filter((slot) => slot.name !== "children");
-    if (framework === "svelte" && simpleSlots.length === 0 && namedSlots.length === 0) {
+    if (framework === "svelte" && simpleSlots.length === 0) {
       const reactChildren = FRAMEWORK_DATA.react.components[component]?.slots?.find((slot) => slot.name === "children");
       if (reactChildren) simpleSlots = [{ name: "children", type: "Snippet" }];
     }
     for (const field of visibleProps) {
+      const desc = [
+        escapeHtml(field.description ?? ""),
+        field.values?.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : "",
+      ].filter(Boolean).join(" ");
       mainRows.push([
         `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
         typeCode(field.type ?? ""),
         defaultCell(field.defaultValue),
-        escapeHtml(field.description ?? ""),
+        desc,
+      ]);
+    }
+    for (const slot of namedSlots) {
+      const desc = slot.name === "title" ? "Title content."
+        : slot.name === "icon" ? "Icon content."
+        : slot.name === "description" ? "Description content."
+        : slot.name === "media" ? "Media/icon content."
+        : "Named slot.";
+      mainRows.push([
+        `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
+        typeCode(slot.type),
+        defaultCell("-"),
+        desc,
       ]);
     }
     for (const slot of simpleSlots) {
@@ -251,14 +268,6 @@ export const apiSection = (component: string): string => {
         typeCode(slot.type),
         defaultCell("-"),
         "Content rendered inside the component.",
-      ]);
-    }
-    for (const slot of namedSlots) {
-      mainRows.push([
-        `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
-        typeCode(slot.type),
-        defaultCell("-"),
-        "Named slot.",
       ]);
     }
     for (const event of fwEntry.events) {
@@ -273,7 +282,7 @@ export const apiSection = (component: string): string => {
 
   if (framework === "vanilla") {
     const classRows = entry.classes
-      .filter((entryClass) => ["Base", "Size", "Variant", "Layout"].includes(entryClass.kind))
+      .filter((entryClass) => ["Base", "Size", "Variant", "Layout", "Part"].includes(entryClass.kind))
       .map((entryClass) => [
         `<code class="code-inline">.${escapeHtml(entryClass.name)}</code>`,
         typeCode("class"),

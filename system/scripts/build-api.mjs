@@ -546,7 +546,7 @@ const DESCRIPTION_OVERRIDES = {
   Separator:
     "Separates content horizontally or vertically.",
   Callout:
-    "Highlighted note box. The bare .callout class is the info tone. Add .callout-success, .callout-warning or .callout-danger for other tones.",
+    "Highlighted note box. Default is info; use a tone class/prop for other states.",
   Spacer:
     "Flexible empty space for flex layouts. It pushes siblings apart inside a Cluster.",
   Toast:

@@ -5,9 +5,10 @@
   export type CalloutTone = "info" | "success" | "warning" | "danger";
 
   export interface CalloutProps extends Omit<HTMLAttributes<HTMLDivElement>, "class" | "title"> {
+    /** Visual tone. */
     tone?: CalloutTone;
+    /** Title content. */
     title?: Snippet | string;
-    icon?: Snippet;
     class?: string;
   }
 </script>
@@ -18,7 +19,6 @@
   let {
     tone = "info",
     title,
-    icon,
     class: className,
     children,
     ...rest
@@ -26,15 +26,10 @@
 </script>
 
 <div role="note" class={cx("callout", tone !== "info" && `callout-${tone}`, className)} {...rest}>
-  {#if icon}
-    <span class="callout-icon" aria-hidden="true">{@render icon()}</span>
+  {#if title}
+    <p class="callout-title">
+      {#if typeof title === "string"}{title}{:else}{@render title()}{/if}
+    </p>
   {/if}
-  <div class="callout-body">
-    {#if title}
-      <p class="callout-title">
-        {#if typeof title === "string"}{title}{:else}{@render title()}{/if}
-      </p>
-    {/if}
-    {@render children?.()}
-  </div>
+  {@render children?.()}
 </div>

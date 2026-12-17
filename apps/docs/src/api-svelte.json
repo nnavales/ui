@@ -232,6 +232,7 @@
           "name": "tone",
           "type": "CalloutTone",
           "optional": true,
+          "description": "Visual tone.",
           "values": [
             "info",
             "success",
@@ -253,10 +254,6 @@
         {
           "name": "title",
           "type": "Snippet | string"
-        },
-        {
-          "name": "icon",
-          "type": "Snippet"
         }
       ],
       "controller": false

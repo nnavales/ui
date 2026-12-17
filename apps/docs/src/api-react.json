@@ -255,6 +255,7 @@
           "name": "tone",
           "type": "CalloutTone",
           "optional": true,
+          "description": "Visual tone.",
           "values": [
             "info",
             "success",
@@ -275,10 +276,6 @@
       "slots": [
         {
           "name": "title",
-          "type": "ReactNode"
-        },
-        {
-          "name": "icon",
           "type": "ReactNode"
         },
         {

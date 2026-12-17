@@ -8000,7 +8000,7 @@
     },
     "Callout": {
       "name": "Callout",
-      "description": "Highlighted note box. The bare .callout class is the info tone. Add .callout-success, .callout-warning or .callout-danger for other tones.",
+      "description": "Highlighted note box. Default is info; use a tone class/prop for other states.",
       "jsApi": [],
       "controllerApi": [],
       "options": [],
@@ -8015,18 +8015,14 @@
         "--info",
         "--radius",
         "--spacing-1",
-        "--spacing-3",
         "--spacing-4",
         "--success",
         "--text-sm",
-        "--u",
         "--warning"
       ],
       "cssClasses": [
         "callout",
-        "callout-body",
         "callout-danger",
-        "callout-icon",
         "callout-success",
         "callout-title",
         "callout-warning"
@@ -8051,16 +8047,6 @@
           "name": "callout-warning",
           "kind": "Variant",
           "description": "Warning tone."
-        },
-        {
-          "name": "callout-body",
-          "kind": "Part",
-          "description": "Body part of Callout."
-        },
-        {
-          "name": "callout-icon",
-          "kind": "Part",
-          "description": "Leading icon slot at the start of the callout."
         },
         {
           "name": "callout-title",
@@ -8144,6 +8130,7 @@
       "coreEvents": [],
       "detailTypes": [],
       "tokensUsed": [
+        "--accent-blue",
         "--font-mono",
         "--foreground",
         "--radius",
@@ -8161,7 +8148,15 @@
           "description": "CSS-only inline code on a subtle surface."
         }
       ],
-      "dataAttributes": [],
+      "dataAttributes": [
+        {
+          "name": "data-theme",
+          "values": [
+            "dark"
+          ],
+          "defaultValue": "-"
+        }
+      ],
       "cssVars": []
     },
     "Container": {

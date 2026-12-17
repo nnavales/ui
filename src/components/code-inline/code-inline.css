@@ -4,6 +4,10 @@
     overflow-wrap: anywhere;
     padding: calc(var(--u) * 0.5) calc(var(--u) * 1.5);
     border-radius: var(--radius);
-    background: color-mix(in srgb, var(--foreground) 8%, var(--surface));
+    background: color-mix(in srgb, var(--accent-blue) 4%, color-mix(in srgb, var(--foreground) 16%, var(--surface)));
     color: var(--foreground);
+}
+
+:root[data-theme="dark"] .code-inline {
+    background: color-mix(in srgb, var(--accent-blue) 3%, color-mix(in srgb, var(--foreground) 10%, var(--surface)));
 }
