@@ -2518,6 +2518,35 @@
           "children": null,
           "code": "<script>\n  import { Empty } from \"ui-library/svelte\";\n</script>\n\n<Empty title=\"No results\" description=\"Try adjusting your search.\" />"
         }
+      },
+      {
+        "id": "prop-title-no-results-description-try-adjusting-your-search-icon",
+        "title": "with icon",
+        "kind": "prop",
+        "vanilla": {
+          "html": "<div class=\"empty\"><span class=\"empty-icon\"><span>?</span></span><p class=\"empty-title\">No results</p><p class=\"empty-description\">Try another query.</p></div>",
+          "code": "<div class=\"empty\"><span class=\"empty-icon\"><span>?</span></span><p class=\"empty-title\">No results</p><p class=\"empty-description\">Try another query.</p></div>"
+        },
+        "react": {
+          "component": "Empty",
+          "props": {
+            "title": "No results",
+            "description": "Try adjusting your search.",
+            "icon": "?"
+          },
+          "children": null,
+          "code": "import { Empty } from \"ui-library/react\";\n\n<Empty title=\"No results\" description=\"Try adjusting your search.\" icon=\"?\" />"
+        },
+        "svelte": {
+          "component": "Empty",
+          "props": {
+            "title": "No results",
+            "description": "Try adjusting your search.",
+            "icon": "?"
+          },
+          "children": null,
+          "code": "<script>\n  import { Empty } from \"ui-library/svelte\";\n</script>\n\n<Empty title=\"No results\" description=\"Try adjusting your search.\" icon=\"?\" />"
+        }
       }
     ],
     "Field": [

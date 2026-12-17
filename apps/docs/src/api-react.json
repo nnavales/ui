@@ -297,7 +297,7 @@
       "events": [],
       "slots": [
         {
-          "name": "media",
+          "name": "icon",
           "type": "ReactNode"
         },
         {

@@ -3,8 +3,8 @@
   import type { Snippet } from "svelte";
 
   export interface EmptyProps extends Omit<HTMLAttributes, "class"> {
-    /** Icon node rendered in the media slot above the title. */
-    media?: Snippet | string;
+    /** Icon shown above the title. */
+    icon?: Snippet | string;
     title: Snippet | string;
     description?: Snippet | string;
     class?: string;
@@ -15,7 +15,7 @@
   import { cx } from "./internal.js";
 
   let {
-    media,
+    icon,
     title,
     description,
     class: className,
@@ -25,14 +25,14 @@
 </script>
 
 <div class={cx("empty", className)} {...rest}>
-  {#if media}
-    <span class="empty-media"><span>{#if typeof media === "string"}{media}{:else}{@render media()}{/if}</span></span>
+  {#if icon}
+    <span class="empty-icon"><span>{#if typeof icon === "string"}{icon}{:else}{@render icon()}{/if}</span></span>
   {/if}
   <h3 class="empty-title">{#if typeof title === "string"}{title}{:else}{@render title()}{/if}</h3>
   {#if description}
     <p class="empty-description">{#if typeof description === "string"}{description}{:else}{@render description()}{/if}</p>
   {/if}
   {#if children}
-    <div class="empty-content">{@render children()}</div>
+    <div class="empty-actions">{@render children()}</div>
   {/if}
 </div>

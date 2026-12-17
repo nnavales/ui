@@ -236,8 +236,10 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
     }
     case "Callout":
       return wrap(`<div class="${fullCls}" role="note"><p class="callout-title">Heads up</p><p>Notice content.</p></div>`);
-    case "Empty":
-      return wrap(`<div class="${fullCls}"><p class="empty-title">No results</p><p class="empty-description">Try another query.</p></div>`);
+    case "Empty": {
+      const icon = propOverrides.icon ? `<span class="empty-icon"><span>${escapeHtml(String(propOverrides.icon))}</span></span>` : "";
+      return wrap(`<div class="${fullCls}">${icon}<p class="empty-title">No results</p><p class="empty-description">Try another query.</p></div>`);
+    }
     case "Avatar":
       return wrap(`<span class="${fullCls}"><span class="avatar-fallback">NN</span></span>`);
     case "MetricCard":
@@ -552,6 +554,9 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       addCase("success", "callout-success", { tone: "success", title: "Heads up" }, "variant", { frameworkClass: null });
       addCase("warning", "callout-warning", { tone: "warning", title: "Heads up" }, "variant", { frameworkClass: null });
       addCase("danger", "callout-danger", { tone: "danger", title: "Heads up" }, "variant", { frameworkClass: null });
+    }
+    if (name === "Empty") {
+      addCase("with icon", null, { title: "No results", description: "Try adjusting your search.", icon: "?" }, "prop", { frameworkClass: null });
     }
 
     matrix[name] = cases;

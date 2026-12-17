@@ -10,7 +10,7 @@
     text-align: center;
 }
 
-.empty-media {
+.empty-icon {
     display: grid;
     place-items: center;
     width: calc(var(--u) * 10);
@@ -20,13 +20,13 @@
     border-radius: var(--radius-full);
 }
 
-.empty-media svg {
+.empty-icon svg {
     display: block;
     width: calc(var(--u) * 4.5);
     height: calc(var(--u) * 4.5);
 }
 
-.empty-media > span {
+.empty-icon > span {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -51,7 +51,7 @@
     color: var(--muted-foreground);
 }
 
-.empty-content {
+.empty-actions {
     display: flex;
     align-items: center;
     justify-content: center;

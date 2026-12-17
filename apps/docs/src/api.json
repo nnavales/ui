@@ -4450,9 +4450,9 @@
       ],
       "cssClasses": [
         "empty",
-        "empty-content",
+        "empty-actions",
         "empty-description",
-        "empty-media",
+        "empty-icon",
         "empty-title"
       ],
       "classes": [
@@ -4462,9 +4462,9 @@
           "description": "CSS-only empty state block."
         },
         {
-          "name": "empty-content",
+          "name": "empty-actions",
           "kind": "Part",
-          "description": "Content part of Empty."
+          "description": "Actions part of Empty."
         },
         {
           "name": "empty-description",
@@ -4472,9 +4472,9 @@
           "description": "Description part of Empty."
         },
         {
-          "name": "empty-media",
+          "name": "empty-icon",
           "kind": "Part",
-          "description": "Media part of Empty."
+          "description": "Icon element."
         },
         {
           "name": "empty-title",

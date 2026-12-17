@@ -271,7 +271,7 @@
       "events": [],
       "slots": [
         {
-          "name": "media",
+          "name": "icon",
           "type": "Snippet | string"
         },
         {
