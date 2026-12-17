@@ -14,3 +14,6 @@ examples/showcase/pdf/out/
 .doc-export-*.html
 .DS_Store
 apps/docs/src/native-svelte/auto/
+
+# local examples (not part of repo)
+examples/
