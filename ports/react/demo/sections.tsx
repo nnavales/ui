@@ -247,7 +247,7 @@ function sizeSection(title: string, render: (size: (typeof SIZE_ROWS)[number]["s
   return (
     <section className="stack" style={{ gap: "var(--spacing-3)", width: "100%" }}>
       <h3 className="heading-2">{title}</h3>
-      <div className="grid" style={{ "--grid-min": "180px" } as CSSProperties}>
+      <div className="grid" style={{ "--grid-min-column-width": "180px" } as CSSProperties}>
         {SIZE_ROWS.map(({ size, label }) => (
           <Cell key={size} label={label}>
             {render(size, label)}
@@ -528,7 +528,7 @@ export function buildSections(deps: CatalogDeps): Record<string, ReactNode> {
             <div className="grid">{[1, 2, 3, 4, 5, 6].map(tile)}</div>
           </Cell>
           <Cell label="Custom minimum" style={{ width: "100%" }}>
-            <div className="grid" style={{ "--grid-min": "calc(var(--u) * 80)" } as CSSProperties}>
+            <div className="grid" style={{ "--grid-min-column-width": "calc(var(--u) * 80)" } as CSSProperties}>
               {[1, 2, 3, 4].map(tile)}
             </div>
           </Cell>
@@ -646,7 +646,7 @@ export function buildSections(deps: CatalogDeps): Record<string, ReactNode> {
           </section>
           <section className="stack" style={{ gap: "var(--spacing-3)", width: "100%" }}>
             <h3 className="heading-2">Components without size</h3>
-            <div className="grid" style={{ "--grid-min": "180px", margin: 0 } as CSSProperties}>
+            <div className="grid" style={{ "--grid-min-column-width": "180px", margin: 0 } as CSSProperties}>
               {["Dialog", "Modal", "Sheet", "Card", "Badge", "Switch", "Checkbox", "Radio", "Slider", "Progress", "Toast", "Tooltip"].map((n) => (
                 <Item key={n} title={n} />
               ))}

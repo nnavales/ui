@@ -37,16 +37,18 @@
 
 /* Layout primitives */
 .stack {
+    --stack-gap: var(--spacing-2);
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-2);
+    gap: var(--stack-gap);
     min-width: 0;
 }
 
 .cluster {
+    --cluster-gap: var(--spacing-2);
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-2);
+    gap: var(--cluster-gap);
     align-items: center;
     min-width: 0;
 }
@@ -64,28 +66,18 @@
 
 /* Grid: intrinsic, responsive columns. */
 .grid {
-    display: grid;
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(min(var(--grid-min, calc(var(--u) * 60)), 100%), 1fr)
-        );
-    gap: var(--spacing-4);
-    min-width: 0;
-}
-
-/* Auto-fit grid, with at most four columns. */
-.grid-cards {
+    --grid-gap: var(--spacing-4);
+    --grid-max-columns: 99;
     display: grid;
     grid-template-columns:
         repeat(
             auto-fit,
             minmax(
-                min(100%, max(var(--grid-min, calc(var(--u) * 60)), calc((100% - (var(--spacing-4) * 3)) / 4))),
+                min(100%, max(var(--grid-min-column-width, calc(var(--u) * 60)), calc((100% - (var(--grid-gap) * (var(--grid-max-columns) - 1))) / var(--grid-max-columns)))),
                 1fr
             )
         );
-    gap: var(--spacing-4);
+    gap: var(--grid-gap);
     min-width: 0;
 }
 

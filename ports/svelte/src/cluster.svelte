@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from "svelte/elements";
 
   export interface ClusterProps extends Omit<HTMLAttributes<HTMLDivElement>, "class"> {
-    /** Spacing token step, applied as gap: var(--spacing-{gap}). */
+    /** Optional gap. Use any spacing token. */
     gap?: number;
     class?: string;
   }
@@ -16,7 +16,7 @@
 
 <div
   class={cx("cluster", className)}
-  style:gap={gap !== undefined ? `var(--spacing-${gap})` : undefined}
+  style:--cluster-gap={gap !== undefined ? `var(--spacing-${gap})` : undefined}
   {...rest}
 >
   {@render children?.()}

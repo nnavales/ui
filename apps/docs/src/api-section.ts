@@ -217,10 +217,10 @@ export const apiSection = (component: string): string => {
   const groups: string[] = [];
 
   const vanillaProps: Record<string, { name: string; type: string; defaultValue: string; description: string }[]> = {
-    Stack: [{ name: "gap", type: "style token", defaultValue: "spacing-2", description: "Optional gap. Use any spacing token." }],
+    Stack: [],
     Center: [],
-    Grid: [{ name: "gap", type: "style token", defaultValue: "spacing-4", description: "Optional gap. Use any spacing token." }],
-    Cluster: [{ name: "gap", type: "style token", defaultValue: "spacing-2", description: "Optional gap. Use any spacing token." }],
+    Grid: [],
+    Cluster: [],
     Container: [],
   };
 
@@ -327,7 +327,14 @@ export const apiSection = (component: string): string => {
     );
   }
 
-  if (framework === "vanilla" && (entry.classes.length || (vanillaProps[component]?.length ?? 0) > 0)) {
+  const cssVarRows = entry.cssVars.map((cssVar) => [
+    `<code class="code-inline">${escapeHtml(cssVar.name)}</code>`,
+    typeCode("CSS var"),
+    defaultCell(cssVar.value),
+    "",
+  ]);
+
+  if (framework === "vanilla" && (entry.classes.length || (vanillaProps[component]?.length ?? 0) > 0 || cssVarRows.length > 0)) {
     const classRows = entry.classes
       .filter((entryClass) => ["Base", "Size", "Variant", "Layout"].includes(entryClass.kind))
       .map((entryClass) => [
@@ -342,23 +349,10 @@ export const apiSection = (component: string): string => {
       defaultCell(r.defaultValue),
       escapeHtml(r.description),
     ]);
-    const rows = [...classRows, ...propRows];
+    const rows = [...classRows, ...propRows, ...cssVarRows];
     if (rows.length) groups.push(group("Props", table(["Name", "Type", "Default", "Description"], rows)));
-  }
-
-  if (entry.cssVars.length) {
-    groups.push(
-      group(
-        "CSS variables",
-        table(
-          ["Variable", "Value"],
-          entry.cssVars.map((cssVar) => [
-            `<code class="code-inline">${escapeHtml(cssVar.name)}</code>`,
-            `<code class="code-inline">${escapeHtml(cssVar.value)}</code>`,
-          ]),
-        ),
-      ),
-    );
+  } else if (framework !== "vanilla" && cssVarRows.length > 0 && !fwEntry) {
+    groups.push(group("Props", table(["Name", "Type", "Default", "Description"], cssVarRows)));
   }
 
   if (entry.coreEvents.length) {

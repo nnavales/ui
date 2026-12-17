@@ -49,10 +49,10 @@
     "Grid": {
       "props": [
         {
-          "name": "min",
+          "name": "minColumnWidth",
           "type": "string",
           "optional": true,
-          "description": "Minimum track size for --grid-min, for example \"calc(var(--u) * 80)\".",
+          "description": "Minimum column width, for example \"calc(var(--u) * 80)\".",
           "values": [],
           "defaultValue": "-"
         },
@@ -60,17 +60,17 @@
           "name": "gap",
           "type": "number",
           "optional": true,
-          "description": "Spacing token step, applied as gap: var(--spacing-{gap}).",
+          "description": "Optional gap. Use any spacing token.",
           "values": [],
           "defaultValue": "-"
         },
         {
-          "name": "cards",
-          "type": "boolean",
+          "name": "maxColumns",
+          "type": "number",
           "optional": true,
-          "description": "Cards variant: responsive grid capped at four columns.",
+          "description": "Maximum number of columns.",
           "values": [],
-          "defaultValue": "false"
+          "defaultValue": "-"
         },
         {
           "name": "class",
@@ -112,7 +112,7 @@
           "name": "gap",
           "type": "number",
           "optional": true,
-          "description": "Spacing token step, applied as gap: var(--spacing-{gap}).",
+          "description": "Optional gap. Use any spacing token.",
           "values": [],
           "defaultValue": "-"
         },

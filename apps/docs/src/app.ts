@@ -753,7 +753,7 @@ const mountComponentMatrix = async (
   if (framework === "vanilla") {
     const overviewContainer = document.createElement("div");
     overviewContainer.className = overviewLayoutClass;
-    if (overviewGridMin) overviewContainer.style.setProperty("--grid-min", overviewGridMin);
+    if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
     overviewHostEl.replaceChildren(overviewContainer);
     for (const c of cases) {
       const cell = document.createElement("div");
@@ -812,7 +812,7 @@ const mountComponentMatrix = async (
 
     const overviewContainer = document.createElement("div");
     overviewContainer.className = overviewLayoutClass;
-    if (overviewGridMin) overviewContainer.style.setProperty("--grid-min", overviewGridMin);
+    if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
     overviewHostEl.replaceChildren(overviewContainer);
     for (const c of cases) {
       const cell = document.createElement("div");
@@ -880,7 +880,7 @@ const mountComponentMatrix = async (
 
   const overviewContainer = document.createElement("div");
   overviewContainer.className = overviewLayoutClass;
-  if (overviewGridMin) overviewContainer.style.setProperty("--grid-min", overviewGridMin);
+  if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
   overviewHostEl.replaceChildren(overviewContainer);
   for (const c of cases) {
     const cell = document.createElement("div");

@@ -3,33 +3,29 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "./internal.js";
 
 export type GridProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
-  /** Minimum track size for --grid-min, for example "calc(var(--u) * 80)". */
-  min?: string;
-  /** Spacing token step, applied as gap: var(--spacing-{gap}). */
+  /** Minimum column width, for example "calc(var(--u) * 80)". */
+  minColumnWidth?: string;
+  /** Optional gap. Use any spacing token. */
   gap?: number;
-  /** Cards variant: responsive grid capped at four columns. */
-  cards?: boolean;
+  /** Maximum number of columns. */
+  maxColumns?: number;
   className?: string;
   children?: ReactNode;
 };
 
 /** Responsive grid utility with intrinsic columns. */
 export const Grid = forwardRef<HTMLDivElement, GridProps>(function Grid(
-  { min, gap, cards = false, style, className, children, ...rest },
+  { minColumnWidth, gap, maxColumns, style, className, children, ...rest },
   ref,
 ) {
   const mergedStyle = {
-    ...(min !== undefined ? { "--grid-min": min } : {}),
-    ...(gap !== undefined ? { gap: `var(--spacing-${gap})` } : {}),
+    ...(minColumnWidth !== undefined ? { "--grid-min-column-width": minColumnWidth } : {}),
+    ...(gap !== undefined ? { "--grid-gap": `var(--spacing-${gap})` } : {}),
+    ...(maxColumns !== undefined ? { "--grid-max-columns": String(maxColumns) } : {}),
     ...style,
   } as CSSProperties;
   return (
-    <div
-      ref={ref}
-      className={cx(cards ? "grid-cards" : "grid", className)}
-      style={mergedStyle}
-      {...rest}
-    >
+    <div ref={ref} className={cx("grid", className)} style={mergedStyle} {...rest}>
       {children}
     </div>
   );

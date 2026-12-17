@@ -220,8 +220,15 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
     case "Grid":
     case "Cluster":
     case "Container": {
-      const gapStyle = propOverrides.gap !== undefined ? ` style="gap: var(--spacing-${propOverrides.gap})"` : "";
-      return wrap(`<div class="${fullCls}"${gapStyle}><span class="badge">One</span><span class="badge">Two</span></div>`);
+      const styleParts = [];
+      if (propOverrides.gap !== undefined) {
+        styleParts.push(`gap: var(--spacing-${propOverrides.gap})`);
+        if (name === "Grid") styleParts.push(`--grid-gap: var(--spacing-${propOverrides.gap})`);
+      }
+      if (name === "Grid" && propOverrides.minColumnWidth !== undefined) styleParts.push(`--grid-min-column-width: ${propOverrides.minColumnWidth}`);
+      if (name === "Grid" && propOverrides.maxColumns !== undefined) styleParts.push(`--grid-max-columns: ${propOverrides.maxColumns}`);
+      const styleAttr = styleParts.length ? ` style="${styleParts.join("; ")}"` : "";
+      return wrap(`<div class="${fullCls}"${styleAttr}><span class="badge">One</span><span class="badge">Two</span></div>`);
     }
     case "Center": {
       const minH = classModifier === "center-screen" ? "min-height:calc(var(--u) * 28);" : "min-height:calc(var(--u) * 20);";
@@ -429,7 +436,9 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       const sProps = { ...baseSvelteProps, ...propOverrides };
       if (frameworkClass) sProps.class = frameworkClass;
 
-      const vanilla = buildVanillaCase(name, primaryClass, classModifier, propOverrides);
+      const vanillaPrimary = opts.replaceBaseClass ? (classModifier ?? primaryClass) : primaryClass;
+      const vanillaModifier = opts.replaceBaseClass ? null : classModifier;
+      const vanilla = buildVanillaCase(name, vanillaPrimary, vanillaModifier, propOverrides);
 
       // Demo-only visual aids for docs (kept out of code shown).
       if (name === "Center") {
@@ -466,7 +475,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -488,6 +497,9 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
 
     if (name === "Center") {
       addCase("screen", "center-screen", { screen: true }, "layout", { frameworkClass: null });
+    }
+    if (name === "Grid") {
+      addCase("maxColumns: 4", null, { maxColumns: 4 }, "prop");
     }
 
     // 3. All literal/enum prop values across React, Svelte, and Core options

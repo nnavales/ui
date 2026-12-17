@@ -17,7 +17,7 @@
 
 <div
   class={cx("stack", className)}
-  style:gap={gap !== undefined ? `var(--spacing-${gap})` : undefined}
+  style:--stack-gap={gap !== undefined ? `var(--spacing-${gap})` : undefined}
   {...rest}
 >
   {@render children?.()}

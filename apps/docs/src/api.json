@@ -8127,7 +8127,8 @@
       "coreEvents": [],
       "detailTypes": [],
       "tokensUsed": [
-        "--spacing-2"
+        "--spacing-2",
+        "--cluster-gap"
       ],
       "cssClasses": [
         "cluster"
@@ -8140,7 +8141,12 @@
         }
       ],
       "dataAttributes": [],
-      "cssVars": []
+      "cssVars": [
+        {
+          "name": "--cluster-gap",
+          "value": "var(--spacing-2)"
+        }
+      ]
     },
     "CodeInline": {
       "name": "CodeInline",
@@ -8220,28 +8226,32 @@
       "tokensUsed": [
         "--spacing-4",
         "--u",
-        "--grid-min"
+        "--grid-min-column-width",
+        "--grid-gap",
+        "--grid-max-columns"
       ],
       "cssClasses": [
-        "grid",
-        "grid-cards"
+        "grid"
       ],
       "classes": [
         {
           "name": "grid",
           "kind": "Base",
           "description": "Responsive grid utility with intrinsic columns."
-        },
-        {
-          "name": "grid-cards",
-          "kind": "Variant",
-          "description": "Alternative grid with at most four columns. Use instead of .grid, not with it."
         }
       ],
       "dataAttributes": [],
       "cssVars": [
         {
-          "name": "--grid-min",
+          "name": "--grid-gap",
+          "value": "var(--spacing-4)"
+        },
+        {
+          "name": "--grid-max-columns",
+          "value": "99"
+        },
+        {
+          "name": "--grid-min-column-width",
           "value": "calc(var(--u) * 60)"
         }
       ]
@@ -8257,7 +8267,8 @@
       "coreEvents": [],
       "detailTypes": [],
       "tokensUsed": [
-        "--spacing-2"
+        "--spacing-2",
+        "--stack-gap"
       ],
       "cssClasses": [
         "stack"
@@ -8270,7 +8281,12 @@
         }
       ],
       "dataAttributes": [],
-      "cssVars": []
+      "cssVars": [
+        {
+          "name": "--stack-gap",
+          "value": "var(--spacing-2)"
+        }
+      ]
     },
     "Toc": {
       "name": "Toc",

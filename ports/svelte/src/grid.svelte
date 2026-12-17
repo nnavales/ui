@@ -2,12 +2,12 @@
   import type { HTMLAttributes } from "svelte/elements";
 
   export interface GridProps extends Omit<HTMLAttributes<HTMLDivElement>, "class"> {
-    /** Minimum track size for --grid-min, for example "calc(var(--u) * 80)". */
-    min?: string;
-    /** Spacing token step, applied as gap: var(--spacing-{gap}). */
+    /** Minimum column width, for example "calc(var(--u) * 80)". */
+    minColumnWidth?: string;
+    /** Optional gap. Use any spacing token. */
     gap?: number;
-    /** Cards variant: responsive grid capped at four columns. */
-    cards?: boolean;
+    /** Maximum number of columns. */
+    maxColumns?: number;
     class?: string;
   }
 </script>
@@ -15,13 +15,14 @@
 <script lang="ts">
   import { cx } from "./internal.js";
 
-  let { min, gap, cards = false, class: className, children, ...rest }: GridProps = $props();
+  let { minColumnWidth, gap, maxColumns, class: className, children, ...rest }: GridProps = $props();
 </script>
 
 <div
-  class={cx(cards ? "grid-cards" : "grid", className)}
-  style:--grid-min={min}
-  style:gap={gap !== undefined ? `var(--spacing-${gap})` : undefined}
+  class={cx("grid", className)}
+  style:--grid-min-column-width={minColumnWidth}
+  style:--grid-gap={gap !== undefined ? `var(--spacing-${gap})` : undefined}
+  style:--grid-max-columns={maxColumns !== undefined ? String(maxColumns) : undefined}
   {...rest}
 >
   {@render children?.()}

@@ -15674,28 +15674,28 @@
         }
       },
       {
-        "id": "class-grid-cards",
-        "title": "grid-cards",
-        "kind": "variant",
+        "id": "prop-maxcolumns-4",
+        "title": "maxColumns: 4",
+        "kind": "prop",
         "vanilla": {
-          "html": "<div class=\"grid grid-cards\"><span class=\"badge\">One</span><span class=\"badge\">Two</span></div>",
-          "code": "<div class=\"grid grid-cards\"><span class=\"badge\">One</span><span class=\"badge\">Two</span></div>"
+          "html": "<div class=\"grid\" style=\"--grid-max-columns: 4\"><span class=\"badge\">One</span><span class=\"badge\">Two</span></div>",
+          "code": "<div class=\"grid\" style=\"--grid-max-columns: 4\"><span class=\"badge\">One</span><span class=\"badge\">Two</span></div>"
         },
         "react": {
           "component": "Grid",
           "props": {
-            "className": "grid-cards"
+            "maxColumns": 4
           },
           "children": "Grid items",
-          "code": "import { Grid, Badge } from \"ui-library/react\";\n\n<Grid className=\"grid-cards\">\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Grid>"
+          "code": "import { Grid, Badge } from \"ui-library/react\";\n\n<Grid maxColumns={4}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Grid>"
         },
         "svelte": {
           "component": "Grid",
           "props": {
-            "class": "grid-cards"
+            "maxColumns": 4
           },
           "children": "Grid items",
-          "code": "<script>\n  import { Grid, Badge } from \"ui-library/svelte\";\n</script>\n\n<Grid class=\"grid-cards\">\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Grid>"
+          "code": "<script>\n  import { Grid, Badge } from \"ui-library/svelte\";\n</script>\n\n<Grid maxColumns={4}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Grid>"
         }
       }
     ],

@@ -15,10 +15,10 @@ export const Stack = forwardRef<HTMLDivElement, StackProps>(function Stack(
   { gap, style, className, children, ...rest },
   ref,
 ) {
-  const mergedStyle: CSSProperties = {
-    ...(gap !== undefined ? { gap: `var(--spacing-${gap})` } : {}),
+  const mergedStyle = {
+    ...(gap !== undefined ? { "--stack-gap": `var(--spacing-${gap})` } : {}),
     ...style,
-  };
+  } as CSSProperties;
   return (
     <div ref={ref} className={cx("stack", className)} style={mergedStyle} {...rest}>
       {children}

@@ -513,7 +513,7 @@ const UTILITIES_COMPONENTS = new Set([
 const CLASS_OVERRIDES = {
   Stack: ["stack"],
   Center: ["center", "center-screen"],
-  Grid: ["grid", "grid-cards"],
+  Grid: ["grid"],
   Cluster: ["cluster"],
   Container: ["container"],
   Spacer: ["spacer"],
@@ -523,10 +523,10 @@ const CLASS_OVERRIDES = {
 };
 
 const TOKENS_OVERRIDES = {
-  Stack: ["--spacing-2"],
+  Stack: ["--spacing-2", "--stack-gap"],
   Center: [],
-  Grid: ["--spacing-4", "--u", "--grid-min"],
-  Cluster: ["--spacing-2"],
+  Grid: ["--spacing-4", "--u", "--grid-min-column-width", "--grid-gap", "--grid-max-columns"],
+  Cluster: ["--spacing-2", "--cluster-gap"],
   Container: ["--u"],
   Spacer: [],
   Heading: ["--text-xl", "--text-md", "--text-sm", "--leading-tight", "--font-semibold"],
@@ -677,7 +677,7 @@ const MANUAL_ATTRIBUTES = {
 };
 
 const CSSVAR_OVERRIDES = {
-  Grid: ["--grid-min"],
+  Grid: ["--grid-min-column-width", "--grid-gap", "--grid-max-columns"],
   Container: ["--width", "--height"],
 };
 
@@ -701,7 +701,6 @@ const CLASS_DESCRIPTIONS = {
 
 
   "center-screen": "Centers content and fills the viewport height.",
-  "grid-cards": "Alternative grid with at most four columns. Use instead of .grid, not with it.",
   "callout-icon": "Leading icon slot at the start of the callout.",
   "field-error": "Error text below the control. Wire it with aria-describedby.",
   "item-media-icon": "Square media box that holds an icon.",
@@ -802,8 +801,16 @@ for (const [name, file] of componentFiles) {
   if (UTILITIES_COMPONENTS.has(name)) {
     const allowedVars = CSSVAR_OVERRIDES[name] ?? [];
     core.cssVars = core.cssVars.filter((v) => allowedVars.includes(v.name));
-    if (name === "Grid" && !core.cssVars.some((v) => v.name === "--grid-min")) {
-      core.cssVars.push({ name: "--grid-min", value: "calc(var(--u) * 60)" });
+    if (name === "Grid") {
+      if (!core.cssVars.some((v) => v.name === "--grid-min-column-width")) core.cssVars.push({ name: "--grid-min-column-width", value: "calc(var(--u) * 60)" });
+      if (!core.cssVars.some((v) => v.name === "--grid-gap")) core.cssVars.push({ name: "--grid-gap", value: "var(--spacing-4)" });
+      if (!core.cssVars.some((v) => v.name === "--grid-max-columns")) core.cssVars.push({ name: "--grid-max-columns", value: "99" });
+    }
+    if (name === "Stack") {
+      if (!core.cssVars.some((v) => v.name === "--stack-gap")) core.cssVars.push({ name: "--stack-gap", value: "var(--spacing-2)" });
+    }
+    if (name === "Cluster") {
+      if (!core.cssVars.some((v) => v.name === "--cluster-gap")) core.cssVars.push({ name: "--cluster-gap", value: "var(--spacing-2)" });
     }
     core.cssVars.sort((a, b) => a.name.localeCompare(b.name));
     core.dataAttributes = [];
