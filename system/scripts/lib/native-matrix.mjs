@@ -475,7 +475,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -518,9 +518,14 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     collectPropValues(coreEntry.options);
 
     for (const [propName, values] of propValueMap.entries()) {
+      if (name === "Separator" && propName === "orientation") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
+    }
+
+    if (name === "Separator") {
+      addCase("vertical", "separator-vertical", { orientation: "vertical" }, "layout", { frameworkClass: null });
     }
 
     matrix[name] = cases;

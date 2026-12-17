@@ -12302,61 +12302,11 @@
       },
       {
         "id": "class-separator-vertical",
-        "title": "separator-vertical",
+        "title": "vertical",
         "kind": "layout",
         "vanilla": {
-          "html": "<hr class=\"separator separator-vertical\">",
-          "code": "<hr class=\"separator separator-vertical\">"
-        },
-        "react": {
-          "component": "Separator",
-          "props": {
-            "className": "separator-vertical"
-          },
-          "children": null,
-          "code": "import { Separator } from \"ui-library/react\";\n\n<Separator className=\"separator-vertical\" />"
-        },
-        "svelte": {
-          "component": "Separator",
-          "props": {
-            "class": "separator-vertical"
-          },
-          "children": null,
-          "code": "<script>\n  import { Separator } from \"ui-library/svelte\";\n</script>\n\n<Separator class=\"separator-vertical\" />"
-        }
-      },
-      {
-        "id": "prop-orientation-horizontal",
-        "title": "orientation: horizontal",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<hr class=\"separator\" aria-orientation=\"horizontal\">",
-          "code": "<hr class=\"separator\" aria-orientation=\"horizontal\">"
-        },
-        "react": {
-          "component": "Separator",
-          "props": {
-            "orientation": "horizontal"
-          },
-          "children": null,
-          "code": "import { Separator } from \"ui-library/react\";\n\n<Separator orientation=\"horizontal\" />"
-        },
-        "svelte": {
-          "component": "Separator",
-          "props": {
-            "orientation": "horizontal"
-          },
-          "children": null,
-          "code": "<script>\n  import { Separator } from \"ui-library/svelte\";\n</script>\n\n<Separator orientation=\"horizontal\" />"
-        }
-      },
-      {
-        "id": "prop-orientation-vertical",
-        "title": "orientation: vertical",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<hr class=\"separator\" aria-orientation=\"vertical\">",
-          "code": "<hr class=\"separator\" aria-orientation=\"vertical\">"
+          "html": "<hr class=\"separator separator-vertical\" aria-orientation=\"vertical\">",
+          "code": "<hr class=\"separator separator-vertical\" aria-orientation=\"vertical\">"
         },
         "react": {
           "component": "Separator",

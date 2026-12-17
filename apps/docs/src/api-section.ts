@@ -169,7 +169,9 @@ export const apiSection = (component: string): string => {
               : component === "Toc"
                 ? `import { Toc } from "ui-library";\n\nToc.init(document);`
                 : `<${rootElement ?? "div"} class="${primaryClass}">\n  <!-- ${component} markup -->\n</${rootElement ?? "div"}>`
-            : `import { ${component} } from "ui-library/${framework}";\n\n<${component}>\n  Content\n</${component}>`
+            : framework === "svelte"
+              ? `<script>\n  import { ${component} } from "ui-library/svelte";\n</script>\n\n<${component}>\n  Content\n</${component}>`
+              : `import { ${component} } from "ui-library/${framework}";\n\n<${component}>\n  Content\n</${component}>`
       : vanillaUsage;
   const usageLanguage = fwEntry
     ? component === "Toast" || (fwEntry.cssOnly && component === "Toc")
