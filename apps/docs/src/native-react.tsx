@@ -159,6 +159,14 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </Button>
     );
   }
+  if (component === "Empty" && spec.children) {
+    const { Empty: EmptyComp, Button: Btn } = UiReact;
+    return (
+      <EmptyComp {...(spec.props as UiReact.EmptyProps)}>
+        <Btn>{spec.children}</Btn>
+      </EmptyComp>
+    );
+  }
   if (component === "ScrollArea") {
     const orientation = (spec.props.orientation as "horizontal" | "vertical" | undefined) ?? "vertical";
     const horizontal = orientation === "horizontal";

@@ -75,6 +75,10 @@
       </div>
     {/if}
   </UiSvelte.ScrollArea>
+{:else if componentName === "Empty" && children}
+  <UiSvelte.Empty {...props}>
+    <UiSvelte.Button>{children}</UiSvelte.Button>
+  </UiSvelte.Empty>
 {:else if componentName === "Toast"}
   <UiSvelte.Button
     onclick={() =>

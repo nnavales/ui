@@ -557,6 +557,17 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     }
     if (name === "Empty") {
       addCase("with icon", null, { title: "No results", description: "Try adjusting your search.", icon: "?" }, "prop", { frameworkClass: null });
+      addCase("with actions", null, { title: "No results", description: "Try adjusting your search." }, "example", { frameworkClass: null });
+      // patch the last case for custom children/code
+      const last = cases[cases.length - 1];
+      if (last && last.id.includes("with-actions")) {
+        last.react.children = "Retry";
+        last.react.code = `import { Empty, Button } from "ui-library/react";\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n</Empty>`;
+        last.svelte.children = "Retry";
+        last.svelte.code = `<script>\n  import { Empty, Button } from "ui-library/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n</Empty>`;
+        last.vanilla.html = `<div class="empty"><p class="empty-title">No results</p><p class="empty-description">Try another query.</p><div class="empty-actions"><button type="button" class="btn">Retry</button></div></div>`;
+        last.vanilla.code = last.vanilla.html;
+      }
     }
 
     matrix[name] = cases;

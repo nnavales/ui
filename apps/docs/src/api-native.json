@@ -2547,6 +2547,33 @@
           "children": null,
           "code": "<script>\n  import { Empty } from \"ui-library/svelte\";\n</script>\n\n<Empty title=\"No results\" description=\"Try adjusting your search.\" icon=\"?\" />"
         }
+      },
+      {
+        "id": "prop-title-no-results-description-try-adjusting-your-search",
+        "title": "with actions",
+        "kind": "example",
+        "vanilla": {
+          "html": "<div class=\"empty\"><p class=\"empty-title\">No results</p><p class=\"empty-description\">Try another query.</p></div>",
+          "code": "<div class=\"empty\"><p class=\"empty-title\">No results</p><p class=\"empty-description\">Try another query.</p></div>"
+        },
+        "react": {
+          "component": "Empty",
+          "props": {
+            "title": "No results",
+            "description": "Try adjusting your search."
+          },
+          "children": null,
+          "code": "import { Empty } from \"ui-library/react\";\n\n<Empty title=\"No results\" description=\"Try adjusting your search.\" />"
+        },
+        "svelte": {
+          "component": "Empty",
+          "props": {
+            "title": "No results",
+            "description": "Try adjusting your search."
+          },
+          "children": null,
+          "code": "<script>\n  import { Empty } from \"ui-library/svelte\";\n</script>\n\n<Empty title=\"No results\" description=\"Try adjusting your search.\" />"
+        }
       }
     ],
     "Field": [

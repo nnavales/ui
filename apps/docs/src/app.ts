@@ -665,6 +665,8 @@ const mountComponentMatrix = async (
     return;
   }
 
+  const overviewCases = cases.filter((c) => c.kind !== "example");
+
   const language = framework === "react" ? "jsx" : "html";
   const codeFor = (c: MatrixCase): string =>
     framework === "vanilla" ? c.vanilla.code : framework === "react" ? c.react.code : c.svelte.code;
@@ -672,6 +674,7 @@ const mountComponentMatrix = async (
   const exampleCases = (() => {
     const base = cases.find((c) => c.kind === "base" || c.id === "base");
     const props = cases.filter((c) => c.kind === "prop");
+    const extras = cases.filter((c) => c.kind === "example");
     const picked: MatrixCase[] = [];
     if (base) picked.push(base);
 
@@ -685,8 +688,12 @@ const mountComponentMatrix = async (
       if (picked.length >= 5) break;
       picked.push(c);
     }
+    for (const c of extras) {
+      if (picked.length >= 6) break;
+      if (!picked.some((p) => p.id === c.id)) picked.push(c);
+    }
     // If there are no prop cases, keep one representative non-base case when it adds clarity.
-    if (props.length === 0) {
+    if (props.length === 0 && extras.length === 0) {
       const alt = cases.find((c) => c.id !== base?.id);
       if (alt && !picked.some((p) => p.id === alt.id)) picked.push(alt);
     }
@@ -755,7 +762,7 @@ const mountComponentMatrix = async (
     overviewContainer.className = overviewLayoutClass;
     if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
     overviewHostEl.replaceChildren(overviewContainer);
-    for (const c of cases) {
+    for (const c of overviewCases) {
       const cell = document.createElement("div");
       cell.className = "stack";
       cell.dataset.matrixCase = c.id;
@@ -814,7 +821,7 @@ const mountComponentMatrix = async (
     overviewContainer.className = overviewLayoutClass;
     if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
     overviewHostEl.replaceChildren(overviewContainer);
-    for (const c of cases) {
+    for (const c of overviewCases) {
       const cell = document.createElement("div");
       cell.className = "stack";
       cell.dataset.matrixCase = c.id;
@@ -882,7 +889,7 @@ const mountComponentMatrix = async (
   overviewContainer.className = overviewLayoutClass;
   if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
   overviewHostEl.replaceChildren(overviewContainer);
-  for (const c of cases) {
+  for (const c of overviewCases) {
     const cell = document.createElement("div");
     cell.className = "stack";
     cell.dataset.matrixCase = c.id;
