@@ -263,11 +263,13 @@ export const apiSection = (component: string): string => {
       ]);
     }
     for (const slot of simpleSlots) {
+      const childDesc = component === "Empty" ? "Actions rendered below the description."
+        : "Content rendered inside the component.";
       mainRows.push([
         `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
         typeCode(slot.type),
         defaultCell("-"),
-        "Content rendered inside the component.",
+        childDesc,
       ]);
     }
     for (const event of fwEntry.events) {
