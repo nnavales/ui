@@ -43,14 +43,6 @@
     min-width: 0;
 }
 
-.stack-md {
-    gap: var(--spacing-4);
-}
-
-.stack-lg {
-    gap: var(--spacing-8);
-}
-
 .cluster {
     display: flex;
     flex-wrap: wrap;

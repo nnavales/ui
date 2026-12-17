@@ -511,7 +511,7 @@ const UTILITIES_COMPONENTS = new Set([
 ]);
 
 const CLASS_OVERRIDES = {
-  Stack: ["stack", "stack-md", "stack-lg"],
+  Stack: ["stack"],
   Center: ["center", "center-screen"],
   Grid: ["grid", "grid-cards"],
   Cluster: ["cluster"],
@@ -523,7 +523,7 @@ const CLASS_OVERRIDES = {
 };
 
 const TOKENS_OVERRIDES = {
-  Stack: ["--spacing-2", "--spacing-4", "--spacing-8"],
+  Stack: ["--spacing-2"],
   Center: [],
   Grid: ["--spacing-4", "--u", "--grid-min"],
   Cluster: ["--spacing-2"],
@@ -697,9 +697,9 @@ const CLASS_DESCRIPTIONS = {
   "heading-1": "Largest heading level.",
   "heading-2": "Section heading level.",
   "heading-3": "Subsection heading level.",
-  stack: "Vertical stack with a --spacing-2 gap.",
-  "stack-md": "Vertical stack with a --spacing-4 gap.",
-  "stack-lg": "Vertical stack with a --spacing-8 gap.",
+  stack: "Vertical stack.",
+
+
   "center-screen": "Centers content and fills the viewport height.",
   "grid-cards": "Alternative grid with at most four columns. Use instead of .grid, not with it.",
   "callout-icon": "Leading icon slot at the start of the callout.",

@@ -14,7 +14,7 @@ import { REACT_EXAMPLES, renderAutoReactExample } from "./native-react.tsx";
 import nativeSpecsData from "./api-native.json";
 import { API, resolveDocsFramework, type DocsFramework } from "./api-section.ts";
 import { GROUPS, GUIDES, slugify } from "./groups.ts";
-import { BUTTON_FEATURED_EXAMPLES, buttonPage } from "./pages/button.ts";
+import { BUTTON_FEATURED_EXAMPLES } from "./pages/featured.ts";
 import { genericPage } from "./pages/generic.ts";
 import {
   accessibilityPage,
@@ -40,7 +40,6 @@ const componentForSlug = (slug: string): string | undefined =>
   GROUPS.flatMap((group) => group.components).find((name) => slugify(name) === slug);
 
 const BUILDERS: Record<string, () => PageResult> = {
-  button: buttonPage,
   introduction: introductionPage,
   sizes: sizesPage,
   sizing: sizingPage,
@@ -169,6 +168,7 @@ let nativeCleanups: (() => void)[] = [];
 interface MatrixCase {
   id: string;
   title: string;
+  kind?: "base" | "size" | "variant" | "layout" | "prop" | "other";
   vanilla: { html: string; code: string };
   react: { component: string | null; props: Record<string, unknown>; children: string | null; code: string };
   svelte: {
@@ -440,21 +440,6 @@ const buildExampleFigure = (
   const wrap = document.createElement("div");
   wrap.className = "stack";
   if (caseId) wrap.dataset.matrixCase = caseId;
-  const cluster = document.createElement("div");
-  cluster.className = "cluster";
-  const heading = document.createElement("h3");
-  heading.className = "heading-3";
-  heading.textContent = title;
-  const spacer = document.createElement("span");
-  spacer.className = "spacer";
-  cluster.append(heading, spacer);
-  const labelText = storyLabel(slug);
-  if (labelText && !caseId) {
-    const path = document.createElement("code");
-    path.className = "code-inline";
-    path.textContent = labelText;
-    cluster.append(path);
-  }
   const figure = document.createElement("figure");
   figure.className = "preview";
   const stage = document.createElement("div");
@@ -463,8 +448,10 @@ const buildExampleFigure = (
   liveHost.className = "container";
   stage.append(liveHost);
   figure.append(stage, buildCodeDetails(code, language));
-  wrap.append(cluster, figure);
+  wrap.append(figure);
   parent.append(wrap);
+  const componentName = componentForSlug(slug);
+  if (componentName) applyDocsLayout(figure, componentName);
   return liveHost;
 };
 
@@ -564,6 +551,97 @@ const initVanillaContainer = (container: HTMLElement, componentName: string): vo
   });
 };
 
+type ExampleOption = { id: string; label: string; kind: "featured" | "case"; caseIndex?: number };
+
+const buildExamplePicker = (
+  previewHost: HTMLElement,
+  options: ExampleOption[],
+  onSelect: (id: string) => void,
+): { body: HTMLElement; select: HTMLSelectElement } => {
+  previewHost.replaceChildren();
+  const pickerHost = previewHost.closest("section")?.querySelector<HTMLElement>("#generic-example-picker");
+  if (pickerHost) pickerHost.replaceChildren();
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "native-select-wrapper";
+  wrapper.style.minWidth = "min(calc(var(--u) * 56), 100%)";
+  const select = document.createElement("select");
+  select.className = "native-select";
+  select.setAttribute("aria-label", "Select example");
+  for (const opt of options) {
+    const o = document.createElement("option");
+    o.value = opt.id;
+    o.textContent = opt.label;
+    select.append(o);
+  }
+  wrapper.append(select);
+  (pickerHost ?? previewHost).append(wrapper);
+
+  const body = document.createElement("div");
+  body.className = "stack";
+  body.style.gap = "var(--spacing-8)";
+  previewHost.append(body);
+  select.addEventListener("change", () => onSelect(select.value));
+  return { body, select };
+};
+
+type DocsLayout = {
+  overflow?: "visible" | "auto" | "hidden";
+  stageMinHeight?: string;
+  stageMaxHeight?: string;
+  stageAlign?: "center" | "start";
+  contentMaxWidth?: string;
+};
+
+const DOC_LAYOUT: Record<string, DocsLayout> = {
+  Select: { overflow: "visible", stageAlign: "start", stageMinHeight: "calc(var(--u) * 56)" },
+  NativeSelect: { overflow: "visible", stageAlign: "start" },
+  Combobox: { overflow: "visible", stageAlign: "start", stageMinHeight: "calc(var(--u) * 56)" },
+  DropdownMenu: { overflow: "visible", stageAlign: "start", stageMinHeight: "calc(var(--u) * 48)" },
+  ContextMenu: { overflow: "visible", stageAlign: "start", stageMinHeight: "calc(var(--u) * 48)" },
+  Popover: { overflow: "visible", stageAlign: "start", stageMinHeight: "calc(var(--u) * 48)" },
+  Tooltip: { overflow: "visible", stageAlign: "start", stageMinHeight: "calc(var(--u) * 32)" },
+  HoverCard: { overflow: "visible", stageAlign: "start", stageMinHeight: "calc(var(--u) * 48)" },
+  Command: { overflow: "visible", stageAlign: "start" },
+  DatePicker: { overflow: "visible", stageAlign: "start", stageMinHeight: "calc(var(--u) * 72)" },
+  Dialog: { overflow: "visible", stageAlign: "start" },
+  Modal: { overflow: "visible", stageAlign: "start" },
+  Sheet: { overflow: "visible", stageAlign: "start" },
+  ScrollArea: { stageMaxHeight: "calc(var(--u) * 56)", overflow: "auto" },
+  Table: { contentMaxWidth: "100%" },
+  DataTable: { contentMaxWidth: "100%" },
+  Chart: { contentMaxWidth: "100%" },
+  Carousel: { contentMaxWidth: "100%" },
+  CodeBlock: { contentMaxWidth: "100%" },
+  Mermaid: { contentMaxWidth: "100%" },
+};
+
+const applyDocsLayout = (preview: HTMLElement, componentName: string): void => {
+  const layout = DOC_LAYOUT[componentName];
+  if (!layout) return;
+  if (layout.overflow === "visible") {
+    preview.style.overflow = "visible";
+  } else if (layout.overflow === "auto") {
+    preview.style.overflow = "auto";
+  }
+  const stage = preview.querySelector<HTMLElement>(".preview-stage");
+  if (stage) {
+    if (layout.overflow === "visible") stage.style.overflow = "visible";
+    if (layout.stageMinHeight) stage.style.minHeight = layout.stageMinHeight;
+    if (layout.stageMaxHeight) stage.style.maxHeight = layout.stageMaxHeight;
+    if (layout.stageAlign === "start") {
+      stage.style.placeItems = "start";
+      stage.style.alignContent = "start";
+    }
+  }
+  if (layout.contentMaxWidth) {
+    preview.querySelectorAll<HTMLElement>(".preview-stage > .container").forEach((el) => {
+      el.style.maxWidth = layout.contentMaxWidth!;
+      el.style.width = "100%";
+    });
+  }
+};
+
 const mountComponentMatrix = async (
   componentName: string,
   slug: string,
@@ -574,6 +652,9 @@ const mountComponentMatrix = async (
   const overviewHostEl = main.querySelector<HTMLElement>("#generic-overview");
   const previewHost = main.querySelector<HTMLElement>("#generic-example-preview");
   if (!overviewHostEl || !previewHost) return;
+
+  const overviewFigure = overviewHostEl.closest<HTMLElement>(".preview");
+  if (overviewFigure) applyDocsLayout(overviewFigure, componentName);
 
   const cases = NATIVE_SPECS.matrix[componentName];
   if (!cases?.length) {
@@ -588,7 +669,25 @@ const mountComponentMatrix = async (
   const codeFor = (c: MatrixCase): string =>
     framework === "vanilla" ? c.vanilla.code : framework === "react" ? c.react.code : c.svelte.code;
 
-  const WIDE_OVERVIEW_COMPONENTS = new Set([
+  const exampleCases = (() => {
+    const base = cases.find((c) => c.kind === "base" || c.id === "base");
+    const props = cases.filter((c) => c.kind === "prop");
+    const picked: MatrixCase[] = [];
+    if (base) picked.push(base);
+    // Keep behavioral prop examples, but avoid long repetitive lists.
+    for (const c of props) {
+      if (picked.length >= 5) break;
+      picked.push(c);
+    }
+    // If there are no prop cases, keep one representative non-base case when it adds clarity.
+    if (props.length === 0) {
+      const alt = cases.find((c) => c.id !== base?.id);
+      if (alt && !picked.some((p) => p.id === alt.id)) picked.push(alt);
+    }
+    return picked.length ? picked : cases.slice(0, 1);
+  })();
+
+  const STACK_OVERVIEW_COMPONENTS = new Set([
     "Table",
     "DataTable",
     "Chart",
@@ -605,14 +704,50 @@ const mountComponentMatrix = async (
     "Accordion",
     "Tabs",
     "ScrollArea",
+    "Sheet",
+    "Dialog",
+    "Modal",
+    "Command",
+    "ContextMenu",
+    "DropdownMenu",
+    "HoverCard",
+    "Popover",
+    "Tooltip",
+    "Toast",
   ]);
-  const overviewLayoutClass = WIDE_OVERVIEW_COMPONENTS.has(componentName)
+  const LARGE_GRID_COMPONENTS = new Set([
+    "Button",
+    "Badge",
+    "Input",
+    "Textarea",
+    "Select",
+    "NativeSelect",
+    "Combobox",
+    "Field",
+    "MetricCard",
+    "Item",
+    "Empty",
+    "Callout",
+    "Attachment",
+    "Breadcrumb",
+    "Pagination",
+    "ToggleGroup",
+    "Slider",
+    "Progress",
+  ]);
+  const overviewLayoutClass = STACK_OVERVIEW_COMPONENTS.has(componentName)
     ? "stack container"
     : "grid container";
+  const overviewGridMin = STACK_OVERVIEW_COMPONENTS.has(componentName)
+    ? null
+    : LARGE_GRID_COMPONENTS.has(componentName)
+      ? "calc(var(--u) * 56)"
+      : "calc(var(--u) * 40)";
 
   if (framework === "vanilla") {
     const overviewContainer = document.createElement("div");
     overviewContainer.className = overviewLayoutClass;
+    if (overviewGridMin) overviewContainer.style.setProperty("--grid-min", overviewGridMin);
     overviewHostEl.replaceChildren(overviewContainer);
     for (const c of cases) {
       const cell = document.createElement("div");
@@ -630,28 +765,38 @@ const mountComponentMatrix = async (
     overviewHostEl.dataset.fwMounted = "vanilla";
     overviewHostEl.dataset.caseCount = String(cases.length);
 
-    previewHost.replaceChildren();
+    const options: ExampleOption[] = [];
     if (slug === "button") {
-      const featuredWrap = document.createElement("div");
-      featuredWrap.className = "stack";
-      featuredWrap.dataset.featuredExamples = "true";
-      for (const ex of BUTTON_FEATURED_EXAMPLES) {
-        const liveHost = buildExampleFigure(featuredWrap, ex.title, ex.code, "html", slug);
-        liveHost.innerHTML = ex.bodyHtml;
+      BUTTON_FEATURED_EXAMPLES.forEach((ex, i) => options.push({ id: `featured-${i}`, label: `${ex.title} (Featured)`, kind: "featured" }));
+    }
+    exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
+    const { body: exampleBody } = buildExamplePicker(previewHost, options, (id) => renderVanillaExample(id));
+    const renderVanillaExample = (id: string): void => {
+      exampleBody.replaceChildren();
+      const featuredIndex = options.find((o) => o.id === id && o.kind === "featured");
+      if (featuredIndex && slug === "button") {
+        const idx = Number(id.replace("featured-", ""));
+        const ex = BUTTON_FEATURED_EXAMPLES[idx];
+        if (ex) {
+          const liveHost = buildExampleFigure(exampleBody, ex.title, ex.code, "html", slug);
+          liveHost.innerHTML = ex.bodyHtml;
+        }
+      } else {
+        const c = cases.find((x) => x.id === id) ?? cases[0];
+        if (c) {
+          const liveHost = buildExampleFigure(exampleBody, c.title, c.vanilla.code, "html", slug, c.id);
+          liveHost.innerHTML = c.vanilla.html;
+          initVanillaContainer(liveHost, componentName);
+        }
       }
-      previewHost.append(featuredWrap);
-    }
-    for (const c of cases) {
-      const liveHost = buildExampleFigure(previewHost, c.title, c.vanilla.code, "html", slug, c.id);
-      liveHost.innerHTML = c.vanilla.html;
-      initVanillaContainer(liveHost, componentName);
-    }
+      CodeBlock.init(exampleBody);
+      Preview.init(exampleBody);
+      window.dispatchEvent(new Event("resize"));
+    };
+    renderVanillaExample(options[0]?.id ?? cases[0]?.id ?? "base");
     previewHost.dataset.fwMounted = "vanilla";
     previewHost.dataset.caseCount = String(cases.length);
     CodeBlock.init(overviewHostEl);
-    CodeBlock.init(previewHost);
-    Preview.init(previewHost);
-    window.dispatchEvent(new Event("resize"));
     return;
   }
 
@@ -661,6 +806,7 @@ const mountComponentMatrix = async (
 
     const overviewContainer = document.createElement("div");
     overviewContainer.className = overviewLayoutClass;
+    if (overviewGridMin) overviewContainer.style.setProperty("--grid-min", overviewGridMin);
     overviewHostEl.replaceChildren(overviewContainer);
     for (const c of cases) {
       const cell = document.createElement("div");
@@ -679,28 +825,42 @@ const mountComponentMatrix = async (
     overviewHostEl.dataset.fwMounted = "react";
     overviewHostEl.dataset.caseCount = String(cases.length);
 
-    previewHost.replaceChildren();
+    const options: ExampleOption[] = [];
     const featured = REACT_EXAMPLES[slug];
-    if (featured) {
-      const featuredWrap = document.createElement("div");
-      featuredWrap.className = "stack";
-      featuredWrap.dataset.featuredExamples = "true";
-      const liveHost = buildExampleFigure(featuredWrap, `${featured.title} (Featured)`, featured.code, "jsx", slug);
-      const root = createRoot(liveHost);
-      root.render(featured.render());
-      nativeCleanups.push(() => root.unmount());
-      previewHost.append(featuredWrap);
-    }
-    for (const c of cases) {
-      const liveHost = buildExampleFigure(previewHost, c.title, c.react.code, "jsx", slug, c.id);
-      const root = createRoot(liveHost);
-      root.render(renderAutoReactExample(componentName, c.react));
-      nativeCleanups.push(() => root.unmount());
-    }
+    if (featured) options.push({ id: "__featured__", label: `${featured.title} (Featured)`, kind: "featured" });
+    exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
+    let selectionCleanups: Array<() => void> = [];
+    const { body: exampleBody } = buildExamplePicker(previewHost, options, (id) => renderReactExample(id));
+    const cleanupSelection = (): void => {
+      for (const fn of selectionCleanups) {
+        try { fn(); } catch { /* already unmounted */ }
+      }
+      selectionCleanups = [];
+    };
+    const renderReactExample = (id: string): void => {
+      cleanupSelection();
+      exampleBody.replaceChildren();
+      if (id === "__featured__" && featured) {
+        const liveHost = buildExampleFigure(exampleBody, `${featured.title} (Featured)`, featured.code, "jsx", slug);
+        const root = createRoot(liveHost);
+        root.render(featured.render());
+        selectionCleanups.push(() => root.unmount());
+      } else {
+        const c = cases.find((x) => x.id === id) ?? cases[0];
+        if (c) {
+          const liveHost = buildExampleFigure(exampleBody, c.title, c.react.code, "jsx", slug, c.id);
+          const root = createRoot(liveHost);
+          root.render(renderAutoReactExample(componentName, c.react));
+          selectionCleanups.push(() => root.unmount());
+        }
+      }
+      CodeBlock.init(exampleBody);
+    };
+    renderReactExample(options[0]?.id ?? cases[0]?.id ?? "base");
+    nativeCleanups.push(cleanupSelection);
     previewHost.dataset.fwMounted = "react";
     previewHost.dataset.caseCount = String(cases.length);
     CodeBlock.init(overviewHostEl);
-    CodeBlock.init(previewHost);
     return;
   }
 
@@ -714,6 +874,7 @@ const mountComponentMatrix = async (
 
   const overviewContainer = document.createElement("div");
   overviewContainer.className = overviewLayoutClass;
+  if (overviewGridMin) overviewContainer.style.setProperty("--grid-min", overviewGridMin);
   overviewHostEl.replaceChildren(overviewContainer);
   for (const c of cases) {
     const cell = document.createElement("div");
@@ -742,54 +903,61 @@ const mountComponentMatrix = async (
   overviewHostEl.dataset.fwMounted = "svelte";
   overviewHostEl.dataset.caseCount = String(cases.length);
 
-  previewHost.replaceChildren();
   const handPath = Object.keys(svelteExampleLoaders).find(
     (key) => isHandSveltePath(key) && nativeSlugOf(key) === slug,
   );
+  let featuredSvelte: { Component: unknown; source: string } | null = null;
   if (handPath) {
     const [mod, source] = await Promise.all([
       svelteExampleLoaders[handPath]() as Promise<Record<string, unknown>>,
       svelteExampleSources[handPath]().catch(() => ""),
     ]);
     if (generation !== exampleGeneration) return;
-    if (mod.default) {
-      const featuredWrap = document.createElement("div");
-      featuredWrap.className = "stack";
-      featuredWrap.dataset.featuredExamples = "true";
-      const liveHost = buildExampleFigure(
-        featuredWrap,
-        `${componentName} (Featured)`,
-        String(source).trim(),
-        "html",
-        slug,
-      );
-      const app = mount(mod.default as never, { target: liveHost });
-      nativeCleanups.push(() => {
-        void unmount(app);
-      });
-      previewHost.append(featuredWrap);
+    if (mod.default) featuredSvelte = { Component: mod.default, source: String(source).trim() };
+  }
+
+  const options: ExampleOption[] = [];
+  if (featuredSvelte) options.push({ id: "__featured__", label: `${componentName} (Featured)`, kind: "featured" });
+  exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
+  let selectionCleanups: Array<() => void> = [];
+  const { body: exampleBody } = buildExamplePicker(previewHost, options, (id) => { void renderSvelteExample(id); });
+  const cleanupSelection = (): void => {
+    for (const fn of selectionCleanups) {
+      try { fn(); } catch { /* already unmounted */ }
     }
-  }
-  for (const c of cases) {
-    const liveHost = buildExampleFigure(previewHost, c.title, c.svelte.code, "html", slug, c.id);
-    const app = mount(SpecimenHost, {
-      target: liveHost,
-      props: {
-        componentName,
-        targetComponent: c.svelte.component,
-        props: c.svelte.props,
-        children: c.svelte.children,
-        html: c.svelte.html ?? null,
-      },
-    });
-    nativeCleanups.push(() => {
-      void unmount(app);
-    });
-  }
+    selectionCleanups = [];
+  };
+  const renderSvelteExample = async (id: string): Promise<void> => {
+    cleanupSelection();
+    exampleBody.replaceChildren();
+    if (id === "__featured__" && featuredSvelte) {
+      const liveHost = buildExampleFigure(exampleBody, `${componentName} (Featured)`, featuredSvelte.source, "svelte", slug);
+      const app = mount(featuredSvelte.Component as never, { target: liveHost });
+      selectionCleanups.push(() => { void unmount(app); });
+    } else {
+      const c = cases.find((x) => x.id === id) ?? cases[0];
+      if (c) {
+        const liveHost = buildExampleFigure(exampleBody, c.title, c.svelte.code, "svelte", slug, c.id);
+        const app = mount(SpecimenHost, {
+          target: liveHost,
+          props: {
+            componentName,
+            targetComponent: c.svelte.component,
+            props: c.svelte.props,
+            children: c.svelte.children,
+            html: c.svelte.html ?? null,
+          },
+        });
+        selectionCleanups.push(() => { void unmount(app); });
+      }
+    }
+    CodeBlock.init(exampleBody);
+  };
+  await renderSvelteExample(options[0]?.id ?? cases[0]?.id ?? "base");
+  nativeCleanups.push(cleanupSelection);
   previewHost.dataset.fwMounted = "svelte";
   previewHost.dataset.caseCount = String(cases.length);
   CodeBlock.init(overviewHostEl);
-  CodeBlock.init(previewHost);
 };
 
 const loadGenericExample = async (slug: string, main: HTMLElement, generation: number): Promise<void> => {

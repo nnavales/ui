@@ -90,6 +90,9 @@ const splitType = (type: string): string[] => {
 const typeCode = (type: string): string =>
   `<code class="code-inline">${escapeHtml(splitType(type).join(" | "))}</code>`;
 
+const defaultCell = (value: string): string =>
+  !value || value === "-" ? "" : `<code class="code-inline">${escapeHtml(value)}</code>`;
+
 const KIND_BADGES: Record<string, string> = {
   Base: "badge",
   Size: "badge",
@@ -173,7 +176,7 @@ export const apiSection = (component: string): string => {
       ? "js"
       : framework === "react"
         ? "jsx"
-        : "html"
+        : "svelte"
     : entry.jsApi.some((m) => m.name === "init") && !USAGE_OVERRIDES[component]
       ? "js"
       : "html";
@@ -189,8 +192,6 @@ export const apiSection = (component: string): string => {
 
   const header: string[] = [
     `<h2 class="heading-2" id="api">API</h2>`,
-    `<p class="detail">${apiSubtitle}</p>`,
-    `<h3 class="heading-3">${escapeHtml(component)}</h3>`,
     codeBlockMarkup(usage, usageLanguage),
   ];
 
@@ -203,7 +204,7 @@ export const apiSection = (component: string): string => {
       fields.map((field) => [
         `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
         typeCode(field.type),
-        `<code class="code-inline">${escapeHtml(field.defaultValue)}</code>`,
+        defaultCell(field.defaultValue),
         [
           escapeHtml(field.description),
           field.values.length
@@ -215,23 +216,51 @@ export const apiSection = (component: string): string => {
 
   const groups: string[] = [];
 
+  const vanillaProps: Record<string, { name: string; type: string; defaultValue: string; description: string }[]> = {
+    Stack: [{ name: "gap", type: "style token", defaultValue: "spacing-2", description: "Optional gap. Use any spacing token." }],
+    Center: [],
+    Grid: [{ name: "gap", type: "style token", defaultValue: "spacing-4", description: "Optional gap. Use any spacing token." }],
+    Cluster: [{ name: "gap", type: "style token", defaultValue: "spacing-2", description: "Optional gap. Use any spacing token." }],
+    Container: [],
+  };
+
+
   if (fwEntry) {
-    const visibleProps = fwEntry.props.filter((field) => field.name !== "controller");
-    if (visibleProps.length) {
-      groups.push(
-        group(
-          "Props",
-          table(
-            ["Prop", "Type", "Default", "Description"],
-            visibleProps.map((field) => [
-              `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
-              typeCode(field.type ?? ""),
-              `<code class="code-inline">${escapeHtml(field.defaultValue)}</code>`,
-              escapeHtml(field.description ?? ""),
-            ]),
-          ),
-        ),
-      );
+    const visibleProps = fwEntry.props.filter((field) => !["controller", "className", "class"].includes(field.name));
+    let simpleSlots = fwEntry.slots.filter((slot) => slot.name === "children");
+    const namedSlots = fwEntry.slots.filter((slot) => slot.name !== "children");
+    if (framework === "svelte" && simpleSlots.length === 0 && namedSlots.length === 0) {
+      const reactChildren = FRAMEWORK_DATA.react.components[component]?.slots?.find((slot) => slot.name === "children");
+      if (reactChildren) {
+        simpleSlots = [{ name: "children", type: "Snippet" }];
+      }
+    }
+    const hasEngine = entry.jsApi.length > 0 || entry.controllerApi.length > 0;
+    const mergeSlotsIntoProps =
+      namedSlots.length === 0 &&
+      simpleSlots.length > 0 &&
+      fwEntry.events.length === 0 &&
+      !fwEntry.controller &&
+      !hasEngine;
+
+    if (visibleProps.length || (mergeSlotsIntoProps && simpleSlots.length)) {
+      const rows = visibleProps.map((field) => [
+        `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
+        typeCode(field.type ?? ""),
+        defaultCell(field.defaultValue),
+        escapeHtml(field.description ?? ""),
+      ]);
+      if (mergeSlotsIntoProps) {
+        for (const slot of simpleSlots) {
+          rows.push([
+            `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
+            typeCode(slot.type),
+            defaultCell("-"),
+            "Content rendered inside the component.",
+          ]);
+        }
+      }
+      groups.push(group("Props", table(["Name", "Type", "Default", "Description"], rows)));
     }
     if (fwEntry.events.length) {
       groups.push(
@@ -248,23 +277,26 @@ export const apiSection = (component: string): string => {
         ),
       );
     }
-    if (fwEntry.slots.length) {
-      groups.push(
-        group(
-          "Slots",
-          table(
-            ["Slot", "Type"],
-            fwEntry.slots.map((slot) => [
-              `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
-              typeCode(slot.type),
-            ]),
+    if (namedSlots.length || ((fwEntry.slots.length || simpleSlots.length) && !mergeSlotsIntoProps)) {
+      const slotsToShow = mergeSlotsIntoProps ? namedSlots : (fwEntry.slots.length ? fwEntry.slots : simpleSlots);
+      if (slotsToShow.length) {
+        groups.push(
+          group(
+            "Slots",
+            table(
+              ["Slot", "Type"],
+              slotsToShow.map((slot) => [
+                `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
+                typeCode(slot.type),
+              ]),
+            ),
           ),
-        ),
-      );
+        );
+      }
     }
-    if (framework === "react" && !fwEntry.cssOnly) {
+    if (framework === "react" && !fwEntry.cssOnly && hasEngine) {
       groups.push(group("Ref", `<p class="detail">The ref exposes the engine controller.</p>`));
-    } else if (fwEntry.controller) {
+    } else if (fwEntry.controller && hasEngine) {
       groups.push(group("Controller", `<p class="detail">Bind the controller with bind:controller.</p>`));
     }
   }
@@ -288,27 +320,30 @@ export const apiSection = (component: string): string => {
             attr.values.length
               ? attr.values.map((v) => `<code class="code-inline">${escapeHtml(v)}</code>`).join(" ")
               : "-",
-            attr.defaultValue !== "-" ? `<code class="code-inline">${escapeHtml(attr.defaultValue)}</code>` : "-",
+            defaultCell(attr.defaultValue),
           ]),
         ),
       ),
     );
   }
 
-  if (entry.classes.length) {
-    groups.push(
-      group(
-        "Classes",
-        table(
-          ["Class", "Kind", "Description"],
-          entry.classes.map((entryClass) => [
-            `<code class="code-inline">.${escapeHtml(entryClass.name)}</code>`,
-            `<span class="${KIND_BADGES[entryClass.kind] ?? "badge"}">${escapeHtml(entryClass.kind)}</span>`,
-            escapeHtml(entryClass.description),
-          ]),
-        ),
-      ),
-    );
+  if (framework === "vanilla" && (entry.classes.length || (vanillaProps[component]?.length ?? 0) > 0)) {
+    const classRows = entry.classes
+      .filter((entryClass) => ["Base", "Size", "Variant", "Layout"].includes(entryClass.kind))
+      .map((entryClass) => [
+        `<code class="code-inline">.${escapeHtml(entryClass.name)}</code>`,
+        typeCode("class"),
+        defaultCell("-"),
+        escapeHtml(entryClass.description),
+      ]);
+    const propRows = (vanillaProps[component] ?? []).map((r) => [
+      `<code class="code-inline">${escapeHtml(r.name)}</code>`,
+      typeCode(r.type),
+      defaultCell(r.defaultValue),
+      escapeHtml(r.description),
+    ]);
+    const rows = [...classRows, ...propRows];
+    if (rows.length) groups.push(group("Props", table(["Name", "Type", "Default", "Description"], rows)));
   }
 
   if (entry.cssVars.length) {
@@ -383,5 +418,5 @@ export const apiSection = (component: string): string => {
     );
   }
 
-  return `<div class="stack stack-lg">\n<div class="stack stack-md">\n${header.join("\n")}\n</div>${groups.length ? `\n<div class="stack stack-lg">\n${groups.join("\n")}\n</div>` : ""}\n</div>`;
+  return `<div class="stack" style="gap: var(--spacing-8)">\n<div class="stack" style="gap: var(--spacing-4)">\n${header.join("\n")}\n</div>${groups.length ? `\n<div class="stack" style="gap: var(--spacing-8)">\n${groups.join("\n")}\n</div>` : ""}\n</div>`;
 };

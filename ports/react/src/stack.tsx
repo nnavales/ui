@@ -3,8 +3,9 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "./internal.js";
 
 export type StackProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
-  /** Spacing token step, applied as gap: var(--spacing-{gap}). */
+  /** Optional gap. Use any spacing token. */
   gap?: number;
+  /** Additional CSS classes. */
   className?: string;
   children?: ReactNode;
 };

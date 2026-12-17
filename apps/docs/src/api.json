@@ -8257,30 +8257,16 @@
       "coreEvents": [],
       "detailTypes": [],
       "tokensUsed": [
-        "--spacing-2",
-        "--spacing-4",
-        "--spacing-8"
+        "--spacing-2"
       ],
       "cssClasses": [
-        "stack",
-        "stack-md",
-        "stack-lg"
+        "stack"
       ],
       "classes": [
         {
           "name": "stack",
           "kind": "Base",
-          "description": "Vertical stack with a --spacing-2 gap."
-        },
-        {
-          "name": "stack-lg",
-          "kind": "Size",
-          "description": "Vertical stack with a --spacing-8 gap."
-        },
-        {
-          "name": "stack-md",
-          "kind": "Size",
-          "description": "Vertical stack with a --spacing-4 gap."
+          "description": "Vertical stack."
         }
       ],
       "dataAttributes": [],

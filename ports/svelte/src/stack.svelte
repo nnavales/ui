@@ -2,8 +2,9 @@
   import type { HTMLAttributes } from "svelte/elements";
 
   export interface StackProps extends Omit<HTMLAttributes<HTMLDivElement>, "class"> {
-    /** Spacing token step, applied as gap: var(--spacing-{gap}). */
+    /** Optional gap. Use any spacing token. */
     gap?: number;
+    /** Additional CSS classes. */
     class?: string;
   }
 </script>

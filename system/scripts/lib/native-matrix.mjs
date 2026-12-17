@@ -219,8 +219,10 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
     case "Stack":
     case "Grid":
     case "Cluster":
-    case "Container":
-      return wrap(`<div class="${fullCls}"><span class="badge">One</span><span class="badge">Two</span></div>`);
+    case "Container": {
+      const gapStyle = propOverrides.gap !== undefined ? ` style="gap: var(--spacing-${propOverrides.gap})"` : "";
+      return wrap(`<div class="${fullCls}"${gapStyle}><span class="badge">One</span><span class="badge">Two</span></div>`);
+    }
     case "Center": {
       const minH = classModifier === "center-screen" ? "min-height:calc(var(--u) * 28);" : "min-height:calc(var(--u) * 20);";
       return wrap(`<div class="${fullCls}" style="${minH} border:1px dashed var(--border); border-radius:var(--radius);"><span class="badge">Centered</span></div>`);
@@ -394,7 +396,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     const cases = [];
     const seen = new Set();
 
-    const addCase = (title, classModifier, propOverrides) => {
+    const addCase = (title, classModifier, propOverrides, kind = "prop", opts = {}) => {
       const key = JSON.stringify([classModifier ?? null, propOverrides ?? {}]);
       if (seen.has(key)) return;
       seen.add(key);
@@ -406,19 +408,21 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
             ? `class-${slugOf(classModifier)}`
             : `prop-${slugOf(Object.entries(propOverrides).map(([k, v]) => `${k}-${v}`).join("-"))}`;
 
+      const frameworkClass = opts.frameworkClass !== undefined ? opts.frameworkClass : classModifier;
       const rProps = { ...baseReactProps, ...propOverrides };
-      if (classModifier) rProps.className = classModifier;
+      if (frameworkClass) rProps.className = frameworkClass;
 
       const sProps = { ...baseSvelteProps, ...propOverrides };
-      if (classModifier) sProps.class = classModifier;
+      if (frameworkClass) sProps.class = frameworkClass;
 
       const vanilla = buildVanillaCase(name, primaryClass, classModifier, propOverrides);
-      const reactCode = buildReactCode(name, rProps, reactChildren, classModifier);
-      const svelteCode = buildSvelteCode(name, sProps, svelteChildren, vanilla.html, classModifier);
+      const reactCode = buildReactCode(name, rProps, reactChildren, frameworkClass);
+      const svelteCode = buildSvelteCode(name, sProps, svelteChildren, vanilla.html, frameworkClass);
 
       cases.push({
         id,
         title,
+        kind: cases.length === 0 ? "base" : kind,
         vanilla,
         react: {
           component: REACT_CSS_ONLY.has(name) ? null : name === "Resizable" ? "ResizableGroup" : name,
@@ -437,13 +441,31 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     };
 
     // 1. Base case
-    addCase(name, null, {});
+    addCase(name, null, {}, "base");
 
-    // 2. All declared class variants (Size / Variant / Layout)
-    for (const cls of coreEntry.classes ?? []) {
-      if (cls.kind === "Size" || cls.kind === "Variant" || cls.kind === "Layout") {
-        addCase(cls.name, cls.name, {});
+    // 2. Class variants grouped by kind for predictable overview ordering.
+    const skipClassVariants = new Set(["Stack", "Center"]);
+    if (!skipClassVariants.has(name)) {
+      const classGroups = [
+        ["Size", "size"],
+        ["Variant", "variant"],
+        ["Layout", "layout"],
+      ];
+      for (const [kind, caseKind] of classGroups) {
+        for (const cls of coreEntry.classes ?? []) {
+          if (cls.kind === kind) addCase(cls.name, cls.name, {}, caseKind);
+        }
       }
+      // Any other class kinds (keep after main groups).
+      for (const cls of coreEntry.classes ?? []) {
+        if (!["Size", "Variant", "Layout", "Base"].includes(cls.kind)) {
+          addCase(cls.name, cls.name, {}, "other");
+        }
+      }
+    }
+
+    if (name === "Center") {
+      addCase("screen", "center-screen", { screen: true }, "layout", { frameworkClass: null });
     }
 
     // 3. All literal/enum prop values across React, Svelte, and Core options

@@ -7,7 +7,7 @@
           "name": "gap",
           "type": "number",
           "optional": true,
-          "description": "Spacing token step, applied as gap: var(--spacing-{gap}).",
+          "description": "Optional gap. Use any spacing token.",
           "values": [],
           "defaultValue": "-"
         },
@@ -15,6 +15,7 @@
           "name": "class",
           "type": "string",
           "optional": true,
+          "description": "Additional CSS classes.",
           "values": [],
           "defaultValue": "-"
         }
