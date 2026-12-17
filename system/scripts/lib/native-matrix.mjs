@@ -486,7 +486,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -531,6 +531,8 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     for (const [propName, values] of propValueMap.entries()) {
       if (name === "Separator" && propName === "orientation") continue;
       if (name === "ScrollArea" && propName === "orientation") continue;
+      if (name === "Label" && propName === "required") continue;
+      if (name === "Callout" && propName === "tone") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -541,6 +543,14 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     }
     if (name === "ScrollArea") {
       addCase("horizontal", null, { orientation: "horizontal" }, "prop", { frameworkClass: null });
+    }
+    if (name === "Label") {
+      addCase("required", "label-required", { required: true }, "variant", { frameworkClass: null });
+    }
+    if (name === "Callout") {
+      addCase("success", "callout-success", { tone: "success", title: "Heads up" }, "variant", { frameworkClass: null });
+      addCase("warning", "callout-warning", { tone: "warning", title: "Heads up" }, "variant", { frameworkClass: null });
+      addCase("danger", "callout-danger", { tone: "danger", title: "Heads up" }, "variant", { frameworkClass: null });
     }
 
     matrix[name] = cases;

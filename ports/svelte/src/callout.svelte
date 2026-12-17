@@ -25,7 +25,7 @@
   }: CalloutProps = $props();
 </script>
 
-<div role="note" class={cx("callout", `callout-${tone}`, className)} {...rest}>
+<div role="note" class={cx("callout", tone !== "info" && `callout-${tone}`, className)} {...rest}>
   {#if icon}
     <span class="callout-icon" aria-hidden="true">{@render icon()}</span>
   {/if}

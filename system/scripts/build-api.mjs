@@ -536,9 +536,7 @@ const TOKENS_OVERRIDES = {
 
 const DESCRIPTION_OVERRIDES = {
   Label:
-    "CSS-only label. Associate it with a control through the for attribute or by wrapping the control.",
-  Label:
-    "CSS-only label. Associate it with a control through the for attribute or by wrapping the control. It dims when the following control is disabled.",
+    "CSS-only label. Associate it with a control through for/htmlFor or by wrapping the control.",
   Field:
     "CSS-only form field shell. Title, description and error stack around the control in visual order. Wire the title label to the control with for and id, and the error with aria-describedby.",
   Item:
@@ -628,7 +626,7 @@ const MANUAL_ATTRIBUTES = {
     { name: "aria-label", values: ["Breadcrumb"], defaultValue: "Breadcrumb" },
     { name: "aria-hidden", values: ["true"], defaultValue: "-" },
   ],
-  Label: [{ name: "for", values: ["control id"], defaultValue: "-" }],
+
   Popover: [
     { name: "data-side", values: ["top", "bottom", "left", "right"], defaultValue: "bottom" },
     { name: "data-align", values: ["start", "center", "end"], defaultValue: "center" },

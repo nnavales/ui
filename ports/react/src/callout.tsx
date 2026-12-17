@@ -18,7 +18,7 @@ export const Callout = forwardRef<HTMLDivElement, CalloutProps>(function Callout
   ref,
 ) {
   return (
-    <div ref={ref} role="note" className={cx("callout", `callout-${tone}`, className)} {...rest}>
+    <div ref={ref} role="note" className={cx("callout", tone !== "info" && `callout-${tone}`, className)} {...rest}>
       {icon ? <span className="callout-icon" aria-hidden="true">{icon}</span> : null}
       <div className="callout-body">
         {title ? <p className="callout-title">{title}</p> : null}

@@ -5123,7 +5123,7 @@
     },
     "Label": {
       "name": "Label",
-      "description": "CSS-only label. Associate it with a control through the for attribute or by wrapping the control. It dims when the following control is disabled.",
+      "description": "CSS-only label. Associate it with a control through for/htmlFor or by wrapping the control.",
       "jsApi": [],
       "controllerApi": [],
       "options": [],
@@ -5155,15 +5155,7 @@
           "description": "Marks the field as required."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "for",
-          "values": [
-            "control id"
-          ],
-          "defaultValue": "-"
-        }
-      ],
+      "dataAttributes": [],
       "cssVars": []
     },
     "Mermaid": {
@@ -8155,6 +8147,7 @@
         "--font-mono",
         "--foreground",
         "--radius",
+        "--surface",
         "--text-xs",
         "--u"
       ],

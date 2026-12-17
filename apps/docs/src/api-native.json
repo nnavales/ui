@@ -9710,7 +9710,7 @@
       },
       {
         "id": "class-label-required",
-        "title": "label-required",
+        "title": "required",
         "kind": "variant",
         "vanilla": {
           "html": "<label class=\"label label-required\">Email</label>",
@@ -9719,18 +9719,18 @@
         "react": {
           "component": "Label",
           "props": {
-            "className": "label-required"
+            "required": true
           },
           "children": "Email",
-          "code": "import { Label } from \"ui-library/react\";\n\n<Label className=\"label-required\">Email</Label>"
+          "code": "import { Label } from \"ui-library/react\";\n\n<Label required>Email</Label>"
         },
         "svelte": {
           "component": "Label",
           "props": {
-            "class": "label-required"
+            "required": true
           },
           "children": "Email",
-          "code": "<script>\n  import { Label } from \"ui-library/svelte\";\n</script>\n\n<Label class=\"label-required\">Email</Label>"
+          "code": "<script>\n  import { Label } from \"ui-library/svelte\";\n</script>\n\n<Label required>Email</Label>"
         }
       }
     ],
@@ -15179,201 +15179,12 @@
         }
       },
       {
-        "id": "class-callout-danger",
-        "title": "callout-danger",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<div class=\"callout callout-danger\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-danger\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
-        },
-        "react": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "className": "callout-danger"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "import { Callout } from \"ui-library/react\";\n\n<Callout title=\"Heads up\" className=\"callout-danger\">This notice stays visible next to the content it describes.</Callout>"
-        },
-        "svelte": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "class": "callout-danger"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "<script>\n  import { Callout } from \"ui-library/svelte\";\n</script>\n\n<Callout title=\"Heads up\" class=\"callout-danger\">This notice stays visible next to the content it describes.</Callout>"
-        }
-      },
-      {
         "id": "class-callout-success",
-        "title": "callout-success",
+        "title": "success",
         "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"callout callout-success\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-success\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
-        },
-        "react": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "className": "callout-success"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "import { Callout } from \"ui-library/react\";\n\n<Callout title=\"Heads up\" className=\"callout-success\">This notice stays visible next to the content it describes.</Callout>"
-        },
-        "svelte": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "class": "callout-success"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "<script>\n  import { Callout } from \"ui-library/svelte\";\n</script>\n\n<Callout title=\"Heads up\" class=\"callout-success\">This notice stays visible next to the content it describes.</Callout>"
-        }
-      },
-      {
-        "id": "class-callout-warning",
-        "title": "callout-warning",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<div class=\"callout callout-warning\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-warning\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
-        },
-        "react": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "className": "callout-warning"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "import { Callout } from \"ui-library/react\";\n\n<Callout title=\"Heads up\" className=\"callout-warning\">This notice stays visible next to the content it describes.</Callout>"
-        },
-        "svelte": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "class": "callout-warning"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "<script>\n  import { Callout } from \"ui-library/svelte\";\n</script>\n\n<Callout title=\"Heads up\" class=\"callout-warning\">This notice stays visible next to the content it describes.</Callout>"
-        }
-      },
-      {
-        "id": "class-callout-body",
-        "title": "callout-body",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"callout callout-body\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-body\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
-        },
-        "react": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "className": "callout-body"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "import { Callout } from \"ui-library/react\";\n\n<Callout title=\"Heads up\" className=\"callout-body\">This notice stays visible next to the content it describes.</Callout>"
-        },
-        "svelte": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "class": "callout-body"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "<script>\n  import { Callout } from \"ui-library/svelte\";\n</script>\n\n<Callout title=\"Heads up\" class=\"callout-body\">This notice stays visible next to the content it describes.</Callout>"
-        }
-      },
-      {
-        "id": "class-callout-icon",
-        "title": "callout-icon",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"callout callout-icon\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-icon\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
-        },
-        "react": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "className": "callout-icon"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "import { Callout } from \"ui-library/react\";\n\n<Callout title=\"Heads up\" className=\"callout-icon\">This notice stays visible next to the content it describes.</Callout>"
-        },
-        "svelte": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "class": "callout-icon"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "<script>\n  import { Callout } from \"ui-library/svelte\";\n</script>\n\n<Callout title=\"Heads up\" class=\"callout-icon\">This notice stays visible next to the content it describes.</Callout>"
-        }
-      },
-      {
-        "id": "class-callout-title",
-        "title": "callout-title",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"callout callout-title\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-title\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
-        },
-        "react": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "className": "callout-title"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "import { Callout } from \"ui-library/react\";\n\n<Callout title=\"Heads up\" className=\"callout-title\">This notice stays visible next to the content it describes.</Callout>"
-        },
-        "svelte": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "class": "callout-title"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "<script>\n  import { Callout } from \"ui-library/svelte\";\n</script>\n\n<Callout title=\"Heads up\" class=\"callout-title\">This notice stays visible next to the content it describes.</Callout>"
-        }
-      },
-      {
-        "id": "prop-tone-info",
-        "title": "tone: info",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"callout callout-info\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-info\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
-        },
-        "react": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "tone": "info"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "import { Callout } from \"ui-library/react\";\n\n<Callout title=\"Heads up\" tone=\"info\">This notice stays visible next to the content it describes.</Callout>"
-        },
-        "svelte": {
-          "component": "Callout",
-          "props": {
-            "title": "Heads up",
-            "tone": "info"
-          },
-          "children": "This notice stays visible next to the content it describes.",
-          "code": "<script>\n  import { Callout } from \"ui-library/svelte\";\n</script>\n\n<Callout title=\"Heads up\" tone=\"info\">This notice stays visible next to the content it describes.</Callout>"
-        }
-      },
-      {
-        "id": "prop-tone-success",
-        "title": "tone: success",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"callout callout-success\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-success\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
+          "html": "<div class=\"callout callout-success callout-success\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
+          "code": "<div class=\"callout callout-success callout-success\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
         },
         "react": {
           "component": "Callout",
@@ -15395,12 +15206,12 @@
         }
       },
       {
-        "id": "prop-tone-warning",
-        "title": "tone: warning",
-        "kind": "prop",
+        "id": "class-callout-warning",
+        "title": "warning",
+        "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"callout callout-warning\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-warning\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
+          "html": "<div class=\"callout callout-warning callout-warning\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
+          "code": "<div class=\"callout callout-warning callout-warning\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
         },
         "react": {
           "component": "Callout",
@@ -15422,12 +15233,12 @@
         }
       },
       {
-        "id": "prop-tone-danger",
-        "title": "tone: danger",
-        "kind": "prop",
+        "id": "class-callout-danger",
+        "title": "danger",
+        "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"callout callout-danger\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
-          "code": "<div class=\"callout callout-danger\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
+          "html": "<div class=\"callout callout-danger callout-danger\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>",
+          "code": "<div class=\"callout callout-danger callout-danger\" role=\"note\"><div class=\"callout-body\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div></div>"
         },
         "react": {
           "component": "Callout",
