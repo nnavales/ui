@@ -315,6 +315,13 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   ) {
     const C = (UiReact as unknown as Record<string, unknown>)[target];
     if (!C) return null;
+    if (component === "Center") {
+      return createElement(
+        C as never,
+        spec.props,
+        <UiReact.Badge key="1">Centered</UiReact.Badge>,
+      );
+    }
     return createElement(
       C as never,
       spec.props,

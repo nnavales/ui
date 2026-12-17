@@ -52,8 +52,12 @@
 {:else if componentName === "Stack" || componentName === "Center" || componentName === "Grid" || componentName === "Cluster" || componentName === "Container"}
   {@const LayoutComp = Resolved as any}
   <LayoutComp {...props}>
-    <UiSvelte.Badge>One</UiSvelte.Badge>
-    <UiSvelte.Badge>Two</UiSvelte.Badge>
+    {#if componentName === "Center"}
+      <UiSvelte.Badge>Centered</UiSvelte.Badge>
+    {:else}
+      <UiSvelte.Badge>One</UiSvelte.Badge>
+      <UiSvelte.Badge>Two</UiSvelte.Badge>
+    {/if}
   </LayoutComp>
 {:else if componentName === "Toast"}
   <UiSvelte.Button

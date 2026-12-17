@@ -329,6 +329,13 @@ const buildReactCode = (name, props, children, classModifier) => {
     const cls = [name === "Spacer" ? "spacer" : kebab(name), classModifier].filter(Boolean).join(" ");
     return `<div className="cluster">\n  <span>Left</span>\n  <div className="${cls}" />\n  <span>Right</span>\n</div>`;
   }
+  if (name === "Center") {
+    const attrs = Object.entries(props)
+      .filter(([k]) => k !== "style")
+      .map(([k, v]) => jsxAttr(k, v))
+      .join("");
+    return `import { ${name}, Badge } from "ui-library/react";\n\n<${name}${attrs}>\n  <Badge>Centered</Badge>\n</${name}>`;
+  }
   if (LAYOUT_CHILD_COMPONENTS.has(name)) {
     const attrs = Object.entries(props)
       .map(([k, v]) => jsxAttr(k, v))
@@ -356,6 +363,13 @@ const buildSvelteCode = (name, props, children, vanillaHtml, classModifier) => {
   if (SVELTE_CSS_ONLY.has(name)) {
     const cls = [name === "Spacer" ? "spacer" : kebab(name), classModifier].filter(Boolean).join(" ");
     return `<div class="cluster">\n  <span>Left</span>\n  <div class="${cls}"></div>\n  <span>Right</span>\n</div>`;
+  }
+  if (name === "Center") {
+    const attrs = Object.entries(props)
+      .filter(([k]) => k !== "style")
+      .map(([k, v]) => svelteAttr(k, v))
+      .join("");
+    return `<script>\n  import { ${name}, Badge } from "ui-library/svelte";\n</script>\n\n<${name}${attrs}>\n  <Badge>Centered</Badge>\n</${name}>`;
   }
   if (LAYOUT_CHILD_COMPONENTS.has(name)) {
     const attrs = Object.entries(props)
@@ -416,6 +430,14 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (frameworkClass) sProps.class = frameworkClass;
 
       const vanilla = buildVanillaCase(name, primaryClass, classModifier, propOverrides);
+
+      // Demo-only visual aids for docs (kept out of code shown).
+      if (name === "Center") {
+        const minH = classModifier === "center-screen" ? "calc(var(--u) * 28)" : "calc(var(--u) * 20)";
+        rProps.style = { minHeight: minH, border: "1px dashed var(--border)", borderRadius: "var(--radius)" };
+        sProps.style = `min-height:${minH}; border:1px dashed var(--border); border-radius:var(--radius);`;
+      }
+
       const reactCode = buildReactCode(name, rProps, reactChildren, frameworkClass);
       const svelteCode = buildSvelteCode(name, sProps, svelteChildren, vanilla.html, frameworkClass);
 

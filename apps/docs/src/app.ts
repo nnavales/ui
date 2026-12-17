@@ -674,6 +674,12 @@ const mountComponentMatrix = async (
     const props = cases.filter((c) => c.kind === "prop");
     const picked: MatrixCase[] = [];
     if (base) picked.push(base);
+
+    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center"]);
+    if (EXAMPLE_BASE_ONLY.has(componentName)) {
+      return picked.length ? picked : cases.slice(0, 1);
+    }
+
     // Keep behavioral prop examples, but avoid long repetitive lists.
     for (const c of props) {
       if (picked.length >= 5) break;

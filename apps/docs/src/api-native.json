@@ -15531,15 +15531,23 @@
         },
         "react": {
           "component": "Center",
-          "props": {},
+          "props": {
+            "style": {
+              "minHeight": "calc(var(--u) * 20)",
+              "border": "1px dashed var(--border)",
+              "borderRadius": "var(--radius)"
+            }
+          },
           "children": "Centered content",
-          "code": "import { Center, Badge } from \"ui-library/react\";\n\n<Center>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Center>"
+          "code": "import { Center, Badge } from \"ui-library/react\";\n\n<Center>\n  <Badge>Centered</Badge>\n</Center>"
         },
         "svelte": {
           "component": "Center",
-          "props": {},
+          "props": {
+            "style": "min-height:calc(var(--u) * 20); border:1px dashed var(--border); border-radius:var(--radius);"
+          },
           "children": "Centered content",
-          "code": "<script>\n  import { Center, Badge } from \"ui-library/svelte\";\n</script>\n\n<Center>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Center>"
+          "code": "<script>\n  import { Center, Badge } from \"ui-library/svelte\";\n</script>\n\n<Center>\n  <Badge>Centered</Badge>\n</Center>"
         }
       },
       {
@@ -15553,18 +15561,24 @@
         "react": {
           "component": "Center",
           "props": {
-            "screen": true
+            "screen": true,
+            "style": {
+              "minHeight": "calc(var(--u) * 28)",
+              "border": "1px dashed var(--border)",
+              "borderRadius": "var(--radius)"
+            }
           },
           "children": "Centered content",
-          "code": "import { Center, Badge } from \"ui-library/react\";\n\n<Center screen>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Center>"
+          "code": "import { Center, Badge } from \"ui-library/react\";\n\n<Center screen>\n  <Badge>Centered</Badge>\n</Center>"
         },
         "svelte": {
           "component": "Center",
           "props": {
-            "screen": true
+            "screen": true,
+            "style": "min-height:calc(var(--u) * 28); border:1px dashed var(--border); border-radius:var(--radius);"
           },
           "children": "Centered content",
-          "code": "<script>\n  import { Center, Badge } from \"ui-library/svelte\";\n</script>\n\n<Center screen>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Center>"
+          "code": "<script>\n  import { Center, Badge } from \"ui-library/svelte\";\n</script>\n\n<Center screen>\n  <Badge>Centered</Badge>\n</Center>"
         }
       }
     ],
