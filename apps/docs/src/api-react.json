@@ -107,6 +107,14 @@
           "defaultValue": "-"
         },
         {
+          "name": "maxHeight",
+          "type": "string",
+          "optional": true,
+          "description": "Maximum height, for example \"calc(var(--u) * 120)\".",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true,

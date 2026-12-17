@@ -55,8 +55,7 @@
     {#if componentName === "Center"}
       <UiSvelte.Badge>Centered</UiSvelte.Badge>
     {:else}
-      <UiSvelte.Badge>One</UiSvelte.Badge>
-      <UiSvelte.Badge>Two</UiSvelte.Badge>
+      <UiSvelte.Badge>One</UiSvelte.Badge><UiSvelte.Badge>Two</UiSvelte.Badge>
     {/if}
   </LayoutComp>
 {:else if componentName === "Toast"}
