@@ -11166,8 +11166,8 @@
         "title": "ScrollArea",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"scroll-area\" style=\"max-height:calc(var(--u) * 24);\"><div class=\"stack\"><p>Scrollable content line 1</p><p>Scrollable content line 2</p><p>Scrollable content line 3</p><p>Scrollable content line 4</p><p>Scrollable content line 5</p><p>Scrollable content line 6</p></div></div>",
-          "code": "<div class=\"scroll-area\" style=\"max-height:calc(var(--u) * 24);\"><div class=\"stack\"><p>Scrollable content line 1</p><p>Scrollable content line 2</p><p>Scrollable content line 3</p><p>Scrollable content line 4</p><p>Scrollable content line 5</p><p>Scrollable content line 6</p></div></div>"
+          "html": "<div class=\"scroll-area\" style=\"max-height:calc(var(--u) * 24);\"><div class=\"stack\"><p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p><p>Line 7</p><p>Line 8</p></div></div>",
+          "code": "<div class=\"scroll-area\" style=\"max-height:calc(var(--u) * 24);\"><div class=\"stack\"><p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p><p>Line 7</p><p>Line 8</p></div></div>"
         },
         "react": {
           "component": "ScrollArea",
@@ -11183,37 +11183,12 @@
         }
       },
       {
-        "id": "prop-orientation-vertical",
-        "title": "orientation: vertical",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"scroll-area\" style=\"max-height:calc(var(--u) * 24);\"><div class=\"stack\"><p>Scrollable content line 1</p><p>Scrollable content line 2</p><p>Scrollable content line 3</p><p>Scrollable content line 4</p><p>Scrollable content line 5</p><p>Scrollable content line 6</p></div></div>",
-          "code": "<div class=\"scroll-area\" style=\"max-height:calc(var(--u) * 24);\"><div class=\"stack\"><p>Scrollable content line 1</p><p>Scrollable content line 2</p><p>Scrollable content line 3</p><p>Scrollable content line 4</p><p>Scrollable content line 5</p><p>Scrollable content line 6</p></div></div>"
-        },
-        "react": {
-          "component": "ScrollArea",
-          "props": {
-            "orientation": "vertical"
-          },
-          "children": "Scrollable content area.",
-          "code": "import { ScrollArea } from \"ui-library/react\";\n\n<ScrollArea orientation=\"vertical\">Scrollable content area.</ScrollArea>"
-        },
-        "svelte": {
-          "component": "ScrollArea",
-          "props": {
-            "orientation": "vertical"
-          },
-          "children": "Scrollable content area.",
-          "code": "<script>\n  import { ScrollArea } from \"ui-library/svelte\";\n</script>\n\n<ScrollArea orientation=\"vertical\">Scrollable content area.</ScrollArea>"
-        }
-      },
-      {
         "id": "prop-orientation-horizontal",
-        "title": "orientation: horizontal",
+        "title": "horizontal",
         "kind": "prop",
         "vanilla": {
-          "html": "<div class=\"scroll-area\" style=\"max-height:calc(var(--u) * 24);\"><div class=\"stack\"><p>Scrollable content line 1</p><p>Scrollable content line 2</p><p>Scrollable content line 3</p><p>Scrollable content line 4</p><p>Scrollable content line 5</p><p>Scrollable content line 6</p></div></div>",
-          "code": "<div class=\"scroll-area\" style=\"max-height:calc(var(--u) * 24);\"><div class=\"stack\"><p>Scrollable content line 1</p><p>Scrollable content line 2</p><p>Scrollable content line 3</p><p>Scrollable content line 4</p><p>Scrollable content line 5</p><p>Scrollable content line 6</p></div></div>"
+          "html": "<div class=\"scroll-area\" aria-orientation=\"horizontal\" style=\"max-width:calc(var(--u) * 72);\"><div class=\"cluster\" style=\"flex-wrap:nowrap; width:max-content;\"><span class=\"badge\">One</span><span class=\"badge\">Two</span><span class=\"badge\">Three</span><span class=\"badge\">Four</span><span class=\"badge\">Five</span><span class=\"badge\">Six</span><span class=\"badge\">Seven</span><span class=\"badge\">Eight</span></div></div>",
+          "code": "<div class=\"scroll-area\" aria-orientation=\"horizontal\" style=\"max-width:calc(var(--u) * 72);\"><div class=\"cluster\" style=\"flex-wrap:nowrap; width:max-content;\"><span class=\"badge\">One</span><span class=\"badge\">Two</span><span class=\"badge\">Three</span><span class=\"badge\">Four</span><span class=\"badge\">Five</span><span class=\"badge\">Six</span><span class=\"badge\">Seven</span><span class=\"badge\">Eight</span></div></div>"
         },
         "react": {
           "component": "ScrollArea",
@@ -12305,13 +12280,16 @@
         "title": "vertical",
         "kind": "layout",
         "vanilla": {
-          "html": "<hr class=\"separator separator-vertical\" aria-orientation=\"vertical\">",
-          "code": "<hr class=\"separator separator-vertical\" aria-orientation=\"vertical\">"
+          "html": "<hr class=\"separator separator-vertical\" style=\"min-block-size: calc(var(--u) * 6)\">",
+          "code": "<hr class=\"separator separator-vertical\" style=\"min-block-size: calc(var(--u) * 6)\">"
         },
         "react": {
           "component": "Separator",
           "props": {
-            "orientation": "vertical"
+            "orientation": "vertical",
+            "style": {
+              "minBlockSize": "calc(var(--u) * 6)"
+            }
           },
           "children": null,
           "code": "import { Separator } from \"ui-library/react\";\n\n<Separator orientation=\"vertical\" />"
@@ -12319,7 +12297,8 @@
         "svelte": {
           "component": "Separator",
           "props": {
-            "orientation": "vertical"
+            "orientation": "vertical",
+            "style": "min-block-size: calc(var(--u) * 6);"
           },
           "children": null,
           "code": "<script>\n  import { Separator } from \"ui-library/svelte\";\n</script>\n\n<Separator orientation=\"vertical\" />"

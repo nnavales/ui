@@ -180,20 +180,6 @@
           "defaultValue": "\"vertical\""
         },
         {
-          "name": "tabindex",
-          "type": "number",
-          "optional": true,
-          "values": [],
-          "defaultValue": "0"
-        },
-        {
-          "name": "role",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "\"region\""
-        },
-        {
           "name": "controller",
           "type": "ElementController<ScrollAreaHandle, HTMLElement>",
           "optional": true,

@@ -546,7 +546,7 @@ const DESCRIPTION_OVERRIDES = {
   Breadcrumb:
     "Navigation trail for the current location. Mark the current page with .breadcrumb-current and aria-current=\"page\".",
   Separator:
-    "Rule that separates content. Use an hr element, or a div with role separator for a labeled rule.",
+    "Separates content horizontally or vertically.",
   Callout:
     "Highlighted note box. The bare .callout class is the info tone. Add .callout-success, .callout-warning or .callout-danger for other tones.",
   Spacer:
@@ -622,7 +622,6 @@ const MANUAL_CLASSES = {
 const MANUAL_ATTRIBUTES = {
   Separator: [
     { name: "aria-orientation", values: ["horizontal", "vertical"], defaultValue: "horizontal" },
-    { name: "role", values: ["separator"], defaultValue: "-" },
   ],
   Breadcrumb: [
     { name: "aria-current", values: ["page"], defaultValue: "-" },

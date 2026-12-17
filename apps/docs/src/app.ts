@@ -675,7 +675,7 @@ const mountComponentMatrix = async (
     const picked: MatrixCase[] = [];
     if (base) picked.push(base);
 
-    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator"]);
+    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea"]);
     if (EXAMPLE_BASE_ONLY.has(componentName)) {
       return picked.length ? picked : cases.slice(0, 1);
     }

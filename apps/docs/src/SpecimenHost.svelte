@@ -58,6 +58,23 @@
       <UiSvelte.Badge>One</UiSvelte.Badge><UiSvelte.Badge>Two</UiSvelte.Badge>
     {/if}
   </LayoutComp>
+{:else if componentName === "ScrollArea"}
+  {@const orientation = (props.orientation as "horizontal" | "vertical" | undefined) ?? "vertical"}
+  {@const horizontal = orientation === "horizontal"}
+  <UiSvelte.ScrollArea
+    orientation={orientation}
+    style={horizontal ? "max-width: calc(var(--u) * 72);" : "max-height: calc(var(--u) * 24);"}
+  >
+    {#if horizontal}
+      <div class="cluster" style="flex-wrap: nowrap; width: max-content;">
+        <UiSvelte.Badge>One</UiSvelte.Badge><UiSvelte.Badge>Two</UiSvelte.Badge><UiSvelte.Badge>Three</UiSvelte.Badge><UiSvelte.Badge>Four</UiSvelte.Badge><UiSvelte.Badge>Five</UiSvelte.Badge><UiSvelte.Badge>Six</UiSvelte.Badge><UiSvelte.Badge>Seven</UiSvelte.Badge><UiSvelte.Badge>Eight</UiSvelte.Badge>
+      </div>
+    {:else}
+      <div class="stack">
+        <p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p><p>Line 7</p><p>Line 8</p>
+      </div>
+    {/if}
+  </UiSvelte.ScrollArea>
 {:else if componentName === "Toast"}
   <UiSvelte.Button
     onclick={() =>

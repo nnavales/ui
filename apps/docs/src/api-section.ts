@@ -227,116 +227,51 @@ export const apiSection = (component: string): string => {
   };
 
 
+  const mainRows: string[][] = [];
+
   if (fwEntry) {
     const visibleProps = fwEntry.props.filter((field) => !["controller", "className", "class"].includes(field.name));
     let simpleSlots = fwEntry.slots.filter((slot) => slot.name === "children");
     const namedSlots = fwEntry.slots.filter((slot) => slot.name !== "children");
     if (framework === "svelte" && simpleSlots.length === 0 && namedSlots.length === 0) {
       const reactChildren = FRAMEWORK_DATA.react.components[component]?.slots?.find((slot) => slot.name === "children");
-      if (reactChildren) {
-        simpleSlots = [{ name: "children", type: "Snippet" }];
-      }
+      if (reactChildren) simpleSlots = [{ name: "children", type: "Snippet" }];
     }
-    const hasEngine = entry.jsApi.length > 0 || entry.controllerApi.length > 0;
-    const mergeSlotsIntoProps =
-      namedSlots.length === 0 &&
-      simpleSlots.length > 0 &&
-      fwEntry.events.length === 0 &&
-      !fwEntry.controller &&
-      !hasEngine;
-
-    if (visibleProps.length || (mergeSlotsIntoProps && simpleSlots.length)) {
-      const rows = visibleProps.map((field) => [
+    for (const field of visibleProps) {
+      mainRows.push([
         `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
         typeCode(field.type ?? ""),
         defaultCell(field.defaultValue),
         escapeHtml(field.description ?? ""),
       ]);
-      if (mergeSlotsIntoProps) {
-        for (const slot of simpleSlots) {
-          rows.push([
-            `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
-            typeCode(slot.type),
-            defaultCell("-"),
-            "Content rendered inside the component.",
-          ]);
-        }
-      }
-      groups.push(group("Props", table(["Name", "Type", "Default", "Description"], rows)));
     }
-    if (fwEntry.events.length) {
-      groups.push(
-        group(
-          "Events",
-          table(
-            ["Event", "Type", "Description"],
-            fwEntry.events.map((event) => [
-              `<code class="code-inline">${escapeHtml(event.name)}</code>`,
-              typeCode(event.type ?? ""),
-              escapeHtml(event.description ?? ""),
-            ]),
-          ),
-        ),
-      );
+    for (const slot of simpleSlots) {
+      mainRows.push([
+        `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
+        typeCode(slot.type),
+        defaultCell("-"),
+        "Content rendered inside the component.",
+      ]);
     }
-    if (namedSlots.length || ((fwEntry.slots.length || simpleSlots.length) && !mergeSlotsIntoProps)) {
-      const slotsToShow = mergeSlotsIntoProps ? namedSlots : (fwEntry.slots.length ? fwEntry.slots : simpleSlots);
-      if (slotsToShow.length) {
-        groups.push(
-          group(
-            "Slots",
-            table(
-              ["Slot", "Type"],
-              slotsToShow.map((slot) => [
-                `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
-                typeCode(slot.type),
-              ]),
-            ),
-          ),
-        );
-      }
+    for (const slot of namedSlots) {
+      mainRows.push([
+        `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
+        typeCode(slot.type),
+        defaultCell("-"),
+        "Named slot.",
+      ]);
     }
-    if (framework === "react" && !fwEntry.cssOnly && hasEngine) {
-      groups.push(group("Ref", `<p class="detail">The ref exposes the engine controller.</p>`));
-    } else if (fwEntry.controller && hasEngine) {
-      groups.push(group("Controller", `<p class="detail">Bind the controller with bind:controller.</p>`));
+    for (const event of fwEntry.events) {
+      mainRows.push([
+        `<code class="code-inline">${escapeHtml(event.name)}</code>`,
+        typeCode(event.type ?? "event"),
+        defaultCell("-"),
+        escapeHtml(event.description ?? ""),
+      ]);
     }
   }
 
-  if (entry.options.length) {
-    groups.push(group("Options", optionTable(entry.options)));
-  }
-
-  for (const [typeName, fields] of Object.entries(entry.nestedOptions)) {
-    if (fields.length) groups.push(group(`${typeName} fields`, optionTable(fields)));
-  }
-
-  if (entry.dataAttributes.length) {
-    groups.push(
-      group(
-        "Attributes",
-        table(
-          ["Attribute", "Values", "Default"],
-          entry.dataAttributes.map((attr) => [
-            `<code class="code-inline">${escapeHtml(attr.name)}</code>`,
-            attr.values.length
-              ? attr.values.map((v) => `<code class="code-inline">${escapeHtml(v)}</code>`).join(" ")
-              : "-",
-            defaultCell(attr.defaultValue),
-          ]),
-        ),
-      ),
-    );
-  }
-
-  const cssVarRows = entry.cssVars.map((cssVar) => [
-    `<code class="code-inline">${escapeHtml(cssVar.name)}</code>`,
-    typeCode("CSS var"),
-    defaultCell(cssVar.value),
-    "",
-  ]);
-
-  if (framework === "vanilla" && (entry.classes.length || (vanillaProps[component]?.length ?? 0) > 0 || cssVarRows.length > 0)) {
+  if (framework === "vanilla") {
     const classRows = entry.classes
       .filter((entryClass) => ["Base", "Size", "Variant", "Layout"].includes(entryClass.kind))
       .map((entryClass) => [
@@ -351,68 +286,51 @@ export const apiSection = (component: string): string => {
       defaultCell(r.defaultValue),
       escapeHtml(r.description),
     ]);
-    const rows = [...classRows, ...propRows, ...cssVarRows];
-    if (rows.length) groups.push(group("Props", table(["Name", "Type", "Default", "Description"], rows)));
-  } else if (framework !== "vanilla" && cssVarRows.length > 0 && !fwEntry) {
-    groups.push(group("Props", table(["Name", "Type", "Default", "Description"], cssVarRows)));
+    mainRows.push(...classRows, ...propRows);
   }
 
-  if (entry.coreEvents.length) {
-    groups.push(
-      group(
-        fwEntry ? "Core events" : "Events",
-        table(
-          ["Event", "Detail", "Detail fields"],
-          entry.coreEvents.map((name) => {
-            const detail = detailForEvent(name, entry.detailTypes);
-            const fields = detail ? entry.detailFields[detail] ?? [] : [];
-            return [
-              `<code class="code-inline">${escapeHtml(name)}</code>`,
-              detail ? `<code class="code-inline">${escapeHtml(detail)}</code>` : "-",
-              fields.length
-                ? fields
-                    .map(
-                      (f) =>
-                        `<code class="code-inline">${escapeHtml(f.name)}${f.optional ? "?" : ""}: ${escapeHtml(f.type)}</code>`,
-                    )
-                    .join(" ")
-                : "-",
-            ];
-          }),
-        ),
-      ),
-    );
+  for (const attr of entry.dataAttributes) {
+    mainRows.push([
+      `<code class="code-inline">${escapeHtml(attr.name)}</code>`,
+      typeCode("attribute"),
+      defaultCell(attr.defaultValue),
+      attr.values.length ? `Values: ${attr.values.join(" | ")}` : "",
+    ]);
   }
 
-  if (entry.jsApi.length) {
-    groups.push(
-      group(
-        "JS API",
-        table(
-          ["Member", "Type"],
-          entry.jsApi.map((member) => [
-            `<code class="code-inline">${escapeHtml(member.name)}</code>`,
-            typeCode(member.type),
-          ]),
-        ),
-      ),
-    );
+  if (framework === "vanilla") {
+    for (const cssVar of entry.cssVars) {
+      mainRows.push([
+        `<code class="code-inline">${escapeHtml(cssVar.name)}</code>`,
+        typeCode("CSS var"),
+        defaultCell(cssVar.value),
+        "",
+      ]);
+    }
   }
 
-  if (entry.controllerApi.length) {
-    groups.push(
-      group(
-        "Controller API",
-        `<p class="detail">Methods on the controller returned by init and of.</p>\n${table(
-          ["Member", "Type"],
-          entry.controllerApi.map((member) => [
-            `<code class="code-inline">${escapeHtml(member.name)}</code>`,
-            typeCode(member.type),
-          ]),
-        )}`,
-      ),
-    );
+  for (const field of entry.options) {
+    mainRows.push([
+      `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
+      typeCode(field.type),
+      defaultCell(field.defaultValue),
+      [escapeHtml(field.description), field.values.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : ""].filter(Boolean).join(" "),
+    ]);
   }
 
+  for (const [typeName, fields] of Object.entries(entry.nestedOptions)) {
+    for (const field of fields) {
+      mainRows.push([
+        `<code class="code-inline">${escapeHtml(field.name)}</code>`,
+        typeCode(field.type),
+        defaultCell(field.defaultValue),
+        [escapeHtml(field.description), field.values.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : ""].filter(Boolean).join(" "),
+      ]);
+    }
+  }
+
+  if (mainRows.length) groups.push(group("Props", table(["Name", "Type", "Default", "Description"], mainRows)));
+
+  // Single table only.
   return `<div class="stack" style="gap: var(--spacing-8)">\n<div class="stack" style="gap: var(--spacing-4)">\n${header.join("\n")}\n</div>${groups.length ? `\n<div class="stack" style="gap: var(--spacing-8)">\n${groups.join("\n")}\n</div>` : ""}\n</div>`;
 };

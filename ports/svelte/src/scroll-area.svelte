@@ -5,10 +5,8 @@
 
   export type { ScrollAreaHandle };
 
-  export interface ScrollAreaProps extends Omit<HTMLAttributes, "class" | "tabindex" | "role"> {
+  export interface ScrollAreaProps extends Omit<HTMLAttributes, "class"> {
     orientation?: "horizontal" | "vertical";
-    tabindex?: number;
-    role?: string;
     controller?: ElementController<ScrollAreaHandle, HTMLElement>;
     class?: string;
   }
@@ -20,8 +18,6 @@
 
   let {
     orientation = "vertical",
-    tabindex = 0,
-    role = "region",
     style,
     controller = $bindable(undefined),
     class: className,
@@ -44,8 +40,9 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div
-  {tabindex}
-  {role}
+  tabindex={0}
+  role="region"
+  aria-orientation={orientation}
   class={cx("scroll-area", className)}
   style={mergedStyle}
   use:mount={{

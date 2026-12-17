@@ -195,7 +195,7 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
     case "CodeInline":
       return wrap(`<code class="${fullCls}">npm install ui-library</code>`);
     case "Separator":
-      return wrap(`<hr class="${fullCls}"${orientAttr}>`);
+      return wrap(`<hr class="${fullCls}"${classModifier === "separator-vertical" ? ' style="min-block-size: calc(var(--u) * 6)"' : ""}>`);
     case "Skeleton":
       return wrap(`<div class="${fullCls}" aria-hidden="true"></div>`);
     case "Spinner":
@@ -250,8 +250,13 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
       return wrap(`<div class="${fullCls}"><div class="item-content"><p class="item-title">Item title</p><p class="item-description">Item description.</p></div></div>`);
     case "Field":
       return wrap(`<div class="${fullCls}"><label class="field-title" for="field-demo">Email</label><p class="field-description">We will never share your email.</p><input id="field-demo" class="input" type="email" placeholder="you@example.com"></div>`);
-    case "ScrollArea":
-      return wrap(`<div class="${fullCls}" style="max-height:calc(var(--u) * 24);"><div class="stack"><p>Scrollable content line 1</p><p>Scrollable content line 2</p><p>Scrollable content line 3</p><p>Scrollable content line 4</p><p>Scrollable content line 5</p><p>Scrollable content line 6</p></div></div>`);
+    case "ScrollArea": {
+      const horizontal = propOverrides.orientation === "horizontal" || classModifier?.includes("horizontal");
+      if (horizontal) {
+        return wrap(`<div class="${fullCls}" aria-orientation="horizontal" style="max-width:calc(var(--u) * 72);"><div class="cluster" style="flex-wrap:nowrap; width:max-content;"><span class="badge">One</span><span class="badge">Two</span><span class="badge">Three</span><span class="badge">Four</span><span class="badge">Five</span><span class="badge">Six</span><span class="badge">Seven</span><span class="badge">Eight</span></div></div>`);
+      }
+      return wrap(`<div class="${fullCls}" style="max-height:calc(var(--u) * 24);"><div class="stack"><p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p><p>Line 5</p><p>Line 6</p><p>Line 7</p><p>Line 8</p></div></div>`);
+    }
     case "Breadcrumb":
       return wrap(`<nav class="${fullCls}" aria-label="Breadcrumb"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li><li class="breadcrumb-item"><span class="breadcrumb-separator" aria-hidden="true">/</span></li><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Library</a></li><li class="breadcrumb-item"><span class="breadcrumb-separator" aria-hidden="true">/</span></li><li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Component</span></li></ol></nav>`);
     case "Pagination":
@@ -359,7 +364,8 @@ const buildReactCode = (name, props, children, classModifier) => {
     const typeArg = props.type ? `, type: ${JSON.stringify(props.type)}` : "";
     return `import { Button, Toast } from "ui-library/react";\n\n<Button onClick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
   }
-  const attrs = Object.entries(props)
+  const codeProps = name === "Separator" ? Object.fromEntries(Object.entries(props).filter(([k]) => k !== "style")) : props;
+  const attrs = Object.entries(codeProps)
     .map(([k, v]) => jsxAttr(k, v))
     .join("");
   const tag = children ? `<${name}${attrs}>${children}</${name}>` : `<${name}${attrs} />`;
@@ -394,7 +400,8 @@ const buildSvelteCode = (name, props, children, vanillaHtml, classModifier) => {
     const typeArg = props.type ? `, type: ${JSON.stringify(props.type)}` : "";
     return `<script>\n  import { Button, Toast } from "ui-library/svelte";\n</script>\n\n<Button onclick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
   }
-  const attrs = Object.entries(props)
+  const codeProps = name === "Separator" ? Object.fromEntries(Object.entries(props).filter(([k]) => k !== "style")) : props;
+  const attrs = Object.entries(codeProps)
     .map(([k, v]) => svelteAttr(k, v))
     .join("");
   const tag = children ? `<${name}${attrs}>${children}</${name}>` : `<${name}${attrs} />`;
@@ -445,6 +452,10 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         const minH = classModifier === "center-screen" ? "calc(var(--u) * 28)" : "calc(var(--u) * 20)";
         rProps.style = { minHeight: minH, border: "1px dashed var(--border)", borderRadius: "var(--radius)" };
         sProps.style = `min-height:${minH}; border:1px dashed var(--border); border-radius:var(--radius);`;
+      }
+      if (name === "Separator" && classModifier === "separator-vertical") {
+        rProps.style = { minBlockSize: "calc(var(--u) * 6)" };
+        sProps.style = "min-block-size: calc(var(--u) * 6);";
       }
 
       const reactCode = buildReactCode(name, rProps, reactChildren, frameworkClass);
@@ -519,6 +530,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
 
     for (const [propName, values] of propValueMap.entries()) {
       if (name === "Separator" && propName === "orientation") continue;
+      if (name === "ScrollArea" && propName === "orientation") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -526,6 +538,9 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
 
     if (name === "Separator") {
       addCase("vertical", "separator-vertical", { orientation: "vertical" }, "layout", { frameworkClass: null });
+    }
+    if (name === "ScrollArea") {
+      addCase("horizontal", null, { orientation: "horizontal" }, "prop", { frameworkClass: null });
     }
 
     matrix[name] = cases;

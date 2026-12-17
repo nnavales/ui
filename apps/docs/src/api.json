@@ -6131,7 +6131,7 @@
     },
     "ScrollArea": {
       "name": "ScrollArea",
-      "description": "Scrollable region. Overflow defaults are rendered by the wrapper so\norientation changes apply immediately; the engine fills in the\nlocalized accessible name on mount when none is provided.",
+      "description": "Scrollable region. The engine fills in the localized accessible name on mount when none is provided.",
       "jsApi": [
         {
           "name": "init",
@@ -6571,7 +6571,7 @@
     },
     "Separator": {
       "name": "Separator",
-      "description": "Rule that separates content. Use an hr element, or a div with role separator for a labeled rule.",
+      "description": "Separates content horizontally or vertically.",
       "jsApi": [],
       "controllerApi": [],
       "options": [],
@@ -6593,7 +6593,7 @@
         {
           "name": "separator",
           "kind": "Base",
-          "description": "Rule that separates content."
+          "description": "Separates content horizontally or vertically."
         },
         {
           "name": "separator-vertical",
@@ -6609,13 +6609,6 @@
             "vertical"
           ],
           "defaultValue": "horizontal"
-        },
-        {
-          "name": "role",
-          "values": [
-            "separator"
-          ],
-          "defaultValue": "-"
         }
       ],
       "cssVars": []

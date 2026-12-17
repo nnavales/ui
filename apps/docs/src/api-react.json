@@ -198,20 +198,6 @@
           "defaultValue": "\"vertical\""
         },
         {
-          "name": "tabIndex",
-          "type": "number",
-          "optional": true,
-          "values": [],
-          "defaultValue": "0"
-        },
-        {
-          "name": "role",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "\"region\""
-        },
-        {
           "name": "className",
           "type": "string",
           "optional": true,

@@ -7,21 +7,14 @@ import { cx, useUiComponent } from "./internal.js";
 
 export type { ScrollAreaHandle };
 
-export type ScrollAreaProps = Omit<
-  HTMLAttributes<HTMLDivElement>,
-  "className" | "tabIndex" | "role"
-> & {
+export type ScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
   orientation?: "vertical" | "horizontal";
-  tabIndex?: number;
-  role?: string;
   className?: string;
   children?: ReactNode;
 };
 
 /**
- * Scrollable region. Overflow defaults are rendered by the wrapper so
- * orientation changes apply immediately; the engine fills in the
- * localized accessible name on mount when none is provided.
+ * Scrollable region. The engine fills in the localized accessible name on mount when none is provided.
  */
 export const ScrollArea = forwardRef<
   ElementController<ScrollAreaHandle, HTMLElement>,
@@ -29,8 +22,6 @@ export const ScrollArea = forwardRef<
 >(function ScrollArea(
   {
     orientation = "vertical",
-    tabIndex = 0,
-    role = "region",
     style,
     className,
     children,
@@ -51,8 +42,9 @@ export const ScrollArea = forwardRef<
   return (
     <div
       ref={hostRef}
-      tabIndex={tabIndex}
-      role={role}
+      tabIndex={0}
+      role="region"
+      aria-orientation={orientation}
       className={cx("scroll-area", className)}
       style={mergedStyle}
       {...rest}

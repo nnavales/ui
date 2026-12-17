@@ -159,6 +159,30 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </Button>
     );
   }
+  if (component === "ScrollArea") {
+    const orientation = (spec.props.orientation as "horizontal" | "vertical" | undefined) ?? "vertical";
+    const horizontal = orientation === "horizontal";
+    return (
+      <UiReact.ScrollArea
+        orientation={orientation}
+        style={horizontal ? { maxWidth: "calc(var(--u) * 72)" } : { maxHeight: "calc(var(--u) * 24)" }}
+      >
+        {horizontal ? (
+          <div className="cluster" style={{ flexWrap: "nowrap", width: "max-content" }}>
+            {["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"].map((n) => (
+              <UiReact.Badge key={n}>{n}</UiReact.Badge>
+            ))}
+          </div>
+        ) : (
+          <div className="stack">
+            {["Line 1", "Line 2", "Line 3", "Line 4", "Line 5", "Line 6", "Line 7", "Line 8"].map((n) => (
+              <p key={n}>{n}</p>
+            ))}
+          </div>
+        )}
+      </UiReact.ScrollArea>
+    );
+  }
   if (component === "Resizable") {
     return (
       <UiReact.ResizableGroup {...(spec.props as UiReact.ResizableGroupProps)}>
