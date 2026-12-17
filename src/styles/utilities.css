@@ -91,11 +91,11 @@
 
 /* Container: constrains width and centers horizontally. */
 .container {
-    --width: calc(var(--u) * 256);
-    --height: none;
+    --container-max-width: calc(var(--u) * 256);
+    --container-max-height: none;
     width: 100%;
-    max-inline-size: var(--width);
-    max-block-size: var(--height);
+    max-inline-size: var(--container-max-width);
+    max-block-size: var(--container-max-height);
     margin-inline: auto;
     min-inline-size: 0;
 }

@@ -8204,11 +8204,11 @@
       "dataAttributes": [],
       "cssVars": [
         {
-          "name": "--height",
+          "name": "--container-max-height",
           "value": "none"
         },
         {
-          "name": "--width",
+          "name": "--container-max-width",
           "value": "calc(var(--u) * 256)"
         }
       ]

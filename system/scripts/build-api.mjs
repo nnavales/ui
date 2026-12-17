@@ -678,7 +678,7 @@ const MANUAL_ATTRIBUTES = {
 
 const CSSVAR_OVERRIDES = {
   Grid: ["--grid-min-column-width", "--grid-gap", "--grid-max-columns"],
-  Container: ["--width", "--height"],
+  Container: ["--container-max-width", "--container-max-height"],
 };
 
 const CLASS_DESCRIPTIONS = {

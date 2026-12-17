@@ -729,7 +729,7 @@ export function buildSections(deps: CatalogDeps): Record<string, ReactNode> {
             <div className="container" style={boxStyle}>Default container</div>
           </Cell>
           <Cell label="Custom width">
-            <div className="container" style={{ ...boxStyle, "--width": "calc(var(--u) * 80)" } as CSSProperties}>
+            <div className="container" style={{ ...boxStyle, "--container-max-width": "calc(var(--u) * 80)" } as CSSProperties}>
               --width: calc(var(--u) * 80)
             </div>
           </Cell>

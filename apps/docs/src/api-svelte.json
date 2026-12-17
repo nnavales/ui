@@ -87,10 +87,10 @@
     "Container": {
       "props": [
         {
-          "name": "width",
+          "name": "maxWidth",
           "type": "string",
           "optional": true,
-          "description": "Max width via --width, for example \"calc(var(--u) * 80)\" or \"100%\".",
+          "description": "Maximum width, for example \"calc(var(--u) * 80)\".",
           "values": [],
           "defaultValue": "-"
         },
