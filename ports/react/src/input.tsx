@@ -5,6 +5,7 @@ import { cx } from "./internal.js";
 export type InputSize = "sm" | "md" | "lg";
 
 export type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "className"> & {
+  /** Visual size. */
   size?: InputSize;
   className?: string;
 };

@@ -1119,6 +1119,16 @@ for (const c of Object.values(components)) {
     c.dataAttributes = [];
     c.classes = (c.classes || []).map((cl) => cl.name === "field-group" ? { ...cl, kind: "Layout", description: "Stack for grouping related fields." } : cl);
   }
+  if (c.name === "Input") {
+    c.dataAttributes = [];
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Textarea") {
+    c.dataAttributes = [];
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+    c.classes = (c.classes || []).filter((cl) => !["textarea-wrapper", "textarea-grip"].includes(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((name) => !["textarea-wrapper", "textarea-grip"].includes(name));
+  }
 }
 
 const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));

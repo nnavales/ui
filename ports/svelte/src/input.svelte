@@ -2,6 +2,7 @@
   import type { HTMLInputAttributes } from "svelte/elements";
 
   export interface InputProps extends Omit<HTMLInputAttributes, "class"> {
+    /** Visual size. */
     size?: "sm" | "md" | "lg";
     class?: string;
   }

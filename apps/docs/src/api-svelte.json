@@ -426,6 +426,7 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "optional": true,
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
@@ -451,6 +452,7 @@
           "name": "size",
           "type": "TextareaSize",
           "optional": true,
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
@@ -462,6 +464,7 @@
           "name": "controller",
           "type": "ElementController<TextareaController, HTMLElement>",
           "optional": true,
+          "description": "Internal controller.",
           "values": [],
           "defaultValue": "$bindable(undefined)"
         },

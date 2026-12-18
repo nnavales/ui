@@ -120,6 +120,7 @@ const ELEMENT_FOR_CLASS: Record<string, string> = {
 const USAGE_OVERRIDES: Record<string, string> = {
   Label: `<label class="label" for="email">Email</label>\n<input class="input" id="email" type="email">`,
   Field: `<div class="field">\n  <div class="field-content">\n    <label class="field-title" for="email">Email</label>\n    <input class="input" id="email" type="email">\n    <p class="field-error">Error message</p>\n  </div>\n</div>`,
+  Textarea: `<textarea class="textarea" placeholder="Write a message..." aria-label="Message"></textarea>`,
   Breadcrumb: `<nav class="breadcrumb" aria-label="Breadcrumb">\n  <ol class="breadcrumb-list">\n    <li><a class="breadcrumb-link" href="#">Home</a></li>\n    <li><a class="breadcrumb-current" aria-current="page">Library</a></li>\n  </ol>\n</nav>`,
   Item: `<a class="item item-link" href="#">\n  <!-- Item markup -->\n</a>`,
 };

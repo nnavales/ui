@@ -466,6 +466,7 @@
           "name": "size",
           "type": "InputSize",
           "optional": true,
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
@@ -490,6 +491,7 @@
           "name": "size",
           "type": "TextareaSize",
           "optional": true,
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",

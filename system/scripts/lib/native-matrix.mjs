@@ -593,13 +593,67 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         const propsStr = propsLines.join(" ");
         const inputReact = isCheck
           ? `<input id=\"${id}\" className=\"checkbox\" type=\"checkbox\" />`
-          : `<input id=\"${id}\" className=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby=\"${id}-error\"` : ""} />`;
+          : `<input id=\"${id}\" className=\"input\" type="email" placeholder=\"you@example.com\" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby=\"${id}-error\"` : ""} />`;
         const inputSvelte = isCheck
           ? `<input id=\"${id}\" class=\"checkbox\" type=\"checkbox\" />`
-          : `<input id=\"${id}\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby=\"${id}-error\"` : ""} />`;
-        c.react.code = `import { Field } from \"ui-library/react\";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
-        c.svelte.code = `<script>\n  import { Field } from \"ui-library/svelte\";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
+          : `<input id=\"${id}\" class=\"input\" type="email" placeholder=\"you@example.com\" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby=\"${id}-error\"` : ""} />`;
+        c.react.code = `import { Field } from "ui-library/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
+        c.svelte.code = `<script>\n  import { Field } from "ui-library/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
         c.svelte.props = { ...c.react.props };
+      }
+    }
+    if (name === "Textarea") {
+      cases.length = 0;
+      addCase("base", null, { placeholder: "Write a message..." }, "base", { frameworkClass: null });
+      addCase("sm", null, { size: "sm", placeholder: "Small" }, "size", { frameworkClass: null });
+      addCase("lg", null, { size: "lg", placeholder: "Large" }, "size", { frameworkClass: null });
+      addCase("invalid", null, { placeholder: "Invalid message", "aria-invalid": "true" }, "state", { frameworkClass: null });
+      addCase("disabled", null, { placeholder: "Disabled", disabled: true }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const size = c.react.props.size;
+        const cls = size === "sm" ? "textarea textarea-sm" : size === "lg" ? "textarea textarea-lg" : "textarea";
+        const ph = c.react.props.placeholder || "Write a message...";
+        const invalid = c.react.props["aria-invalid"] === "true";
+        const disabled = Boolean(c.react.props.disabled);
+        const attrs = `${invalid ? ' aria-invalid="true"' : ""}${disabled ? " disabled" : ""}`;
+        c.vanilla = {
+          html: `<textarea class="${cls}" placeholder="${ph}" aria-label="Message"${attrs}></textarea>`,
+          code: `<textarea class="${cls}" placeholder="${ph}" aria-label="Message"${attrs}></textarea>`,
+        };
+        c.react.props = { ...(size ? { size } : {}), placeholder: ph, "aria-label": "Message", ...(invalid ? { "aria-invalid": "true" } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.svelte.props = { ...c.react.props };
+        c.react.children = null;
+        c.svelte.children = null;
+        const sizeProp = size ? ` size="${size}"` : "";
+        const stateProps = `${invalid ? ' aria-invalid="true"' : ""}${disabled ? " disabled" : ""}`;
+        c.react.code = `import { Textarea } from "ui-library/react";\n\n<Textarea${sizeProp} placeholder="${ph}" aria-label="Message"${stateProps} />`;
+        c.svelte.code = `<script>\n  import { Textarea } from "ui-library/svelte";\n</script>\n\n<Textarea${sizeProp} placeholder="${ph}" aria-label="Message"${stateProps} />`;
+      }
+    }
+    if (name === "Input") {
+      // Replace generic class/prop dupes with clean cases.
+      cases.length = 0;
+      addCase("base", null, { placeholder: "Email" }, "base", { frameworkClass: null });
+      addCase("sm", null, { size: "sm", placeholder: "Small" }, "size", { frameworkClass: null });
+      addCase("lg", null, { size: "lg", placeholder: "Large" }, "size", { frameworkClass: null });
+      addCase("invalid", null, { placeholder: "Invalid email", "aria-invalid": "true" }, "state", { frameworkClass: null });
+      addCase("disabled", null, { placeholder: "Disabled", disabled: true }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const size = c.react.props.size;
+        const cls = size === "sm" ? "input input-sm" : size === "lg" ? "input input-lg" : "input";
+        const ph = c.react.props.placeholder || "Email";
+        const invalid = c.react.props["aria-invalid"] === "true";
+        const disabled = Boolean(c.react.props.disabled);
+        const attrs = `${invalid ? ' aria-invalid="true"' : ""}${disabled ? " disabled" : ""}`;
+        c.vanilla = { html: `<input class="${cls}" type="email" placeholder="${ph}"${attrs} />`, code: `<input class="${cls}" type="email" placeholder="${ph}"${attrs} />` };
+        c.react.props = { ...(size ? { size } : {}), type: "email", placeholder: ph, ...(invalid ? { "aria-invalid": "true" } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.svelte.props = { ...(size ? { size } : {}), type: "email", placeholder: ph, ...(invalid ? { "aria-invalid": "true" } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.react.children = null;
+        c.svelte.children = null;
+        const sizeProp = size ? ` size="${size}"` : "";
+        const stateProps = `${invalid ? ' aria-invalid="true"' : ""}${disabled ? " disabled" : ""}`;
+        c.react.code = `import { Input } from "ui-library/react";\n\n<Input${sizeProp} type="email" placeholder="${ph}"${stateProps} />`;
+        c.svelte.code = `<script>\n  import { Input } from "ui-library/svelte";\n</script>\n\n<Input${sizeProp} type="email" placeholder="${ph}"${stateProps} />`;
       }
     }
     if (name === "Label") {

@@ -3149,174 +3149,145 @@
     "Input": [
       {
         "id": "base",
-        "title": "Input",
+        "title": "base",
         "kind": "base",
         "vanilla": {
-          "html": "<input class=\"input\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">",
-          "code": "<input class=\"input\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">"
+          "html": "<input class=\"input\" type=\"email\" placeholder=\"Email\" />",
+          "code": "<input class=\"input\" type=\"email\" placeholder=\"Email\" />"
         },
         "react": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email"
+            "type": "email",
+            "placeholder": "Email"
           },
           "children": null,
-          "code": "import { Input } from \"ui-library/react\";\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" />"
+          "code": "import { Input } from \"ui-library/react\";\n\n<Input type=\"email\" placeholder=\"Email\" />"
         },
         "svelte": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email"
+            "type": "email",
+            "placeholder": "Email"
           },
           "children": null,
-          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" />"
+          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input type=\"email\" placeholder=\"Email\" />"
         }
       },
       {
-        "id": "class-input-lg",
-        "title": "input-lg",
+        "id": "prop-size-sm-placeholder-small",
+        "title": "sm",
         "kind": "size",
         "vanilla": {
-          "html": "<input class=\"input input-lg\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">",
-          "code": "<input class=\"input input-lg\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">"
+          "html": "<input class=\"input input-sm\" type=\"email\" placeholder=\"Small\" />",
+          "code": "<input class=\"input input-sm\" type=\"email\" placeholder=\"Small\" />"
         },
         "react": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "className": "input-lg"
+            "size": "sm",
+            "type": "email",
+            "placeholder": "Small"
           },
           "children": null,
-          "code": "import { Input } from \"ui-library/react\";\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" className=\"input-lg\" />"
+          "code": "import { Input } from \"ui-library/react\";\n\n<Input size=\"sm\" type=\"email\" placeholder=\"Small\" />"
         },
         "svelte": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "class": "input-lg"
+            "size": "sm",
+            "type": "email",
+            "placeholder": "Small"
           },
           "children": null,
-          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" class=\"input-lg\" />"
+          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input size=\"sm\" type=\"email\" placeholder=\"Small\" />"
         }
       },
       {
-        "id": "class-input-sm",
-        "title": "input-sm",
+        "id": "prop-size-lg-placeholder-large",
+        "title": "lg",
         "kind": "size",
         "vanilla": {
-          "html": "<input class=\"input input-sm\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">",
-          "code": "<input class=\"input input-sm\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">"
+          "html": "<input class=\"input input-lg\" type=\"email\" placeholder=\"Large\" />",
+          "code": "<input class=\"input input-lg\" type=\"email\" placeholder=\"Large\" />"
         },
         "react": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "className": "input-sm"
+            "size": "lg",
+            "type": "email",
+            "placeholder": "Large"
           },
           "children": null,
-          "code": "import { Input } from \"ui-library/react\";\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" className=\"input-sm\" />"
+          "code": "import { Input } from \"ui-library/react\";\n\n<Input size=\"lg\" type=\"email\" placeholder=\"Large\" />"
         },
         "svelte": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "class": "input-sm"
+            "size": "lg",
+            "type": "email",
+            "placeholder": "Large"
           },
           "children": null,
-          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" class=\"input-sm\" />"
+          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input size=\"lg\" type=\"email\" placeholder=\"Large\" />"
         }
       },
       {
-        "id": "prop-size-sm",
-        "title": "size: sm",
-        "kind": "prop",
+        "id": "prop-placeholder-invalid-email-aria-invalid-true",
+        "title": "invalid",
+        "kind": "state",
         "vanilla": {
-          "html": "<input class=\"input input-sm\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">",
-          "code": "<input class=\"input input-sm\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">"
+          "html": "<input class=\"input\" type=\"email\" placeholder=\"Invalid email\" aria-invalid=\"true\" />",
+          "code": "<input class=\"input\" type=\"email\" placeholder=\"Invalid email\" aria-invalid=\"true\" />"
         },
         "react": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "size": "sm"
+            "type": "email",
+            "placeholder": "Invalid email",
+            "aria-invalid": "true"
           },
           "children": null,
-          "code": "import { Input } from \"ui-library/react\";\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" size=\"sm\" />"
+          "code": "import { Input } from \"ui-library/react\";\n\n<Input type=\"email\" placeholder=\"Invalid email\" aria-invalid=\"true\" />"
         },
         "svelte": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "size": "sm"
+            "type": "email",
+            "placeholder": "Invalid email",
+            "aria-invalid": "true"
           },
           "children": null,
-          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" size=\"sm\" />"
+          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input type=\"email\" placeholder=\"Invalid email\" aria-invalid=\"true\" />"
         }
       },
       {
-        "id": "prop-size-md",
-        "title": "size: md",
-        "kind": "prop",
+        "id": "prop-placeholder-disabled-disabled-true",
+        "title": "disabled",
+        "kind": "state",
         "vanilla": {
-          "html": "<input class=\"input\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">",
-          "code": "<input class=\"input\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">"
+          "html": "<input class=\"input\" type=\"email\" placeholder=\"Disabled\" disabled />",
+          "code": "<input class=\"input\" type=\"email\" placeholder=\"Disabled\" disabled />"
         },
         "react": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "size": "md"
+            "type": "email",
+            "placeholder": "Disabled",
+            "disabled": true
           },
           "children": null,
-          "code": "import { Input } from \"ui-library/react\";\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" size=\"md\" />"
+          "code": "import { Input } from \"ui-library/react\";\n\n<Input type=\"email\" placeholder=\"Disabled\" disabled />"
         },
         "svelte": {
           "component": "Input",
           "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "size": "md"
+            "type": "email",
+            "placeholder": "Disabled",
+            "disabled": true
           },
           "children": null,
-          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" size=\"md\" />"
-        }
-      },
-      {
-        "id": "prop-size-lg",
-        "title": "size: lg",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<input class=\"input input-lg\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">",
-          "code": "<input class=\"input input-lg\" type=\"text\" placeholder=\"you@example.com\" aria-label=\"Email\">"
-        },
-        "react": {
-          "component": "Input",
-          "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "size": "lg"
-          },
-          "children": null,
-          "code": "import { Input } from \"ui-library/react\";\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" size=\"lg\" />"
-        },
-        "svelte": {
-          "component": "Input",
-          "props": {
-            "placeholder": "you@example.com",
-            "aria-label": "Email",
-            "size": "lg"
-          },
-          "children": null,
-          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input placeholder=\"you@example.com\" aria-label=\"Email\" size=\"lg\" />"
+          "code": "<script>\n  import { Input } from \"ui-library/svelte\";\n</script>\n\n<Input type=\"email\" placeholder=\"Disabled\" disabled />"
         }
       }
     ],
@@ -5110,7 +5081,7 @@
     "Textarea": [
       {
         "id": "base",
-        "title": "Textarea",
+        "title": "base",
         "kind": "base",
         "vanilla": {
           "html": "<textarea class=\"textarea\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>",
@@ -5136,148 +5107,119 @@
         }
       },
       {
-        "id": "class-textarea-lg",
-        "title": "textarea-lg",
+        "id": "prop-size-sm-placeholder-small",
+        "title": "sm",
         "kind": "size",
         "vanilla": {
-          "html": "<textarea class=\"textarea textarea-lg\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>",
-          "code": "<textarea class=\"textarea textarea-lg\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>"
+          "html": "<textarea class=\"textarea textarea-sm\" placeholder=\"Small\" aria-label=\"Message\"></textarea>",
+          "code": "<textarea class=\"textarea textarea-sm\" placeholder=\"Small\" aria-label=\"Message\"></textarea>"
         },
         "react": {
           "component": "Textarea",
           "props": {
-            "placeholder": "Write a message...",
-            "aria-label": "Message",
-            "className": "textarea-lg"
+            "size": "sm",
+            "placeholder": "Small",
+            "aria-label": "Message"
           },
           "children": null,
-          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" className=\"textarea-lg\" />"
+          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea size=\"sm\" placeholder=\"Small\" aria-label=\"Message\" />"
         },
         "svelte": {
           "component": "Textarea",
           "props": {
-            "placeholder": "Write a message...",
-            "aria-label": "Message",
-            "class": "textarea-lg"
+            "size": "sm",
+            "placeholder": "Small",
+            "aria-label": "Message"
           },
           "children": null,
-          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" class=\"textarea-lg\" />"
+          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea size=\"sm\" placeholder=\"Small\" aria-label=\"Message\" />"
         }
       },
       {
-        "id": "class-textarea-sm",
-        "title": "textarea-sm",
+        "id": "prop-size-lg-placeholder-large",
+        "title": "lg",
         "kind": "size",
         "vanilla": {
-          "html": "<textarea class=\"textarea textarea-sm\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>",
-          "code": "<textarea class=\"textarea textarea-sm\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>"
+          "html": "<textarea class=\"textarea textarea-lg\" placeholder=\"Large\" aria-label=\"Message\"></textarea>",
+          "code": "<textarea class=\"textarea textarea-lg\" placeholder=\"Large\" aria-label=\"Message\"></textarea>"
         },
         "react": {
           "component": "Textarea",
           "props": {
-            "placeholder": "Write a message...",
-            "aria-label": "Message",
-            "className": "textarea-sm"
+            "size": "lg",
+            "placeholder": "Large",
+            "aria-label": "Message"
           },
           "children": null,
-          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" className=\"textarea-sm\" />"
+          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea size=\"lg\" placeholder=\"Large\" aria-label=\"Message\" />"
         },
         "svelte": {
           "component": "Textarea",
           "props": {
-            "placeholder": "Write a message...",
-            "aria-label": "Message",
-            "class": "textarea-sm"
+            "size": "lg",
+            "placeholder": "Large",
+            "aria-label": "Message"
           },
           "children": null,
-          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" class=\"textarea-sm\" />"
+          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea size=\"lg\" placeholder=\"Large\" aria-label=\"Message\" />"
         }
       },
       {
-        "id": "prop-size-sm",
-        "title": "size: sm",
-        "kind": "prop",
+        "id": "prop-placeholder-invalid-message-aria-invalid-true",
+        "title": "invalid",
+        "kind": "state",
         "vanilla": {
-          "html": "<textarea class=\"textarea textarea-sm\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>",
-          "code": "<textarea class=\"textarea textarea-sm\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>"
+          "html": "<textarea class=\"textarea\" placeholder=\"Invalid message\" aria-label=\"Message\" aria-invalid=\"true\"></textarea>",
+          "code": "<textarea class=\"textarea\" placeholder=\"Invalid message\" aria-label=\"Message\" aria-invalid=\"true\"></textarea>"
         },
         "react": {
           "component": "Textarea",
           "props": {
-            "placeholder": "Write a message...",
+            "placeholder": "Invalid message",
             "aria-label": "Message",
-            "size": "sm"
+            "aria-invalid": "true"
           },
           "children": null,
-          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" size=\"sm\" />"
+          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea placeholder=\"Invalid message\" aria-label=\"Message\" aria-invalid=\"true\" />"
         },
         "svelte": {
           "component": "Textarea",
           "props": {
-            "placeholder": "Write a message...",
+            "placeholder": "Invalid message",
             "aria-label": "Message",
-            "size": "sm"
+            "aria-invalid": "true"
           },
           "children": null,
-          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" size=\"sm\" />"
+          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea placeholder=\"Invalid message\" aria-label=\"Message\" aria-invalid=\"true\" />"
         }
       },
       {
-        "id": "prop-size-md",
-        "title": "size: md",
-        "kind": "prop",
+        "id": "prop-placeholder-disabled-disabled-true",
+        "title": "disabled",
+        "kind": "state",
         "vanilla": {
-          "html": "<textarea class=\"textarea\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>",
-          "code": "<textarea class=\"textarea\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>"
+          "html": "<textarea class=\"textarea\" placeholder=\"Disabled\" aria-label=\"Message\" disabled></textarea>",
+          "code": "<textarea class=\"textarea\" placeholder=\"Disabled\" aria-label=\"Message\" disabled></textarea>"
         },
         "react": {
           "component": "Textarea",
           "props": {
-            "placeholder": "Write a message...",
+            "placeholder": "Disabled",
             "aria-label": "Message",
-            "size": "md"
+            "disabled": true
           },
           "children": null,
-          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" size=\"md\" />"
+          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea placeholder=\"Disabled\" aria-label=\"Message\" disabled />"
         },
         "svelte": {
           "component": "Textarea",
           "props": {
-            "placeholder": "Write a message...",
+            "placeholder": "Disabled",
             "aria-label": "Message",
-            "size": "md"
+            "disabled": true
           },
           "children": null,
-          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" size=\"md\" />"
-        }
-      },
-      {
-        "id": "prop-size-lg",
-        "title": "size: lg",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<textarea class=\"textarea textarea-lg\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>",
-          "code": "<textarea class=\"textarea textarea-lg\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>"
-        },
-        "react": {
-          "component": "Textarea",
-          "props": {
-            "placeholder": "Write a message...",
-            "aria-label": "Message",
-            "size": "lg"
-          },
-          "children": null,
-          "code": "import { Textarea } from \"ui-library/react\";\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" size=\"lg\" />"
-        },
-        "svelte": {
-          "component": "Textarea",
-          "props": {
-            "placeholder": "Write a message...",
-            "aria-label": "Message",
-            "size": "lg"
-          },
-          "children": null,
-          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea placeholder=\"Write a message...\" aria-label=\"Message\" size=\"lg\" />"
+          "code": "<script>\n  import { Textarea } from \"ui-library/svelte\";\n</script>\n\n<Textarea placeholder=\"Disabled\" aria-label=\"Message\" disabled />"
         }
       }
     ],

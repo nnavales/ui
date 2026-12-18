@@ -4953,22 +4953,8 @@
           "description": "Small size."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "aria-invalid",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        }
-      ],
-      "cssVars": [
-        {
-          "name": "--control-h",
-          "value": "var(--control-height-sm) | var(--control-height-lg)"
-        }
-      ]
+      "dataAttributes": [],
+      "cssVars": []
     },
     "Item": {
       "name": "Item",
@@ -7522,10 +7508,8 @@
       ],
       "cssClasses": [
         "textarea",
-        "textarea-grip",
         "textarea-lg",
-        "textarea-sm",
-        "textarea-wrapper"
+        "textarea-sm"
       ],
       "classes": [
         {
@@ -7542,34 +7526,10 @@
           "name": "textarea-sm",
           "kind": "Size",
           "description": "Small size."
-        },
-        {
-          "name": "textarea-grip",
-          "kind": "Part",
-          "description": "Grip part of Textarea."
-        },
-        {
-          "name": "textarea-wrapper",
-          "kind": "Part",
-          "description": "Wrapper part of Textarea."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "aria-invalid",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        }
-      ],
-      "cssVars": [
-        {
-          "name": "--control-h",
-          "value": "calc(var(--u) * 16) | calc(var(--u) * 24)"
-        }
-      ]
+      "dataAttributes": [],
+      "cssVars": []
     },
     "Toast": {
       "name": "Toast",

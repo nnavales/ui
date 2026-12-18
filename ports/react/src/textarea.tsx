@@ -10,6 +10,7 @@ export type TextareaProps = Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
   "className"
 > & {
+  /** Visual size. */
   size?: TextareaSize;
   className?: string;
 };

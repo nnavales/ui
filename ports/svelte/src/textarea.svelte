@@ -8,7 +8,9 @@
   export type TextareaSize = "sm" | "md" | "lg";
 
   export interface TextareaProps extends Omit<HTMLTextareaAttributes, "class"> {
+    /** Visual size. */
     size?: TextareaSize;
+    /** Internal controller. */
     controller?: ElementController<TextareaController, HTMLElement>;
     class?: string;
   }
