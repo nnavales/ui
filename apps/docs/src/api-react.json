@@ -776,19 +776,10 @@
           "defaultValue": "-"
         },
         {
-          "name": "mode",
-          "type": "CalendarMode",
-          "optional": true,
-          "values": [
-            "single",
-            "range"
-          ],
-          "defaultValue": "-"
-        },
-        {
           "name": "min",
           "type": "CalendarDateValue",
           "optional": true,
+          "description": "Minimum selectable date.",
           "values": [],
           "defaultValue": "-"
         },
@@ -796,6 +787,7 @@
           "name": "max",
           "type": "CalendarDateValue",
           "optional": true,
+          "description": "Maximum selectable date.",
           "values": [],
           "defaultValue": "-"
         },
@@ -803,6 +795,7 @@
           "name": "locale",
           "type": "CalendarLocale",
           "optional": true,
+          "description": "Locale for month/day labels. Defaults to document/browser locale.",
           "values": [
             "en",
             "es"
@@ -813,6 +806,7 @@
           "name": "label",
           "type": "string",
           "optional": true,
+          "description": "Accessible name for the calendar.",
           "values": [],
           "defaultValue": "-"
         },

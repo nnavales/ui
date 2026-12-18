@@ -688,7 +688,7 @@ const mountComponentMatrix = async (
     const picked: MatrixCase[] = [];
     if (base) picked.push(base);
 
-    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select", "NativeSelect"]);
+    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select", "NativeSelect", "Calendar"]);
     if (EXAMPLE_BASE_ONLY.has(componentName)) {
       return picked.length ? picked : cases.slice(0, 1);
     }
@@ -932,7 +932,7 @@ const mountComponentMatrix = async (
 
     const options: ExampleOption[] = [];
     const featured = REACT_EXAMPLES[slug];
-    const EXAMPLE_BASE_ONLY_SET = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select", "NativeSelect"]);
+    const EXAMPLE_BASE_ONLY_SET = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select", "NativeSelect", "Calendar"]);
     if (featured && !EXAMPLE_BASE_ONLY_SET.has(componentName)) options.push({ id: "__featured__", label: `${featured.title} (Featured)`, kind: "featured" });
     exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
     let selectionCleanups: Array<() => void> = [];
@@ -1075,7 +1075,7 @@ const mountComponentMatrix = async (
   }
 
   const options: ExampleOption[] = [];
-  const EXAMPLE_BASE_ONLY_SET2 = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select", "NativeSelect"]);
+  const EXAMPLE_BASE_ONLY_SET2 = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select", "NativeSelect", "Calendar"]);
   if (featuredSvelte && !EXAMPLE_BASE_ONLY_SET2.has(componentName)) options.push({ id: "__featured__", label: `${componentName} (Featured)`, kind: "featured" });
   exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
   let selectionCleanups: Array<() => void> = [];

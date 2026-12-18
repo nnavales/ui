@@ -151,7 +151,6 @@
   data-value={value ?? defaultValue ?? undefined}
   data-min={minKey}
   data-max={maxKey}
-  data-mode={mode}
   lang={locale}
   {...rest}
 ></div>

@@ -34,7 +34,6 @@ export type CalendarProps = Omit<HTMLAttributes<HTMLDivElement>, "className" | "
   /** Controlled selected date key (`YYYY-MM-DD`). Synced through the engine when changed. */
   value?: string | null;
   defaultValue?: string | null;
-  mode?: CalendarMode;
   min?: CalendarDateValue;
   max?: CalendarDateValue;
   locale?: CalendarLocale;
@@ -64,7 +63,6 @@ export const Calendar = forwardRef<
   {
     value,
     defaultValue,
-    mode,
     min,
     max,
     locale,
@@ -89,14 +87,13 @@ export const Calendar = forwardRef<
 
   const minKey = dateKey(min);
   const maxKey = dateKey(max);
-  const structureKey = `${mode ?? ""}:${minKey ?? ""}:${maxKey ?? ""}:${locale ?? ""}:${label ?? ""}`;
+  const structureKey = `${minKey ?? ""}:${maxKey ?? ""}:${locale ?? ""}:${label ?? ""}`;
 
   useIsomorphicLayoutEffect(() => {
     const host = hostRef.current;
     if (!host) return;
 
     const controller = CalendarEngine.mount(host, {
-      mode,
       min: minKey,
       max: maxKey,
       locale,
@@ -168,7 +165,7 @@ export const Calendar = forwardRef<
       data-value={value ?? defaultValue ?? undefined}
       data-min={minKey}
       data-max={maxKey}
-      data-mode={mode}
+
       lang={locale}
       {...rest}
     />

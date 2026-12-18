@@ -1007,121 +1007,16 @@
         "--z-sticky"
       ],
       "cssClasses": [
-        "calendar",
-        "calendar-basic",
-        "calendar-caption",
-        "calendar-caption-month",
-        "calendar-caption-year",
-        "calendar-day",
-        "calendar-day-number",
-        "calendar-day-outside",
-        "calendar-day-range-end",
-        "calendar-grid",
-        "calendar-header",
-        "calendar-nav",
-        "calendar-weekday",
-        "calendar-weekdays",
-        "calendar-nav-previous",
-        "calendar-nav-next"
+        "calendar-basic"
       ],
       "classes": [
-        {
-          "name": "calendar",
-          "kind": "Base",
-          "description": "Calendar fully rendered by the engine inside an empty host."
-        },
         {
           "name": "calendar-basic",
           "kind": "Variant",
           "description": "Basic calendar host variant."
-        },
-        {
-          "name": "calendar-day-range-end",
-          "kind": "State",
-          "description": "Last day of a selected range."
-        },
-        {
-          "name": "calendar-caption",
-          "kind": "Part",
-          "description": "Caption part of Calendar."
-        },
-        {
-          "name": "calendar-caption-month",
-          "kind": "Part",
-          "description": "Caption month part of Calendar."
-        },
-        {
-          "name": "calendar-caption-year",
-          "kind": "Part",
-          "description": "Caption year part of Calendar."
-        },
-        {
-          "name": "calendar-day",
-          "kind": "Part",
-          "description": "Day part of Calendar."
-        },
-        {
-          "name": "calendar-day-number",
-          "kind": "Part",
-          "description": "Day number part of Calendar."
-        },
-        {
-          "name": "calendar-day-outside",
-          "kind": "Part",
-          "description": "Day outside part of Calendar."
-        },
-        {
-          "name": "calendar-grid",
-          "kind": "Part",
-          "description": "Grid part of Calendar."
-        },
-        {
-          "name": "calendar-header",
-          "kind": "Part",
-          "description": "Header part of Calendar."
-        },
-        {
-          "name": "calendar-nav",
-          "kind": "Part",
-          "description": "Nav part of Calendar."
-        },
-        {
-          "name": "calendar-nav-next",
-          "kind": "Part",
-          "description": "Nav next part of Calendar."
-        },
-        {
-          "name": "calendar-nav-previous",
-          "kind": "Part",
-          "description": "Nav previous part of Calendar."
-        },
-        {
-          "name": "calendar-weekday",
-          "kind": "Part",
-          "description": "Weekday part of Calendar."
-        },
-        {
-          "name": "calendar-weekdays",
-          "kind": "Part",
-          "description": "Weekdays part of Calendar."
         }
       ],
       "dataAttributes": [
-        {
-          "name": "aria-current",
-          "values": [
-            "date"
-          ],
-          "defaultValue": "-"
-        },
-        {
-          "name": "aria-pressed",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
         {
           "name": "data-calendar",
           "values": [
@@ -1142,14 +1037,6 @@
             "YYYY-MM-DD"
           ],
           "defaultValue": "-"
-        },
-        {
-          "name": "data-mode",
-          "values": [
-            "range",
-            "single"
-          ],
-          "defaultValue": "single"
         },
         {
           "name": "data-value",

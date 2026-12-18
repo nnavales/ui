@@ -1045,6 +1045,15 @@ for (const name of documented) {
   const props = extractPropsFromSourceFile(sf, name, defaults, typeSources);
   reactComponents[name] = classifyFrameworkProps(props);
 }
+// Post-process Calendar: range mode is DatePicker-only.
+if (reactComponents.Calendar) {
+  reactComponents.Calendar.props = (reactComponents.Calendar.props || []).filter((p) => p.name !== "mode");
+  for (const prop of reactComponents.Calendar.props || []) {
+    if (prop.name === "locale") { prop.defaultValue = "-"; prop.description = prop.description || "Locale for month/day labels. Defaults to document/browser locale."; }
+    if (prop.name === "label") { prop.defaultValue = "-"; prop.description = prop.description || "Accessible name for the calendar."; }
+    if (prop.name === "min" || prop.name === "max") { prop.description = prop.description || (prop.name === "min" ? "Minimum selectable date." : "Maximum selectable date."); }
+  }
+}
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-react.json"),
   JSON.stringify({ version: pkgVersion(), components: reactComponents }, null, 2),
@@ -1086,6 +1095,14 @@ for (const name of documented) {
     ...classifyFrameworkProps(props),
     controller: /\$bindable/.test(text) && /\bcontroller\b/.test(text),
   };
+}
+if (svelteComponents.Calendar) {
+  svelteComponents.Calendar.props = (svelteComponents.Calendar.props || []).filter((p) => p.name !== "mode");
+  for (const prop of svelteComponents.Calendar.props || []) {
+    if (prop.name === "locale") { prop.defaultValue = "-"; prop.description = prop.description || "Locale for month/day labels. Defaults to document/browser locale."; }
+    if (prop.name === "label") { prop.defaultValue = "-"; prop.description = prop.description || "Accessible name for the calendar."; }
+    if (prop.name === "min" || prop.name === "max") { prop.description = prop.description || (prop.name === "min" ? "Minimum selectable date." : "Maximum selectable date."); }
+  }
 }
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-svelte.json"),
@@ -1146,6 +1163,12 @@ for (const c of Object.values(components)) {
     c.cssClasses = (c.cssClasses || []).filter((name) => name !== "native-select-wrapper");
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-invalid"].includes(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Calendar") {
+    const internal = new Set(["calendar","calendar-caption","calendar-caption-month","calendar-caption-year","calendar-day","calendar-day-number","calendar-day-outside","calendar-day-range-end","calendar-grid","calendar-header","calendar-nav","calendar-nav-next","calendar-nav-previous","calendar-weekday","calendar-weekdays"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name));
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-current","aria-pressed","data-mode"].includes(a.name));
   }
 }
 

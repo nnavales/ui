@@ -490,7 +490,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -544,6 +544,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (name === "Slider" && propName === "orientation") continue;
       if (name === "Select") continue;
       if (name === "NativeSelect") continue;
+      if (name === "Calendar") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -607,6 +608,23 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.react.code = `import { Field } from "ui-library/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
         c.svelte.code = `<script>\n  import { Field } from "ui-library/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
         c.svelte.props = { ...c.react.props };
+      }
+    }
+    if (name === "Calendar") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Calendar", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        c.vanilla = {
+          html: `<div class="calendar-basic" data-calendar></div>`,
+          code: `<div class="calendar-basic" data-calendar></div>\n\n<script>\n  import { Calendar } from "ui-library";\n  Calendar.init(document);\n</script>`,
+        };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = `import { Calendar } from "ui-library/react";\n\n<Calendar />`;
+        c.svelte.code = `<script>\n  import { Calendar } from "ui-library/svelte";\n</script>\n\n<Calendar />`;
       }
     }
     if (name === "NativeSelect") {
