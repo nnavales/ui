@@ -5,9 +5,13 @@
   export interface FieldProps extends Omit<HTMLAttributes, "class"> {
     /** Title text. Rendered as a label when `htmlFor` is set, otherwise as a paragraph. */
     title?: Snippet | string;
+    /** Associates the title label with a control id. */
     htmlFor?: string;
+    /** Helper text shown below the title. */
     description?: Snippet | string;
+    /** Error message shown below the control. */
     error?: Snippet | string;
+    /** Places title/content and control on the same row. */
     horizontal?: boolean;
     class?: string;
   }

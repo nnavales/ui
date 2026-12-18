@@ -4514,8 +4514,8 @@
         },
         {
           "name": "field-group",
-          "kind": "Part",
-          "description": "Group part of Field."
+          "kind": "Layout",
+          "description": "Stack for grouping related fields."
         },
         {
           "name": "field-title",
@@ -4523,16 +4523,7 @@
           "description": "Title part of Field."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "aria-disabled",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        }
-      ],
+      "dataAttributes": [],
       "cssVars": []
     },
     "HoverCard": {

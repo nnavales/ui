@@ -549,6 +549,59 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     if (name === "ScrollArea") {
       addCase("horizontal", null, { orientation: "horizontal" }, "prop", { frameworkClass: null });
     }
+    if (name === "Field") {
+      // Replace generic cases with real Field cases.
+      cases.length = 0;
+      addCase("base", null, { title: "Email", htmlFor: "field-email" }, "base", { frameworkClass: null });
+      addCase("with description", null, { title: "Email", htmlFor: "field-email-desc", description: "We will never share your email." }, "prop", { frameworkClass: null });
+      addCase("error", null, { title: "Email", htmlFor: "field-email-err", error: "Enter a valid email address." }, "prop", { frameworkClass: null });
+      addCase("horizontal", null, { title: "Notifications", htmlFor: "field-notify", horizontal: true }, "layout", { frameworkClass: null });
+
+      for (const c of cases) {
+        const id = c.react.props.htmlFor || "field-demo";
+        const title = c.react.props.title || "Email";
+        const desc = c.react.props.description;
+        const err = c.react.props.error;
+        const horizontal = c.react.props.horizontal;
+        const isCheck = horizontal;
+        const isBase = c.id === "base";
+        if (isBase) {
+          c.vanilla = {
+            html: `<div class="field-group"><div class="field"><div class="field-content"><label class="field-title" for="field-name">Name</label></div><input id="field-name" class="input" type="text" placeholder="Jane Doe" /></div><div class="field"><div class="field-content"><label class="field-title" for="field-email">Email</label><p class="field-description">We will never share your email.</p></div><input id="field-email" class="input" type="email" placeholder="you@example.com" /></div></div>`,
+            code: `<div class="field-group">\n  <div class="field">\n    <div class="field-content">\n      <label class="field-title" for="name">Name</label>\n    </div>\n    <input id="name" class="input" type="text" placeholder="Jane Doe" />\n  </div>\n  <div class="field">\n    <div class="field-content">\n      <label class="field-title" for="email">Email</label>\n      <p class="field-description">We will never share your email.</p>\n    </div>\n    <input id="email" class="input" type="email" placeholder="you@example.com" />\n  </div>\n</div>`,
+          };
+          c.react.children = null;
+          c.svelte.children = null;
+          c.react.code = `import { Field, FieldGroup } from "ui-library/react";\n\n<FieldGroup>\n  <Field title="Name" htmlFor="name">\n    <input id="name" className="input" type="text" placeholder="Jane Doe" />\n  </Field>\n  <Field title="Email" htmlFor="email" description="We will never share your email.">\n    <input id="email" className="input" type="email" placeholder="you@example.com" />\n  </Field>\n</FieldGroup>`;
+          c.svelte.code = `<script>\n  import { Field, FieldGroup } from "ui-library/svelte";\n</script>\n\n<FieldGroup>\n  <Field title="Name" htmlFor="name">\n    <input id="name" class="input" type="text" placeholder="Jane Doe" />\n  </Field>\n  <Field title="Email" htmlFor="email" description="We will never share your email.">\n    <input id="email" class="input" type="email" placeholder="you@example.com" />\n  </Field>\n</FieldGroup>`;
+          c.svelte.props = { ...c.react.props };
+          continue;
+        }
+        const inputHtml = isCheck
+          ? `<input id="${id}" class="checkbox" type="checkbox" />`
+          : `<input id="${id}" class="input" type="email" placeholder="you@example.com" aria-invalid="${err ? "true" : "false"}"${err ? ` aria-describedby="${id}-error"` : ""} />`;
+        const descHtml = desc ? `<p class="field-description">${desc}</p>` : "";
+        const errHtml = err ? `<p class="field-error" id="${id}-error">${err}</p>` : "";
+        const cls = horizontal ? "field field-horizontal" : "field";
+        c.vanilla = {
+          html: `<div class="${cls}"><div class="field-content"><label class="field-title" for="${id}">${title}</label>${descHtml}</div>${inputHtml}${errHtml}</div>`,
+          code: `<div class="${cls}">\n  <div class="field-content">\n    <label class="field-title" for="${id}">${title}</label>${desc ? `\n    <p class="field-description">${desc}</p>` : ""}\n  </div>\n  ${inputHtml}${err ? `\n  <p class="field-error" id="${id}-error">${err}</p>` : ""}\n</div>`,
+        };
+        c.react.children = null;
+        c.svelte.children = null;
+        const propsLines = [`title=\"${title}\"`, `htmlFor=\"${id}\"`, desc ? `description=\"${desc}\"` : null, err ? `error=\"${err}\"` : null, horizontal ? "horizontal" : null].filter(Boolean);
+        const propsStr = propsLines.join(" ");
+        const inputReact = isCheck
+          ? `<input id=\"${id}\" className=\"checkbox\" type=\"checkbox\" />`
+          : `<input id=\"${id}\" className=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby=\"${id}-error\"` : ""} />`;
+        const inputSvelte = isCheck
+          ? `<input id=\"${id}\" class=\"checkbox\" type=\"checkbox\" />`
+          : `<input id=\"${id}\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby=\"${id}-error\"` : ""} />`;
+        c.react.code = `import { Field } from \"ui-library/react\";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
+        c.svelte.code = `<script>\n  import { Field } from \"ui-library/svelte\";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
+        c.svelte.props = { ...c.react.props };
+      }
+    }
     if (name === "Label") {
       addCase("required", "label-required", { required: true }, "variant", { frameworkClass: null });
       for (const c of cases) {

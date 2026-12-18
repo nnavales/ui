@@ -5,9 +5,13 @@ import { cx } from "./internal.js";
 export type FieldProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
   /** Title text. Rendered as a `<label>` when `htmlFor` is set, otherwise as a paragraph. */
   title?: ReactNode;
+  /** Associates the title label with a control id. */
   htmlFor?: string;
+  /** Helper text shown below the title. */
   description?: ReactNode;
+  /** Error message shown below the control. */
   error?: ReactNode;
+  /** Places title/content and control on the same row. */
   horizontal?: boolean;
   className?: string;
   /** The form control. Wire its `id` to `htmlFor` yourself when associating the title. */

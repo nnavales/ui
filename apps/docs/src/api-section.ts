@@ -356,6 +356,15 @@ export const apiSection = (component: string): string => {
 
   if (mainRows.length) groups.push(group("Props", table(["Name", "Type", "Default", "Description"], mainRows)));
 
-  // Single table only.
+  if (component === "Field" && framework !== "vanilla") {
+    const fgRows = [[
+      `<code class="code-inline">children</code>`,
+      typeCode(framework === "react" ? "ReactNode" : "Snippet"),
+      defaultCell("-"),
+      "Fields rendered inside the group.",
+    ]];
+    groups.push(group("FieldGroup", table(["Name", "Type", "Default", "Description"], fgRows)));
+  }
+
   return `<div class="stack" style="gap: var(--spacing-8)">\n<div class="stack" style="gap: var(--spacing-4)">\n${header.join("\n")}\n</div>${groups.length ? `\n<div class="stack" style="gap: var(--spacing-8)">\n${groups.join("\n")}\n</div>` : ""}\n</div>`;
 };

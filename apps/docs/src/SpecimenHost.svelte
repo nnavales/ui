@@ -90,6 +90,25 @@
       {children ?? "Save changes"}
     {/if}
   </UiSvelte.Button>
+{:else if componentName === "Field"}
+  {#if !props.horizontal && !props.error && !props.description}
+    <UiSvelte.FieldGroup>
+      <UiSvelte.Field title="Name" htmlFor="field-name">
+        <input id="field-name" class="input" type="text" placeholder="Jane Doe" />
+      </UiSvelte.Field>
+      <UiSvelte.Field title="Email" htmlFor="field-email" description="We will never share your email.">
+        <input id="field-email" class="input" type="email" placeholder="you@example.com" />
+      </UiSvelte.Field>
+    </UiSvelte.FieldGroup>
+  {:else}
+    <UiSvelte.Field {...props} htmlFor={(props as any).htmlFor || (props as any).for || "field-demo"}>
+      {#if props.horizontal}
+        <input id={(props as any).htmlFor || (props as any).for || "field-demo"} class="checkbox" type="checkbox" />
+      {:else}
+        <input id={(props as any).htmlFor || (props as any).for || "field-demo"} class="input" type="email" placeholder="you@example.com" aria-invalid={props.error ? "true" : "false"} />
+      {/if}
+    </UiSvelte.Field>
+  {/if}
 {:else if componentName === "Label"}
   <div class="stack" style="gap: var(--spacing-2)">
     <UiSvelte.Label {...props} for={(props as any).for || (props.required ? "label-demo-name" : "label-demo-email")}>{children ?? (props.required ? "Name" : "Email")}</UiSvelte.Label>

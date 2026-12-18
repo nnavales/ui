@@ -420,6 +420,7 @@
           "name": "htmlFor",
           "type": "string",
           "optional": true,
+          "description": "Associates the title label with a control id.",
           "values": [],
           "defaultValue": "-"
         },
@@ -427,6 +428,7 @@
           "name": "horizontal",
           "type": "boolean",
           "optional": true,
+          "description": "Places title/content and control on the same row.",
           "values": [],
           "defaultValue": "false"
         },

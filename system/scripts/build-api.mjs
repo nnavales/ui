@@ -1115,6 +1115,10 @@ for (const c of Object.values(components)) {
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled", "aria-expanded", "data-state"].includes(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
   }
+  if (c.name === "Field") {
+    c.dataAttributes = [];
+    c.classes = (c.classes || []).map((cl) => cl.name === "field-group" ? { ...cl, kind: "Layout", description: "Stack for grouping related fields." } : cl);
+  }
 }
 
 const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));

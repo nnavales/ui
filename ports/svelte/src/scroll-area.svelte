@@ -42,7 +42,6 @@
 <div
   tabindex={0}
   role="region"
-  aria-orientation={orientation}
   class={cx("scroll-area", className)}
   style={mergedStyle}
   use:mount={{

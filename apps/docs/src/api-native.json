@@ -2356,54 +2356,124 @@
     "Field": [
       {
         "id": "base",
-        "title": "Field",
+        "title": "base",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"field\"><label class=\"field-title\" for=\"field-demo\">Email</label><p class=\"field-description\">We will never share your email.</p><input id=\"field-demo\" class=\"input\" type=\"email\" placeholder=\"you@example.com\"></div>",
-          "code": "<div class=\"field\"><label class=\"field-title\" for=\"field-demo\">Email</label><p class=\"field-description\">We will never share your email.</p><input id=\"field-demo\" class=\"input\" type=\"email\" placeholder=\"you@example.com\"></div>"
+          "html": "<div class=\"field-group\"><div class=\"field\"><div class=\"field-content\"><label class=\"field-title\" for=\"field-name\">Name</label></div><input id=\"field-name\" class=\"input\" type=\"text\" placeholder=\"Jane Doe\" /></div><div class=\"field\"><div class=\"field-content\"><label class=\"field-title\" for=\"field-email\">Email</label><p class=\"field-description\">We will never share your email.</p></div><input id=\"field-email\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" /></div></div>",
+          "code": "<div class=\"field-group\">\n  <div class=\"field\">\n    <div class=\"field-content\">\n      <label class=\"field-title\" for=\"name\">Name</label>\n    </div>\n    <input id=\"name\" class=\"input\" type=\"text\" placeholder=\"Jane Doe\" />\n  </div>\n  <div class=\"field\">\n    <div class=\"field-content\">\n      <label class=\"field-title\" for=\"email\">Email</label>\n      <p class=\"field-description\">We will never share your email.</p>\n    </div>\n    <input id=\"email\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" />\n  </div>\n</div>"
         },
         "react": {
           "component": "Field",
           "props": {
-            "label": "Email"
+            "label": "Email",
+            "title": "Email",
+            "htmlFor": "field-email"
           },
-          "children": "Content",
-          "code": "import { Field } from \"ui-library/react\";\n\n<Field label=\"Email\">Content</Field>"
+          "children": null,
+          "code": "import { Field, FieldGroup } from \"ui-library/react\";\n\n<FieldGroup>\n  <Field title=\"Name\" htmlFor=\"name\">\n    <input id=\"name\" className=\"input\" type=\"text\" placeholder=\"Jane Doe\" />\n  </Field>\n  <Field title=\"Email\" htmlFor=\"email\" description=\"We will never share your email.\">\n    <input id=\"email\" className=\"input\" type=\"email\" placeholder=\"you@example.com\" />\n  </Field>\n</FieldGroup>"
         },
         "svelte": {
           "component": "Field",
           "props": {
-            "label": "Email"
+            "label": "Email",
+            "title": "Email",
+            "htmlFor": "field-email"
           },
           "children": null,
-          "code": "<script>\n  import { Field } from \"ui-library/svelte\";\n</script>\n\n<Field label=\"Email\" />"
+          "code": "<script>\n  import { Field, FieldGroup } from \"ui-library/svelte\";\n</script>\n\n<FieldGroup>\n  <Field title=\"Name\" htmlFor=\"name\">\n    <input id=\"name\" class=\"input\" type=\"text\" placeholder=\"Jane Doe\" />\n  </Field>\n  <Field title=\"Email\" htmlFor=\"email\" description=\"We will never share your email.\">\n    <input id=\"email\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" />\n  </Field>\n</FieldGroup>"
         }
       },
       {
-        "id": "class-field-horizontal",
-        "title": "field-horizontal",
-        "kind": "layout",
+        "id": "prop-title-email-htmlfor-field-email-desc-description-we-will-never-share-your-email",
+        "title": "with description",
+        "kind": "prop",
         "vanilla": {
-          "html": "<div class=\"field field-horizontal\"><label class=\"field-title\" for=\"field-demo\">Email</label><p class=\"field-description\">We will never share your email.</p><input id=\"field-demo\" class=\"input\" type=\"email\" placeholder=\"you@example.com\"></div>",
-          "code": "<div class=\"field field-horizontal\"><label class=\"field-title\" for=\"field-demo\">Email</label><p class=\"field-description\">We will never share your email.</p><input id=\"field-demo\" class=\"input\" type=\"email\" placeholder=\"you@example.com\"></div>"
+          "html": "<div class=\"field\"><div class=\"field-content\"><label class=\"field-title\" for=\"field-email-desc\">Email</label><p class=\"field-description\">We will never share your email.</p></div><input id=\"field-email-desc\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid=\"false\" /></div>",
+          "code": "<div class=\"field\">\n  <div class=\"field-content\">\n    <label class=\"field-title\" for=\"field-email-desc\">Email</label>\n    <p class=\"field-description\">We will never share your email.</p>\n  </div>\n  <input id=\"field-email-desc\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid=\"false\" />\n</div>"
         },
         "react": {
           "component": "Field",
           "props": {
             "label": "Email",
-            "className": "field-horizontal"
+            "title": "Email",
+            "htmlFor": "field-email-desc",
+            "description": "We will never share your email."
           },
-          "children": "Content",
-          "code": "import { Field } from \"ui-library/react\";\n\n<Field label=\"Email\" className=\"field-horizontal\">Content</Field>"
+          "children": null,
+          "code": "import { Field } from \"ui-library/react\";\n\n<Field title=\"Email\" htmlFor=\"field-email-desc\" description=\"We will never share your email.\">\n  <input id=\"field-email-desc\" className=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid={false} />\n</Field>"
         },
         "svelte": {
           "component": "Field",
           "props": {
             "label": "Email",
-            "class": "field-horizontal"
+            "title": "Email",
+            "htmlFor": "field-email-desc",
+            "description": "We will never share your email."
           },
           "children": null,
-          "code": "<script>\n  import { Field } from \"ui-library/svelte\";\n</script>\n\n<Field label=\"Email\" class=\"field-horizontal\" />"
+          "code": "<script>\n  import { Field } from \"ui-library/svelte\";\n</script>\n\n<Field title=\"Email\" htmlFor=\"field-email-desc\" description=\"We will never share your email.\">\n  <input id=\"field-email-desc\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid={false} />\n</Field>"
+        }
+      },
+      {
+        "id": "prop-title-email-htmlfor-field-email-err-error-enter-a-valid-email-address",
+        "title": "error",
+        "kind": "prop",
+        "vanilla": {
+          "html": "<div class=\"field\"><div class=\"field-content\"><label class=\"field-title\" for=\"field-email-err\">Email</label></div><input id=\"field-email-err\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid=\"true\" aria-describedby=\"field-email-err-error\" /><p class=\"field-error\" id=\"field-email-err-error\">Enter a valid email address.</p></div>",
+          "code": "<div class=\"field\">\n  <div class=\"field-content\">\n    <label class=\"field-title\" for=\"field-email-err\">Email</label>\n  </div>\n  <input id=\"field-email-err\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid=\"true\" aria-describedby=\"field-email-err-error\" />\n  <p class=\"field-error\" id=\"field-email-err-error\">Enter a valid email address.</p>\n</div>"
+        },
+        "react": {
+          "component": "Field",
+          "props": {
+            "label": "Email",
+            "title": "Email",
+            "htmlFor": "field-email-err",
+            "error": "Enter a valid email address."
+          },
+          "children": null,
+          "code": "import { Field } from \"ui-library/react\";\n\n<Field title=\"Email\" htmlFor=\"field-email-err\" error=\"Enter a valid email address.\">\n  <input id=\"field-email-err\" className=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid={true} aria-describedby=\"field-email-err-error\" />\n</Field>"
+        },
+        "svelte": {
+          "component": "Field",
+          "props": {
+            "label": "Email",
+            "title": "Email",
+            "htmlFor": "field-email-err",
+            "error": "Enter a valid email address."
+          },
+          "children": null,
+          "code": "<script>\n  import { Field } from \"ui-library/svelte\";\n</script>\n\n<Field title=\"Email\" htmlFor=\"field-email-err\" error=\"Enter a valid email address.\">\n  <input id=\"field-email-err\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" aria-invalid={true} aria-describedby=\"field-email-err-error\" />\n</Field>"
+        }
+      },
+      {
+        "id": "prop-title-notifications-htmlfor-field-notify-horizontal-true",
+        "title": "horizontal",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"field field-horizontal\"><div class=\"field-content\"><label class=\"field-title\" for=\"field-notify\">Notifications</label></div><input id=\"field-notify\" class=\"checkbox\" type=\"checkbox\" /></div>",
+          "code": "<div class=\"field field-horizontal\">\n  <div class=\"field-content\">\n    <label class=\"field-title\" for=\"field-notify\">Notifications</label>\n  </div>\n  <input id=\"field-notify\" class=\"checkbox\" type=\"checkbox\" />\n</div>"
+        },
+        "react": {
+          "component": "Field",
+          "props": {
+            "label": "Email",
+            "title": "Notifications",
+            "htmlFor": "field-notify",
+            "horizontal": true
+          },
+          "children": null,
+          "code": "import { Field } from \"ui-library/react\";\n\n<Field title=\"Notifications\" htmlFor=\"field-notify\" horizontal>\n  <input id=\"field-notify\" className=\"checkbox\" type=\"checkbox\" />\n</Field>"
+        },
+        "svelte": {
+          "component": "Field",
+          "props": {
+            "label": "Email",
+            "title": "Notifications",
+            "htmlFor": "field-notify",
+            "horizontal": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Field } from \"ui-library/svelte\";\n</script>\n\n<Field title=\"Notifications\" htmlFor=\"field-notify\" horizontal>\n  <input id=\"field-notify\" class=\"checkbox\" type=\"checkbox\" />\n</Field>"
         }
       }
     ],

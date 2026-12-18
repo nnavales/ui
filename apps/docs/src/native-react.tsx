@@ -188,13 +188,37 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       );
     }
   }
+  if (component === "Field") {
+    const { Field: F, FieldGroup } = UiReact as any;
+    const p = spec.props as any;
+    const id = p.htmlFor || "field-demo";
+    const horizontal = Boolean(p.horizontal);
+    const err = p.error as string | undefined;
+    const isBase = !horizontal && !err && !p.description;
+    if (isBase) {
+      return createElement(
+        FieldGroup || "div",
+        { className: "field-group" },
+        createElement(F as never, { title: "Name", htmlFor: "field-name" },
+          createElement("input", { id: "field-name", className: "input", type: "text", placeholder: "Jane Doe" })
+        ),
+        createElement(F as never, { title: "Email", htmlFor: "field-email", description: "We will never share your email." },
+          createElement("input", { id: "field-email", className: "input", type: "email", placeholder: "you@example.com" })
+        ),
+      );
+    }
+    const input = horizontal
+      ? createElement("input", { id, className: "checkbox", type: "checkbox" })
+      : createElement("input", { id, className: "input", type: "email", placeholder: "you@example.com", "aria-invalid": err ? "true" : "false" });
+    return createElement(F as never, { ...p, htmlFor: id }, input);
+  }
   if (component === "Label") {
     const { Label: Lbl } = UiReact;
     const p = spec.props as UiReact.LabelProps & { htmlFor?: string; for?: string };
     const id = (p.htmlFor as string) || (p.required ? "label-demo-name" : "label-demo-email");
     const label = (spec.children as string) || (p.required ? "Name" : "Email");
     return (
-      <div className="stack" style={{ gap: "var(--spacing-2)" } as React.CSSProperties}>
+      <div className="stack" style={{ gap: "var(--spacing-2)" } as any}>
         <Lbl {...p} htmlFor={id}>{label}</Lbl>
         <input className="input" id={id} type={p.required ? "text" : "email"} placeholder={p.required ? "Your name" : "you@example.com"} required={Boolean(p.required)} />
       </div>
