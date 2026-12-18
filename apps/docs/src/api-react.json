@@ -555,7 +555,7 @@
           "name": "value",
           "type": "number | readonly number[]",
           "optional": true,
-          "description": "Controlled value: one number per thumb. Synced through the engine when it changes.",
+          "description": "Controlled value. One number per thumb; use an array for a range. Values can be decimals.",
           "values": [],
           "defaultValue": "-"
         },
@@ -579,6 +579,14 @@
           "optional": true,
           "values": [],
           "defaultValue": "100"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": "Step increment. When set, values snap to this interval.",
+          "values": [],
+          "defaultValue": "-"
         },
         {
           "name": "orientation",
@@ -668,19 +676,12 @@
           "defaultValue": "false"
         },
         {
-          "name": "searchPlaceholder",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "searchInputProps",
-          "type": "Omit<InputHTMLAttributes<HTMLInputElement>, \"className\" | \"type\">",
+          "name": "size",
+          "type": "\"sm\" | \"lg\"",
           "optional": true,
           "values": [
-            "className",
-            "type"
+            "sm",
+            "lg"
           ],
           "defaultValue": "-"
         },

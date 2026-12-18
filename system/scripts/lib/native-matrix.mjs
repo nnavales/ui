@@ -490,7 +490,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -538,6 +538,11 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (name === "Label" && propName === "required") continue;
       if (name === "Callout" && propName === "tone") continue;
       if (name === "Button" && (propName === "variant" || propName === "size")) continue;
+      if (name === "Input" && propName === "size") continue;
+      if (name === "Textarea" && propName === "size") continue;
+      if (name === "Checkbox" || name === "Radio" || name === "Switch") continue;
+      if (name === "Slider" && propName === "orientation") continue;
+      if (name === "Select") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -552,7 +557,8 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     if (name === "Field") {
       // Replace generic cases with real Field cases.
       cases.length = 0;
-      addCase("base", null, { title: "Email", htmlFor: "field-email" }, "base", { frameworkClass: null });
+      seen.clear();
+      addCase("Field", null, { title: "Email", htmlFor: "field-email" }, "base", { frameworkClass: null });
       addCase("with description", null, { title: "Email", htmlFor: "field-email-desc", description: "We will never share your email." }, "prop", { frameworkClass: null });
       addCase("error", null, { title: "Email", htmlFor: "field-email-err", error: "Enter a valid email address." }, "prop", { frameworkClass: null });
       addCase("horizontal", null, { title: "Notifications", htmlFor: "field-notify", horizontal: true }, "layout", { frameworkClass: null });
@@ -602,9 +608,181 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.props = { ...c.react.props };
       }
     }
+    if (name === "Select") {
+      cases.length = 0;
+      seen.clear();
+      const items = [
+        { value: "apple", label: "Apple" },
+        { value: "banana", label: "Banana" },
+        { value: "cherry", label: "Cherry" },
+      ];
+      const grouped = [
+        { label: "Fruits", items: [{ value: "apple", label: "Apple" }, { value: "banana", label: "Banana" }] },
+        { label: "Vegetables", items: [{ value: "carrot", label: "Carrot" }, { value: "lettuce", label: "Lettuce" }] },
+      ];
+      const longItems = Array.from({ length: 12 }, (_, i) => ({ value: `item-${i + 1}`, label: `Option ${i + 1}` }));
+      addCase("Select", null, { items, placeholder: "Select a fruit", label: "Fruit" }, "base", { frameworkClass: null });
+      addCase("sm", null, { items, placeholder: "Select a fruit", label: "Fruit", size: "sm" }, "size", { frameworkClass: null });
+      addCase("lg", null, { items, placeholder: "Select a fruit", label: "Fruit", size: "lg" }, "size", { frameworkClass: null });
+      addCase("searchable", null, { items, placeholder: "Select a fruit", label: "Fruit", searchable: true }, "prop", { frameworkClass: null });
+      addCase("grouped", null, { groups: grouped, placeholder: "Select food", label: "Food" }, "content", { frameworkClass: null });
+      addCase("long list", null, { items: longItems, placeholder: "Select option", label: "Option" }, "content", { frameworkClass: null });
+      addCase("disabled", null, { items, placeholder: "Select a fruit", label: "Fruit", disabled: true }, "state", { frameworkClass: null });
+      addCase("invalid", null, { items, placeholder: "Select a fruit", label: "Fruit", invalid: true }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const p = c.react.props;
+        const searchable = Boolean(p.searchable);
+        const disabled = Boolean(p.disabled);
+        const invalid = Boolean(p.invalid);
+        const placeholder = p.placeholder || "Select";
+        const label = p.label || "Select";
+        const caseItems = (p.items || []);
+        const caseGroups = p.groups || null;
+        const searchHtml = searchable ? `<div class="select-search"><input class="input" type="search" placeholder="Search..." /></div>` : "";
+        const groupsForHtml = caseGroups || [{ label: null, items: caseItems }];
+        const groupsHtml = groupsForHtml.map((g) => {
+          const labelHtml = g.label ? `<div class="select-group-label">${g.label}</div>` : "";
+          const itemsHtml = g.items.map((it) => `<div class="select-item" role="option" data-value="${it.value}">${it.label}</div>`).join("");
+          return `<div class="select-group">${labelHtml}${itemsHtml}</div>`;
+        }).join("");
+        const groupsCode = groupsForHtml.map((g) => {
+          const labelHtml = g.label ? `      <div class="select-group-label">${g.label}</div>\n` : "";
+          const itemsHtml = g.items.map((it) => `      <div class="select-item" role="option" data-value="${it.value}">${it.label}</div>`).join("\n");
+          return `    <div class="select-group">\n${labelHtml}${itemsHtml}\n    </div>`;
+        }).join("\n");
+        const size = p.size;
+        const sizeCls = size ? ` select-${size}` : "";
+        const rootAttrs = ` class="select${sizeCls}" placeholder="${placeholder}"${disabled ? ' aria-disabled="true"' : ""}${invalid ? ' aria-invalid="true"' : ""}`;
+        c.vanilla = {
+          html: `<div${rootAttrs}>${searchHtml}${groupsHtml}</div>`,
+          code: `<div class="select${sizeCls}" placeholder="${placeholder}"${disabled ? ' aria-disabled="true"' : ""}${invalid ? ' aria-invalid="true"' : ""}>\n${searchable ? '  <div class="select-search">\n    <input class="input" type="search" placeholder="Search..." />\n  </div>\n' : ''}${groupsCode}\n</div>\n\n<script>\n  import { Select } from "ui-library";\n  Select.init(document);\n</script>`,
+        };
+        c.react.children = null;
+        c.svelte.children = null;
+        const extra = `${size ? ` size="${size}"` : ""}${searchable ? " searchable" : ""}${disabled ? " disabled" : ""}${invalid ? " invalid" : ""}`;
+        const dataName = caseGroups ? "groups" : "items";
+        const dataVal = caseGroups || caseItems;
+        const dataLiteral = JSON.stringify(dataVal, null, 2);
+        const dataLiteralSvelte = JSON.stringify(dataVal, null, 4).replace(/\n/g, "\n  ");
+        c.react.props = caseGroups
+          ? { groups: caseGroups, placeholder, label, ...(size ? { size } : {}), ...(searchable ? { searchable: true } : {}), ...(disabled ? { disabled: true } : {}), ...(invalid ? { invalid: true } : {}) }
+          : { items: caseItems, placeholder, label, ...(size ? { size } : {}), ...(searchable ? { searchable: true } : {}), ...(disabled ? { disabled: true } : {}), ...(invalid ? { invalid: true } : {}) };
+        c.svelte.props = { ...c.react.props };
+        c.react.code = `import { Select } from "ui-library/react";\n\nconst ${dataName} = ${dataLiteral};\n\n<Select ${dataName}={${dataName}} placeholder="${placeholder}" label="${label}"${extra} />`;
+        c.svelte.code = `<script>\n  import { Select } from "ui-library/svelte";\n\n  const ${dataName} = ${dataLiteralSvelte};\n</script>\n\n<Select {${dataName}} placeholder="${placeholder}" label="${label}"${extra} />`;
+      }
+    }
+    if (name === "Slider") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Slider", null, { defaultValue: 35, "aria-label": "Volume" }, "base", { frameworkClass: null });
+      addCase("step", null, { defaultValue: 40, step: 4, min: 0, max: 100, "aria-label": "Volume" }, "prop", { frameworkClass: null });
+      addCase("range", null, { defaultValue: [25, 75], "aria-label": "Price range" }, "state", { frameworkClass: null });
+      addCase("vertical", null, { defaultValue: 35, orientation: "vertical", "aria-label": "Volume" }, "layout", { frameworkClass: null });
+      addCase("disabled", null, { defaultValue: 35, disabled: true, "aria-label": "Volume" }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const val = c.react.props.defaultValue;
+        const valueStr = Array.isArray(val) ? val.join(",") : String(val ?? 35);
+        const vertical = c.react.props.orientation === "vertical";
+        const disabled = Boolean(c.react.props.disabled);
+        const step = c.react.props.step;
+        const label = c.react.props["aria-label"] || "Volume";
+        const attrs = ` data-min="0" data-max="100" data-value="${valueStr}" aria-label="${label}"${step !== undefined ? ` data-step="${step}"` : ""}${vertical ? ' aria-orientation="vertical"' : ""}${disabled ? ' aria-disabled="true"' : ""}`;
+        const style = vertical ? ' style="height: calc(var(--u) * 40)"' : "";
+        c.vanilla = {
+          html: `<div class="stack" style="gap: var(--spacing-2); width: 100%"><div class="cluster" style="justify-content: space-between"><span class="caption">Value</span><span class="caption" data-slider-value>${valueStr}</span></div><div class="slider"${attrs}${style}></div></div>`,
+          code: `<div class="slider" data-min="0" data-max="100" data-value="${valueStr}" aria-label="${label}"${step !== undefined ? ` data-step="${step}"` : ""}${vertical ? ' aria-orientation="vertical"' : ""}${disabled ? ' aria-disabled="true"' : ""}></div>\n\n<script>\n  import { Slider } from "ui-library";\n  Slider.init(document);\n</script>`,
+        };
+        c.react.props = { defaultValue: val, "aria-label": label, ...(step !== undefined ? { step } : {}), ...(vertical ? { orientation: "vertical" } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.svelte.props = { ...c.react.props };
+        c.react.children = null;
+        c.svelte.children = null;
+        const valProp = Array.isArray(val) ? `{[${val.join(", ")}]}` : `{${val}}`;
+        const extra = `${step !== undefined ? ` step={${step}}` : ""}${vertical ? ' orientation="vertical"' : ""}${disabled ? " disabled" : ""}`;
+        c.react.code = `import { Slider } from "ui-library/react";\n\n<Slider defaultValue=${valProp} aria-label="${label}"${extra} />`;
+        c.svelte.code = `<script>\n  import { Slider } from "ui-library/svelte";\n</script>\n\n<Slider defaultValue=${valProp} aria-label="${label}"${extra} />`;
+      }
+    }
+    if (name === "Switch") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Switch", null, {}, "base", { frameworkClass: null });
+      addCase("checked", null, { defaultChecked: true }, "state", { frameworkClass: null });
+      addCase("disabled", null, { disabled: true }, "state", { frameworkClass: null });
+      addCase("disabled checked", null, { defaultChecked: true, disabled: true }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const checked = Boolean(c.react.props.defaultChecked);
+        const disabled = Boolean(c.react.props.disabled);
+        const attrs = `${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
+        c.vanilla = {
+          html: `<label class="label"><input type="checkbox" class="switch" role="switch"${attrs} /> Airplane mode</label>`,
+          code: `<label class="label">\n  <input type="checkbox" class="switch" role="switch"${attrs} />\n  Airplane mode\n</label>`,
+        };
+        c.react.props = { ...(checked ? { defaultChecked: true } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.svelte.props = { ...(checked ? { checked: true } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.react.children = null;
+        c.svelte.children = null;
+        const rprops = `${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
+        const sprops = `${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
+        c.react.code = `import { Switch } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Switch${rprops} />\n  Airplane mode\n</label>`;
+        c.svelte.code = `<script>\n  import { Switch } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Switch${sprops} />\n  Airplane mode\n</label>`;
+      }
+    }
+    if (name === "Radio") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Radio", null, { name: "radio-demo" }, "base", { frameworkClass: null });
+      addCase("checked", null, { name: "radio-demo-checked", defaultChecked: true }, "state", { frameworkClass: null });
+      addCase("disabled", null, { name: "radio-demo-disabled", disabled: true }, "state", { frameworkClass: null });
+      addCase("disabled checked", null, { name: "radio-demo-disabled-checked", defaultChecked: true, disabled: true }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const checked = Boolean(c.react.props.defaultChecked);
+        const disabled = Boolean(c.react.props.disabled);
+        const nameAttr = c.react.props.name || "radio-demo";
+        const attrs = ` name="${nameAttr}"${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
+        c.vanilla = {
+          html: `<label class="label"><input type="radio" class="radio"${attrs} /> Option</label>`,
+          code: `<label class="label">\n  <input type="radio" class="radio"${attrs} />\n  Option\n</label>`,
+        };
+        c.react.props = { name: nameAttr, ...(checked ? { defaultChecked: true } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.svelte.props = { name: nameAttr, ...(checked ? { checked: true } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.react.children = null;
+        c.svelte.children = null;
+        const rprops = ` name=\"${nameAttr}\"${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
+        const sprops = ` name=\"${nameAttr}\"${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
+        c.react.code = `import { Radio } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Radio${rprops} />\n  Option\n</label>`;
+        c.svelte.code = `<script>\n  import { Radio } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Radio${sprops} />\n  Option\n</label>`;
+      }
+    }
+    if (name === "Checkbox") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Checkbox", null, {}, "base", { frameworkClass: null });
+      addCase("checked", null, { defaultChecked: true }, "state", { frameworkClass: null });
+      addCase("disabled", null, { disabled: true }, "state", { frameworkClass: null });
+      addCase("disabled checked", null, { defaultChecked: true, disabled: true }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const checked = Boolean(c.react.props.defaultChecked);
+        const disabled = Boolean(c.react.props.disabled);
+        const attrs = `${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
+        c.vanilla = {
+          html: `<label class="label"><input type="checkbox" class="checkbox"${attrs} /> Accept terms</label>`,
+          code: `<label class="label">\n  <input type="checkbox" class="checkbox"${attrs} />\n  Accept terms\n</label>`,
+        };
+        c.react.props = { ...(checked ? { defaultChecked: true } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.svelte.props = { ...(checked ? { checked: true } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.react.children = null;
+        c.svelte.children = null;
+        const rprops = `${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
+        const sprops = `${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
+        c.react.code = `import { Checkbox } from "ui-library/react";\n\n<label className="label">\n  <Checkbox${rprops} />\n  Accept terms\n</label>`;
+        c.svelte.code = `<script>\n  import { Checkbox } from "ui-library/svelte";\n</script>\n\n<label class="label">\n  <Checkbox${sprops} />\n  Accept terms\n</label>`;
+      }
+    }
     if (name === "Textarea") {
       cases.length = 0;
-      addCase("base", null, { placeholder: "Write a message..." }, "base", { frameworkClass: null });
+      seen.clear();
+      addCase("Textarea", null, { placeholder: "Write a message..." }, "base", { frameworkClass: null });
       addCase("sm", null, { size: "sm", placeholder: "Small" }, "size", { frameworkClass: null });
       addCase("lg", null, { size: "lg", placeholder: "Large" }, "size", { frameworkClass: null });
       addCase("invalid", null, { placeholder: "Invalid message", "aria-invalid": "true" }, "state", { frameworkClass: null });
@@ -633,7 +811,8 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     if (name === "Input") {
       // Replace generic class/prop dupes with clean cases.
       cases.length = 0;
-      addCase("base", null, { placeholder: "Email" }, "base", { frameworkClass: null });
+      seen.clear();
+      addCase("Input", null, { placeholder: "Email" }, "base", { frameworkClass: null });
       addCase("sm", null, { size: "sm", placeholder: "Small" }, "size", { frameworkClass: null });
       addCase("lg", null, { size: "lg", placeholder: "Large" }, "size", { frameworkClass: null });
       addCase("invalid", null, { placeholder: "Invalid email", "aria-invalid": "true" }, "state", { frameworkClass: null });

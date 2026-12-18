@@ -9,11 +9,13 @@
   export type { SliderChangeDetail, SliderController };
 
   export interface SliderProps extends Omit<HTMLAttributes, "class"> {
-    /** Controlled value: one number per thumb. Synced through the engine when changed. */
+    /** Controlled value. One number per thumb; use an array for a range. Values can be decimals. */
     value?: number | readonly number[];
     defaultValue?: number | readonly number[];
     min?: number;
     max?: number;
+    /** Step increment. When set, values snap to this interval. */
+    step?: number;
     orientation?: "horizontal" | "vertical";
     disabled?: boolean;
     onValueChange?: (detail: SliderChangeDetail) => void;
@@ -32,6 +34,7 @@
     defaultValue,
     min = 0,
     max = 100,
+    step,
     orientation = "horizontal",
     disabled = false,
     onValueChange,
@@ -47,7 +50,7 @@
 
   const initialValues = untrack(() => toValues(value ?? defaultValue));
   const structureKey = $derived(
-    [min, max, orientation, disabled, initialValues.length].join(":"),
+    [min, max, step, orientation, disabled, initialValues.length].join(":"),
   );
 
   const mount = createUiAction(SliderEngine);
@@ -64,6 +67,7 @@
   data-value={initialValues.join(",")}
   data-min={min}
   data-max={max}
+  data-step={step}
   aria-orientation={orientation === "vertical" ? "vertical" : undefined}
   aria-disabled={disabled || undefined}
   use:mount={{

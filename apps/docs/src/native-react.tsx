@@ -188,6 +188,52 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       );
     }
   }
+  if (component === "Slider") {
+    const { Slider: Sl } = UiReact;
+    const p = spec.props as any;
+    const vertical = p.orientation === "vertical";
+    function SliderDemo() {
+      const [val, setVal] = useState<number | number[]>(p.defaultValue ?? 35);
+      const label = Array.isArray(val) ? val.join(", ") : String(val);
+      return (
+        <div className="stack" style={{ gap: "var(--spacing-2)", width: "100%" } as any}>
+          <div className="cluster" style={{ justifyContent: "space-between" } as any}>
+            <span className="caption">Value</span>
+            <span className="caption">{label}</span>
+          </div>
+          <Sl {...p} value={val} onValueChange={(d: any) => setVal(Array.isArray(d.values) ? [...d.values] : d.values)} style={vertical ? { height: "calc(var(--u) * 40)" } : undefined} />
+        </div>
+      );
+    }
+    return <SliderDemo />;
+  }
+  if (component === "Switch") {
+    const { Switch: Sw } = UiReact;
+    return (
+      <label className="label">
+        <Sw {...(spec.props as any)} />
+        {" Airplane mode"}
+      </label>
+    );
+  }
+  if (component === "Radio") {
+    const { Radio: R } = UiReact;
+    return (
+      <label className="label">
+        <R {...(spec.props as any)} />
+        {" Option"}
+      </label>
+    );
+  }
+  if (component === "Checkbox") {
+    const { Checkbox: Cb } = UiReact;
+    return (
+      <label className="label">
+        <Cb {...(spec.props as any)} />
+        {" Accept terms"}
+      </label>
+    );
+  }
   if (component === "Field") {
     const { Field: F, FieldGroup } = UiReact as any;
     const p = spec.props as any;

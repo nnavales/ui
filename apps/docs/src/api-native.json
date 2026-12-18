@@ -1279,20 +1279,97 @@
         "title": "Checkbox",
         "kind": "base",
         "vanilla": {
-          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"checkbox\"> Accept terms</label>",
-          "code": "<label class=\"label\"><input type=\"checkbox\" class=\"checkbox\"> Accept terms</label>"
+          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"checkbox\" /> Accept terms</label>",
+          "code": "<label class=\"label\">\n  <input type=\"checkbox\" class=\"checkbox\" />\n  Accept terms\n</label>"
         },
         "react": {
           "component": "Checkbox",
           "props": {},
           "children": null,
-          "code": "import { Checkbox } from \"ui-library/react\";\n\n<Checkbox />"
+          "code": "import { Checkbox } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Checkbox />\n  Accept terms\n</label>"
         },
         "svelte": {
           "component": "Checkbox",
           "props": {},
           "children": null,
-          "code": "<script>\n  import { Checkbox } from \"ui-library/svelte\";\n</script>\n\n<Checkbox />"
+          "code": "<script>\n  import { Checkbox } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Checkbox />\n  Accept terms\n</label>"
+        }
+      },
+      {
+        "id": "prop-defaultchecked-true",
+        "title": "checked",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"checkbox\" checked /> Accept terms</label>",
+          "code": "<label class=\"label\">\n  <input type=\"checkbox\" class=\"checkbox\" checked />\n  Accept terms\n</label>"
+        },
+        "react": {
+          "component": "Checkbox",
+          "props": {
+            "defaultChecked": true
+          },
+          "children": null,
+          "code": "import { Checkbox } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Checkbox defaultChecked />\n  Accept terms\n</label>"
+        },
+        "svelte": {
+          "component": "Checkbox",
+          "props": {
+            "checked": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Checkbox } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Checkbox checked />\n  Accept terms\n</label>"
+        }
+      },
+      {
+        "id": "prop-disabled-true",
+        "title": "disabled",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"checkbox\" disabled /> Accept terms</label>",
+          "code": "<label class=\"label\">\n  <input type=\"checkbox\" class=\"checkbox\" disabled />\n  Accept terms\n</label>"
+        },
+        "react": {
+          "component": "Checkbox",
+          "props": {
+            "disabled": true
+          },
+          "children": null,
+          "code": "import { Checkbox } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Checkbox disabled />\n  Accept terms\n</label>"
+        },
+        "svelte": {
+          "component": "Checkbox",
+          "props": {
+            "disabled": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Checkbox } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Checkbox disabled />\n  Accept terms\n</label>"
+        }
+      },
+      {
+        "id": "prop-defaultchecked-true-disabled-true",
+        "title": "disabled checked",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"checkbox\" checked disabled /> Accept terms</label>",
+          "code": "<label class=\"label\">\n  <input type=\"checkbox\" class=\"checkbox\" checked disabled />\n  Accept terms\n</label>"
+        },
+        "react": {
+          "component": "Checkbox",
+          "props": {
+            "defaultChecked": true,
+            "disabled": true
+          },
+          "children": null,
+          "code": "import { Checkbox } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Checkbox defaultChecked disabled />\n  Accept terms\n</label>"
+        },
+        "svelte": {
+          "component": "Checkbox",
+          "props": {
+            "checked": true,
+            "disabled": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Checkbox } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Checkbox checked disabled />\n  Accept terms\n</label>"
         }
       }
     ],
@@ -2356,7 +2433,7 @@
     "Field": [
       {
         "id": "base",
-        "title": "base",
+        "title": "Field",
         "kind": "base",
         "vanilla": {
           "html": "<div class=\"field-group\"><div class=\"field\"><div class=\"field-content\"><label class=\"field-title\" for=\"field-name\">Name</label></div><input id=\"field-name\" class=\"input\" type=\"text\" placeholder=\"Jane Doe\" /></div><div class=\"field\"><div class=\"field-content\"><label class=\"field-title\" for=\"field-email\">Email</label><p class=\"field-description\">We will never share your email.</p></div><input id=\"field-email\" class=\"input\" type=\"email\" placeholder=\"you@example.com\" /></div></div>",
@@ -3149,7 +3226,7 @@
     "Input": [
       {
         "id": "base",
-        "title": "base",
+        "title": "Input",
         "kind": "base",
         "vanilla": {
           "html": "<input class=\"input\" type=\"email\" placeholder=\"Email\" />",
@@ -3844,20 +3921,107 @@
         "title": "Radio",
         "kind": "base",
         "vanilla": {
-          "html": "<label class=\"label\"><input type=\"radio\" class=\"radio\" name=\"radio-demo\"> Option A</label>",
-          "code": "<label class=\"label\"><input type=\"radio\" class=\"radio\" name=\"radio-demo\"> Option A</label>"
+          "html": "<label class=\"label\"><input type=\"radio\" class=\"radio\" name=\"radio-demo\" /> Option</label>",
+          "code": "<label class=\"label\">\n  <input type=\"radio\" class=\"radio\" name=\"radio-demo\" />\n  Option\n</label>"
         },
         "react": {
           "component": "Radio",
-          "props": {},
+          "props": {
+            "name": "radio-demo"
+          },
           "children": null,
-          "code": "import { Radio } from \"ui-library/react\";\n\n<Radio />"
+          "code": "import { Radio } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Radio name=\"radio-demo\" />\n  Option\n</label>"
         },
         "svelte": {
           "component": "Radio",
-          "props": {},
+          "props": {
+            "name": "radio-demo"
+          },
           "children": null,
-          "code": "<script>\n  import { Radio } from \"ui-library/svelte\";\n</script>\n\n<Radio />"
+          "code": "<script>\n  import { Radio } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Radio name=\"radio-demo\" />\n  Option\n</label>"
+        }
+      },
+      {
+        "id": "prop-name-radio-demo-checked-defaultchecked-true",
+        "title": "checked",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"radio\" class=\"radio\" name=\"radio-demo-checked\" checked /> Option</label>",
+          "code": "<label class=\"label\">\n  <input type=\"radio\" class=\"radio\" name=\"radio-demo-checked\" checked />\n  Option\n</label>"
+        },
+        "react": {
+          "component": "Radio",
+          "props": {
+            "name": "radio-demo-checked",
+            "defaultChecked": true
+          },
+          "children": null,
+          "code": "import { Radio } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Radio name=\"radio-demo-checked\" defaultChecked />\n  Option\n</label>"
+        },
+        "svelte": {
+          "component": "Radio",
+          "props": {
+            "name": "radio-demo-checked",
+            "checked": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Radio } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Radio name=\"radio-demo-checked\" checked />\n  Option\n</label>"
+        }
+      },
+      {
+        "id": "prop-name-radio-demo-disabled-disabled-true",
+        "title": "disabled",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"radio\" class=\"radio\" name=\"radio-demo-disabled\" disabled /> Option</label>",
+          "code": "<label class=\"label\">\n  <input type=\"radio\" class=\"radio\" name=\"radio-demo-disabled\" disabled />\n  Option\n</label>"
+        },
+        "react": {
+          "component": "Radio",
+          "props": {
+            "name": "radio-demo-disabled",
+            "disabled": true
+          },
+          "children": null,
+          "code": "import { Radio } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Radio name=\"radio-demo-disabled\" disabled />\n  Option\n</label>"
+        },
+        "svelte": {
+          "component": "Radio",
+          "props": {
+            "name": "radio-demo-disabled",
+            "disabled": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Radio } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Radio name=\"radio-demo-disabled\" disabled />\n  Option\n</label>"
+        }
+      },
+      {
+        "id": "prop-name-radio-demo-disabled-checked-defaultchecked-true-disabled-true",
+        "title": "disabled checked",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"radio\" class=\"radio\" name=\"radio-demo-disabled-checked\" checked disabled /> Option</label>",
+          "code": "<label class=\"label\">\n  <input type=\"radio\" class=\"radio\" name=\"radio-demo-disabled-checked\" checked disabled />\n  Option\n</label>"
+        },
+        "react": {
+          "component": "Radio",
+          "props": {
+            "name": "radio-demo-disabled-checked",
+            "defaultChecked": true,
+            "disabled": true
+          },
+          "children": null,
+          "code": "import { Radio } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Radio name=\"radio-demo-disabled-checked\" defaultChecked disabled />\n  Option\n</label>"
+        },
+        "svelte": {
+          "component": "Radio",
+          "props": {
+            "name": "radio-demo-disabled-checked",
+            "checked": true,
+            "disabled": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Radio } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Radio name=\"radio-demo-disabled-checked\" checked disabled />\n  Option\n</label>"
         }
       }
     ],
@@ -3915,8 +4079,8 @@
         "title": "Select",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"select\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"select\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
+          "html": "<div class=\"select\" placeholder=\"Select a fruit\"><div class=\"select-group\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
+          "code": "<div class=\"select\" placeholder=\"Select a fruit\">\n    <div class=\"select-group\">\n      <div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div>\n    </div>\n</div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
         },
         "react": {
           "component": "Select",
@@ -3935,10 +4099,11 @@
                 "label": "Cherry"
               }
             ],
-            "placeholder": "Select a fruit"
+            "placeholder": "Select a fruit",
+            "label": "Fruit"
           },
-          "children": "Content",
-          "code": "import { Select } from \"ui-library/react\";\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\">Content</Select>"
+          "children": null,
+          "code": "import { Select } from \"ui-library/react\";\n\nconst items = [\n  {\n    \"value\": \"apple\",\n    \"label\": \"Apple\"\n  },\n  {\n    \"value\": \"banana\",\n    \"label\": \"Banana\"\n  },\n  {\n    \"value\": \"cherry\",\n    \"label\": \"Cherry\"\n  }\n];\n\n<Select items={items} placeholder=\"Select a fruit\" label=\"Fruit\" />"
         },
         "svelte": {
           "component": "Select",
@@ -3957,19 +4122,20 @@
                 "label": "Cherry"
               }
             ],
-            "placeholder": "Select a fruit"
+            "placeholder": "Select a fruit",
+            "label": "Fruit"
           },
           "children": null,
-          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n</script>\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" />"
+          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n\n  const items = [\n      {\n          \"value\": \"apple\",\n          \"label\": \"Apple\"\n      },\n      {\n          \"value\": \"banana\",\n          \"label\": \"Banana\"\n      },\n      {\n          \"value\": \"cherry\",\n          \"label\": \"Cherry\"\n      }\n  ];\n</script>\n\n<Select {items} placeholder=\"Select a fruit\" label=\"Fruit\" />"
         }
       },
       {
-        "id": "class-select-lg",
-        "title": "select-lg",
+        "id": "prop-items-object-object-object-object-object-object-placeholder-select-a-fruit-label-fruit-size-sm",
+        "title": "sm",
         "kind": "size",
         "vanilla": {
-          "html": "<div class=\"select select-lg\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"select select-lg\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
+          "html": "<div class=\"select select-sm\" placeholder=\"Select a fruit\"><div class=\"select-group\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
+          "code": "<div class=\"select select-sm\" placeholder=\"Select a fruit\">\n    <div class=\"select-group\">\n      <div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div>\n    </div>\n</div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
         },
         "react": {
           "component": "Select",
@@ -3989,10 +4155,11 @@
               }
             ],
             "placeholder": "Select a fruit",
-            "className": "select-lg"
+            "label": "Fruit",
+            "size": "sm"
           },
-          "children": "Content",
-          "code": "import { Select } from \"ui-library/react\";\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" className=\"select-lg\">Content</Select>"
+          "children": null,
+          "code": "import { Select } from \"ui-library/react\";\n\nconst items = [\n  {\n    \"value\": \"apple\",\n    \"label\": \"Apple\"\n  },\n  {\n    \"value\": \"banana\",\n    \"label\": \"Banana\"\n  },\n  {\n    \"value\": \"cherry\",\n    \"label\": \"Cherry\"\n  }\n];\n\n<Select items={items} placeholder=\"Select a fruit\" label=\"Fruit\" size=\"sm\" />"
         },
         "svelte": {
           "component": "Select",
@@ -4012,19 +4179,20 @@
               }
             ],
             "placeholder": "Select a fruit",
-            "class": "select-lg"
+            "label": "Fruit",
+            "size": "sm"
           },
           "children": null,
-          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n</script>\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" class=\"select-lg\" />"
+          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n\n  const items = [\n      {\n          \"value\": \"apple\",\n          \"label\": \"Apple\"\n      },\n      {\n          \"value\": \"banana\",\n          \"label\": \"Banana\"\n      },\n      {\n          \"value\": \"cherry\",\n          \"label\": \"Cherry\"\n      }\n  ];\n</script>\n\n<Select {items} placeholder=\"Select a fruit\" label=\"Fruit\" size=\"sm\" />"
         }
       },
       {
-        "id": "class-select-sm",
-        "title": "select-sm",
+        "id": "prop-items-object-object-object-object-object-object-placeholder-select-a-fruit-label-fruit-size-lg",
+        "title": "lg",
         "kind": "size",
         "vanilla": {
-          "html": "<div class=\"select select-sm\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"select select-sm\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
+          "html": "<div class=\"select select-lg\" placeholder=\"Select a fruit\"><div class=\"select-group\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
+          "code": "<div class=\"select select-lg\" placeholder=\"Select a fruit\">\n    <div class=\"select-group\">\n      <div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div>\n    </div>\n</div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
         },
         "react": {
           "component": "Select",
@@ -4044,10 +4212,11 @@
               }
             ],
             "placeholder": "Select a fruit",
-            "className": "select-sm"
+            "label": "Fruit",
+            "size": "lg"
           },
-          "children": "Content",
-          "code": "import { Select } from \"ui-library/react\";\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" className=\"select-sm\">Content</Select>"
+          "children": null,
+          "code": "import { Select } from \"ui-library/react\";\n\nconst items = [\n  {\n    \"value\": \"apple\",\n    \"label\": \"Apple\"\n  },\n  {\n    \"value\": \"banana\",\n    \"label\": \"Banana\"\n  },\n  {\n    \"value\": \"cherry\",\n    \"label\": \"Cherry\"\n  }\n];\n\n<Select items={items} placeholder=\"Select a fruit\" label=\"Fruit\" size=\"lg\" />"
         },
         "svelte": {
           "component": "Select",
@@ -4067,19 +4236,20 @@
               }
             ],
             "placeholder": "Select a fruit",
-            "class": "select-sm"
+            "label": "Fruit",
+            "size": "lg"
           },
           "children": null,
-          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n</script>\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" class=\"select-sm\" />"
+          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n\n  const items = [\n      {\n          \"value\": \"apple\",\n          \"label\": \"Apple\"\n      },\n      {\n          \"value\": \"banana\",\n          \"label\": \"Banana\"\n      },\n      {\n          \"value\": \"cherry\",\n          \"label\": \"Cherry\"\n      }\n  ];\n</script>\n\n<Select {items} placeholder=\"Select a fruit\" label=\"Fruit\" size=\"lg\" />"
         }
       },
       {
-        "id": "prop-searchinputprops-classname",
-        "title": "searchInputProps: className",
+        "id": "prop-items-object-object-object-object-object-object-placeholder-select-a-fruit-label-fruit-searchable-true",
+        "title": "searchable",
         "kind": "prop",
         "vanilla": {
-          "html": "<div class=\"select\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"select\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
+          "html": "<div class=\"select\" placeholder=\"Select a fruit\"><div class=\"select-search\"><input class=\"input\" type=\"search\" placeholder=\"Search...\" /></div><div class=\"select-group\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
+          "code": "<div class=\"select\" placeholder=\"Select a fruit\">\n  <div class=\"select-search\">\n    <input class=\"input\" type=\"search\" placeholder=\"Search...\" />\n  </div>\n    <div class=\"select-group\">\n      <div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div>\n    </div>\n</div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
         },
         "react": {
           "component": "Select",
@@ -4099,10 +4269,11 @@
               }
             ],
             "placeholder": "Select a fruit",
-            "searchInputProps": "className"
+            "label": "Fruit",
+            "searchable": true
           },
-          "children": "Content",
-          "code": "import { Select } from \"ui-library/react\";\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" searchInputProps=\"className\">Content</Select>"
+          "children": null,
+          "code": "import { Select } from \"ui-library/react\";\n\nconst items = [\n  {\n    \"value\": \"apple\",\n    \"label\": \"Apple\"\n  },\n  {\n    \"value\": \"banana\",\n    \"label\": \"Banana\"\n  },\n  {\n    \"value\": \"cherry\",\n    \"label\": \"Cherry\"\n  }\n];\n\n<Select items={items} placeholder=\"Select a fruit\" label=\"Fruit\" searchable />"
         },
         "svelte": {
           "component": "Select",
@@ -4122,74 +4293,230 @@
               }
             ],
             "placeholder": "Select a fruit",
-            "searchInputProps": "className"
+            "label": "Fruit",
+            "searchable": true
           },
           "children": null,
-          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n</script>\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" searchInputProps=\"className\" />"
+          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n\n  const items = [\n      {\n          \"value\": \"apple\",\n          \"label\": \"Apple\"\n      },\n      {\n          \"value\": \"banana\",\n          \"label\": \"Banana\"\n      },\n      {\n          \"value\": \"cherry\",\n          \"label\": \"Cherry\"\n      }\n  ];\n</script>\n\n<Select {items} placeholder=\"Select a fruit\" label=\"Fruit\" searchable />"
         }
       },
       {
-        "id": "prop-searchinputprops-type",
-        "title": "searchInputProps: type",
-        "kind": "prop",
+        "id": "prop-groups-object-object-object-object-placeholder-select-food-label-food",
+        "title": "grouped",
+        "kind": "content",
         "vanilla": {
-          "html": "<div class=\"select\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"select\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
+          "html": "<div class=\"select\" placeholder=\"Select food\"><div class=\"select-group\"><div class=\"select-group-label\">Fruits</div><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div></div><div class=\"select-group\"><div class=\"select-group-label\">Vegetables</div><div class=\"select-item\" role=\"option\" data-value=\"carrot\">Carrot</div><div class=\"select-item\" role=\"option\" data-value=\"lettuce\">Lettuce</div></div></div>",
+          "code": "<div class=\"select\" placeholder=\"Select food\">\n    <div class=\"select-group\">\n      <div class=\"select-group-label\">Fruits</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div>\n    </div>\n    <div class=\"select-group\">\n      <div class=\"select-group-label\">Vegetables</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"carrot\">Carrot</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"lettuce\">Lettuce</div>\n    </div>\n</div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
         },
         "react": {
           "component": "Select",
           "props": {
-            "items": [
+            "groups": [
               {
-                "value": "apple",
-                "label": "Apple"
+                "label": "Fruits",
+                "items": [
+                  {
+                    "value": "apple",
+                    "label": "Apple"
+                  },
+                  {
+                    "value": "banana",
+                    "label": "Banana"
+                  }
+                ]
               },
               {
-                "value": "banana",
-                "label": "Banana"
-              },
-              {
-                "value": "cherry",
-                "label": "Cherry"
+                "label": "Vegetables",
+                "items": [
+                  {
+                    "value": "carrot",
+                    "label": "Carrot"
+                  },
+                  {
+                    "value": "lettuce",
+                    "label": "Lettuce"
+                  }
+                ]
               }
             ],
-            "placeholder": "Select a fruit",
-            "searchInputProps": "type"
+            "placeholder": "Select food",
+            "label": "Food"
           },
-          "children": "Content",
-          "code": "import { Select } from \"ui-library/react\";\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" searchInputProps=\"type\">Content</Select>"
+          "children": null,
+          "code": "import { Select } from \"ui-library/react\";\n\nconst groups = [\n  {\n    \"label\": \"Fruits\",\n    \"items\": [\n      {\n        \"value\": \"apple\",\n        \"label\": \"Apple\"\n      },\n      {\n        \"value\": \"banana\",\n        \"label\": \"Banana\"\n      }\n    ]\n  },\n  {\n    \"label\": \"Vegetables\",\n    \"items\": [\n      {\n        \"value\": \"carrot\",\n        \"label\": \"Carrot\"\n      },\n      {\n        \"value\": \"lettuce\",\n        \"label\": \"Lettuce\"\n      }\n    ]\n  }\n];\n\n<Select groups={groups} placeholder=\"Select food\" label=\"Food\" />"
         },
         "svelte": {
           "component": "Select",
           "props": {
-            "items": [
+            "groups": [
               {
-                "value": "apple",
-                "label": "Apple"
+                "label": "Fruits",
+                "items": [
+                  {
+                    "value": "apple",
+                    "label": "Apple"
+                  },
+                  {
+                    "value": "banana",
+                    "label": "Banana"
+                  }
+                ]
               },
               {
-                "value": "banana",
-                "label": "Banana"
-              },
-              {
-                "value": "cherry",
-                "label": "Cherry"
+                "label": "Vegetables",
+                "items": [
+                  {
+                    "value": "carrot",
+                    "label": "Carrot"
+                  },
+                  {
+                    "value": "lettuce",
+                    "label": "Lettuce"
+                  }
+                ]
               }
             ],
-            "placeholder": "Select a fruit",
-            "searchInputProps": "type"
+            "placeholder": "Select food",
+            "label": "Food"
           },
           "children": null,
-          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n</script>\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" searchInputProps=\"type\" />"
+          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n\n  const groups = [\n      {\n          \"label\": \"Fruits\",\n          \"items\": [\n              {\n                  \"value\": \"apple\",\n                  \"label\": \"Apple\"\n              },\n              {\n                  \"value\": \"banana\",\n                  \"label\": \"Banana\"\n              }\n          ]\n      },\n      {\n          \"label\": \"Vegetables\",\n          \"items\": [\n              {\n                  \"value\": \"carrot\",\n                  \"label\": \"Carrot\"\n              },\n              {\n                  \"value\": \"lettuce\",\n                  \"label\": \"Lettuce\"\n              }\n          ]\n      }\n  ];\n</script>\n\n<Select {groups} placeholder=\"Select food\" label=\"Food\" />"
         }
       },
       {
-        "id": "prop-searchinputprops-class",
-        "title": "searchInputProps: class",
-        "kind": "prop",
+        "id": "prop-items-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-object-placeholder-select-option-label-option",
+        "title": "long list",
+        "kind": "content",
         "vanilla": {
-          "html": "<div class=\"select\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"select\"><button type=\"button\" class=\"select-trigger\" aria-haspopup=\"listbox\" aria-expanded=\"false\"><span class=\"select-value\" data-placeholder=\"\">Select a fruit</span><span class=\"select-chevron\" aria-hidden=\"true\"></span></button><div class=\"select-content\" role=\"listbox\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
+          "html": "<div class=\"select\" placeholder=\"Select option\"><div class=\"select-group\"><div class=\"select-item\" role=\"option\" data-value=\"item-1\">Option 1</div><div class=\"select-item\" role=\"option\" data-value=\"item-2\">Option 2</div><div class=\"select-item\" role=\"option\" data-value=\"item-3\">Option 3</div><div class=\"select-item\" role=\"option\" data-value=\"item-4\">Option 4</div><div class=\"select-item\" role=\"option\" data-value=\"item-5\">Option 5</div><div class=\"select-item\" role=\"option\" data-value=\"item-6\">Option 6</div><div class=\"select-item\" role=\"option\" data-value=\"item-7\">Option 7</div><div class=\"select-item\" role=\"option\" data-value=\"item-8\">Option 8</div><div class=\"select-item\" role=\"option\" data-value=\"item-9\">Option 9</div><div class=\"select-item\" role=\"option\" data-value=\"item-10\">Option 10</div><div class=\"select-item\" role=\"option\" data-value=\"item-11\">Option 11</div><div class=\"select-item\" role=\"option\" data-value=\"item-12\">Option 12</div></div></div>",
+          "code": "<div class=\"select\" placeholder=\"Select option\">\n    <div class=\"select-group\">\n      <div class=\"select-item\" role=\"option\" data-value=\"item-1\">Option 1</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-2\">Option 2</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-3\">Option 3</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-4\">Option 4</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-5\">Option 5</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-6\">Option 6</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-7\">Option 7</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-8\">Option 8</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-9\">Option 9</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-10\">Option 10</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-11\">Option 11</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"item-12\">Option 12</div>\n    </div>\n</div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
+        },
+        "react": {
+          "component": "Select",
+          "props": {
+            "items": [
+              {
+                "value": "item-1",
+                "label": "Option 1"
+              },
+              {
+                "value": "item-2",
+                "label": "Option 2"
+              },
+              {
+                "value": "item-3",
+                "label": "Option 3"
+              },
+              {
+                "value": "item-4",
+                "label": "Option 4"
+              },
+              {
+                "value": "item-5",
+                "label": "Option 5"
+              },
+              {
+                "value": "item-6",
+                "label": "Option 6"
+              },
+              {
+                "value": "item-7",
+                "label": "Option 7"
+              },
+              {
+                "value": "item-8",
+                "label": "Option 8"
+              },
+              {
+                "value": "item-9",
+                "label": "Option 9"
+              },
+              {
+                "value": "item-10",
+                "label": "Option 10"
+              },
+              {
+                "value": "item-11",
+                "label": "Option 11"
+              },
+              {
+                "value": "item-12",
+                "label": "Option 12"
+              }
+            ],
+            "placeholder": "Select option",
+            "label": "Option"
+          },
+          "children": null,
+          "code": "import { Select } from \"ui-library/react\";\n\nconst items = [\n  {\n    \"value\": \"item-1\",\n    \"label\": \"Option 1\"\n  },\n  {\n    \"value\": \"item-2\",\n    \"label\": \"Option 2\"\n  },\n  {\n    \"value\": \"item-3\",\n    \"label\": \"Option 3\"\n  },\n  {\n    \"value\": \"item-4\",\n    \"label\": \"Option 4\"\n  },\n  {\n    \"value\": \"item-5\",\n    \"label\": \"Option 5\"\n  },\n  {\n    \"value\": \"item-6\",\n    \"label\": \"Option 6\"\n  },\n  {\n    \"value\": \"item-7\",\n    \"label\": \"Option 7\"\n  },\n  {\n    \"value\": \"item-8\",\n    \"label\": \"Option 8\"\n  },\n  {\n    \"value\": \"item-9\",\n    \"label\": \"Option 9\"\n  },\n  {\n    \"value\": \"item-10\",\n    \"label\": \"Option 10\"\n  },\n  {\n    \"value\": \"item-11\",\n    \"label\": \"Option 11\"\n  },\n  {\n    \"value\": \"item-12\",\n    \"label\": \"Option 12\"\n  }\n];\n\n<Select items={items} placeholder=\"Select option\" label=\"Option\" />"
+        },
+        "svelte": {
+          "component": "Select",
+          "props": {
+            "items": [
+              {
+                "value": "item-1",
+                "label": "Option 1"
+              },
+              {
+                "value": "item-2",
+                "label": "Option 2"
+              },
+              {
+                "value": "item-3",
+                "label": "Option 3"
+              },
+              {
+                "value": "item-4",
+                "label": "Option 4"
+              },
+              {
+                "value": "item-5",
+                "label": "Option 5"
+              },
+              {
+                "value": "item-6",
+                "label": "Option 6"
+              },
+              {
+                "value": "item-7",
+                "label": "Option 7"
+              },
+              {
+                "value": "item-8",
+                "label": "Option 8"
+              },
+              {
+                "value": "item-9",
+                "label": "Option 9"
+              },
+              {
+                "value": "item-10",
+                "label": "Option 10"
+              },
+              {
+                "value": "item-11",
+                "label": "Option 11"
+              },
+              {
+                "value": "item-12",
+                "label": "Option 12"
+              }
+            ],
+            "placeholder": "Select option",
+            "label": "Option"
+          },
+          "children": null,
+          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n\n  const items = [\n      {\n          \"value\": \"item-1\",\n          \"label\": \"Option 1\"\n      },\n      {\n          \"value\": \"item-2\",\n          \"label\": \"Option 2\"\n      },\n      {\n          \"value\": \"item-3\",\n          \"label\": \"Option 3\"\n      },\n      {\n          \"value\": \"item-4\",\n          \"label\": \"Option 4\"\n      },\n      {\n          \"value\": \"item-5\",\n          \"label\": \"Option 5\"\n      },\n      {\n          \"value\": \"item-6\",\n          \"label\": \"Option 6\"\n      },\n      {\n          \"value\": \"item-7\",\n          \"label\": \"Option 7\"\n      },\n      {\n          \"value\": \"item-8\",\n          \"label\": \"Option 8\"\n      },\n      {\n          \"value\": \"item-9\",\n          \"label\": \"Option 9\"\n      },\n      {\n          \"value\": \"item-10\",\n          \"label\": \"Option 10\"\n      },\n      {\n          \"value\": \"item-11\",\n          \"label\": \"Option 11\"\n      },\n      {\n          \"value\": \"item-12\",\n          \"label\": \"Option 12\"\n      }\n  ];\n</script>\n\n<Select {items} placeholder=\"Select option\" label=\"Option\" />"
+        }
+      },
+      {
+        "id": "prop-items-object-object-object-object-object-object-placeholder-select-a-fruit-label-fruit-disabled-true",
+        "title": "disabled",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"select\" placeholder=\"Select a fruit\" aria-disabled=\"true\"><div class=\"select-group\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
+          "code": "<div class=\"select\" placeholder=\"Select a fruit\" aria-disabled=\"true\">\n    <div class=\"select-group\">\n      <div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div>\n    </div>\n</div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
         },
         "react": {
           "component": "Select",
@@ -4209,10 +4536,11 @@
               }
             ],
             "placeholder": "Select a fruit",
-            "searchInputProps": "class"
+            "label": "Fruit",
+            "disabled": true
           },
-          "children": "Content",
-          "code": "import { Select } from \"ui-library/react\";\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" searchInputProps=\"class\">Content</Select>"
+          "children": null,
+          "code": "import { Select } from \"ui-library/react\";\n\nconst items = [\n  {\n    \"value\": \"apple\",\n    \"label\": \"Apple\"\n  },\n  {\n    \"value\": \"banana\",\n    \"label\": \"Banana\"\n  },\n  {\n    \"value\": \"cherry\",\n    \"label\": \"Cherry\"\n  }\n];\n\n<Select items={items} placeholder=\"Select a fruit\" label=\"Fruit\" disabled />"
         },
         "svelte": {
           "component": "Select",
@@ -4232,10 +4560,68 @@
               }
             ],
             "placeholder": "Select a fruit",
-            "searchInputProps": "class"
+            "label": "Fruit",
+            "disabled": true
           },
           "children": null,
-          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n</script>\n\n<Select items={[{\"value\":\"apple\",\"label\":\"Apple\"},{\"value\":\"banana\",\"label\":\"Banana\"},{\"value\":\"cherry\",\"label\":\"Cherry\"}]} placeholder=\"Select a fruit\" searchInputProps=\"class\" />"
+          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n\n  const items = [\n      {\n          \"value\": \"apple\",\n          \"label\": \"Apple\"\n      },\n      {\n          \"value\": \"banana\",\n          \"label\": \"Banana\"\n      },\n      {\n          \"value\": \"cherry\",\n          \"label\": \"Cherry\"\n      }\n  ];\n</script>\n\n<Select {items} placeholder=\"Select a fruit\" label=\"Fruit\" disabled />"
+        }
+      },
+      {
+        "id": "prop-items-object-object-object-object-object-object-placeholder-select-a-fruit-label-fruit-invalid-true",
+        "title": "invalid",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"select\" placeholder=\"Select a fruit\" aria-invalid=\"true\"><div class=\"select-group\"><div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
+          "code": "<div class=\"select\" placeholder=\"Select a fruit\" aria-invalid=\"true\">\n    <div class=\"select-group\">\n      <div class=\"select-item\" role=\"option\" data-value=\"apple\">Apple</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"banana\">Banana</div>\n      <div class=\"select-item\" role=\"option\" data-value=\"cherry\">Cherry</div>\n    </div>\n</div>\n\n<script>\n  import { Select } from \"ui-library\";\n  Select.init(document);\n</script>"
+        },
+        "react": {
+          "component": "Select",
+          "props": {
+            "items": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
+            "placeholder": "Select a fruit",
+            "label": "Fruit",
+            "invalid": true
+          },
+          "children": null,
+          "code": "import { Select } from \"ui-library/react\";\n\nconst items = [\n  {\n    \"value\": \"apple\",\n    \"label\": \"Apple\"\n  },\n  {\n    \"value\": \"banana\",\n    \"label\": \"Banana\"\n  },\n  {\n    \"value\": \"cherry\",\n    \"label\": \"Cherry\"\n  }\n];\n\n<Select items={items} placeholder=\"Select a fruit\" label=\"Fruit\" invalid />"
+        },
+        "svelte": {
+          "component": "Select",
+          "props": {
+            "items": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
+            "placeholder": "Select a fruit",
+            "label": "Fruit",
+            "invalid": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Select } from \"ui-library/svelte\";\n\n  const items = [\n      {\n          \"value\": \"apple\",\n          \"label\": \"Apple\"\n      },\n      {\n          \"value\": \"banana\",\n          \"label\": \"Banana\"\n      },\n      {\n          \"value\": \"cherry\",\n          \"label\": \"Cherry\"\n      }\n  ];\n</script>\n\n<Select {items} placeholder=\"Select a fruit\" label=\"Fruit\" invalid />"
         }
       }
     ],
@@ -4478,7 +4864,7 @@
         "title": "Slider",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\"></div>",
+          "html": "<div class=\"stack\" style=\"gap: var(--spacing-2); width: 100%\"><div class=\"cluster\" style=\"justify-content: space-between\"><span class=\"caption\">Value</span><span class=\"caption\" data-slider-value>35</span></div><div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\"></div></div>",
           "code": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\"></div>\n\n<script>\n  import { Slider } from \"ui-library\";\n  Slider.init(document);\n</script>"
         },
         "react": {
@@ -4501,41 +4887,74 @@
         }
       },
       {
-        "id": "prop-orientation-horizontal",
-        "title": "orientation: horizontal",
+        "id": "prop-defaultvalue-40-step-4-min-0-max-100-aria-label-volume",
+        "title": "step",
         "kind": "prop",
         "vanilla": {
-          "html": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\"></div>",
-          "code": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\"></div>\n\n<script>\n  import { Slider } from \"ui-library\";\n  Slider.init(document);\n</script>"
+          "html": "<div class=\"stack\" style=\"gap: var(--spacing-2); width: 100%\"><div class=\"cluster\" style=\"justify-content: space-between\"><span class=\"caption\">Value</span><span class=\"caption\" data-slider-value>40</span></div><div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"40\" aria-label=\"Volume\" data-step=\"4\"></div></div>",
+          "code": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"40\" aria-label=\"Volume\" data-step=\"4\"></div>\n\n<script>\n  import { Slider } from \"ui-library\";\n  Slider.init(document);\n</script>"
         },
         "react": {
           "component": "Slider",
           "props": {
-            "defaultValue": 35,
+            "defaultValue": 40,
             "aria-label": "Volume",
-            "orientation": "horizontal"
+            "step": 4
           },
           "children": null,
-          "code": "import { Slider } from \"ui-library/react\";\n\n<Slider defaultValue={35} aria-label=\"Volume\" orientation=\"horizontal\" />"
+          "code": "import { Slider } from \"ui-library/react\";\n\n<Slider defaultValue={40} aria-label=\"Volume\" step={4} />"
         },
         "svelte": {
           "component": "Slider",
           "props": {
-            "defaultValue": 35,
+            "defaultValue": 40,
             "aria-label": "Volume",
-            "orientation": "horizontal"
+            "step": 4
           },
           "children": null,
-          "code": "<script>\n  import { Slider } from \"ui-library/svelte\";\n</script>\n\n<Slider defaultValue={35} aria-label=\"Volume\" orientation=\"horizontal\" />"
+          "code": "<script>\n  import { Slider } from \"ui-library/svelte\";\n</script>\n\n<Slider defaultValue={40} aria-label=\"Volume\" step={4} />"
         }
       },
       {
-        "id": "prop-orientation-vertical",
-        "title": "orientation: vertical",
-        "kind": "prop",
+        "id": "prop-defaultvalue-25-75-aria-label-price-range",
+        "title": "range",
+        "kind": "state",
         "vanilla": {
-          "html": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\"></div>",
-          "code": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\"></div>\n\n<script>\n  import { Slider } from \"ui-library\";\n  Slider.init(document);\n</script>"
+          "html": "<div class=\"stack\" style=\"gap: var(--spacing-2); width: 100%\"><div class=\"cluster\" style=\"justify-content: space-between\"><span class=\"caption\">Value</span><span class=\"caption\" data-slider-value>25,75</span></div><div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"25,75\" aria-label=\"Price range\"></div></div>",
+          "code": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"25,75\" aria-label=\"Price range\"></div>\n\n<script>\n  import { Slider } from \"ui-library\";\n  Slider.init(document);\n</script>"
+        },
+        "react": {
+          "component": "Slider",
+          "props": {
+            "defaultValue": [
+              25,
+              75
+            ],
+            "aria-label": "Price range"
+          },
+          "children": null,
+          "code": "import { Slider } from \"ui-library/react\";\n\n<Slider defaultValue={[25, 75]} aria-label=\"Price range\" />"
+        },
+        "svelte": {
+          "component": "Slider",
+          "props": {
+            "defaultValue": [
+              25,
+              75
+            ],
+            "aria-label": "Price range"
+          },
+          "children": null,
+          "code": "<script>\n  import { Slider } from \"ui-library/svelte\";\n</script>\n\n<Slider defaultValue={[25, 75]} aria-label=\"Price range\" />"
+        }
+      },
+      {
+        "id": "prop-defaultvalue-35-orientation-vertical-aria-label-volume",
+        "title": "vertical",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"stack\" style=\"gap: var(--spacing-2); width: 100%\"><div class=\"cluster\" style=\"justify-content: space-between\"><span class=\"caption\">Value</span><span class=\"caption\" data-slider-value>35</span></div><div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\" aria-orientation=\"vertical\" style=\"height: calc(var(--u) * 40)\"></div></div>",
+          "code": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\" aria-orientation=\"vertical\"></div>\n\n<script>\n  import { Slider } from \"ui-library\";\n  Slider.init(document);\n</script>"
         },
         "react": {
           "component": "Slider",
@@ -4556,6 +4975,35 @@
           },
           "children": null,
           "code": "<script>\n  import { Slider } from \"ui-library/svelte\";\n</script>\n\n<Slider defaultValue={35} aria-label=\"Volume\" orientation=\"vertical\" />"
+        }
+      },
+      {
+        "id": "prop-defaultvalue-35-disabled-true-aria-label-volume",
+        "title": "disabled",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"stack\" style=\"gap: var(--spacing-2); width: 100%\"><div class=\"cluster\" style=\"justify-content: space-between\"><span class=\"caption\">Value</span><span class=\"caption\" data-slider-value>35</span></div><div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\" aria-disabled=\"true\"></div></div>",
+          "code": "<div class=\"slider\" data-min=\"0\" data-max=\"100\" data-value=\"35\" aria-label=\"Volume\" aria-disabled=\"true\"></div>\n\n<script>\n  import { Slider } from \"ui-library\";\n  Slider.init(document);\n</script>"
+        },
+        "react": {
+          "component": "Slider",
+          "props": {
+            "defaultValue": 35,
+            "aria-label": "Volume",
+            "disabled": true
+          },
+          "children": null,
+          "code": "import { Slider } from \"ui-library/react\";\n\n<Slider defaultValue={35} aria-label=\"Volume\" disabled />"
+        },
+        "svelte": {
+          "component": "Slider",
+          "props": {
+            "defaultValue": 35,
+            "aria-label": "Volume",
+            "disabled": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Slider } from \"ui-library/svelte\";\n</script>\n\n<Slider defaultValue={35} aria-label=\"Volume\" disabled />"
         }
       }
     ],
@@ -4738,24 +5186,97 @@
         "title": "Switch",
         "kind": "base",
         "vanilla": {
-          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"switch\" role=\"switch\" aria-label=\"Wi-Fi\"> Wi-Fi</label>",
-          "code": "<label class=\"label\"><input type=\"checkbox\" class=\"switch\" role=\"switch\" aria-label=\"Wi-Fi\"> Wi-Fi</label>"
+          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"switch\" role=\"switch\" /> Airplane mode</label>",
+          "code": "<label class=\"label\">\n  <input type=\"checkbox\" class=\"switch\" role=\"switch\" />\n  Airplane mode\n</label>"
+        },
+        "react": {
+          "component": "Switch",
+          "props": {},
+          "children": null,
+          "code": "import { Switch } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Switch />\n  Airplane mode\n</label>"
+        },
+        "svelte": {
+          "component": "Switch",
+          "props": {},
+          "children": null,
+          "code": "<script>\n  import { Switch } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Switch />\n  Airplane mode\n</label>"
+        }
+      },
+      {
+        "id": "prop-defaultchecked-true",
+        "title": "checked",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"switch\" role=\"switch\" checked /> Airplane mode</label>",
+          "code": "<label class=\"label\">\n  <input type=\"checkbox\" class=\"switch\" role=\"switch\" checked />\n  Airplane mode\n</label>"
         },
         "react": {
           "component": "Switch",
           "props": {
-            "aria-label": "Wi-Fi"
+            "defaultChecked": true
           },
           "children": null,
-          "code": "import { Switch } from \"ui-library/react\";\n\n<Switch aria-label=\"Wi-Fi\" />"
+          "code": "import { Switch } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Switch defaultChecked />\n  Airplane mode\n</label>"
         },
         "svelte": {
           "component": "Switch",
           "props": {
-            "aria-label": "Wi-Fi"
+            "checked": true
           },
           "children": null,
-          "code": "<script>\n  import { Switch } from \"ui-library/svelte\";\n</script>\n\n<Switch aria-label=\"Wi-Fi\" />"
+          "code": "<script>\n  import { Switch } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Switch checked />\n  Airplane mode\n</label>"
+        }
+      },
+      {
+        "id": "prop-disabled-true",
+        "title": "disabled",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"switch\" role=\"switch\" disabled /> Airplane mode</label>",
+          "code": "<label class=\"label\">\n  <input type=\"checkbox\" class=\"switch\" role=\"switch\" disabled />\n  Airplane mode\n</label>"
+        },
+        "react": {
+          "component": "Switch",
+          "props": {
+            "disabled": true
+          },
+          "children": null,
+          "code": "import { Switch } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Switch disabled />\n  Airplane mode\n</label>"
+        },
+        "svelte": {
+          "component": "Switch",
+          "props": {
+            "disabled": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Switch } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Switch disabled />\n  Airplane mode\n</label>"
+        }
+      },
+      {
+        "id": "prop-defaultchecked-true-disabled-true",
+        "title": "disabled checked",
+        "kind": "state",
+        "vanilla": {
+          "html": "<label class=\"label\"><input type=\"checkbox\" class=\"switch\" role=\"switch\" checked disabled /> Airplane mode</label>",
+          "code": "<label class=\"label\">\n  <input type=\"checkbox\" class=\"switch\" role=\"switch\" checked disabled />\n  Airplane mode\n</label>"
+        },
+        "react": {
+          "component": "Switch",
+          "props": {
+            "defaultChecked": true,
+            "disabled": true
+          },
+          "children": null,
+          "code": "import { Switch } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Switch defaultChecked disabled />\n  Airplane mode\n</label>"
+        },
+        "svelte": {
+          "component": "Switch",
+          "props": {
+            "checked": true,
+            "disabled": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Switch } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Switch checked disabled />\n  Airplane mode\n</label>"
         }
       }
     ],
@@ -5081,7 +5602,7 @@
     "Textarea": [
       {
         "id": "base",
-        "title": "base",
+        "title": "Textarea",
         "kind": "base",
         "vanilla": {
           "html": "<textarea class=\"textarea\" placeholder=\"Write a message...\" aria-label=\"Message\"></textarea>",

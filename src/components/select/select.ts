@@ -39,16 +39,23 @@ const targetNode = (event: Event): Node | null => (event.target instanceof Node 
 const component = createComponent<HTMLElement, SelectController>(".select", (select) => {
   let trigger = select.querySelector<HTMLElement>(".select-trigger");
   let valueEl = select.querySelector<HTMLElement>(".select-value");
+  const placeholder = select.getAttribute("placeholder") ?? select.getAttribute("data-placeholder") ?? "";
+  const label = select.getAttribute("aria-label") || select.getAttribute("data-label") || "";
 
   if (!trigger) {
     trigger = document.createElement("button");
     trigger.setAttribute("type", "button");
     trigger.className = "select-trigger";
+    if (label) trigger.setAttribute("aria-label", label);
     if (valueEl && valueEl.parentElement !== trigger) trigger.appendChild(valueEl);
     if (!valueEl) {
       valueEl = document.createElement("span");
       valueEl.className = "select-value";
-      valueEl.setAttribute("data-placeholder", "");
+      if (!placeholder) valueEl.setAttribute("data-placeholder", "");
+      else {
+        valueEl.setAttribute("data-placeholder", "");
+        valueEl.textContent = placeholder;
+      }
       trigger.appendChild(valueEl);
     }
     select.insertBefore(trigger, select.firstChild);
@@ -57,9 +64,14 @@ const component = createComponent<HTMLElement, SelectController>(".select", (sel
   if (!valueEl) {
     valueEl = document.createElement("span");
     valueEl.className = "select-value";
-    valueEl.setAttribute("data-placeholder", "");
+    if (!placeholder) valueEl.setAttribute("data-placeholder", "");
+    else {
+      valueEl.setAttribute("data-placeholder", "");
+      valueEl.textContent = placeholder;
+    }
     trigger.appendChild(valueEl);
   }
+  if (!trigger.getAttribute("aria-label") && label) trigger.setAttribute("aria-label", label);
 
   let content = select.querySelector<HTMLElement>(".select-content");
   if (!content) {
@@ -82,8 +94,19 @@ const component = createComponent<HTMLElement, SelectController>(".select", (sel
   const { signal } = controller;
   const frames: number[] = [];
 
+  // Normalize: ensure items live inside a group (matches React/Svelte structure).
+  if (!content.querySelector(".select-group")) {
+    const looseItems = Array.from(content.querySelectorAll<HTMLElement>(".select-item")).filter((i) => !i.closest(".select-group"));
+    if (looseItems.length) {
+      const group = document.createElement("div");
+      group.className = "select-group";
+      looseItems[0].before(group);
+      looseItems.forEach((item) => group.appendChild(item));
+    }
+  }
   const items = Array.from(content.querySelectorAll<HTMLElement>(".select-item"));
   const groups = Array.from(content.querySelectorAll<HTMLElement>(".select-group"));
+  if (trigger.tagName === "BUTTON" && !trigger.getAttribute("type")) trigger.setAttribute("type", "button");
   if (!trigger.querySelector(".select-chevron")) {
     trigger.appendChild(Icons.create("chevronDown", "select-chevron"));
   }

@@ -515,6 +515,17 @@ const initVanillaContainer = (container: HTMLElement, componentName: string): vo
     } else {
       api?.init?.(container);
     }
+    if (componentName === "Slider") {
+      container.querySelectorAll<HTMLElement>(".stack").forEach((wrap) => {
+        const slider = wrap.querySelector<HTMLElement>(".slider");
+        const out = wrap.querySelector<HTMLElement>("[data-slider-value]");
+        if (!slider || !out) return;
+        slider.addEventListener("sliderchange", (e: Event) => {
+          const detail = (e as CustomEvent<{ values: number[] }>).detail;
+          if (detail?.values) out.textContent = detail.values.join(", ");
+        });
+      });
+    }
   } catch {
     // Engines guard double mounts.
   }
@@ -677,7 +688,7 @@ const mountComponentMatrix = async (
     const picked: MatrixCase[] = [];
     if (base) picked.push(base);
 
-    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea"]);
+    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select"]);
     if (EXAMPLE_BASE_ONLY.has(componentName)) {
       return picked.length ? picked : cases.slice(0, 1);
     }
@@ -921,7 +932,8 @@ const mountComponentMatrix = async (
 
     const options: ExampleOption[] = [];
     const featured = REACT_EXAMPLES[slug];
-    if (featured && componentName !== "Button") options.push({ id: "__featured__", label: `${featured.title} (Featured)`, kind: "featured" });
+    const EXAMPLE_BASE_ONLY_SET = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select"]);
+    if (featured && !EXAMPLE_BASE_ONLY_SET.has(componentName)) options.push({ id: "__featured__", label: `${featured.title} (Featured)`, kind: "featured" });
     exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
     let selectionCleanups: Array<() => void> = [];
     const { body: exampleBody } = buildExamplePicker(previewHost, options, (id) => renderReactExample(id));
@@ -1063,7 +1075,8 @@ const mountComponentMatrix = async (
   }
 
   const options: ExampleOption[] = [];
-  if (featuredSvelte && componentName !== "Button") options.push({ id: "__featured__", label: `${componentName} (Featured)`, kind: "featured" });
+  const EXAMPLE_BASE_ONLY_SET2 = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select"]);
+  if (featuredSvelte && !EXAMPLE_BASE_ONLY_SET2.has(componentName)) options.push({ id: "__featured__", label: `${componentName} (Featured)`, kind: "featured" });
   exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
   let selectionCleanups: Array<() => void> = [];
   const { body: exampleBody } = buildExamplePicker(previewHost, options, (id) => { void renderSvelteExample(id); });

@@ -11,6 +11,10 @@
 
   let { componentName, targetComponent, props, children = null, html = null }: SpecimenHostProps = $props();
   let overlayOpen = $state(false);
+  let sliderValue = $state<number | number[]>(35);
+  $effect(() => {
+    sliderValue = ((props as any).defaultValue as number | number[]) ?? 35;
+  });
 
   const Resolved = $derived(
     targetComponent ? ((UiSvelte as Record<string, unknown>)[targetComponent] as never) : null,
@@ -90,6 +94,29 @@
       {children ?? "Save changes"}
     {/if}
   </UiSvelte.Button>
+{:else if componentName === "Slider"}
+  <div class="stack" style="gap: var(--spacing-2); width: 100%">
+    <div class="cluster" style="justify-content: space-between">
+      <span class="caption">Value</span>
+      <span class="caption">{Array.isArray(sliderValue) ? sliderValue.join(", ") : String(sliderValue)}</span>
+    </div>
+    <UiSvelte.Slider {...props} value={sliderValue} onValueChange={(d: any) => (sliderValue = Array.isArray(d.values) ? [...d.values] : d.values)} style={props.orientation === "vertical" ? "height: calc(var(--u) * 40)" : undefined} />
+  </div>
+{:else if componentName === "Switch"}
+  <label class="label">
+    <UiSvelte.Switch {...props} />
+    Airplane mode
+  </label>
+{:else if componentName === "Radio"}
+  <label class="label">
+    <UiSvelte.Radio {...props} />
+    Option
+  </label>
+{:else if componentName === "Checkbox"}
+  <label class="label">
+    <UiSvelte.Checkbox {...props} />
+    Accept terms
+  </label>
 {:else if componentName === "Field"}
   {#if !props.horizontal && !props.error && !props.description}
     <UiSvelte.FieldGroup>

@@ -1129,6 +1129,18 @@ for (const c of Object.values(components)) {
     c.classes = (c.classes || []).filter((cl) => !["textarea-wrapper", "textarea-grip"].includes(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((name) => !["textarea-wrapper", "textarea-grip"].includes(name));
   }
+  if (c.name === "Slider") {
+    c.classes = (c.classes || []).filter((cl) => !["slider-fill", "slider-thumb", "slider-track"].includes(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((name) => !["slider-fill", "slider-thumb", "slider-track"].includes(name));
+  }
+  if (c.name === "Select") {
+    const internalClasses = new Set(["select-check", "select-chevron", "select-content", "select-empty", "select-hint", "select-scroll", "select-search-icon", "select-trigger", "select-value"]);
+    c.classes = (c.classes || []).filter((cl) => !internalClasses.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((name) => !internalClasses.has(name));
+    const internalAttrs = new Set(["aria-disabled", "aria-invalid", "data-highlighted", "data-icon", "data-open", "data-placeholder", "data-placement", "aria-selected"]);
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !internalAttrs.has(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
 }
 
 const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));

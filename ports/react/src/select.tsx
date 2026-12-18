@@ -36,8 +36,7 @@ export type SelectProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
   /** Accessible name for the trigger. */
   label?: string;
   searchable?: boolean;
-  searchPlaceholder?: string;
-  searchInputProps?: Omit<InputHTMLAttributes<HTMLInputElement>, "className" | "type">;
+  size?: "sm" | "lg";
   disabled?: boolean;
   invalid?: boolean;
   onValueChange?: (detail: SelectChangeDetail) => void;
@@ -65,8 +64,7 @@ export const Select = forwardRef<ElementController<SelectController, HTMLElement
       placeholder = "",
       label,
       searchable = false,
-      searchPlaceholder,
-      searchInputProps,
+      size,
       disabled = false,
       invalid = false,
       onValueChange,
@@ -131,7 +129,7 @@ export const Select = forwardRef<ElementController<SelectController, HTMLElement
       <div
         key={structureKey}
         ref={hostRef}
-        className={cx("select", className)}
+        className={cx("select", size === "sm" ? "select-sm" : size === "lg" ? "select-lg" : undefined, className)}
         aria-disabled={disabled || undefined}
         aria-invalid={invalid || undefined}
         {...rest}
@@ -151,8 +149,8 @@ export const Select = forwardRef<ElementController<SelectController, HTMLElement
               <input
                 className="input"
                 type="search"
-                placeholder={searchPlaceholder}
-                {...searchInputProps}
+                placeholder="Search..."
+                
               />
             </div>
           ) : null}

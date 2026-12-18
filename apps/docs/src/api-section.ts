@@ -315,13 +315,15 @@ export const apiSection = (component: string): string => {
     mainRows.push(...classRows, ...propRows);
   }
 
-  for (const attr of entry.dataAttributes) {
-    mainRows.push([
-      `<code class="code-inline">${escapeHtml(attr.name)}</code>`,
-      typeCode("attribute"),
-      defaultCell(attr.defaultValue),
-      attr.values.length ? `Values: ${attr.values.join(" | ")}` : "",
-    ]);
+  if (framework === "vanilla") {
+    for (const attr of entry.dataAttributes) {
+      mainRows.push([
+        `<code class="code-inline">${escapeHtml(attr.name)}</code>`,
+        typeCode("attribute"),
+        defaultCell(attr.defaultValue),
+        attr.values.length ? `Values: ${attr.values.join(" | ")}` : "",
+      ]);
+    }
   }
 
   if (framework === "vanilla") {
@@ -335,23 +337,32 @@ export const apiSection = (component: string): string => {
     }
   }
 
-  for (const field of entry.options) {
-    mainRows.push([
-      `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
-      typeCode(field.type),
-      defaultCell(field.defaultValue),
-      [escapeHtml(field.description), field.values.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : ""].filter(Boolean).join(" "),
-    ]);
-  }
-
-  for (const [typeName, fields] of Object.entries(entry.nestedOptions)) {
-    for (const field of fields) {
+  if (framework === "vanilla") {
+    const skipOptions = new Set(["Select"]);
+    const skipNested = new Set(["Select"]);
+    if (!skipOptions.has(component)) {
+    for (const field of entry.options) {
+      if (mainRows.some((r) => r[0]?.includes(`>${escapeHtml(field.name)}<`))) continue;
       mainRows.push([
-        `<code class="code-inline">${escapeHtml(field.name)}</code>`,
+        `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
         typeCode(field.type),
         defaultCell(field.defaultValue),
         [escapeHtml(field.description), field.values.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : ""].filter(Boolean).join(" "),
       ]);
+    }
+    }
+    if (!skipNested.has(component)) {
+    for (const [typeName, fields] of Object.entries(entry.nestedOptions)) {
+      for (const field of fields) {
+        if (mainRows.some((r) => r[0]?.includes(`>${escapeHtml(field.name)}<`))) continue;
+        mainRows.push([
+          `<code class="code-inline">${escapeHtml(field.name)}</code>`,
+          typeCode(field.type),
+          defaultCell(field.defaultValue),
+          [escapeHtml(field.description), field.values.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : ""].filter(Boolean).join(" "),
+        ]);
+      }
+    }
     }
   }
 

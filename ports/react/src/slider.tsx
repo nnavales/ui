@@ -11,11 +11,13 @@ import { cx, useIsomorphicLayoutEffect, useUiComponent } from "./internal.js";
 export type { SliderChangeDetail, SliderController };
 
 export type SliderProps = Omit<HTMLAttributes<HTMLDivElement>, "className" | "defaultValue"> & {
-  /** Controlled value: one number per thumb. Synced through the engine when it changes. */
+  /** Controlled value. One number per thumb; use an array for a range. Values can be decimals. */
   value?: number | readonly number[];
   defaultValue?: number | readonly number[];
   min?: number;
   max?: number;
+  /** Step increment. When set, values snap to this interval. */
+  step?: number;
   orientation?: "horizontal" | "vertical";
   disabled?: boolean;
   onValueChange?: (detail: SliderChangeDetail) => void;
@@ -30,7 +32,7 @@ const sameValues = (a: readonly number[], b: readonly number[]): boolean =>
 
 /**
  * Slider whose track, fill and thumbs are built by the engine inside
- * an empty host. The thumb count comes from the initial value arity.
+ * an empty host. Pass one value for a single thumb, or an array for a range (multiple thumbs).
  * The ref exposes the engine controller.
  */
 export const Slider = forwardRef<ElementController<SliderController, HTMLElement>, SliderProps>(
@@ -40,6 +42,7 @@ export const Slider = forwardRef<ElementController<SliderController, HTMLElement
       defaultValue,
       min = 0,
       max = 100,
+      step,
       orientation = "horizontal",
       disabled = false,
       onValueChange,
@@ -59,7 +62,7 @@ export const Slider = forwardRef<ElementController<SliderController, HTMLElement
       onController: (controller) => {
         controllerRef.current = controller ?? null;
       },
-      remountKey: [min, max, orientation, disabled, initialValues.length].join(":"),
+      remountKey: [min, max, step, orientation, disabled, initialValues.length].join(":"),
     });
 
     useIsomorphicLayoutEffect(() => {
@@ -77,6 +80,7 @@ export const Slider = forwardRef<ElementController<SliderController, HTMLElement
         data-value={initialValues.join(",")}
         data-min={min}
         data-max={max}
+        data-step={step}
         aria-orientation={orientation === "vertical" ? "vertical" : undefined}
         aria-disabled={disabled || undefined}
         {...rest}

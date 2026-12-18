@@ -25,7 +25,6 @@
   export interface SelectProps extends Omit<HTMLAttributes, "class"> {
     items?: readonly SelectItemData[];
     groups?: readonly SelectGroupData[];
-    /** Custom list content. Rendered inside the listbox instead of `items`/`groups`, using the documented classes. */
     /** Controlled value. Synced through the engine controller when changed. */
     value?: string | null;
     defaultValue?: string | null;
@@ -33,8 +32,7 @@
     /** Accessible name for the trigger. */
     label?: string;
     searchable?: boolean;
-    searchPlaceholder?: string;
-    searchInputProps?: Omit<HTMLInputAttributes, "class" | "type">;
+    size?: "sm" | "lg";
     disabled?: boolean;
     invalid?: boolean;
     onValueChange?: (detail: SelectChangeDetail) => void;
@@ -57,8 +55,7 @@
     placeholder = "",
     label,
     searchable = false,
-    searchPlaceholder,
-    searchInputProps,
+    size,
     disabled = false,
     invalid = false,
     onValueChange,
@@ -82,6 +79,7 @@
         ? groups.map((group) => group.items.map(itemSignature).join(",")).join("|")
         : allItems.map(itemSignature).join(","),
       searchable ? "search" : "",
+      size ?? "md",
       disabled ? "disabled" : "",
       invalid ? "invalid" : "",
       children ? "children" : "",
@@ -111,7 +109,7 @@
 
 {#key structureKey}
   <div
-    class={cx("select", className)}
+    class={cx("select", size === "sm" ? "select-sm" : size === "lg" ? "select-lg" : undefined, className)}
     aria-disabled={disabled || undefined}
     aria-invalid={invalid || undefined}
     use:mount={{
@@ -136,7 +134,7 @@
       {#if searchable}
         <div class="select-search">
           <Glyph name="search" className="select-search-icon" />
-          <input class="input" type="search" placeholder={searchPlaceholder} {...searchInputProps} />
+          <input class="input" type="search" placeholder="Search..."  />
         </div>
       {/if}
       {#if children}

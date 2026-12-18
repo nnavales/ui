@@ -37,11 +37,21 @@ export const Slider: SliderApi = createComponent<HTMLElement, SliderController>(
  const max = Number(slider.dataset.max ?? 100);
  const vertical = slider.getAttribute("aria-orientation") === "vertical";
  const disabled = isDisabled(slider);
+ const dataStep = Number(slider.dataset.step);
+ const hasStep = Number.isFinite(dataStep) && dataStep > 0;
+ const snap = (value: number): number => {
+  const clamped = Math.min(max, Math.max(min, value));
+  if (!hasStep) return clamped;
+  const snapped = min + Math.round((clamped - min) / dataStep) * dataStep;
+  const decimals = (String(dataStep).split(".")[1] || "").length;
+  return Math.min(max, Math.max(min, Number(snapped.toFixed(decimals))));
+ };
 
  let values: number[] = (slider.dataset.value ?? "0")
  .split(",")
  .map((value: string): number => Number(value));
  if (!values.length || values.some((value: number): boolean => Number.isNaN(value))) values = [min];
+ values = values.map((v) => snap(v));
 
  const track = document.createElement("div");
  track.className = "slider-track";
@@ -123,7 +133,7 @@ export const Slider: SliderApi = createComponent<HTMLElement, SliderController>(
  const next = [...values];
  const lower = index > 0 ? next[index - 1] : min;
  const upper = index < next.length - 1 ? next[index + 1] : max;
- next[index] = Math.min(upper, Math.max(lower, value));
+ next[index] = Math.min(upper, Math.max(lower, snap(value)));
  return next;
  };
 
@@ -218,14 +228,14 @@ export const Slider: SliderApi = createComponent<HTMLElement, SliderController>(
 
  slider.addEventListener("pointerdown", onPointerDown);
 
- const step = (max - min) * STEP_RATIO;
+ const step = hasStep ? dataStep : (max - min) * STEP_RATIO;
  const keys: Record<string, number | undefined> = {
  ArrowRight: step,
  ArrowUp: step,
  ArrowLeft: -step,
  ArrowDown: -step,
- PageUp: (max - min) * PAGE_RATIO,
- PageDown: -(max - min) * PAGE_RATIO,
+ PageUp: hasStep ? dataStep * 10 : (max - min) * PAGE_RATIO,
+ PageDown: hasStep ? -(dataStep * 10) : -(max - min) * PAGE_RATIO,
  };
 
  const keydownHandlers: Array<(event: KeyboardEvent) => void> = [];
@@ -256,7 +266,7 @@ export const Slider: SliderApi = createComponent<HTMLElement, SliderController>(
  const normalized = list
  .map((value: unknown): number => {
  const number = Number(value);
- return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : min;
+ return Number.isFinite(number) ? snap(number) : min;
  })
  .sort((a: number, b: number): number => a - b);
  const changed =
