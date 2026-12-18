@@ -3701,144 +3701,271 @@
         "kind": "base",
         "vanilla": {
           "html": "<div class=\"native-select-wrapper\"><select class=\"native-select\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>",
-          "code": "<div class=\"native-select-wrapper\"><select class=\"native-select\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>"
-        },
-        "react": {
-          "component": "NativeSelect",
-          "props": {},
-          "children": "Content",
-          "code": "import { NativeSelect } from \"ui-library/react\";\n\n<NativeSelect>Content</NativeSelect>"
-        },
-        "svelte": {
-          "component": "NativeSelect",
-          "props": {},
-          "children": null,
-          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n</script>\n\n<NativeSelect />"
-        }
-      },
-      {
-        "id": "class-native-select-lg",
-        "title": "native-select-lg",
-        "kind": "size",
-        "vanilla": {
-          "html": "<div class=\"native-select-wrapper\"><select class=\"native-select native-select-lg\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>",
-          "code": "<div class=\"native-select-wrapper\"><select class=\"native-select native-select-lg\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>"
+          "code": "<select class=\"native-select\" aria-label=\"Fruit\">\n  <option value=\"apple\">Apple</option>\n  <option value=\"banana\">Banana</option>\n  <option value=\"cherry\">Cherry</option>\n</select>\n\n<script>\n  import { NativeSelect } from \"ui-library\";\n  NativeSelect.init(document);\n</script>"
         },
         "react": {
           "component": "NativeSelect",
           "props": {
-            "className": "native-select-lg"
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ]
           },
-          "children": "Content",
-          "code": "import { NativeSelect } from \"ui-library/react\";\n\n<NativeSelect className=\"native-select-lg\">Content</NativeSelect>"
+          "children": null,
+          "code": "import { NativeSelect } from \"ui-library/react\";\n\nconst options = [\n  { value: \"apple\", label: \"Apple\" },\n  { value: \"banana\", label: \"Banana\" },\n  { value: \"cherry\", label: \"Cherry\" },\n];\n\n<NativeSelect aria-label=\"Fruit\" options={options} />"
         },
         "svelte": {
           "component": "NativeSelect",
           "props": {
-            "class": "native-select-lg"
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ]
           },
           "children": null,
-          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n</script>\n\n<NativeSelect class=\"native-select-lg\" />"
+          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n\n  const options = [\n    { value: \"apple\", label: \"Apple\" },\n    { value: \"banana\", label: \"Banana\" },\n    { value: \"cherry\", label: \"Cherry\" },\n  ];\n</script>\n\n<NativeSelect aria-label=\"Fruit\" {options} />"
         }
       },
       {
-        "id": "class-native-select-sm",
-        "title": "native-select-sm",
+        "id": "prop-aria-label-fruit-options-object-object-object-object-object-object-size-sm",
+        "title": "sm",
         "kind": "size",
         "vanilla": {
           "html": "<div class=\"native-select-wrapper\"><select class=\"native-select native-select-sm\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>",
-          "code": "<div class=\"native-select-wrapper\"><select class=\"native-select native-select-sm\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>"
+          "code": "<select class=\"native-select native-select-sm\" aria-label=\"Fruit\">\n  <option value=\"apple\">Apple</option>\n  <option value=\"banana\">Banana</option>\n  <option value=\"cherry\">Cherry</option>\n</select>\n\n<script>\n  import { NativeSelect } from \"ui-library\";\n  NativeSelect.init(document);\n</script>"
         },
         "react": {
           "component": "NativeSelect",
           "props": {
-            "className": "native-select-sm"
-          },
-          "children": "Content",
-          "code": "import { NativeSelect } from \"ui-library/react\";\n\n<NativeSelect className=\"native-select-sm\">Content</NativeSelect>"
-        },
-        "svelte": {
-          "component": "NativeSelect",
-          "props": {
-            "class": "native-select-sm"
-          },
-          "children": null,
-          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n</script>\n\n<NativeSelect class=\"native-select-sm\" />"
-        }
-      },
-      {
-        "id": "prop-size-sm",
-        "title": "size: sm",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"native-select-wrapper\"><select class=\"native-select native-select-sm\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>",
-          "code": "<div class=\"native-select-wrapper\"><select class=\"native-select native-select-sm\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>"
-        },
-        "react": {
-          "component": "NativeSelect",
-          "props": {
-            "size": "sm"
-          },
-          "children": "Content",
-          "code": "import { NativeSelect } from \"ui-library/react\";\n\n<NativeSelect size=\"sm\">Content</NativeSelect>"
-        },
-        "svelte": {
-          "component": "NativeSelect",
-          "props": {
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
             "size": "sm"
           },
           "children": null,
-          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n</script>\n\n<NativeSelect size=\"sm\" />"
-        }
-      },
-      {
-        "id": "prop-size-md",
-        "title": "size: md",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"native-select-wrapper\"><select class=\"native-select\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>",
-          "code": "<div class=\"native-select-wrapper\"><select class=\"native-select\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>"
-        },
-        "react": {
-          "component": "NativeSelect",
-          "props": {
-            "size": "md"
-          },
-          "children": "Content",
-          "code": "import { NativeSelect } from \"ui-library/react\";\n\n<NativeSelect size=\"md\">Content</NativeSelect>"
+          "code": "import { NativeSelect } from \"ui-library/react\";\n\nconst options = [\n  { value: \"apple\", label: \"Apple\" },\n  { value: \"banana\", label: \"Banana\" },\n  { value: \"cherry\", label: \"Cherry\" },\n];\n\n<NativeSelect aria-label=\"Fruit\" options={options} size=\"sm\" />"
         },
         "svelte": {
           "component": "NativeSelect",
           "props": {
-            "size": "md"
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
+            "size": "sm"
           },
           "children": null,
-          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n</script>\n\n<NativeSelect size=\"md\" />"
+          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n\n  const options = [\n    { value: \"apple\", label: \"Apple\" },\n    { value: \"banana\", label: \"Banana\" },\n    { value: \"cherry\", label: \"Cherry\" },\n  ];\n</script>\n\n<NativeSelect aria-label=\"Fruit\" {options} size=\"sm\" />"
         }
       },
       {
-        "id": "prop-size-lg",
-        "title": "size: lg",
-        "kind": "prop",
+        "id": "prop-aria-label-fruit-options-object-object-object-object-object-object-size-lg",
+        "title": "lg",
+        "kind": "size",
         "vanilla": {
           "html": "<div class=\"native-select-wrapper\"><select class=\"native-select native-select-lg\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>",
-          "code": "<div class=\"native-select-wrapper\"><select class=\"native-select native-select-lg\" aria-label=\"Fruit\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>"
+          "code": "<select class=\"native-select native-select-lg\" aria-label=\"Fruit\">\n  <option value=\"apple\">Apple</option>\n  <option value=\"banana\">Banana</option>\n  <option value=\"cherry\">Cherry</option>\n</select>\n\n<script>\n  import { NativeSelect } from \"ui-library\";\n  NativeSelect.init(document);\n</script>"
         },
         "react": {
           "component": "NativeSelect",
           "props": {
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
             "size": "lg"
           },
-          "children": "Content",
-          "code": "import { NativeSelect } from \"ui-library/react\";\n\n<NativeSelect size=\"lg\">Content</NativeSelect>"
+          "children": null,
+          "code": "import { NativeSelect } from \"ui-library/react\";\n\nconst options = [\n  { value: \"apple\", label: \"Apple\" },\n  { value: \"banana\", label: \"Banana\" },\n  { value: \"cherry\", label: \"Cherry\" },\n];\n\n<NativeSelect aria-label=\"Fruit\" options={options} size=\"lg\" />"
         },
         "svelte": {
           "component": "NativeSelect",
           "props": {
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
             "size": "lg"
           },
           "children": null,
-          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n</script>\n\n<NativeSelect size=\"lg\" />"
+          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n\n  const options = [\n    { value: \"apple\", label: \"Apple\" },\n    { value: \"banana\", label: \"Banana\" },\n    { value: \"cherry\", label: \"Cherry\" },\n  ];\n</script>\n\n<NativeSelect aria-label=\"Fruit\" {options} size=\"lg\" />"
+        }
+      },
+      {
+        "id": "prop-aria-label-fruit-options-object-object-object-object-object-object-disabled-true",
+        "title": "disabled",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"native-select-wrapper\"><select class=\"native-select\" aria-label=\"Fruit\" disabled><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>",
+          "code": "<select class=\"native-select\" aria-label=\"Fruit\" disabled>\n  <option value=\"apple\">Apple</option>\n  <option value=\"banana\">Banana</option>\n  <option value=\"cherry\">Cherry</option>\n</select>\n\n<script>\n  import { NativeSelect } from \"ui-library\";\n  NativeSelect.init(document);\n</script>"
+        },
+        "react": {
+          "component": "NativeSelect",
+          "props": {
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
+            "disabled": true
+          },
+          "children": null,
+          "code": "import { NativeSelect } from \"ui-library/react\";\n\nconst options = [\n  { value: \"apple\", label: \"Apple\" },\n  { value: \"banana\", label: \"Banana\" },\n  { value: \"cherry\", label: \"Cherry\" },\n];\n\n<NativeSelect aria-label=\"Fruit\" options={options} disabled />"
+        },
+        "svelte": {
+          "component": "NativeSelect",
+          "props": {
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
+            "disabled": true
+          },
+          "children": null,
+          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n\n  const options = [\n    { value: \"apple\", label: \"Apple\" },\n    { value: \"banana\", label: \"Banana\" },\n    { value: \"cherry\", label: \"Cherry\" },\n  ];\n</script>\n\n<NativeSelect aria-label=\"Fruit\" {options} disabled />"
+        }
+      },
+      {
+        "id": "prop-aria-label-fruit-options-object-object-object-object-object-object-aria-invalid-true",
+        "title": "invalid",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"native-select-wrapper\"><select class=\"native-select\" aria-label=\"Fruit\" aria-invalid=\"true\"><option value=\"apple\">Apple</option><option value=\"banana\">Banana</option><option value=\"cherry\">Cherry</option></select></div>",
+          "code": "<select class=\"native-select\" aria-label=\"Fruit\" aria-invalid=\"true\">\n  <option value=\"apple\">Apple</option>\n  <option value=\"banana\">Banana</option>\n  <option value=\"cherry\">Cherry</option>\n</select>\n\n<script>\n  import { NativeSelect } from \"ui-library\";\n  NativeSelect.init(document);\n</script>"
+        },
+        "react": {
+          "component": "NativeSelect",
+          "props": {
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
+            "aria-invalid": "true"
+          },
+          "children": null,
+          "code": "import { NativeSelect } from \"ui-library/react\";\n\nconst options = [\n  { value: \"apple\", label: \"Apple\" },\n  { value: \"banana\", label: \"Banana\" },\n  { value: \"cherry\", label: \"Cherry\" },\n];\n\n<NativeSelect aria-label=\"Fruit\" options={options} aria-invalid=\"true\" />"
+        },
+        "svelte": {
+          "component": "NativeSelect",
+          "props": {
+            "aria-label": "Fruit",
+            "options": [
+              {
+                "value": "apple",
+                "label": "Apple"
+              },
+              {
+                "value": "banana",
+                "label": "Banana"
+              },
+              {
+                "value": "cherry",
+                "label": "Cherry"
+              }
+            ],
+            "aria-invalid": "true"
+          },
+          "children": null,
+          "code": "<script>\n  import { NativeSelect } from \"ui-library/svelte\";\n\n  const options = [\n    { value: \"apple\", label: \"Apple\" },\n    { value: \"banana\", label: \"Banana\" },\n    { value: \"cherry\", label: \"Cherry\" },\n  ];\n</script>\n\n<NativeSelect aria-label=\"Fruit\" {options} aria-invalid=\"true\" />"
         }
       }
     ],

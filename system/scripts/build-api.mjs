@@ -1141,6 +1141,12 @@ for (const c of Object.values(components)) {
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !internalAttrs.has(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
   }
+  if (c.name === "NativeSelect") {
+    c.classes = (c.classes || []).filter((cl) => cl.name !== "native-select-wrapper");
+    c.cssClasses = (c.cssClasses || []).filter((name) => name !== "native-select-wrapper");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-invalid"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
 }
 
 const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));

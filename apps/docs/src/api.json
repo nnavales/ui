@@ -5609,8 +5609,7 @@
       "cssClasses": [
         "native-select",
         "native-select-lg",
-        "native-select-sm",
-        "native-select-wrapper"
+        "native-select-sm"
       ],
       "classes": [
         {
@@ -5627,29 +5626,10 @@
           "name": "native-select-sm",
           "kind": "Size",
           "description": "Small size."
-        },
-        {
-          "name": "native-select-wrapper",
-          "kind": "Part",
-          "description": "Wrapper part of NativeSelect."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "aria-invalid",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        }
-      ],
-      "cssVars": [
-        {
-          "name": "--control-h",
-          "value": "var(--control-height-sm) | var(--control-height-lg)"
-        }
-      ]
+      "dataAttributes": [],
+      "cssVars": []
     },
     "NavigationMenu": {
       "name": "NavigationMenu",

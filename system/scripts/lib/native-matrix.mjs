@@ -490,7 +490,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -543,6 +543,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (name === "Checkbox" || name === "Radio" || name === "Switch") continue;
       if (name === "Slider" && propName === "orientation") continue;
       if (name === "Select") continue;
+      if (name === "NativeSelect") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -606,6 +607,41 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.react.code = `import { Field } from "ui-library/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
         c.svelte.code = `<script>\n  import { Field } from "ui-library/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
         c.svelte.props = { ...c.react.props };
+      }
+    }
+    if (name === "NativeSelect") {
+      cases.length = 0;
+      seen.clear();
+      const options = [
+        { value: "apple", label: "Apple" },
+        { value: "banana", label: "Banana" },
+        { value: "cherry", label: "Cherry" },
+      ];
+      addCase("NativeSelect", null, { "aria-label": "Fruit", options }, "base", { frameworkClass: null });
+      addCase("sm", null, { "aria-label": "Fruit", options, size: "sm" }, "size", { frameworkClass: null });
+      addCase("lg", null, { "aria-label": "Fruit", options, size: "lg" }, "size", { frameworkClass: null });
+      addCase("disabled", null, { "aria-label": "Fruit", options, disabled: true }, "state", { frameworkClass: null });
+      addCase("invalid", null, { "aria-label": "Fruit", options, "aria-invalid": "true" }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const p = c.react.props;
+        const size = p.size;
+        const disabled = Boolean(p.disabled);
+        const invalid = p["aria-invalid"] === "true";
+        const cls = size === "sm" ? "native-select native-select-sm" : size === "lg" ? "native-select native-select-lg" : "native-select";
+        const attrs = `${disabled ? " disabled" : ""}${invalid ? ' aria-invalid="true"' : ""}`;
+        const optsHtml = options.map((o) => `<option value="${o.value}">${o.label}</option>`).join("");
+        const optsCode = options.map((o) => `  <option value="${o.value}">${o.label}</option>`).join("\n");
+        c.vanilla = {
+          html: `<div class="native-select-wrapper"><select class="${cls}" aria-label="Fruit"${attrs}>${optsHtml}</select></div>`,
+          code: `<select class="${cls}" aria-label="Fruit"${attrs}>\n${optsCode}\n</select>\n\n<script>\n  import { NativeSelect } from "ui-library";\n  NativeSelect.init(document);\n</script>`,
+        };
+        c.react.props = { "aria-label": "Fruit", options, ...(size ? { size } : {}), ...(disabled ? { disabled: true } : {}), ...(invalid ? { "aria-invalid": "true" } : {}) };
+        c.svelte.props = { ...c.react.props };
+        c.react.children = null;
+        c.svelte.children = null;
+        const extra = `${size ? ` size="${size}"` : ""}${disabled ? " disabled" : ""}${invalid ? ' aria-invalid="true"' : ""}`;
+        c.react.code = `import { NativeSelect } from "ui-library/react";\n\nconst options = [\n  { value: "apple", label: "Apple" },\n  { value: "banana", label: "Banana" },\n  { value: "cherry", label: "Cherry" },\n];\n\n<NativeSelect aria-label="Fruit" options={options}${extra} />`;
+        c.svelte.code = `<script>\n  import { NativeSelect } from "ui-library/svelte";\n\n  const options = [\n    { value: "apple", label: "Apple" },\n    { value: "banana", label: "Banana" },\n    { value: "cherry", label: "Cherry" },\n  ];\n</script>\n\n<NativeSelect aria-label="Fruit" {options}${extra} />`;
       }
     }
     if (name === "Select") {
