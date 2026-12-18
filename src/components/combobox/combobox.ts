@@ -30,7 +30,7 @@ let uid = 0;
 const targetNode = (event: Event): Node | null => (event.target instanceof Node ? event.target : null);
 
 export const Combobox = createComponent<HTMLElement, ComboboxController>(".combobox", (combobox) => {
- const input = combobox.querySelector<HTMLInputElement>(".combobox-input, .combobox-chips-input");
+ const input = combobox.querySelector<HTMLInputElement>(".combobox-input, .combobox-chips-input") ?? combobox.querySelector<HTMLInputElement>(":scope > input, :scope > .combobox-chips > input, input");
  const content = combobox.querySelector<HTMLElement>(".combobox-content");
  if (!input || !content) return {
  destroy() {},
@@ -47,6 +47,7 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  const { signal } = controller;
 
  const multiple = combobox.hasAttribute("data-multiple") || combobox.hasAttribute("aria-multiselectable");
+ if (!multiple && !input.classList.contains("combobox-chips-input")) input.classList.add("combobox-input");
  const items = Array.from(combobox.querySelectorAll<HTMLElement>(".combobox-item"));
  const groups = Array.from(combobox.querySelectorAll<HTMLElement>(".combobox-group"));
  items.forEach((item) => {
@@ -61,21 +62,24 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  if (multiple && !chips) {
   chips = document.createElement("div");
   chips.className = "combobox-chips";
-  input.classList.remove("combobox-input");
+  input.classList.remove("input", "combobox-input");
   input.classList.add("combobox-chips-input");
   input.parentNode?.insertBefore(chips, input);
   chips.append(input);
  }
- if (!clearButton && (combobox.hasAttribute("data-clearable") || !multiple)) {
+ if (!clearButton) {
   clearButton = document.createElement("button");
   clearButton.type = "button";
-  clearButton.className = "combobox-clear";
+  clearButton.className = "btn btn-icon combobox-clear";
   clearButton.setAttribute("aria-label", t("combobox.clear", lang));
   clearButton.hidden = true;
   (chips ?? input).insertAdjacentElement("afterend", clearButton);
  }
  const scrollEl = (): Element => content;
- if (clearButton && !clearButton.firstElementChild) clearButton.innerHTML = Icons.x;
+ if (clearButton) {
+  if (!clearButton.classList.contains("btn-icon")) clearButton.classList.add("btn", "btn-icon");
+  if (!clearButton.firstElementChild) clearButton.innerHTML = Icons.x;
+ }
  const placeholder = input.placeholder;
  const selected: SelectedEntry[] = items
  .filter((item) => item.getAttribute("aria-selected") === "true")

@@ -94,6 +94,12 @@
       {children ?? "Save changes"}
     {/if}
   </UiSvelte.Button>
+{:else if componentName === "Combobox"}
+  <UiSvelte.Combobox {...props}>
+    <UiSvelte.ComboboxItem value="next">Next.js</UiSvelte.ComboboxItem>
+    <UiSvelte.ComboboxItem value="svelte">SvelteKit</UiSvelte.ComboboxItem>
+    <UiSvelte.ComboboxItem value="astro">Astro</UiSvelte.ComboboxItem>
+  </UiSvelte.Combobox>
 {:else if componentName === "Slider"}
   <div class="stack" style="gap: var(--spacing-2); width: 100%">
     <div class="cluster" style="justify-content: space-between">

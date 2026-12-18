@@ -1258,270 +1258,132 @@
         "title": "Combobox",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
+          "html": "<div class=\"combobox\"><input class=\"input\" placeholder=\"Select a framework...\" /><div class=\"combobox-content\">    <div class=\"combobox-item\" data-value=\"next\">Next.js</div><div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div><div class=\"combobox-item\" data-value=\"astro\">Astro</div></div></div>",
+          "code": "<div class=\"combobox\">\n  <input class=\"input\" placeholder=\"Select a framework...\" />\n  <div class=\"combobox-content\">\n    <div class=\"combobox-item\" data-value=\"next\">Next.js</div>\n    <div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div>\n    <div class=\"combobox-item\" data-value=\"astro\">Astro</div>\n  </div>\n</div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
         },
         "react": {
           "component": "Combobox",
-          "props": {},
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox>Content</Combobox>"
+          "props": {
+            "placeholder": "Select a framework..."
+          },
+          "children": null,
+          "code": "import { Combobox, ComboboxItem } from \"ui-library/react\";\n\n<Combobox placeholder=\"Select a framework...\">\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         },
         "svelte": {
           "component": "Combobox",
-          "props": {},
+          "props": {
+            "placeholder": "Select a framework..."
+          },
           "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox />"
+          "code": "<script>\n  import { Combobox, ComboboxItem } from \"ui-library/svelte\";\n</script>\n\n<Combobox placeholder=\"Select a framework...\">\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         }
       },
       {
-        "id": "class-combobox-lg",
-        "title": "combobox-lg",
+        "id": "prop-placeholder-select-a-framework-size-sm",
+        "title": "sm",
         "kind": "size",
         "vanilla": {
-          "html": "<div class=\"combobox combobox-lg\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox combobox-lg\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
+          "html": "<div class=\"combobox combobox-sm\"><input class=\"input\" placeholder=\"Select a framework...\" /><div class=\"combobox-content\">    <div class=\"combobox-item\" data-value=\"next\">Next.js</div><div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div><div class=\"combobox-item\" data-value=\"astro\">Astro</div></div></div>",
+          "code": "<div class=\"combobox combobox-sm\">\n  <input class=\"input\" placeholder=\"Select a framework...\" />\n  <div class=\"combobox-content\">\n    <div class=\"combobox-item\" data-value=\"next\">Next.js</div>\n    <div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div>\n    <div class=\"combobox-item\" data-value=\"astro\">Astro</div>\n  </div>\n</div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
         },
         "react": {
           "component": "Combobox",
           "props": {
-            "className": "combobox-lg"
+            "placeholder": "Select a framework...",
+            "size": "sm"
           },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox className=\"combobox-lg\">Content</Combobox>"
+          "children": null,
+          "code": "import { Combobox, ComboboxItem } from \"ui-library/react\";\n\n<Combobox placeholder=\"Select a framework...\" size=\"sm\">\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         },
         "svelte": {
           "component": "Combobox",
           "props": {
-            "class": "combobox-lg"
+            "placeholder": "Select a framework...",
+            "size": "sm"
           },
           "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox class=\"combobox-lg\" />"
+          "code": "<script>\n  import { Combobox, ComboboxItem } from \"ui-library/svelte\";\n</script>\n\n<Combobox placeholder=\"Select a framework...\" size=\"sm\">\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         }
       },
       {
-        "id": "class-combobox-sm",
-        "title": "combobox-sm",
+        "id": "prop-placeholder-select-a-framework-size-lg",
+        "title": "lg",
         "kind": "size",
         "vanilla": {
-          "html": "<div class=\"combobox combobox-sm\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox combobox-sm\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
+          "html": "<div class=\"combobox combobox-lg\"><input class=\"input\" placeholder=\"Select a framework...\" /><div class=\"combobox-content\">    <div class=\"combobox-item\" data-value=\"next\">Next.js</div><div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div><div class=\"combobox-item\" data-value=\"astro\">Astro</div></div></div>",
+          "code": "<div class=\"combobox combobox-lg\">\n  <input class=\"input\" placeholder=\"Select a framework...\" />\n  <div class=\"combobox-content\">\n    <div class=\"combobox-item\" data-value=\"next\">Next.js</div>\n    <div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div>\n    <div class=\"combobox-item\" data-value=\"astro\">Astro</div>\n  </div>\n</div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
         },
         "react": {
           "component": "Combobox",
           "props": {
-            "className": "combobox-sm"
+            "placeholder": "Select a framework...",
+            "size": "lg"
           },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox className=\"combobox-sm\">Content</Combobox>"
+          "children": null,
+          "code": "import { Combobox, ComboboxItem } from \"ui-library/react\";\n\n<Combobox placeholder=\"Select a framework...\" size=\"lg\">\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         },
         "svelte": {
           "component": "Combobox",
           "props": {
-            "class": "combobox-sm"
+            "placeholder": "Select a framework...",
+            "size": "lg"
           },
           "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox class=\"combobox-sm\" />"
+          "code": "<script>\n  import { Combobox, ComboboxItem } from \"ui-library/svelte\";\n</script>\n\n<Combobox placeholder=\"Select a framework...\" size=\"lg\">\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         }
       },
       {
-        "id": "class-combobox-chips-secondary",
-        "title": "combobox-chips-secondary",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<div class=\"combobox combobox-chips-secondary\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox combobox-chips-secondary\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Combobox",
-          "props": {
-            "className": "combobox-chips-secondary"
-          },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox className=\"combobox-chips-secondary\">Content</Combobox>"
-        },
-        "svelte": {
-          "component": "Combobox",
-          "props": {
-            "class": "combobox-chips-secondary"
-          },
-          "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox class=\"combobox-chips-secondary\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-classname",
-        "title": "inputProps: className",
+        "id": "prop-placeholder-select-frameworks-multiple-true",
+        "title": "multiple",
         "kind": "prop",
         "vanilla": {
-          "html": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
+          "html": "<div class=\"combobox\" data-multiple=\"true\"><input class=\"input\" placeholder=\"Select frameworks...\" /><div class=\"combobox-content\">    <div class=\"combobox-item\" data-value=\"next\">Next.js</div><div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div><div class=\"combobox-item\" data-value=\"astro\">Astro</div></div></div>",
+          "code": "<div class=\"combobox\" data-multiple=\"true\">\n  <input class=\"input\" placeholder=\"Select frameworks...\" />\n  <div class=\"combobox-content\">\n    <div class=\"combobox-item\" data-value=\"next\">Next.js</div>\n    <div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div>\n    <div class=\"combobox-item\" data-value=\"astro\">Astro</div>\n  </div>\n</div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
         },
         "react": {
           "component": "Combobox",
           "props": {
-            "inputProps": "className"
+            "placeholder": "Select frameworks...",
+            "multiple": true
           },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox inputProps=\"className\">Content</Combobox>"
+          "children": null,
+          "code": "import { Combobox, ComboboxItem } from \"ui-library/react\";\n\n<Combobox placeholder=\"Select frameworks...\" multiple>\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         },
         "svelte": {
           "component": "Combobox",
           "props": {
-            "inputProps": "className"
+            "placeholder": "Select frameworks...",
+            "multiple": true
           },
           "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox inputProps=\"className\" />"
+          "code": "<script>\n  import { Combobox, ComboboxItem } from \"ui-library/svelte\";\n</script>\n\n<Combobox placeholder=\"Select frameworks...\" multiple>\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         }
       },
       {
-        "id": "prop-inputprops-value",
-        "title": "inputProps: value",
-        "kind": "prop",
+        "id": "prop-placeholder-select-a-framework-disabled-true",
+        "title": "disabled",
+        "kind": "state",
         "vanilla": {
-          "html": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
+          "html": "<div class=\"combobox\" aria-disabled=\"true\"><input class=\"input\" placeholder=\"Select a framework...\" disabled /><div class=\"combobox-content\">    <div class=\"combobox-item\" data-value=\"next\">Next.js</div><div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div><div class=\"combobox-item\" data-value=\"astro\">Astro</div></div></div>",
+          "code": "<div class=\"combobox\" aria-disabled=\"true\">\n  <input class=\"input\" placeholder=\"Select a framework...\" disabled />\n  <div class=\"combobox-content\">\n    <div class=\"combobox-item\" data-value=\"next\">Next.js</div>\n    <div class=\"combobox-item\" data-value=\"svelte\">SvelteKit</div>\n    <div class=\"combobox-item\" data-value=\"astro\">Astro</div>\n  </div>\n</div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
         },
         "react": {
           "component": "Combobox",
           "props": {
-            "inputProps": "value"
+            "placeholder": "Select a framework...",
+            "disabled": true
           },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox inputProps=\"value\">Content</Combobox>"
+          "children": null,
+          "code": "import { Combobox, ComboboxItem } from \"ui-library/react\";\n\n<Combobox placeholder=\"Select a framework...\" disabled>\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         },
         "svelte": {
           "component": "Combobox",
           "props": {
-            "inputProps": "value"
+            "placeholder": "Select a framework...",
+            "disabled": true
           },
           "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox inputProps=\"value\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-onchange",
-        "title": "inputProps: onChange",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "onChange"
-          },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox inputProps=\"onChange\">Content</Combobox>"
-        },
-        "svelte": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "onChange"
-          },
-          "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox inputProps=\"onChange\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-placeholder",
-        "title": "inputProps: placeholder",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "placeholder"
-          },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox inputProps=\"placeholder\">Content</Combobox>"
-        },
-        "svelte": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "placeholder"
-          },
-          "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox inputProps=\"placeholder\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-disabled",
-        "title": "inputProps: disabled",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "disabled"
-          },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox inputProps=\"disabled\">Content</Combobox>"
-        },
-        "svelte": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "disabled"
-          },
-          "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox inputProps=\"disabled\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-class",
-        "title": "inputProps: class",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "class"
-          },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox inputProps=\"class\">Content</Combobox>"
-        },
-        "svelte": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "class"
-          },
-          "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox inputProps=\"class\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-onchange",
-        "title": "inputProps: onchange",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>",
-          "code": "<div class=\"combobox\"><div class=\"combobox-control\"><input class=\"combobox-input\" placeholder=\"Search fruit...\" aria-label=\"Fruit\" role=\"combobox\" aria-expanded=\"false\"><button type=\"button\" class=\"combobox-trigger\" aria-label=\"Toggle\"></button></div><div class=\"combobox-content\" role=\"listbox\"><div class=\"combobox-item\" role=\"option\" data-value=\"apple\">Apple</div><div class=\"combobox-item\" role=\"option\" data-value=\"banana\">Banana</div><div class=\"combobox-item\" role=\"option\" data-value=\"cherry\">Cherry</div></div></div>\n\n<script>\n  import { Combobox } from \"ui-library\";\n  Combobox.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "onchange"
-          },
-          "children": "Content",
-          "code": "import { Combobox } from \"ui-library/react\";\n\n<Combobox inputProps=\"onchange\">Content</Combobox>"
-        },
-        "svelte": {
-          "component": "Combobox",
-          "props": {
-            "inputProps": "onchange"
-          },
-          "children": null,
-          "code": "<script>\n  import { Combobox } from \"ui-library/svelte\";\n</script>\n\n<Combobox inputProps=\"onchange\" />"
+          "code": "<script>\n  import { Combobox, ComboboxItem } from \"ui-library/svelte\";\n</script>\n\n<Combobox placeholder=\"Select a framework...\" disabled>\n  <ComboboxItem value=\"next\">Next.js</ComboboxItem>\n  <ComboboxItem value=\"svelte\">SvelteKit</ComboboxItem>\n  <ComboboxItem value=\"astro\">Astro</ComboboxItem>\n</Combobox>"
         }
       }
     ],

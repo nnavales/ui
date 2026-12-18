@@ -847,18 +847,21 @@
           "defaultValue": "false"
         },
         {
-          "name": "clearable",
+          "name": "disabled",
           "type": "boolean",
           "optional": true,
           "values": [],
           "defaultValue": "false"
         },
         {
-          "name": "disabled",
-          "type": "boolean",
+          "name": "size",
+          "type": "\"sm\" | \"lg\"",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "values": [
+            "sm",
+            "lg"
+          ],
+          "defaultValue": "-"
         },
         {
           "name": "placeholder",
@@ -868,16 +871,18 @@
           "defaultValue": "-"
         },
         {
-          "name": "inputProps",
-          "type": "Omit<HTMLInputAttributes, \"class\" | \"value\" | \"onchange\" | \"placeholder\" | \"disabled\">",
+          "name": "value",
+          "type": "string | string[] | null",
           "optional": true,
-          "values": [
-            "class",
-            "value",
-            "onchange",
-            "placeholder",
-            "disabled"
-          ],
+          "description": "Controlled value. String for single, string[] for multiple.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | string[] | null",
+          "optional": true,
+          "values": [],
           "defaultValue": "-"
         },
         {

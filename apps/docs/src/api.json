@@ -2449,24 +2449,11 @@
       ],
       "cssClasses": [
         "combobox",
-        "combobox-check",
-        "combobox-chip",
-        "combobox-chip-label",
-        "combobox-chip-remove",
-        "combobox-chips",
-        "combobox-chips-input",
-        "combobox-chips-secondary",
-        "combobox-clear",
-        "combobox-content",
         "combobox-empty",
         "combobox-group",
-        "combobox-hint",
-        "combobox-input",
+        "combobox-group-label",
         "combobox-item",
-        "combobox-label",
         "combobox-lg",
-        "combobox-list",
-        "combobox-selected-icon",
         "combobox-sm"
       ],
       "classes": [
@@ -2486,51 +2473,6 @@
           "description": "Small size."
         },
         {
-          "name": "combobox-chips-secondary",
-          "kind": "Variant",
-          "description": "Secondary variant."
-        },
-        {
-          "name": "combobox-check",
-          "kind": "Part",
-          "description": "Check part of Combobox."
-        },
-        {
-          "name": "combobox-chip",
-          "kind": "Part",
-          "description": "Chip part of Combobox."
-        },
-        {
-          "name": "combobox-chip-label",
-          "kind": "Part",
-          "description": "Chip label part of Combobox."
-        },
-        {
-          "name": "combobox-chip-remove",
-          "kind": "Part",
-          "description": "Chip remove part of Combobox."
-        },
-        {
-          "name": "combobox-chips",
-          "kind": "Part",
-          "description": "Chips part of Combobox."
-        },
-        {
-          "name": "combobox-chips-input",
-          "kind": "Part",
-          "description": "Chips input part of Combobox."
-        },
-        {
-          "name": "combobox-clear",
-          "kind": "Part",
-          "description": "Clear part of Combobox."
-        },
-        {
-          "name": "combobox-content",
-          "kind": "Part",
-          "description": "Content part of Combobox."
-        },
-        {
           "name": "combobox-empty",
           "kind": "Part",
           "description": "Empty part of Combobox."
@@ -2541,82 +2483,17 @@
           "description": "Group part of Combobox."
         },
         {
-          "name": "combobox-hint",
+          "name": "combobox-group-label",
           "kind": "Part",
-          "description": "Hint part of Combobox."
-        },
-        {
-          "name": "combobox-input",
-          "kind": "Part",
-          "description": "Input part of Combobox."
+          "description": "Group label part of Combobox."
         },
         {
           "name": "combobox-item",
           "kind": "Part",
           "description": "Item part of Combobox."
-        },
-        {
-          "name": "combobox-label",
-          "kind": "Part",
-          "description": "Label part of Combobox."
-        },
-        {
-          "name": "combobox-list",
-          "kind": "Part",
-          "description": "List part of Combobox."
-        },
-        {
-          "name": "combobox-selected-icon",
-          "kind": "Part",
-          "description": "Icon element."
         }
       ],
       "dataAttributes": [
-        {
-          "name": "aria-disabled",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "aria-invalid",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "aria-selected",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-clearable",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-highlighted",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-icon",
-          "values": [],
-          "defaultValue": "-"
-        },
         {
           "name": "data-multiple",
           "values": [
@@ -2626,33 +2503,12 @@
           "defaultValue": "false"
         },
         {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-placement",
-          "values": [
-            "down",
-            "up"
-          ],
-          "defaultValue": "-"
-        },
-        {
           "name": "data-value",
           "values": [],
           "defaultValue": "-"
         }
       ],
-      "cssVars": [
-        {
-          "name": "--control-h",
-          "value": "var(--control-height-sm) | var(--control-height-lg)"
-        }
-      ]
+      "cssVars": []
     },
     "Command": {
       "name": "Command",

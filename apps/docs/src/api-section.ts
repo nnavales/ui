@@ -338,8 +338,8 @@ export const apiSection = (component: string): string => {
   }
 
   if (framework === "vanilla") {
-    const skipOptions = new Set(["Select", "Calendar"]);
-    const skipNested = new Set(["Select", "Calendar"]);
+    const skipOptions = new Set(["Select", "Calendar", "Combobox"]);
+    const skipNested = new Set(["Select", "Calendar", "Combobox"]);
     if (!skipOptions.has(component)) {
     for (const field of entry.options) {
       if (mainRows.some((r) => r[0]?.includes(`>${escapeHtml(field.name)}<`))) continue;

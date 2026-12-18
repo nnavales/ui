@@ -6,15 +6,18 @@ import type {
   ComboboxController,
 } from "../../../system/dist/esm/components/combobox/combobox.js";
 import type { ElementController } from "../../../system/dist/esm/internal/component.js";
-import { cx, useUiComponent } from "./internal.js";
+import { cx, useIsomorphicLayoutEffect, useUiComponent } from "./internal.js";
 
 export type { ComboboxChangeDetail, ComboboxController };
 
 export type ComboboxProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
   multiple?: boolean;
-  clearable?: boolean;
   disabled?: boolean;
+  size?: "sm" | "lg";
   placeholder?: string;
+  /** Controlled value. String for single, string[] for multiple. */
+  value?: string | string[] | null;
+  defaultValue?: string | string[] | null;
   inputProps?: Omit<
     InputHTMLAttributes<HTMLInputElement>,
     "className" | "value" | "onChange" | "placeholder" | "disabled"
@@ -38,9 +41,11 @@ export const Combobox = forwardRef<
 >(function Combobox(
   {
     multiple = false,
-    clearable = false,
     disabled = false,
+    size,
     placeholder,
+    value,
+    defaultValue,
     inputProps,
     children,
     onValueChange,
@@ -50,11 +55,29 @@ export const Combobox = forwardRef<
   ref,
 ) {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const controllerRef = useRef<ElementController<ComboboxController, HTMLElement> | null>(null);
+  const initialValue = useRef(value ?? defaultValue);
 
   useUiComponent(hostRef, ComboboxEngine, {
     events: { comboboxchange: onValueChange },
     controllerRef: ref ?? undefined,
-    remountKey: `${multiple ? 1 : 0}:${clearable ? 1 : 0}`,
+    remountKey: `${multiple ? 1 : 0}:${size ?? "md"}`,
+    onController: (controller) => {
+      controllerRef.current = controller ?? null;
+    },
+  });
+
+  useIsomorphicLayoutEffect(() => {
+    if (value === undefined) return;
+    const controller = controllerRef.current;
+    if (controller) controller.setValue(value as any);
+  }, [value]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (value !== undefined) return;
+    if (initialValue.current == null) return;
+    const controller = controllerRef.current;
+    if (controller) controller.setValue(initialValue.current as any);
   });
 
   const input = (
@@ -69,9 +92,8 @@ export const Combobox = forwardRef<
   return (
     <div
       ref={hostRef}
-      className={cx("combobox", className)}
+      className={cx("combobox", size === "sm" ? "combobox-sm" : size === "lg" ? "combobox-lg" : undefined, className)}
       data-multiple={multiple || undefined}
-      data-clearable={clearable || undefined}
       aria-disabled={disabled || undefined}
       {...rest}
     >
@@ -123,7 +145,7 @@ export const ComboboxGroup = forwardRef<HTMLDivElement, ComboboxGroupProps>(
   function ComboboxGroup({ label, className, children, ...rest }, ref) {
     return (
       <div ref={ref} className={cx("combobox-group", className)} {...rest}>
-        {label ? <div className="combobox-label">{label}</div> : null}
+        {label ? <div className="combobox-group-label">{label}</div> : null}
         {children}
       </div>
     );

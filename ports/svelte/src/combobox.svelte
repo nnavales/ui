@@ -10,9 +10,12 @@
 
   export interface ComboboxProps extends Omit<HTMLAttributes, "class"> {
     multiple?: boolean;
-    clearable?: boolean;
     disabled?: boolean;
+    size?: "sm" | "lg";
     placeholder?: string;
+    /** Controlled value. String for single, string[] for multiple. */
+    value?: string | string[] | null;
+    defaultValue?: string | string[] | null;
     inputProps?: Omit<HTMLInputAttributes, "class" | "value" | "onchange" | "placeholder" | "disabled">;
     /** Item markup, composed with `ComboboxItem` and `ComboboxGroup`. */
     onValueChange?: (detail: ComboboxChangeDetail) => void;
@@ -27,9 +30,11 @@
 
   let {
     multiple = false,
-    clearable = false,
     disabled = false,
+    size,
     placeholder,
+    value,
+    defaultValue,
     inputProps,
     onValueChange,
     controller = $bindable(undefined),
@@ -39,19 +44,31 @@
   }: ComboboxProps = $props();
 
   const mount = createUiAction(ComboboxEngine);
+  const initialValue = $state({ v: undefined as string | string[] | null | undefined });
+  initialValue.v = value ?? defaultValue;
+
+  $effect(() => {
+    if (value === undefined || !controller) return;
+    controller.setValue(value as any);
+  });
+
+  $effect(() => {
+    if (value !== undefined) return;
+    if (initialValue.v == null || !controller) return;
+    controller.setValue(initialValue.v as any);
+  });
 </script>
 
 <div
-  class={cx("combobox", className)}
+  class={cx("combobox", size === "sm" ? "combobox-sm" : size === "lg" ? "combobox-lg" : undefined, className)}
   data-multiple={multiple || undefined}
-  data-clearable={clearable || undefined}
   aria-disabled={disabled || undefined}
   use:mount={{
     events: { comboboxchange: onValueChange },
     onController: (c) => {
       controller = c;
     },
-    remountKey: `${multiple ? 1 : 0}:${clearable ? 1 : 0}`,
+    remountKey: `${multiple ? 1 : 0}:${size ?? "md"}`,
   }}
   {...rest}
 >

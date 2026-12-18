@@ -12,6 +12,7 @@
     inset-inline-start: 0;
     min-width: 100%;
     max-height: calc(var(--spacing-8) * 6);
+    padding: var(--spacing-1);
     overflow-y: auto;
     background: var(--surface);
     border-radius: var(--radius);
@@ -30,7 +31,6 @@
 .combobox-list {
     display: flex;
     flex-direction: column;
-    padding: var(--spacing-1);
 }
 
 .combobox-item {
@@ -88,44 +88,17 @@
 .combobox-group {
     display: flex;
     flex-direction: column;
-    padding: var(--spacing-1);
 }
 
 .combobox-clear {
     position: absolute;
-    inset-inline-end: var(--spacing-2);
+    inset-inline-end: var(--spacing-1);
     inset-block-start: calc(var(--control-h, var(--control-height-md)) / 2);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: calc(var(--u) * 4);
-    height: calc(var(--u) * 4);
-    padding: 0;
-    color: var(--muted-foreground);
-    background: transparent;
-    border: 0;
     transform: translateY(-50%);
-    cursor: pointer;
 }
 
 .combobox-clear[hidden] {
     display: none;
-}
-
-.combobox-clear::after {
-    content: "";
-    position: absolute;
-    inset: calc(var(--u) * -1);
-}
-
-.combobox-clear:hover {
-    background: var(--hover);
-    border-radius: var(--radius);
-}
-
-.combobox-clear svg {
-    width: calc(var(--u) * 3);
-    height: calc(var(--u) * 3);
 }
 
 .combobox:has(.combobox-clear:not([hidden])) .combobox-input {
@@ -169,7 +142,7 @@
     block-size: calc(var(--u) * 4);
 }
 
-.combobox-label {
+.combobox-group-label {
     display: flex;
     align-items: center;
     min-height: calc(var(--u) * 6.5);
@@ -179,7 +152,7 @@
     color: var(--muted-foreground);
 }
 
-.combobox-group:has(.combobox-label) .combobox-item {
+.combobox-group:has(.combobox-group-label) .combobox-item {
     padding-inline-start: var(--spacing-4);
 }
 

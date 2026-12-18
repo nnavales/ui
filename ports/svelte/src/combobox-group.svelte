@@ -21,7 +21,7 @@
 
 <div class={cx("combobox-group", className)} {...rest}>
   {#if label}
-    <div class="combobox-label">
+    <div class="combobox-group-label">
       {#if typeof label === "string"}{label}{:else}{@render label()}{/if}
     </div>
   {/if}

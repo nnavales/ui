@@ -188,6 +188,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       );
     }
   }
+  if (component === "Combobox") {
+    const { Combobox: Cb, ComboboxItem: CbItem } = UiReact as any;
+    return (
+      <Cb {...(spec.props as any)}>
+        <CbItem value="next">Next.js</CbItem>
+        <CbItem value="svelte">SvelteKit</CbItem>
+        <CbItem value="astro">Astro</CbItem>
+      </Cb>
+    );
+  }
   if (component === "Slider") {
     const { Slider: Sl } = UiReact;
     const p = spec.props as any;

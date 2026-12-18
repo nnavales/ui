@@ -490,7 +490,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar", "Combobox"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -545,6 +545,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (name === "Select") continue;
       if (name === "NativeSelect") continue;
       if (name === "Calendar") continue;
+      if (name === "Combobox") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -608,6 +609,36 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.react.code = `import { Field } from "ui-library/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
         c.svelte.code = `<script>\n  import { Field } from "ui-library/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
         c.svelte.props = { ...c.react.props };
+      }
+    }
+    if (name === "Combobox") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Combobox", null, { placeholder: "Select a framework..." }, "base", { frameworkClass: null });
+      addCase("sm", null, { placeholder: "Select a framework...", size: "sm" }, "size", { frameworkClass: null });
+      addCase("lg", null, { placeholder: "Select a framework...", size: "lg" }, "size", { frameworkClass: null });
+      addCase("multiple", null, { placeholder: "Select frameworks...", multiple: true }, "prop", { frameworkClass: null });
+      addCase("disabled", null, { placeholder: "Select a framework...", disabled: true }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const p = c.react.props;
+        const multiple = Boolean(p.multiple);
+        const disabled = Boolean(p.disabled);
+        const size = p.size;
+        const placeholder = p.placeholder || "";
+        const sizeCls = size ? ` combobox-${size}` : "";
+        const attrs = `${multiple ? ' data-multiple="true"' : ""}${disabled ? ' aria-disabled="true"' : ""}`;
+        const items = `    <div class="combobox-item" data-value="next">Next.js</div>\n    <div class="combobox-item" data-value="svelte">SvelteKit</div>\n    <div class="combobox-item" data-value="astro">Astro</div>`;
+        c.vanilla = {
+          html: `<div class="combobox${sizeCls}"${attrs}><input class="input" placeholder="${placeholder}"${disabled ? " disabled" : ""} /><div class="combobox-content">${items.replace(/\n    /g, "")}</div></div>`,
+          code: `<div class="combobox${sizeCls}"${attrs}>\n  <input class="input" placeholder="${placeholder}"${disabled ? " disabled" : ""} />\n  <div class="combobox-content">\n${items}\n  </div>\n</div>\n\n<script>\n  import { Combobox } from "ui-library";\n  Combobox.init(document);\n</script>`,
+        };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { placeholder, ...(size ? { size } : {}), ...(multiple ? { multiple: true } : {}), ...(disabled ? { disabled: true } : {}) };
+        c.svelte.props = { ...c.react.props };
+        const extra = `${size ? ` size=\"${size}\"` : ""}${multiple ? " multiple" : ""}${disabled ? " disabled" : ""}`;
+        c.react.code = `import { Combobox, ComboboxItem } from "ui-library/react";\n\n<Combobox placeholder="${placeholder}"${extra}>\n  <ComboboxItem value="next">Next.js</ComboboxItem>\n  <ComboboxItem value="svelte">SvelteKit</ComboboxItem>\n  <ComboboxItem value="astro">Astro</ComboboxItem>\n</Combobox>`;
+        c.svelte.code = `<script>\n  import { Combobox, ComboboxItem } from "ui-library/svelte";\n</script>\n\n<Combobox placeholder="${placeholder}"${extra}>\n  <ComboboxItem value="next">Next.js</ComboboxItem>\n  <ComboboxItem value="svelte">SvelteKit</ComboboxItem>\n  <ComboboxItem value="astro">Astro</ComboboxItem>\n</Combobox>`;
       }
     }
     if (name === "Calendar") {
