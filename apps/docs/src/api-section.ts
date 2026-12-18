@@ -283,8 +283,22 @@ export const apiSection = (component: string): string => {
   }
 
   if (framework === "vanilla") {
+    const kindOrder = ["Base", "Variant", "Size", "Layout", "Part", "State"];
+    const sizeOrder = ["sm", "md", "lg"];
     const classRows = entry.classes
       .filter((entryClass) => ["Base", "Size", "Variant", "Layout", "Part"].includes(entryClass.kind))
+      .slice()
+      .sort((a, b) => {
+        const ka = kindOrder.indexOf(a.kind);
+        const kb = kindOrder.indexOf(b.kind);
+        if (ka !== kb) return (ka === -1 ? 99 : ka) - (kb === -1 ? 99 : kb);
+        if (a.kind === "Size") {
+          const sa = sizeOrder.findIndex((s) => a.name.endsWith(`-${s}`));
+          const sb = sizeOrder.findIndex((s) => b.name.endsWith(`-${s}`));
+          return (sa === -1 ? 99 : sa) - (sb === -1 ? 99 : sb);
+        }
+        return 0;
+      })
       .map((entryClass) => [
         `<code class="code-inline">.${escapeHtml(entryClass.name)}</code>`,
         typeCode("class"),

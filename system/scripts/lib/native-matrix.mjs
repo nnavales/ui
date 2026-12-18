@@ -237,7 +237,7 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
     case "Callout":
       return wrap(`<div class="${fullCls}" role="note"><p class="callout-title">Heads up</p><p>Notice content.</p></div>`);
     case "Empty": {
-      const iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>';
+      const iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>';
       const icon = propOverrides.icon ? `<span class="empty-icon"><span>${iconSvg}</span></span>` : "";
       return wrap(`<div class="${fullCls}">${icon}<p class="empty-title">No results</p><p class="empty-description">Try another query.</p></div>`);
     }
@@ -490,7 +490,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -537,6 +537,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (name === "ScrollArea" && propName === "orientation") continue;
       if (name === "Label" && propName === "required") continue;
       if (name === "Callout" && propName === "tone") continue;
+      if (name === "Button" && (propName === "variant" || propName === "size")) continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -552,16 +553,53 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       addCase("required", "label-required", { required: true }, "variant", { frameworkClass: null });
     }
     if (name === "Callout") {
-      addCase("success", "callout-success", { tone: "success", title: "Heads up" }, "variant", { frameworkClass: null });
-      addCase("warning", "callout-warning", { tone: "warning", title: "Heads up" }, "variant", { frameworkClass: null });
-      addCase("danger", "callout-danger", { tone: "danger", title: "Heads up" }, "variant", { frameworkClass: null });
+      addCase("success", null, { tone: "success", title: "Heads up" }, "variant", { frameworkClass: null });
+      addCase("warning", null, { tone: "warning", title: "Heads up" }, "variant", { frameworkClass: null });
+      addCase("danger", null, { tone: "danger", title: "Heads up" }, "variant", { frameworkClass: null });
+    }
+    if (name === "Button") {
+      addCase("action", null, { variant: "action" }, "variant", { frameworkClass: null });
+      addCase("ghost", null, { variant: "ghost" }, "variant", { frameworkClass: null });
+      addCase("destructive", null, { variant: "destructive" }, "variant", { frameworkClass: null });
+      addCase("link", null, { variant: "link" }, "variant", { frameworkClass: null });
+      addCase("sm", null, { size: "sm" }, "size", { frameworkClass: null });
+      addCase("lg", null, { size: "lg" }, "size", { frameworkClass: null });
+      addCase("icon", "btn-icon", { icon: true, "aria-label": "Search" }, "layout", { frameworkClass: null });
+      addCase("block", "btn-block", { block: true }, "layout", { frameworkClass: null });
+      addCase("between", "btn-between", { between: true }, "layout", { frameworkClass: null });
+      addCase("start", "btn-start", { start: true }, "layout", { frameworkClass: null });
+
+      const iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>';
+      for (const c of cases) {
+        if (c.title === "icon") {
+          c.vanilla = { html: `<button type="button" class="btn btn-icon" aria-label="Search">${iconSvg}</button>`, code: `<button type="button" class="btn btn-icon" aria-label="Search">\n  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n    <circle cx="11" cy="11" r="8" />\n    <path d="m21 21-4.35-4.35" />\n  </svg>\n</button>` };
+          c.react.children = null;
+          c.react.code = `import { Button } from "ui-library/react";\n\n<Button icon aria-label="Search">\n  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">\n    <circle cx="11" cy="11" r="8" />\n    <path d="m21 21-4.35-4.35" />\n  </svg>\n</Button>`;
+          c.svelte.children = null;
+          c.svelte.code = `<script>\n  import { Button } from "ui-library/svelte";\n</script>\n\n<Button icon aria-label="Search">\n  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n    <circle cx="11" cy="11" r="8" />\n    <path d="m21 21-4.35-4.35" />\n  </svg>\n</Button>`;
+        }
+        if (c.title === "between") {
+          c.vanilla = { html: `<button type="button" class="btn btn-between"><span>Label</span><span aria-hidden="true">→</span></button>`, code: `<button type="button" class="btn btn-between"><span>Label</span><span aria-hidden="true">→</span></button>` };
+          c.react.children = null;
+          c.react.code = `import { Button } from "ui-library/react";\n\n<Button between>\n  <span>Label</span>\n  <span aria-hidden="true">→</span>\n</Button>`;
+          c.svelte.children = null;
+          c.svelte.code = `<script>\n  import { Button } from "ui-library/svelte";\n</script>\n\n<Button between>\n  <span>Label</span>\n  <span aria-hidden="true">→</span>\n</Button>`;
+        }
+        if (c.title === "start") {
+          c.vanilla = { html: `<button type="button" class="btn btn-start"><span aria-hidden="true">←</span><span>Back</span></button>`, code: `<button type="button" class="btn btn-start"><span aria-hidden="true">←</span><span>Back</span></button>` };
+          c.react.children = null;
+          c.react.code = `import { Button } from "ui-library/react";\n\n<Button start>\n  <span aria-hidden="true">←</span>\n  <span>Back</span>\n</Button>`;
+          c.svelte.children = null;
+          c.svelte.code = `<script>\n  import { Button } from "ui-library/svelte";\n</script>\n\n<Button start>\n  <span aria-hidden="true">←</span>\n  <span>Back</span>\n</Button>`;
+        }
+      }
     }
     if (name === "Empty") {
       addCase("with icon", null, { title: "No results", description: "Try adjusting your search.", icon: "search" }, "prop", { frameworkClass: null });
       const iconCase = cases[cases.length - 1];
       if (iconCase) {
-        iconCase.react.code = `import { Empty } from "ui-library/react";\n\n<Empty\n  icon={\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="7" />\n      <path d="m20 20-3.5-3.5" />\n    </svg>\n  }\n  title="No results"\n  description="Try adjusting your search."\n/>`;
-        iconCase.svelte.code = `<script>\n  import { Empty } from "ui-library/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  {#snippet icon()}\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="7" />\n      <path d="m20 20-3.5-3.5" />\n    </svg>\n  {/snippet}\n</Empty>`;
+        iconCase.react.code = `import { Empty } from "ui-library/react";\n\n<Empty\n  icon={\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="8" />\n      <path d="m21 21-4.35-4.35" />\n    </svg>\n  }\n  title="No results"\n  description="Try adjusting your search."\n/>`;
+        iconCase.svelte.code = `<script>\n  import { Empty } from "ui-library/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  {#snippet icon()}\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="8" />\n      <path d="m21 21-4.35-4.35" />\n    </svg>\n  {/snippet}\n</Empty>`;
       }
       addCase("with actions", null, { title: "No results", description: "Try adjusting your search." }, "prop", { frameworkClass: null });
       // patch the last case for custom children/code

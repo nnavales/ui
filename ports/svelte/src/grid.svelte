@@ -2,10 +2,10 @@
   import type { HTMLAttributes } from "svelte/elements";
 
   export interface GridProps extends Omit<HTMLAttributes<HTMLDivElement>, "class"> {
-    /** Minimum column width, for example "calc(var(--u) * 80)". */
-    minColumnWidth?: string;
     /** Optional gap. Use any spacing token. */
     gap?: number;
+    /** Minimum column width, for example "calc(var(--u) * 80)". */
+    minColumnWidth?: string;
     /** Maximum number of columns. */
     maxColumns?: number;
     class?: string;
@@ -15,7 +15,7 @@
 <script lang="ts">
   import { cx } from "./internal.js";
 
-  let { minColumnWidth, gap, maxColumns, class: className, children, ...rest }: GridProps = $props();
+  let { gap, minColumnWidth, maxColumns, class: className, children, ...rest }: GridProps = $props();
 </script>
 
 <div

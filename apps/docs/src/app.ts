@@ -14,7 +14,6 @@ import { REACT_EXAMPLES, renderAutoReactExample } from "./native-react.tsx";
 import nativeSpecsData from "./api-native.json";
 import { API, resolveDocsFramework, type DocsFramework } from "./api-section.ts";
 import { GROUPS, GUIDES, slugify } from "./groups.ts";
-import { BUTTON_FEATURED_EXAMPLES } from "./pages/featured.ts";
 import { genericPage } from "./pages/generic.ts";
 import {
   accessibilityPage,
@@ -678,7 +677,7 @@ const mountComponentMatrix = async (
     const picked: MatrixCase[] = [];
     if (base) picked.push(base);
 
-    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout"]);
+    const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button"]);
     if (EXAMPLE_BASE_ONLY.has(componentName)) {
       return picked.length ? picked : cases.slice(0, 1);
     }
@@ -763,6 +762,39 @@ const mountComponentMatrix = async (
       : "calc(var(--u) * 40)";
 
   if (framework === "vanilla") {
+    if (componentName === "Button") {
+      const variants = [
+        { label: "Default", cls: "btn" },
+        { label: "Action", cls: "btn btn-action" },
+        { label: "Ghost", cls: "btn btn-ghost" },
+        { label: "Destructive", cls: "btn btn-destructive" },
+        { label: "Link", cls: "btn btn-link" },
+      ];
+      const sizes = [
+        { label: "sm", cls: "btn-sm" },
+        { label: "md", cls: "" },
+        { label: "lg", cls: "btn-lg" },
+      ];
+      const iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>';
+      const table = document.createElement("table");
+      table.className = "docs-matrix-table";
+      table.innerHTML = `<thead><tr><th style="text-align:left">Variant</th>${sizes.map(s=>`<th style="text-align:center">${s.label}</th>`).join("")}</tr></thead>
+      <tbody>${variants.map(v=>`<tr><td style="text-align:left">${v.label}</td>${sizes.map(s=>`<td style="text-align:center"><button type="button" class="${[v.cls,s.cls].filter(Boolean).join(" ")}">Button</button></td>`).join("")}</tr>`).join("")}
+      <tr><td style="text-align:left">Icon</td>${sizes.map(s=>`<td style="text-align:center"><button type="button" class="${["btn","btn-icon",s.cls].filter(Boolean).join(" ")}" aria-label="Search">${iconSvg}</button></td>`).join("")}</tr>
+      </tbody>`;
+      const extras = document.createElement("div");
+      extras.className = "stack";
+      extras.style.marginTop = "var(--spacing-6)";
+      extras.innerHTML = `<span class="caption">Layouts</span>
+        <div class="cluster" style="gap: var(--spacing-3); align-items:flex-start; flex-wrap:wrap;">
+          <button type="button" class="btn btn-block">Block</button>
+          <button type="button" class="btn btn-between" style="min-width:14rem"><span>Label</span><span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn-start" style="min-width:10rem"><span aria-hidden="true">←</span><span>Back</span></button>
+        </div>`;
+      overviewHostEl.replaceChildren(table, extras);
+      overviewHostEl.dataset.fwMounted = "vanilla";
+      overviewHostEl.dataset.caseCount = String(overviewCases.length);
+    } else {
     const overviewContainer = document.createElement("div");
     overviewContainer.className = overviewLayoutClass;
     if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
@@ -782,36 +814,24 @@ const mountComponentMatrix = async (
     initVanillaContainer(overviewContainer, componentName);
     overviewHostEl.dataset.fwMounted = "vanilla";
     overviewHostEl.dataset.caseCount = String(cases.length);
+    }
 
     const options: ExampleOption[] = [];
-    if (slug === "button") {
-      BUTTON_FEATURED_EXAMPLES.forEach((ex, i) => options.push({ id: `featured-${i}`, label: `${ex.title} (Featured)`, kind: "featured" }));
-    }
     exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
     const { body: exampleBody } = buildExamplePicker(previewHost, options, (id) => renderVanillaExample(id));
     const renderVanillaExample = (id: string): void => {
       exampleBody.replaceChildren();
-      const featuredIndex = options.find((o) => o.id === id && o.kind === "featured");
-      if (featuredIndex && slug === "button") {
-        const idx = Number(id.replace("featured-", ""));
-        const ex = BUTTON_FEATURED_EXAMPLES[idx];
-        if (ex) {
-          const liveHost = buildExampleFigure(exampleBody, ex.title, ex.code, "html", slug);
-          liveHost.innerHTML = ex.bodyHtml;
-        }
-      } else {
-        const c = cases.find((x) => x.id === id) ?? cases[0];
-        if (c) {
-          const liveHost = buildExampleFigure(exampleBody, c.title, c.vanilla.code, "html", slug, c.id);
-          liveHost.innerHTML = c.vanilla.html;
-          initVanillaContainer(liveHost, componentName);
-        }
+      const c = cases.find((x) => x.id === id) ?? exampleCases[0] ?? cases[0];
+      if (c) {
+        const liveHost = buildExampleFigure(exampleBody, c.title, c.vanilla.code, "html", slug, c.id);
+        liveHost.innerHTML = c.vanilla.html;
+        initVanillaContainer(liveHost, componentName);
       }
       CodeBlock.init(exampleBody);
       Preview.init(exampleBody);
       window.dispatchEvent(new Event("resize"));
     };
-    renderVanillaExample(options[0]?.id ?? cases[0]?.id ?? "base");
+    renderVanillaExample(options[0]?.id ?? exampleCases[0]?.id ?? cases[0]?.id ?? "base");
     previewHost.dataset.fwMounted = "vanilla";
     previewHost.dataset.caseCount = String(cases.length);
     CodeBlock.init(overviewHostEl);
@@ -819,9 +839,64 @@ const mountComponentMatrix = async (
   }
 
   if (framework === "react") {
-    const { createRoot } = await import("react-dom/client");
+    const [{ createRoot }, React] = await Promise.all([import("react-dom/client"), import("react")]);
     if (generation !== exampleGeneration) return;
 
+    if (componentName === "Button") {
+      const { Button: Btn } = await import("ui-library/react");
+      const variants = [
+        { label: "Default", props: {} },
+        { label: "Action", props: { variant: "action" } },
+        { label: "Ghost", props: { variant: "ghost" } },
+        { label: "Destructive", props: { variant: "destructive" } },
+        { label: "Link", props: { variant: "link" } },
+      ];
+      const sizes = [
+        { label: "sm", props: { size: "sm" } },
+        { label: "md", props: {} },
+        { label: "lg", props: { size: "lg" } },
+      ];
+      const table = document.createElement("table");
+      table.className = "docs-matrix-table";
+      table.innerHTML = `<thead><tr><th style="text-align:left">Variant</th>${sizes.map(s=>`<th style="text-align:center">${s.label}</th>`).join("")}</tr></thead><tbody>${variants.map(v=>`<tr><td style="text-align:left">${v.label}</td>${sizes.map(()=>`<td style="text-align:center"></td>`).join("")}</tr>`).join("")}<tr><td style="text-align:left">Icon</td>${sizes.map(()=>`<td style="text-align:center"></td>`).join("")}</tr></tbody>`;
+      const extras = document.createElement("div");
+      extras.className = "stack";
+      extras.style.marginTop = "var(--spacing-6)";
+      extras.innerHTML = `<span class="caption">Layouts</span><div class="cluster" style="gap: var(--spacing-3); align-items:flex-start; flex-wrap:wrap;"></div>`;
+      overviewHostEl.replaceChildren(table, extras);
+      const rows = [...table.querySelectorAll("tbody tr")];
+      rows.forEach((row, vi) => {
+        const cells = [...row.querySelectorAll("td")].slice(1);
+        cells.forEach((cell, si) => {
+          const root = createRoot(cell);
+          const isIconRow = vi === variants.length;
+          const props = isIconRow
+            ? { icon: true, "aria-label": "Search", ...(sizes[si].props as any) }
+            : { ...(variants[vi].props as any), ...(sizes[si].props as any) };
+          const children = isIconRow
+            ? React.createElement("svg", { viewBox:"0 0 24 24", fill:"none", stroke:"currentColor", strokeWidth:"2", strokeLinecap:"round", strokeLinejoin:"round", "aria-hidden":"true" }, React.createElement("circle",{cx:"11",cy:"11",r:"8"}), React.createElement("path",{d:"m21 21-4.35-4.35"}))
+            : "Button";
+          root.render(React.createElement(Btn as never, props as any, children));
+          nativeCleanups.push(() => root.unmount());
+        });
+      });
+      const extrasRow = extras.querySelector(".cluster")!;
+      const mounts: [Record<string, unknown>, any][] = [
+        [{ block: true }, "Block"],
+        [{ between: true, style:{minWidth:"14rem"} }, [React.createElement("span",{key:"l"},"Label"), React.createElement("span",{key:"a","aria-hidden":"true"},"→")]],
+        [{ start: true, style:{minWidth:"10rem"} }, [React.createElement("span",{key:"a","aria-hidden":"true"},"←"), React.createElement("span",{key:"l"},"Back")]],
+      ];
+      for (const [props, children] of mounts) {
+        const hostEl = document.createElement("div");
+        if ((props as any).block) hostEl.style.width = "100%";
+        extrasRow.append(hostEl);
+        const root = createRoot(hostEl);
+        root.render(React.createElement(Btn as never, props as any, children));
+        nativeCleanups.push(() => root.unmount());
+      }
+      overviewHostEl.dataset.fwMounted = "react";
+      overviewHostEl.dataset.caseCount = String(overviewCases.length);
+    } else {
     const overviewContainer = document.createElement("div");
     overviewContainer.className = overviewLayoutClass;
     if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
@@ -842,10 +917,11 @@ const mountComponentMatrix = async (
     }
     overviewHostEl.dataset.fwMounted = "react";
     overviewHostEl.dataset.caseCount = String(cases.length);
+    }
 
     const options: ExampleOption[] = [];
     const featured = REACT_EXAMPLES[slug];
-    if (featured) options.push({ id: "__featured__", label: `${featured.title} (Featured)`, kind: "featured" });
+    if (featured && componentName !== "Button") options.push({ id: "__featured__", label: `${featured.title} (Featured)`, kind: "featured" });
     exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
     let selectionCleanups: Array<() => void> = [];
     const { body: exampleBody } = buildExamplePicker(previewHost, options, (id) => renderReactExample(id));
@@ -890,6 +966,57 @@ const mountComponentMatrix = async (
   if (generation !== exampleGeneration) return;
   const SpecimenHost = hostMod.default as never;
 
+  if (componentName === "Button") {
+    const variants = [
+      { label: "Default", props: {} },
+      { label: "Action", props: { variant: "action" } },
+      { label: "Ghost", props: { variant: "ghost" } },
+      { label: "Destructive", props: { variant: "destructive" } },
+      { label: "Link", props: { variant: "link" } },
+    ];
+    const sizes = [
+      { label: "sm", props: { size: "sm" } },
+      { label: "md", props: {} },
+      { label: "lg", props: { size: "lg" } },
+    ];
+    const table = document.createElement("table");
+    table.className = "docs-matrix-table";
+    table.innerHTML = `<thead><tr><th style="text-align:left">Variant</th>${sizes.map(s=>`<th style="text-align:center">${s.label}</th>`).join("")}</tr></thead><tbody>${variants.map(v=>`<tr><td style="text-align:left">${v.label}</td>${sizes.map(()=>`<td style="text-align:center"></td>`).join("")}</tr>`).join("")}<tr><td style="text-align:left">Icon</td>${sizes.map(()=>`<td style="text-align:center"></td>`).join("")}</tr></tbody>`;
+    const extras = document.createElement("div");
+    extras.className = "stack";
+    extras.style.marginTop = "var(--spacing-6)";
+    extras.innerHTML = `<span class="caption">Layouts</span><div class="cluster" style="gap: var(--spacing-3); align-items:flex-start; flex-wrap:wrap;"></div>`;
+    overviewHostEl.replaceChildren(table, extras);
+    const rows = [...table.querySelectorAll("tbody tr")];
+    rows.forEach((row, vi) => {
+      const cells = [...row.querySelectorAll("td")].slice(1);
+      cells.forEach((cell, si) => {
+        const hostEl = document.createElement("div");
+        cell.append(hostEl);
+        const isIconRow = vi === variants.length;
+        const props = isIconRow
+          ? { icon: true, "aria-label": "Search", ...(sizes[si].props as any) }
+          : { ...(variants[vi].props as any), ...(sizes[si].props as any) };
+        const app = mount(SpecimenHost, { target: hostEl, props: { componentName, targetComponent: "Button", props, children: isIconRow ? null : "Button", html: null } });
+        nativeCleanups.push(() => { void unmount(app); });
+      });
+    });
+    const extrasRow = extras.querySelector(".cluster")!;
+    const extraSpecs = [
+      { props: { block: true }, children: "Block" },
+      { props: { between: true, style: "min-width:14rem" }, children: "Label" },
+      { props: { start: true, style: "min-width:10rem" }, children: "Back" },
+    ];
+    for (const spec of extraSpecs) {
+      const hostEl = document.createElement("div");
+      if ((spec.props as any).block) hostEl.style.width = "100%";
+      extrasRow.append(hostEl);
+      const app = mount(SpecimenHost, { target: hostEl, props: { componentName, targetComponent: "Button", props: spec.props, children: spec.children, html: null } });
+      nativeCleanups.push(() => { void unmount(app); });
+    }
+    overviewHostEl.dataset.fwMounted = "svelte";
+    overviewHostEl.dataset.caseCount = String(overviewCases.length);
+  } else {
   const overviewContainer = document.createElement("div");
   overviewContainer.className = overviewLayoutClass;
   if (overviewGridMin) overviewContainer.style.setProperty("--grid-min-column-width", overviewGridMin);
@@ -920,6 +1047,7 @@ const mountComponentMatrix = async (
   }
   overviewHostEl.dataset.fwMounted = "svelte";
   overviewHostEl.dataset.caseCount = String(cases.length);
+  }
 
   const handPath = Object.keys(svelteExampleLoaders).find(
     (key) => isHandSveltePath(key) && nativeSlugOf(key) === slug,
@@ -935,7 +1063,7 @@ const mountComponentMatrix = async (
   }
 
   const options: ExampleOption[] = [];
-  if (featuredSvelte) options.push({ id: "__featured__", label: `${componentName} (Featured)`, kind: "featured" });
+  if (featuredSvelte && componentName !== "Button") options.push({ id: "__featured__", label: `${componentName} (Featured)`, kind: "featured" });
   exampleCases.forEach((c, i) => options.push({ id: c.id, label: c.title, kind: "case", caseIndex: i }));
   let selectionCleanups: Array<() => void> = [];
   const { body: exampleBody } = buildExamplePicker(previewHost, options, (id) => { void renderSvelteExample(id); });

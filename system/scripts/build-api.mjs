@@ -1110,6 +1110,13 @@ writeFileSync(
 
 generateSvelteAutoFixtures({ matrix, rootDir: ROOT });
 
+for (const c of Object.values(components)) {
+  if (c.name === "Button") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled", "aria-expanded", "data-state"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+}
+
 const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify({ version: pkg.version, components, tokens }, null, 2));

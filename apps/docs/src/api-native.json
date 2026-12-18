@@ -622,58 +622,8 @@
         }
       },
       {
-        "id": "class-btn-lg",
-        "title": "btn-lg",
-        "kind": "size",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-lg\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-lg\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-lg"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-lg\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-lg"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-lg\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-sm",
-        "title": "btn-sm",
-        "kind": "size",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-sm\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-sm\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-sm"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-sm\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-sm"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-sm\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-action",
-        "title": "btn-action",
+        "id": "prop-variant-action",
+        "title": "action",
         "kind": "variant",
         "vanilla": {
           "html": "<button type=\"button\" class=\"btn btn-action\">Save changes</button>",
@@ -682,249 +632,24 @@
         "react": {
           "component": "Button",
           "props": {
-            "className": "btn-action"
+            "variant": "action"
           },
           "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-action\">Save changes</Button>"
+          "code": "import { Button } from \"ui-library/react\";\n\n<Button variant=\"action\">Save changes</Button>"
         },
         "svelte": {
           "component": "Button",
           "props": {
-            "class": "btn-action"
+            "variant": "action"
           },
           "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-action\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-default",
-        "title": "btn-default",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-default\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-default\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-default"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-default\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-default"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-default\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-destructive",
-        "title": "btn-destructive",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-destructive\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-destructive\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-destructive"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-destructive\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-destructive"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-destructive\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-ghost",
-        "title": "btn-ghost",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-ghost\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-ghost\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-ghost"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-ghost\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-ghost"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-ghost\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-link",
-        "title": "btn-link",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-link\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-link\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-link"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-link\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-link"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-link\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-between",
-        "title": "btn-between",
-        "kind": "layout",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-between\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-between\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-between"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-between\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-between"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-between\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-block",
-        "title": "btn-block",
-        "kind": "layout",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-block\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-block\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-block"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-block\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-block"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-block\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-icon",
-        "title": "btn-icon",
-        "kind": "layout",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-icon\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-icon\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-icon"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-icon\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-icon"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-icon\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "class-btn-start",
-        "title": "btn-start",
-        "kind": "layout",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-start\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-start\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "className": "btn-start"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button className=\"btn-start\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "class": "btn-start"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button class=\"btn-start\">Save changes</Button>"
-        }
-      },
-      {
-        "id": "prop-variant-default",
-        "title": "variant: default",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-default\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-default\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "variant": "default"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button variant=\"default\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "variant": "default"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button variant=\"default\">Save changes</Button>"
+          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button variant=\"action\">Save changes</Button>"
         }
       },
       {
         "id": "prop-variant-ghost",
-        "title": "variant: ghost",
-        "kind": "prop",
+        "title": "ghost",
+        "kind": "variant",
         "vanilla": {
           "html": "<button type=\"button\" class=\"btn btn-ghost\">Save changes</button>",
           "code": "<button type=\"button\" class=\"btn btn-ghost\">Save changes</button>"
@@ -948,8 +673,8 @@
       },
       {
         "id": "prop-variant-destructive",
-        "title": "variant: destructive",
-        "kind": "prop",
+        "title": "destructive",
+        "kind": "variant",
         "vanilla": {
           "html": "<button type=\"button\" class=\"btn btn-destructive\">Save changes</button>",
           "code": "<button type=\"button\" class=\"btn btn-destructive\">Save changes</button>"
@@ -972,34 +697,9 @@
         }
       },
       {
-        "id": "prop-variant-action",
-        "title": "variant: action",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn btn-action\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn btn-action\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "variant": "action"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button variant=\"action\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "variant": "action"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button variant=\"action\">Save changes</Button>"
-        }
-      },
-      {
         "id": "prop-variant-link",
-        "title": "variant: link",
-        "kind": "prop",
+        "title": "link",
+        "kind": "variant",
         "vanilla": {
           "html": "<button type=\"button\" class=\"btn btn-link\">Save changes</button>",
           "code": "<button type=\"button\" class=\"btn btn-link\">Save changes</button>"
@@ -1023,8 +723,8 @@
       },
       {
         "id": "prop-size-sm",
-        "title": "size: sm",
-        "kind": "prop",
+        "title": "sm",
+        "kind": "size",
         "vanilla": {
           "html": "<button type=\"button\" class=\"btn btn-sm\">Save changes</button>",
           "code": "<button type=\"button\" class=\"btn btn-sm\">Save changes</button>"
@@ -1047,34 +747,9 @@
         }
       },
       {
-        "id": "prop-size-md",
-        "title": "size: md",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn\">Save changes</button>",
-          "code": "<button type=\"button\" class=\"btn\">Save changes</button>"
-        },
-        "react": {
-          "component": "Button",
-          "props": {
-            "size": "md"
-          },
-          "children": "Save changes",
-          "code": "import { Button } from \"ui-library/react\";\n\n<Button size=\"md\">Save changes</Button>"
-        },
-        "svelte": {
-          "component": "Button",
-          "props": {
-            "size": "md"
-          },
-          "children": "Save changes",
-          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button size=\"md\">Save changes</Button>"
-        }
-      },
-      {
         "id": "prop-size-lg",
-        "title": "size: lg",
-        "kind": "prop",
+        "title": "lg",
+        "kind": "size",
         "vanilla": {
           "html": "<button type=\"button\" class=\"btn btn-lg\">Save changes</button>",
           "code": "<button type=\"button\" class=\"btn btn-lg\">Save changes</button>"
@@ -1094,6 +769,108 @@
           },
           "children": "Save changes",
           "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button size=\"lg\">Save changes</Button>"
+        }
+      },
+      {
+        "id": "class-btn-icon",
+        "title": "icon",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<button type=\"button\" class=\"btn btn-icon\" aria-label=\"Search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.35-4.35\"/></svg></button>",
+          "code": "<button type=\"button\" class=\"btn btn-icon\" aria-label=\"Search\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n    <circle cx=\"11\" cy=\"11\" r=\"8\" />\n    <path d=\"m21 21-4.35-4.35\" />\n  </svg>\n</button>"
+        },
+        "react": {
+          "component": "Button",
+          "props": {
+            "icon": true,
+            "aria-label": "Search"
+          },
+          "children": null,
+          "code": "import { Button } from \"ui-library/react\";\n\n<Button icon aria-label=\"Search\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\">\n    <circle cx=\"11\" cy=\"11\" r=\"8\" />\n    <path d=\"m21 21-4.35-4.35\" />\n  </svg>\n</Button>"
+        },
+        "svelte": {
+          "component": "Button",
+          "props": {
+            "icon": true,
+            "aria-label": "Search"
+          },
+          "children": null,
+          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button icon aria-label=\"Search\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n    <circle cx=\"11\" cy=\"11\" r=\"8\" />\n    <path d=\"m21 21-4.35-4.35\" />\n  </svg>\n</Button>"
+        }
+      },
+      {
+        "id": "class-btn-block",
+        "title": "block",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<button type=\"button\" class=\"btn btn-block\">Save changes</button>",
+          "code": "<button type=\"button\" class=\"btn btn-block\">Save changes</button>"
+        },
+        "react": {
+          "component": "Button",
+          "props": {
+            "block": true
+          },
+          "children": "Save changes",
+          "code": "import { Button } from \"ui-library/react\";\n\n<Button block>Save changes</Button>"
+        },
+        "svelte": {
+          "component": "Button",
+          "props": {
+            "block": true
+          },
+          "children": "Save changes",
+          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button block>Save changes</Button>"
+        }
+      },
+      {
+        "id": "class-btn-between",
+        "title": "between",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<button type=\"button\" class=\"btn btn-between\"><span>Label</span><span aria-hidden=\"true\">→</span></button>",
+          "code": "<button type=\"button\" class=\"btn btn-between\"><span>Label</span><span aria-hidden=\"true\">→</span></button>"
+        },
+        "react": {
+          "component": "Button",
+          "props": {
+            "between": true
+          },
+          "children": null,
+          "code": "import { Button } from \"ui-library/react\";\n\n<Button between>\n  <span>Label</span>\n  <span aria-hidden=\"true\">→</span>\n</Button>"
+        },
+        "svelte": {
+          "component": "Button",
+          "props": {
+            "between": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button between>\n  <span>Label</span>\n  <span aria-hidden=\"true\">→</span>\n</Button>"
+        }
+      },
+      {
+        "id": "class-btn-start",
+        "title": "start",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<button type=\"button\" class=\"btn btn-start\"><span aria-hidden=\"true\">←</span><span>Back</span></button>",
+          "code": "<button type=\"button\" class=\"btn btn-start\"><span aria-hidden=\"true\">←</span><span>Back</span></button>"
+        },
+        "react": {
+          "component": "Button",
+          "props": {
+            "start": true
+          },
+          "children": null,
+          "code": "import { Button } from \"ui-library/react\";\n\n<Button start>\n  <span aria-hidden=\"true\">←</span>\n  <span>Back</span>\n</Button>"
+        },
+        "svelte": {
+          "component": "Button",
+          "props": {
+            "start": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Button } from \"ui-library/svelte\";\n</script>\n\n<Button start>\n  <span aria-hidden=\"true\">←</span>\n  <span>Back</span>\n</Button>"
         }
       }
     ],
@@ -2524,8 +2301,8 @@
         "title": "with icon",
         "kind": "prop",
         "vanilla": {
-          "html": "<div class=\"empty\"><span class=\"empty-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" /><path d=\"m20 20-3.5-3.5\" /></svg></span></span><p class=\"empty-title\">No results</p><p class=\"empty-description\">Try another query.</p></div>",
-          "code": "<div class=\"empty\"><span class=\"empty-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\" /><path d=\"m20 20-3.5-3.5\" /></svg></span></span><p class=\"empty-title\">No results</p><p class=\"empty-description\">Try another query.</p></div>"
+          "html": "<div class=\"empty\"><span class=\"empty-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.35-4.35\"/></svg></span></span><p class=\"empty-title\">No results</p><p class=\"empty-description\">Try another query.</p></div>",
+          "code": "<div class=\"empty\"><span class=\"empty-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.35-4.35\"/></svg></span></span><p class=\"empty-title\">No results</p><p class=\"empty-description\">Try another query.</p></div>"
         },
         "react": {
           "component": "Empty",
@@ -2535,7 +2312,7 @@
             "icon": "search"
           },
           "children": null,
-          "code": "import { Empty } from \"ui-library/react\";\n\n<Empty\n  icon={\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\">\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m20 20-3.5-3.5\" />\n    </svg>\n  }\n  title=\"No results\"\n  description=\"Try adjusting your search.\"\n/>"
+          "code": "import { Empty } from \"ui-library/react\";\n\n<Empty\n  icon={\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\">\n      <circle cx=\"11\" cy=\"11\" r=\"8\" />\n      <path d=\"m21 21-4.35-4.35\" />\n    </svg>\n  }\n  title=\"No results\"\n  description=\"Try adjusting your search.\"\n/>"
         },
         "svelte": {
           "component": "Empty",
@@ -2545,7 +2322,7 @@
             "icon": "search"
           },
           "children": null,
-          "code": "<script>\n  import { Empty } from \"ui-library/svelte\";\n</script>\n\n<Empty title=\"No results\" description=\"Try adjusting your search.\">\n  {#snippet icon()}\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <circle cx=\"11\" cy=\"11\" r=\"7\" />\n      <path d=\"m20 20-3.5-3.5\" />\n    </svg>\n  {/snippet}\n</Empty>"
+          "code": "<script>\n  import { Empty } from \"ui-library/svelte\";\n</script>\n\n<Empty title=\"No results\" description=\"Try adjusting your search.\">\n  {#snippet icon()}\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <circle cx=\"11\" cy=\"11\" r=\"8\" />\n      <path d=\"m21 21-4.35-4.35\" />\n    </svg>\n  {/snippet}\n</Empty>"
         }
       },
       {
@@ -6123,12 +5900,12 @@
         }
       },
       {
-        "id": "class-callout-success",
+        "id": "prop-tone-success-title-heads-up",
         "title": "success",
         "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"callout callout-success callout-success\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>",
-          "code": "<div class=\"callout callout-success callout-success\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>"
+          "html": "<div class=\"callout callout-success\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>",
+          "code": "<div class=\"callout callout-success\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>"
         },
         "react": {
           "component": "Callout",
@@ -6150,12 +5927,12 @@
         }
       },
       {
-        "id": "class-callout-warning",
+        "id": "prop-tone-warning-title-heads-up",
         "title": "warning",
         "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"callout callout-warning callout-warning\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>",
-          "code": "<div class=\"callout callout-warning callout-warning\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>"
+          "html": "<div class=\"callout callout-warning\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>",
+          "code": "<div class=\"callout callout-warning\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>"
         },
         "react": {
           "component": "Callout",
@@ -6177,12 +5954,12 @@
         }
       },
       {
-        "id": "class-callout-danger",
+        "id": "prop-tone-danger-title-heads-up",
         "title": "danger",
         "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"callout callout-danger callout-danger\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>",
-          "code": "<div class=\"callout callout-danger callout-danger\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>"
+          "html": "<div class=\"callout callout-danger\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>",
+          "code": "<div class=\"callout callout-danger\" role=\"note\"><p class=\"callout-title\">Heads up</p><p>Notice content.</p></div>"
         },
         "react": {
           "component": "Callout",

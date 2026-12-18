@@ -49,18 +49,18 @@
     "Grid": {
       "props": [
         {
-          "name": "minColumnWidth",
-          "type": "string",
-          "optional": true,
-          "description": "Minimum column width, for example \"calc(var(--u) * 80)\".",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
           "name": "gap",
           "type": "number",
           "optional": true,
           "description": "Optional gap. Use any spacing token.",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
+          "name": "minColumnWidth",
+          "type": "string",
+          "optional": true,
+          "description": "Minimum column width, for example \"calc(var(--u) * 80)\".",
           "values": [],
           "defaultValue": "-"
         },

@@ -75,11 +75,26 @@
       </div>
     {/if}
   </UiSvelte.ScrollArea>
+{:else if componentName === "Button"}
+  <UiSvelte.Button {...props}>
+    {#if props.icon}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+    {:else if props.between}
+      <span>Label</span><span aria-hidden="true">→</span>
+    {:else if props.start}
+      <span aria-hidden="true">←</span><span>Back</span>
+    {:else}
+      {children ?? "Save changes"}
+    {/if}
+  </UiSvelte.Button>
 {:else if componentName === "Empty"}
   {#snippet emptyIcon()}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" />
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.35-4.35" />
     </svg>
   {/snippet}
   {#if children}

@@ -3,10 +3,10 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { cx } from "./internal.js";
 
 export type GridProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
-  /** Minimum column width, for example "calc(var(--u) * 80)". */
-  minColumnWidth?: string;
   /** Optional gap. Use any spacing token. */
   gap?: number;
+  /** Minimum column width, for example "calc(var(--u) * 80)". */
+  minColumnWidth?: string;
   /** Maximum number of columns. */
   maxColumns?: number;
   className?: string;
@@ -15,7 +15,7 @@ export type GridProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
 
 /** Responsive grid utility with intrinsic columns. */
 export const Grid = forwardRef<HTMLDivElement, GridProps>(function Grid(
-  { minColumnWidth, gap, maxColumns, style, className, children, ...rest },
+  { gap, minColumnWidth, maxColumns, style, className, children, ...rest },
   ref,
 ) {
   const mergedStyle = {

@@ -791,38 +791,8 @@
           "description": "Aligns children to the start edge."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "aria-disabled",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "aria-expanded",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-state",
-          "values": [
-            "focus",
-            "hover"
-          ],
-          "defaultValue": "-"
-        }
-      ],
-      "cssVars": [
-        {
-          "name": "--control-h",
-          "value": "var(--control-height-sm) | var(--control-height-lg)"
-        }
-      ]
+      "dataAttributes": [],
+      "cssVars": []
     },
     "Calendar": {
       "name": "Calendar",

@@ -159,12 +159,41 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </Button>
     );
   }
+  if (component === "Button") {
+    const { Button: Btn } = UiReact;
+    if (spec.props.icon) {
+      return (
+        <Btn {...(spec.props as UiReact.ButtonProps)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </Btn>
+      );
+    }
+    if (spec.props.between) {
+      return (
+        <Btn {...(spec.props as UiReact.ButtonProps)}>
+          <span>Label</span>
+          <span aria-hidden="true">→</span>
+        </Btn>
+      );
+    }
+    if (spec.props.start) {
+      return (
+        <Btn {...(spec.props as UiReact.ButtonProps)}>
+          <span aria-hidden="true">←</span>
+          <span>Back</span>
+        </Btn>
+      );
+    }
+  }
   if (component === "Empty") {
     const { Empty: EmptyComp, Button: Btn } = UiReact;
     const icon = spec.props.icon ? (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" />
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
       </svg>
     ) : undefined;
     return (
