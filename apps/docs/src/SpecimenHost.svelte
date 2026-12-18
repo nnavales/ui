@@ -90,6 +90,11 @@
       {children ?? "Save changes"}
     {/if}
   </UiSvelte.Button>
+{:else if componentName === "Label"}
+  <div class="stack" style="gap: var(--spacing-2)">
+    <UiSvelte.Label {...props} for={(props as any).for || (props.required ? "label-demo-name" : "label-demo-email")}>{children ?? (props.required ? "Name" : "Email")}</UiSvelte.Label>
+    <input class="input" id={(props as any).for || (props.required ? "label-demo-name" : "label-demo-email")} type={props.required ? "text" : "email"} placeholder={props.required ? "Your name" : "you@example.com"} required={Boolean(props.required)} />
+  </div>
 {:else if componentName === "Empty"}
   {#snippet emptyIcon()}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

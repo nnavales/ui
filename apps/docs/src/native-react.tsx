@@ -188,6 +188,18 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       );
     }
   }
+  if (component === "Label") {
+    const { Label: Lbl } = UiReact;
+    const p = spec.props as UiReact.LabelProps & { htmlFor?: string; for?: string };
+    const id = (p.htmlFor as string) || (p.required ? "label-demo-name" : "label-demo-email");
+    const label = (spec.children as string) || (p.required ? "Name" : "Email");
+    return (
+      <div className="stack" style={{ gap: "var(--spacing-2)" } as React.CSSProperties}>
+        <Lbl {...p} htmlFor={id}>{label}</Lbl>
+        <input className="input" id={id} type={p.required ? "text" : "email"} placeholder={p.required ? "Your name" : "you@example.com"} required={Boolean(p.required)} />
+      </div>
+    );
+  }
   if (component === "Empty") {
     const { Empty: EmptyComp, Button: Btn } = UiReact;
     const icon = spec.props.icon ? (

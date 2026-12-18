@@ -3302,20 +3302,24 @@
         "title": "Label",
         "kind": "base",
         "vanilla": {
-          "html": "<label class=\"label\">Email</label>",
-          "code": "<label class=\"label\">Email</label>"
+          "html": "<div class=\"stack\" style=\"gap: var(--spacing-2)\"><label class=\"label\" for=\"label-demo-email\">Email</label><input class=\"input\" id=\"label-demo-email\" type=\"email\" placeholder=\"you@example.com\" /></div>",
+          "code": "<div class=\"stack\" style=\"gap: var(--spacing-2)\">\n  <label class=\"label\" for=\"email\">Email</label>\n  <input class=\"input\" id=\"email\" type=\"email\" placeholder=\"you@example.com\" />\n</div>"
         },
         "react": {
           "component": "Label",
-          "props": {},
+          "props": {
+            "htmlFor": "label-demo-email"
+          },
           "children": "Email",
-          "code": "import { Label } from \"ui-library/react\";\n\n<Label>Email</Label>"
+          "code": "import { Label } from \"ui-library/react\";\n\n<div className=\"stack\" style={{ gap: \"var(--spacing-2)\" }}>\n  <Label htmlFor=\"email\">Email</Label>\n  <input className=\"input\" id=\"email\" type=\"email\" placeholder=\"you@example.com\" />\n</div>"
         },
         "svelte": {
           "component": "Label",
-          "props": {},
+          "props": {
+            "for": "label-demo-email"
+          },
           "children": "Email",
-          "code": "<script>\n  import { Label } from \"ui-library/svelte\";\n</script>\n\n<Label>Email</Label>"
+          "code": "<script>\n  import { Label } from \"ui-library/svelte\";\n</script>\n\n<div class=\"stack\" style=\"gap: var(--spacing-2)\">\n  <Label for=\"email\">Email</Label>\n  <input class=\"input\" id=\"email\" type=\"email\" placeholder=\"you@example.com\" />\n</div>"
         }
       },
       {
@@ -3323,24 +3327,26 @@
         "title": "required",
         "kind": "variant",
         "vanilla": {
-          "html": "<label class=\"label label-required\">Email</label>",
-          "code": "<label class=\"label label-required\">Email</label>"
+          "html": "<div class=\"stack\" style=\"gap: var(--spacing-2)\"><label class=\"label label-required\" for=\"label-demo-name\">Name</label><input class=\"input\" id=\"label-demo-name\" type=\"text\" placeholder=\"Your name\" required /></div>",
+          "code": "<div class=\"stack\" style=\"gap: var(--spacing-2)\">\n  <label class=\"label label-required\" for=\"name\">Name</label>\n  <input class=\"input\" id=\"name\" type=\"text\" placeholder=\"Your name\" required />\n</div>"
         },
         "react": {
           "component": "Label",
           "props": {
+            "htmlFor": "label-demo-name",
             "required": true
           },
-          "children": "Email",
-          "code": "import { Label } from \"ui-library/react\";\n\n<Label required>Email</Label>"
+          "children": "Name",
+          "code": "import { Label } from \"ui-library/react\";\n\n<div className=\"stack\" style={{ gap: \"var(--spacing-2)\" }}>\n  <Label htmlFor=\"name\" required>Name</Label>\n  <input className=\"input\" id=\"name\" type=\"text\" placeholder=\"Your name\" required />\n</div>"
         },
         "svelte": {
           "component": "Label",
           "props": {
+            "for": "label-demo-name",
             "required": true
           },
-          "children": "Email",
-          "code": "<script>\n  import { Label } from \"ui-library/svelte\";\n</script>\n\n<Label required>Email</Label>"
+          "children": "Name",
+          "code": "<script>\n  import { Label } from \"ui-library/svelte\";\n</script>\n\n<div class=\"stack\" style=\"gap: var(--spacing-2)\">\n  <Label for=\"name\" required>Name</Label>\n  <input class=\"input\" id=\"name\" type=\"text\" placeholder=\"Your name\" required />\n</div>"
         }
       }
     ],

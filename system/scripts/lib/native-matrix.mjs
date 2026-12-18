@@ -551,6 +551,32 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     }
     if (name === "Label") {
       addCase("required", "label-required", { required: true }, "variant", { frameworkClass: null });
+      for (const c of cases) {
+        if (c.title === "Label") {
+          c.vanilla = {
+            html: `<div class="stack" style="gap: var(--spacing-2)"><label class="label" for="label-demo-email">Email</label><input class="input" id="label-demo-email" type="email" placeholder="you@example.com" /></div>`,
+            code: `<div class="stack" style="gap: var(--spacing-2)">\n  <label class="label" for="email">Email</label>\n  <input class="input" id="email" type="email" placeholder="you@example.com" />\n</div>`,
+          };
+          c.react.props = { htmlFor: "label-demo-email" };
+          c.react.children = "Email";
+          c.react.code = `import { Label } from "ui-library/react";\n\n<div className="stack" style={{ gap: "var(--spacing-2)" }}>\n  <Label htmlFor="email">Email</Label>\n  <input className="input" id="email" type="email" placeholder="you@example.com" />\n</div>`;
+          c.svelte.props = { for: "label-demo-email" };
+          c.svelte.children = "Email";
+          c.svelte.code = `<script>\n  import { Label } from "ui-library/svelte";\n</script>\n\n<div class="stack" style="gap: var(--spacing-2)">\n  <Label for="email">Email</Label>\n  <input class="input" id="email" type="email" placeholder="you@example.com" />\n</div>`;
+        }
+        if (c.title === "required") {
+          c.vanilla = {
+            html: `<div class="stack" style="gap: var(--spacing-2)"><label class="label label-required" for="label-demo-name">Name</label><input class="input" id="label-demo-name" type="text" placeholder="Your name" required /></div>`,
+            code: `<div class="stack" style="gap: var(--spacing-2)">\n  <label class="label label-required" for="name">Name</label>\n  <input class="input" id="name" type="text" placeholder="Your name" required />\n</div>`,
+          };
+          c.react.props = { htmlFor: "label-demo-name", required: true };
+          c.react.children = "Name";
+          c.react.code = `import { Label } from "ui-library/react";\n\n<div className="stack" style={{ gap: "var(--spacing-2)" }}>\n  <Label htmlFor="name" required>Name</Label>\n  <input className="input" id="name" type="text" placeholder="Your name" required />\n</div>`;
+          c.svelte.props = { for: "label-demo-name", required: true };
+          c.svelte.children = "Name";
+          c.svelte.code = `<script>\n  import { Label } from "ui-library/svelte";\n</script>\n\n<div class="stack" style="gap: var(--spacing-2)">\n  <Label for="name" required>Name</Label>\n  <input class="input" id="name" type="text" placeholder="Your name" required />\n</div>`;
+        }
+      }
     }
     if (name === "Callout") {
       addCase("success", null, { tone: "success", title: "Heads up" }, "variant", { frameworkClass: null });
