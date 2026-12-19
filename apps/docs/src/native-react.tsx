@@ -198,6 +198,17 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </Cb>
     );
   }
+  if (component === "Avatar" && (spec.props as any).__group) {
+    const { Avatar: Av, AvatarGroup: AvGroup, AvatarMore: AvMore } = UiReact as any;
+    return (
+      <AvGroup>
+        <Av>A</Av>
+        <Av>B</Av>
+        <Av>C</Av>
+        <AvMore>+2</AvMore>
+      </AvGroup>
+    );
+  }
   if (component === "Slider") {
     const { Slider: Sl } = UiReact;
     const p = spec.props as any;

@@ -17,10 +17,42 @@ export const ToggleGroup: ToggleGroupApi = createComponent<HTMLElement, ToggleGr
     const valueOf = (button: HTMLElement): string =>
       button.getAttribute("data-value") || (button.textContent ?? "").trim();
 
+    let indicator = group.querySelector<HTMLElement>(".toggle-group-indicator");
+    if (!indicator) {
+      indicator = document.createElement("span");
+      indicator.className = "toggle-group-indicator";
+      indicator.setAttribute("aria-hidden", "true");
+      group.prepend(indicator);
+    }
+
+    const syncIndicator = (animate: boolean): void => {
+      if (!indicator) return;
+      const active = toggles.find((button) => button.getAttribute("aria-pressed") === "true");
+      if (!active) {
+        indicator.style.opacity = "0";
+        return;
+      }
+      const groupRect = group.getBoundingClientRect();
+      const rect = active.getBoundingClientRect();
+      const x = rect.left - groupRect.left;
+      const y = rect.top - groupRect.top;
+      if (!animate) indicator.style.transition = "none";
+      indicator.style.opacity = "1";
+      indicator.style.width = `${rect.width}px`;
+      indicator.style.height = `${rect.height}px`;
+      indicator.style.transform = `translate(${x}px, ${y}px)`;
+      if (!animate) {
+        // force reflow then restore transition
+        indicator.getBoundingClientRect();
+        indicator.style.transition = "";
+      }
+    };
+
     const activate = (button: HTMLElement, fireEvent = true): void => {
       for (const other of toggles) {
         other.setAttribute("aria-pressed", String(other === button));
       }
+      syncIndicator(true);
       if (fireEvent) {
         emit(group, "togglegroupchange", {
           value: valueOf(button),
@@ -38,6 +70,12 @@ export const ToggleGroup: ToggleGroupApi = createComponent<HTMLElement, ToggleGr
 
     for (const button of toggles) button.addEventListener("click", onClick);
 
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => syncIndicator(false)) : null;
+    ro?.observe(group);
+    // initial position without animation
+    syncIndicator(false);
+    requestAnimationFrame(() => syncIndicator(false));
+
     return {
       getValue(): string | null {
         const active = toggles.find((button) => button.getAttribute("aria-pressed") === "true");
@@ -46,6 +84,7 @@ export const ToggleGroup: ToggleGroupApi = createComponent<HTMLElement, ToggleGr
       setValue(value: string | null): void {
         if (value == null) {
           toggles.forEach((button) => button.setAttribute("aria-pressed", "false"));
+          syncIndicator(false);
           return;
         }
         const next = toggles.find((button) => valueOf(button) === value);
@@ -53,6 +92,7 @@ export const ToggleGroup: ToggleGroupApi = createComponent<HTMLElement, ToggleGr
       },
       destroy() {
         for (const button of toggles) button.removeEventListener("click", onClick);
+        ro?.disconnect();
       },
     };
   },

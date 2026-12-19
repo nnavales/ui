@@ -545,12 +545,7 @@
         }
       ],
       "dataAttributes": [],
-      "cssVars": [
-        {
-          "name": "--size",
-          "value": "calc(var(--u) * 8) | calc(var(--u) * 6) | calc(var(--u) * 10)"
-        }
-      ]
+      "cssVars": []
     },
     "Badge": {
       "name": "Badge",
@@ -707,6 +702,7 @@
         "--foreground",
         "--hover",
         "--muted-foreground",
+        "--press",
         "--radius",
         "--spacing-2",
         "--spacing-3",
@@ -7443,7 +7439,6 @@
         "ToggleGroupChangeDetail"
       ],
       "tokensUsed": [
-        "--bg",
         "--control-height-lg",
         "--control-height-md",
         "--control-height-sm",
@@ -7452,8 +7447,8 @@
         "--edge",
         "--font-medium",
         "--foreground",
-        "--hover",
         "--muted-foreground",
+        "--press",
         "--radius",
         "--spacing-2",
         "--spacing-3",
@@ -7463,6 +7458,7 @@
       ],
       "cssClasses": [
         "toggle-group",
+        "toggle-group-indicator",
         "toggle-group-item",
         "toggle-group-lg",
         "toggle-group-sm",
@@ -7490,27 +7486,18 @@
           "description": "Vertical orientation."
         },
         {
+          "name": "toggle-group-indicator",
+          "kind": "Part",
+          "description": "Indicator part of ToggleGroup."
+        },
+        {
           "name": "toggle-group-item",
           "kind": "Part",
           "description": "Item part of ToggleGroup."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "aria-pressed",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        }
-      ],
-      "cssVars": [
-        {
-          "name": "--control-h",
-          "value": "var(--control-height-sm) | var(--control-height-lg)"
-        }
-      ]
+      "dataAttributes": [],
+      "cssVars": []
     },
     "Callout": {
       "name": "Callout",
@@ -8245,6 +8232,10 @@
     {
       "name": "--hover",
       "value": "#32383b"
+    },
+    {
+      "name": "--press",
+      "value": "#3a4043"
     },
     {
       "name": "--chart-grid",

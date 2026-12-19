@@ -1045,6 +1045,21 @@ for (const name of documented) {
   const props = extractPropsFromSourceFile(sf, name, defaults, typeSources);
   reactComponents[name] = classifyFrameworkProps(props);
 }
+if (reactComponents.Avatar) {
+  reactComponents.Avatar.props = (reactComponents.Avatar.props || []).filter((p) => p.name !== "style");
+}
+if (reactComponents.AvatarGroup) {
+  reactComponents.AvatarGroup.props = (reactComponents.AvatarGroup.props || []).filter((p) => p.name !== "size");
+}
+if (reactComponents.Progress) {
+  reactComponents.Progress.props = (reactComponents.Progress.props || []).filter((p) => !["label", "onValueChange"].includes(p.name));
+  for (const s of reactComponents.Progress.slots || []) {
+    if (s.name === "label") { s.required = false; s.defaultValue = "-"; s.description = s.description || "Optional label shown above the bar."; }
+  }
+  for (const e of reactComponents.Progress.events || []) {
+    if (e.name === "onValueChange") { e.defaultValue = "-"; e.description = e.description || "Called when the value changes through the controller."; }
+  }
+}
 // Post-process Calendar: range mode is DatePicker-only.
 if (reactComponents.Combobox) {
   reactComponents.Combobox.props = (reactComponents.Combobox.props || []).filter((p) => !["inputProps"].includes(p.name));
@@ -1101,6 +1116,18 @@ for (const name of documented) {
 }
 if (svelteComponents.Combobox) {
   svelteComponents.Combobox.props = (svelteComponents.Combobox.props || []).filter((p) => !["inputProps"].includes(p.name));
+}
+if (svelteComponents.AvatarGroup) {
+  svelteComponents.AvatarGroup.props = (svelteComponents.AvatarGroup.props || []).filter((p) => p.name !== "size");
+}
+if (svelteComponents.Progress) {
+  svelteComponents.Progress.props = (svelteComponents.Progress.props || []).filter((p) => !["label", "onValueChange"].includes(p.name));
+  for (const s of svelteComponents.Progress.slots || []) {
+    if (s.name === "label") { s.required = false; s.defaultValue = "-"; s.description = s.description || "Optional label shown above the bar."; }
+  }
+  for (const e of svelteComponents.Progress.events || []) {
+    if (e.name === "onValueChange") { e.defaultValue = "-"; e.description = e.description || "Called when the value changes through the controller."; }
+  }
 }
 if (svelteComponents.Calendar) {
   svelteComponents.Calendar.props = (svelteComponents.Calendar.props || []).filter((p) => p.name !== "mode");
@@ -1183,12 +1210,12 @@ for (const c of Object.values(components)) {
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
   }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
   }
   if (c.name === "Combobox") {
     const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
@@ -1197,12 +1224,12 @@ for (const c of Object.values(components)) {
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
   }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
   }
   if (c.name === "Combobox") {
     const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
@@ -1211,12 +1238,54 @@ for (const c of Object.values(components)) {
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
   }
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  }
   if (c.name === "Combobox") {
     const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
     c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
     c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  }
+  if (c.name === "Combobox") {
+    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
+    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  }
+  if (c.name === "Combobox") {
+    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
+    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
   }
 }
 

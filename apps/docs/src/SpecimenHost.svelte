@@ -94,6 +94,13 @@
       {children ?? "Save changes"}
     {/if}
   </UiSvelte.Button>
+{:else if componentName === "Avatar" && (props as any).__group}
+  <UiSvelte.AvatarGroup>
+    <UiSvelte.Avatar>A</UiSvelte.Avatar>
+    <UiSvelte.Avatar>B</UiSvelte.Avatar>
+    <UiSvelte.Avatar>C</UiSvelte.Avatar>
+    <UiSvelte.AvatarMore>+2</UiSvelte.AvatarMore>
+  </UiSvelte.AvatarGroup>
 {:else if componentName === "Combobox"}
   <UiSvelte.Combobox {...props}>
     <UiSvelte.ComboboxItem value="next">Next.js</UiSvelte.ComboboxItem>

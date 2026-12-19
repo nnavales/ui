@@ -2,24 +2,35 @@
     position: relative;
     display: inline-flex;
     width: fit-content;
-    align-items: center;
+    align-items: stretch;
     flex-wrap: wrap;
     max-inline-size: 100%;
     gap: 0;
+    padding: 2px;
+    background: var(--surface);
     border-radius: var(--radius);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent);
     overflow: hidden;
 }
 
-.toggle-group::after {
-    content: "";
+.toggle-group-indicator {
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
+    top: 0;
+    left: 0;
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--press);
     box-shadow: var(--edge);
+    transition:
+        transform 220ms var(--ease-out),
+        width 220ms var(--ease-out),
+        height 220ms var(--ease-out),
+        opacity var(--duration-fast) var(--ease-out);
     pointer-events: none;
 }
 
 .toggle-group-item {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -30,16 +41,14 @@
     font-weight: var(--font-medium);
     line-height: 1;
     color: var(--muted-foreground);
-    background: var(--surface);
+    background: transparent;
     border: 0;
-    border-radius: 0;
+    border-radius: calc(var(--radius) - 2px);
     box-shadow: none;
     cursor: pointer;
     white-space: nowrap;
     user-select: none;
-    transition:
-        background-color var(--duration-fast) var(--ease-out),
-        color var(--duration-fast) var(--ease-out);
+    transition: color var(--duration-fast) var(--ease-out);
 }
 
 .toggle-group-item svg {
@@ -48,14 +57,13 @@
     flex-shrink: 0;
 }
 
-.toggle-group-item:hover:not([aria-pressed="true"]):not(:disabled) {
-    background: var(--hover);
+.toggle-group-item:hover:not(:disabled) {
     color: var(--foreground);
 }
 
 .toggle-group-item[aria-pressed="true"] {
-    background: var(--foreground);
-    color: var(--bg);
+    color: var(--foreground);
+    background: transparent;
 }
 
 .toggle-group-item:disabled {

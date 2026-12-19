@@ -1107,13 +1107,17 @@
         {
           "name": "onValueChange",
           "type": "(detail: ProgressChangeDetail) => void",
-          "description": ""
+          "description": "Called when the value changes through the controller.",
+          "defaultValue": "-"
         }
       ],
       "slots": [
         {
           "name": "label",
-          "type": "Snippet | string"
+          "type": "Snippet | string",
+          "required": false,
+          "defaultValue": "-",
+          "description": "Optional label shown above the bar."
         }
       ],
       "controller": true

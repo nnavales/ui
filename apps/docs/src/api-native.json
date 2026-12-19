@@ -281,171 +281,149 @@
         "title": "Avatar",
         "kind": "base",
         "vanilla": {
-          "html": "<span class=\"avatar\"><span class=\"avatar-fallback\">NN</span></span>",
-          "code": "<span class=\"avatar\"><span class=\"avatar-fallback\">NN</span></span>"
+          "html": "<span class=\"avatar\">NN</span>",
+          "code": "<span class=\"avatar\">\n  NN\n</span>"
         },
         "react": {
           "component": "Avatar",
-          "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN"
-          },
-          "children": "Content",
-          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\">Content</Avatar>"
+          "props": {},
+          "children": "NN",
+          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar>NN</Avatar>"
         },
         "svelte": {
           "component": "Avatar",
-          "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN"
-          },
-          "children": null,
-          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" />"
+          "props": {},
+          "children": "NN",
+          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar>NN</Avatar>"
         }
       },
       {
-        "id": "class-avatar-lg",
-        "title": "avatar-lg",
-        "kind": "size",
+        "id": "prop-src-https-i-pravatar-cc-80-img-12-alt-user-avatar",
+        "title": "image",
+        "kind": "prop",
         "vanilla": {
-          "html": "<span class=\"avatar avatar-lg\"><span class=\"avatar-fallback\">NN</span></span>",
-          "code": "<span class=\"avatar avatar-lg\"><span class=\"avatar-fallback\">NN</span></span>"
+          "html": "<span class=\"avatar\"><img src=\"https://i.pravatar.cc/80?img=12\" alt=\"User avatar\" /></span>",
+          "code": "<span class=\"avatar\">\n  <img src=\"https://i.pravatar.cc/80?img=12\" alt=\"User avatar\" />\n</span>"
         },
         "react": {
           "component": "Avatar",
           "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
-            "className": "avatar-lg"
+            "src": "https://i.pravatar.cc/80?img=12",
+            "alt": "User avatar"
           },
-          "children": "Content",
-          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" className=\"avatar-lg\">Content</Avatar>"
+          "children": null,
+          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar src=\"https://i.pravatar.cc/80?img=12\" alt=\"User avatar\" />"
         },
         "svelte": {
           "component": "Avatar",
           "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
-            "class": "avatar-lg"
+            "src": "https://i.pravatar.cc/80?img=12",
+            "alt": "User avatar"
           },
           "children": null,
-          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" class=\"avatar-lg\" />"
-        }
-      },
-      {
-        "id": "class-avatar-sm",
-        "title": "avatar-sm",
-        "kind": "size",
-        "vanilla": {
-          "html": "<span class=\"avatar avatar-sm\"><span class=\"avatar-fallback\">NN</span></span>",
-          "code": "<span class=\"avatar avatar-sm\"><span class=\"avatar-fallback\">NN</span></span>"
-        },
-        "react": {
-          "component": "Avatar",
-          "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
-            "className": "avatar-sm"
-          },
-          "children": "Content",
-          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" className=\"avatar-sm\">Content</Avatar>"
-        },
-        "svelte": {
-          "component": "Avatar",
-          "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
-            "class": "avatar-sm"
-          },
-          "children": null,
-          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" class=\"avatar-sm\" />"
+          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar src=\"https://i.pravatar.cc/80?img=12\" alt=\"User avatar\" />"
         }
       },
       {
         "id": "prop-size-sm",
-        "title": "size: sm",
-        "kind": "prop",
+        "title": "sm",
+        "kind": "size",
         "vanilla": {
-          "html": "<span class=\"avatar avatar-sm\"><span class=\"avatar-fallback\">NN</span></span>",
-          "code": "<span class=\"avatar avatar-sm\"><span class=\"avatar-fallback\">NN</span></span>"
+          "html": "<span class=\"avatar avatar-sm\">NN</span>",
+          "code": "<span class=\"avatar avatar-sm\">\n  NN\n</span>"
         },
         "react": {
           "component": "Avatar",
           "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
             "size": "sm"
           },
-          "children": "Content",
-          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" size=\"sm\">Content</Avatar>"
+          "children": "NN",
+          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar size=\"sm\">NN</Avatar>"
         },
         "svelte": {
           "component": "Avatar",
           "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
             "size": "sm"
           },
-          "children": null,
-          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" size=\"sm\" />"
-        }
-      },
-      {
-        "id": "prop-size-md",
-        "title": "size: md",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<span class=\"avatar\"><span class=\"avatar-fallback\">NN</span></span>",
-          "code": "<span class=\"avatar\"><span class=\"avatar-fallback\">NN</span></span>"
-        },
-        "react": {
-          "component": "Avatar",
-          "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
-            "size": "md"
-          },
-          "children": "Content",
-          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" size=\"md\">Content</Avatar>"
-        },
-        "svelte": {
-          "component": "Avatar",
-          "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
-            "size": "md"
-          },
-          "children": null,
-          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" size=\"md\" />"
+          "children": "NN",
+          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar size=\"sm\">NN</Avatar>"
         }
       },
       {
         "id": "prop-size-lg",
-        "title": "size: lg",
-        "kind": "prop",
+        "title": "lg",
+        "kind": "size",
         "vanilla": {
-          "html": "<span class=\"avatar avatar-lg\"><span class=\"avatar-fallback\">NN</span></span>",
-          "code": "<span class=\"avatar avatar-lg\"><span class=\"avatar-fallback\">NN</span></span>"
+          "html": "<span class=\"avatar avatar-lg\">NN</span>",
+          "code": "<span class=\"avatar avatar-lg\">\n  NN\n</span>"
         },
         "react": {
           "component": "Avatar",
           "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
             "size": "lg"
           },
-          "children": "Content",
-          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" size=\"lg\">Content</Avatar>"
+          "children": "NN",
+          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar size=\"lg\">NN</Avatar>"
         },
         "svelte": {
           "component": "Avatar",
           "props": {
-            "alt": "Nahuel Navales",
-            "fallback": "NN",
             "size": "lg"
           },
+          "children": "NN",
+          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar size=\"lg\">NN</Avatar>"
+        }
+      },
+      {
+        "id": "prop-status-true-statuscolor-var-success",
+        "title": "status",
+        "kind": "state",
+        "vanilla": {
+          "html": "<span class=\"avatar\">NN<span class=\"avatar-status\" style=\"color: var(--success)\" aria-hidden=\"true\"></span></span>",
+          "code": "<span class=\"avatar\">\n  NN\n  <span class=\"avatar-status\" style=\"color: var(--success)\" aria-hidden=\"true\"></span>\n</span>"
+        },
+        "react": {
+          "component": "Avatar",
+          "props": {
+            "status": true,
+            "statusColor": "var(--success)"
+          },
+          "children": "NN",
+          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar status statusColor=\"var(--success)\">NN</Avatar>"
+        },
+        "svelte": {
+          "component": "Avatar",
+          "props": {
+            "status": true,
+            "statusColor": "var(--success)"
+          },
+          "children": "NN",
+          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar status statusColor=\"var(--success)\">NN</Avatar>"
+        }
+      },
+      {
+        "id": "prop-group-true",
+        "title": "group",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<span class=\"avatar-group\"><span class=\"avatar\">A</span><span class=\"avatar\">B</span><span class=\"avatar\">C</span><span class=\"avatar-more\">+2</span></span>",
+          "code": "<span class=\"avatar-group\">\n  <span class=\"avatar\">A</span>\n  <span class=\"avatar\">B</span>\n  <span class=\"avatar\">C</span>\n  <span class=\"avatar-more\">+2</span>\n</span>"
+        },
+        "react": {
+          "component": "Avatar",
+          "props": {
+            "__group": true
+          },
           "children": null,
-          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar alt=\"Nahuel Navales\" fallback=\"NN\" size=\"lg\" />"
+          "code": "import { Avatar, AvatarGroup, AvatarMore } from \"ui-library/react\";\n\n<AvatarGroup>\n  <Avatar>A</Avatar>\n  <Avatar>B</Avatar>\n  <Avatar>C</Avatar>\n  <AvatarMore>+2</AvatarMore>\n</AvatarGroup>"
+        },
+        "svelte": {
+          "component": "Avatar",
+          "props": {
+            "__group": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Avatar, AvatarGroup, AvatarMore } from \"ui-library/svelte\";\n</script>\n\n<AvatarGroup>\n  <Avatar>A</Avatar>\n  <Avatar>B</Avatar>\n  <Avatar>C</Avatar>\n  <AvatarMore>+2</AvatarMore>\n</AvatarGroup>"
         }
       }
     ],
@@ -472,28 +450,264 @@
         }
       },
       {
-        "id": "class-badge-custom",
-        "title": "badge-custom",
+        "id": "prop-custom-true-accent-rose",
+        "title": "rose",
         "kind": "variant",
         "vanilla": {
-          "html": "<span class=\"badge badge-custom\">Badge</span>",
-          "code": "<span class=\"badge badge-custom\">Badge</span>"
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-rose)\">rose</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-rose)\">rose</span>"
         },
         "react": {
           "component": "Badge",
           "props": {
-            "className": "badge-custom"
+            "custom": true,
+            "style": {
+              "color": "var(--accent-rose)"
+            }
           },
-          "children": "Badge",
-          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge className=\"badge-custom\">Badge</Badge>"
+          "children": "rose",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-rose)\" }}>rose</Badge>"
         },
         "svelte": {
           "component": "Badge",
           "props": {
-            "class": "badge-custom"
+            "custom": true,
+            "style": "color: var(--accent-rose)"
           },
-          "children": "Badge",
-          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge class=\"badge-custom\">Badge</Badge>"
+          "children": "rose",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-rose)\">rose</Badge>"
+        }
+      },
+      {
+        "id": "prop-custom-true-accent-blue",
+        "title": "blue",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-blue)\">blue</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-blue)\">blue</span>"
+        },
+        "react": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-blue)"
+            }
+          },
+          "children": "blue",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-blue)\" }}>blue</Badge>"
+        },
+        "svelte": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-blue)"
+          },
+          "children": "blue",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-blue)\">blue</Badge>"
+        }
+      },
+      {
+        "id": "prop-custom-true-accent-sky",
+        "title": "sky",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-sky)\">sky</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-sky)\">sky</span>"
+        },
+        "react": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-sky)"
+            }
+          },
+          "children": "sky",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-sky)\" }}>sky</Badge>"
+        },
+        "svelte": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-sky)"
+          },
+          "children": "sky",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-sky)\">sky</Badge>"
+        }
+      },
+      {
+        "id": "prop-custom-true-accent-cyan",
+        "title": "cyan",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-cyan)\">cyan</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-cyan)\">cyan</span>"
+        },
+        "react": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-cyan)"
+            }
+          },
+          "children": "cyan",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-cyan)\" }}>cyan</Badge>"
+        },
+        "svelte": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-cyan)"
+          },
+          "children": "cyan",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-cyan)\">cyan</Badge>"
+        }
+      },
+      {
+        "id": "prop-custom-true-accent-green",
+        "title": "green",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-green)\">green</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-green)\">green</span>"
+        },
+        "react": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-green)"
+            }
+          },
+          "children": "green",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-green)\" }}>green</Badge>"
+        },
+        "svelte": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-green)"
+          },
+          "children": "green",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-green)\">green</Badge>"
+        }
+      },
+      {
+        "id": "prop-custom-true-accent-lilac",
+        "title": "lilac",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-lilac)\">lilac</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-lilac)\">lilac</span>"
+        },
+        "react": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-lilac)"
+            }
+          },
+          "children": "lilac",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-lilac)\" }}>lilac</Badge>"
+        },
+        "svelte": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-lilac)"
+          },
+          "children": "lilac",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-lilac)\">lilac</Badge>"
+        }
+      },
+      {
+        "id": "prop-custom-true-accent-yellow",
+        "title": "yellow",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-yellow)\">yellow</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-yellow)\">yellow</span>"
+        },
+        "react": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-yellow)"
+            }
+          },
+          "children": "yellow",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-yellow)\" }}>yellow</Badge>"
+        },
+        "svelte": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-yellow)"
+          },
+          "children": "yellow",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-yellow)\">yellow</Badge>"
+        }
+      },
+      {
+        "id": "prop-custom-true-accent-orange",
+        "title": "orange",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-orange)\">orange</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-orange)\">orange</span>"
+        },
+        "react": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-orange)"
+            }
+          },
+          "children": "orange",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-orange)\" }}>orange</Badge>"
+        },
+        "svelte": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-orange)"
+          },
+          "children": "orange",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-orange)\">orange</Badge>"
+        }
+      },
+      {
+        "id": "prop-custom-true-accent-red",
+        "title": "red",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"badge badge-custom\" style=\"color: var(--accent-red)\">red</span>",
+          "code": "<span class=\"badge badge-custom\" style=\"color: var(--accent-red)\">red</span>"
+        },
+        "react": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-red)"
+            }
+          },
+          "children": "red",
+          "code": "import { Badge } from \"ui-library/react\";\n\n<Badge custom style={{ color: \"var(--accent-red)\" }}>red</Badge>"
+        },
+        "svelte": {
+          "component": "Badge",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-red)"
+          },
+          "children": "red",
+          "code": "<script>\n  import { Badge } from \"ui-library/svelte\";\n</script>\n\n<Badge custom style=\"color: var(--accent-red)\">red</Badge>"
         }
       }
     ],
@@ -3733,24 +3947,80 @@
         "title": "Progress",
         "kind": "base",
         "vanilla": {
-          "html": "<progress class=\"progress\" value=\"60\" max=\"100\">60%</progress>",
-          "code": "<progress class=\"progress\" value=\"60\" max=\"100\">60%</progress>"
+          "html": "<div class=\"progress-wrapper\"><div class=\"progress-header\"><span class=\"progress-label\">Storage</span><span class=\"progress-value\">42%</span></div><progress class=\"progress\" value=\"42\" max=\"100\"></progress></div>",
+          "code": "<div class=\"progress-wrapper\">\n  <div class=\"progress-header\">\n    <span class=\"progress-label\">Storage</span>\n    <span class=\"progress-value\">42%</span>\n  </div>\n  <progress class=\"progress\" value=\"42\" max=\"100\"></progress>\n</div>\n\n<script>\n  import { Progress } from \"ui-library\";\n  Progress.init(document);\n</script>"
         },
         "react": {
           "component": "Progress",
           "props": {
-            "value": 60
+            "defaultValue": 42,
+            "label": "Storage"
           },
           "children": null,
-          "code": "import { Progress } from \"ui-library/react\";\n\n<Progress value={60} />"
+          "code": "import { Progress } from \"ui-library/react\";\n\n<Progress defaultValue={42} label=\"Storage\" />"
         },
         "svelte": {
           "component": "Progress",
           "props": {
-            "value": 60
+            "defaultValue": 42,
+            "label": "Storage"
           },
           "children": null,
-          "code": "<script>\n  import { Progress } from \"ui-library/svelte\";\n</script>\n\n<Progress value={60} />"
+          "code": "<script>\n  import { Progress } from \"ui-library/svelte\";\n</script>\n\n<Progress defaultValue={42} label=\"Storage\" />"
+        }
+      },
+      {
+        "id": "prop-defaultvalue-30",
+        "title": "no label",
+        "kind": "prop",
+        "vanilla": {
+          "html": "<div class=\"progress-wrapper\"><div class=\"progress-header\"><span class=\"progress-value\">30%</span></div><progress class=\"progress\" value=\"30\" max=\"100\"></progress></div>",
+          "code": "<div class=\"progress-wrapper\">\n  <div class=\"progress-header\">\n    <span class=\"progress-value\">30%</span>\n  </div>\n  <progress class=\"progress\" value=\"30\" max=\"100\"></progress>\n</div>\n\n<script>\n  import { Progress } from \"ui-library\";\n  Progress.init(document);\n</script>"
+        },
+        "react": {
+          "component": "Progress",
+          "props": {
+            "defaultValue": 30
+          },
+          "children": null,
+          "code": "import { Progress } from \"ui-library/react\";\n\n<Progress defaultValue={30} />"
+        },
+        "svelte": {
+          "component": "Progress",
+          "props": {
+            "defaultValue": 30
+          },
+          "children": null,
+          "code": "<script>\n  import { Progress } from \"ui-library/svelte\";\n</script>\n\n<Progress defaultValue={30} />"
+        }
+      },
+      {
+        "id": "prop-defaultvalue-70-label-upload-showvalue-false",
+        "title": "no value",
+        "kind": "prop",
+        "vanilla": {
+          "html": "<div class=\"progress-wrapper\"><div class=\"progress-header\"><span class=\"progress-label\">Upload</span></div><progress class=\"progress\" value=\"70\" max=\"100\"></progress></div>",
+          "code": "<div class=\"progress-wrapper\">\n  <div class=\"progress-header\">\n    <span class=\"progress-label\">Upload</span>\n  </div>\n  <progress class=\"progress\" value=\"70\" max=\"100\"></progress>\n</div>\n\n<script>\n  import { Progress } from \"ui-library\";\n  Progress.init(document);\n</script>"
+        },
+        "react": {
+          "component": "Progress",
+          "props": {
+            "defaultValue": 70,
+            "label": "Upload",
+            "showValue": false
+          },
+          "children": null,
+          "code": "import { Progress } from \"ui-library/react\";\n\n<Progress defaultValue={70} label=\"Upload\" showValue={false} />"
+        },
+        "svelte": {
+          "component": "Progress",
+          "props": {
+            "defaultValue": 70,
+            "label": "Upload",
+            "showValue": false
+          },
+          "children": null,
+          "code": "<script>\n  import { Progress } from \"ui-library/svelte\";\n</script>\n\n<Progress defaultValue={70} label=\"Upload\" showValue={false} />"
         }
       }
     ],
@@ -5763,7 +6033,7 @@
         "kind": "base",
         "vanilla": {
           "html": "<div class=\"toggle-group\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
+          "code": "<div class=\"toggle-group\" role=\"group\">\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button>\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button>\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button>\n</div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
         },
         "react": {
           "component": "ToggleGroup",
@@ -5785,7 +6055,7 @@
             "defaultValue": "left"
           },
           "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" />"
+          "code": "import { ToggleGroup } from \"ui-library/react\";\n\nconst items = [\n  { value: \"left\", label: \"Left\" },\n  { value: \"center\", label: \"Center\" },\n  { value: \"right\", label: \"Right\" },\n];\n\n<ToggleGroup items={items} defaultValue=\"left\" />"
         },
         "svelte": {
           "component": "ToggleGroup",
@@ -5807,71 +6077,16 @@
             "defaultValue": "left"
           },
           "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" />"
+          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"left\", label: \"Left\" },\n    { value: \"center\", label: \"Center\" },\n    { value: \"right\", label: \"Right\" },\n  ];\n</script>\n\n<ToggleGroup {items} defaultValue=\"left\" />"
         }
       },
       {
-        "id": "class-toggle-group-lg",
-        "title": "toggle-group-lg",
-        "kind": "size",
-        "vanilla": {
-          "html": "<div class=\"toggle-group toggle-group-lg\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group toggle-group-lg\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
-        },
-        "react": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "className": "toggle-group-lg"
-          },
-          "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" className=\"toggle-group-lg\" />"
-        },
-        "svelte": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "class": "toggle-group-lg"
-          },
-          "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" class=\"toggle-group-lg\" />"
-        }
-      },
-      {
-        "id": "class-toggle-group-sm",
-        "title": "toggle-group-sm",
+        "id": "prop-items-object-object-object-object-object-object-defaultvalue-left-size-sm",
+        "title": "sm",
         "kind": "size",
         "vanilla": {
           "html": "<div class=\"toggle-group toggle-group-sm\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group toggle-group-sm\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
+          "code": "<div class=\"toggle-group toggle-group-sm\" role=\"group\">\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button>\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button>\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button>\n</div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
         },
         "react": {
           "component": "ToggleGroup",
@@ -5891,10 +6106,10 @@
               }
             ],
             "defaultValue": "left",
-            "className": "toggle-group-sm"
+            "size": "sm"
           },
           "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" className=\"toggle-group-sm\" />"
+          "code": "import { ToggleGroup } from \"ui-library/react\";\n\nconst items = [\n  { value: \"left\", label: \"Left\" },\n  { value: \"center\", label: \"Center\" },\n  { value: \"right\", label: \"Right\" },\n];\n\n<ToggleGroup items={items} defaultValue=\"left\" size=\"sm\" />"
         },
         "svelte": {
           "component": "ToggleGroup",
@@ -5914,129 +6129,74 @@
               }
             ],
             "defaultValue": "left",
-            "class": "toggle-group-sm"
+            "size": "sm"
           },
           "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" class=\"toggle-group-sm\" />"
+          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"left\", label: \"Left\" },\n    { value: \"center\", label: \"Center\" },\n    { value: \"right\", label: \"Right\" },\n  ];\n</script>\n\n<ToggleGroup {items} defaultValue=\"left\" size=\"sm\" />"
         }
       },
       {
-        "id": "class-toggle-group-vertical",
-        "title": "toggle-group-vertical",
+        "id": "prop-items-object-object-object-object-object-object-defaultvalue-left-size-lg",
+        "title": "lg",
+        "kind": "size",
+        "vanilla": {
+          "html": "<div class=\"toggle-group toggle-group-lg\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
+          "code": "<div class=\"toggle-group toggle-group-lg\" role=\"group\">\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button>\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button>\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button>\n</div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
+        },
+        "react": {
+          "component": "ToggleGroup",
+          "props": {
+            "items": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "defaultValue": "left",
+            "size": "lg"
+          },
+          "children": null,
+          "code": "import { ToggleGroup } from \"ui-library/react\";\n\nconst items = [\n  { value: \"left\", label: \"Left\" },\n  { value: \"center\", label: \"Center\" },\n  { value: \"right\", label: \"Right\" },\n];\n\n<ToggleGroup items={items} defaultValue=\"left\" size=\"lg\" />"
+        },
+        "svelte": {
+          "component": "ToggleGroup",
+          "props": {
+            "items": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "defaultValue": "left",
+            "size": "lg"
+          },
+          "children": null,
+          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"left\", label: \"Left\" },\n    { value: \"center\", label: \"Center\" },\n    { value: \"right\", label: \"Right\" },\n  ];\n</script>\n\n<ToggleGroup {items} defaultValue=\"left\" size=\"lg\" />"
+        }
+      },
+      {
+        "id": "prop-items-object-object-object-object-object-object-defaultvalue-left-orientation-vertical",
+        "title": "vertical",
         "kind": "layout",
         "vanilla": {
           "html": "<div class=\"toggle-group toggle-group-vertical\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group toggle-group-vertical\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
-        },
-        "react": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "className": "toggle-group-vertical"
-          },
-          "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" className=\"toggle-group-vertical\" />"
-        },
-        "svelte": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "class": "toggle-group-vertical"
-          },
-          "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" class=\"toggle-group-vertical\" />"
-        }
-      },
-      {
-        "id": "prop-orientation-horizontal",
-        "title": "orientation: horizontal",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"toggle-group\" role=\"group\" aria-orientation=\"horizontal\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group\" role=\"group\" aria-orientation=\"horizontal\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
-        },
-        "react": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "orientation": "horizontal"
-          },
-          "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" orientation=\"horizontal\" />"
-        },
-        "svelte": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "orientation": "horizontal"
-          },
-          "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" orientation=\"horizontal\" />"
-        }
-      },
-      {
-        "id": "prop-orientation-vertical",
-        "title": "orientation: vertical",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"toggle-group\" role=\"group\" aria-orientation=\"vertical\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group\" role=\"group\" aria-orientation=\"vertical\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
+          "code": "<div class=\"toggle-group toggle-group-vertical\" role=\"group\">\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button>\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button>\n  <button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button>\n</div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
         },
         "react": {
           "component": "ToggleGroup",
@@ -6059,7 +6219,7 @@
             "orientation": "vertical"
           },
           "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" orientation=\"vertical\" />"
+          "code": "import { ToggleGroup } from \"ui-library/react\";\n\nconst items = [\n  { value: \"left\", label: \"Left\" },\n  { value: \"center\", label: \"Center\" },\n  { value: \"right\", label: \"Right\" },\n];\n\n<ToggleGroup items={items} defaultValue=\"left\" orientation=\"vertical\" />"
         },
         "svelte": {
           "component": "ToggleGroup",
@@ -6082,172 +6242,7 @@
             "orientation": "vertical"
           },
           "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" orientation=\"vertical\" />"
-        }
-      },
-      {
-        "id": "prop-size-sm",
-        "title": "size: sm",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"toggle-group toggle-group-sm\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group toggle-group-sm\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
-        },
-        "react": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "size": "sm"
-          },
-          "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" size=\"sm\" />"
-        },
-        "svelte": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "size": "sm"
-          },
-          "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" size=\"sm\" />"
-        }
-      },
-      {
-        "id": "prop-size-md",
-        "title": "size: md",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"toggle-group\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
-        },
-        "react": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "size": "md"
-          },
-          "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" size=\"md\" />"
-        },
-        "svelte": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "size": "md"
-          },
-          "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" size=\"md\" />"
-        }
-      },
-      {
-        "id": "prop-size-lg",
-        "title": "size: lg",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"toggle-group toggle-group-lg\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>",
-          "code": "<div class=\"toggle-group toggle-group-lg\" role=\"group\"><button type=\"button\" class=\"toggle-group-item\" data-value=\"left\" aria-pressed=\"true\">Left</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"center\" aria-pressed=\"false\">Center</button><button type=\"button\" class=\"toggle-group-item\" data-value=\"right\" aria-pressed=\"false\">Right</button></div>\n\n<script>\n  import { ToggleGroup } from \"ui-library\";\n  ToggleGroup.init(document);\n</script>"
-        },
-        "react": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "size": "lg"
-          },
-          "children": null,
-          "code": "import { ToggleGroup } from \"ui-library/react\";\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" size=\"lg\" />"
-        },
-        "svelte": {
-          "component": "ToggleGroup",
-          "props": {
-            "items": [
-              {
-                "value": "left",
-                "label": "Left"
-              },
-              {
-                "value": "center",
-                "label": "Center"
-              },
-              {
-                "value": "right",
-                "label": "Right"
-              }
-            ],
-            "defaultValue": "left",
-            "size": "lg"
-          },
-          "children": null,
-          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n</script>\n\n<ToggleGroup items={[{\"value\":\"left\",\"label\":\"Left\"},{\"value\":\"center\",\"label\":\"Center\"},{\"value\":\"right\",\"label\":\"Right\"}]} defaultValue=\"left\" size=\"lg\" />"
+          "code": "<script>\n  import { ToggleGroup } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"left\", label: \"Left\" },\n    { value: \"center\", label: \"Center\" },\n    { value: \"right\", label: \"Right\" },\n  ];\n</script>\n\n<ToggleGroup {items} defaultValue=\"left\" orientation=\"vertical\" />"
         }
       }
     ],

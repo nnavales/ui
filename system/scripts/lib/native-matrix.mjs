@@ -490,7 +490,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar", "Combobox"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar", "Combobox", "ToggleGroup", "Badge", "Avatar", "Progress"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -546,6 +546,10 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (name === "NativeSelect") continue;
       if (name === "Calendar") continue;
       if (name === "Combobox") continue;
+      if (name === "ToggleGroup") continue;
+      if (name === "Badge") continue;
+      if (name === "Avatar") continue;
+      if (name === "Progress") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -609,6 +613,145 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.react.code = `import { Field } from "ui-library/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
         c.svelte.code = `<script>\n  import { Field } from "ui-library/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
         c.svelte.props = { ...c.react.props };
+      }
+    }
+    if (name === "Progress") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Progress", null, { defaultValue: 42, label: "Storage" }, "base", { frameworkClass: null });
+      addCase("no label", null, { defaultValue: 30 }, "prop", { frameworkClass: null });
+      addCase("no value", null, { defaultValue: 70, label: "Upload", showValue: false }, "prop", { frameworkClass: null });
+      for (const c of cases) {
+        const p = c.react.props;
+        const val = p.defaultValue ?? 0;
+        const max = p.max ?? 100;
+        const label = p.label;
+        const showValue = p.showValue !== false;
+        const pct = `${Math.round((val / max) * 100)}%`;
+        const header = (label !== undefined || showValue)
+          ? `<div class="progress-header">${label !== undefined ? `<span class="progress-label">${label}</span>` : ""}${showValue ? `<span class="progress-value">${pct}</span>` : ""}</div>`
+          : "";
+        c.vanilla = {
+          html: `<div class="progress-wrapper">${header}<progress class="progress" value="${val}" max="${max}"></progress></div>`,
+          code: `<div class="progress-wrapper">\n${label !== undefined || showValue ? `  <div class="progress-header">\n${label !== undefined ? `    <span class="progress-label">${label}</span>\n` : ""}${showValue ? `    <span class="progress-value">${pct}</span>\n` : ""}  </div>\n` : ""}  <progress class="progress" value="${val}" max="${max}"></progress>\n</div>\n\n<script>\n  import { Progress } from "ui-library";\n  Progress.init(document);\n</script>`,
+        };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { defaultValue: val, ...(label !== undefined ? { label } : {}), ...(p.showValue === false ? { showValue: false } : {}) };
+        c.svelte.props = { ...c.react.props };
+        const extra = ` defaultValue={${val}}${label !== undefined ? ` label=\"${label}\"` : ""}${p.showValue === false ? " showValue={false}" : ""}`;
+        c.react.code = `import { Progress } from "ui-library/react";\n\n<Progress${extra} />`;
+        c.svelte.code = `<script>\n  import { Progress } from "ui-library/svelte";\n</script>\n\n<Progress defaultValue={${val}}${label !== undefined ? ` label=\"${label}\"` : ""}${p.showValue === false ? " showValue={false}" : ""} />`;
+      }
+    }
+    if (name === "Avatar") {
+      cases.length = 0;
+      seen.clear();
+      const img = "https://i.pravatar.cc/80?img=12";
+      addCase("Avatar", null, {}, "base", { frameworkClass: null });
+      addCase("image", null, { src: img, alt: "User avatar" }, "prop", { frameworkClass: null });
+      addCase("sm", null, { size: "sm" }, "size", { frameworkClass: null });
+      addCase("lg", null, { size: "lg" }, "size", { frameworkClass: null });
+      addCase("status", null, { status: true, statusColor: "var(--success)" }, "state", { frameworkClass: null });
+      addCase("group", null, { __group: true }, "layout", { frameworkClass: null });
+      for (const c of cases) {
+        const p = c.react.props;
+        if (p.__group) {
+          c.vanilla = {
+            html: `<span class="avatar-group"><span class="avatar">A</span><span class="avatar">B</span><span class="avatar">C</span><span class="avatar-more">+2</span></span>`,
+            code: `<span class="avatar-group">\n  <span class="avatar">A</span>\n  <span class="avatar">B</span>\n  <span class="avatar">C</span>\n  <span class="avatar-more">+2</span>\n</span>`,
+          };
+          c.react.children = null;
+          c.svelte.children = null;
+          c.react.props = { __group: true };
+          c.svelte.props = { __group: true };
+          c.react.code = `import { Avatar, AvatarGroup, AvatarMore } from "ui-library/react";\n\n<AvatarGroup>\n  <Avatar>A</Avatar>\n  <Avatar>B</Avatar>\n  <Avatar>C</Avatar>\n  <AvatarMore>+2</AvatarMore>\n</AvatarGroup>`;
+          c.svelte.code = `<script>\n  import { Avatar, AvatarGroup, AvatarMore } from "ui-library/svelte";\n</script>\n\n<AvatarGroup>\n  <Avatar>A</Avatar>\n  <Avatar>B</Avatar>\n  <Avatar>C</Avatar>\n  <AvatarMore>+2</AvatarMore>\n</AvatarGroup>`;
+          continue;
+        }
+        const size = p.size;
+        const src = p.src;
+        const alt = p.alt || "";
+        const status = Boolean(p.status);
+        const statusColor = p.statusColor;
+        const cls = ["avatar", size === "sm" ? "avatar-sm" : size === "lg" ? "avatar-lg" : ""].filter(Boolean).join(" ");
+        const imgHtml = src ? `<img src="${src}" alt="${alt}" />` : "NN";
+        const statusHtml = status ? `<span class="avatar-status" style="color: ${statusColor}" aria-hidden="true"></span>` : "";
+        c.vanilla = {
+          html: `<span class="${cls}">${imgHtml}${statusHtml}</span>`,
+          code: `<span class="${cls}">\n  ${src ? `<img src="${src}" alt="${alt}" />` : "NN"}${status ? `\n  <span class="avatar-status" style="color: ${statusColor}" aria-hidden="true"></span>` : ""}\n</span>`,
+        };
+        c.react.children = src ? null : "NN";
+        c.svelte.children = src ? null : "NN";
+        c.react.props = { ...(size ? { size } : {}), ...(src ? { src, alt } : {}), ...(status ? { status: true, statusColor } : {}) };
+        c.svelte.props = { ...c.react.props };
+        const extra = `${size ? ` size=\"${size}\"` : ""}${src ? ` src=\"${src}\" alt=\"${alt}\"` : ""}${status ? ` status statusColor=\"${statusColor}\"` : ""}`;
+        c.react.code = src
+          ? `import { Avatar } from "ui-library/react";\n\n<Avatar${extra} />`
+          : `import { Avatar } from "ui-library/react";\n\n<Avatar${extra}>NN</Avatar>`;
+        c.svelte.code = src
+          ? `<script>\n  import { Avatar } from "ui-library/svelte";\n</script>\n\n<Avatar${extra} />`
+          : `<script>\n  import { Avatar } from "ui-library/svelte";\n</script>\n\n<Avatar${extra}>NN</Avatar>`;
+      }
+    }
+    if (name === "Badge") {
+      cases.length = 0;
+      seen.clear();
+      const accents = ["rose", "blue", "sky", "cyan", "green", "lilac", "yellow", "orange", "red"];
+      addCase("Badge", null, {}, "base", { frameworkClass: null });
+      for (const accent of accents) addCase(accent, null, { custom: true, __accent: accent }, "variant", { frameworkClass: null });
+      for (const c of cases) {
+        const accent = c.react.props.__accent;
+        const custom = Boolean(c.react.props.custom);
+        const cls = custom ? "badge badge-custom" : "badge";
+        const color = custom ? `var(--accent-${accent})` : null;
+        const styleAttr = color ? ` style="color: ${color}"` : "";
+        c.vanilla = {
+          html: `<span class="${cls}"${styleAttr}>${custom ? accent : "Badge"}</span>`,
+          code: `<span class="${cls}"${styleAttr}>${custom ? accent : "Badge"}</span>`,
+        };
+        c.react.children = custom ? accent : "Badge";
+        c.svelte.children = custom ? accent : "Badge";
+        c.react.props = custom ? { custom: true, style: { color } } : {};
+        c.svelte.props = custom ? { custom: true, style: `color: ${color}` } : {};
+        c.react.code = custom
+          ? `import { Badge } from "ui-library/react";\n\n<Badge custom style={{ color: "${color}" }}>${accent}</Badge>`
+          : `import { Badge } from "ui-library/react";\n\n<Badge>Badge</Badge>`;
+        c.svelte.code = custom
+          ? `<script>\n  import { Badge } from "ui-library/svelte";\n</script>\n\n<Badge custom style="color: ${color}">${accent}</Badge>`
+          : `<script>\n  import { Badge } from "ui-library/svelte";\n</script>\n\n<Badge>Badge</Badge>`;
+      }
+    }
+    if (name === "ToggleGroup") {
+      cases.length = 0;
+      seen.clear();
+      const items = [
+        { value: "left", label: "Left" },
+        { value: "center", label: "Center" },
+        { value: "right", label: "Right" },
+      ];
+      addCase("ToggleGroup", null, { items, defaultValue: "left" }, "base", { frameworkClass: null });
+      addCase("sm", null, { items, defaultValue: "left", size: "sm" }, "size", { frameworkClass: null });
+      addCase("lg", null, { items, defaultValue: "left", size: "lg" }, "size", { frameworkClass: null });
+      addCase("vertical", null, { items, defaultValue: "left", orientation: "vertical" }, "layout", { frameworkClass: null });
+      for (const c of cases) {
+        const p = c.react.props;
+        const size = p.size;
+        const vertical = p.orientation === "vertical";
+        const cls = ["toggle-group", size === "sm" ? "toggle-group-sm" : size === "lg" ? "toggle-group-lg" : "", vertical ? "toggle-group-vertical" : ""].filter(Boolean).join(" ");
+        const buttons = items.map((it) => `<button type="button" class="toggle-group-item" data-value="${it.value}" aria-pressed="${it.value === "left" ? "true" : "false"}">${it.label}</button>`).join("");
+        const buttonsCode = items.map((it) => `  <button type="button" class="toggle-group-item" data-value="${it.value}" aria-pressed="${it.value === "left" ? "true" : "false"}">${it.label}</button>`).join("\n");
+        c.vanilla = {
+          html: `<div class="${cls}" role="group">${buttons}</div>`,
+          code: `<div class="${cls}" role="group">\n${buttonsCode}\n</div>\n\n<script>\n  import { ToggleGroup } from "ui-library";\n  ToggleGroup.init(document);\n</script>`,
+        };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { items, defaultValue: "left", ...(size ? { size } : {}), ...(vertical ? { orientation: "vertical" } : {}) };
+        c.svelte.props = { ...c.react.props };
+        const extra = `${size ? ` size=\"${size}\"` : ""}${vertical ? ' orientation="vertical"' : ""}`;
+        c.react.code = `import { ToggleGroup } from "ui-library/react";\n\nconst items = [\n  { value: "left", label: "Left" },\n  { value: "center", label: "Center" },\n  { value: "right", label: "Right" },\n];\n\n<ToggleGroup items={items} defaultValue="left"${extra} />`;
+        c.svelte.code = `<script>\n  import { ToggleGroup } from "ui-library/svelte";\n\n  const items = [\n    { value: "left", label: "Left" },\n    { value: "center", label: "Center" },\n    { value: "right", label: "Right" },\n  ];\n</script>\n\n<ToggleGroup {items} defaultValue="left"${extra} />`;
       }
     }
     if (name === "Combobox") {

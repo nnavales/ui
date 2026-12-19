@@ -27,9 +27,10 @@
     --success: var(--accent-green);
     --warning: var(--accent-yellow);
 
-    /* Interaction: borders, hover, selection and elevation */
+    /* Interaction: borders, hover, press, selection and elevation */
     --border: #363b3e;
     --hover: #32383b;
+    --press: #3a4043;
     --chart-grid: #4a5558;
     --overlay: rgb(0 0 0 / 0.35);
     --selection: #394b5b;
@@ -79,9 +80,10 @@
     --success: var(--accent-green);
     --warning: var(--accent-yellow);
 
-    /* Interaction: borders, hover, selection and elevation */
+    /* Interaction: borders, hover, press, selection and elevation */
     --border: #d3d9db;
     --hover: #d8dddd;
+    --press: #cdd3d4;
     --chart-grid: #9aa3a6;
     --overlay: rgb(20 24 26 / 0.25);
     --selection: #d2dadd;

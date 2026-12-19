@@ -37,18 +37,17 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
 });
 
 export type AvatarGroupProps = Omit<HTMLAttributes<HTMLSpanElement>, "className"> & {
-  size?: AvatarSize;
   className?: string;
   children?: ReactNode;
 };
 
 /** Overlapping row of avatars. */
 export const AvatarGroup = forwardRef<HTMLSpanElement, AvatarGroupProps>(function AvatarGroup(
-  { size = "md", className, children, ...rest },
+  { className, children, ...rest },
   ref,
 ) {
   return (
-    <span ref={ref} className={cx("avatar-group", sizeClass(size), className)} {...rest}>
+    <span ref={ref} className={cx("avatar-group", className)} {...rest}>
       {children}
     </span>
   );

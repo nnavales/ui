@@ -250,12 +250,12 @@ export const apiSection = (component: string): string => {
         desc,
       ]);
     }
-    for (const slot of namedSlots) {
-      const desc = slot.name === "title" ? "Title content."
+    for (const slot of namedSlots as any[]) {
+      const desc = slot.description || (slot.name === "title" ? "Title content."
         : slot.name === "icon" ? "Icon content."
         : slot.name === "description" ? "Description content."
         : slot.name === "media" ? "Media/icon content."
-        : "Named slot.";
+        : "Named slot.");
       mainRows.push([
         `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
         typeCode(slot.type),
