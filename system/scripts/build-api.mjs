@@ -1072,6 +1072,14 @@ if (reactComponents.Calendar) {
     if (prop.name === "min" || prop.name === "max") { prop.description = prop.description || (prop.name === "min" ? "Minimum selectable date." : "Maximum selectable date."); }
   }
 }
+const toastOptionsReact = [
+  { name: "type", type: '"default" | "success" | "info" | "warning" | "error" | "loading"', required: false, defaultValue: '"default"', description: "Visual and semantic type of the toast." },
+  { name: "title", type: "string", required: false, defaultValue: "-", description: "Main toast text." },
+  { name: "description", type: "string", required: false, defaultValue: "-", description: "Secondary text shown below the title." },
+  { name: "duration", type: "number | null", required: false, defaultValue: "5000", description: "Auto-dismiss time in ms. Use null to keep it visible until dismissed." },
+  { name: "actionProps", type: "{ children?: string; onClick?: () => void }", required: false, defaultValue: "-", description: "Optional action button shown in the toast." },
+];
+if (reactComponents.Toast) reactComponents.Toast.props = toastOptionsReact;
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-react.json"),
   JSON.stringify({ version: pkgVersion(), components: reactComponents }, null, 2),
@@ -1129,6 +1137,17 @@ if (svelteComponents.Progress) {
     if (e.name === "onValueChange") { e.defaultValue = "-"; e.description = e.description || "Called when the value changes through the controller."; }
   }
 }
+
+const toastOptions = [
+  { name: "type", type: '"default" | "success" | "info" | "warning" | "error" | "loading"', required: false, defaultValue: '"default"', description: "Visual and semantic type of the toast." },
+  { name: "title", type: "string", required: false, defaultValue: "-", description: "Main toast text." },
+  { name: "description", type: "string", required: false, defaultValue: "-", description: "Secondary text shown below the title." },
+  { name: "duration", type: "number | null", required: false, defaultValue: "5000", description: "Auto-dismiss time in ms. Use null to keep it visible until dismissed." },
+  { name: "actionProps", type: "{ children?: string; onClick?: () => void }", required: false, defaultValue: "-", description: "Optional action button shown in the toast." },
+];
+if (reactComponents.Toast) reactComponents.Toast.props = toastOptions;
+if (svelteComponents.Toast) svelteComponents.Toast.props = toastOptions;
+
 if (svelteComponents.Calendar) {
   svelteComponents.Calendar.props = (svelteComponents.Calendar.props || []).filter((p) => p.name !== "mode");
   for (const prop of svelteComponents.Calendar.props || []) {
@@ -1217,33 +1236,20 @@ for (const c of Object.values(components)) {
   if (c.name === "Avatar") {
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
   }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  if (c.name === "Toast") {
+    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
+    c.dataAttributes = [];
+    c.cssVars = [];
+    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
+    for (const o of c.options) {
+      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
+      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
+      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
+      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
+      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
+    }
   }
   if (c.name === "Combobox") {
     const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
@@ -1259,6 +1265,21 @@ for (const c of Object.values(components)) {
   if (c.name === "Avatar") {
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
   }
+  if (c.name === "Toast") {
+    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
+    c.dataAttributes = [];
+    c.cssVars = [];
+    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
+    for (const o of c.options) {
+      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
+      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
+      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
+      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
+      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
+    }
+  }
   if (c.name === "Combobox") {
     const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
     c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
@@ -1273,6 +1294,21 @@ for (const c of Object.values(components)) {
   if (c.name === "Avatar") {
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
   }
+  if (c.name === "Toast") {
+    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
+    c.dataAttributes = [];
+    c.cssVars = [];
+    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
+    for (const o of c.options) {
+      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
+      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
+      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
+      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
+      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
+    }
+  }
   if (c.name === "Combobox") {
     const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
     c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
@@ -1286,6 +1322,79 @@ for (const c of Object.values(components)) {
   }
   if (c.name === "Avatar") {
     c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  }
+  if (c.name === "Toast") {
+    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
+    c.dataAttributes = [];
+    c.cssVars = [];
+    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
+    for (const o of c.options) {
+      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
+      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
+      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
+      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
+      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
+    }
+  }
+  if (c.name === "Combobox") {
+    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
+    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  }
+  if (c.name === "Toast") {
+    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
+    c.dataAttributes = [];
+    c.cssVars = [];
+    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
+    for (const o of c.options) {
+      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
+      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
+      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
+      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
+      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
+    }
+  }
+  if (c.name === "Combobox") {
+    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
+    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  }
+  if (c.name === "Toast") {
+    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
+    c.dataAttributes = [];
+    c.cssVars = [];
+    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
+    for (const o of c.options) {
+      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
+      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
+      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
+      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
+      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
+    }
   }
 }
 

@@ -7188,8 +7188,8 @@
             "loading"
           ],
           "optional": true,
-          "defaultValue": "-",
-          "description": ""
+          "defaultValue": "\"default\"",
+          "description": "Visual and semantic type of the toast."
         },
         {
           "name": "duration",
@@ -7197,7 +7197,7 @@
           "values": [],
           "optional": true,
           "defaultValue": "5000",
-          "description": ""
+          "description": "Auto-dismiss time in ms. Use null to keep it visible until dismissed."
         },
         {
           "name": "title",
@@ -7205,7 +7205,7 @@
           "values": [],
           "optional": true,
           "defaultValue": "-",
-          "description": ""
+          "description": "Main toast text."
         },
         {
           "name": "description",
@@ -7213,31 +7213,15 @@
           "values": [],
           "optional": true,
           "defaultValue": "-",
-          "description": ""
+          "description": "Secondary text shown below the title."
         },
         {
           "name": "actionProps",
-          "type": "ToastActionOptions",
+          "type": "{ children?: string; onClick?: () => void }",
           "values": [],
           "optional": true,
           "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "success",
-          "type": "ToastOptions",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "error",
-          "type": "ToastOptions",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
+          "description": "Optional action button shown in the toast."
         }
       ],
       "nestedOptions": {
@@ -7292,80 +7276,17 @@
         "--z-toast"
       ],
       "cssClasses": [
-        "toast",
-        "toast-actions",
-        "toast-content",
-        "toast-description",
-        "toast-icon",
-        "toast-title",
-        "toast-viewport"
+        "toast"
       ],
       "classes": [
         {
           "name": "toast",
           "kind": "Base",
           "description": "Transient stacked notifications."
-        },
-        {
-          "name": "toast-actions",
-          "kind": "Part",
-          "description": "Actions part of Toast."
-        },
-        {
-          "name": "toast-content",
-          "kind": "Part",
-          "description": "Content part of Toast."
-        },
-        {
-          "name": "toast-description",
-          "kind": "Part",
-          "description": "Description part of Toast."
-        },
-        {
-          "name": "toast-icon",
-          "kind": "Part",
-          "description": "Generated icon container."
-        },
-        {
-          "name": "toast-title",
-          "kind": "Part",
-          "description": "Title part of Toast."
-        },
-        {
-          "name": "toast-viewport",
-          "kind": "Part",
-          "description": "Viewport part of Toast."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "data-leaving",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "data-type",
-          "values": [
-            "default",
-            "error",
-            "info",
-            "loading",
-            "success",
-            "warning"
-          ],
-          "defaultValue": "-"
-        }
-      ],
-      "cssVars": [
-        {
-          "name": "--height",
-          "value": "none"
-        },
-        {
-          "name": "--width",
-          "value": "calc(var(--u) * 80)"
-        }
-      ]
+      "dataAttributes": [],
+      "cssVars": []
     },
     "ToggleGroup": {
       "name": "ToggleGroup",

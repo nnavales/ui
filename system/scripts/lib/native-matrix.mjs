@@ -490,7 +490,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar", "Combobox", "ToggleGroup", "Badge", "Avatar", "Progress"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar", "Combobox", "ToggleGroup", "Badge", "Avatar", "Progress", "Skeleton", "Spinner", "Toast"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -550,6 +550,9 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (name === "Badge") continue;
       if (name === "Avatar") continue;
       if (name === "Progress") continue;
+      if (name === "Skeleton") continue;
+      if (name === "Spinner") continue;
+      if (name === "Toast") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -602,17 +605,100 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         };
         c.react.children = null;
         c.svelte.children = null;
-        const propsLines = [`title=\"${title}\"`, `htmlFor=\"${id}\"`, desc ? `description=\"${desc}\"` : null, err ? `error=\"${err}\"` : null, horizontal ? "horizontal" : null].filter(Boolean);
+        const propsLines = [`title="${title}"`, `htmlFor="${id}"`, desc ? `description="${desc}"` : null, err ? `error="${err}"` : null, horizontal ? "horizontal" : null].filter(Boolean);
         const propsStr = propsLines.join(" ");
         const inputReact = isCheck
-          ? `<input id=\"${id}\" className=\"checkbox\" type=\"checkbox\" />`
-          : `<input id=\"${id}\" className=\"input\" type="email" placeholder=\"you@example.com\" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby=\"${id}-error\"` : ""} />`;
+          ? `<input id="${id}" className="checkbox" type="checkbox" />`
+          : `<input id="${id}" className="input" type="email" placeholder="you@example.com" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby="${id}-error"` : ""} />`;
         const inputSvelte = isCheck
-          ? `<input id=\"${id}\" class=\"checkbox\" type=\"checkbox\" />`
-          : `<input id=\"${id}\" class=\"input\" type="email" placeholder=\"you@example.com\" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby=\"${id}-error\"` : ""} />`;
+          ? `<input id="${id}" class="checkbox" type="checkbox" />`
+          : `<input id="${id}" class="input" type="email" placeholder="you@example.com" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby="${id}-error"` : ""} />`;
         c.react.code = `import { Field } from "ui-library/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
         c.svelte.code = `<script>\n  import { Field } from "ui-library/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
         c.svelte.props = { ...c.react.props };
+      }
+    }
+    if (name === "Toast") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Toast", null, { type: "default" }, "base", { frameworkClass: null });
+      for (const type of ["success", "info", "warning", "error", "loading"]) {
+        addCase(type, null, { type }, "type", { frameworkClass: null });
+      }
+      for (const c of cases) {
+        const type = c.react.props.type || "default";
+        c.vanilla = {
+          html: `<button class="btn" data-toast-type="${type}">Show toast</button>`,
+          code: `import { Toast } from "ui-library";\n\nToast.show({ type: "${type}", title: "Saved" });`,
+        };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { type };
+        c.svelte.props = { type };
+        c.react.code = `import { Button, Toast } from "ui-library/react";\n\n<Button onClick={() => Toast.show({ type: "${type}", title: "Saved" })}>\n  Show toast\n</Button>`;
+        c.svelte.code = `<script>\n  import { Button, Toast } from "ui-library/svelte";\n</script>\n\n<Button onclick={() => Toast.show({ type: "${type}", title: "Saved" })}>\n  Show toast\n</Button>`;
+      }
+    }
+    if (name === "Spinner") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Spinner", null, {}, "base", { frameworkClass: null });
+      addCase("sm", null, { size: "sm" }, "size", { frameworkClass: null });
+      addCase("lg", null, { size: "lg" }, "size", { frameworkClass: null });
+      addCase("custom", null, { custom: true }, "variant", { frameworkClass: null });
+      for (const c of cases) {
+        const p = c.react.props;
+        const size = p.size;
+        const custom = Boolean(p.custom);
+        const cls = ["spinner", size === "sm" ? "spinner-sm" : size === "lg" ? "spinner-lg" : "", custom ? "spinner-custom" : ""].filter(Boolean).join(" ");
+        const color = custom ? "var(--accent-cyan)" : null;
+        const styleAttr = color ? ` style="color: ${color}"` : "";
+        c.vanilla = { html: `<span class="${cls}" role="status"${styleAttr}></span>`, code: `<span class="${cls}" role="status"${styleAttr}></span>` };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { ...(size ? { size } : {}), ...(custom ? { custom: true, style: { color } } : {}) };
+        c.svelte.props = { ...(size ? { size } : {}), ...(custom ? { custom: true, style: `color: ${color}` } : {}) };
+        const extra = `${size ? ` size="${size}"` : ""}${custom ? ` custom style={{ color: "${color}" }}` : ""}`;
+        const extraS = `${size ? ` size="${size}"` : ""}${custom ? ` custom style="color: ${color}"` : ""}`;
+        c.react.code = `import { Spinner } from "ui-library/react";\n\n<Spinner aria-label="Loading"${extra} />`;
+        c.svelte.code = `<script>\n  import { Spinner } from "ui-library/svelte";\n</script>\n\n<Spinner aria-label="Loading"${extraS} />`;
+        // add aria-label in vanilla too
+        c.vanilla.html = `<span class="${cls}" role="status" aria-label="Loading"${styleAttr}></span>`;
+        c.vanilla.code = `<span class="${cls}" role="status" aria-label="Loading"${styleAttr}></span>`;
+      }
+    }
+    if (name === "Skeleton") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Skeleton", null, {}, "base", { frameworkClass: null });
+      addCase("circle", null, { style: { width: "calc(var(--u) * 10)", height: "calc(var(--u) * 10)", borderRadius: "var(--radius-full)" } }, "layout", { frameworkClass: null });
+      addCase("block", null, { style: { width: "100%", height: "calc(var(--u) * 24)" } }, "layout", { frameworkClass: null });
+      for (const c of cases) {
+        const styleObj = c.react.props.style;
+        const styleStr = c.title === "circle"
+          ? ' style="width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);"'
+          : c.title === "block"
+          ? ' style="width: 100%; height: calc(var(--u) * 24);"'
+          : "";
+        c.vanilla = { html: `<span class="skeleton"${styleStr}></span>`, code: `<span class="skeleton"${styleStr}></span>` };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = styleObj ? { style: styleObj } : {};
+        c.svelte.props = c.title === "circle"
+          ? { style: "width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);" }
+          : c.title === "block"
+          ? { style: "width: 100%; height: calc(var(--u) * 24);" }
+          : {};
+        if (c.title === "Skeleton") {
+          c.react.code = `import { Skeleton } from "ui-library/react";\n\n<Skeleton />`;
+          c.svelte.code = `<script>\n  import { Skeleton } from "ui-library/svelte";\n</script>\n\n<Skeleton />`;
+        } else if (c.title === "circle") {
+          c.react.code = `import { Skeleton } from "ui-library/react";\n\n<Skeleton style={{ width: "calc(var(--u) * 10)", height: "calc(var(--u) * 10)", borderRadius: "var(--radius-full)" }} />`;
+          c.svelte.code = `<script>\n  import { Skeleton } from "ui-library/svelte";\n</script>\n\n<Skeleton style="width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);" />`;
+        } else {
+          c.react.code = `import { Skeleton } from "ui-library/react";\n\n<Skeleton style={{ width: "100%", height: "calc(var(--u) * 24)" }} />`;
+          c.svelte.code = `<script>\n  import { Skeleton } from "ui-library/svelte";\n</script>\n\n<Skeleton style="width: 100%; height: calc(var(--u) * 24);" />`;
+        }
       }
     }
     if (name === "Progress") {
@@ -639,9 +725,9 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.children = null;
         c.react.props = { defaultValue: val, ...(label !== undefined ? { label } : {}), ...(p.showValue === false ? { showValue: false } : {}) };
         c.svelte.props = { ...c.react.props };
-        const extra = ` defaultValue={${val}}${label !== undefined ? ` label=\"${label}\"` : ""}${p.showValue === false ? " showValue={false}" : ""}`;
+        const extra = ` defaultValue={${val}}${label !== undefined ? ` label="${label}"` : ""}${p.showValue === false ? " showValue={false}" : ""}`;
         c.react.code = `import { Progress } from "ui-library/react";\n\n<Progress${extra} />`;
-        c.svelte.code = `<script>\n  import { Progress } from "ui-library/svelte";\n</script>\n\n<Progress defaultValue={${val}}${label !== undefined ? ` label=\"${label}\"` : ""}${p.showValue === false ? " showValue={false}" : ""} />`;
+        c.svelte.code = `<script>\n  import { Progress } from "ui-library/svelte";\n</script>\n\n<Progress defaultValue={${val}}${label !== undefined ? ` label="${label}"` : ""}${p.showValue === false ? " showValue={false}" : ""} />`;
       }
     }
     if (name === "Avatar") {
@@ -685,7 +771,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.children = src ? null : "NN";
         c.react.props = { ...(size ? { size } : {}), ...(src ? { src, alt } : {}), ...(status ? { status: true, statusColor } : {}) };
         c.svelte.props = { ...c.react.props };
-        const extra = `${size ? ` size=\"${size}\"` : ""}${src ? ` src=\"${src}\" alt=\"${alt}\"` : ""}${status ? ` status statusColor=\"${statusColor}\"` : ""}`;
+        const extra = `${size ? ` size="${size}"` : ""}${src ? ` src="${src}" alt="${alt}"` : ""}${status ? ` status statusColor="${statusColor}"` : ""}`;
         c.react.code = src
           ? `import { Avatar } from "ui-library/react";\n\n<Avatar${extra} />`
           : `import { Avatar } from "ui-library/react";\n\n<Avatar${extra}>NN</Avatar>`;
@@ -749,7 +835,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.children = null;
         c.react.props = { items, defaultValue: "left", ...(size ? { size } : {}), ...(vertical ? { orientation: "vertical" } : {}) };
         c.svelte.props = { ...c.react.props };
-        const extra = `${size ? ` size=\"${size}\"` : ""}${vertical ? ' orientation="vertical"' : ""}`;
+        const extra = `${size ? ` size="${size}"` : ""}${vertical ? ' orientation="vertical"' : ""}`;
         c.react.code = `import { ToggleGroup } from "ui-library/react";\n\nconst items = [\n  { value: "left", label: "Left" },\n  { value: "center", label: "Center" },\n  { value: "right", label: "Right" },\n];\n\n<ToggleGroup items={items} defaultValue="left"${extra} />`;
         c.svelte.code = `<script>\n  import { ToggleGroup } from "ui-library/svelte";\n\n  const items = [\n    { value: "left", label: "Left" },\n    { value: "center", label: "Center" },\n    { value: "right", label: "Right" },\n  ];\n</script>\n\n<ToggleGroup {items} defaultValue="left"${extra} />`;
       }
@@ -779,7 +865,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.children = null;
         c.react.props = { placeholder, ...(size ? { size } : {}), ...(multiple ? { multiple: true } : {}), ...(disabled ? { disabled: true } : {}) };
         c.svelte.props = { ...c.react.props };
-        const extra = `${size ? ` size=\"${size}\"` : ""}${multiple ? " multiple" : ""}${disabled ? " disabled" : ""}`;
+        const extra = `${size ? ` size="${size}"` : ""}${multiple ? " multiple" : ""}${disabled ? " disabled" : ""}`;
         c.react.code = `import { Combobox, ComboboxItem } from "ui-library/react";\n\n<Combobox placeholder="${placeholder}"${extra}>\n  <ComboboxItem value="next">Next.js</ComboboxItem>\n  <ComboboxItem value="svelte">SvelteKit</ComboboxItem>\n  <ComboboxItem value="astro">Astro</ComboboxItem>\n</Combobox>`;
         c.svelte.code = `<script>\n  import { Combobox, ComboboxItem } from "ui-library/svelte";\n</script>\n\n<Combobox placeholder="${placeholder}"${extra}>\n  <ComboboxItem value="next">Next.js</ComboboxItem>\n  <ComboboxItem value="svelte">SvelteKit</ComboboxItem>\n  <ComboboxItem value="astro">Astro</ComboboxItem>\n</Combobox>`;
       }
@@ -952,8 +1038,8 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.children = null;
         const rprops = `${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
         const sprops = `${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Switch } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Switch${rprops} />\n  Airplane mode\n</label>`;
-        c.svelte.code = `<script>\n  import { Switch } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Switch${sprops} />\n  Airplane mode\n</label>`;
+        c.react.code = `import { Switch } from "ui-library/react";\n\n<label className="label">\n  <Switch${rprops} />\n  Airplane mode\n</label>`;
+        c.svelte.code = `<script>\n  import { Switch } from "ui-library/svelte";\n</script>\n\n<label class="label">\n  <Switch${sprops} />\n  Airplane mode\n</label>`;
       }
     }
     if (name === "Radio") {
@@ -976,10 +1062,10 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.props = { name: nameAttr, ...(checked ? { checked: true } : {}), ...(disabled ? { disabled: true } : {}) };
         c.react.children = null;
         c.svelte.children = null;
-        const rprops = ` name=\"${nameAttr}\"${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
-        const sprops = ` name=\"${nameAttr}\"${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Radio } from \"ui-library/react\";\n\n<label className=\"label\">\n  <Radio${rprops} />\n  Option\n</label>`;
-        c.svelte.code = `<script>\n  import { Radio } from \"ui-library/svelte\";\n</script>\n\n<label class=\"label\">\n  <Radio${sprops} />\n  Option\n</label>`;
+        const rprops = ` name="${nameAttr}"${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
+        const sprops = ` name="${nameAttr}"${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
+        c.react.code = `import { Radio } from "ui-library/react";\n\n<label className="label">\n  <Radio${rprops} />\n  Option\n</label>`;
+        c.svelte.code = `<script>\n  import { Radio } from "ui-library/svelte";\n</script>\n\n<label class="label">\n  <Radio${sprops} />\n  Option\n</label>`;
       }
     }
     if (name === "Checkbox") {

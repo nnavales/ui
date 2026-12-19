@@ -1170,7 +1170,43 @@
       "controller": false
     },
     "Toast": {
-      "props": [],
+      "props": [
+        {
+          "name": "type",
+          "type": "\"default\" | \"success\" | \"info\" | \"warning\" | \"error\" | \"loading\"",
+          "required": false,
+          "defaultValue": "\"default\"",
+          "description": "Visual and semantic type of the toast."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "-",
+          "description": "Main toast text."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "defaultValue": "-",
+          "description": "Secondary text shown below the title."
+        },
+        {
+          "name": "duration",
+          "type": "number | null",
+          "required": false,
+          "defaultValue": "5000",
+          "description": "Auto-dismiss time in ms. Use null to keep it visible until dismissed."
+        },
+        {
+          "name": "actionProps",
+          "type": "{ children?: string; onClick?: () => void }",
+          "required": false,
+          "defaultValue": "-",
+          "description": "Optional action button shown in the toast."
+        }
+      ],
       "events": [],
       "slots": [],
       "controller": false,

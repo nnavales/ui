@@ -4950,8 +4950,8 @@
         "title": "Skeleton",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"skeleton\" aria-hidden=\"true\"></div>",
-          "code": "<div class=\"skeleton\" aria-hidden=\"true\"></div>"
+          "html": "<span class=\"skeleton\"></span>",
+          "code": "<span class=\"skeleton\"></span>"
         },
         "react": {
           "component": "Skeleton",
@@ -4964,6 +4964,63 @@
           "props": {},
           "children": null,
           "code": "<script>\n  import { Skeleton } from \"ui-library/svelte\";\n</script>\n\n<Skeleton />"
+        }
+      },
+      {
+        "id": "prop-style-object-object",
+        "title": "circle",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<span class=\"skeleton\" style=\"width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);\"></span>",
+          "code": "<span class=\"skeleton\" style=\"width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);\"></span>"
+        },
+        "react": {
+          "component": "Skeleton",
+          "props": {
+            "style": {
+              "width": "calc(var(--u) * 10)",
+              "height": "calc(var(--u) * 10)",
+              "borderRadius": "var(--radius-full)"
+            }
+          },
+          "children": null,
+          "code": "import { Skeleton } from \"ui-library/react\";\n\n<Skeleton style={{ width: \"calc(var(--u) * 10)\", height: \"calc(var(--u) * 10)\", borderRadius: \"var(--radius-full)\" }} />"
+        },
+        "svelte": {
+          "component": "Skeleton",
+          "props": {
+            "style": "width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);"
+          },
+          "children": null,
+          "code": "<script>\n  import { Skeleton } from \"ui-library/svelte\";\n</script>\n\n<Skeleton style=\"width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);\" />"
+        }
+      },
+      {
+        "id": "prop-style-object-object",
+        "title": "block",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<span class=\"skeleton\" style=\"width: 100%; height: calc(var(--u) * 24);\"></span>",
+          "code": "<span class=\"skeleton\" style=\"width: 100%; height: calc(var(--u) * 24);\"></span>"
+        },
+        "react": {
+          "component": "Skeleton",
+          "props": {
+            "style": {
+              "width": "100%",
+              "height": "calc(var(--u) * 24)"
+            }
+          },
+          "children": null,
+          "code": "import { Skeleton } from \"ui-library/react\";\n\n<Skeleton style={{ width: \"100%\", height: \"calc(var(--u) * 24)\" }} />"
+        },
+        "svelte": {
+          "component": "Skeleton",
+          "props": {
+            "style": "width: 100%; height: calc(var(--u) * 24);"
+          },
+          "children": null,
+          "code": "<script>\n  import { Skeleton } from \"ui-library/svelte\";\n</script>\n\n<Skeleton style=\"width: 100%; height: calc(var(--u) * 24);\" />"
         }
       }
     ],
@@ -5129,94 +5186,19 @@
           "component": "Spinner",
           "props": {},
           "children": null,
-          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner />"
+          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner aria-label=\"Loading\" />"
         },
         "svelte": {
           "component": "Spinner",
           "props": {},
           "children": null,
-          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner />"
-        }
-      },
-      {
-        "id": "class-spinner-lg",
-        "title": "spinner-lg",
-        "kind": "size",
-        "vanilla": {
-          "html": "<span class=\"spinner spinner-lg\" role=\"status\" aria-label=\"Loading\"></span>",
-          "code": "<span class=\"spinner spinner-lg\" role=\"status\" aria-label=\"Loading\"></span>"
-        },
-        "react": {
-          "component": "Spinner",
-          "props": {
-            "className": "spinner-lg"
-          },
-          "children": null,
-          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner className=\"spinner-lg\" />"
-        },
-        "svelte": {
-          "component": "Spinner",
-          "props": {
-            "class": "spinner-lg"
-          },
-          "children": null,
-          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner class=\"spinner-lg\" />"
-        }
-      },
-      {
-        "id": "class-spinner-sm",
-        "title": "spinner-sm",
-        "kind": "size",
-        "vanilla": {
-          "html": "<span class=\"spinner spinner-sm\" role=\"status\" aria-label=\"Loading\"></span>",
-          "code": "<span class=\"spinner spinner-sm\" role=\"status\" aria-label=\"Loading\"></span>"
-        },
-        "react": {
-          "component": "Spinner",
-          "props": {
-            "className": "spinner-sm"
-          },
-          "children": null,
-          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner className=\"spinner-sm\" />"
-        },
-        "svelte": {
-          "component": "Spinner",
-          "props": {
-            "class": "spinner-sm"
-          },
-          "children": null,
-          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner class=\"spinner-sm\" />"
-        }
-      },
-      {
-        "id": "class-spinner-custom",
-        "title": "spinner-custom",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<span class=\"spinner spinner-custom\" role=\"status\" aria-label=\"Loading\"></span>",
-          "code": "<span class=\"spinner spinner-custom\" role=\"status\" aria-label=\"Loading\"></span>"
-        },
-        "react": {
-          "component": "Spinner",
-          "props": {
-            "className": "spinner-custom"
-          },
-          "children": null,
-          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner className=\"spinner-custom\" />"
-        },
-        "svelte": {
-          "component": "Spinner",
-          "props": {
-            "class": "spinner-custom"
-          },
-          "children": null,
-          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner class=\"spinner-custom\" />"
+          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner aria-label=\"Loading\" />"
         }
       },
       {
         "id": "prop-size-sm",
-        "title": "size: sm",
-        "kind": "prop",
+        "title": "sm",
+        "kind": "size",
         "vanilla": {
           "html": "<span class=\"spinner spinner-sm\" role=\"status\" aria-label=\"Loading\"></span>",
           "code": "<span class=\"spinner spinner-sm\" role=\"status\" aria-label=\"Loading\"></span>"
@@ -5227,7 +5209,7 @@
             "size": "sm"
           },
           "children": null,
-          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner size=\"sm\" />"
+          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner aria-label=\"Loading\" size=\"sm\" />"
         },
         "svelte": {
           "component": "Spinner",
@@ -5235,38 +5217,13 @@
             "size": "sm"
           },
           "children": null,
-          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner size=\"sm\" />"
-        }
-      },
-      {
-        "id": "prop-size-md",
-        "title": "size: md",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<span class=\"spinner\" role=\"status\" aria-label=\"Loading\"></span>",
-          "code": "<span class=\"spinner\" role=\"status\" aria-label=\"Loading\"></span>"
-        },
-        "react": {
-          "component": "Spinner",
-          "props": {
-            "size": "md"
-          },
-          "children": null,
-          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner size=\"md\" />"
-        },
-        "svelte": {
-          "component": "Spinner",
-          "props": {
-            "size": "md"
-          },
-          "children": null,
-          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner size=\"md\" />"
+          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner aria-label=\"Loading\" size=\"sm\" />"
         }
       },
       {
         "id": "prop-size-lg",
-        "title": "size: lg",
-        "kind": "prop",
+        "title": "lg",
+        "kind": "size",
         "vanilla": {
           "html": "<span class=\"spinner spinner-lg\" role=\"status\" aria-label=\"Loading\"></span>",
           "code": "<span class=\"spinner spinner-lg\" role=\"status\" aria-label=\"Loading\"></span>"
@@ -5277,7 +5234,7 @@
             "size": "lg"
           },
           "children": null,
-          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner size=\"lg\" />"
+          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner aria-label=\"Loading\" size=\"lg\" />"
         },
         "svelte": {
           "component": "Spinner",
@@ -5285,7 +5242,36 @@
             "size": "lg"
           },
           "children": null,
-          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner size=\"lg\" />"
+          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner aria-label=\"Loading\" size=\"lg\" />"
+        }
+      },
+      {
+        "id": "prop-custom-true",
+        "title": "custom",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<span class=\"spinner spinner-custom\" role=\"status\" aria-label=\"Loading\" style=\"color: var(--accent-cyan)\"></span>",
+          "code": "<span class=\"spinner spinner-custom\" role=\"status\" aria-label=\"Loading\" style=\"color: var(--accent-cyan)\"></span>"
+        },
+        "react": {
+          "component": "Spinner",
+          "props": {
+            "custom": true,
+            "style": {
+              "color": "var(--accent-cyan)"
+            }
+          },
+          "children": null,
+          "code": "import { Spinner } from \"ui-library/react\";\n\n<Spinner aria-label=\"Loading\" custom style={{ color: \"var(--accent-cyan)\" }} />"
+        },
+        "svelte": {
+          "component": "Spinner",
+          "props": {
+            "custom": true,
+            "style": "color: var(--accent-cyan)"
+          },
+          "children": null,
+          "code": "<script>\n  import { Spinner } from \"ui-library/svelte\";\n</script>\n\n<Spinner aria-label=\"Loading\" custom style=\"color: var(--accent-cyan)\" />"
         }
       }
     ],
@@ -5859,29 +5845,8 @@
         "title": "Toast",
         "kind": "base",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn\" data-toast-type=\"default\">Show toast</button>",
-          "code": "<button type=\"button\" class=\"btn\" id=\"toast-btn\">Show toast</button>\n\n<script>\n  import { Toast } from \"ui-library\";\n  document.getElementById(\"toast-btn\")?.addEventListener(\"click\", () => {\n    Toast.show({ title: \"Saved\" });\n  });\n</script>"
-        },
-        "react": {
-          "component": "Toast",
-          "props": {},
-          "children": null,
-          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ title: \"Saved\" })}>Show toast</Button>"
-        },
-        "svelte": {
-          "component": "Toast",
-          "props": {},
-          "children": null,
-          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ title: \"Saved\" })}>Show toast</Button>"
-        }
-      },
-      {
-        "id": "prop-type-default",
-        "title": "type: default",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn\" data-toast-type=\"default\">Show toast</button>",
-          "code": "<button type=\"button\" class=\"btn\" id=\"toast-btn\">Show toast</button>\n\n<script>\n  import { Toast } from \"ui-library\";\n  document.getElementById(\"toast-btn\")?.addEventListener(\"click\", () => {\n    Toast.show({ title: \"Saved\", type: \"default\" });\n  });\n</script>"
+          "html": "<button class=\"btn\" data-toast-type=\"default\">Show toast</button>",
+          "code": "import { Toast } from \"ui-library\";\n\nToast.show({ type: \"default\", title: \"Saved\" });"
         },
         "react": {
           "component": "Toast",
@@ -5889,7 +5854,7 @@
             "type": "default"
           },
           "children": null,
-          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ title: \"Saved\", type: \"default\" })}>Show toast</Button>"
+          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ type: \"default\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         },
         "svelte": {
           "component": "Toast",
@@ -5897,16 +5862,16 @@
             "type": "default"
           },
           "children": null,
-          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ title: \"Saved\", type: \"default\" })}>Show toast</Button>"
+          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ type: \"default\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         }
       },
       {
         "id": "prop-type-success",
-        "title": "type: success",
-        "kind": "prop",
+        "title": "success",
+        "kind": "type",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn\" data-toast-type=\"success\">Show toast</button>",
-          "code": "<button type=\"button\" class=\"btn\" id=\"toast-btn\">Show toast</button>\n\n<script>\n  import { Toast } from \"ui-library\";\n  document.getElementById(\"toast-btn\")?.addEventListener(\"click\", () => {\n    Toast.show({ title: \"Saved\", type: \"success\" });\n  });\n</script>"
+          "html": "<button class=\"btn\" data-toast-type=\"success\">Show toast</button>",
+          "code": "import { Toast } from \"ui-library\";\n\nToast.show({ type: \"success\", title: \"Saved\" });"
         },
         "react": {
           "component": "Toast",
@@ -5914,7 +5879,7 @@
             "type": "success"
           },
           "children": null,
-          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ title: \"Saved\", type: \"success\" })}>Show toast</Button>"
+          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ type: \"success\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         },
         "svelte": {
           "component": "Toast",
@@ -5922,16 +5887,16 @@
             "type": "success"
           },
           "children": null,
-          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ title: \"Saved\", type: \"success\" })}>Show toast</Button>"
+          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ type: \"success\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         }
       },
       {
         "id": "prop-type-info",
-        "title": "type: info",
-        "kind": "prop",
+        "title": "info",
+        "kind": "type",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn\" data-toast-type=\"info\">Show toast</button>",
-          "code": "<button type=\"button\" class=\"btn\" id=\"toast-btn\">Show toast</button>\n\n<script>\n  import { Toast } from \"ui-library\";\n  document.getElementById(\"toast-btn\")?.addEventListener(\"click\", () => {\n    Toast.show({ title: \"Saved\", type: \"info\" });\n  });\n</script>"
+          "html": "<button class=\"btn\" data-toast-type=\"info\">Show toast</button>",
+          "code": "import { Toast } from \"ui-library\";\n\nToast.show({ type: \"info\", title: \"Saved\" });"
         },
         "react": {
           "component": "Toast",
@@ -5939,7 +5904,7 @@
             "type": "info"
           },
           "children": null,
-          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ title: \"Saved\", type: \"info\" })}>Show toast</Button>"
+          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ type: \"info\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         },
         "svelte": {
           "component": "Toast",
@@ -5947,16 +5912,16 @@
             "type": "info"
           },
           "children": null,
-          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ title: \"Saved\", type: \"info\" })}>Show toast</Button>"
+          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ type: \"info\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         }
       },
       {
         "id": "prop-type-warning",
-        "title": "type: warning",
-        "kind": "prop",
+        "title": "warning",
+        "kind": "type",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn\" data-toast-type=\"warning\">Show toast</button>",
-          "code": "<button type=\"button\" class=\"btn\" id=\"toast-btn\">Show toast</button>\n\n<script>\n  import { Toast } from \"ui-library\";\n  document.getElementById(\"toast-btn\")?.addEventListener(\"click\", () => {\n    Toast.show({ title: \"Saved\", type: \"warning\" });\n  });\n</script>"
+          "html": "<button class=\"btn\" data-toast-type=\"warning\">Show toast</button>",
+          "code": "import { Toast } from \"ui-library\";\n\nToast.show({ type: \"warning\", title: \"Saved\" });"
         },
         "react": {
           "component": "Toast",
@@ -5964,7 +5929,7 @@
             "type": "warning"
           },
           "children": null,
-          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ title: \"Saved\", type: \"warning\" })}>Show toast</Button>"
+          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ type: \"warning\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         },
         "svelte": {
           "component": "Toast",
@@ -5972,16 +5937,16 @@
             "type": "warning"
           },
           "children": null,
-          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ title: \"Saved\", type: \"warning\" })}>Show toast</Button>"
+          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ type: \"warning\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         }
       },
       {
         "id": "prop-type-error",
-        "title": "type: error",
-        "kind": "prop",
+        "title": "error",
+        "kind": "type",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn\" data-toast-type=\"error\">Show toast</button>",
-          "code": "<button type=\"button\" class=\"btn\" id=\"toast-btn\">Show toast</button>\n\n<script>\n  import { Toast } from \"ui-library\";\n  document.getElementById(\"toast-btn\")?.addEventListener(\"click\", () => {\n    Toast.show({ title: \"Saved\", type: \"error\" });\n  });\n</script>"
+          "html": "<button class=\"btn\" data-toast-type=\"error\">Show toast</button>",
+          "code": "import { Toast } from \"ui-library\";\n\nToast.show({ type: \"error\", title: \"Saved\" });"
         },
         "react": {
           "component": "Toast",
@@ -5989,7 +5954,7 @@
             "type": "error"
           },
           "children": null,
-          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ title: \"Saved\", type: \"error\" })}>Show toast</Button>"
+          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ type: \"error\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         },
         "svelte": {
           "component": "Toast",
@@ -5997,16 +5962,16 @@
             "type": "error"
           },
           "children": null,
-          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ title: \"Saved\", type: \"error\" })}>Show toast</Button>"
+          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ type: \"error\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         }
       },
       {
         "id": "prop-type-loading",
-        "title": "type: loading",
-        "kind": "prop",
+        "title": "loading",
+        "kind": "type",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn\" data-toast-type=\"loading\">Show toast</button>",
-          "code": "<button type=\"button\" class=\"btn\" id=\"toast-btn\">Show toast</button>\n\n<script>\n  import { Toast } from \"ui-library\";\n  document.getElementById(\"toast-btn\")?.addEventListener(\"click\", () => {\n    Toast.show({ title: \"Saved\", type: \"loading\" });\n  });\n</script>"
+          "html": "<button class=\"btn\" data-toast-type=\"loading\">Show toast</button>",
+          "code": "import { Toast } from \"ui-library\";\n\nToast.show({ type: \"loading\", title: \"Saved\" });"
         },
         "react": {
           "component": "Toast",
@@ -6014,7 +5979,7 @@
             "type": "loading"
           },
           "children": null,
-          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ title: \"Saved\", type: \"loading\" })}>Show toast</Button>"
+          "code": "import { Button, Toast } from \"ui-library/react\";\n\n<Button onClick={() => Toast.show({ type: \"loading\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         },
         "svelte": {
           "component": "Toast",
@@ -6022,7 +5987,7 @@
             "type": "loading"
           },
           "children": null,
-          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ title: \"Saved\", type: \"loading\" })}>Show toast</Button>"
+          "code": "<script>\n  import { Button, Toast } from \"ui-library/svelte\";\n</script>\n\n<Button onclick={() => Toast.show({ type: \"loading\", title: \"Saved\" })}>\n  Show toast\n</Button>"
         }
       }
     ],
