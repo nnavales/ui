@@ -564,7 +564,6 @@
         "--hover",
         "--radius",
         "--spacing-1",
-        "--spacing-2",
         "--surface",
         "--text-xs",
         "--u"
@@ -5110,67 +5109,24 @@
       ],
       "options": [],
       "nestedOptions": {},
-      "detailFields": {
-        "MetricCardActionDetail": [
-          {
-            "name": "source",
-            "type": "\"card\" | \"action\"",
-            "values": [
-              "card",
-              "action"
-            ],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "action",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "button",
-            "type": "HTMLElement | null",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "card",
-            "type": "HTMLElement",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
-      "coreEvents": [
-        "metriccardaction"
-      ],
-      "detailTypes": [
-        "MetricCardActionDetail"
-      ],
+      "detailFields": {},
+      "coreEvents": [],
+      "detailTypes": [],
       "tokensUsed": [
-        "--destructive",
+        "--control-height-sm",
         "--edge",
-        "--font-medium",
         "--font-semibold",
         "--foreground",
         "--height",
-        "--hover",
         "--leading-normal",
         "--leading-tight",
         "--muted-foreground",
         "--radius",
+        "--radius-full",
         "--spacing-1",
         "--spacing-2",
+        "--spacing-3",
         "--spacing-4",
-        "--success",
         "--surface",
         "--text-xs",
         "--u",
@@ -5178,18 +5134,15 @@
       ],
       "cssClasses": [
         "metric-card",
-        "metric-card-accent",
-        "metric-card-accent-bar",
         "metric-card-actions",
         "metric-card-change",
-        "metric-card-error",
+        "metric-card-change-label",
+        "metric-card-dot",
         "metric-card-footer",
         "metric-card-header",
-        "metric-card-inverse",
-        "metric-card-media",
+        "metric-card-icon",
+        "metric-card-sm",
         "metric-card-title",
-        "metric-card-trend-down",
-        "metric-card-trend-up",
         "metric-card-value"
       ],
       "classes": [
@@ -5199,19 +5152,9 @@
           "description": "Metric summary card."
         },
         {
-          "name": "metric-card-accent",
-          "kind": "Variant",
-          "description": "Accent tone."
-        },
-        {
-          "name": "metric-card-inverse",
-          "kind": "Variant",
-          "description": "Inverse variant."
-        },
-        {
-          "name": "metric-card-accent-bar",
-          "kind": "Part",
-          "description": "Accent bar part of MetricCard."
+          "name": "metric-card-sm",
+          "kind": "Size",
+          "description": "Small size."
         },
         {
           "name": "metric-card-actions",
@@ -5224,9 +5167,14 @@
           "description": "Change part of MetricCard."
         },
         {
-          "name": "metric-card-error",
+          "name": "metric-card-change-label",
           "kind": "Part",
-          "description": "Error state."
+          "description": "Change label part of MetricCard."
+        },
+        {
+          "name": "metric-card-dot",
+          "kind": "Part",
+          "description": "Dot part of MetricCard."
         },
         {
           "name": "metric-card-footer",
@@ -5239,9 +5187,9 @@
           "description": "Header part of MetricCard."
         },
         {
-          "name": "metric-card-media",
+          "name": "metric-card-icon",
           "kind": "Part",
-          "description": "Media part of MetricCard."
+          "description": "Icon element."
         },
         {
           "name": "metric-card-title",
@@ -5249,47 +5197,13 @@
           "description": "Title part of MetricCard."
         },
         {
-          "name": "metric-card-trend-down",
-          "kind": "Part",
-          "description": "Trend down part of MetricCard."
-        },
-        {
-          "name": "metric-card-trend-up",
-          "kind": "Part",
-          "description": "Trend up part of MetricCard."
-        },
-        {
           "name": "metric-card-value",
           "kind": "Part",
           "description": "Value part of MetricCard."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "data-action",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "data-icon",
-          "values": [],
-          "defaultValue": "-"
-        }
-      ],
-      "cssVars": [
-        {
-          "name": "--change-color",
-          "value": "var(--success) | var(--destructive)"
-        },
-        {
-          "name": "--height",
-          "value": "none"
-        },
-        {
-          "name": "--width",
-          "value": "calc(var(--u) * 65)"
-        }
-      ]
+      "dataAttributes": [],
+      "cssVars": []
     },
     "NativeSelect": {
       "name": "NativeSelect",

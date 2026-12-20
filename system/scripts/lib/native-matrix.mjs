@@ -490,7 +490,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     addCase(name, null, {}, "base");
 
     // 2. Class variants grouped by kind for predictable overview ordering.
-    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar", "Combobox", "ToggleGroup", "Badge", "Avatar", "Progress", "Skeleton", "Spinner", "Toast"]);
+    const skipClassVariants = new Set(["Stack", "Center", "Grid", "Separator", "Label", "Callout", "Button", "Checkbox", "Radio", "Switch", "Input", "Textarea", "Slider", "Select", "NativeSelect", "Calendar", "Combobox", "ToggleGroup", "Badge", "Avatar", "Progress", "Skeleton", "Spinner", "Toast", "MetricCard"]);
     if (!skipClassVariants.has(name)) {
       const classGroups = [
         ["Size", "size"],
@@ -553,6 +553,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       if (name === "Skeleton") continue;
       if (name === "Spinner") continue;
       if (name === "Toast") continue;
+      if (name === "MetricCard") continue;
       for (const value of values) {
         addCase(`${propName}: ${value}`, null, { [propName]: value });
       }
@@ -616,6 +617,63 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.react.code = `import { Field } from "ui-library/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
         c.svelte.code = `<script>\n  import { Field } from "ui-library/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
         c.svelte.props = { ...c.react.props };
+      }
+    }
+    if (name === "MetricCard") {
+      cases.length = 0;
+      seen.clear();
+      addCase("MetricCard", null, { title: "Revenue", value: "$12,400" }, "base", { frameworkClass: null });
+      addCase("trend up", null, { title: "Revenue", value: "$12,400", trend: "up", __change: true }, "state", { frameworkClass: null });
+      addCase("trend down", null, { title: "Churn", value: "3.2%", trend: "down", __changeDown: true }, "state", { frameworkClass: null });
+      addCase("footer", null, { title: "Sessions", value: "1,204", __footer: true }, "prop", { frameworkClass: null });
+      addCase("inverse", null, { title: "Bounce rate", value: "42%", trend: "up", inverse: true, __change: true }, "variant", { frameworkClass: null });
+      addCase("sm", null, { title: "Revenue", value: "$12,400", trend: "up", size: "sm", __change: true }, "size", { frameworkClass: null });
+      addCase("icon", null, { title: "Revenue", value: "$12,400", trend: "up", __change: true, __icon: true }, "prop", { frameworkClass: null });
+      addCase("full", null, { title: "Revenue", value: "$12,400", trend: "up", __change: true, __changeLabel: true, __footer: true, __full: true }, "state", { frameworkClass: null });
+
+      for (const c of cases) {
+        const p = c.react.props;
+        const title = p.title;
+        const value = p.value;
+        const trend = p.trend;
+        const accent = Boolean(p.accent);
+        const inverse = Boolean(p.inverse);
+        const error = p.error;
+        const hasChange = Boolean(p.__change || p.__changeDown);
+        const hasFooter = Boolean(p.__footer);
+        const hasChangeLabel = Boolean(p.__changeLabel);
+        const size = p.size;
+        const cls = ["metric-card", size === "sm" ? "metric-card-sm" : ""].filter(Boolean).join(" ");
+        const changeValue = p.__changeDown ? "2.1%" : "12%";
+        const changeArrow = trend === "up" ? "↑ " : trend === "down" ? "↓ " : "";
+        const changeText2 = `${changeArrow}${changeValue}`;
+        const trendColor = trend === "up" ? (inverse ? "var(--destructive)" : "var(--success)") : trend === "down" ? (inverse ? "var(--success)" : "var(--destructive)") : null;
+        const changeLabelHtml = hasChangeLabel ? `<span class="metric-card-change-label">vs last month</span>` : "";
+        const changeHtml = hasChange ? `<div class="metric-card-change"><span class="badge${trend ? " badge-custom" : ""}"${trendColor ? ` style=\"color: ${trendColor}\"` : ""}>${changeText2}</span>${changeLabelHtml}</div>` : "";
+        const footerHtml = hasFooter ? `<div class="metric-card-footer">Updated just now</div>` : "";
+
+        const full = Boolean(p.__full);
+        const hasIcon = Boolean(p.__icon);
+        const svgIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+        const iconHtml = full ? `<span class="metric-card-dot" style="color: var(--accent-green)" aria-hidden="true"></span>` : hasIcon ? `<span class="metric-card-icon">${svgIcon}</span>` : "";
+        const actionsHtml = full ? `<div class="metric-card-actions"><button class="btn btn-icon" type="button" aria-label="More">⋯</button></div>` : "";
+        c.vanilla = {
+          html: `<div class="${cls}"><div class="metric-card-header">${iconHtml}<span class="metric-card-title">${title}</span>${actionsHtml}</div><div class="metric-card-value">${value}</div>${changeHtml}${footerHtml}</div>`,
+          code: `<div class="${cls}">\n  <div class="metric-card-header">\n${full ? `    <span class="metric-card-dot" style="color: var(--accent-green)" aria-hidden="true"></span>\n` : hasIcon ? `    <span class="metric-card-icon">${svgIcon}</span>\n` : ""}    <span class="metric-card-title">${title}</span>\n${full ? `    <div class="metric-card-actions">\n      <button class="btn btn-icon" type="button" aria-label="More">⋯</button>\n    </div>\n` : ""}  </div>\n  <div class="metric-card-value">${value}</div>\n${hasChange ? `  <div class="metric-card-change">\n    <span class="badge${trend ? " badge-custom" : ""}"${trendColor ? ` style=\"color: ${trendColor}\"` : ""}>${changeText2}</span>${hasChangeLabel ? `\n    <span class=\"metric-card-change-label\">vs last month</span>` : ""}\n  </div>\n` : ""}${hasFooter ? `  <div class="metric-card-footer">Updated just now</div>\n` : ""}</div>`,
+        };
+        c.react.children = null;
+        c.svelte.children = null;
+        const changeText = p.__changeDown ? "-2.1% vs last month" : "+12% vs last month";
+        c.react.props = { title, value, ...(full ? { __dot: true, actions: "⋯" } : {}), ...(hasIcon ? { __icon: true } : {}), ...(trend ? { trend } : {}), ...(inverse ? { inverse: true } : {}), ...(size ? { size } : {}), ...(hasFooter ? { footer: "Updated just now" } : {}), ...(hasChange ? { change: changeValue } : {}), ...(hasChangeLabel ? { changeLabel: "vs last month" } : {}) };
+        c.svelte.props = { ...c.react.props };
+        const extra = `${size ? ` size="sm"` : ""}${inverse ? " inverse" : ""}${trend ? ` trend="${trend}"` : ""}${hasFooter ? ` footer="Updated just now"` : ""}${hasChange ? ` change="${changeValue}"` : ""}${hasChangeLabel ? ` changeLabel="vs last month"` : ""}`;
+        if (full) {
+          c.react.code = `import { MetricCard, Button } from "ui-library/react";\n\n<MetricCard\n  title="Revenue"\n  value="$12,400"\n  icon={<span aria-hidden="true">$</span>}\n  actions={<Button icon aria-label="More">⋯</Button>}\n  change="12%" changeLabel="vs last month"\n  trend="up"\n  footer="Updated just now"\n  accent\n/>`;
+          c.svelte.code = `<script>\n  import { MetricCard, Button } from "ui-library/svelte";\n</script>\n\n{#snippet icon()}<span aria-hidden="true">$</span>{/snippet}\n{#snippet actions()}<Button icon aria-label="More">⋯</Button>{/snippet}\n\n<MetricCard\n  title="Revenue"\n  value="$12,400"\n  {icon}\n  {actions}\n  change="12%" changeLabel="vs last month"\n  trend="up"\n  footer="Updated just now"\n  accent\n/>`;
+        } else {
+          c.react.code = `import { MetricCard } from "ui-library/react";\n\n<MetricCard title="${title}" value="${value}"${extra} />`;
+          c.svelte.code = `<script>\n  import { MetricCard } from "ui-library/svelte";\n</script>\n\n<MetricCard title="${title}" value="${value}"${extra} />`;
+        }
       }
     }
     if (name === "Toast") {

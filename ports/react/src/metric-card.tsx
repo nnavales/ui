@@ -1,14 +1,12 @@
 import { forwardRef, useRef } from "react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { MetricCard as MetricCardEngine } from "../../../system/dist/esm/components/metric-card/metric-card.js";
-import type {
-  MetricCardActionDetail,
-  MetricCardController,
-} from "../../../system/dist/esm/components/metric-card/metric-card.js";
+import type { MetricCardController } from "../../../system/dist/esm/components/metric-card/metric-card.js";
 import type { ElementController } from "../../../system/dist/esm/internal/component.js";
 import { cx, useUiComponent } from "./internal.js";
+import { Badge } from "./badge.js";
 
-export type { MetricCardActionDetail, MetricCardController };
+export type { MetricCardController };
 
 export type MetricCardProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
   title: ReactNode;
@@ -17,15 +15,14 @@ export type MetricCardProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> 
   icon?: ReactNode;
   /** Header action controls. Buttons may carry their own `data-action`. */
   actions?: ReactNode;
+  /** Delta value shown in the trend badge (e.g. "+12%"). */
   change?: ReactNode;
+  /** Context text next to the change badge (e.g. "vs last month"). */
+  changeLabel?: ReactNode;
   trend?: "up" | "down";
-  error?: ReactNode;
   footer?: ReactNode;
-  accent?: boolean;
   inverse?: boolean;
-  /** When set, the whole card acts as a button with this action name. */
-  action?: string;
-  onAction?: (detail: MetricCardActionDetail) => void;
+  size?: "sm";
   className?: string;
 };
 
@@ -44,15 +41,12 @@ export const MetricCard = forwardRef<
     icon,
     actions,
     change,
+    changeLabel,
     trend,
-    error,
     footer,
-    accent = false,
     inverse = false,
-    action,
-    onAction,
+    size,
     className,
-    "aria-label": ariaLabel,
     ...rest
   },
   ref,
@@ -60,9 +54,7 @@ export const MetricCard = forwardRef<
   const hostRef = useRef<HTMLDivElement | null>(null);
 
   useUiComponent(hostRef, MetricCardEngine, {
-    events: { metriccardaction: onAction },
     controllerRef: ref ?? undefined,
-    remountKey: `${action !== undefined}:${ariaLabel ?? ""}`,
   });
 
   return (
@@ -70,25 +62,26 @@ export const MetricCard = forwardRef<
       ref={hostRef}
       className={cx(
         "metric-card",
-        accent && "metric-card-accent",
-        inverse && "metric-card-inverse",
+        size === "sm" && "metric-card-sm",
         className,
       )}
-      data-action={action}
-      aria-label={ariaLabel}
       {...rest}
     >
       <div className="metric-card-header">
-        {icon ? <span className="metric-card-media">{icon}</span> : null}
+        {icon ? <span className="metric-card-icon">{icon}</span> : null}
         <span className="metric-card-title">{title}</span>
         {actions ? <div className="metric-card-actions">{actions}</div> : null}
       </div>
       <div className="metric-card-value">{value}</div>
-      {error ? (
-        <div className="metric-card-error">{error}</div>
-      ) : change ? (
-        <div className={cx("metric-card-change", trend && `metric-card-trend-${trend}`)}>
-          {change}
+      {change ? (
+        <div className="metric-card-change">
+          <Badge
+            custom={trend !== undefined}
+            style={trend ? { color: trend === "up" ? (inverse ? "var(--destructive)" : "var(--success)") : (inverse ? "var(--success)" : "var(--destructive)") } : undefined}
+          >
+            {trend === "up" ? "↑ " : trend === "down" ? "↓ " : null}{change}
+          </Badge>
+          {changeLabel ? <span className="metric-card-change-label">{changeLabel}</span> : null}
         </div>
       ) : null}
       {footer ? <div className="metric-card-footer">{footer}</div> : null}

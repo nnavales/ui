@@ -50,7 +50,7 @@ export type { ContextMenuActionDetail, ContextMenuController } from "../componen
 export type { DataTableApi, DataTableSortComparator, DataTableController, DataTableLoadMoreDetail, DataTableRowActionDetail, DataTableSelectionChangeDetail, DataTableSortChangeDetail, DataTableSortDirection } from "../components/data-table/data-table.js";
 export type { DatePickerApi, DatePickerChangeDetail, DatePickerController, DatePickerOptions, PickerValue, ValueInput } from "../components/date-picker/date-picker.js";
 export type { DropdownMenuActionDetail, DropdownMenuController } from "../components/dropdown-menu/dropdown-menu.js";
-export type { MetricCardActionDetail, MetricCardController } from "../components/metric-card/metric-card.js";
+export type { MetricCardController } from "../components/metric-card/metric-card.js";
 export type { MermaidApi, MermaidController } from "../components/mermaid/mermaid.js";
 export type { ModalApi, ModalChangeDetail, ModalController, ModalHost, ModalOptions } from "../components/modal/modal.js";
 export type { NavigationMenuChangeDetail, NavigationMenuController } from "../components/navigation-menu/navigation-menu.js";

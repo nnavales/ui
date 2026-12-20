@@ -209,6 +209,34 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "MetricCard" && (spec.props as any).__icon) {
+    const { MetricCard: MC } = UiReact as any;
+    return (
+      <MC
+        title="Revenue"
+        value="$12,400"
+        icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>}
+        change="12%"
+        trend="up"
+      />
+    );
+  }
+  if (component === "MetricCard" && ((spec.props as any).__full || (((spec.props as any).icon === "$" || (spec.props as any).__dot) && (spec.props as any).actions))) {
+    const { MetricCard: MC } = UiReact as any;
+    const { Button } = UiReact as any;
+    return (
+      <MC
+        title="Revenue"
+        value="$12,400"
+        icon={<span className="metric-card-dot" style={{ color: "var(--accent-green)" }} aria-hidden="true" />}
+        actions={<Button icon aria-label="More">⋯</Button>}
+        change="12%"
+        changeLabel="vs last month"
+        trend="up"
+        footer="Updated just now"
+      />
+    );
+  }
   if (component === "Slider") {
     const { Slider: Sl } = UiReact;
     const p = spec.props as any;

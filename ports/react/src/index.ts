@@ -228,7 +228,7 @@ export { Mermaid } from "./mermaid.js";
 export type { MermaidController, MermaidProps } from "./mermaid.js";
 
 export { MetricCard } from "./metric-card.js";
-export type { MetricCardActionDetail, MetricCardController, MetricCardProps } from "./metric-card.js";
+export type { MetricCardController, MetricCardProps } from "./metric-card.js";
 
 export { NativeSelect } from "./native-select.js";
 export type { NativeSelectOption, NativeSelectProps, NativeSelectSize } from "./native-select.js";

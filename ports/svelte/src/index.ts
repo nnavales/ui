@@ -263,7 +263,7 @@ export { default as Mermaid } from "./mermaid.svelte";
 export type { MermaidController, MermaidProps } from "./mermaid.svelte";
 
 export { default as MetricCard } from "./metric-card.svelte";
-export type { MetricCardActionDetail, MetricCardController, MetricCardProps } from "./metric-card.svelte";
+export type { MetricCardController, MetricCardProps } from "./metric-card.svelte";
 
 export { default as NativeSelect } from "./native-select.svelte";
 export type { NativeSelectOption, NativeSelectProps, NativeSelectSize } from "./native-select.svelte";

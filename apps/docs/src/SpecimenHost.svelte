@@ -49,6 +49,18 @@
   Second panel
 {/snippet}
 
+{#snippet metricIcon()}
+  <span class="metric-card-dot" style="color: var(--accent-green)" aria-hidden="true"></span>
+{/snippet}
+
+{#snippet metricActions()}
+  <UiSvelte.Button icon aria-label="More">⋯</UiSvelte.Button>
+{/snippet}
+
+{#snippet metricSvgIcon()}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+{/snippet}
+
 {#if targetComponent === null || html}
   <div>
     {@html html ?? ""}
@@ -101,6 +113,21 @@
     <UiSvelte.Avatar>C</UiSvelte.Avatar>
     <UiSvelte.AvatarMore>+2</UiSvelte.AvatarMore>
   </UiSvelte.AvatarGroup>
+
+{:else if componentName === "MetricCard" && (props as any).__icon}
+  <UiSvelte.MetricCard title="Revenue" value="$12,400" icon={metricSvgIcon} change="12%" trend="up" />
+{:else if componentName === "MetricCard" && ((props as any).__full || (((props as any).icon === "$" || (props as any).__dot) && (props as any).actions))}
+  <UiSvelte.MetricCard
+    title="Revenue"
+    value="$12,400"
+    icon={metricIcon}
+    actions={metricActions}
+    change="12%"
+    changeLabel="vs last month"
+    trend="up"
+    footer="Updated just now"
+  />
+
 {:else if componentName === "Combobox"}
   <UiSvelte.Combobox {...props}>
     <UiSvelte.ComboboxItem value="next">Next.js</UiSvelte.ComboboxItem>

@@ -1166,35 +1166,43 @@
         {
           "name": "type",
           "type": "\"default\" | \"success\" | \"info\" | \"warning\" | \"error\" | \"loading\"",
-          "required": false,
+          "optional": true,
+          "values": [
+            "default",
+            "success",
+            "info",
+            "warning",
+            "error",
+            "loading"
+          ],
           "defaultValue": "\"default\"",
           "description": "Visual and semantic type of the toast."
         },
         {
           "name": "title",
           "type": "string",
-          "required": false,
+          "optional": true,
           "defaultValue": "-",
           "description": "Main toast text."
         },
         {
           "name": "description",
           "type": "string",
-          "required": false,
+          "optional": true,
           "defaultValue": "-",
           "description": "Secondary text shown below the title."
         },
         {
           "name": "duration",
           "type": "number | null",
-          "required": false,
+          "optional": true,
           "defaultValue": "5000",
           "description": "Auto-dismiss time in ms. Use null to keep it visible until dismissed."
         },
         {
           "name": "actionProps",
           "type": "{ children?: string; onClick?: () => void }",
-          "required": false,
+          "optional": true,
           "defaultValue": "-",
           "description": "Optional action button shown in the toast."
         }
@@ -1205,6 +1213,34 @@
     "MetricCard": {
       "props": [
         {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Card title."
+        },
+        {
+          "name": "value",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Main metric value."
+        },
+        {
+          "name": "change",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Delta value shown in the trend badge (e.g. 12%)."
+        },
+        {
+          "name": "changeLabel",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Context text next to the change badge (e.g. vs last month)."
+        },
+        {
           "name": "trend",
           "type": "\"up\" | \"down\"",
           "optional": true,
@@ -1212,75 +1248,57 @@
             "up",
             "down"
           ],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Visual trend for the change."
         },
         {
-          "name": "accent",
-          "type": "boolean",
+          "name": "icon",
+          "type": "ReactNode",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "-",
+          "description": "Optional icon shown in the header."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Optional header actions."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer content."
         },
         {
           "name": "inverse",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Inverts trend colors."
         },
         {
-          "name": "action",
-          "type": "string",
+          "name": "size",
+          "type": "\"sm\"",
           "optional": true,
-          "description": "When set, the whole card acts as a button with this action name.",
-          "values": [],
-          "defaultValue": "-"
+          "values": [
+            "sm"
+          ],
+          "defaultValue": "-",
+          "description": "Compact size."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onAction",
-          "type": "(detail: MetricCardActionDetail) => void",
-          "description": ""
-        }
-      ],
-      "slots": [
-        {
-          "name": "title",
-          "type": "ReactNode"
-        },
-        {
-          "name": "value",
-          "type": "ReactNode"
-        },
-        {
-          "name": "icon",
-          "type": "ReactNode"
-        },
-        {
-          "name": "actions",
-          "type": "ReactNode"
-        },
-        {
-          "name": "change",
-          "type": "ReactNode"
-        },
-        {
-          "name": "error",
-          "type": "ReactNode"
-        },
-        {
-          "name": "footer",
-          "type": "ReactNode"
-        }
-      ]
+      "events": [],
+      "slots": []
     },
     "Card": {
       "props": [

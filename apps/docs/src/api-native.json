@@ -3481,142 +3481,255 @@
         "title": "MetricCard",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"metric-card\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>",
-          "code": "<div class=\"metric-card\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>"
+          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-title\">Revenue</span></div><div class=\"metric-card-value\">$12,400</div></div>",
+          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-title\">Revenue</span>\n  </div>\n  <div class=\"metric-card-value\">$12,400</div>\n</div>"
         },
         "react": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
+            "title": "Revenue",
             "value": "$12,400"
           },
           "children": null,
-          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" />"
+          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard title=\"Revenue\" value=\"$12,400\" />"
         },
         "svelte": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
+            "title": "Revenue",
             "value": "$12,400"
           },
           "children": null,
-          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" />"
+          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard title=\"Revenue\" value=\"$12,400\" />"
         }
       },
       {
-        "id": "class-metric-card-accent",
-        "title": "metric-card-accent",
-        "kind": "variant",
+        "id": "prop-title-revenue-value-12-400-trend-up-change-true",
+        "title": "trend up",
+        "kind": "state",
         "vanilla": {
-          "html": "<div class=\"metric-card metric-card-accent\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>",
-          "code": "<div class=\"metric-card metric-card-accent\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>"
+          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-title\">Revenue</span></div><div class=\"metric-card-value\">$12,400</div><div class=\"metric-card-change\"><span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span></div></div>",
+          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-title\">Revenue</span>\n  </div>\n  <div class=\"metric-card-value\">$12,400</div>\n  <div class=\"metric-card-change\">\n    <span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span>\n  </div>\n</div>"
         },
         "react": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
+            "title": "Revenue",
             "value": "$12,400",
-            "className": "metric-card-accent"
+            "trend": "up",
+            "change": "12%"
           },
           "children": null,
-          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" className=\"metric-card-accent\" />"
+          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard title=\"Revenue\" value=\"$12,400\" trend=\"up\" change=\"12%\" />"
         },
         "svelte": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
+            "title": "Revenue",
             "value": "$12,400",
-            "class": "metric-card-accent"
+            "trend": "up",
+            "change": "12%"
           },
           "children": null,
-          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" class=\"metric-card-accent\" />"
+          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard title=\"Revenue\" value=\"$12,400\" trend=\"up\" change=\"12%\" />"
         }
       },
       {
-        "id": "class-metric-card-inverse",
-        "title": "metric-card-inverse",
-        "kind": "variant",
+        "id": "prop-title-churn-value-3-2-trend-down-changedown-true",
+        "title": "trend down",
+        "kind": "state",
         "vanilla": {
-          "html": "<div class=\"metric-card metric-card-inverse\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>",
-          "code": "<div class=\"metric-card metric-card-inverse\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>"
+          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-title\">Churn</span></div><div class=\"metric-card-value\">3.2%</div><div class=\"metric-card-change\"><span class=\"badge badge-custom\" style=\"color: var(--destructive)\">↓ 2.1%</span></div></div>",
+          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-title\">Churn</span>\n  </div>\n  <div class=\"metric-card-value\">3.2%</div>\n  <div class=\"metric-card-change\">\n    <span class=\"badge badge-custom\" style=\"color: var(--destructive)\">↓ 2.1%</span>\n  </div>\n</div>"
         },
         "react": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
-            "value": "$12,400",
-            "className": "metric-card-inverse"
+            "title": "Churn",
+            "value": "3.2%",
+            "trend": "down",
+            "change": "2.1%"
           },
           "children": null,
-          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" className=\"metric-card-inverse\" />"
+          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard title=\"Churn\" value=\"3.2%\" trend=\"down\" change=\"2.1%\" />"
         },
         "svelte": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
-            "value": "$12,400",
-            "class": "metric-card-inverse"
+            "title": "Churn",
+            "value": "3.2%",
+            "trend": "down",
+            "change": "2.1%"
           },
           "children": null,
-          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" class=\"metric-card-inverse\" />"
+          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard title=\"Churn\" value=\"3.2%\" trend=\"down\" change=\"2.1%\" />"
         }
       },
       {
-        "id": "prop-trend-up",
-        "title": "trend: up",
+        "id": "prop-title-sessions-value-1-204-footer-true",
+        "title": "footer",
         "kind": "prop",
         "vanilla": {
-          "html": "<div class=\"metric-card\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>",
-          "code": "<div class=\"metric-card\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>"
+          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-title\">Sessions</span></div><div class=\"metric-card-value\">1,204</div><div class=\"metric-card-footer\">Updated just now</div></div>",
+          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-title\">Sessions</span>\n  </div>\n  <div class=\"metric-card-value\">1,204</div>\n  <div class=\"metric-card-footer\">Updated just now</div>\n</div>"
         },
         "react": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
-            "value": "$12,400",
-            "trend": "up"
+            "title": "Sessions",
+            "value": "1,204",
+            "footer": "Updated just now"
           },
           "children": null,
-          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" trend=\"up\" />"
+          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard title=\"Sessions\" value=\"1,204\" footer=\"Updated just now\" />"
         },
         "svelte": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
-            "value": "$12,400",
-            "trend": "up"
+            "title": "Sessions",
+            "value": "1,204",
+            "footer": "Updated just now"
           },
           "children": null,
-          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" trend=\"up\" />"
+          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard title=\"Sessions\" value=\"1,204\" footer=\"Updated just now\" />"
         }
       },
       {
-        "id": "prop-trend-down",
-        "title": "trend: down",
-        "kind": "prop",
+        "id": "prop-title-bounce-rate-value-42-trend-up-inverse-true-change-true",
+        "title": "inverse",
+        "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"metric-card\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>",
-          "code": "<div class=\"metric-card\"><span class=\"metric-card-label\">Revenue</span><span class=\"metric-card-value\">$12,400</span><span class=\"metric-card-meta\">+12% from last month</span></div>"
+          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-title\">Bounce rate</span></div><div class=\"metric-card-value\">42%</div><div class=\"metric-card-change\"><span class=\"badge badge-custom\" style=\"color: var(--destructive)\">↑ 12%</span></div></div>",
+          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-title\">Bounce rate</span>\n  </div>\n  <div class=\"metric-card-value\">42%</div>\n  <div class=\"metric-card-change\">\n    <span class=\"badge badge-custom\" style=\"color: var(--destructive)\">↑ 12%</span>\n  </div>\n</div>"
         },
         "react": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
-            "value": "$12,400",
-            "trend": "down"
+            "title": "Bounce rate",
+            "value": "42%",
+            "trend": "up",
+            "inverse": true,
+            "change": "12%"
           },
           "children": null,
-          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" trend=\"down\" />"
+          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard title=\"Bounce rate\" value=\"42%\" inverse trend=\"up\" change=\"12%\" />"
         },
         "svelte": {
           "component": "MetricCard",
           "props": {
-            "label": "Revenue",
-            "value": "$12,400",
-            "trend": "down"
+            "title": "Bounce rate",
+            "value": "42%",
+            "trend": "up",
+            "inverse": true,
+            "change": "12%"
           },
           "children": null,
-          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard label=\"Revenue\" value=\"$12,400\" trend=\"down\" />"
+          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard title=\"Bounce rate\" value=\"42%\" inverse trend=\"up\" change=\"12%\" />"
+        }
+      },
+      {
+        "id": "prop-title-revenue-value-12-400-trend-up-size-sm-change-true",
+        "title": "sm",
+        "kind": "size",
+        "vanilla": {
+          "html": "<div class=\"metric-card metric-card-sm\"><div class=\"metric-card-header\"><span class=\"metric-card-title\">Revenue</span></div><div class=\"metric-card-value\">$12,400</div><div class=\"metric-card-change\"><span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span></div></div>",
+          "code": "<div class=\"metric-card metric-card-sm\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-title\">Revenue</span>\n  </div>\n  <div class=\"metric-card-value\">$12,400</div>\n  <div class=\"metric-card-change\">\n    <span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "MetricCard",
+          "props": {
+            "title": "Revenue",
+            "value": "$12,400",
+            "trend": "up",
+            "size": "sm",
+            "change": "12%"
+          },
+          "children": null,
+          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard title=\"Revenue\" value=\"$12,400\" size=\"sm\" trend=\"up\" change=\"12%\" />"
+        },
+        "svelte": {
+          "component": "MetricCard",
+          "props": {
+            "title": "Revenue",
+            "value": "$12,400",
+            "trend": "up",
+            "size": "sm",
+            "change": "12%"
+          },
+          "children": null,
+          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard title=\"Revenue\" value=\"$12,400\" size=\"sm\" trend=\"up\" change=\"12%\" />"
+        }
+      },
+      {
+        "id": "prop-title-revenue-value-12-400-trend-up-change-true-icon-true",
+        "title": "icon",
+        "kind": "prop",
+        "vanilla": {
+          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2v20\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg></span><span class=\"metric-card-title\">Revenue</span></div><div class=\"metric-card-value\">$12,400</div><div class=\"metric-card-change\"><span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span></div></div>",
+          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2v20\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg></span>\n    <span class=\"metric-card-title\">Revenue</span>\n  </div>\n  <div class=\"metric-card-value\">$12,400</div>\n  <div class=\"metric-card-change\">\n    <span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "MetricCard",
+          "props": {
+            "title": "Revenue",
+            "value": "$12,400",
+            "__icon": true,
+            "trend": "up",
+            "change": "12%"
+          },
+          "children": null,
+          "code": "import { MetricCard } from \"ui-library/react\";\n\n<MetricCard title=\"Revenue\" value=\"$12,400\" trend=\"up\" change=\"12%\" />"
+        },
+        "svelte": {
+          "component": "MetricCard",
+          "props": {
+            "title": "Revenue",
+            "value": "$12,400",
+            "__icon": true,
+            "trend": "up",
+            "change": "12%"
+          },
+          "children": null,
+          "code": "<script>\n  import { MetricCard } from \"ui-library/svelte\";\n</script>\n\n<MetricCard title=\"Revenue\" value=\"$12,400\" trend=\"up\" change=\"12%\" />"
+        }
+      },
+      {
+        "id": "prop-title-revenue-value-12-400-trend-up-change-true-changelabel-true-footer-true-full-true",
+        "title": "full",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-dot\" style=\"color: var(--accent-green)\" aria-hidden=\"true\"></span><span class=\"metric-card-title\">Revenue</span><div class=\"metric-card-actions\"><button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button></div></div><div class=\"metric-card-value\">$12,400</div><div class=\"metric-card-change\"><span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span><span class=\"metric-card-change-label\">vs last month</span></div><div class=\"metric-card-footer\">Updated just now</div></div>",
+          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-dot\" style=\"color: var(--accent-green)\" aria-hidden=\"true\"></span>\n    <span class=\"metric-card-title\">Revenue</span>\n    <div class=\"metric-card-actions\">\n      <button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button>\n    </div>\n  </div>\n  <div class=\"metric-card-value\">$12,400</div>\n  <div class=\"metric-card-change\">\n    <span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span>\n    <span class=\"metric-card-change-label\">vs last month</span>\n  </div>\n  <div class=\"metric-card-footer\">Updated just now</div>\n</div>"
+        },
+        "react": {
+          "component": "MetricCard",
+          "props": {
+            "title": "Revenue",
+            "value": "$12,400",
+            "__dot": true,
+            "actions": "⋯",
+            "trend": "up",
+            "footer": "Updated just now",
+            "change": "12%",
+            "changeLabel": "vs last month"
+          },
+          "children": null,
+          "code": "import { MetricCard, Button } from \"ui-library/react\";\n\n<MetricCard\n  title=\"Revenue\"\n  value=\"$12,400\"\n  icon={<span aria-hidden=\"true\">$</span>}\n  actions={<Button icon aria-label=\"More\">⋯</Button>}\n  change=\"12%\" changeLabel=\"vs last month\"\n  trend=\"up\"\n  footer=\"Updated just now\"\n  accent\n/>"
+        },
+        "svelte": {
+          "component": "MetricCard",
+          "props": {
+            "title": "Revenue",
+            "value": "$12,400",
+            "__dot": true,
+            "actions": "⋯",
+            "trend": "up",
+            "footer": "Updated just now",
+            "change": "12%",
+            "changeLabel": "vs last month"
+          },
+          "children": null,
+          "code": "<script>\n  import { MetricCard, Button } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<span aria-hidden=\"true\">$</span>{/snippet}\n{#snippet actions()}<Button icon aria-label=\"More\">⋯</Button>{/snippet}\n\n<MetricCard\n  title=\"Revenue\"\n  value=\"$12,400\"\n  {icon}\n  {actions}\n  change=\"12%\" changeLabel=\"vs last month\"\n  trend=\"up\"\n  footer=\"Updated just now\"\n  accent\n/>"
         }
       }
     ],
