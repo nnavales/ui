@@ -53,8 +53,14 @@
   <span class="metric-card-dot" style="color: var(--accent-green)" aria-hidden="true"></span>
 {/snippet}
 
+{#snippet metricRefreshTrigger()}
+  <UiSvelte.Button icon aria-label="Refresh">↻</UiSvelte.Button>
+{/snippet}
+
 {#snippet metricActions()}
   <UiSvelte.Button icon aria-label="More">⋯</UiSvelte.Button>
+  <UiSvelte.Tooltip content="Refresh" trigger={metricRefreshTrigger} />
+  <UiSvelte.Button icon aria-label="Open">↗</UiSvelte.Button>
 {/snippet}
 
 {#snippet metricSvgIcon()}

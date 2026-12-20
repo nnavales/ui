@@ -79,13 +79,10 @@
 }
 
 .metric-card-actions .btn {
-    opacity: 0.6;
     --control-h: var(--control-height-sm);
     width: var(--control-height-sm);
     padding: 0;
 }
-.metric-card-actions .btn:hover,
-.metric-card-actions .tooltip:focus-within .btn{ opacity: 1; }
 
 .metric-card-value {
     font-size: calc(var(--u) * 6.25);

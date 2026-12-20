@@ -222,14 +222,19 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     );
   }
   if (component === "MetricCard" && ((spec.props as any).__full || (((spec.props as any).icon === "$" || (spec.props as any).__dot) && (spec.props as any).actions))) {
-    const { MetricCard: MC } = UiReact as any;
-    const { Button } = UiReact as any;
+    const { MetricCard: MC, Button, Tooltip } = UiReact as any;
     return (
       <MC
         title="Revenue"
         value="$12,400"
         icon={<span className="metric-card-dot" style={{ color: "var(--accent-green)" }} aria-hidden="true" />}
-        actions={<Button icon aria-label="More">⋯</Button>}
+        actions={
+          <>
+            <Button icon aria-label="More">⋯</Button>
+            <Tooltip content="Refresh" trigger={<Button icon aria-label="Refresh">↻</Button>} />
+            <Button icon aria-label="Open">↗</Button>
+          </>
+        }
         change="12%"
         changeLabel="vs last month"
         trend="up"

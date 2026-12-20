@@ -3698,8 +3698,8 @@
         "title": "full",
         "kind": "state",
         "vanilla": {
-          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-dot\" style=\"color: var(--accent-green)\" aria-hidden=\"true\"></span><span class=\"metric-card-title\">Revenue</span><div class=\"metric-card-actions\"><button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button></div></div><div class=\"metric-card-value\">$12,400</div><div class=\"metric-card-change\"><span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span><span class=\"metric-card-change-label\">vs last month</span></div><div class=\"metric-card-footer\">Updated just now</div></div>",
-          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-dot\" style=\"color: var(--accent-green)\" aria-hidden=\"true\"></span>\n    <span class=\"metric-card-title\">Revenue</span>\n    <div class=\"metric-card-actions\">\n      <button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button>\n    </div>\n  </div>\n  <div class=\"metric-card-value\">$12,400</div>\n  <div class=\"metric-card-change\">\n    <span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span>\n    <span class=\"metric-card-change-label\">vs last month</span>\n  </div>\n  <div class=\"metric-card-footer\">Updated just now</div>\n</div>"
+          "html": "<div class=\"metric-card\"><div class=\"metric-card-header\"><span class=\"metric-card-dot\" style=\"color: var(--accent-green)\" aria-hidden=\"true\"></span><span class=\"metric-card-title\">Revenue</span><div class=\"metric-card-actions\"><button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button><div class=\"tooltip\"><button class=\"btn btn-icon\" type=\"button\" aria-label=\"Refresh\">↻</button><div class=\"tooltip-content\">Refresh</div></div><button class=\"btn btn-icon\" type=\"button\" aria-label=\"Open\">↗</button></div></div><div class=\"metric-card-value\">$12,400</div><div class=\"metric-card-change\"><span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span><span class=\"metric-card-change-label\">vs last month</span></div><div class=\"metric-card-footer\">Updated just now</div></div>",
+          "code": "<div class=\"metric-card\">\n  <div class=\"metric-card-header\">\n    <span class=\"metric-card-dot\" style=\"color: var(--accent-green)\" aria-hidden=\"true\"></span>\n    <span class=\"metric-card-title\">Revenue</span>\n    <div class=\"metric-card-actions\">\n      <button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button>\n      <div class=\"tooltip\">\n        <button class=\"btn btn-icon\" type=\"button\" aria-label=\"Refresh\">↻</button>\n        <div class=\"tooltip-content\">Refresh</div>\n      </div>\n      <button class=\"btn btn-icon\" type=\"button\" aria-label=\"Open\">↗</button>\n    </div>\n  </div>\n  <div class=\"metric-card-value\">$12,400</div>\n  <div class=\"metric-card-change\">\n    <span class=\"badge badge-custom\" style=\"color: var(--success)\">↑ 12%</span>\n    <span class=\"metric-card-change-label\">vs last month</span>\n  </div>\n  <div class=\"metric-card-footer\">Updated just now</div>\n</div>"
         },
         "react": {
           "component": "MetricCard",
@@ -3714,7 +3714,7 @@
             "changeLabel": "vs last month"
           },
           "children": null,
-          "code": "import { MetricCard, Button } from \"ui-library/react\";\n\n<MetricCard\n  title=\"Revenue\"\n  value=\"$12,400\"\n  icon={<span aria-hidden=\"true\">$</span>}\n  actions={<Button icon aria-label=\"More\">⋯</Button>}\n  change=\"12%\" changeLabel=\"vs last month\"\n  trend=\"up\"\n  footer=\"Updated just now\"\n  accent\n/>"
+          "code": "import { MetricCard, Button, Tooltip } from \"ui-library/react\";\n\n<MetricCard\n  title=\"Revenue\"\n  value=\"$12,400\"\n  icon={<span className=\"metric-card-dot\" style={{ color: \"var(--accent-green)\" }} aria-hidden=\"true\" />}\n  actions={\n    <>\n      <Button icon aria-label=\"More\">⋯</Button>\n      <Tooltip content=\"Refresh\" trigger={<Button icon aria-label=\"Refresh\">↻</Button>} />\n      <Button icon aria-label=\"Open\">↗</Button>\n    </>\n  }\n  change=\"12%\"\n  changeLabel=\"vs last month\"\n  trend=\"up\"\n  footer=\"Updated just now\"\n/>"
         },
         "svelte": {
           "component": "MetricCard",
@@ -3729,7 +3729,7 @@
             "changeLabel": "vs last month"
           },
           "children": null,
-          "code": "<script>\n  import { MetricCard, Button } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<span aria-hidden=\"true\">$</span>{/snippet}\n{#snippet actions()}<Button icon aria-label=\"More\">⋯</Button>{/snippet}\n\n<MetricCard\n  title=\"Revenue\"\n  value=\"$12,400\"\n  {icon}\n  {actions}\n  change=\"12%\" changeLabel=\"vs last month\"\n  trend=\"up\"\n  footer=\"Updated just now\"\n  accent\n/>"
+          "code": "<script>\n  import { MetricCard, Button, Tooltip } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<span class=\"metric-card-dot\" style=\"color: var(--accent-green)\" aria-hidden=\"true\"></span>{/snippet}\n{#snippet actions()}\n  <Button icon aria-label=\"More\">⋯</Button>\n  <Tooltip content=\"Refresh\"><Button icon aria-label=\"Refresh\">↻</Button></Tooltip>\n  <Button icon aria-label=\"Open\">↗</Button>\n{/snippet}\n\n<MetricCard\n  title=\"Revenue\"\n  value=\"$12,400\"\n  {icon}\n  {actions}\n  change=\"12%\"\n  changeLabel=\"vs last month\"\n  trend=\"up\"\n  footer=\"Updated just now\"\n/>"
         }
       }
     ],
