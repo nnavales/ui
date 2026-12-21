@@ -1267,7 +1267,6 @@ const [open, setOpen] = useState(false);
         ];
         const html = `<div class="command">
   <div class="command-search">
-    <svg class="command-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
     <input class="input command-input" type="search" placeholder="Type a command..." />
   </div>
   <div class="command-list">
