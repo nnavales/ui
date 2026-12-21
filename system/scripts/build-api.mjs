@@ -1223,18 +1223,27 @@ if (reactComponents.Pagination) {
 }
 if (reactComponents.Sidebar) {
   reactComponents.Sidebar.props = [
-    { name: "Sidebar", type: "ReactNode", optional: true, defaultValue: "-", description: "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `className`." },
+    { name: "Sidebar", type: "ReactNode", optional: true, defaultValue: "-", description: "Root aside. Props: `children`, `className`." },
     { name: "SidebarGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
-    { name: "SidebarLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`, `className`." },
-    { name: "title", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: header title (when no custom header)." },
-    { name: "header", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: custom header content." },
-    { name: "nav", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: custom nav content (replaces children)." },
-    { name: "navId", type: "string", optional: true, defaultValue: "-", description: "Sidebar: id for the inner nav." },
-    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: footer content." },
+    { name: "SidebarLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`." },
     { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
     { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   reactComponents.Sidebar.slots = [];
+}
+if (reactComponents.NavigationMenu) {
+  reactComponents.NavigationMenu.props = [
+    { name: "NavigationMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`." },
+    { name: "NavigationMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Item wrapper. Props: `children`, `className`." },
+    { name: "NavigationMenuTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Trigger button for a panel. Props: `children`, `className`." },
+    { name: "NavigationMenuContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Dropdown panel content. Props: `children`, `className`." },
+    { name: "NavigationMenuLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Link inside menu/content. Props: `href`, `current`, `children`, `className`." },
+    { name: "indicator", type: "boolean", optional: true, defaultValue: "false", description: "NavigationMenu: renders the active indicator." },
+    { name: "onOpenChange", type: "(detail: NavigationMenuChangeDetail) => void", optional: true, defaultValue: "-", description: "NavigationMenu: fires when open state changes." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.NavigationMenu.events = [];
 }
 
 writeFileSync(
@@ -1391,14 +1400,9 @@ if (svelteComponents.Pagination) {
 }
 if (reactComponents.Sidebar) {
   reactComponents.Sidebar.props = [
-    { name: "Sidebar", type: "ReactNode", optional: true, defaultValue: "-", description: "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `className`." },
+    { name: "Sidebar", type: "ReactNode", optional: true, defaultValue: "-", description: "Root aside. Props: `children`, `className`." },
     { name: "SidebarGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
-    { name: "SidebarLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`, `className`." },
-    { name: "title", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: header title (when no custom header)." },
-    { name: "header", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: custom header content." },
-    { name: "nav", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: custom nav content (replaces children)." },
-    { name: "navId", type: "string", optional: true, defaultValue: "-", description: "Sidebar: id for the inner nav." },
-    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: footer content." },
+    { name: "SidebarLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`." },
     { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
     { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
@@ -1406,19 +1410,42 @@ if (reactComponents.Sidebar) {
 }
 if (svelteComponents.Sidebar) {
   svelteComponents.Sidebar.props = [
-    { name: "Sidebar", type: "Snippet", optional: true, defaultValue: "-", description: "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `controller`, `class`." },
+    { name: "Sidebar", type: "Snippet", optional: true, defaultValue: "-", description: "Root aside. Props: `children`, `class`." },
     { name: "SidebarGroup", type: "Snippet", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
-    { name: "SidebarLink", type: "Snippet", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`, `class`." },
-    { name: "title", type: "Snippet | string", optional: true, defaultValue: "-", description: "Sidebar: header title (when no custom header)." },
-    { name: "header", type: "Snippet", optional: true, defaultValue: "-", description: "Sidebar: custom header content." },
-    { name: "nav", type: "Snippet", optional: true, defaultValue: "-", description: "Sidebar: custom nav content (replaces children)." },
-    { name: "navId", type: "string", optional: true, defaultValue: "-", description: "Sidebar: id for the inner nav." },
-    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Sidebar: footer content." },
-    { name: "controller", type: "ElementController<SidebarController, HTMLElement>", optional: true, defaultValue: "-", description: "Sidebar: bindable engine controller." },
+    { name: "SidebarLink", type: "Snippet", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`." },
     { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." },
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Sidebar.slots = [];
+}
+if (reactComponents.NavigationMenu) {
+  reactComponents.NavigationMenu.props = [
+    { name: "NavigationMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`." },
+    { name: "NavigationMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Item wrapper. Props: `children`, `className`." },
+    { name: "NavigationMenuTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Trigger button for a panel. Props: `children`, `className`." },
+    { name: "NavigationMenuContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Dropdown panel content. Props: `children`, `className`." },
+    { name: "NavigationMenuLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Link inside menu/content. Props: `href`, `current`, `children`, `className`." },
+    { name: "indicator", type: "boolean", optional: true, defaultValue: "false", description: "NavigationMenu: renders the active indicator." },
+    { name: "onOpenChange", type: "(detail: NavigationMenuChangeDetail) => void", optional: true, defaultValue: "-", description: "NavigationMenu: fires when open state changes." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.NavigationMenu.events = [];
+}
+if (svelteComponents.NavigationMenu) {
+  svelteComponents.NavigationMenu.props = [
+    { name: "NavigationMenu", type: "Snippet", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `controller`, `children`, `class`." },
+    { name: "NavigationMenuItem", type: "Snippet", optional: true, defaultValue: "-", description: "Item wrapper. Props: `children`, `class`." },
+    { name: "NavigationMenuTrigger", type: "Snippet", optional: true, defaultValue: "-", description: "Trigger button for a panel. Props: `children`, `class`." },
+    { name: "NavigationMenuContent", type: "Snippet", optional: true, defaultValue: "-", description: "Dropdown panel content. Props: `children`, `class`." },
+    { name: "NavigationMenuLink", type: "Snippet", optional: true, defaultValue: "-", description: "Link inside menu/content. Props: `href`, `current`, `children`, `class`." },
+    { name: "indicator", type: "boolean", optional: true, defaultValue: "false", description: "NavigationMenu: renders the active indicator." },
+    { name: "onOpenChange", type: "(detail: NavigationMenuChangeDetail) => void", optional: true, defaultValue: "-", description: "NavigationMenu: fires when open state changes." },
+    { name: "controller", type: "ElementController<NavigationMenuController, HTMLElement>", optional: true, defaultValue: "-", description: "NavigationMenu: bindable engine controller." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.NavigationMenu.events = [];
 }
 if (svelteComponents.Attachment) {
   svelteComponents.Attachment.props = [
@@ -1652,6 +1679,12 @@ for (const c of Object.values(components)) {
   if (c.name === "Tabs") {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-selected"].includes(a.name));
+  }
+  if (c.name === "Sidebar") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-sidebar-collapsed", "data-sidebar-open", "data-sidebar-toggle"].includes(a.name));
+    const hidden = new Set(["sidebar-group-label-text", "sidebar-backdrop"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }
   if (["Select", "Tabs", "Toast"].includes(c.name)) {
     c.nestedOptions = {};

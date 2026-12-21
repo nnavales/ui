@@ -118,15 +118,15 @@ const shellHtml = (): string => `
   <aside class="sidebar" id="nav" aria-label="Documentation">
     <div class="sidebar-header">
       <span class="sidebar-title heading-2">UI Library</span>
-      <button type="button" class="btn btn-icon btn-ghost" id="docs-collapse" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="nav">${collapseSvg}</button>
+      <button type="button" class="btn btn-icon btn-ghost" id="docs-collapse" data-sidebar-toggle aria-label="Collapse sidebar" aria-expanded="true" aria-controls="nav">${collapseSvg}</button>
+    </div>
+    <div class="sidebar-actions">
+      <button class="sidebar-link" id="docs-theme-toggle" type="button">${themeSvg}<span>Theme</span></button>
+      <button class="sidebar-link" id="docs-lang-toggle" type="button" aria-label="Toggle language">${langSvg}<span>Language: <span id="docs-lang-current">EN</span></span></button>
+      <button class="sidebar-link" id="docs-search" type="button">${searchSvg}<span>Search</span></button>
+      ${frameworkButtonsHtml()}
     </div>
     <nav class="sidebar-nav" id="nav-groups" aria-label="Components">
-      <div class="sidebar-group" id="sidebar-actions">
-        <button class="sidebar-link" id="docs-theme-toggle" type="button">${themeSvg}<span>Theme</span></button>
-        <button class="sidebar-link" id="docs-lang-toggle" type="button" aria-label="Toggle language">${langSvg}<span>Language: <span id="docs-lang-current">EN</span></span></button>
-        <button class="sidebar-link" id="docs-search" type="button">${searchSvg}<span>Search</span></button>
-        ${frameworkButtonsHtml()}
-      </div>
       <div class="sidebar-group">
         <button type="button" class="sidebar-group-label" aria-expanded="true">
           <span class="sidebar-group-label-text">Guides</span>
@@ -1132,6 +1132,7 @@ export function mountDocs(): void {
   const root = document.getElementById("root");
   if (!root) return;
   root.innerHTML = shellHtml();
+  Sidebar.init(root);
 
   const main = root.querySelector<HTMLElement>("#docs-main")!;
   const tocContainer = root.querySelector<HTMLElement>("#docs-toc")!;
@@ -1271,9 +1272,7 @@ export function mountDocs(): void {
   window.addEventListener("popstate", () => renderPage(routeFromUrl()));
 
   const isMobile = (): boolean => window.matchMedia("(max-width: 800px)").matches;
-  const toggleSidebar = (): void => {
-    if (isMobile()) document.body.toggleAttribute("data-sidebar-open");
-    else document.body.toggleAttribute("data-sidebar-collapsed");
+  const syncSidebarButtons = (): void => {
     const expanded = isMobile()
       ? document.body.hasAttribute("data-sidebar-open")
       : !document.body.hasAttribute("data-sidebar-collapsed");
@@ -1281,8 +1280,13 @@ export function mountDocs(): void {
     root.querySelector("#docs-collapse")?.setAttribute("aria-label", expanded ? "Collapse sidebar" : "Expand sidebar");
     root.querySelector("#docs-menu-toggle")?.setAttribute("aria-expanded", String(expanded));
   };
-  root.querySelector("#docs-collapse")?.addEventListener("click", toggleSidebar);
+  const toggleSidebar = (): void => {
+    if (isMobile()) document.body.toggleAttribute("data-sidebar-open");
+    else document.body.toggleAttribute("data-sidebar-collapsed");
+    syncSidebarButtons();
+  };
   root.querySelector("#docs-menu-toggle")?.addEventListener("click", toggleSidebar);
+  root.querySelector("#docs-collapse")?.addEventListener("click", () => window.requestAnimationFrame(syncSidebarButtons));
   root.querySelector("#docs-backdrop")?.addEventListener("click", () => {
     document.body.removeAttribute("data-sidebar-open");
     root.querySelector("#docs-menu-toggle")?.setAttribute("aria-expanded", "false");

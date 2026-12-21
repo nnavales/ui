@@ -6176,12 +6176,11 @@
       ],
       "cssClasses": [
         "sidebar",
-        "sidebar-backdrop",
+        "sidebar-actions",
         "sidebar-footer",
         "sidebar-group",
         "sidebar-group-content",
         "sidebar-group-label",
-        "sidebar-group-label-text",
         "sidebar-header",
         "sidebar-link",
         "sidebar-nav",
@@ -6194,9 +6193,9 @@
           "description": "Application sidebar shell with collapsible groups."
         },
         {
-          "name": "sidebar-backdrop",
+          "name": "sidebar-actions",
           "kind": "Part",
-          "description": "Backdrop part of Sidebar."
+          "description": "Actions part of Sidebar."
         },
         {
           "name": "sidebar-footer",
@@ -6217,11 +6216,6 @@
           "name": "sidebar-group-label",
           "kind": "Part",
           "description": "Group label part of Sidebar."
-        },
-        {
-          "name": "sidebar-group-label-text",
-          "kind": "Part",
-          "description": "Group label text part of Sidebar."
         },
         {
           "name": "sidebar-header",
@@ -6251,35 +6245,6 @@
             "page"
           ],
           "defaultValue": "-"
-        },
-        {
-          "name": "aria-expanded",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-sidebar-collapsed",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "data-sidebar-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
         }
       ],
       "cssVars": [

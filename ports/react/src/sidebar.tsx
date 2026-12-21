@@ -34,7 +34,14 @@ export const Sidebar = forwardRef<
   useUiComponent(hostRef, SidebarEngine, { controllerRef: ref ?? undefined });
 
   const headerContent =
-    header ?? (title ? <span className="sidebar-title">{title}</span> : null);
+    header ?? (title ? (
+      <>
+        <span className="sidebar-title">{title}</span>
+        <button type="button" className="btn btn-icon btn-ghost" data-sidebar-toggle aria-label="Collapse sidebar" aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" /></svg>
+        </button>
+      </>
+    ) : null);
 
   return (
     <aside ref={hostRef} className={cx("sidebar", className)} {...rest}>

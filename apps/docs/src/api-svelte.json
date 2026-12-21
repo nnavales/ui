@@ -1943,7 +1943,7 @@
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `controller`, `class`."
+          "description": "Root aside. Props: `children`, `class`."
         },
         {
           "name": "SidebarGroup",
@@ -1957,49 +1957,7 @@
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Navigation link. Props: `href`, `current`, `children`, `class`."
-        },
-        {
-          "name": "title",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: header title (when no custom header)."
-        },
-        {
-          "name": "header",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: custom header content."
-        },
-        {
-          "name": "nav",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: custom nav content (replaces children)."
-        },
-        {
-          "name": "navId",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: id for the inner nav."
-        },
-        {
-          "name": "footer",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: footer content."
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<SidebarController, HTMLElement>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: bindable engine controller."
+          "description": "Navigation link. Props: `href`, `current`, `children`."
         },
         {
           "name": "children",
@@ -2023,35 +1981,77 @@
     "NavigationMenu": {
       "props": [
         {
+          "name": "NavigationMenu",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Root nav. Props: `indicator`, `onOpenChange`, `controller`, `children`, `class`."
+        },
+        {
+          "name": "NavigationMenuItem",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Item wrapper. Props: `children`, `class`."
+        },
+        {
+          "name": "NavigationMenuTrigger",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Trigger button for a panel. Props: `children`, `class`."
+        },
+        {
+          "name": "NavigationMenuContent",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Dropdown panel content. Props: `children`, `class`."
+        },
+        {
+          "name": "NavigationMenuLink",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Link inside menu/content. Props: `href`, `current`, `children`, `class`."
+        },
+        {
           "name": "indicator",
           "type": "boolean",
           "optional": true,
-          "description": "Renders the animated active-item indicator as the first child.",
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "NavigationMenu: renders the active indicator."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(detail: NavigationMenuChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "NavigationMenu: fires when open state changes."
         },
         {
           "name": "controller",
           "type": "ElementController<NavigationMenuController, HTMLElement>",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "NavigationMenu: bindable engine controller."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onOpenChange",
-          "type": "(detail: NavigationMenuChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },

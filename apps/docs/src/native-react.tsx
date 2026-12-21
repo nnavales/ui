@@ -209,10 +209,31 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "NavigationMenu") {
+    const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
+    return (
+      <NM>
+        <ul className="navigation-menu-list">
+          <NMI>
+            <NMT>Getting started</NMT>
+            <NMC>
+              <NML href="#">Introduction</NML>
+              <NML href="#">Installation</NML>
+            </NMC>
+          </NMI>
+          <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
+        </ul>
+      </NM>
+    );
+  }
   if (component === "Sidebar") {
     const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
     return (
       <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+        <div className="sidebar-actions">
+          <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SL>
+          <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SL>
+        </div>
         <SG label="Getting started" defaultExpanded>
           <SL href="#" current>Introduction</SL>
           <SL href="#">Installation</SL>
@@ -520,10 +541,31 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       content: `${component} content`,
     } as never);
   }
+  if (component === "NavigationMenu") {
+    const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
+    return (
+      <NM>
+        <ul className="navigation-menu-list">
+          <NMI>
+            <NMT>Getting started</NMT>
+            <NMC>
+              <NML href="#">Introduction</NML>
+              <NML href="#">Installation</NML>
+            </NMC>
+          </NMI>
+          <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
+        </ul>
+      </NM>
+    );
+  }
   if (component === "Sidebar") {
     const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
     return (
       <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+        <div className="sidebar-actions">
+          <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SL>
+          <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SL>
+        </div>
         <SG label="Getting started" defaultExpanded>
           <SL href="#" current>Introduction</SL>
           <SL href="#">Installation</SL>
@@ -638,10 +680,31 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Table>
     );
   }
+  if (component === "NavigationMenu") {
+    const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
+    return (
+      <NM>
+        <ul className="navigation-menu-list">
+          <NMI>
+            <NMT>Getting started</NMT>
+            <NMC>
+              <NML href="#">Introduction</NML>
+              <NML href="#">Installation</NML>
+            </NMC>
+          </NMI>
+          <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
+        </ul>
+      </NM>
+    );
+  }
   if (component === "Sidebar") {
     const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
     return (
       <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+        <div className="sidebar-actions">
+          <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SL>
+          <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SL>
+        </div>
         <SG label="Getting started" defaultExpanded>
           <SL href="#" current>Introduction</SL>
           <SL href="#">Installation</SL>
@@ -713,10 +776,31 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Carousel>
     );
   }
+  if (component === "NavigationMenu") {
+    const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
+    return (
+      <NM>
+        <ul className="navigation-menu-list">
+          <NMI>
+            <NMT>Getting started</NMT>
+            <NMC>
+              <NML href="#">Introduction</NML>
+              <NML href="#">Installation</NML>
+            </NMC>
+          </NMI>
+          <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
+        </ul>
+      </NM>
+    );
+  }
   if (component === "Sidebar") {
     const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
     return (
       <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+        <div className="sidebar-actions">
+          <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SL>
+          <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SL>
+        </div>
         <SG label="Getting started" defaultExpanded>
           <SL href="#" current>Introduction</SL>
           <SL href="#">Installation</SL>
@@ -768,6 +852,23 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
           <UiReact.NavigationMenuLink href="#">Docs</UiReact.NavigationMenuLink>
         </UiReact.NavigationMenuItem>
       </UiReact.NavigationMenu>
+    );
+  }
+  if (component === "NavigationMenu") {
+    const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
+    return (
+      <NM>
+        <ul className="navigation-menu-list">
+          <NMI>
+            <NMT>Getting started</NMT>
+            <NMC>
+              <NML href="#">Introduction</NML>
+              <NML href="#">Installation</NML>
+            </NMC>
+          </NMI>
+          <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
+        </ul>
+      </NM>
     );
   }
   if (component === "Sidebar") {

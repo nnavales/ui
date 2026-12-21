@@ -33,10 +33,42 @@ const mountGroup = (group: HTMLElement): (() => void) | null => {
   return () => trigger.removeEventListener("click", onClick);
 };
 
+const isMobile = (): boolean => window.matchMedia("(max-width: 800px)").matches;
+
 export const Sidebar: ComponentApi<HTMLElement, SidebarController> = createComponent(".sidebar", (root) => {
   const cleanups = Array.from(root.querySelectorAll<HTMLElement>(".sidebar-group"))
     .map(mountGroup)
     .filter((fn): fn is () => void => fn !== null);
+
+  let toggle = root.querySelector<HTMLButtonElement>("[data-sidebar-toggle]");
+  if (!toggle) {
+    const header = root.querySelector<HTMLElement>(".sidebar-header");
+    if (header) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "btn btn-icon btn-ghost";
+      toggle.setAttribute("data-sidebar-toggle", "");
+      toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path></svg>';
+      header.append(toggle);
+    }
+  }
+  if (toggle) {
+    const sync = (): void => {
+      const expanded = isMobile()
+        ? document.body.hasAttribute("data-sidebar-open")
+        : !document.body.hasAttribute("data-sidebar-collapsed");
+      toggle!.setAttribute("aria-expanded", String(expanded));
+      toggle!.setAttribute("aria-label", expanded ? "Collapse sidebar" : "Expand sidebar");
+    };
+    const onClick = (): void => {
+      if (isMobile()) document.body.toggleAttribute("data-sidebar-open");
+      else document.body.toggleAttribute("data-sidebar-collapsed");
+      sync();
+    };
+    toggle.addEventListener("click", onClick);
+    sync();
+    cleanups.push(() => toggle!.removeEventListener("click", onClick));
+  }
 
   return {
     destroy(): void {

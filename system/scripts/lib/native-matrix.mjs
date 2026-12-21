@@ -779,15 +779,82 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "NavigationMenu") {
+      cases.length = 0;
+      seen.clear();
+      addCase("NavigationMenu", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<nav class="navigation-menu"><ul class="navigation-menu-list"><li class="navigation-menu-item"><button type="button" class="navigation-menu-trigger">Getting started</button><div class="navigation-menu-content" hidden><a class="navigation-menu-link" href="#">Introduction</a><a class="navigation-menu-link" href="#">Installation</a></div></li><li class="navigation-menu-item"><a class="navigation-menu-link" href="#">Docs</a></li></ul></nav>`;
+        const code = `<nav class="navigation-menu">
+  <ul class="navigation-menu-list">
+    <li class="navigation-menu-item">
+      <button type="button" class="navigation-menu-trigger">Getting started</button>
+      <div class="navigation-menu-content" hidden>
+        <a class="navigation-menu-link" href="#">Introduction</a>
+        <a class="navigation-menu-link" href="#">Installation</a>
+      </div>
+    </li>
+    <li class="navigation-menu-item">
+      <a class="navigation-menu-link" href="#">Docs</a>
+    </li>
+  </ul>
+</nav>`;
+        const react = `import { NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "ui-library/react";
+
+<NavigationMenu>
+  <ul className="navigation-menu-list">
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="#">Introduction</NavigationMenuLink>
+        <NavigationMenuLink href="#">Installation</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <li className="navigation-menu-item">
+      <NavigationMenuLink href="#">Docs</NavigationMenuLink>
+    </li>
+  </ul>
+</NavigationMenu>`;
+        const svelte = `<script>
+  import { NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "ui-library/svelte";
+</script>
+
+<NavigationMenu>
+  <ul class="navigation-menu-list">
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="#">Introduction</NavigationMenuLink>
+        <NavigationMenuLink href="#">Installation</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <li class="navigation-menu-item">
+      <NavigationMenuLink href="#">Docs</NavigationMenuLink>
+    </li>
+  </ul>
+</NavigationMenu>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Sidebar") {
       cases.length = 0;
       seen.clear();
       addCase("Sidebar", null, {}, "base", { frameworkClass: null });
       for (const c of cases) {
-        const html = `<aside class="sidebar" style="position:static;height:auto;min-height:calc(var(--u) * 40);"><div class="sidebar-header"><span class="sidebar-title">Docs</span></div><nav class="sidebar-nav"><div class="sidebar-group"><button type="button" class="sidebar-group-label" aria-expanded="true"><span class="sidebar-group-label-text">Getting started</span></button><div class="sidebar-group-content"><a class="sidebar-link" href="#" aria-current="page">Introduction</a><a class="sidebar-link" href="#">Installation</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-group-label" aria-expanded="false"><span class="sidebar-group-label-text">Components</span></button><div class="sidebar-group-content"><a class="sidebar-link" href="#">Button</a><a class="sidebar-link" href="#">Card</a></div></div></nav><div class="sidebar-footer"><span class="muted">v1.0</span></div></aside>`;
+        const html = `<aside class="sidebar" style="position:static;height:auto;min-height:calc(var(--u) * 40);"><div class="sidebar-header"><span class="sidebar-title">Docs</span></div><div class="sidebar-actions"><a class="sidebar-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg><span>Home</span></a><a class="sidebar-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg><span>Docs</span></a></div><nav class="sidebar-nav"><div class="sidebar-group" data-open><button type="button" class="sidebar-group-label" aria-expanded="true"><span class="sidebar-group-label-text">Getting started</span></button><div class="sidebar-group-content"><a class="sidebar-link" href="#" aria-current="page">Introduction</a><a class="sidebar-link" href="#">Installation</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-group-label" aria-expanded="false"><span class="sidebar-group-label-text">Components</span></button><div class="sidebar-group-content"><a class="sidebar-link" href="#">Button</a><a class="sidebar-link" href="#">Card</a></div></div></nav><div class="sidebar-footer"><span class="muted">v1.0</span></div></aside>`;
         const code = `<aside class="sidebar">
   <div class="sidebar-header">
     <span class="sidebar-title">Docs</span>
+  </div>
+  <div class="sidebar-actions">
+    <a class="sidebar-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg><span>Home</span></a>
+    <a class="sidebar-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg><span>Docs</span></a>
   </div>
   <nav class="sidebar-nav">
     <div class="sidebar-group">
@@ -805,6 +872,10 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         const react = `import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
 
 <Sidebar title="Docs" footer={<span className="muted">v1.0</span>}>
+  <div className="sidebar-actions">
+    <SidebarLink href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SidebarLink>
+    <SidebarLink href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SidebarLink>
+  </div>
   <SidebarGroup label="Getting started" defaultExpanded>
     <SidebarLink href="#" current>Introduction</SidebarLink>
     <SidebarLink href="#">Installation</SidebarLink>
@@ -819,6 +890,10 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
 </script>
 
 <Sidebar title="Docs">
+  <div class="sidebar-actions">
+    <SidebarLink href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg><span>Home</span></SidebarLink>
+    <SidebarLink href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg><span>Docs</span></SidebarLink>
+  </div>
   <SidebarGroup label="Getting started" defaultExpanded>
     <SidebarLink href="#" current>Introduction</SidebarLink>
     <SidebarLink href="#">Installation</SidebarLink>

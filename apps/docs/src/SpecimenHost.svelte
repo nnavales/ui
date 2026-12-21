@@ -383,6 +383,10 @@
   <UiSvelte.Accordion {...props} items={accItems} />
 {:else if componentName === "Sidebar"}
   <UiSvelte.Sidebar title="Docs" style="position:static;height:auto;min-height:calc(var(--u) * 40);">
+    <div class="sidebar-actions">
+      <UiSvelte.SidebarLink href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg><span>Home</span></UiSvelte.SidebarLink>
+      <UiSvelte.SidebarLink href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg><span>Docs</span></UiSvelte.SidebarLink>
+    </div>
     <UiSvelte.SidebarGroup label="Getting started" defaultExpanded>
       <UiSvelte.SidebarLink href="#" current>Introduction</UiSvelte.SidebarLink>
       <UiSvelte.SidebarLink href="#">Installation</UiSvelte.SidebarLink>
@@ -538,6 +542,10 @@
   </UiSvelte.Carousel>
 {:else if componentName === "Sidebar"}
   <UiSvelte.Sidebar title="Docs" style="position:static;height:auto;min-height:calc(var(--u) * 40);">
+    <div class="sidebar-actions">
+      <UiSvelte.SidebarLink href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 22V12h6v10"></path></svg><span>Home</span></UiSvelte.SidebarLink>
+      <UiSvelte.SidebarLink href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg><span>Docs</span></UiSvelte.SidebarLink>
+    </div>
     <UiSvelte.SidebarGroup label="Getting started" defaultExpanded>
       <UiSvelte.SidebarLink href="#" current>Introduction</UiSvelte.SidebarLink>
       <UiSvelte.SidebarLink href="#">Installation</UiSvelte.SidebarLink>

@@ -1902,7 +1902,7 @@
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `className`."
+          "description": "Root aside. Props: `children`, `className`."
         },
         {
           "name": "SidebarGroup",
@@ -1916,42 +1916,7 @@
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Navigation link. Props: `href`, `current`, `children`, `className`."
-        },
-        {
-          "name": "title",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: header title (when no custom header)."
-        },
-        {
-          "name": "header",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: custom header content."
-        },
-        {
-          "name": "nav",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: custom nav content (replaces children)."
-        },
-        {
-          "name": "navId",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: id for the inner nav."
-        },
-        {
-          "name": "footer",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sidebar: footer content."
+          "description": "Navigation link. Props: `href`, `current`, `children`."
         },
         {
           "name": "children",
@@ -1974,28 +1939,70 @@
     "NavigationMenu": {
       "props": [
         {
+          "name": "NavigationMenu",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`."
+        },
+        {
+          "name": "NavigationMenuItem",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Item wrapper. Props: `children`, `className`."
+        },
+        {
+          "name": "NavigationMenuTrigger",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Trigger button for a panel. Props: `children`, `className`."
+        },
+        {
+          "name": "NavigationMenuContent",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Dropdown panel content. Props: `children`, `className`."
+        },
+        {
+          "name": "NavigationMenuLink",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Link inside menu/content. Props: `href`, `current`, `children`, `className`."
+        },
+        {
           "name": "indicator",
           "type": "boolean",
           "optional": true,
-          "description": "Renders the animated active-item indicator as the first child.",
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "NavigationMenu: renders the active indicator."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(detail: NavigationMenuChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "NavigationMenu: fires when open state changes."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onOpenChange",
-          "type": "(detail: NavigationMenuChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [
         {
           "name": "children",
