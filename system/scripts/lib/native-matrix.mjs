@@ -797,7 +797,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         const title = "Sheet title";
         const desc = "Sheet description.";
         const id = `demo-sheet-${sc.title.toLowerCase()}`;
-        const html = `<button type="button" class="btn" data-modal-target="${id}">Open sheet</button>
+        const html = `<button type="button" class="btn modal-open" data-modal-target="${id}">Open sheet</button>
 <aside class="${cls}" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" hidden>
   <div class="sheet-header">
     <h2 class="sheet-title">${title}</h2>
@@ -808,7 +808,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     <button type="button" class="btn btn-secondary modal-close">Close</button>
   </div>
 </aside>`;
-        const code = `<button type="button" class="btn" data-modal-target="${id}">Open sheet</button>
+        const code = `<button type="button" class="btn modal-open" data-modal-target="${id}">Open sheet</button>
 
 <aside class="${cls}" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" hidden>
   <div class="sheet-header">
@@ -882,7 +882,7 @@ const [open, setOpen] = useState(false);
           ? '<div class="dialog-footer"><button type="button" class="btn btn-secondary modal-close">Cancel</button><button type="button" class="btn btn-destructive">Delete</button></div>'
           : '<div class="dialog-footer"><button type="button" class="btn btn-secondary modal-close">Cancel</button><button type="button" class="btn">Continue</button></div>';
         const id = `demo-dialog-${c.title.toLowerCase()}`;
-        const html = `<button type="button" class="btn" data-modal-target="${id}">Open dialog</button>
+        const html = `<button type="button" class="btn modal-open" data-modal-target="${id}">Open dialog</button>
 <div class="${cls}" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" hidden>
   <div class="dialog-header">
     ${icon}
@@ -892,7 +892,7 @@ const [open, setOpen] = useState(false);
   <div class="dialog-content">Dialog content goes here.</div>
   ${footer}
 </div>`;
-        const code = `<button type="button" class="btn" data-modal-target="${id}">Open dialog</button>
+        const code = `<button type="button" class="btn modal-open" data-modal-target="${id}">Open dialog</button>
 
 <div class="${cls}" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" hidden>
   <div class="dialog-header">
@@ -958,7 +958,7 @@ const [open, setOpen] = useState(false);
       seen.clear();
       addCase("Modal", null, {}, "base", { frameworkClass: null });
       for (const c of cases) {
-        const html = `<button type="button" class="btn" data-modal-target="demo-modal">Open modal</button>
+        const html = `<button type="button" class="btn modal-open" data-modal-target="demo-modal">Open modal</button>
 <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Modal" hidden>
   <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
     <div class="card-header">
@@ -971,7 +971,7 @@ const [open, setOpen] = useState(false);
     </div>
   </div>
 </div>`;
-        const code = `<button type="button" class="btn" data-modal-target="demo-modal">Open modal</button>
+        const code = `<button type="button" class="btn modal-open" data-modal-target="demo-modal">Open modal</button>
 
 <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Modal" hidden>
   <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
