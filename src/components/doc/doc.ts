@@ -404,9 +404,10 @@ function renderHeader(header: DocHeader): HTMLElement {
 
 function render(document: DocDocument): HTMLElement {
   const root = h("main", "page");
-  root.append(renderCover(document.metadata ?? {}, document.header.title));
-  root.append(renderHeader(document.header));
-  document.sections.forEach((section, index) => {
+  const header = document.header ?? { title: "" };
+  root.append(renderCover(document.metadata ?? {}, header.title));
+  if (document.header) root.append(renderHeader(document.header));
+  (document.sections ?? []).forEach((section, index) => {
     root.append(renderSection(section, 0, String(index + 1)));
   });
   // Peers initialize with the render: code highlighting and diagram

@@ -98,6 +98,7 @@
 
   const docDocument: DocDocument = {
     metadata: { title: "Quarterly report" },
+    header: { title: "Quarterly report", intro: "Revenue grew this quarter." },
     sections: [
       {
         title: "Summary",
@@ -249,9 +250,9 @@
         { type: "page", label: "Current", current: true },
       ]}
     />
-    <Item href="#" media={checkIcon} title="Deploy finished" description="Build 482 passed all checks." />
-    <Attachment media={checkIcon} title="report.pdf" description="2.4 MB" />
-    <Empty media={checkIcon} title="Nothing here yet" description="Create your first item.">
+    <Item href="#" icon={checkIcon} title="Deploy finished" description="Build 482 passed all checks." />
+    <Attachment icon={checkIcon} title="report.pdf" description="2.4 MB" />
+    <Empty icon={checkIcon} title="Nothing here yet" description="Create your first item.">
       <Button size="sm">Create item</Button>
     </Empty>
     <Field title="Email" htmlFor="demo-email" description="We never share it.">

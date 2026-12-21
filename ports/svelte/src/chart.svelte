@@ -55,13 +55,15 @@
     }
   };
 
-  const hasChrome = (value: ChartConfig): boolean =>
-    value.title !== undefined ||
-    value.description !== undefined ||
-    value.legend === true ||
-    value.expand === true ||
-    (value.controls !== undefined && value.controls.length > 0) ||
-    value.card === true;
+  const hasChrome = (value: ChartConfig | undefined): boolean =>
+    !!value && (
+      value.title !== undefined ||
+      value.description !== undefined ||
+      value.legend === true ||
+      value.expand === true ||
+      (value.controls !== undefined && value.controls.length > 0) ||
+      value.card === true
+    );
 
   const chrome = $derived(hasChrome(config));
 
