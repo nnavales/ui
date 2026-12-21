@@ -2061,8 +2061,8 @@
         "title": "DatePicker",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"date-picker\" data-format=\"PP\">\n  <button type=\"button\" class=\"date-picker-trigger\">\n    <span class=\"date-picker-value\">Pick a date</span>\n    <span class=\"date-picker-chevron\" aria-hidden=\"true\"></span>\n  </button>\n  <div class=\"date-picker-content\" hidden></div>\n</div>",
-          "code": "<div class=\"date-picker\" data-format=\"PP\">\n  <button type=\"button\" class=\"date-picker-trigger\">\n    <span class=\"date-picker-value\">Pick a date</span>\n    <span class=\"date-picker-chevron\" aria-hidden=\"true\"></span>\n  </button>\n  <div class=\"date-picker-content\" hidden></div>\n</div>"
+          "html": "<div class=\"date-picker popover\" data-format=\"PP\">\n  <button class=\"btn date-picker-trigger\" type=\"button\" aria-expanded=\"false\">\n    <span class=\"date-picker-value\">Pick a date</span>\n  </button>\n  <div class=\"popover-content date-picker-content\">\n    <div class=\"date-picker-layout\">\n      <div class=\"date-picker-main\"><div class=\"calendar-basic date-picker-calendar\"></div></div>\n    </div>\n  </div>\n</div>",
+          "code": "<div class=\"date-picker popover\" data-format=\"PP\">\n  <button class=\"btn date-picker-trigger\" type=\"button\" aria-expanded=\"false\">\n    <span class=\"date-picker-value\">Pick a date</span>\n  </button>\n  <div class=\"popover-content date-picker-content\">\n    <div class=\"date-picker-layout\">\n      <div class=\"date-picker-main\"><div class=\"calendar-basic date-picker-calendar\"></div></div>\n    </div>\n  </div>\n</div>"
         },
         "react": {
           "component": "DatePicker",
@@ -2079,6 +2079,33 @@
           },
           "children": null,
           "code": "<script>\n  import { DatePicker } from \"ui-library/svelte\";\n</script>\n\n<DatePicker format=\"PP\" />"
+        }
+      },
+      {
+        "id": "prop-mode-range",
+        "title": "Range",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<div class=\"date-picker popover\" data-mode=\"range\" data-format=\"PP\">\n  <button class=\"btn date-picker-trigger\" type=\"button\" aria-expanded=\"false\">\n    <span class=\"date-picker-value\">Pick a date range</span>\n  </button>\n  <div class=\"popover-content date-picker-content\">\n    <div class=\"date-picker-layout\">\n      <div class=\"date-picker-main\"><div class=\"calendar-basic date-picker-calendar\"></div></div>\n    </div>\n  </div>\n</div>",
+          "code": "<div class=\"date-picker popover\" data-mode=\"range\" data-format=\"PP\">\n  <button class=\"btn date-picker-trigger\" type=\"button\" aria-expanded=\"false\">\n    <span class=\"date-picker-value\">Pick a date range</span>\n  </button>\n  <div class=\"popover-content date-picker-content\">\n    <div class=\"date-picker-layout\">\n      <div class=\"date-picker-main\"><div class=\"calendar-basic date-picker-calendar\"></div></div>\n    </div>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "DatePicker",
+          "props": {
+            "format": "PP",
+            "mode": "range"
+          },
+          "children": null,
+          "code": "import { DatePicker } from \"ui-library/react\";\n\n<DatePicker format=\"PP\" mode=\"range\" />"
+        },
+        "svelte": {
+          "component": "DatePicker",
+          "props": {
+            "format": "PP",
+            "mode": "range"
+          },
+          "children": null,
+          "code": "<script>\n  import { DatePicker } from \"ui-library/svelte\";\n</script>\n\n<DatePicker format=\"PP\" mode=\"range\" />"
         }
       }
     ],

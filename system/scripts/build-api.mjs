@@ -1338,6 +1338,7 @@ if (reactComponents.DatePicker) {
   reactComponents.DatePicker.props = [
     { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
     { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
+    { name: "mode", type: '"single" | "range"', optional: true, defaultValue: '"single"', description: "Selection mode." },
     { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
     { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
     { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
@@ -1761,6 +1762,7 @@ if (reactComponents.DatePicker) {
   reactComponents.DatePicker.props = [
     { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
     { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
+    { name: "mode", type: '"single" | "range"', optional: true, defaultValue: '"single"', description: "Selection mode." },
     { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
     { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
     { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
@@ -1935,6 +1937,7 @@ if (svelteComponents.DatePicker) {
   svelteComponents.DatePicker.props = [
     { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
     { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
+    { name: "mode", type: '"single" | "range"', optional: true, defaultValue: '"single"', description: "Selection mode." },
     { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
     { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
     { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
@@ -2374,7 +2377,7 @@ for (const c of Object.values(components)) {
   }
   if (c.name === "DatePicker") {
     c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "aria-pressed", "data-open", "data-mode"].includes(a.name));
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "aria-pressed", "data-open"].includes(a.name));
   }
   if (c.name === "Calendar") {
     c.options = [];

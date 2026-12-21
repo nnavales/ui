@@ -2629,6 +2629,13 @@
           "description": "Fires when the value changes."
         },
         {
+          "name": "mode",
+          "type": "\"single\" | \"range\"",
+          "optional": true,
+          "defaultValue": "\"single\"",
+          "description": "Selection mode."
+        },
+        {
           "name": "format",
           "type": "string",
           "optional": true,

@@ -1223,34 +1223,34 @@ const [open, setOpen] = useState(false);
       cases.length = 0;
       seen.clear();
       addCase("DatePicker", null, {}, "base", { frameworkClass: null });
+      addCase("Range", null, { mode: "range" }, "variant", { frameworkClass: null });
       for (const c of cases) {
-        const html = `<div class="date-picker" data-format="PP">
-  <button type="button" class="date-picker-trigger">
-    <span class="date-picker-value">Pick a date</span>
-    <span class="date-picker-chevron" aria-hidden="true"></span>
+        const range = c.title === "Range";
+        const modeAttr = range ? ' data-mode="range"' : '';
+        const html = `<div class="date-picker popover"${modeAttr} data-format="PP">
+  <button class="btn date-picker-trigger" type="button" aria-expanded="false">
+    <span class="date-picker-value">${range ? "Pick a date range" : "Pick a date"}</span>
   </button>
-  <div class="date-picker-content" hidden></div>
+  <div class="popover-content date-picker-content">
+    <div class="date-picker-layout">
+      <div class="date-picker-main"><div class="calendar-basic date-picker-calendar"></div></div>
+    </div>
+  </div>
 </div>`;
-        const code = `<div class="date-picker" data-format="PP">
-  <button type="button" class="date-picker-trigger">
-    <span class="date-picker-value">Pick a date</span>
-    <span class="date-picker-chevron" aria-hidden="true"></span>
-  </button>
-  <div class="date-picker-content" hidden></div>
-</div>`;
+        const code = html;
         const react = `import { DatePicker } from "ui-library/react";
 
-<DatePicker format="PP" />`;
+<DatePicker format="PP"${range ? ' mode="range"' : ""} />`;
         const svelte = `<script>
   import { DatePicker } from "ui-library/svelte";
 </script>
 
-<DatePicker format="PP" />`;
+<DatePicker format="PP"${range ? ' mode="range"' : ""} />`;
         c.vanilla = { html, code };
         c.react.children = null;
         c.svelte.children = null;
-        c.react.props = { format: "PP" };
-        c.svelte.props = { format: "PP" };
+        c.react.props = range ? { format: "PP", mode: "range" } : { format: "PP" };
+        c.svelte.props = range ? { format: "PP", mode: "range" } : { format: "PP" };
         c.react.code = react;
         c.svelte.code = svelte;
       }
