@@ -16,7 +16,9 @@ let uid = 0;
 const targetNode = (event: Event): Node | null => (event.target instanceof Node ? event.target : null);
 
 export const DropdownMenu = createComponent<HTMLElement, DropdownMenuController>(".dropdown-menu", (menu) => {
- const trigger = menu.querySelector<HTMLElement>(".dropdown-menu-trigger");
+ const trigger = menu.querySelector<HTMLElement>(".dropdown-menu-trigger")
+  || Array.from(menu.children).find((el): el is HTMLElement => el instanceof HTMLElement && !el.classList.contains("dropdown-menu-content")) as HTMLElement | undefined
+  || null;
  const content = menu.querySelector<HTMLElement>(":scope > .dropdown-menu-content");
  if (!trigger || !content) return {
  open() {},
