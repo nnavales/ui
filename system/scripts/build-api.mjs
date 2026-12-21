@@ -9,11 +9,13 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript5";
 import { buildCanonicalMatrix, generateSvelteAutoFixtures } from "./lib/native-matrix.mjs";
+import { buildChartDocs } from "./lib/chart-api.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const REACT_SRC = resolve(ROOT, "ports/react/src");
 const CORE_SRC = resolve(ROOT, "src");
 const OUT = resolve(ROOT, "apps/docs/src/api.json");
+const chartDocs = buildChartDocs(ROOT);
 
 const printNode = (node) => node.getText();
 
@@ -1483,6 +1485,7 @@ for (const [name, c] of Object.entries(reactComponents)) {
   c.props = propsArr;
 }
 
+if (reactComponents.Chart) reactComponents.Chart.chart = chartDocs;
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-react.json"),
   JSON.stringify({ version: pkgVersion(), components: reactComponents }, null, 2),
@@ -2191,6 +2194,7 @@ for (const [name, c] of Object.entries(svelteComponents)) {
   }
   c.props = propsArr;
 }
+if (svelteComponents.Chart) svelteComponents.Chart.chart = chartDocs;
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-svelte.json"),
   JSON.stringify({ version: pkgVersion(), components: svelteComponents }, null, 2),
@@ -2389,7 +2393,8 @@ for (const c of Object.values(components)) {
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted"].includes(a.name));
   }
   if (c.name === "Chart") {
-    c.options = [];
+    c.options = chartDocs.config;
+    c.chart = chartDocs;
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed", "data-value"].includes(a.name));
     const hidden = new Set(["chart-card-error", "chart-card-control", "chart-card-control-label", "chart-card-controls", "chart-card-desc", "chart-card-expand", "chart-card-header", "chart-card-legend", "chart-card-legend-item", "chart-card-legend-strip", "chart-card-modal", "chart-card-modal-panel", "chart-card-title"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
@@ -2418,6 +2423,7 @@ for (const c of Object.values(components)) {
     const hidden = new Set(["pele-error", "mermaid-error"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+    c.cssVars = (c.cssVars || []).filter((v) => !String(v.name || "").startsWith("--pele-"));
   }
   if (c.name === "CodeBlock") {
     c.options = [];
