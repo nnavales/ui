@@ -666,15 +666,31 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "Sheet") {
     return <SheetSpecimen props={spec.props} />;
   }
-  if (component === "Popover" || component === "Tooltip" || component === "HoverCard") {
+  if (component === "Tooltip") {
     const C = (UiReact as unknown as Record<string, unknown>)[component];
     if (!C) return null;
-    const triggerLabel = component === "Tooltip" ? "Hover me" : "Trigger";
-    const content = component === "Tooltip" ? "Tooltip content" : `${component} content`;
     return createElement(C as never, {
       ...spec.props,
-      trigger: <Button variant="secondary">{triggerLabel}</Button>,
-      content,
+      trigger: <Button variant="secondary">Hover me</Button>,
+      content: "Tooltip content",
+    } as never);
+  }
+  if (component === "Popover") {
+    const C = (UiReact as unknown as Record<string, unknown>)[component];
+    if (!C) return null;
+    return createElement(C as never, {
+      ...spec.props,
+      trigger: <Button variant="secondary">Open popover</Button>,
+      content: "Popover content",
+    } as never);
+  }
+  if (component === "HoverCard") {
+    const C = (UiReact as unknown as Record<string, unknown>)[component];
+    if (!C) return null;
+    return createElement(C as never, {
+      ...spec.props,
+      trigger: <a className="link" href="#">@nahuel</a>,
+      content: <><strong>Nahuel</strong><p className="muted">Building UI components.</p></>,
     } as never);
   }
   if (component === "Carousel") {

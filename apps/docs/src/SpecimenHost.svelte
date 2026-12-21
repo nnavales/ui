@@ -431,14 +431,21 @@
   ]) as any[]}
   {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
   <UiSvelte.Accordion {...props} items={accItems} />
-{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
-  {@const C = Resolved as any}
-  <C {...props}>
-    {#snippet trigger()}
-      <UiSvelte.Button variant="secondary">{componentName === "Tooltip" ? "Hover me" : `Open ${componentName.toLowerCase()}`}</UiSvelte.Button>
-    {/snippet}
-    {#snippet content()}{componentName === "Tooltip" ? "Tooltip content" : `${componentName} content.`}{/snippet}
-  </C>
+{:else if componentName === "Tooltip"}
+  <UiSvelte.Tooltip {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Hover me</UiSvelte.Button>{/snippet}
+    {#snippet content()}Tooltip content{/snippet}
+  </UiSvelte.Tooltip>
+{:else if componentName === "Popover"}
+  <UiSvelte.Popover {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open popover</UiSvelte.Button>{/snippet}
+    {#snippet content()}Popover content{/snippet}
+  </UiSvelte.Popover>
+{:else if componentName === "HoverCard"}
+  <UiSvelte.HoverCard {...props}>
+    {#snippet trigger()}<a class="link" href="#">@nahuel</a>{/snippet}
+    {#snippet content()}<strong>Nahuel</strong><p class="muted">Building UI components.</p>{/snippet}
+  </UiSvelte.HoverCard>
 {:else if componentName === "Carousel"}
   <UiSvelte.Carousel>
     <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
@@ -643,14 +650,21 @@
     <UiSvelte.CarouselItem>Slide 1</UiSvelte.CarouselItem>
     <UiSvelte.CarouselItem>Slide 2</UiSvelte.CarouselItem>
   </UiSvelte.Carousel>
-{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
-  {@const C = Resolved as any}
-  <C {...props}>
-    {#snippet trigger()}
-      <UiSvelte.Button variant="secondary">{componentName === "Tooltip" ? "Hover me" : `Open ${componentName.toLowerCase()}`}</UiSvelte.Button>
-    {/snippet}
-    {#snippet content()}{componentName === "Tooltip" ? "Tooltip content" : `${componentName} content.`}{/snippet}
-  </C>
+{:else if componentName === "Tooltip"}
+  <UiSvelte.Tooltip {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Hover me</UiSvelte.Button>{/snippet}
+    {#snippet content()}Tooltip content{/snippet}
+  </UiSvelte.Tooltip>
+{:else if componentName === "Popover"}
+  <UiSvelte.Popover {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open popover</UiSvelte.Button>{/snippet}
+    {#snippet content()}Popover content{/snippet}
+  </UiSvelte.Popover>
+{:else if componentName === "HoverCard"}
+  <UiSvelte.HoverCard {...props}>
+    {#snippet trigger()}<a class="link" href="#">@nahuel</a>{/snippet}
+    {#snippet content()}<strong>Nahuel</strong><p class="muted">Building UI components.</p>{/snippet}
+  </UiSvelte.HoverCard>
 {:else if componentName === "Carousel"}
   <UiSvelte.Carousel>
     <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
@@ -757,14 +771,21 @@
     {/snippet}
     <UiSvelte.ContextMenuItem>Action</UiSvelte.ContextMenuItem>
   </UiSvelte.ContextMenu>
-{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
-  {@const C = Resolved as any}
-  <C {...props}>
-    {#snippet trigger()}
-      <UiSvelte.Button variant="secondary">{componentName === "Tooltip" ? "Hover me" : `Open ${componentName.toLowerCase()}`}</UiSvelte.Button>
-    {/snippet}
-    {#snippet content()}{componentName === "Tooltip" ? "Tooltip content" : `${componentName} content.`}{/snippet}
-  </C>
+{:else if componentName === "Tooltip"}
+  <UiSvelte.Tooltip {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Hover me</UiSvelte.Button>{/snippet}
+    {#snippet content()}Tooltip content{/snippet}
+  </UiSvelte.Tooltip>
+{:else if componentName === "Popover"}
+  <UiSvelte.Popover {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open popover</UiSvelte.Button>{/snippet}
+    {#snippet content()}Popover content{/snippet}
+  </UiSvelte.Popover>
+{:else if componentName === "HoverCard"}
+  <UiSvelte.HoverCard {...props}>
+    {#snippet trigger()}<a class="link" href="#">@nahuel</a>{/snippet}
+    {#snippet content()}<strong>Nahuel</strong><p class="muted">Building UI components.</p>{/snippet}
+  </UiSvelte.HoverCard>
 {:else if componentName === "Carousel"}
   <UiSvelte.Carousel>
     <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
@@ -794,14 +815,21 @@
       <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
     </UiSvelte.NavigationMenuItem>
   </UiSvelte.NavigationMenu>
-{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
-  {@const C = Resolved as any}
-  <C {...props}>
-    {#snippet trigger()}
-      <UiSvelte.Button variant="secondary">{componentName === "Tooltip" ? "Hover me" : `Open ${componentName.toLowerCase()}`}</UiSvelte.Button>
-    {/snippet}
-    {#snippet content()}{componentName === "Tooltip" ? "Tooltip content" : `${componentName} content.`}{/snippet}
-  </C>
+{:else if componentName === "Tooltip"}
+  <UiSvelte.Tooltip {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Hover me</UiSvelte.Button>{/snippet}
+    {#snippet content()}Tooltip content{/snippet}
+  </UiSvelte.Tooltip>
+{:else if componentName === "Popover"}
+  <UiSvelte.Popover {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open popover</UiSvelte.Button>{/snippet}
+    {#snippet content()}Popover content{/snippet}
+  </UiSvelte.Popover>
+{:else if componentName === "HoverCard"}
+  <UiSvelte.HoverCard {...props}>
+    {#snippet trigger()}<a class="link" href="#">@nahuel</a>{/snippet}
+    {#snippet content()}<strong>Nahuel</strong><p class="muted">Building UI components.</p>{/snippet}
+  </UiSvelte.HoverCard>
 {:else if componentName === "Carousel"}
   <UiSvelte.Carousel>
     <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
