@@ -482,29 +482,13 @@ const initVanillaContainer = (container: HTMLElement, componentName: string): vo
 
   if (componentName === "Chart") {
     const ChartApi = (uiLibrary as Record<string, {
-      mount?: (container: HTMLElement, config: unknown) => unknown;
-      create?: (config: unknown) => HTMLElement;
       init?: (root: ParentNode) => unknown;
     }>)["Chart"];
-    container.querySelectorAll<HTMLElement>(".chart-card-canvas, [data-chart], [data-chart-preset]").forEach((target) => {
-      if (target.dataset.chartMounted === "true") return;
-      try {
-        const preset = target.dataset.chartPreset || "line";
-        const config = {
-          preset,
-          data: { labels: ["Jan", "Feb", "Mar"], series: [{ name: "Sales", data: [40, 65, 50] }] },
-        };
-        if (typeof ChartApi?.mount === "function") {
-          ChartApi.mount(target, config);
-        } else if (typeof ChartApi?.create === "function") {
-          const el = ChartApi.create(config);
-          target.replaceWith(el);
-        }
-        target.dataset.chartMounted = "true";
-      } catch {
-        // Guard against mount errors in docs.
-      }
-    });
+    try {
+      ChartApi?.init?.(container);
+    } catch {
+      // Guard against mount errors in docs.
+    }
     return;
   }
 
@@ -689,7 +673,7 @@ const mountComponentMatrix = async (
     const picked: MatrixCase[] = [];
     if (base) picked.push(base);
 
-    if (componentName === "Chart") {
+    if (componentName === "Chart" || componentName === "CodeBlock") {
       for (const c of cases) {
         if (!picked.some((p) => p.id === c.id)) picked.push(c);
       }
