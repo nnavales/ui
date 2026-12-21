@@ -5653,20 +5653,20 @@
         "title": "Sidebar",
         "kind": "base",
         "vanilla": {
-          "html": "<aside class=\"sidebar\" style=\"min-height:calc(var(--u) * 40);\"><nav class=\"sidebar-nav\"><div class=\"sidebar-group\"><a class=\"sidebar-link active\" href=\"#\">Dashboard</a><a class=\"sidebar-link\" href=\"#\">Settings</a></div></nav></aside>",
-          "code": "<aside class=\"sidebar\" style=\"min-height:calc(var(--u) * 40);\"><nav class=\"sidebar-nav\"><div class=\"sidebar-group\"><a class=\"sidebar-link active\" href=\"#\">Dashboard</a><a class=\"sidebar-link\" href=\"#\">Settings</a></div></nav></aside>\n\n<script>\n  import { Sidebar } from \"ui-library\";\n  Sidebar.init(document);\n</script>"
+          "html": "<aside class=\"sidebar\" style=\"position:static;height:auto;min-height:calc(var(--u) * 40);\"><div class=\"sidebar-header\"><span class=\"sidebar-title\">Docs</span></div><nav class=\"sidebar-nav\"><div class=\"sidebar-group\"><button type=\"button\" class=\"sidebar-group-label\" aria-expanded=\"true\"><span class=\"sidebar-group-label-text\">Getting started</span></button><div class=\"sidebar-group-content\"><a class=\"sidebar-link\" href=\"#\" aria-current=\"page\">Introduction</a><a class=\"sidebar-link\" href=\"#\">Installation</a></div></div><div class=\"sidebar-group\"><button type=\"button\" class=\"sidebar-group-label\" aria-expanded=\"false\"><span class=\"sidebar-group-label-text\">Components</span></button><div class=\"sidebar-group-content\"><a class=\"sidebar-link\" href=\"#\">Button</a><a class=\"sidebar-link\" href=\"#\">Card</a></div></div></nav><div class=\"sidebar-footer\"><span class=\"muted\">v1.0</span></div></aside>",
+          "code": "<aside class=\"sidebar\">\n  <div class=\"sidebar-header\">\n    <span class=\"sidebar-title\">Docs</span>\n  </div>\n  <nav class=\"sidebar-nav\">\n    <div class=\"sidebar-group\">\n      <button type=\"button\" class=\"sidebar-group-label\" aria-expanded=\"true\">\n        <span class=\"sidebar-group-label-text\">Getting started</span>\n      </button>\n      <div class=\"sidebar-group-content\">\n        <a class=\"sidebar-link\" href=\"#\" aria-current=\"page\">Introduction</a>\n        <a class=\"sidebar-link\" href=\"#\">Installation</a>\n      </div>\n    </div>\n  </nav>\n  <div class=\"sidebar-footer\"><span class=\"muted\">v1.0</span></div>\n</aside>"
         },
         "react": {
           "component": "Sidebar",
           "props": {},
-          "children": "Content",
-          "code": "import { Sidebar } from \"ui-library/react\";\n\n<Sidebar>Content</Sidebar>"
+          "children": null,
+          "code": "import { Sidebar, SidebarGroup, SidebarLink } from \"ui-library/react\";\n\n<Sidebar title=\"Docs\" footer={<span className=\"muted\">v1.0</span>}>\n  <SidebarGroup label=\"Getting started\" defaultExpanded>\n    <SidebarLink href=\"#\" current>Introduction</SidebarLink>\n    <SidebarLink href=\"#\">Installation</SidebarLink>\n  </SidebarGroup>\n  <SidebarGroup label=\"Components\">\n    <SidebarLink href=\"#\">Button</SidebarLink>\n    <SidebarLink href=\"#\">Card</SidebarLink>\n  </SidebarGroup>\n</Sidebar>"
         },
         "svelte": {
           "component": "Sidebar",
           "props": {},
           "children": null,
-          "code": "<script>\n  import { Sidebar } from \"ui-library/svelte\";\n</script>\n\n<Sidebar />"
+          "code": "<script>\n  import { Sidebar, SidebarGroup, SidebarLink } from \"ui-library/svelte\";\n</script>\n\n<Sidebar title=\"Docs\">\n  <SidebarGroup label=\"Getting started\" defaultExpanded>\n    <SidebarLink href=\"#\" current>Introduction</SidebarLink>\n    <SidebarLink href=\"#\">Installation</SidebarLink>\n  </SidebarGroup>\n  <SidebarGroup label=\"Components\">\n    <SidebarLink href=\"#\">Button</SidebarLink>\n    <SidebarLink href=\"#\">Card</SidebarLink>\n  </SidebarGroup>\n  {#snippet footer()}<span class=\"muted\">v1.0</span>{/snippet}\n</Sidebar>"
         }
       }
     ],

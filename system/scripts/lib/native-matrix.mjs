@@ -779,6 +779,65 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Sidebar") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Sidebar", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<aside class="sidebar" style="position:static;height:auto;min-height:calc(var(--u) * 40);"><div class="sidebar-header"><span class="sidebar-title">Docs</span></div><nav class="sidebar-nav"><div class="sidebar-group"><button type="button" class="sidebar-group-label" aria-expanded="true"><span class="sidebar-group-label-text">Getting started</span></button><div class="sidebar-group-content"><a class="sidebar-link" href="#" aria-current="page">Introduction</a><a class="sidebar-link" href="#">Installation</a></div></div><div class="sidebar-group"><button type="button" class="sidebar-group-label" aria-expanded="false"><span class="sidebar-group-label-text">Components</span></button><div class="sidebar-group-content"><a class="sidebar-link" href="#">Button</a><a class="sidebar-link" href="#">Card</a></div></div></nav><div class="sidebar-footer"><span class="muted">v1.0</span></div></aside>`;
+        const code = `<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-title">Docs</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-group">
+      <button type="button" class="sidebar-group-label" aria-expanded="true">
+        <span class="sidebar-group-label-text">Getting started</span>
+      </button>
+      <div class="sidebar-group-content">
+        <a class="sidebar-link" href="#" aria-current="page">Introduction</a>
+        <a class="sidebar-link" href="#">Installation</a>
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer"><span class="muted">v1.0</span></div>
+</aside>`;
+        const react = `import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
+
+<Sidebar title="Docs" footer={<span className="muted">v1.0</span>}>
+  <SidebarGroup label="Getting started" defaultExpanded>
+    <SidebarLink href="#" current>Introduction</SidebarLink>
+    <SidebarLink href="#">Installation</SidebarLink>
+  </SidebarGroup>
+  <SidebarGroup label="Components">
+    <SidebarLink href="#">Button</SidebarLink>
+    <SidebarLink href="#">Card</SidebarLink>
+  </SidebarGroup>
+</Sidebar>`;
+        const svelte = `<script>
+  import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/svelte";
+</script>
+
+<Sidebar title="Docs">
+  <SidebarGroup label="Getting started" defaultExpanded>
+    <SidebarLink href="#" current>Introduction</SidebarLink>
+    <SidebarLink href="#">Installation</SidebarLink>
+  </SidebarGroup>
+  <SidebarGroup label="Components">
+    <SidebarLink href="#">Button</SidebarLink>
+    <SidebarLink href="#">Card</SidebarLink>
+  </SidebarGroup>
+  {#snippet footer()}<span class="muted">v1.0</span>{/snippet}
+</Sidebar>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Pagination") {
       cases.length = 0;
       seen.clear();

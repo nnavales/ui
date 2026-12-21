@@ -209,6 +209,21 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "Sidebar") {
+    const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
+    return (
+      <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+        <SG label="Getting started" defaultExpanded>
+          <SL href="#" current>Introduction</SL>
+          <SL href="#">Installation</SL>
+        </SG>
+        <SG label="Components">
+          <SL href="#">Button</SL>
+          <SL href="#">Card</SL>
+        </SG>
+      </S>
+    );
+  }
   if (component === "Pagination") {
     const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
     const simple = (spec.props as any).__case === "simple";
@@ -505,6 +520,21 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       content: `${component} content`,
     } as never);
   }
+  if (component === "Sidebar") {
+    const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
+    return (
+      <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+        <SG label="Getting started" defaultExpanded>
+          <SL href="#" current>Introduction</SL>
+          <SL href="#">Installation</SL>
+        </SG>
+        <SG label="Components">
+          <SL href="#">Button</SL>
+          <SL href="#">Card</SL>
+        </SG>
+      </S>
+    );
+  }
   if (component === "Pagination") {
     const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
     const simple = (spec.props as any).__case === "simple";
@@ -608,6 +638,21 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Table>
     );
   }
+  if (component === "Sidebar") {
+    const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
+    return (
+      <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+        <SG label="Getting started" defaultExpanded>
+          <SL href="#" current>Introduction</SL>
+          <SL href="#">Installation</SL>
+        </SG>
+        <SG label="Components">
+          <SL href="#">Button</SL>
+          <SL href="#">Card</SL>
+        </SG>
+      </S>
+    );
+  }
   if (component === "Pagination") {
     const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
     const simple = (spec.props as any).__case === "simple";
@@ -666,6 +711,21 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
         <UiReact.CarouselItem>Slide 1</UiReact.CarouselItem>
         <UiReact.CarouselItem>Slide 2</UiReact.CarouselItem>
       </UiReact.Carousel>
+    );
+  }
+  if (component === "Sidebar") {
+    const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
+    return (
+      <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+        <SG label="Getting started" defaultExpanded>
+          <SL href="#" current>Introduction</SL>
+          <SL href="#">Installation</SL>
+        </SG>
+        <SG label="Components">
+          <SL href="#">Button</SL>
+          <SL href="#">Card</SL>
+        </SG>
+      </S>
     );
   }
   if (component === "Pagination") {

@@ -1221,6 +1221,21 @@ if (reactComponents.Pagination) {
   ];
   reactComponents.Pagination.slots = [];
 }
+if (reactComponents.Sidebar) {
+  reactComponents.Sidebar.props = [
+    { name: "Sidebar", type: "ReactNode", optional: true, defaultValue: "-", description: "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `className`." },
+    { name: "SidebarGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
+    { name: "SidebarLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`, `className`." },
+    { name: "title", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: header title (when no custom header)." },
+    { name: "header", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: custom header content." },
+    { name: "nav", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: custom nav content (replaces children)." },
+    { name: "navId", type: "string", optional: true, defaultValue: "-", description: "Sidebar: id for the inner nav." },
+    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: footer content." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Sidebar.slots = [];
+}
 
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-react.json"),
@@ -1373,6 +1388,37 @@ if (svelteComponents.Pagination) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Pagination.slots = [];
+}
+if (reactComponents.Sidebar) {
+  reactComponents.Sidebar.props = [
+    { name: "Sidebar", type: "ReactNode", optional: true, defaultValue: "-", description: "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `className`." },
+    { name: "SidebarGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
+    { name: "SidebarLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`, `className`." },
+    { name: "title", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: header title (when no custom header)." },
+    { name: "header", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: custom header content." },
+    { name: "nav", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: custom nav content (replaces children)." },
+    { name: "navId", type: "string", optional: true, defaultValue: "-", description: "Sidebar: id for the inner nav." },
+    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Sidebar: footer content." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Sidebar.slots = [];
+}
+if (svelteComponents.Sidebar) {
+  svelteComponents.Sidebar.props = [
+    { name: "Sidebar", type: "Snippet", optional: true, defaultValue: "-", description: "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `controller`, `class`." },
+    { name: "SidebarGroup", type: "Snippet", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
+    { name: "SidebarLink", type: "Snippet", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`, `class`." },
+    { name: "title", type: "Snippet | string", optional: true, defaultValue: "-", description: "Sidebar: header title (when no custom header)." },
+    { name: "header", type: "Snippet", optional: true, defaultValue: "-", description: "Sidebar: custom header content." },
+    { name: "nav", type: "Snippet", optional: true, defaultValue: "-", description: "Sidebar: custom nav content (replaces children)." },
+    { name: "navId", type: "string", optional: true, defaultValue: "-", description: "Sidebar: id for the inner nav." },
+    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Sidebar: footer content." },
+    { name: "controller", type: "ElementController<SidebarController, HTMLElement>", optional: true, defaultValue: "-", description: "Sidebar: bindable engine controller." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Sidebar.slots = [];
 }
 if (svelteComponents.Attachment) {
   svelteComponents.Attachment.props = [

@@ -381,6 +381,18 @@
   ]) as any[]}
   {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
   <UiSvelte.Accordion {...props} items={accItems} />
+{:else if componentName === "Sidebar"}
+  <UiSvelte.Sidebar title="Docs" style="position:static;height:auto;min-height:calc(var(--u) * 40);">
+    <UiSvelte.SidebarGroup label="Getting started" defaultExpanded>
+      <UiSvelte.SidebarLink href="#" current>Introduction</UiSvelte.SidebarLink>
+      <UiSvelte.SidebarLink href="#">Installation</UiSvelte.SidebarLink>
+    </UiSvelte.SidebarGroup>
+    <UiSvelte.SidebarGroup label="Components">
+      <UiSvelte.SidebarLink href="#">Button</UiSvelte.SidebarLink>
+      <UiSvelte.SidebarLink href="#">Card</UiSvelte.SidebarLink>
+    </UiSvelte.SidebarGroup>
+    {#snippet footer()}<span class="muted">v1.0</span>{/snippet}
+  </UiSvelte.Sidebar>
 {:else if componentName === "Pagination"}
   <UiSvelte.Pagination>
     <UiSvelte.PaginationContent>
@@ -524,6 +536,18 @@
     <UiSvelte.CarouselItem>Slide 1</UiSvelte.CarouselItem>
     <UiSvelte.CarouselItem>Slide 2</UiSvelte.CarouselItem>
   </UiSvelte.Carousel>
+{:else if componentName === "Sidebar"}
+  <UiSvelte.Sidebar title="Docs" style="position:static;height:auto;min-height:calc(var(--u) * 40);">
+    <UiSvelte.SidebarGroup label="Getting started" defaultExpanded>
+      <UiSvelte.SidebarLink href="#" current>Introduction</UiSvelte.SidebarLink>
+      <UiSvelte.SidebarLink href="#">Installation</UiSvelte.SidebarLink>
+    </UiSvelte.SidebarGroup>
+    <UiSvelte.SidebarGroup label="Components">
+      <UiSvelte.SidebarLink href="#">Button</UiSvelte.SidebarLink>
+      <UiSvelte.SidebarLink href="#">Card</UiSvelte.SidebarLink>
+    </UiSvelte.SidebarGroup>
+    {#snippet footer()}<span class="muted">v1.0</span>{/snippet}
+  </UiSvelte.Sidebar>
 {:else if componentName === "Pagination"}
   <UiSvelte.Pagination {...props}>
     <UiSvelte.PaginationContent>

@@ -1939,47 +1939,85 @@
     "Sidebar": {
       "props": [
         {
+          "name": "Sidebar",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `controller`, `class`."
+        },
+        {
+          "name": "SidebarGroup",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`."
+        },
+        {
+          "name": "SidebarLink",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Navigation link. Props: `href`, `current`, `children`, `class`."
+        },
+        {
+          "name": "title",
+          "type": "Snippet | string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sidebar: header title (when no custom header)."
+        },
+        {
+          "name": "header",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sidebar: custom header content."
+        },
+        {
+          "name": "nav",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sidebar: custom nav content (replaces children)."
+        },
+        {
           "name": "navId",
           "type": "string",
           "optional": true,
-          "description": "Id applied to the inner `<nav>` element.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Sidebar: id for the inner nav."
+        },
+        {
+          "name": "footer",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sidebar: footer content."
         },
         {
           "name": "controller",
           "type": "ElementController<SidebarController, HTMLElement>",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Sidebar: bindable engine controller."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "title",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "header",
-          "type": "Snippet"
-        },
-        {
-          "name": "nav",
-          "type": "Snippet"
-        },
-        {
-          "name": "footer",
-          "type": "Snippet"
-        }
-      ],
+      "slots": [],
       "controller": true
     },
     "NavigationMenu": {

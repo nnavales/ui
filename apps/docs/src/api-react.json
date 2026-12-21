@@ -1898,44 +1898,78 @@
     "Sidebar": {
       "props": [
         {
+          "name": "Sidebar",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Root aside. Props: `title`, `header`, `children`, `nav`, `navId`, `footer`, `className`."
+        },
+        {
+          "name": "SidebarGroup",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`."
+        },
+        {
+          "name": "SidebarLink",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Navigation link. Props: `href`, `current`, `children`, `className`."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sidebar: header title (when no custom header)."
+        },
+        {
+          "name": "header",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sidebar: custom header content."
+        },
+        {
+          "name": "nav",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sidebar: custom nav content (replaces children)."
+        },
+        {
           "name": "navId",
           "type": "string",
           "optional": true,
-          "description": "Id applied to the inner `<nav>` element.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Sidebar: id for the inner nav."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sidebar: footer content."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "title",
-          "type": "ReactNode"
-        },
-        {
-          "name": "header",
-          "type": "ReactNode"
-        },
-        {
-          "name": "children",
-          "type": "ReactNode"
-        },
-        {
-          "name": "nav",
-          "type": "ReactNode"
-        },
-        {
-          "name": "footer",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "NavigationMenu": {
       "props": [
