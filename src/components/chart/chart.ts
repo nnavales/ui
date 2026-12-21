@@ -8,7 +8,7 @@ import { register as registerCore1 } from "./catalog-core-1.js";
 import { register as registerCore2 } from "./catalog-core-2.js";
 import { register as registerAdvanced } from "./catalog-advanced.js";
 import { createComponent, type ComponentApi } from "../../internal/component.js";
-import { stylize } from "./chart-style.js";
+import { stylize, geometryOf, CHART_GEOMETRY_KEYS, type ChartGeometry } from "./chart-style.js";
 import { findAll } from "../../internal/dom.js";
 
 type OptionPrimitive = string | number | boolean | null | undefined;
@@ -88,8 +88,22 @@ export type ChartCommonOptions = {
  expand?: boolean;
  /** Show data labels on series that support them (bar, pie). */
  labels?: boolean;
- /** Bar thickness (px or category percentage). Overrides the slim default cap. */
+ /** Bar, column and box thickness (px or category percentage). Applies to bar presets, waterfall, candlestick, boxplot and histogram. */
  barWidth?: number | string;
+ /** Line, area and radar stroke width in px. */
+ lineWidth?: number;
+ /** Point diameter in px. For bubble series, scales the largest bubble. */
+ symbolSize?: number;
+ /** Pie ring thickness in percentage points of the chart radius. */
+ ringWidth?: number;
+ /** Gauge arc thickness in px. */
+ gaugeWidth?: number;
+ /** Sankey node width in px. */
+ nodeWidth?: number;
+ /** Gap between adjacent shapes in px (funnel steps, treemap tiles, sankey nodes). */
+ gapWidth?: number;
+ /** Border width in px for outlined shapes (heatmap, map, treemap, boxplot, candlestick, funnel, pie, scatter). */
+ borderWidth?: number;
  /** Override theme color tokens by name, e.g. { chart1: "#f00" }. */
  colors?: TokenOverrides | null;
  /** Replace the categorical palette. */
@@ -139,6 +153,7 @@ type ChartUI = {
  radius(): number;
  withAlpha(color: unknown, alpha: number): string;
  palette(): string[] | null;
+ geometry(): ChartGeometry;
  charts(count: number): string[];
 };
 
@@ -196,6 +211,7 @@ function readTokens(root?: Element): Tokens {
 
 let tokens: Tokens = {};
 let scopedTokens: ScopedTokens | null = null;
+let scopedGeometry: ChartGeometry = {};
 let currentRoot: Element | null = null;
 let tokenGen = 0;
 const tokenCache = new WeakMap<Element, { gen: number; tokens: Tokens }>();
@@ -223,7 +239,7 @@ interface CanvasState {
  signature: string;
  preset?: { id: string; data: unknown; colors?: TokenOverrides | null; palette?: string[] | null; legend?: boolean };
  showLabels?: boolean;
- barWidth?: number | string;
+ geometry: ChartGeometry;
 }
 const canvasStates = new WeakMap<HTMLElement, CanvasState>();
 
@@ -503,8 +519,34 @@ function teardownCanvas(canvas: HTMLElement): void {
 const CHART_SELECTOR = ".chart-canvas";
 const pendingRender = new WeakMap<HTMLElement, ChartOption | null>();
 const pendingShowLabels = new WeakMap<HTMLElement, boolean>();
-const pendingBarWidth = new WeakMap<HTMLElement, number | string>();
+const pendingGeometries = new WeakMap<HTMLElement, ChartGeometry>();
 const pendingLegend = new WeakMap<Element, boolean>();
+
+function splitGeometry(
+ source: unknown,
+ fallback: ChartGeometry = {},
+): { geometry: ChartGeometry; rest: Record<string, unknown> } {
+ const geometry: ChartGeometry = { ...fallback };
+ const rest: Record<string, unknown> = isObject(source) ? { ...source } : {};
+ for (const key of CHART_GEOMETRY_KEYS) {
+   if (!Object.prototype.hasOwnProperty.call(rest, key)) continue;
+   const value = rest[key];
+   if (value === undefined || value === null) delete geometry[key];
+   else (geometry as Record<string, unknown>)[key] = value;
+   delete rest[key];
+ }
+ return { geometry, rest };
+}
+
+function withGeometry(option: ChartOption, config: ChartCommonOptions): ChartOption {
+ const next = { ...option } as Record<string, unknown>;
+ for (const key of CHART_GEOMETRY_KEYS) {
+   if (Object.prototype.hasOwnProperty.call(config, key)) {
+     next[key] = (config as Record<string, unknown>)[key];
+   }
+ }
+ return next as ChartOption;
+}
 const component = createComponent<HTMLElement, CanvasController>(
  CHART_SELECTOR,
  (canvas) => {
@@ -533,18 +575,19 @@ function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): CanvasContro
    if (pendingShowLabels.has(canvas)) { showLabels = !!pendingShowLabels.get(canvas); pendingShowLabels.delete(canvas); }
    else if (existingState) showLabels = !!existingState.showLabels;
  }
- let barWidth = (sourceOpt as any).barWidth as number | string | undefined;
- if (!('barWidth' in (sourceOpt as any))) {
-   if (pendingBarWidth.has(canvas)) { barWidth = pendingBarWidth.get(canvas); pendingBarWidth.delete(canvas); }
-   else if (existingState) barWidth = existingState.barWidth;
+ let geometryFallback: ChartGeometry = existingState?.geometry ?? {};
+ if (pendingGeometries.has(canvas)) {
+   geometryFallback = pendingGeometries.get(canvas) || {};
+   pendingGeometries.delete(canvas);
  }
+ const { showLabels: _sl, ...sourceRest } = sourceOpt as any;
+ const { geometry, rest } = splitGeometry(sourceRest, geometryFallback);
  try {
- const { showLabels: _sl, barWidth: _bw, ...rest } = sourceOpt as any;
- option = resolveOptionTokens({ ...rest });
+ option = resolveOptionTokens({ ...rest } as ChartOption);
  if (Array.isArray(option.legend)) option.legend = option.legend.map((l: any) => (typeof l === "object" && l !== null ? { ...l } : l));
  else if (typeof option.legend === "object" && option.legend !== null) option.legend = { ...option.legend };
  normalizeLegend(option);
- stylize(option, { showLabels, fontSize: chartFontSize(), barWidth });
+ stylize(option, { showLabels, fontSize: chartFontSize(), ...geometry });
  if (showLabels) {
  const t = activeTokens();
  const series = Array.isArray(option.series) ? option.series : [];
@@ -572,7 +615,7 @@ function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): CanvasContro
  seenConnected: canvas.isConnected,
  signature: themeSignature(canvas),
  showLabels,
- barWidth,
+ geometry,
  };
  canvasStates.set(canvas, state);
  renderedCanvases.add(canvas);
@@ -615,11 +658,11 @@ function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): CanvasContro
  currentRoot = canvas;
  let copy: ChartOption;
  const nextShowLabels = typeof (next as any)?.showLabels === 'boolean' ? (next as any).showLabels : state.showLabels;
- const nextBarWidth = (next as any)?.barWidth !== undefined ? (next as any).barWidth : state.barWidth;
+ const { showLabels: _sl, ...nextWithoutLabels } = (next || {}) as any;
+ const { geometry: nextGeometry, rest } = splitGeometry(nextWithoutLabels, state.geometry);
  try {
- const { showLabels: _sl, barWidth: _bw, ...rest } = (next || {}) as any;
  copy = resolveOptionTokens(JSON.parse(JSON.stringify(rest || {})) as ChartOption);
- stylize(copy, { showLabels: nextShowLabels, fontSize: chartFontSize(), barWidth: nextBarWidth });
+ stylize(copy, { showLabels: nextShowLabels, fontSize: chartFontSize(), ...nextGeometry });
  if (nextShowLabels) {
  const t = activeTokens();
  const series = Array.isArray(copy.series) ? copy.series : [];
@@ -638,7 +681,7 @@ function mountCanvas(canvas: HTMLElement, opt: ChartOption | null): CanvasContro
  currentRoot = previousRoot;
  }
  state.showLabels = nextShowLabels;
- state.barWidth = nextBarWidth;
+ state.geometry = nextGeometry;
  state.source = next || {};
  chart.setOption(copy, true);
  },
@@ -697,7 +740,7 @@ function paintPreset(
  colors?: TokenOverrides | null,
  palette?: string[] | null,
  showLabels?: boolean,
- barWidth?: number | string,
+ geometry?: ChartGeometry,
  showLegend?: boolean,
 ): CanvasController | null {
  const preset = getCatalog()[id ?? ""];
@@ -706,29 +749,32 @@ function paintPreset(
  if (error) throw new Error(error);
  if (!getPeer("echarts")) {
  void loadPeer("echarts").then((loaded) => {
- if (loaded) paintPreset(el, id, data, colors, palette, showLabels, barWidth, showLegend);
+ if (loaded) paintPreset(el, id, data, colors, palette, showLabels, geometry, showLegend);
  });
  return null;
  }
  const previous = scopedTokens;
+ const previousGeometry = scopedGeometry;
  const previousRoot = currentRoot;
  currentRoot = el;
  scopedTokens = (colors || palette) ? Object.assign({}, ensureTokens(el), colors || {}) : null;
  if (scopedTokens && palette) scopedTokens.palette = palette;
+ scopedGeometry = geometry || {};
  try {
  pendingShowLabels.set(el, !!showLabels);
- if (barWidth !== undefined) pendingBarWidth.set(el, barWidth); else pendingBarWidth.delete(el);
+ pendingGeometries.set(el, geometry || {});
  pendingLegend.set(el, showLegend !== false);
  const result = preset.render(el, isRecord(data) ? data : {});
  const st = canvasStates.get(el);
  if (st && id) {
  st.preset = { id: String(id), data: isRecord(data) ? data : (data ?? null), colors: colors ?? null, palette: palette ?? null, legend: showLegend };
  st.showLabels = !!showLabels;
- st.barWidth = barWidth;
+ st.geometry = { ...(geometry || {}) };
  }
  return isChartController(result) ? result : null;
  } finally {
  scopedTokens = previous;
+ scopedGeometry = previousGeometry;
  currentRoot = previousRoot;
  }
 }
@@ -763,6 +809,7 @@ function mergeConfig(base: ChartConfig, patch: ChartConfigPatch): ChartConfig {
 
 function toCardOptions(config: ChartConfig, state: { config: ChartConfig }): ChartCardOptions {
  const common: ChartCardOptions = {
+ ...geometryOf(config),
  title: config.title,
  description: config.description,
  legend: config.legend,
@@ -771,7 +818,6 @@ function toCardOptions(config: ChartConfig, state: { config: ChartConfig }): Cha
  colors: config.colors,
  palette: config.palette,
  showLabels: config.labels,
- barWidth: config.barWidth,
  card: config.card,
  className: config.className,
  };
@@ -811,7 +857,9 @@ function toCardPatch(patch: ChartConfigPatch): Partial<ChartCardOptions> {
  if (has("legend")) next.legend = patch.legend;
  if (has("expand")) next.expand = patch.expand;
  if (has("labels")) next.showLabels = patch.labels;
- if (has("barWidth")) next.barWidth = patch.barWidth;
+ for (const key of CHART_GEOMETRY_KEYS) {
+   if (has(key)) (next as Record<string, unknown>)[key] = (patch as Record<string, unknown>)[key];
+ }
  if (has("colors")) next.colors = patch.colors;
  if (has("palette")) next.palette = patch.palette;
  if (has("card")) next.card = patch.card;
@@ -822,11 +870,10 @@ function toCardPatch(patch: ChartConfigPatch): Partial<ChartCardOptions> {
 
 function renderBareCanvas(canvas: HTMLElement, config: ChartConfig): CanvasController | null {
  if (isPresetConfig(config)) {
- return paintPreset(canvas, config.preset, config.data, config.colors, paletteOf(config.palette), config.labels, config.barWidth, config.legend === false ? false : undefined);
+ return paintPreset(canvas, config.preset, config.data, config.colors, paletteOf(config.palette), config.labels, geometryOf(config), config.legend === false ? false : undefined);
  }
- const option: ChartOption = { ...(config.option || {}) };
+ const option = withGeometry({ ...(config.option || {}) }, config);
  if (config.labels !== undefined) (option as Record<string, unknown>).showLabels = config.labels;
- if (config.barWidth !== undefined) (option as Record<string, unknown>).barWidth = config.barWidth;
  return render(canvas, option);
 }
 
@@ -842,13 +889,12 @@ function wrapBare(host: HTMLElement, controller: CanvasController, state: { conf
  state.config = mergeConfig(state.config, patch);
  const next = state.config;
  if (isPresetConfig(next)) {
- const result = paintPreset(host, next.preset, next.data, next.colors, paletteOf(next.palette), next.labels, next.barWidth, next.legend === false ? false : undefined);
+ const result = paintPreset(host, next.preset, next.data, next.colors, paletteOf(next.palette), next.labels, geometryOf(next), next.legend === false ? false : undefined);
  if (result) live = result;
  return;
  }
- const option: ChartOption = { ...(next.option || {}) };
+ const option = withGeometry({ ...(next.option || {}) }, next);
  if (next.labels !== undefined) (option as Record<string, unknown>).showLabels = next.labels;
- if (next.barWidth !== undefined) (option as Record<string, unknown>).barWidth = next.barWidth;
  live.update(option);
  },
  resize() { live.resize(); },
@@ -982,17 +1028,20 @@ function refreshCanvas(el: HTMLElement): void {
  if (state.preset) {
  const p = state.preset;
  try {
- paintPreset(el, p.id, p.data, p.colors, p.palette, state.showLabels, state.barWidth, p.legend);
+ paintPreset(el, p.id, p.data, p.colors, p.palette, state.showLabels, state.geometry, p.legend);
  } catch (error) {
  console.error("refresh preset failed", error);
  }
  return;
  }
- // For raw option renders, preserve showLabels/barWidth if stored
+ // For raw option renders, preserve showLabels/geometry if stored.
  const source = state.source as any;
  const extra: Record<string, unknown> = {};
  if (state.showLabels && source && typeof source === 'object' && !('showLabels' in source)) extra.showLabels = state.showLabels;
- if (state.barWidth !== undefined && source && typeof source === 'object' && !('barWidth' in source)) extra.barWidth = state.barWidth;
+ for (const key of CHART_GEOMETRY_KEYS) {
+   const value = (state.geometry as Record<string, unknown>)[key];
+   if (value !== undefined && source && typeof source === 'object' && !(key in source)) extra[key] = value;
+ }
  if (Object.keys(extra).length && source && typeof source === 'object') {
  render(el, { ...source, ...extra } as any);
  } else {
@@ -1074,6 +1123,7 @@ const internals = Object.assign(component, {
  baseOption, tooltipBase, categoryAxis, valueAxis,
  legend, tooltipRow, tooltipRows, resolveColor, radius, withAlpha,
  palette(): string[] | null { return (scopedTokens && scopedTokens.palette) || null; },
+ geometry(): ChartGeometry { return scopedGeometry; },
  charts(count: number): string[] {
  const active = activeTokens();
  return [1, 2, 3, 4, 5, 6, 7, 8, 9]

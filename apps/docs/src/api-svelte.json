@@ -2708,7 +2708,1294 @@
       ],
       "events": [],
       "slots": [],
-      "controller": true
+      "controller": true,
+      "chart": {
+        "summary": "Charts render ECharts presets or raw ECharts options with shared chrome, theming and geometry options.",
+        "groups": [
+          {
+            "id": "core",
+            "title": "Core",
+            "description": "General-purpose charts for trends, comparison, composition and distributions."
+          },
+          {
+            "id": "advanced",
+            "title": "Advanced",
+            "description": "Specialized statistical, hierarchical, flow and domain charts."
+          }
+        ],
+        "config": [
+          {
+            "name": "preset",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Preset id from the catalog. Required for preset configurations; do not combine with option.",
+            "values": []
+          },
+          {
+            "name": "data",
+            "type": "ChartData",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Preset data. Required when preset is set; its fields depend on the preset.",
+            "values": []
+          },
+          {
+            "name": "option",
+            "type": "ChartOption",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Raw ECharts option for a custom chart. Required for option configurations; do not combine with preset or data.",
+            "values": []
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Card title. Passing a header option mounts the chart inside the card chrome.",
+            "values": []
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Card description shown under the title.",
+            "values": []
+          },
+          {
+            "name": "legend",
+            "type": "boolean",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Render the interactive legend strip.",
+            "values": []
+          },
+          {
+            "name": "expand",
+            "type": "boolean",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Add the fullscreen button and open this chart in a modal.",
+            "values": []
+          },
+          {
+            "name": "labels",
+            "type": "boolean",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Show data labels on charts that support them (bar, pie and map).",
+            "values": []
+          },
+          {
+            "name": "barWidth",
+            "type": "number | string",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Bar, column and box thickness. Accepts px or a category percentage.",
+            "values": []
+          },
+          {
+            "name": "lineWidth",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Line, area, regression and radar stroke width in px.",
+            "values": []
+          },
+          {
+            "name": "symbolSize",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Point diameter in px. For bubble charts it scales the largest bubble.",
+            "values": []
+          },
+          {
+            "name": "ringWidth",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Pie ring thickness in percentage points of the chart radius.",
+            "values": []
+          },
+          {
+            "name": "gaugeWidth",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Gauge arc thickness in px.",
+            "values": []
+          },
+          {
+            "name": "nodeWidth",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Sankey node width in px.",
+            "values": []
+          },
+          {
+            "name": "gapWidth",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Gap between shapes in px (funnel, treemap, sankey nodes).",
+            "values": []
+          },
+          {
+            "name": "borderWidth",
+            "type": "number",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Border width in px for outlined shapes.",
+            "values": []
+          },
+          {
+            "name": "colors",
+            "type": "TokenOverrides | null",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Override theme color tokens by name, for example { chart1: \"#f00\" }.",
+            "values": []
+          },
+          {
+            "name": "palette",
+            "type": "string[] | null",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Replace the categorical palette.",
+            "values": []
+          },
+          {
+            "name": "card",
+            "type": "boolean",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Force or suppress the card surface.",
+            "values": []
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Extra classes for the card root.",
+            "values": []
+          },
+          {
+            "name": "controls",
+            "type": "ChartControl[]",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Interactive controls shown in the card or expanded modal.",
+            "values": []
+          },
+          {
+            "name": "onControlChange",
+            "type": "(change: ChartControlChange) => ChartConfigPatch | void",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Callback fired when a control changes; return a patch to update the chart.",
+            "values": []
+          }
+        ],
+        "geometry": [
+          {
+            "name": "barWidth",
+            "type": "number | string",
+            "description": "Bar, column and box thickness in px or category percentage.",
+            "appliesTo": [
+              "bar",
+              "bar-grouped",
+              "bar-stacked",
+              "bar-horizontal-stacked",
+              "waterfall",
+              "histogram",
+              "boxplot",
+              "candlestick"
+            ]
+          },
+          {
+            "name": "lineWidth",
+            "type": "number",
+            "description": "Stroke width in px for line, area, regression and radar series.",
+            "appliesTo": [
+              "line",
+              "area",
+              "area-stacked",
+              "regression",
+              "radar"
+            ]
+          },
+          {
+            "name": "symbolSize",
+            "type": "number",
+            "description": "Point diameter in px; scales the largest bubble in bubble charts.",
+            "appliesTo": [
+              "scatter",
+              "quadrant",
+              "bubble",
+              "boxplot",
+              "regression",
+              "scatter-matrix",
+              "radar"
+            ]
+          },
+          {
+            "name": "ringWidth",
+            "type": "number",
+            "description": "Pie ring thickness in percentage points of the outer radius.",
+            "appliesTo": [
+              "pie"
+            ]
+          },
+          {
+            "name": "gaugeWidth",
+            "type": "number",
+            "description": "Gauge progress arc and track thickness in px.",
+            "appliesTo": [
+              "gauge"
+            ]
+          },
+          {
+            "name": "nodeWidth",
+            "type": "number",
+            "description": "Sankey node width in px.",
+            "appliesTo": [
+              "sankey"
+            ]
+          },
+          {
+            "name": "gapWidth",
+            "type": "number",
+            "description": "Gap between adjacent shapes in px for funnel, treemap and sankey.",
+            "appliesTo": [
+              "treemap",
+              "sankey",
+              "funnel"
+            ]
+          },
+          {
+            "name": "borderWidth",
+            "type": "number",
+            "description": "Border width in px for outlined shapes.",
+            "appliesTo": [
+              "pie",
+              "scatter",
+              "quadrant",
+              "bubble",
+              "boxplot",
+              "heatmap-cartesian",
+              "candlestick",
+              "regression",
+              "scatter-matrix",
+              "correlation-matrix",
+              "treemap",
+              "funnel",
+              "map-argentina"
+            ]
+          }
+        ],
+        "presets": [
+          {
+            "id": "line",
+            "title": "Line",
+            "example": "Basic Line Chart",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "series"
+            ],
+            "description": "Trend over ordered categories with one or more lines.",
+            "geometry": [
+              "lineWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Category labels for the x-axis."
+              },
+              {
+                "name": "series",
+                "type": "{ name?: string; color?: string; data: number[] }[]",
+                "optional": false,
+                "description": "Line series. Each entry draws one line."
+              },
+              {
+                "name": "yAxis",
+                "type": "{ min?: number; max?: number }",
+                "optional": true,
+                "description": "Optional value-axis bounds."
+              }
+            ]
+          },
+          {
+            "id": "area",
+            "title": "Area",
+            "example": "Basic Area Chart",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "series"
+            ],
+            "description": "Trend over categories with a filled area under the first series.",
+            "geometry": [
+              "lineWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Category labels for the x-axis."
+              },
+              {
+                "name": "series",
+                "type": "{ name?: string; color?: string; data: number[] }[]",
+                "optional": false,
+                "description": "Area series; the first entry is drawn."
+              }
+            ]
+          },
+          {
+            "id": "area-stacked",
+            "title": "Stacked Area",
+            "example": "Stacked Area Chart",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "series"
+            ],
+            "description": "Composition over time with stacked filled areas.",
+            "geometry": [
+              "lineWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Category labels for the x-axis."
+              },
+              {
+                "name": "series",
+                "type": "{ name?: string; color?: string; data: number[] }[]",
+                "optional": false,
+                "description": "Stacked area series; all entries share the total."
+              }
+            ]
+          },
+          {
+            "id": "bar",
+            "title": "Bar",
+            "example": "Basic Bar",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "series"
+            ],
+            "description": "Compare values across a single category axis.",
+            "geometry": [
+              "barWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Category labels for the x-axis."
+              },
+              {
+                "name": "series",
+                "type": "{ name?: string; color?: string; data: number[] }[]",
+                "optional": false,
+                "description": "Bar series. Each entry draws a bar per label."
+              }
+            ]
+          },
+          {
+            "id": "bar-grouped",
+            "title": "Grouped Bar",
+            "example": "Grouped Bar Chart",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "series"
+            ],
+            "description": "Compare multiple series side by side per category.",
+            "geometry": [
+              "barWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Category labels for the x-axis."
+              },
+              {
+                "name": "series",
+                "type": "{ name?: string; color?: string; data: number[] }[]",
+                "optional": false,
+                "description": "One bar group per series entry."
+              }
+            ]
+          },
+          {
+            "id": "bar-stacked",
+            "title": "Stacked Bar",
+            "example": "Stacked Bar Chart",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "series"
+            ],
+            "description": "Show how series add up to a total per category.",
+            "geometry": [
+              "barWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Category labels for the x-axis."
+              },
+              {
+                "name": "series",
+                "type": "{ name?: string; color?: string; data: number[] }[]",
+                "optional": false,
+                "description": "Stacked bar series; entries are summed."
+              }
+            ]
+          },
+          {
+            "id": "bar-horizontal-stacked",
+            "title": "Horizontal Bar",
+            "example": "Stacked Horizontal Bar",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "series"
+            ],
+            "description": "Stacked bars with horizontal layout, useful for long category names.",
+            "geometry": [
+              "barWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "Array<string | { name: string; description?: string }>",
+                "optional": false,
+                "description": "Row labels; objects add a secondary description."
+              },
+              {
+                "name": "series",
+                "type": "{ name?: string; color?: string; data: number[] }[]",
+                "optional": false,
+                "description": "Stacked bar series drawn left to right."
+              }
+            ]
+          },
+          {
+            "id": "waterfall",
+            "title": "Waterfall",
+            "example": "Waterfall Chart",
+            "group": "core",
+            "dataKeys": [
+              "steps"
+            ],
+            "description": "Explain a running total with increments, decrements and subtotals.",
+            "geometry": [
+              "barWidth"
+            ],
+            "data": [
+              {
+                "name": "steps",
+                "type": "{ name: string; delta?: number | null }[]",
+                "optional": false,
+                "description": "Ordered steps. A null or omitted delta renders the running total as a subtotal."
+              },
+              {
+                "name": "labelsText",
+                "type": "Record<string, string>",
+                "optional": true,
+                "description": "Locale overrides for chart labels such as the cumulative tooltip line."
+              }
+            ]
+          },
+          {
+            "id": "pie",
+            "title": "Pie",
+            "example": "Doughnut Chart",
+            "group": "core",
+            "dataKeys": [
+              "items",
+              "seriesName",
+              "valueLabel",
+              "shareLabel"
+            ],
+            "description": "Show parts of a whole as a doughnut with a ring and border options.",
+            "geometry": [
+              "ringWidth",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "items",
+                "type": "{ name: string; value: number }[]",
+                "optional": false,
+                "description": "Slices to draw."
+              },
+              {
+                "name": "seriesName",
+                "type": "string",
+                "optional": false,
+                "description": "Series name shown in the tooltip."
+              },
+              {
+                "name": "valueLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for the raw value."
+              },
+              {
+                "name": "shareLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for the percentage."
+              }
+            ]
+          },
+          {
+            "id": "scatter",
+            "title": "Scatter",
+            "example": "Basic Scatter Chart",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "points",
+              "seriesName",
+              "xLabel",
+              "yLabel"
+            ],
+            "description": "Plot paired numeric values to show relationship or clustering.",
+            "geometry": [
+              "symbolSize",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Point labels indexed by dataIndex."
+              },
+              {
+                "name": "points",
+                "type": "[number, number][]",
+                "optional": false,
+                "description": "X and Y values for each point."
+              },
+              {
+                "name": "seriesName",
+                "type": "string",
+                "optional": false,
+                "description": "Series name shown in the tooltip."
+              },
+              {
+                "name": "xLabel",
+                "type": "string",
+                "optional": false,
+                "description": "X-axis name and tooltip label."
+              },
+              {
+                "name": "yLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Y-axis name and tooltip label."
+              }
+            ]
+          },
+          {
+            "id": "quadrant",
+            "title": "Quadrant",
+            "example": "2x2 Quadrant Axes",
+            "group": "core",
+            "dataKeys": [
+              "items"
+            ],
+            "description": "Place labeled items on a two-axis plane split into four quadrants.",
+            "geometry": [
+              "symbolSize",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "items",
+                "type": "{ name: string; x: number; y: number; size?: number; src?: string; hideLabel?: boolean }[]",
+                "optional": false,
+                "description": "Points to place. src can render an image marker."
+              },
+              {
+                "name": "xAxis",
+                "type": "{ left?: string; right?: string; min?: number; max?: number }",
+                "optional": true,
+                "description": "Axis end labels and bounds."
+              },
+              {
+                "name": "yAxis",
+                "type": "{ top?: string; bottom?: string; min?: number; max?: number }",
+                "optional": true,
+                "description": "Axis end labels and bounds."
+              }
+            ]
+          },
+          {
+            "id": "bubble",
+            "title": "Bubble",
+            "example": "Bubble Chart",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "groups",
+              "amountLabel",
+              "frequencyLabel",
+              "ticketLabel"
+            ],
+            "description": "Plot three-dimensional values with the third dimension mapped to marker size.",
+            "geometry": [
+              "symbolSize",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Point labels shared across groups."
+              },
+              {
+                "name": "groups",
+                "type": "{ name: string; points: [number, number, number][] }[]",
+                "optional": false,
+                "description": "Series groups. Each point holds X, Y and size."
+              },
+              {
+                "name": "amountLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for X."
+              },
+              {
+                "name": "frequencyLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for Y."
+              },
+              {
+                "name": "ticketLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for the size value."
+              }
+            ]
+          },
+          {
+            "id": "histogram",
+            "title": "Histogram",
+            "example": "Histogram with Custom Series",
+            "group": "core",
+            "dataKeys": [
+              "bins",
+              "min",
+              "max",
+              "binWidth",
+              "amountLabel",
+              "frequencyLabel",
+              "rangeLabel",
+              "tooltipTitle"
+            ],
+            "description": "Show the frequency distribution of binned numeric data.",
+            "geometry": [
+              "barWidth"
+            ],
+            "data": [
+              {
+                "name": "bins",
+                "type": "[number, number][]",
+                "optional": false,
+                "description": "Pairs of bin start and frequency."
+              },
+              {
+                "name": "min",
+                "type": "number",
+                "optional": false,
+                "description": "X-axis minimum."
+              },
+              {
+                "name": "max",
+                "type": "number",
+                "optional": false,
+                "description": "X-axis maximum."
+              },
+              {
+                "name": "binWidth",
+                "type": "number",
+                "optional": false,
+                "description": "Width of each bin."
+              },
+              {
+                "name": "amountLabel",
+                "type": "string",
+                "optional": false,
+                "description": "X-axis label."
+              },
+              {
+                "name": "frequencyLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Y-axis and tooltip label."
+              },
+              {
+                "name": "rangeLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for the bin range."
+              },
+              {
+                "name": "tooltipTitle",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip title."
+              }
+            ]
+          },
+          {
+            "id": "boxplot",
+            "title": "Boxplot",
+            "example": "Multiple Categories",
+            "group": "core",
+            "dataKeys": [
+              "categories",
+              "boxes",
+              "outliers",
+              "boxLabel",
+              "outlierLabel",
+              "minLabel",
+              "q1Label",
+              "medianLabel",
+              "q3Label",
+              "maxLabel",
+              "outlierValueLabel"
+            ],
+            "description": "Compare distributions across categories with median, quartiles and outliers.",
+            "geometry": [
+              "barWidth",
+              "symbolSize",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "categories",
+                "type": "string[]",
+                "optional": false,
+                "description": "Category labels for the x-axis."
+              },
+              {
+                "name": "boxes",
+                "type": "[number, number, number, number, number][]",
+                "optional": false,
+                "description": "Each box holds min, Q1, median, Q3 and max."
+              },
+              {
+                "name": "outliers",
+                "type": "[number, number][]",
+                "optional": false,
+                "description": "Outlier pairs as category index and value."
+              },
+              {
+                "name": "boxLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Legend and tooltip label for boxes."
+              },
+              {
+                "name": "outlierLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Legend label for outliers."
+              },
+              {
+                "name": "minLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for the minimum."
+              },
+              {
+                "name": "q1Label",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for Q1."
+              },
+              {
+                "name": "medianLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for the median."
+              },
+              {
+                "name": "q3Label",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for Q3."
+              },
+              {
+                "name": "maxLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for the maximum."
+              },
+              {
+                "name": "outlierValueLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for an outlier value."
+              }
+            ]
+          },
+          {
+            "id": "heatmap-cartesian",
+            "title": "Heatmap",
+            "example": "Heatmap on Cartesian",
+            "group": "core",
+            "dataKeys": [
+              "categories",
+              "months",
+              "matrix",
+              "seriesName",
+              "amountLabel",
+              "visualMin",
+              "visualMax",
+              "highLabel",
+              "lowLabel"
+            ],
+            "description": "Show magnitude across two categorical axes with a color scale.",
+            "geometry": [
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "categories",
+                "type": "string[]",
+                "optional": false,
+                "description": "Column categories for the x-axis."
+              },
+              {
+                "name": "months",
+                "type": "string[]",
+                "optional": false,
+                "description": "Row categories for the y-axis."
+              },
+              {
+                "name": "matrix",
+                "type": "[number, number, number | null][]",
+                "optional": false,
+                "description": "Cells as column index, row index and value."
+              },
+              {
+                "name": "seriesName",
+                "type": "string",
+                "optional": false,
+                "description": "Series name."
+              },
+              {
+                "name": "amountLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for the cell value."
+              },
+              {
+                "name": "visualMin",
+                "type": "number",
+                "optional": false,
+                "description": "Minimum of the color scale."
+              },
+              {
+                "name": "visualMax",
+                "type": "number",
+                "optional": false,
+                "description": "Maximum of the color scale."
+              },
+              {
+                "name": "highLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Label for the high end of the scale."
+              },
+              {
+                "name": "lowLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Label for the low end of the scale."
+              },
+              {
+                "name": "colors",
+                "type": "string[]",
+                "optional": true,
+                "description": "Two or more colors for the visual scale."
+              }
+            ]
+          },
+          {
+            "id": "candlestick",
+            "title": "Candlestick",
+            "example": "Basic Candlestick",
+            "group": "core",
+            "dataKeys": [
+              "labels",
+              "ohlc",
+              "seriesName",
+              "openLabel",
+              "closeLabel",
+              "lowLabel",
+              "highLabel"
+            ],
+            "description": "Show open, high, low and close values over categories.",
+            "geometry": [
+              "barWidth",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "labels",
+                "type": "string[]",
+                "optional": false,
+                "description": "Category labels for the x-axis."
+              },
+              {
+                "name": "ohlc",
+                "type": "[number, number, number, number][]",
+                "optional": false,
+                "description": "Open, close, low and high for each period."
+              },
+              {
+                "name": "seriesName",
+                "type": "string",
+                "optional": false,
+                "description": "Series name."
+              },
+              {
+                "name": "openLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for open."
+              },
+              {
+                "name": "closeLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for close."
+              },
+              {
+                "name": "lowLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for low."
+              },
+              {
+                "name": "highLabel",
+                "type": "string",
+                "optional": false,
+                "description": "Tooltip label for high."
+              }
+            ]
+          },
+          {
+            "id": "regression",
+            "title": "Regression",
+            "example": "Linear Regression",
+            "group": "advanced",
+            "dataKeys": [
+              "points",
+              "names"
+            ],
+            "description": "Plot observations and a fitted linear regression line.",
+            "geometry": [
+              "lineWidth",
+              "symbolSize",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "points",
+                "type": "[number, number][]",
+                "optional": false,
+                "description": "Observed X and Y values."
+              },
+              {
+                "name": "names",
+                "type": "[string, string]",
+                "optional": false,
+                "description": "Names for the observations and the fitted line."
+              }
+            ]
+          },
+          {
+            "id": "scatter-matrix",
+            "title": "Scatter Matrix",
+            "example": "Scatter Matrix",
+            "group": "advanced",
+            "dataKeys": [
+              "points",
+              "dimensions",
+              "pairs"
+            ],
+            "description": "Compare pairs of dimensions from the same rows.",
+            "geometry": [
+              "symbolSize",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "points",
+                "type": "number[][]",
+                "optional": false,
+                "description": "Rows of dimension values."
+              },
+              {
+                "name": "dimensions",
+                "type": "string[]",
+                "optional": false,
+                "description": "Dimension names addressed by pairs."
+              },
+              {
+                "name": "pairs",
+                "type": "[number, number][]",
+                "optional": false,
+                "description": "Dimension index pairs; the first three are drawn."
+              }
+            ]
+          },
+          {
+            "id": "correlation-matrix",
+            "title": "Correlation Matrix",
+            "example": "Correlation Matrix (Heatmap)",
+            "group": "advanced",
+            "dataKeys": [
+              "dimensions",
+              "matrix"
+            ],
+            "description": "Show pairwise correlations from -1 to 1 as a labeled heatmap.",
+            "geometry": [
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "dimensions",
+                "type": "string[]",
+                "optional": false,
+                "description": "Axis and tooltip labels."
+              },
+              {
+                "name": "matrix",
+                "type": "number[][]",
+                "optional": false,
+                "description": "Square matrix of correlation values between -1 and 1."
+              }
+            ]
+          },
+          {
+            "id": "treemap",
+            "title": "Treemap",
+            "example": "Basic Treemap",
+            "group": "advanced",
+            "dataKeys": [
+              "tree"
+            ],
+            "description": "Show hierarchy and part-to-whole values as nested rectangles.",
+            "geometry": [
+              "gapWidth",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "tree",
+                "type": "{ name: string; value?: number; children?: TreeNode[] }[]",
+                "optional": false,
+                "description": "Root nodes with optional nested children."
+              }
+            ]
+          },
+          {
+            "id": "sankey",
+            "title": "Sankey",
+            "example": "Basic Sankey",
+            "group": "advanced",
+            "dataKeys": [
+              "nodes",
+              "links"
+            ],
+            "description": "Show flow and volume between named nodes.",
+            "geometry": [
+              "nodeWidth",
+              "gapWidth"
+            ],
+            "data": [
+              {
+                "name": "nodes",
+                "type": "string[]",
+                "optional": false,
+                "description": "Node names."
+              },
+              {
+                "name": "links",
+                "type": "{ source: string; target: string; value: number }[]",
+                "optional": false,
+                "description": "Directed links between node names."
+              }
+            ]
+          },
+          {
+            "id": "funnel",
+            "title": "Funnel",
+            "example": "Funnel Chart",
+            "group": "advanced",
+            "dataKeys": [
+              "steps"
+            ],
+            "description": "Show conversion through ordered stages, largest to smallest.",
+            "geometry": [
+              "gapWidth",
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "steps",
+                "type": "{ name: string; value: number; itemStyle?: { color?: string } }[]",
+                "optional": false,
+                "description": "Stages from top to bottom."
+              }
+            ]
+          },
+          {
+            "id": "radar",
+            "title": "Radar",
+            "example": "Basic Radar",
+            "group": "advanced",
+            "dataKeys": [
+              "indicators",
+              "series"
+            ],
+            "description": "Compare several series across shared indicators on a polygon grid.",
+            "geometry": [
+              "lineWidth",
+              "symbolSize"
+            ],
+            "data": [
+              {
+                "name": "indicators",
+                "type": "Array<string | { name: string; max?: number }>",
+                "optional": false,
+                "description": "Axes of the radar."
+              },
+              {
+                "name": "series",
+                "type": "{ name: string; values: number[] }[]",
+                "optional": false,
+                "description": "One value per indicator for each series."
+              }
+            ]
+          },
+          {
+            "id": "gauge",
+            "title": "Gauge",
+            "example": "Gauge Basic Chart",
+            "group": "advanced",
+            "dataKeys": [
+              "value",
+              "name"
+            ],
+            "description": "Show a single value on a 0-100 arc.",
+            "geometry": [
+              "gaugeWidth"
+            ],
+            "data": [
+              {
+                "name": "value",
+                "type": "number",
+                "optional": false,
+                "description": "Value from 0 to 100."
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "optional": false,
+                "description": "Metric name shown below the value."
+              }
+            ]
+          },
+          {
+            "id": "map-argentina",
+            "title": "Argentina Map",
+            "example": "Choropleth by Province",
+            "group": "advanced",
+            "dataKeys": [
+              "regions"
+            ],
+            "description": "Color Argentine provinces by numeric value or category.",
+            "geometry": [
+              "borderWidth"
+            ],
+            "data": [
+              {
+                "name": "regions",
+                "type": "{ name: string; value: number | string }[]",
+                "optional": false,
+                "description": "Province values. Strings switch the map to a categorical palette."
+              },
+              {
+                "name": "valueLabel",
+                "type": "string",
+                "optional": true,
+                "description": "Tooltip label for the region value."
+              },
+              {
+                "name": "seriesName",
+                "type": "string",
+                "optional": true,
+                "description": "Series name."
+              },
+              {
+                "name": "center",
+                "type": "[number, number]",
+                "optional": true,
+                "description": "Map center."
+              },
+              {
+                "name": "layoutCenter",
+                "type": "Array<number | string>",
+                "optional": true,
+                "description": "Layout center."
+              },
+              {
+                "name": "layoutSize",
+                "type": "string | number",
+                "optional": true,
+                "description": "Layout size."
+              }
+            ]
+          }
+        ],
+        "usage": {
+          "preset": "{ preset: \"line\", data: { labels: [\"Jan\", \"Feb\"], series: [{ name: \"Sales\", data: [40, 65] }] } }",
+          "option": "{ option: { xAxis: { type: \"category\", data: [\"Q1\", \"Q2\"] }, yAxis: { type: \"value\" }, series: [{ type: \"bar\", data: [12, 18] }] } }"
+        }
+      }
     },
     "Carousel": {
       "props": [

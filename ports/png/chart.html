@@ -62,12 +62,17 @@
             return item;
           }));
         }
+        const geometry = {};
+        for (const key of ["barWidth", "lineWidth", "symbolSize", "ringWidth", "gaugeWidth", "nodeWidth", "gapWidth", "borderWidth"]) {
+          if (POST[key] !== undefined) geometry[key] = POST[key];
+        }
         window.UI.Chart.mount(document.getElementById("chart"), {
           preset: POST.preset || "bar",
           palette: POST.palette ?? POST.colors,
           data: POST.data,
           legend: false,
           labels: POST.labels ?? true,
+          ...geometry,
           barWidth: POST.barWidth ?? 56,
         });
       }

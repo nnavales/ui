@@ -27,6 +27,34 @@ export interface ApiComponent {
   classes: { name: string; kind: string; description: string }[];
   dataAttributes: { name: string; values: string[]; defaultValue: string }[];
   cssVars: { name: string; value: string }[];
+  chart?: ChartDocs;
+}
+
+export interface ChartDataField {
+  name: string;
+  type: string;
+  optional: boolean;
+  description: string;
+}
+
+export interface ChartPresetDoc {
+  id: string;
+  title: string;
+  example: string;
+  group: string;
+  description: string;
+  dataKeys: string[];
+  geometry: string[];
+  data: ChartDataField[];
+}
+
+export interface ChartDocs {
+  summary: string;
+  groups: { id: string; title: string; description: string }[];
+  config: ApiOptionField[];
+  geometry: { name: string; type: string; description: string; appliesTo: string[] }[];
+  presets: ChartPresetDoc[];
+  usage: { preset: string; option: string };
 }
 
 export const API = apiData as {
@@ -62,6 +90,7 @@ interface FrameworkEntry {
   slots: { name: string; type: string }[];
   controller?: boolean;
   cssOnly?: boolean;
+  chart?: ChartDocs;
 }
 
 const FRAMEWORK_DATA: Record<"react" | "svelte", { components: Record<string, FrameworkEntry> }> = {
@@ -158,7 +187,8 @@ export const apiSection = (component: string): string => {
           : rootElement
             ? `<${rootElement} class="${primaryClass}">\n  <!-- ${component} markup -->\n</${rootElement}>`
             : `<div class="${primaryClass}">\n  <!-- ${component} markup -->\n</div>`);
-  const usage =
+  const chartDocs = fwEntry?.chart ?? entry.chart;
+  let usage =
     fwEntry !== null
       ? component === "Toast"
         ? `import { Toast } from "ui-library/${framework}";\n\nToast.show({ title: "Saved" });`
@@ -174,7 +204,7 @@ export const apiSection = (component: string): string => {
               ? `<script>\n  import { ${component} } from "ui-library/svelte";\n</script>\n\n<${component}>\n  Content\n</${component}>`
               : `import { ${component} } from "ui-library/${framework}";\n\n<${component}>\n  Content\n</${component}>`
       : vanillaUsage;
-  const usageLanguage = fwEntry
+  let usageLanguage = fwEntry
     ? component === "Toast" || (fwEntry.cssOnly && component === "Toc")
       ? "js"
       : framework === "react"
@@ -183,6 +213,24 @@ export const apiSection = (component: string): string => {
     : entry.jsApi.some((m) => m.name === "init") && !USAGE_OVERRIDES[component]
       ? "js"
       : "html";
+
+  if (component === "Chart" && chartDocs) {
+    const exampleConfig = `{
+  preset: "bar",
+  data: {
+    labels: ["Q1", "Q2", "Q3"],
+    series: [{ name: "Revenue", data: [42, 58, 71] }],
+  },
+  title: "Quarterly revenue",
+  barWidth: 24,
+}`;
+    usage = framework === "react"
+      ? `import { Chart } from "ui-library/react";\n\n<Chart\n  config={${exampleConfig}}\n/>`
+      : framework === "svelte"
+        ? `<script>\n  import { Chart } from "ui-library/svelte";\n</script>\n\n<Chart\n  config={${exampleConfig}}\n/>`
+        : `import { Chart } from "ui-library";\n\nChart.mount(document.querySelector("#chart"), ${exampleConfig});`;
+    usageLanguage = framework === "react" ? "jsx" : framework === "svelte" ? "svelte" : "js";
+  }
 
   const apiSubtitle =
     framework === "vanilla"
@@ -367,6 +415,51 @@ export const apiSection = (component: string): string => {
   }
 
   if (mainRows.length) groups.push(group("Props", table(["Name", "Type", "Default", "Description"], mainRows)));
+
+  if (component === "Chart" && chartDocs) {
+    const knownNames = new Set(mainRows.map((row) => /<code class="code-inline">([^<]+)<\/code>/.exec(row[0] ?? "")?.[1]).filter(Boolean));
+    const optionRows = chartDocs.config
+      .filter((field) => !knownNames.has(field.name))
+      .map((field) => [
+        `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
+        typeCode(field.type),
+        defaultCell(field.defaultValue),
+        escapeHtml(field.description),
+      ]);
+    if (optionRows.length) {
+      groups.push(group("Chart options", table(["Option", "Type", "Default", "Description"], optionRows)));
+    }
+
+    const geometryRows = chartDocs.geometry.map((field) => [
+      `<code class="code-inline">${escapeHtml(field.name)}</code>`,
+      typeCode(field.type),
+      escapeHtml(field.description),
+      field.appliesTo.map((id) => `<code class="code-inline">${escapeHtml(id)}</code>`).join(" "),
+    ]);
+    groups.push(group("Geometry options", table(["Option", "Type", "Description", "Presets"], geometryRows)));
+
+    for (const presetGroup of chartDocs.groups) {
+      const presets = chartDocs.presets.filter((preset) => preset.group === presetGroup.id);
+      if (!presets.length) continue;
+      const presetRows = presets.map((preset) => {
+        const data = preset.data.map((field) =>
+          `<div class="stack"><code class="code-inline">${escapeHtml(field.name)}${field.optional ? "?" : ""}: ${escapeHtml(field.type)}</code><span class="caption">${escapeHtml(field.description)}</span></div>`
+        ).join("");
+        return [
+          `<code class="code-inline">${escapeHtml(preset.id)}</code><br><strong>${escapeHtml(preset.title)}</strong><br><span class="caption">${escapeHtml(preset.example)}</span>`,
+          data,
+          preset.geometry.length
+            ? preset.geometry.map((key) => `<code class="code-inline">${escapeHtml(key)}</code>`).join(" ")
+            : "-",
+          escapeHtml(preset.description),
+        ];
+      });
+      groups.push(group(
+        `${presetGroup.title} presets`,
+        `<p class="caption">${escapeHtml(presetGroup.description)}</p>\n${table(["Preset", "Data", "Geometry", "Description"], presetRows)}`,
+      ));
+    }
+  }
 
   if (component === "Field" && framework !== "vanilla") {
     const fgRows = [[

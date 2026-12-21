@@ -52,11 +52,14 @@ export const createComponent = <TElement extends HTMLElement, TController extend
         ready.add(element);
         try {
           const mounted = mount(element);
-          const controller: ElementController<TController, TElement> = {
-            ...mounted,
-            element,
-            destroy: () => destroyElement(element),
-          };
+          const controller = Object.defineProperties(
+            {},
+            {
+              ...Object.getOwnPropertyDescriptors(mounted),
+              element: { value: element, enumerable: true, configurable: true, writable: true },
+              destroy: { value: () => destroyElement(element), enumerable: true, configurable: true, writable: true },
+            },
+          ) as ElementController<TController, TElement>;
           controllers.set(element, controller);
           teardowns.set(element, () => mounted.destroy());
         } catch (error) {

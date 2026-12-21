@@ -6,6 +6,7 @@ import { Icons } from "../icon/icons.js";
 import { Modal } from "../modal/modal.js";
 import { ChartInternal } from "./chart.js";
 import type { ChartCanvas, EChartsInstance, TokenOverrides, ChartOption, CanvasController } from "./chart.js";
+import { geometryOf, type ChartGeometry } from "./chart-style.js";
 
 type LegendEntry = { name?: string; data?: LegendItem[]; itemStyle?: { color?: string } };
 type LegendItem = string | LegendEntry;
@@ -30,7 +31,7 @@ export type ControlChangeDetail = {
  source: HTMLElement;
  options: ChartCardOptions;
 };
-export type ChartCardOptions = {
+export type ChartCardOptions = ChartGeometry & {
  title?: string;
  description?: string;
  legend?: boolean;
@@ -44,8 +45,6 @@ export type ChartCardOptions = {
  palette?: unknown;
  /** Show data labels inside charts when supported (bar/pie). Default false. */
  showLabels?: boolean;
- /** Bar thickness (px or category percentage). Overrides the slim default cap. */
- barWidth?: number | string;
  card?: boolean;
  className?: string;
  header?: ChartCardOptions | boolean | null;
@@ -317,11 +316,12 @@ interface PaintResult { controller: CanvasController | null; error: unknown; }
 
 function paintChart(host: HTMLElement, canvas: ChartCanvas, options: ChartCardOptions): PaintResult {
  try {
+ const geometry = geometryOf(options);
  const controller = options.option
- ? ChartInternal.render(canvas, options.barWidth !== undefined ? { ...options.option, barWidth: options.barWidth } as ChartOption : options.option)
+ ? ChartInternal.render(canvas, { ...options.option, ...geometry } as ChartOption)
  : ChartInternal.paintPreset(
  canvas, options.preset, options.data ?? null,
- options.colors, paletteOf(options.palette), options.showLabels, options.barWidth, options.legend === false ? false : undefined);
+ options.colors, paletteOf(options.palette), options.showLabels, geometry, options.legend === false ? false : undefined);
  canvas.classList.remove("chart-card-error");
  if (host !== canvas) fillLegend(host, controller && controller.chart);
  return { controller, error: null };
@@ -366,6 +366,7 @@ function buildCard(el: HTMLElement, o: ChartCardOptions): ChartCardController {
  const expandButton = el.querySelector<HTMLButtonElement>(".chart-card-expand");
 
  const openOptions = (): ChartCardOptions => ({
+ ...geometryOf(painted),
  preset: painted.preset,
  option: painted.option,
  data: painted.data,
@@ -374,7 +375,6 @@ function buildCard(el: HTMLElement, o: ChartCardOptions): ChartCardController {
  colors: painted.colors,
  palette: painted.palette,
  showLabels: painted.showLabels,
- barWidth: painted.barWidth,
  controls: painted.controls,
  onControlChange: painted.onControlChange,
  trigger: expandButton || el,

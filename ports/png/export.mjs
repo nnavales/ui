@@ -79,7 +79,7 @@ if (!existsSync(input)) {
 const SCHEMAS = {
   agenda: [["days"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
   "breaking-news": [["title"], ["template", "lang", "pill", "time", "support", "source", "footer", "ambient"]],
-  chart: [["data"], ["template", "lang", "preset", "palette", "colors", "labels", "barWidth", "kicker", "title", "subtitle", "footer"]],
+  chart: [["data"], ["template", "lang", "preset", "palette", "colors", "labels", "barWidth", "lineWidth", "symbolSize", "ringWidth", "gaugeWidth", "nodeWidth", "gapWidth", "borderWidth", "kicker", "title", "subtitle", "footer"]],
   code: [["code"], ["template", "lang", "language", "kicker", "title", "subtitle", "footer"]],
   diagram: [["code"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
   "fact-check": [["verdict", "claim"], ["template", "lang", "kicker", "verdictColor", "verdictSub", "evidence", "source", "footer"]],
@@ -142,6 +142,9 @@ function validateData(slug, d) {
   checkType(d.ambient, ["boolean"], "ambient");
   if (d.barWidth !== undefined && typeof d.barWidth !== "number" && typeof d.barWidth !== "string") {
     failData(`"barWidth" must be a number or a string`);
+  }
+  for (const key of ["lineWidth", "symbolSize", "ringWidth", "gaugeWidth", "nodeWidth", "gapWidth", "borderWidth"]) {
+    checkType(d[key], ["number"], key);
   }
   if (d.palette !== undefined) checkArrayOf(d.palette, "palette").forEach((c, i) => checkType(c, ["string"], `palette[${i}]`));
   if (d.footer !== undefined) {

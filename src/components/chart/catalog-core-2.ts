@@ -1,5 +1,6 @@
 import type { ChartInternalApi } from "./chart.js";
 import { catalog } from "./catalog-registry.js";
+import type { ChartGeometry } from "./chart-style.js";
 
 export function register(api: ChartInternalApi): void {
 
@@ -26,6 +27,7 @@ type ChartUI = {
  radius(): number;
  withAlpha(color: unknown, alpha: number): string;
  palette(): string[] | null;
+ geometry(): ChartGeometry;
  charts(count: number): string[];
 };
 
@@ -281,6 +283,8 @@ Object.assign(catalog, {
  ...position,
  style: { text, fill: t.foreground, fontSize: endLabelSize, fontWeight: 500, fontFamily: t.fontFamily },
  });
+ const geometry = u.geometry();
+ const defaultSymbolSize = geometry.symbolSize ?? circleSize;
  const graphics: Record<string, unknown>[] = [];
  if (ya.top) graphics.push(endLabel(ya.top, { left: gridLeft + side / 2 - labelWidth(ya.top) / 2, top: gridTop - arrowGap - endLabelSize }));
  if (ya.bottom) graphics.push(endLabel(ya.bottom, { left: gridLeft + side / 2 - labelWidth(ya.bottom) / 2, top: gridBottom + arrowGap }));
@@ -310,7 +314,7 @@ Object.assign(catalog, {
  data: items.map((item) => ({
  name: item.name,
  value: [item.x, item.y],
- symbolSize: item.size ?? circleSize,
+ symbolSize: item.size ?? defaultSymbolSize,
  ...(item.src ? { symbol: resolveImage(item.src) } : {}),
  ...(item.hideLabel ? { label: { show: false } } : {}),
  })),
@@ -403,6 +407,16 @@ Object.assign(catalog, {
  bins, min, max, binWidth,
  amountLabel, frequencyLabel, rangeLabel, tooltipTitle,
  } = data;
+ const rawBarWidth = u.geometry().barWidth;
+ const widthText = typeof rawBarWidth === "string" ? rawBarWidth.trim() : "";
+ const percent = widthText.endsWith("%") ? parseFloat(widthText) : NaN;
+ const barFraction = Number.isFinite(percent)
+ ? Math.min(Math.max(percent, 0), 100) / 100
+ : null;
+ const barPxNumber = typeof rawBarWidth === "number" && Number.isFinite(rawBarWidth)
+ ? rawBarWidth
+ : (widthText && !widthText.endsWith("%") ? parseFloat(widthText) : NaN);
+ const barPx = barFraction === null && Number.isFinite(barPxNumber) ? barPxNumber : null;
  const option = Object.assign(u.baseOption(), {
  tooltip: Object.assign(u.tooltipBase(), {
  trigger: "item",
@@ -423,12 +437,22 @@ Object.assign(catalog, {
  renderItem: (_params: unknown, api: CustomRenderAPI): ChartOption => {
  const start = api.coord([api.value(0), 0]);
  const end = api.coord([api.value(0) + binWidth, api.value(1)]);
+ const full = Math.max(end[0] - start[0], 1);
+ let x = start[0] + 1;
+ let width = Math.max(full - 2, 1);
+ if (barPx !== null) {
+   width = Math.min(Math.max(barPx, 1), full);
+   x = start[0] + (full - width) / 2;
+ } else if (barFraction !== null) {
+   width = Math.min(Math.max(full * barFraction, 1), full);
+   x = start[0] + (full - width) / 2;
+ }
  return {
  type: "rect",
  shape: {
- x: start[0] + 1,
+ x,
  y: end[1],
- width: Math.max(end[0] - start[0] - 2, 1),
+ width,
  height: Math.max(start[1] - end[1], 0),
  },
  style: { fill: u.withAlpha(t.chart1, 0.8), stroke: t.chart1, lineWidth: 1 },
