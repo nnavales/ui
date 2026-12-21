@@ -2008,13 +2008,6 @@
     "Modal": {
       "props": [
         {
-          "name": "label",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Accessible name when no visible title is rendered inside."
-        },
-        {
           "name": "open",
           "type": "boolean",
           "optional": true,
@@ -2027,6 +2020,13 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when visibility changes."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Accessible name when no visible title is rendered inside."
         },
         {
           "name": "children",

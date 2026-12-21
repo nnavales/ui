@@ -1233,9 +1233,9 @@ if (reactComponents.Sidebar) {
 }
 if (reactComponents.Modal) {
   reactComponents.Modal.props = [
-    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible name when no visible title is rendered inside." },
     { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
     { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible name when no visible title is rendered inside." },
     { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Modal content." },
     { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
@@ -1432,9 +1432,9 @@ if (svelteComponents.Sidebar) {
 }
 if (svelteComponents.Modal) {
   svelteComponents.Modal.props = [
-    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible name when no visible title is rendered inside." },
     { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
     { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible name when no visible title is rendered inside." },
     { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Modal content." },
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
