@@ -3245,83 +3245,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "mode",
-          "type": "\"single\" | \"range\"",
-          "values": [
-            "single",
-            "range"
-          ],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "value",
-          "type": "ValueInput",
-          "values": [],
-          "optional": true,
-          "defaultValue": "null",
-          "description": ""
-        },
-        {
-          "name": "format",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "min",
-          "type": "DateInput",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "max",
-          "type": "DateInput",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "locale",
-          "type": "Language",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "presets",
-          "type": "boolean",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {
         "DatePickerChangeDetail": [
@@ -3435,22 +3359,6 @@
       ],
       "dataAttributes": [
         {
-          "name": "aria-expanded",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "aria-pressed",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
           "name": "data-format",
           "values": [],
           "defaultValue": "PPP"
@@ -3464,22 +3372,6 @@
           "name": "data-min",
           "values": [],
           "defaultValue": "-"
-        },
-        {
-          "name": "data-mode",
-          "values": [
-            "range",
-            "single"
-          ],
-          "defaultValue": "-"
-        },
-        {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
         },
         {
           "name": "data-value",

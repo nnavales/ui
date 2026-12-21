@@ -2717,96 +2717,62 @@
       "props": [
         {
           "name": "value",
-          "type": "ValueInput",
+          "type": "string | Date | { start?: string | Date | null; end?: string | Date | null } | null",
           "optional": true,
-          "description": "Controlled value. Synced through the engine controller when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Selected value."
         },
         {
-          "name": "defaultValue",
-          "type": "ValueInput",
+          "name": "onValueChange",
+          "type": "(detail: { start: string | null; end: string | null; value: string }) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "mode",
-          "type": "\"single\" | \"range\"",
-          "optional": true,
-          "values": [
-            "single",
-            "range"
-          ],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Fires when the value changes."
         },
         {
           "name": "format",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "\"PPP\"",
+          "description": "Display format."
         },
         {
           "name": "min",
           "type": "string | Date | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Minimum selectable date."
         },
         {
           "name": "max",
           "type": "string | Date | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "locale",
-          "type": "\"en\" | \"es\"",
-          "optional": true,
-          "values": [
-            "en",
-            "es"
-          ],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Maximum selectable date."
         },
         {
           "name": "presets",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "true"
+          "defaultValue": "true",
+          "description": "Shows preset ranges."
         },
         {
           "name": "label",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<DatePickerController, HTMLElement>",
-          "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Accessible label."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: PickerValue) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },

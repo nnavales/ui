@@ -1030,6 +1030,42 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "DatePicker") {
+      cases.length = 0;
+      seen.clear();
+      addCase("DatePicker", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<div class="date-picker" data-format="PP">
+  <button type="button" class="date-picker-trigger">
+    <span class="date-picker-value">Pick a date</span>
+    <span class="date-picker-chevron" aria-hidden="true"></span>
+  </button>
+  <div class="date-picker-content" hidden></div>
+</div>`;
+        const code = `<div class="date-picker" data-format="PP">
+  <button type="button" class="date-picker-trigger">
+    <span class="date-picker-value">Pick a date</span>
+    <span class="date-picker-chevron" aria-hidden="true"></span>
+  </button>
+  <div class="date-picker-content" hidden></div>
+</div>`;
+        const react = `import { DatePicker } from "ui-library/react";
+
+<DatePicker format="PP" />`;
+        const svelte = `<script>
+  import { DatePicker } from "ui-library/svelte";
+</script>
+
+<DatePicker format="PP" />`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { format: "PP" };
+        c.svelte.props = { format: "PP" };
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Command") {
       cases.length = 0;
       seen.clear();

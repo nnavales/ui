@@ -1274,6 +1274,20 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.DatePicker) {
+  reactComponents.DatePicker.props = [
+    { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
+    { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
+    { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
+    { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
+    { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
+    { name: "presets", type: "boolean", optional: true, defaultValue: "true", description: "Shows preset ranges." },
+    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible label." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.DatePicker.events = [];
+  reactComponents.DatePicker.slots = [];
+}
 if (reactComponents.Command) {
   reactComponents.Command.props = [
     { name: "items", type: "Array<{ value: string; label: ReactNode; disabled?: boolean }>", optional: true, defaultValue: "-", description: "Flat list items." },
@@ -1601,6 +1615,20 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.DatePicker) {
+  reactComponents.DatePicker.props = [
+    { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
+    { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
+    { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
+    { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
+    { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
+    { name: "presets", type: "boolean", optional: true, defaultValue: "true", description: "Shows preset ranges." },
+    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible label." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.DatePicker.events = [];
+  reactComponents.DatePicker.slots = [];
+}
 if (reactComponents.Command) {
   reactComponents.Command.props = [
     { name: "items", type: "Array<{ value: string; label: ReactNode; disabled?: boolean }>", optional: true, defaultValue: "-", description: "Flat list items." },
@@ -1711,6 +1739,20 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.DatePicker) {
+  svelteComponents.DatePicker.props = [
+    { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
+    { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
+    { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
+    { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
+    { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
+    { name: "presets", type: "boolean", optional: true, defaultValue: "true", description: "Shows preset ranges." },
+    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible label." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.DatePicker.events = [];
+  svelteComponents.DatePicker.slots = [];
 }
 if (svelteComponents.Command) {
   svelteComponents.Command.props = [
@@ -2108,6 +2150,10 @@ for (const c of Object.values(components)) {
   if (c.name === "Command") {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted"].includes(a.name));
+  }
+  if (c.name === "DatePicker") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "aria-pressed", "data-open", "data-mode"].includes(a.name));
   }
   if (c.name === "NavigationMenu") {
     const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);

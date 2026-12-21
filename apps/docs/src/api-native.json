@@ -2193,142 +2193,24 @@
         "title": "DatePicker",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"date-picker\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>",
-          "code": "<div class=\"date-picker\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>\n\n<script>\n  import { DatePicker } from \"ui-library\";\n  DatePicker.init(document);\n</script>"
+          "html": "<div class=\"date-picker\" data-format=\"PP\">\n  <button type=\"button\" class=\"date-picker-trigger\">\n    <span class=\"date-picker-value\">Pick a date</span>\n    <span class=\"date-picker-chevron\" aria-hidden=\"true\"></span>\n  </button>\n  <div class=\"date-picker-content\" hidden></div>\n</div>",
+          "code": "<div class=\"date-picker\" data-format=\"PP\">\n  <button type=\"button\" class=\"date-picker-trigger\">\n    <span class=\"date-picker-value\">Pick a date</span>\n    <span class=\"date-picker-chevron\" aria-hidden=\"true\"></span>\n  </button>\n  <div class=\"date-picker-content\" hidden></div>\n</div>"
         },
         "react": {
           "component": "DatePicker",
           "props": {
-            "label": "Date",
-            "placeholder": "Select a date"
+            "format": "PP"
           },
           "children": null,
-          "code": "import { DatePicker } from \"ui-library/react\";\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" />"
+          "code": "import { DatePicker } from \"ui-library/react\";\n\n<DatePicker format=\"PP\" />"
         },
         "svelte": {
           "component": "DatePicker",
           "props": {
-            "label": "Date",
-            "placeholder": "Select a date"
+            "format": "PP"
           },
           "children": null,
-          "code": "<script>\n  import { DatePicker } from \"ui-library/svelte\";\n</script>\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" />"
-        }
-      },
-      {
-        "id": "prop-mode-single",
-        "title": "mode: single",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"date-picker\" data-mode=\"single\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>",
-          "code": "<div class=\"date-picker\" data-mode=\"single\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>\n\n<script>\n  import { DatePicker } from \"ui-library\";\n  DatePicker.init(document);\n</script>"
-        },
-        "react": {
-          "component": "DatePicker",
-          "props": {
-            "label": "Date",
-            "placeholder": "Select a date",
-            "mode": "single"
-          },
-          "children": null,
-          "code": "import { DatePicker } from \"ui-library/react\";\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" mode=\"single\" />"
-        },
-        "svelte": {
-          "component": "DatePicker",
-          "props": {
-            "label": "Date",
-            "placeholder": "Select a date",
-            "mode": "single"
-          },
-          "children": null,
-          "code": "<script>\n  import { DatePicker } from \"ui-library/svelte\";\n</script>\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" mode=\"single\" />"
-        }
-      },
-      {
-        "id": "prop-mode-range",
-        "title": "mode: range",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"date-picker\" data-mode=\"range\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>",
-          "code": "<div class=\"date-picker\" data-mode=\"range\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>\n\n<script>\n  import { DatePicker } from \"ui-library\";\n  DatePicker.init(document);\n</script>"
-        },
-        "react": {
-          "component": "DatePicker",
-          "props": {
-            "label": "Date",
-            "placeholder": "Select a date",
-            "mode": "range"
-          },
-          "children": null,
-          "code": "import { DatePicker } from \"ui-library/react\";\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" mode=\"range\" />"
-        },
-        "svelte": {
-          "component": "DatePicker",
-          "props": {
-            "label": "Date",
-            "placeholder": "Select a date",
-            "mode": "range"
-          },
-          "children": null,
-          "code": "<script>\n  import { DatePicker } from \"ui-library/svelte\";\n</script>\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" mode=\"range\" />"
-        }
-      },
-      {
-        "id": "prop-locale-en",
-        "title": "locale: en",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"date-picker\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>",
-          "code": "<div class=\"date-picker\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>\n\n<script>\n  import { DatePicker } from \"ui-library\";\n  DatePicker.init(document);\n</script>"
-        },
-        "react": {
-          "component": "DatePicker",
-          "props": {
-            "label": "Date",
-            "placeholder": "Select a date",
-            "locale": "en"
-          },
-          "children": null,
-          "code": "import { DatePicker } from \"ui-library/react\";\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" locale=\"en\" />"
-        },
-        "svelte": {
-          "component": "DatePicker",
-          "props": {
-            "label": "Date",
-            "placeholder": "Select a date",
-            "locale": "en"
-          },
-          "children": null,
-          "code": "<script>\n  import { DatePicker } from \"ui-library/svelte\";\n</script>\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" locale=\"en\" />"
-        }
-      },
-      {
-        "id": "prop-locale-es",
-        "title": "locale: es",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"date-picker\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>",
-          "code": "<div class=\"date-picker\"><button type=\"button\" class=\"date-picker-trigger\"><span class=\"date-picker-value\">Select a date</span><span class=\"date-picker-chevron\" aria-hidden=\"true\"></span></button><div class=\"date-picker-content\" hidden></div></div>\n\n<script>\n  import { DatePicker } from \"ui-library\";\n  DatePicker.init(document);\n</script>"
-        },
-        "react": {
-          "component": "DatePicker",
-          "props": {
-            "label": "Date",
-            "placeholder": "Select a date",
-            "locale": "es"
-          },
-          "children": null,
-          "code": "import { DatePicker } from \"ui-library/react\";\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" locale=\"es\" />"
-        },
-        "svelte": {
-          "component": "DatePicker",
-          "props": {
-            "label": "Date",
-            "placeholder": "Select a date",
-            "locale": "es"
-          },
-          "children": null,
-          "code": "<script>\n  import { DatePicker } from \"ui-library/svelte\";\n</script>\n\n<DatePicker label=\"Date\" placeholder=\"Select a date\" locale=\"es\" />"
+          "code": "<script>\n  import { DatePicker } from \"ui-library/svelte\";\n</script>\n\n<DatePicker format=\"PP\" />"
         }
       }
     ],
