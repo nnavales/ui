@@ -391,6 +391,13 @@
           <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>
         </UiSvelte.NavigationMenuContent>
       </UiSvelte.NavigationMenuItem>
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Components</UiSvelte.NavigationMenuTrigger>
+        <UiSvelte.NavigationMenuContent>
+          <UiSvelte.NavigationMenuLink href="#">Button</UiSvelte.NavigationMenuLink>
+          <UiSvelte.NavigationMenuLink href="#">Dialog</UiSvelte.NavigationMenuLink>
+        </UiSvelte.NavigationMenuContent>
+      </UiSvelte.NavigationMenuItem>
       <li class="navigation-menu-item">
         <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
       </li>
@@ -565,6 +572,13 @@
           <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>
         </UiSvelte.NavigationMenuContent>
       </UiSvelte.NavigationMenuItem>
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Components</UiSvelte.NavigationMenuTrigger>
+        <UiSvelte.NavigationMenuContent>
+          <UiSvelte.NavigationMenuLink href="#">Button</UiSvelte.NavigationMenuLink>
+          <UiSvelte.NavigationMenuLink href="#">Dialog</UiSvelte.NavigationMenuLink>
+        </UiSvelte.NavigationMenuContent>
+      </UiSvelte.NavigationMenuItem>
       <li class="navigation-menu-item">
         <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
       </li>
@@ -625,6 +639,13 @@
         <UiSvelte.NavigationMenuContent>
           <UiSvelte.NavigationMenuLink href="#">Introduction</UiSvelte.NavigationMenuLink>
           <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>
+        </UiSvelte.NavigationMenuContent>
+      </UiSvelte.NavigationMenuItem>
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Components</UiSvelte.NavigationMenuTrigger>
+        <UiSvelte.NavigationMenuContent>
+          <UiSvelte.NavigationMenuLink href="#">Button</UiSvelte.NavigationMenuLink>
+          <UiSvelte.NavigationMenuLink href="#">Dialog</UiSvelte.NavigationMenuLink>
         </UiSvelte.NavigationMenuContent>
       </UiSvelte.NavigationMenuItem>
       <li class="navigation-menu-item">

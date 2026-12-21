@@ -221,6 +221,13 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
               <NML href="#">Installation</NML>
             </NMC>
           </NMI>
+          <NMI>
+            <NMT>Components</NMT>
+            <NMC>
+              <NML href="#">Button</NML>
+              <NML href="#">Dialog</NML>
+            </NMC>
+          </NMI>
           <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
         </ul>
       </NM>
@@ -553,6 +560,13 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
               <NML href="#">Installation</NML>
             </NMC>
           </NMI>
+          <NMI>
+            <NMT>Components</NMT>
+            <NMC>
+              <NML href="#">Button</NML>
+              <NML href="#">Dialog</NML>
+            </NMC>
+          </NMI>
           <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
         </ul>
       </NM>
@@ -692,6 +706,13 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
               <NML href="#">Installation</NML>
             </NMC>
           </NMI>
+          <NMI>
+            <NMT>Components</NMT>
+            <NMC>
+              <NML href="#">Button</NML>
+              <NML href="#">Dialog</NML>
+            </NMC>
+          </NMI>
           <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
         </ul>
       </NM>
@@ -788,6 +809,13 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
               <NML href="#">Installation</NML>
             </NMC>
           </NMI>
+          <NMI>
+            <NMT>Components</NMT>
+            <NMC>
+              <NML href="#">Button</NML>
+              <NML href="#">Dialog</NML>
+            </NMC>
+          </NMI>
           <li className="navigation-menu-item"><NML href="#">Docs</NML></li>
         </ul>
       </NM>
@@ -864,6 +892,13 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
             <NMC>
               <NML href="#">Introduction</NML>
               <NML href="#">Installation</NML>
+            </NMC>
+          </NMI>
+          <NMI>
+            <NMT>Components</NMT>
+            <NMC>
+              <NML href="#">Button</NML>
+              <NML href="#">Dialog</NML>
             </NMC>
           </NMI>
           <li className="navigation-menu-item"><NML href="#">Docs</NML></li>

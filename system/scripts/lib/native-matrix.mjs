@@ -784,7 +784,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       seen.clear();
       addCase("NavigationMenu", null, {}, "base", { frameworkClass: null });
       for (const c of cases) {
-        const html = `<nav class="navigation-menu" style="min-height:calc(var(--u) * 28);align-items:flex-start;"><ul class="navigation-menu-list"><li class="navigation-menu-item"><button type="button" class="navigation-menu-trigger">Getting started</button><div class="navigation-menu-content" hidden><a class="navigation-menu-link" href="#">Introduction</a><a class="navigation-menu-link" href="#">Installation</a></div></li><li class="navigation-menu-item"><a class="navigation-menu-link" href="#">Docs</a></li></ul></nav>`;
+        const html = `<nav class="navigation-menu" style="min-height:calc(var(--u) * 28);align-items:flex-start;"><ul class="navigation-menu-list"><li class="navigation-menu-item"><button type="button" class="navigation-menu-trigger">Getting started</button><div class="navigation-menu-content" hidden><a class="navigation-menu-link" href="#">Introduction</a><a class="navigation-menu-link" href="#">Installation</a></div></li><li class="navigation-menu-item"><button type="button" class="navigation-menu-trigger">Components</button><div class="navigation-menu-content" hidden><a class="navigation-menu-link" href="#">Button</a><a class="navigation-menu-link" href="#">Dialog</a></div></li><li class="navigation-menu-item"><a class="navigation-menu-link" href="#">Docs</a></li></ul></nav>`;
         const code = `<nav class="navigation-menu">
   <ul class="navigation-menu-list">
     <li class="navigation-menu-item">
@@ -792,6 +792,13 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       <div class="navigation-menu-content" hidden>
         <a class="navigation-menu-link" href="#">Introduction</a>
         <a class="navigation-menu-link" href="#">Installation</a>
+      </div>
+    </li>
+    <li class="navigation-menu-item">
+      <button type="button" class="navigation-menu-trigger">Components</button>
+      <div class="navigation-menu-content" hidden>
+        <a class="navigation-menu-link" href="#">Button</a>
+        <a class="navigation-menu-link" href="#">Dialog</a>
       </div>
     </li>
     <li class="navigation-menu-item">
@@ -810,6 +817,13 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         <NavigationMenuLink href="#">Installation</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="#">Button</NavigationMenuLink>
+        <NavigationMenuLink href="#">Dialog</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
     <li className="navigation-menu-item">
       <NavigationMenuLink href="#">Docs</NavigationMenuLink>
     </li>
@@ -826,6 +840,13 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       <NavigationMenuContent>
         <NavigationMenuLink href="#">Introduction</NavigationMenuLink>
         <NavigationMenuLink href="#">Installation</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="#">Button</NavigationMenuLink>
+        <NavigationMenuLink href="#">Dialog</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <li class="navigation-menu-item">
