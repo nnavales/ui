@@ -2576,22 +2576,18 @@
         "title": "Tooltip",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"tooltip\" data-open style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>",
-          "code": "<div class=\"tooltip\" data-open style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>"
+          "html": "<div class=\"tooltip\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>",
+          "code": "<div class=\"tooltip\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>"
         },
         "react": {
           "component": "Tooltip",
-          "props": {
-            "open": true
-          },
+          "props": {},
           "children": null,
           "code": "import { Tooltip, Button } from \"ui-library/react\";\n\n<Tooltip\n  trigger={<Button icon variant=\"secondary\" aria-label=\"Edit\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\" /><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\" /></svg></Button>}\n  content=\"Edit\"\n/>"
         },
         "svelte": {
           "component": "Tooltip",
-          "props": {
-            "open": true
-          },
+          "props": {},
           "children": null,
           "code": "<script>\n  import { Tooltip, Button } from \"ui-library/svelte\";\n</script>\n\n<Tooltip>\n  {#snippet trigger()}<Button icon variant=\"secondary\" aria-label=\"Edit\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg></Button>{/snippet}\n  {#snippet content()}Edit{/snippet}\n</Tooltip>"
         }
@@ -2601,13 +2597,12 @@
         "title": "Bottom",
         "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"tooltip\" data-open data-side=\"bottom\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>",
-          "code": "<div class=\"tooltip\" data-open data-side=\"bottom\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>"
+          "html": "<div class=\"tooltip\" data-side=\"bottom\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>",
+          "code": "<div class=\"tooltip\" data-side=\"bottom\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>"
         },
         "react": {
           "component": "Tooltip",
           "props": {
-            "open": true,
             "side": "bottom"
           },
           "children": null,
@@ -2616,7 +2611,6 @@
         "svelte": {
           "component": "Tooltip",
           "props": {
-            "open": true,
             "side": "bottom"
           },
           "children": null,
@@ -2628,13 +2622,12 @@
         "title": "Right",
         "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"tooltip\" data-open data-side=\"right\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>",
-          "code": "<div class=\"tooltip\" data-open data-side=\"right\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>"
+          "html": "<div class=\"tooltip\" data-side=\"right\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>",
+          "code": "<div class=\"tooltip\" data-side=\"right\" style=\"display:inline-flex;\">\n  <button type=\"button\" class=\"btn btn-icon btn-secondary\" aria-label=\"Edit\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"></path><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"></path></svg>\n  </button>\n  <div class=\"tooltip-content\">Edit</div>\n</div>"
         },
         "react": {
           "component": "Tooltip",
           "props": {
-            "open": true,
             "side": "right"
           },
           "children": null,
@@ -2643,7 +2636,6 @@
         "svelte": {
           "component": "Tooltip",
           "props": {
-            "open": true,
             "side": "right"
           },
           "children": null,

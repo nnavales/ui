@@ -1448,7 +1448,7 @@ const [open, setOpen] = useState(false);
       for (const c of cases) {
         const side = c.title === "Bottom" ? "bottom" : c.title === "Right" ? "right" : "top";
         const sideAttr = side !== "top" ? ` data-side="${side}"` : "";
-        const html = `<div class="tooltip" data-open${sideAttr} style="display:inline-flex;">
+        const html = `<div class="tooltip"${sideAttr} style="display:inline-flex;">
   <button type="button" class="btn btn-icon btn-secondary" aria-label="Edit">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
   </button>
@@ -1473,8 +1473,8 @@ const [open, setOpen] = useState(false);
         c.vanilla = { html, code };
         c.react.children = null;
         c.svelte.children = null;
-        c.react.props = { open: true, ...(side !== "top" ? { side } : {}) };
-        c.svelte.props = { open: true, ...(side !== "top" ? { side } : {}) };
+        c.react.props = side !== "top" ? { side } : {};
+        c.svelte.props = side !== "top" ? { side } : {};
         c.react.code = react;
         c.svelte.code = svelte;
       }
