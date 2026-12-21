@@ -1385,21 +1385,10 @@ if (reactComponents.ContextMenu) {
 }
 if (reactComponents.DropdownMenu) {
   reactComponents.DropdownMenu.props = [
-    { name: "DropdownMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `align` (\"start\" | \"center\" | \"end\"), `onAction`, `children`, `className`." },
-    { name: "DropdownMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
-    { name: "DropdownMenuCheckboxItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "DropdownMenuRadioGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
-    { name: "DropdownMenuRadioItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "DropdownMenuSub", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
-    { name: "DropdownMenuSubTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
-    { name: "DropdownMenuSubContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
-    { name: "DropdownMenuLabel", type: "ReactNode", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
-    { name: "DropdownMenuSeparator", type: "ReactNode", optional: true, defaultValue: "-", description: "Visual separator." },
-    { name: "DropdownMenuShortcut", type: "ReactNode", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "DropdownMenu: trigger element." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "DropdownMenu: fires when an item is selected." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "DropdownMenu: content alignment." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content." },
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "Content alignment." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content (`DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup/Item`, `DropdownMenuSub*`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)." },
     { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   reactComponents.DropdownMenu.events = [];
@@ -1819,21 +1808,10 @@ if (reactComponents.ContextMenu) {
 }
 if (reactComponents.DropdownMenu) {
   reactComponents.DropdownMenu.props = [
-    { name: "DropdownMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `align` (\"start\" | \"center\" | \"end\"), `onAction`, `children`, `className`." },
-    { name: "DropdownMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
-    { name: "DropdownMenuCheckboxItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "DropdownMenuRadioGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
-    { name: "DropdownMenuRadioItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "DropdownMenuSub", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
-    { name: "DropdownMenuSubTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
-    { name: "DropdownMenuSubContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
-    { name: "DropdownMenuLabel", type: "ReactNode", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
-    { name: "DropdownMenuSeparator", type: "ReactNode", optional: true, defaultValue: "-", description: "Visual separator." },
-    { name: "DropdownMenuShortcut", type: "ReactNode", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "DropdownMenu: trigger element." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "DropdownMenu: fires when an item is selected." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "DropdownMenu: content alignment." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content." },
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "Content alignment." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content (`DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup/Item`, `DropdownMenuSub*`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)." },
     { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   reactComponents.DropdownMenu.events = [];
@@ -2004,21 +1982,10 @@ if (svelteComponents.ContextMenu) {
 }
 if (svelteComponents.DropdownMenu) {
   svelteComponents.DropdownMenu.props = [
-    { name: "DropdownMenu", type: "Snippet", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `align` (\"start\" | \"center\" | \"end\"), `onAction`, `children`, `class`." },
-    { name: "DropdownMenuItem", type: "Snippet", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
-    { name: "DropdownMenuCheckboxItem", type: "Snippet", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "DropdownMenuRadioGroup", type: "Snippet", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
-    { name: "DropdownMenuRadioItem", type: "Snippet", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "DropdownMenuSub", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
-    { name: "DropdownMenuSubTrigger", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
-    { name: "DropdownMenuSubContent", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
-    { name: "DropdownMenuLabel", type: "Snippet", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
-    { name: "DropdownMenuSeparator", type: "Snippet", optional: true, defaultValue: "-", description: "Visual separator." },
-    { name: "DropdownMenuShortcut", type: "Snippet", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
-    { name: "trigger", type: "Snippet", optional: false, defaultValue: "-", description: "DropdownMenu: trigger element." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "DropdownMenu: fires when an item is selected." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "DropdownMenu: content alignment." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Menu content." },
+    { name: "trigger", type: "Snippet", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "Content alignment." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Menu content (`DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup/Item`, `DropdownMenuSub*`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)." },
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.DropdownMenu.events = [];
