@@ -381,6 +381,21 @@
   ]) as any[]}
   {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
   <UiSvelte.Accordion {...props} items={accItems} />
+{:else if componentName === "NavigationMenu"}
+  <UiSvelte.NavigationMenu>
+    <ul class="navigation-menu-list">
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
+        <UiSvelte.NavigationMenuContent>
+          <UiSvelte.NavigationMenuLink href="#">Introduction</UiSvelte.NavigationMenuLink>
+          <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>
+        </UiSvelte.NavigationMenuContent>
+      </UiSvelte.NavigationMenuItem>
+      <li class="navigation-menu-item">
+        <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
+      </li>
+    </ul>
+  </UiSvelte.NavigationMenu>
 {:else if componentName === "Sidebar"}
   <UiSvelte.Sidebar title="Docs" style="position:static;height:auto;min-height:calc(var(--u) * 40);">
     <div class="sidebar-actions">
@@ -540,6 +555,21 @@
     <UiSvelte.CarouselItem>Slide 1</UiSvelte.CarouselItem>
     <UiSvelte.CarouselItem>Slide 2</UiSvelte.CarouselItem>
   </UiSvelte.Carousel>
+{:else if componentName === "NavigationMenu"}
+  <UiSvelte.NavigationMenu>
+    <ul class="navigation-menu-list">
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
+        <UiSvelte.NavigationMenuContent>
+          <UiSvelte.NavigationMenuLink href="#">Introduction</UiSvelte.NavigationMenuLink>
+          <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>
+        </UiSvelte.NavigationMenuContent>
+      </UiSvelte.NavigationMenuItem>
+      <li class="navigation-menu-item">
+        <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
+      </li>
+    </ul>
+  </UiSvelte.NavigationMenu>
 {:else if componentName === "Sidebar"}
   <UiSvelte.Sidebar title="Docs" style="position:static;height:auto;min-height:calc(var(--u) * 40);">
     <div class="sidebar-actions">
@@ -586,6 +616,21 @@
     <UiSvelte.NavigationMenuItem>
       <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
     </UiSvelte.NavigationMenuItem>
+  </UiSvelte.NavigationMenu>
+{:else if componentName === "NavigationMenu"}
+  <UiSvelte.NavigationMenu>
+    <ul class="navigation-menu-list">
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
+        <UiSvelte.NavigationMenuContent>
+          <UiSvelte.NavigationMenuLink href="#">Introduction</UiSvelte.NavigationMenuLink>
+          <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>
+        </UiSvelte.NavigationMenuContent>
+      </UiSvelte.NavigationMenuItem>
+      <li class="navigation-menu-item">
+        <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
+      </li>
+    </ul>
   </UiSvelte.NavigationMenu>
 {:else if componentName === "Sidebar"}
   <UiSvelte.Sidebar {...props}>
