@@ -1183,35 +1183,35 @@ const [open, setOpen] = useState(false);
       seen.clear();
       const chartCases = [
         { title: "Line", preset: "line", data: { labels: ["Mon","Tue","Wed","Thu","Fri"], series: [{ name: "Visits", data: [120,200,150,80,70] }] }, kind: "base" },
-        { title: "Area (custom)", preset: "area", data: { labels: ["Jan","Feb","Mar","Apr","May","Jun"], series: [{ name: "Revenue", data: [40,65,50,80,95,120], color: "var(--primary)" }] }, kind: "variant" },
-        { title: "Bar grouped", preset: "bar-grouped", data: { labels: ["Q1","Q2","Q3","Q4"], series: [{ name: "2025", data: [120,132,101,134] }, { name: "2026", data: [220,182,191,234] }] }, kind: "variant" },
-        { title: "Line (smooth + markers)", preset: "line", data: { labels: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], series: [{ name: "Sales", data: [820,932,901,934,1290,1330,1320] }, { name: "Leads", data: [620,732,701,734,1090,1130,1120] }] }, kind: "variant" },
-        { title: "Pie (donut)", preset: "pie", data: { seriesName: "Source", valueLabel: "Users", shareLabel: "Share", items: [{ name: "Direct", value: 335 }, { name: "Email", value: 310 }, { name: "Ads", value: 234 }, { name: "Social", value: 135 }] }, kind: "variant" },
-        { title: "Catalog: line", preset: "line", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] } },
-        { title: "Catalog: area", preset: "area", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] } },
-        { title: "Catalog: area-stacked", preset: "area-stacked", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }, { name: "S2", data: [5,12,8,18,10] }] } },
-        { title: "Catalog: bar", preset: "bar", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] } },
-        { title: "Catalog: bar-grouped", preset: "bar-grouped", data: { labels: ["A","B","C","D"], series: [{ name: "S1", data: [10,20,15,30] }, { name: "S2", data: [12,18,10,22] }] } },
-        { title: "Catalog: bar-stacked", preset: "bar-stacked", data: { labels: ["A","B","C","D"], series: [{ name: "S1", data: [10,20,15,30] }, { name: "S2", data: [12,18,10,22] }] } },
-        { title: "Catalog: bar-horizontal-stacked", preset: "bar-horizontal-stacked", data: { labels: ["Team A","Team B","Team C"], series: [{ name: "Done", data: [30,40,35] }, { name: "In progress", data: [20,10,25] }] } },
-        { title: "Catalog: waterfall", preset: "waterfall", data: { steps: [{ name: "Start", delta: 120 }, { name: "Sales", delta: 40 }, { name: "Costs", delta: -30 }, { name: "Tax", delta: -10 }, { name: "End", delta: null }] } },
-        { title: "Catalog: pie", preset: "pie", data: { seriesName: "Share", valueLabel: "Value", shareLabel: "Share", items: [{ name: "A", value: 40 }, { name: "B", value: 25 }, { name: "C", value: 20 }, { name: "D", value: 15 }] } },
-        { title: "Catalog: scatter", preset: "scatter", data: { labels: ["P1","P2","P3","P4","P5"], points: [[10,20],[20,35],[15,25],[30,40],[25,30]], seriesName: "Points", xLabel: "X", yLabel: "Y" } },
-        { title: "Catalog: quadrant", preset: "quadrant", data: { xAxis: { name: "Effort" }, yAxis: { name: "Impact" }, items: [{ name: "A", x: 20, y: 80 }, { name: "B", x: -30, y: 40 }, { name: "C", x: 50, y: -20 }, { name: "D", x: -40, y: -60 }] } },
-        { title: "Catalog: bubble", preset: "bubble", data: { xLabel: "X", yLabel: "Y", sizeLabel: "Size", series: [{ name: "Group A", items: [{ x: 10, y: 20, size: 30, label: "A1" }, { x: 25, y: 35, size: 20, label: "A2" }] }, { name: "Group B", items: [{ x: 15, y: 10, size: 25, label: "B1" }] }] } },
-        { title: "Catalog: histogram", preset: "histogram", data: { values: [1,2,2,3,3,3,4,4,5,6,7,7,8,9], label: "Values" } },
-        { title: "Catalog: boxplot", preset: "boxplot", data: { labels: ["A","B","C"], values: [[1,2,3,4,5,6,7],[2,3,4,5,6,7,8],[3,4,5,6,7,8,9]] } },
-        { title: "Catalog: heatmap-cartesian", preset: "heatmap-cartesian", data: { x: ["Mon","Tue","Wed"], y: ["AM","PM"], values: [[0,0,5],[1,0,1],[2,0,0],[0,1,2],[1,1,4],[2,1,7]], min: 0, max: 7 } },
-        { title: "Catalog: candlestick", preset: "candlestick", data: { labels: ["Mon","Tue","Wed","Thu"], values: [[20,34,10,38],[40,35,30,50],[31,38,33,44],[38,15,5,42]] } },
-        { title: "Catalog: regression", preset: "regression", data: { xLabel: "X", yLabel: "Y", points: [[10,8],[20,18],[30,28],[40,35],[50,45]], lineLabel: "Trend" } },
-        { title: "Catalog: scatter-matrix", preset: "scatter-matrix", data: { dimensions: ["A","B","C"], rows: [[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7]] } },
-        { title: "Catalog: correlation-matrix", preset: "correlation-matrix", data: { labels: ["A","B","C"], values: [[1,0.8,-0.2],[0.8,1,0.4],[-0.2,0.4,1]] } },
-        { title: "Catalog: treemap", preset: "treemap", data: { tree: [{ name: "Group A", value: 40, children: [{ name: "A1", value: 20 }, { name: "A2", value: 20 }] }, { name: "Group B", value: 30 }] } },
-        { title: "Catalog: sankey", preset: "sankey", data: { nodes: [{ name: "A" }, { name: "B" }, { name: "C" }], links: [{ source: "A", target: "B", value: 5 }, { source: "B", target: "C", value: 3 }, { source: "A", target: "C", value: 2 }] } },
-        { title: "Catalog: funnel", preset: "funnel", data: { steps: [{ name: "Visit", value: 100 }, { name: "Signup", value: 60 }, { name: "Buy", value: 20 }] } },
-        { title: "Catalog: radar", preset: "radar", data: { indicators: [{ name: "Speed", max: 100 }, { name: "Power", max: 100 }, { name: "Skill", max: 100 }, { name: "Defense", max: 100 }, { name: "HP", max: 100 }], series: [{ name: "A", value: [80,70,90,60,75] }, { name: "B", value: [60,85,70,80,65] }] } },
-        { title: "Catalog: gauge", preset: "gauge", data: { value: 72, name: "Score", min: 0, max: 100 } },
-        { title: "Catalog: map-argentina", preset: "map-argentina", data: { items: [{ name: "Buenos Aires", value: 100 }, { name: "Córdoba", value: 60 }, { name: "Santa Fe", value: 40 }] } },
+        { title: "Area (custom)", preset: "area", data: { labels: ["Jan","Feb","Mar","Apr","May","Jun"], series: [{ name: "Revenue", data: [40,65,50,80,95,120], color: "var(--primary)" }] }, kind: "example" },
+        { title: "Bar grouped", preset: "bar-grouped", data: { labels: ["Q1","Q2","Q3","Q4"], series: [{ name: "2025", data: [120,132,101,134] }, { name: "2026", data: [220,182,191,234] }] }, kind: "example" },
+        { title: "Line (multi-series)", preset: "line", data: { labels: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], series: [{ name: "Sales", data: [820,932,901,934,1290,1330,1320] }, { name: "Leads", data: [620,732,701,734,1090,1130,1120] }] }, kind: "example" },
+        { title: "Pie (donut)", preset: "pie", data: { seriesName: "Source", valueLabel: "Users", shareLabel: "Share", items: [{ name: "Direct", value: 335 }, { name: "Email", value: 310 }, { name: "Ads", value: 234 }, { name: "Social", value: 135 }] }, kind: "example" },
+        { title: "Catalog: line", preset: "line", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] }, kind: "example" },
+        { title: "Catalog: area", preset: "area", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] }, kind: "example" },
+        { title: "Catalog: area-stacked", preset: "area-stacked", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }, { name: "S2", data: [5,12,8,18,10] }] }, kind: "example" },
+        { title: "Catalog: bar", preset: "bar", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] }, kind: "example" },
+        { title: "Catalog: bar-grouped", preset: "bar-grouped", data: { labels: ["A","B","C","D"], series: [{ name: "S1", data: [10,20,15,30] }, { name: "S2", data: [12,18,10,22] }] }, kind: "example" },
+        { title: "Catalog: bar-stacked", preset: "bar-stacked", data: { labels: ["A","B","C","D"], series: [{ name: "S1", data: [10,20,15,30] }, { name: "S2", data: [12,18,10,22] }] }, kind: "example" },
+        { title: "Catalog: bar-horizontal-stacked", preset: "bar-horizontal-stacked", data: { labels: ["Team A","Team B","Team C"], series: [{ name: "Done", data: [30,40,35] }, { name: "In progress", data: [20,10,25] }] }, kind: "example" },
+        { title: "Catalog: waterfall", preset: "waterfall", data: { steps: [{ name: "Start", delta: 120 }, { name: "Sales", delta: 40 }, { name: "Costs", delta: -30 }, { name: "Tax", delta: -10 }, { name: "End", delta: null }] }, kind: "example" },
+        { title: "Catalog: pie", preset: "pie", data: { seriesName: "Share", valueLabel: "Value", shareLabel: "Share", items: [{ name: "A", value: 40 }, { name: "B", value: 25 }, { name: "C", value: 20 }, { name: "D", value: 15 }] }, kind: "example" },
+        { title: "Catalog: scatter", preset: "scatter", data: { labels: ["P1","P2","P3","P4","P5"], points: [[10,20],[20,35],[15,25],[30,40],[25,30]], seriesName: "Points", xLabel: "X", yLabel: "Y" }, kind: "example" },
+        { title: "Catalog: quadrant", preset: "quadrant", data: { xAxis: { name: "Effort" }, yAxis: { name: "Impact" }, items: [{ name: "A", x: 20, y: 80 }, { name: "B", x: -30, y: 40 }, { name: "C", x: 50, y: -20 }, { name: "D", x: -40, y: -60 }] }, kind: "example" },
+        { title: "Catalog: bubble", preset: "bubble", data: { xLabel: "X", yLabel: "Y", sizeLabel: "Size", series: [{ name: "Group A", items: [{ x: 10, y: 20, size: 30, label: "A1" }, { x: 25, y: 35, size: 20, label: "A2" }] }, { name: "Group B", items: [{ x: 15, y: 10, size: 25, label: "B1" }] }] }, kind: "example" },
+        { title: "Catalog: histogram", preset: "histogram", data: { values: [1,2,2,3,3,3,4,4,5,6,7,7,8,9], label: "Values" }, kind: "example" },
+        { title: "Catalog: boxplot", preset: "boxplot", data: { labels: ["A","B","C"], values: [[1,2,3,4,5,6,7],[2,3,4,5,6,7,8],[3,4,5,6,7,8,9]] }, kind: "example" },
+        { title: "Catalog: heatmap-cartesian", preset: "heatmap-cartesian", data: { x: ["Mon","Tue","Wed"], y: ["AM","PM"], values: [[0,0,5],[1,0,1],[2,0,0],[0,1,2],[1,1,4],[2,1,7]], min: 0, max: 7 }, kind: "example" },
+        { title: "Catalog: candlestick", preset: "candlestick", data: { labels: ["Mon","Tue","Wed","Thu"], values: [[20,34,10,38],[40,35,30,50],[31,38,33,44],[38,15,5,42]] }, kind: "example" },
+        { title: "Catalog: regression", preset: "regression", data: { xLabel: "X", yLabel: "Y", points: [[10,8],[20,18],[30,28],[40,35],[50,45]], lineLabel: "Trend" }, kind: "example" },
+        { title: "Catalog: scatter-matrix", preset: "scatter-matrix", data: { dimensions: ["A","B","C"], rows: [[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7]] }, kind: "example" },
+        { title: "Catalog: correlation-matrix", preset: "correlation-matrix", data: { labels: ["A","B","C"], values: [[1,0.8,-0.2],[0.8,1,0.4],[-0.2,0.4,1]] }, kind: "example" },
+        { title: "Catalog: treemap", preset: "treemap", data: { tree: [{ name: "Group A", value: 40, children: [{ name: "A1", value: 20 }, { name: "A2", value: 20 }] }, { name: "Group B", value: 30 }] }, kind: "example" },
+        { title: "Catalog: sankey", preset: "sankey", data: { nodes: [{ name: "A" }, { name: "B" }, { name: "C" }], links: [{ source: "A", target: "B", value: 5 }, { source: "B", target: "C", value: 3 }, { source: "A", target: "C", value: 2 }] }, kind: "example" },
+        { title: "Catalog: funnel", preset: "funnel", data: { steps: [{ name: "Visit", value: 100 }, { name: "Signup", value: 60 }, { name: "Buy", value: 20 }] }, kind: "example" },
+        { title: "Catalog: radar", preset: "radar", data: { indicators: [{ name: "Speed", max: 100 }, { name: "Power", max: 100 }, { name: "Skill", max: 100 }, { name: "Defense", max: 100 }, { name: "HP", max: 100 }], series: [{ name: "A", value: [80,70,90,60,75] }, { name: "B", value: [60,85,70,80,65] }] }, kind: "example" },
+        { title: "Catalog: gauge", preset: "gauge", data: { value: 72, name: "Score", min: 0, max: 100 }, kind: "example" },
+        { title: "Catalog: map-argentina", preset: "map-argentina", data: { items: [{ name: "Buenos Aires", value: 100 }, { name: "Córdoba", value: 60 }, { name: "Santa Fe", value: 40 }] }, kind: "example" },
       ];
       for (const item of chartCases) {
         seen.clear();
@@ -1237,8 +1237,8 @@ const [open, setOpen] = useState(false);
         c.vanilla = { html, code: html };
         c.react.children = null;
         c.svelte.children = null;
-        c.react.props = {};
-        c.svelte.props = {};
+        c.react.props = { config, canvasStyle: { minHeight: 260 } };
+        c.svelte.props = { config, canvasStyle: "min-height:260px" };
         c.react.code = react;
         c.svelte.code = svelte;
       }

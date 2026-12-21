@@ -689,6 +689,13 @@ const mountComponentMatrix = async (
     const picked: MatrixCase[] = [];
     if (base) picked.push(base);
 
+    if (componentName === "Chart") {
+      for (const c of cases) {
+        if (!picked.some((p) => p.id === c.id)) picked.push(c);
+      }
+      return picked;
+    }
+
     const EXAMPLE_BASE_ONLY = new Set(["Stack", "Center", "Grid", "Separator", "ScrollArea", "Label", "Callout", "Button", "Field", "Input", "Textarea", "Checkbox", "Radio", "Switch", "Slider", "Select", "NativeSelect", "Calendar", "Combobox", "ToggleGroup", "Badge", "Avatar", "Progress", "Skeleton", "Spinner", "Toast", "MetricCard"]);
     if (EXAMPLE_BASE_ONLY.has(componentName)) {
       return picked.length ? picked : cases.slice(0, 1);
