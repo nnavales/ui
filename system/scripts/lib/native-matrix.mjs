@@ -786,26 +786,28 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       for (const c of cases) {
         const html = `<button type="button" class="btn" data-modal-target="demo-modal">Open modal</button>
 <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Modal" hidden>
-  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
-    <div class="card-body stack">
-      <h2 class="heading-4">Modal</h2>
-      <p class="muted">Modal content.</p>
-      <div class="cluster">
-        <button type="button" class="btn btn-secondary modal-close">Close</button>
-      </div>
+  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
+    <div class="card-header">
+      <h2 class="card-title">Modal title</h2>
+      <p class="card-description">Add your content here.</p>
+    </div>
+    <div class="card-footer">
+      <button type="button" class="btn btn-secondary modal-close">Close</button>
+      <button type="button" class="btn">Continue</button>
     </div>
   </div>
 </div>`;
         const code = `<button type="button" class="btn" data-modal-target="demo-modal">Open modal</button>
 
 <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Modal" hidden>
-  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
-    <div class="card-body stack">
-      <h2 class="heading-4">Modal</h2>
-      <p class="muted">Modal content.</p>
-      <div class="cluster">
-        <button type="button" class="btn btn-secondary modal-close">Close</button>
-      </div>
+  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
+    <div class="card-header">
+      <h2 class="card-title">Modal title</h2>
+      <p class="card-description">Add your content here.</p>
+    </div>
+    <div class="card-footer">
+      <button type="button" class="btn btn-secondary modal-close">Close</button>
+      <button type="button" class="btn">Continue</button>
     </div>
   </div>
 </div>`;
@@ -816,13 +818,14 @@ const [open, setOpen] = useState(false);
 
 <Button onClick={() => setOpen(true)}>Open modal</Button>
 <Modal label="Modal" open={open} onOpenChange={({ open }) => setOpen(open)}>
-  <div className="card" style={{ position: "fixed", inset: 0, zIndex: "calc(var(--z-floating) + 1)", width: "min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))", height: "max-content", margin: "auto" }}>
-    <div className="card-body stack">
-      <h2 className="heading-4">Modal</h2>
-      <p className="muted">Modal content.</p>
-      <div className="cluster">
-        <Button variant="secondary" className="modal-close">Close</Button>
-      </div>
+  <div className="card" style={{ position: "fixed", inset: 0, zIndex: "calc(var(--z-floating) + 1)", width: "min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)))", height: "max-content", margin: "auto" }}>
+    <div className="card-header">
+      <h2 className="card-title">Modal title</h2>
+      <p className="card-description">Add your content here.</p>
+    </div>
+    <div className="card-footer">
+      <Button variant="secondary" className="modal-close">Close</Button>
+      <Button>Continue</Button>
     </div>
   </div>
 </Modal>`;
@@ -833,13 +836,14 @@ const [open, setOpen] = useState(false);
 
 <Button onclick={() => (open = true)}>Open modal</Button>
 <Modal label="Modal" {open} onOpenChange={(d) => (open = d.open)}>
-  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
-    <div class="card-body stack">
-      <h2 class="heading-4">Modal</h2>
-      <p class="muted">Modal content.</p>
-      <div class="cluster">
-        <Button variant="secondary" class="modal-close">Close</Button>
-      </div>
+  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
+    <div class="card-header">
+      <h2 class="card-title">Modal title</h2>
+      <p class="card-description">Add your content here.</p>
+    </div>
+    <div class="card-footer">
+      <Button variant="secondary" class="modal-close">Close</Button>
+      <Button>Continue</Button>
     </div>
   </div>
 </Modal>`;

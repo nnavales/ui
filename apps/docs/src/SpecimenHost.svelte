@@ -11,7 +11,7 @@
 
   let { componentName, targetComponent, props, children = null, html = null }: SpecimenHostProps = $props();
   let overlayOpen = $state(false);
-  let modalOpen = $state(true);
+  let modalOpen = $state(false);
   let sliderValue = $state<number | number[]>(35);
   $effect(() => {
     sliderValue = ((props as any).defaultValue as number | number[]) ?? 35;
@@ -371,13 +371,14 @@
     open={modalOpen}
     onOpenChange={(detail: { open: boolean }) => (modalOpen = detail.open)}
   >
-    <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
-      <div class="card-body stack">
-        <h2 class="heading-4">Modal</h2>
-        <p class="muted">Modal content.</p>
-        <div class="cluster">
-          <UiSvelte.Button variant="secondary" class="modal-close">Close</UiSvelte.Button>
-        </div>
+    <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
+      <div class="card-header">
+        <h2 class="card-title">Modal title</h2>
+        <p class="card-description">Add your content here.</p>
+      </div>
+      <div class="card-footer">
+        <UiSvelte.Button variant="secondary" class="modal-close">Close</UiSvelte.Button>
+        <UiSvelte.Button>Continue</UiSvelte.Button>
       </div>
     </div>
   </UiSvelte.Modal>

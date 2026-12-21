@@ -113,19 +113,20 @@ export interface AutoNativeSpec {
 }
 
 function ModalSpecimen(): ReactNode {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const { Modal: M } = UiReact as any;
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open modal</Button>
       <M label="Modal" open={open} onOpenChange={(detail: { open: boolean }) => setOpen(detail.open)}>
-        <div className="card" style={{ position: "fixed", inset: 0, zIndex: "calc(var(--z-floating) + 1)", width: "min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))", height: "max-content", margin: "auto" }}>
-          <div className="card-body stack">
-            <h2 className="heading-4">Modal</h2>
-            <p className="muted">Modal content.</p>
-            <div className="cluster">
-              <Button variant="secondary" className="modal-close">Close</Button>
-            </div>
+        <div className="card" style={{ position: "fixed", inset: 0, zIndex: "calc(var(--z-floating) + 1)", width: "min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)))", height: "max-content", margin: "auto" }}>
+          <div className="card-header">
+            <h2 className="card-title">Modal title</h2>
+            <p className="card-description">Add your content here.</p>
+          </div>
+          <div className="card-footer">
+            <Button variant="secondary" className="modal-close">Close</Button>
+            <Button>Continue</Button>
           </div>
         </div>
       </M>
