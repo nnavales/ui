@@ -113,7 +113,7 @@ export interface AutoNativeSpec {
 }
 
 function ModalSpecimen(): ReactNode {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const { Modal: M } = UiReact as any;
   return (
     <>

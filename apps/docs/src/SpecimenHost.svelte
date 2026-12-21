@@ -11,6 +11,7 @@
 
   let { componentName, targetComponent, props, children = null, html = null }: SpecimenHostProps = $props();
   let overlayOpen = $state(false);
+  let modalOpen = $state(true);
   let sliderValue = $state<number | number[]>(35);
   $effect(() => {
     sliderValue = ((props as any).defaultValue as number | number[]) ?? 35;
@@ -364,11 +365,11 @@
     <UiSvelte.ResizablePanel defaultSize={50}>Panel B</UiSvelte.ResizablePanel>
   </UiSvelte.ResizableGroup>
 {:else if componentName === "Modal"}
-  <UiSvelte.Button onclick={() => (overlayOpen = true)}>Open modal</UiSvelte.Button>
+  <UiSvelte.Button onclick={() => (modalOpen = true)}>Open modal</UiSvelte.Button>
   <UiSvelte.Modal
     label="Modal"
-    open={overlayOpen}
-    onOpenChange={(detail: { open: boolean }) => (overlayOpen = detail.open)}
+    open={modalOpen}
+    onOpenChange={(detail: { open: boolean }) => (modalOpen = detail.open)}
   >
     <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
       <div class="card-body stack">
