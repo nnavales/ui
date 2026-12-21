@@ -456,6 +456,8 @@ function init(root: ParentNode = document): ElementController<DatePickerControll
  console.warn("DatePicker: Calendar is required; load calendar.js first.");
  return [];
  }
+ // DatePicker relies on Popover for open/close behavior.
+ Popover.init(root);
  return component.init(root);
 }
 
