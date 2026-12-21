@@ -363,7 +363,24 @@
     <UiSvelte.ResizableHandle />
     <UiSvelte.ResizablePanel defaultSize={50}>Panel B</UiSvelte.ResizablePanel>
   </UiSvelte.ResizableGroup>
-{:else if componentName === "Dialog" || componentName === "Modal" || componentName === "Sheet"}
+{:else if componentName === "Modal"}
+  <UiSvelte.Button onclick={() => (overlayOpen = true)}>Open modal</UiSvelte.Button>
+  <UiSvelte.Modal
+    label="Modal"
+    open={overlayOpen}
+    onOpenChange={(detail: { open: boolean }) => (overlayOpen = detail.open)}
+  >
+    <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
+      <div class="card-body stack">
+        <h2 class="heading-4">Modal</h2>
+        <p class="muted">Modal content.</p>
+        <div class="cluster">
+          <UiSvelte.Button variant="secondary" class="modal-close">Close</UiSvelte.Button>
+        </div>
+      </div>
+    </div>
+  </UiSvelte.Modal>
+{:else if componentName === "Dialog" || componentName === "Sheet"}
   {@const Overlay = Resolved as any}
   <UiSvelte.Button onclick={() => (overlayOpen = true)}>Open {componentName}</UiSvelte.Button>
   <Overlay

@@ -112,6 +112,27 @@ export interface AutoNativeSpec {
   children: string | null;
 }
 
+function ModalSpecimen(): ReactNode {
+  const [open, setOpen] = useState(false);
+  const { Modal: M } = UiReact as any;
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open modal</Button>
+      <M label="Modal" open={open} onOpenChange={(detail: { open: boolean }) => setOpen(detail.open)}>
+        <div className="card" style={{ width: "min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))", margin: "auto" }}>
+          <div className="card-body stack">
+            <h2 className="heading-4">Modal</h2>
+            <p className="muted">Modal content.</p>
+            <div className="cluster">
+              <Button variant="secondary" className="modal-close">Close</Button>
+            </div>
+          </div>
+        </div>
+      </M>
+    </>
+  );
+}
+
 function OverlaySpecimen({
   componentName,
   props,
@@ -536,7 +557,10 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.ResizableGroup>
     );
   }
-  if (component === "Dialog" || component === "Modal" || component === "Sheet") {
+  if (component === "Modal") {
+    return <ModalSpecimen />;
+  }
+  if (component === "Dialog" || component === "Sheet") {
     return <OverlaySpecimen componentName={component} props={spec.props} children={spec.children} />;
   }
   if (component === "Popover" || component === "Tooltip" || component === "HoverCard") {

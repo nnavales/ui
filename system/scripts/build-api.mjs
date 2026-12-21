@@ -1231,6 +1231,18 @@ if (reactComponents.Sidebar) {
   ];
   reactComponents.Sidebar.slots = [];
 }
+if (reactComponents.Modal) {
+  reactComponents.Modal.props = [
+    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible name when no visible title is rendered inside." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "defaultOpen", type: "boolean", optional: true, defaultValue: "false", description: "Initial visibility when uncontrolled." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Modal content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Modal.events = [];
+  reactComponents.Modal.slots = [];
+}
 if (reactComponents.NavigationMenu) {
   reactComponents.NavigationMenu.props = [
     { name: "NavigationMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`." },
@@ -1418,6 +1430,19 @@ if (svelteComponents.Sidebar) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Sidebar.slots = [];
+}
+if (svelteComponents.Modal) {
+  svelteComponents.Modal.props = [
+    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible name when no visible title is rendered inside." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "defaultOpen", type: "boolean", optional: true, defaultValue: "false", description: "Initial visibility when uncontrolled." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "controller", type: "ModalHandle", optional: true, defaultValue: "-", description: "Bindable imperative handle (open/close/toggle/isOpen)." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Modal content." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Modal.events = [];
+  svelteComponents.Modal.slots = [];
 }
 if (reactComponents.NavigationMenu) {
   reactComponents.NavigationMenu.props = [
@@ -1686,6 +1711,13 @@ for (const c of Object.values(components)) {
   if (c.name === "Sidebar") {
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-sidebar-collapsed", "data-sidebar-open", "data-sidebar-toggle"].includes(a.name));
     const hidden = new Set(["sidebar-group-label-text", "sidebar-backdrop"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "Modal") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open"].includes(a.name));
+    const hidden = new Set(["modal-overlay"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }

@@ -2560,51 +2560,20 @@
         "title": "Modal",
         "kind": "base",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-modal-base\">Open modal</button><div class=\"modal\" id=\"demo-modal-base\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Modal\"><div style=\"padding:var(--spacing-4);background:var(--surface);border-radius:var(--radius);box-shadow:var(--edge),var(--shadow);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;position:fixed;inset:0;height:max-content;max-block-size:calc(100dvh - var(--spacing-8));overflow:auto;z-index:var(--z-dialog)\"><div class=\"stack\" style=\"gap:var(--spacing-3)\"><p class=\"detail\">Modal content</p><p class=\"body\">Modal body.</p><div class=\"cluster\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></div></div></div>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-modal-base\">Open modal</button><div class=\"modal\" id=\"demo-modal-base\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Modal\"><div style=\"padding:var(--spacing-4);background:var(--surface);border-radius:var(--radius);box-shadow:var(--edge),var(--shadow);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;position:fixed;inset:0;height:max-content;max-block-size:calc(100dvh - var(--spacing-8));overflow:auto;z-index:var(--z-dialog)\"><div class=\"stack\" style=\"gap:var(--spacing-3)\"><p class=\"detail\">Modal content</p><p class=\"body\">Modal body.</p><div class=\"cluster\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></div></div></div>\n\n<script>\n  import { Modal } from \"ui-library\";\n  Modal.init(document);\n</script>"
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-modal\">Open modal</button>\n<div class=\"modal\" id=\"demo-modal\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Modal\" hidden>\n  <div class=\"card\" style=\"width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;\">\n    <div class=\"card-body stack\">\n      <h2 class=\"heading-4\">Modal</h2>\n      <p class=\"muted\">Modal content.</p>\n      <div class=\"cluster\">\n        <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n      </div>\n    </div>\n  </div>\n</div>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-modal\">Open modal</button>\n\n<div class=\"modal\" id=\"demo-modal\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Modal\" hidden>\n  <div class=\"card\" style=\"width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;\">\n    <div class=\"card-body stack\">\n      <h2 class=\"heading-4\">Modal</h2>\n      <p class=\"muted\">Modal content.</p>\n      <div class=\"cluster\">\n        <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n      </div>\n    </div>\n  </div>\n</div>"
         },
         "react": {
           "component": "Modal",
-          "props": {
-            "title": "Modal title"
-          },
-          "children": "Modal content.",
-          "code": "import { Modal } from \"ui-library/react\";\n\n<Modal title=\"Modal title\">Modal content.</Modal>"
+          "props": {},
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Modal, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open modal</Button>\n<Modal label=\"Modal\" open={open} onOpenChange={({ open }) => setOpen(open)}>\n  <div className=\"card\" style={{ width: \"min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))\", margin: \"auto\" }}>\n    <div className=\"card-body stack\">\n      <h2 className=\"heading-4\">Modal</h2>\n      <p className=\"muted\">Modal content.</p>\n      <div className=\"cluster\">\n        <Button variant=\"secondary\" className=\"modal-close\">Close</Button>\n      </div>\n    </div>\n  </div>\n</Modal>"
         },
         "svelte": {
           "component": "Modal",
-          "props": {
-            "title": "Modal title"
-          },
-          "children": "Modal content.",
-          "code": "<script>\n  import { Modal } from \"ui-library/svelte\";\n</script>\n\n<Modal title=\"Modal title\">Modal content.</Modal>"
-        }
-      },
-      {
-        "id": "class-modal-open",
-        "title": "modal-open",
-        "kind": "other",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-modal-modal-open\">Open modal</button><div class=\"modal modal-open\" id=\"demo-modal-modal-open\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Modal\"><div style=\"padding:var(--spacing-4);background:var(--surface);border-radius:var(--radius);box-shadow:var(--edge),var(--shadow);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;position:fixed;inset:0;height:max-content;max-block-size:calc(100dvh - var(--spacing-8));overflow:auto;z-index:var(--z-dialog)\"><div class=\"stack\" style=\"gap:var(--spacing-3)\"><p class=\"detail\">Modal content</p><p class=\"body\">Modal body.</p><div class=\"cluster\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></div></div></div>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-modal-modal-open\">Open modal</button><div class=\"modal modal-open\" id=\"demo-modal-modal-open\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Modal\"><div style=\"padding:var(--spacing-4);background:var(--surface);border-radius:var(--radius);box-shadow:var(--edge),var(--shadow);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;position:fixed;inset:0;height:max-content;max-block-size:calc(100dvh - var(--spacing-8));overflow:auto;z-index:var(--z-dialog)\"><div class=\"stack\" style=\"gap:var(--spacing-3)\"><p class=\"detail\">Modal content</p><p class=\"body\">Modal body.</p><div class=\"cluster\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></div></div></div>\n\n<script>\n  import { Modal } from \"ui-library\";\n  Modal.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Modal",
-          "props": {
-            "title": "Modal title",
-            "className": "modal-open"
-          },
-          "children": "Modal content.",
-          "code": "import { Modal } from \"ui-library/react\";\n\n<Modal title=\"Modal title\" className=\"modal-open\">Modal content.</Modal>"
-        },
-        "svelte": {
-          "component": "Modal",
-          "props": {
-            "title": "Modal title",
-            "class": "modal-open"
-          },
-          "children": "Modal content.",
-          "code": "<script>\n  import { Modal } from \"ui-library/svelte\";\n</script>\n\n<Modal title=\"Modal title\" class=\"modal-open\">Modal content.</Modal>"
+          "props": {},
+          "children": null,
+          "code": "<script>\n  import { Modal, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open modal</Button>\n<Modal label=\"Modal\" {open} onOpenChange={(d) => (open = d.open)}>\n  <div class=\"card\" style=\"width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;\">\n    <div class=\"card-body stack\">\n      <h2 class=\"heading-4\">Modal</h2>\n      <p class=\"muted\">Modal content.</p>\n      <div class=\"cluster\">\n        <Button variant=\"secondary\" class=\"modal-close\">Close</Button>\n      </div>\n    </div>\n  </div>\n</Modal>"
         }
       }
     ],

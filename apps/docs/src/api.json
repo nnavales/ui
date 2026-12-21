@@ -3712,40 +3712,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "id",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "content",
-          "type": "string | Node",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {
         "ModalChangeDetail": [
@@ -3773,7 +3740,6 @@
       "cssClasses": [
         "modal",
         "modal-open",
-        "modal-overlay",
         "modal-close"
       ],
       "classes": [
@@ -3791,23 +3757,9 @@
           "name": "modal-close",
           "kind": "Part",
           "description": "Close part of Modal."
-        },
-        {
-          "name": "modal-overlay",
-          "kind": "Part",
-          "description": "Overlay part of Modal."
         }
       ],
-      "dataAttributes": [
-        {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        }
-      ],
+      "dataAttributes": [],
       "cssVars": []
     },
     "DropdownMenu": {

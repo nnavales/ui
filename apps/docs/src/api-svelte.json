@@ -2061,47 +2061,53 @@
           "name": "label",
           "type": "string",
           "optional": true,
-          "description": "Accessible name when no visible title is rendered inside.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Accessible name when no visible title is rendered inside."
         },
         {
           "name": "open",
           "type": "boolean",
           "optional": true,
-          "description": "Controlled visibility. The engine toggles hidden; keep the host mounted.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled visibility."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Initial visibility when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
         },
         {
           "name": "controller",
           "type": "ModalHandle",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Bindable imperative handle (open/close/toggle/isOpen)."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Modal content."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onOpenChange",
-          "type": "(detail: ModalChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },

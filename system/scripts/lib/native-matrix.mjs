@@ -779,6 +779,79 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Modal") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Modal", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<button type="button" class="btn" data-modal-target="demo-modal">Open modal</button>
+<div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Modal" hidden>
+  <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
+    <div class="card-body stack">
+      <h2 class="heading-4">Modal</h2>
+      <p class="muted">Modal content.</p>
+      <div class="cluster">
+        <button type="button" class="btn btn-secondary modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+        const code = `<button type="button" class="btn" data-modal-target="demo-modal">Open modal</button>
+
+<div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Modal" hidden>
+  <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
+    <div class="card-body stack">
+      <h2 class="heading-4">Modal</h2>
+      <p class="muted">Modal content.</p>
+      <div class="cluster">
+        <button type="button" class="btn btn-secondary modal-close">Close</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+        const react = `import { useState } from "react";
+import { Modal, Button } from "ui-library/react";
+
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Open modal</Button>
+<Modal label="Modal" open={open} onOpenChange={({ open }) => setOpen(open)}>
+  <div className="card" style={{ width: "min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))", margin: "auto" }}>
+    <div className="card-body stack">
+      <h2 className="heading-4">Modal</h2>
+      <p className="muted">Modal content.</p>
+      <div className="cluster">
+        <Button variant="secondary" className="modal-close">Close</Button>
+      </div>
+    </div>
+  </div>
+</Modal>`;
+        const svelte = `<script>
+  import { Modal, Button } from "ui-library/svelte";
+  let open = $state(false);
+</script>
+
+<Button onclick={() => (open = true)}>Open modal</Button>
+<Modal label="Modal" {open} onOpenChange={(d) => (open = d.open)}>
+  <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
+    <div class="card-body stack">
+      <h2 class="heading-4">Modal</h2>
+      <p class="muted">Modal content.</p>
+      <div class="cluster">
+        <Button variant="secondary" class="modal-close">Close</Button>
+      </div>
+    </div>
+  </div>
+</Modal>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "NavigationMenu") {
       cases.length = 0;
       seen.clear();
