@@ -1111,18 +1111,18 @@ const [open, setOpen] = useState(false);
         const react = `import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/react";
 
 <ResizableGroup${vertical ? " vertical" : ""}${vertical ? ' style={{ height: 240 }}' : ""}>
-  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>
+  <ResizablePanel defaultSize={50}><div className="card" style={{ height: "100%", padding: "var(--spacing-4)" }}>Panel A</div></ResizablePanel>
   <ResizableHandle />
-  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>
+  <ResizablePanel defaultSize={50}><div className="card" style={{ height: "100%", padding: "var(--spacing-4)" }}>Panel B</div></ResizablePanel>
 </ResizableGroup>`;
         const svelte = `<script>
   import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/svelte";
 </script>
 
 <ResizableGroup${vertical ? " vertical" : ""}${vertical ? ' style="height:240px;"' : ""}>
-  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>
+  <ResizablePanel defaultSize={50}><div class="card" style="height:100%;padding:var(--spacing-4);">Panel A</div></ResizablePanel>
   <ResizableHandle />
-  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>
+  <ResizablePanel defaultSize={50}><div class="card" style="height:100%;padding:var(--spacing-4);">Panel B</div></ResizablePanel>
 </ResizableGroup>`;
         c.vanilla = { html, code };
         c.react.children = null;
@@ -1181,66 +1181,678 @@ const [open, setOpen] = useState(false);
     if (name === "Chart") {
       cases.length = 0;
       seen.clear();
+      const layoutBarData = {
+        labels: ["Q1", "Q2", "Q3", "Q4"],
+        series: [{ name: "Revenue", data: [42, 58, 71, 64] }],
+      };
+      const exampleControls = [
+        {
+          id: "range",
+          label: "Range",
+          type: "select",
+          value: "quarter",
+          options: [
+            { value: "quarter", label: "Quarter" },
+            { value: "year", label: "Year" },
+          ],
+        },
+        {
+          id: "labels",
+          label: "Labels",
+          type: "toggle",
+          value: "off",
+          options: [
+            { value: "off", label: "Off" },
+            { value: "on", label: "On" },
+          ],
+        },
+      ];
       const chartCases = [
-        { title: "Line", preset: "line", data: { labels: ["Mon","Tue","Wed","Thu","Fri"], series: [{ name: "Visits", data: [120,200,150,80,70] }] }, kind: "base" },
-        { title: "Area (custom)", preset: "area", data: { labels: ["Jan","Feb","Mar","Apr","May","Jun"], series: [{ name: "Revenue", data: [40,65,50,80,95,120], color: "var(--primary)" }] }, kind: "example" },
-        { title: "Bar grouped", preset: "bar-grouped", data: { labels: ["Q1","Q2","Q3","Q4"], series: [{ name: "2025", data: [120,132,101,134] }, { name: "2026", data: [220,182,191,234] }] }, kind: "example" },
-        { title: "Line (multi-series)", preset: "line", data: { labels: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], series: [{ name: "Sales", data: [820,932,901,934,1290,1330,1320] }, { name: "Leads", data: [620,732,701,734,1090,1130,1120] }] }, kind: "example" },
-        { title: "Pie (donut)", preset: "pie", data: { seriesName: "Source", valueLabel: "Users", shareLabel: "Share", items: [{ name: "Direct", value: 335 }, { name: "Email", value: 310 }, { name: "Ads", value: 234 }, { name: "Social", value: 135 }] }, kind: "example" },
-        { title: "Catalog: line", preset: "line", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] }, kind: "example" },
-        { title: "Catalog: area", preset: "area", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] }, kind: "example" },
-        { title: "Catalog: area-stacked", preset: "area-stacked", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }, { name: "S2", data: [5,12,8,18,10] }] }, kind: "example" },
-        { title: "Catalog: bar", preset: "bar", data: { labels: ["A","B","C","D","E"], series: [{ name: "S1", data: [10,20,15,30,25] }] }, kind: "example" },
-        { title: "Catalog: bar-grouped", preset: "bar-grouped", data: { labels: ["A","B","C","D"], series: [{ name: "S1", data: [10,20,15,30] }, { name: "S2", data: [12,18,10,22] }] }, kind: "example" },
-        { title: "Catalog: bar-stacked", preset: "bar-stacked", data: { labels: ["A","B","C","D"], series: [{ name: "S1", data: [10,20,15,30] }, { name: "S2", data: [12,18,10,22] }] }, kind: "example" },
-        { title: "Catalog: bar-horizontal-stacked", preset: "bar-horizontal-stacked", data: { labels: ["Team A","Team B","Team C"], series: [{ name: "Done", data: [30,40,35] }, { name: "In progress", data: [20,10,25] }] }, kind: "example" },
-        { title: "Catalog: waterfall", preset: "waterfall", data: { steps: [{ name: "Start", delta: 120 }, { name: "Sales", delta: 40 }, { name: "Costs", delta: -30 }, { name: "Tax", delta: -10 }, { name: "End", delta: null }] }, kind: "example" },
-        { title: "Catalog: pie", preset: "pie", data: { seriesName: "Share", valueLabel: "Value", shareLabel: "Share", items: [{ name: "A", value: 40 }, { name: "B", value: 25 }, { name: "C", value: 20 }, { name: "D", value: 15 }] }, kind: "example" },
-        { title: "Catalog: scatter", preset: "scatter", data: { labels: ["P1","P2","P3","P4","P5"], points: [[10,20],[20,35],[15,25],[30,40],[25,30]], seriesName: "Points", xLabel: "X", yLabel: "Y" }, kind: "example" },
-        { title: "Catalog: quadrant", preset: "quadrant", data: { xAxis: { name: "Effort" }, yAxis: { name: "Impact" }, items: [{ name: "A", x: 20, y: 80 }, { name: "B", x: -30, y: 40 }, { name: "C", x: 50, y: -20 }, { name: "D", x: -40, y: -60 }] }, kind: "example" },
-        { title: "Catalog: bubble", preset: "bubble", data: { xLabel: "X", yLabel: "Y", sizeLabel: "Size", series: [{ name: "Group A", items: [{ x: 10, y: 20, size: 30, label: "A1" }, { x: 25, y: 35, size: 20, label: "A2" }] }, { name: "Group B", items: [{ x: 15, y: 10, size: 25, label: "B1" }] }] }, kind: "example" },
-        { title: "Catalog: histogram", preset: "histogram", data: { values: [1,2,2,3,3,3,4,4,5,6,7,7,8,9], label: "Values" }, kind: "example" },
-        { title: "Catalog: boxplot", preset: "boxplot", data: { labels: ["A","B","C"], values: [[1,2,3,4,5,6,7],[2,3,4,5,6,7,8],[3,4,5,6,7,8,9]] }, kind: "example" },
-        { title: "Catalog: heatmap-cartesian", preset: "heatmap-cartesian", data: { x: ["Mon","Tue","Wed"], y: ["AM","PM"], values: [[0,0,5],[1,0,1],[2,0,0],[0,1,2],[1,1,4],[2,1,7]], min: 0, max: 7 }, kind: "example" },
-        { title: "Catalog: candlestick", preset: "candlestick", data: { labels: ["Mon","Tue","Wed","Thu"], values: [[20,34,10,38],[40,35,30,50],[31,38,33,44],[38,15,5,42]] }, kind: "example" },
-        { title: "Catalog: regression", preset: "regression", data: { xLabel: "X", yLabel: "Y", points: [[10,8],[20,18],[30,28],[40,35],[50,45]], lineLabel: "Trend" }, kind: "example" },
-        { title: "Catalog: scatter-matrix", preset: "scatter-matrix", data: { dimensions: ["A","B","C"], rows: [[1,2,3],[2,3,4],[3,4,5],[4,5,6],[5,6,7]] }, kind: "example" },
-        { title: "Catalog: correlation-matrix", preset: "correlation-matrix", data: { labels: ["A","B","C"], values: [[1,0.8,-0.2],[0.8,1,0.4],[-0.2,0.4,1]] }, kind: "example" },
-        { title: "Catalog: treemap", preset: "treemap", data: { tree: [{ name: "Group A", value: 40, children: [{ name: "A1", value: 20 }, { name: "A2", value: 20 }] }, { name: "Group B", value: 30 }] }, kind: "example" },
-        { title: "Catalog: sankey", preset: "sankey", data: { nodes: [{ name: "A" }, { name: "B" }, { name: "C" }], links: [{ source: "A", target: "B", value: 5 }, { source: "B", target: "C", value: 3 }, { source: "A", target: "C", value: 2 }] }, kind: "example" },
-        { title: "Catalog: funnel", preset: "funnel", data: { steps: [{ name: "Visit", value: 100 }, { name: "Signup", value: 60 }, { name: "Buy", value: 20 }] }, kind: "example" },
-        { title: "Catalog: radar", preset: "radar", data: { indicators: [{ name: "Speed", max: 100 }, { name: "Power", max: 100 }, { name: "Skill", max: 100 }, { name: "Defense", max: 100 }, { name: "HP", max: 100 }], series: [{ name: "A", value: [80,70,90,60,75] }, { name: "B", value: [60,85,70,80,65] }] }, kind: "example" },
-        { title: "Catalog: gauge", preset: "gauge", data: { value: 72, name: "Score", min: 0, max: 100 }, kind: "example" },
-        { title: "Catalog: map-argentina", preset: "map-argentina", data: { items: [{ name: "Buenos Aires", value: 100 }, { name: "Córdoba", value: 60 }, { name: "Santa Fe", value: 40 }] }, kind: "example" },
+        {
+          id: "base",
+          title: "Line",
+          kind: "base",
+          config: {
+            preset: "line",
+            data: {
+              labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+              series: [{ name: "Visits", data: [120, 200, 150, 80, 70] }],
+            },
+          },
+        },
+        {
+          id: "layout-card",
+          title: "Card",
+          kind: "layout",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            card: true,
+          },
+        },
+        {
+          id: "layout-legend-strip",
+          title: "Legend strip",
+          kind: "layout",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            legend: true,
+          },
+        },
+        {
+          id: "layout-title",
+          title: "Card with title",
+          kind: "layout",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            title: "Quarterly revenue",
+          },
+        },
+        {
+          id: "layout-title-description",
+          title: "Card with description",
+          kind: "layout",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            title: "Quarterly revenue",
+            description: "Revenue across four quarters.",
+          },
+        },
+        {
+          id: "layout-title-legend",
+          title: "Card with title and legend",
+          kind: "layout",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            title: "Quarterly revenue",
+            legend: true,
+          },
+        },
+        {
+          id: "layout-expand",
+          title: "Card with expand",
+          kind: "layout",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            title: "Quarterly revenue",
+            expand: true,
+          },
+        },
+        {
+          id: "layout-full-header",
+          title: "Full header",
+          kind: "layout",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            title: "Quarterly revenue",
+            description: "Title, description, legend and expand.",
+            legend: true,
+            expand: true,
+          },
+        },
+        {
+          id: "layout-chrome-no-card",
+          title: "Chrome without card",
+          kind: "layout",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            title: "Quarterly revenue",
+            description: "card: false keeps the header chrome only.",
+            legend: true,
+            expand: true,
+            card: false,
+          },
+        },
+        {
+          id: "area",
+          title: "Area",
+          config: {
+            preset: "area",
+            data: {
+              labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+              series: [{ name: "Revenue", data: [42, 58, 71, 64, 80, 92] }],
+            },
+          },
+        },
+        {
+          id: "area-stacked",
+          title: "Stacked Area",
+          config: {
+            preset: "area-stacked",
+            data: {
+              labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+              series: [
+                { name: "Desktop", data: [120, 132, 101, 134, 90] },
+                { name: "Mobile", data: [80, 92, 74, 110, 68] },
+              ],
+            },
+          },
+        },
+        {
+          id: "bar",
+          title: "Bar",
+          config: {
+            preset: "bar",
+            data: {
+              labels: ["Q1", "Q2", "Q3", "Q4"],
+              series: [{ name: "Revenue", data: [42, 58, 71, 64] }],
+            },
+          },
+        },
+        {
+          id: "bar-grouped",
+          title: "Grouped Bar",
+          config: {
+            preset: "bar-grouped",
+            data: {
+              labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+              series: [
+                { name: "Desktop", data: [120, 132, 101, 134, 90] },
+                { name: "Mobile", data: [80, 92, 74, 110, 68] },
+              ],
+            },
+          },
+        },
+        {
+          id: "bar-stacked",
+          title: "Stacked Bar",
+          config: {
+            preset: "bar-stacked",
+            data: {
+              labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+              series: [
+                { name: "Direct", data: [30, 40, 35, 50, 49] },
+                { name: "Search", data: [20, 22, 21, 24, 20] },
+                { name: "Social", data: [12, 18, 15, 16, 14] },
+              ],
+            },
+          },
+        },
+        {
+          id: "bar-horizontal-stacked",
+          title: "Horizontal Bar",
+          config: {
+            preset: "bar-horizontal-stacked",
+            data: {
+              labels: ["Team A", "Team B", "Team C"],
+              series: [
+                { name: "Done", data: [12, 18, 9] },
+                { name: "In progress", data: [5, 7, 6] },
+                { name: "Todo", data: [3, 2, 8] },
+              ],
+            },
+          },
+        },
+        {
+          id: "waterfall",
+          title: "Waterfall",
+          config: {
+            preset: "waterfall",
+            data: {
+              steps: [
+                { name: "Start", delta: 120 },
+                { name: "Sales", delta: 45 },
+                { name: "Refunds", delta: -18 },
+                { name: "Costs", delta: -32 },
+                { name: "End", delta: null },
+              ],
+            },
+          },
+        },
+        {
+          id: "pie",
+          title: "Pie",
+          config: {
+            preset: "pie",
+            data: {
+              items: [
+                { name: "Direct", value: 45 },
+                { name: "Search", value: 30 },
+                { name: "Social", value: 15 },
+                { name: "Referral", value: 10 },
+              ],
+              seriesName: "Traffic",
+              valueLabel: "Visits",
+              shareLabel: "Share",
+            },
+          },
+        },
+        {
+          id: "scatter",
+          title: "Scatter",
+          config: {
+            preset: "scatter",
+            data: {
+              labels: ["A", "B", "C", "D", "E"],
+              points: [[10, 20], [25, 35], [40, 28], [55, 60], [70, 45]],
+              seriesName: "Items",
+              xLabel: "X",
+              yLabel: "Y",
+            },
+          },
+        },
+        {
+          id: "quadrant",
+          title: "Quadrant",
+          config: {
+            preset: "quadrant",
+            data: {
+              items: [
+                { name: "Lutheran", x: -45, y: 55 },
+                { name: "Presbyterian", x: -25, y: 38 },
+                { name: "Methodist", x: -22, y: 12 },
+                { name: "Anglican", x: 18, y: 62 },
+                { name: "Eastern Orthodox", x: 48, y: 48 },
+                { name: "Catholic", x: 78, y: 68 },
+                { name: "Oriental Orthodox", x: 58, y: 18 },
+                { name: "Baptist", x: -42, y: -28 },
+                { name: "Pentecostal", x: -18, y: -42 },
+                { name: "Evangelical", x: -62, y: -68 },
+                { name: "Church of Christ", x: -28, y: -72 },
+                { name: "Jehovah Witness", x: 38, y: -18 },
+                { name: "Latter-Day Saint", x: 72, y: -38 },
+                { name: "Seventh-Day Adventist", x: 42, y: -60 },
+              ],
+              xAxis: { left: "Decentralized", right: "Centralized", min: -100, max: 100 },
+              yAxis: { top: "Institutional", bottom: "Personal", min: -100, max: 100 },
+            },
+          },
+        },
+        {
+          id: "bubble",
+          title: "Bubble",
+          config: {
+            preset: "bubble",
+            data: {
+              labels: ["A", "B", "C"],
+              groups: [
+                { name: "Product A", points: [[20, 30, 40], [40, 50, 20]] },
+                { name: "Product B", points: [[30, 20, 25], [60, 70, 35]] },
+              ],
+              amountLabel: "Amount",
+              frequencyLabel: "Frequency",
+              ticketLabel: "Ticket",
+            },
+          },
+        },
+        {
+          id: "histogram",
+          title: "Histogram",
+          config: {
+            preset: "histogram",
+            data: {
+              bins: [[0, 5], [10, 18], [20, 32], [30, 14], [40, 6]],
+              min: 0,
+              max: 50,
+              binWidth: 10,
+              amountLabel: "Amount",
+              frequencyLabel: "Count",
+              rangeLabel: "Range",
+              tooltipTitle: "Distribution",
+            },
+          },
+        },
+        {
+          id: "boxplot",
+          title: "Boxplot",
+          config: {
+            preset: "boxplot",
+            data: {
+              categories: ["Mon", "Tue", "Wed", "Thu"],
+              boxes: [
+                [10, 20, 30, 40, 50],
+                [15, 25, 35, 45, 55],
+                [8, 18, 28, 38, 48],
+                [12, 22, 32, 42, 52],
+              ],
+              outliers: [[0, 2], [3, 60]],
+              boxLabel: "Box",
+              outlierLabel: "Outlier",
+              minLabel: "Min",
+              q1Label: "Q1",
+              medianLabel: "Median",
+              q3Label: "Q3",
+              maxLabel: "Max",
+              outlierValueLabel: "Value",
+            },
+          },
+        },
+        {
+          id: "heatmap-cartesian",
+          title: "Heatmap",
+          config: {
+            preset: "heatmap-cartesian",
+            data: {
+              categories: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+              months: ["Jan", "Feb", "Mar", "Apr"],
+              matrix: [
+                [0, 0, 5], [1, 0, 12], [2, 0, 8], [3, 0, 15], [4, 0, 6],
+                [0, 1, 9], [1, 1, 20], [2, 1, 14], [3, 1, 7], [4, 1, 11],
+                [0, 2, 3], [1, 2, 8], [2, 2, 18], [3, 2, 10], [4, 2, 13],
+                [0, 3, 16], [1, 3, 6], [2, 3, 9], [3, 3, 22], [4, 3, 4],
+              ],
+              seriesName: "Activity",
+              amountLabel: "Value",
+              visualMin: 0,
+              visualMax: 25,
+              highLabel: "High",
+              lowLabel: "Low",
+            },
+          },
+        },
+        {
+          id: "candlestick",
+          title: "Candlestick",
+          config: {
+            preset: "candlestick",
+            data: {
+              labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+              ohlc: [
+                [20, 34, 10, 38],
+                [40, 35, 30, 50],
+                [31, 38, 33, 44],
+                [38, 15, 5, 42],
+                [15, 25, 12, 30],
+              ],
+              seriesName: "Price",
+              openLabel: "Open",
+              closeLabel: "Close",
+              lowLabel: "Low",
+              highLabel: "High",
+            },
+          },
+        },
+        {
+          id: "regression",
+          title: "Regression",
+          config: {
+            preset: "regression",
+            data: {
+              points: [[10, 8], [20, 18], [30, 28], [40, 35], [50, 50], [60, 55], [70, 72]],
+              names: ["Data", "Trend"],
+            },
+          },
+        },
+        {
+          id: "scatter-matrix",
+          title: "Scatter Matrix",
+          config: {
+            preset: "scatter-matrix",
+            data: {
+              points: [[1, 2, 3], [2, 4, 5], [3, 3, 4], [4, 6, 7], [5, 5, 6], [6, 8, 9]],
+              dimensions: ["A", "B", "C"],
+              pairs: [[0, 1], [0, 2], [1, 2]],
+            },
+          },
+        },
+        {
+          id: "correlation-matrix",
+          title: "Correlation Matrix",
+          config: {
+            preset: "correlation-matrix",
+            data: {
+              dimensions: ["A", "B", "C", "D"],
+              matrix: [
+                [1, 0.6, 0.2, -0.1],
+                [0.6, 1, 0.4, 0.1],
+                [0.2, 0.4, 1, 0.7],
+                [-0.1, 0.1, 0.7, 1],
+              ],
+            },
+          },
+        },
+        {
+          id: "treemap",
+          title: "Treemap",
+          config: {
+            preset: "treemap",
+            data: {
+              tree: [
+                { name: "A", value: 40, children: [{ name: "A1", value: 20 }, { name: "A2", value: 20 }] },
+                { name: "B", value: 30 },
+                { name: "C", value: 20 },
+              ],
+            },
+          },
+        },
+        {
+          id: "sankey",
+          title: "Sankey",
+          config: {
+            preset: "sankey",
+            data: {
+              nodes: ["Source", "Mid A", "Mid B", "End"],
+              links: [
+                { source: "Source", target: "Mid A", value: 5 },
+                { source: "Source", target: "Mid B", value: 3 },
+                { source: "Mid A", target: "End", value: 5 },
+                { source: "Mid B", target: "End", value: 3 },
+              ],
+            },
+          },
+        },
+        {
+          id: "funnel",
+          title: "Funnel",
+          config: {
+            preset: "funnel",
+            data: {
+              steps: [
+                { name: "Visit", value: 100 },
+                { name: "Signup", value: 60 },
+                { name: "Trial", value: 35 },
+                { name: "Paid", value: 18 },
+              ],
+            },
+          },
+        },
+        {
+          id: "radar",
+          title: "Radar",
+          config: {
+            preset: "radar",
+            data: {
+              indicators: ["Speed", "Power", "Defense", "Skill", "HP"],
+              series: [
+                { name: "A", values: [80, 70, 60, 90, 75] },
+                { name: "B", values: [60, 85, 75, 65, 80] },
+              ],
+            },
+          },
+        },
+        {
+          id: "gauge",
+          title: "Gauge",
+          config: {
+            preset: "gauge",
+            data: { value: 72, name: "Score" },
+          },
+        },
+        {
+          id: "map-argentina",
+          title: "Argentina Map",
+          config: {
+            preset: "map-argentina",
+            data: {
+              regions: [
+                { name: "Buenos Aires", value: 100 },
+                { name: "Córdoba", value: 78 },
+                { name: "Santa Fe", value: 74 },
+                { name: "Mendoza", value: 55 },
+                { name: "Tucumán", value: 48 },
+                { name: "Entre Ríos", value: 42 },
+                { name: "Salta", value: 40 },
+                { name: "Misiones", value: 38 },
+                { name: "Chaco", value: 36 },
+                { name: "Corrientes", value: 35 },
+                { name: "Santiago del Estero", value: 34 },
+                { name: "San Juan", value: 30 },
+                { name: "Jujuy", value: 28 },
+                { name: "Río Negro", value: 27 },
+                { name: "Neuquén", value: 25 },
+                { name: "Formosa", value: 20 },
+                { name: "Chubut", value: 22 },
+                { name: "San Luis", value: 19 },
+                { name: "Catamarca", value: 14 },
+                { name: "La Rioja", value: 13 },
+                { name: "La Pampa", value: 13 },
+                { name: "Santa Cruz", value: 10 },
+                { name: "Tierra del Fuego", value: 8 },
+              ],
+            },
+          },
+        },
+        {
+          id: "line-colors",
+          title: "Line (theme colors)",
+          config: {
+            preset: "line",
+            data: {
+              labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+              series: [
+                { name: "Sales", data: [820, 932, 901, 934, 1290, 1330, 1320] },
+                { name: "Leads", data: [620, 732, 701, 734, 1090, 1130, 1120] },
+              ],
+            },
+            colors: { chart1: "#e11d48", chart2: "#0284c7" },
+            title: "Weekly performance",
+            description: "colors override the chart tokens for both series.",
+            legend: true,
+            expand: true,
+          },
+        },
+        {
+          id: "bar-labels",
+          title: "Bar (labels & bar width)",
+          config: {
+            preset: "bar",
+            data: {
+              labels: ["Q1", "Q2", "Q3", "Q4"],
+              series: [{ name: "Revenue", data: [42, 58, 71, 64] }],
+            },
+            title: "Quarterly revenue",
+            description: "labels: true, barWidth: 28, legend and expand.",
+            legend: true,
+            expand: true,
+            labels: true,
+            barWidth: 28,
+          },
+        },
+        {
+          id: "pie-labels",
+          title: "Pie (labels)",
+          config: {
+            preset: "pie",
+            data: {
+              items: [
+                { name: "Direct", value: 45 },
+                { name: "Search", value: 30 },
+                { name: "Social", value: 15 },
+                { name: "Referral", value: 10 },
+              ],
+              seriesName: "Traffic",
+              valueLabel: "Visits",
+              shareLabel: "Share",
+            },
+            title: "Traffic sources",
+            description: "labels: true renders names and percentages.",
+            legend: true,
+            expand: true,
+            labels: true,
+          },
+        },
+        {
+          id: "bar-stacked-palette",
+          title: "Stacked Bar (palette)",
+          config: {
+            preset: "bar-stacked",
+            data: {
+              labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+              series: [
+                { name: "Direct", data: [30, 40, 35, 50, 49] },
+                { name: "Search", data: [20, 22, 21, 24, 20] },
+                { name: "Social", data: [12, 18, 15, 16, 14] },
+              ],
+            },
+            title: "Acquisition channels",
+            description: "palette replaces the categorical palette.",
+            legend: true,
+            expand: true,
+            palette: ["#e11d48", "#0284c7", "#16a34a"],
+          },
+        },
+        {
+          id: "controls-modal",
+          title: "Controls (expanded modal)",
+          config: {
+            preset: "bar",
+            data: layoutBarData,
+            title: "Quarterly revenue",
+            description: "Open the expanded view to use the controls.",
+            expand: true,
+            controls: exampleControls,
+          },
+        },
+        {
+          id: "option-custom",
+          title: "Custom ECharts option",
+          config: {
+            option: {
+              grid: { top: 16, left: 8, right: 8, bottom: 8, containLabel: true },
+              tooltip: { trigger: "axis" },
+              xAxis: { type: "category", data: ["Q1", "Q2", "Q3", "Q4"] },
+              yAxis: { type: "value" },
+              series: [{
+                name: "Orders",
+                type: "bar",
+                data: [120, 180, 150, 210],
+                barMaxWidth: 28,
+                itemStyle: { color: "#16a34a", borderRadius: [2, 2, 0, 0] },
+              }],
+            },
+          },
+        },
       ];
       for (const item of chartCases) {
         seen.clear();
         addCase(item.title, null, {}, item.kind ?? "example", { frameworkClass: null });
         const c = cases[cases.length - 1];
-        const config = { preset: item.preset, data: item.data };
+        c.id = item.id;
+        const config = item.config;
         const configJson = JSON.stringify(config);
-        const html = `<div class="chart-canvas" style="min-height:260px" data-chart='${configJson.replace(/'/g, "&#39;")}'></div>`;
-        const react = `import { Chart } from "ui-library/react";
-
-<Chart
-  canvasStyle={{ minHeight: 260 }}
-  config={${JSON.stringify(config, null, 2).split("\n").map((line, idx) => idx === 0 ? line : "  " + line).join("\n")}}
-/>`;
-        const svelte = `<script>
-  import { Chart } from "ui-library/svelte";
-</script>
-
-<Chart
-  canvasStyle="min-height:260px"
-  config={${JSON.stringify(config, null, 2).split("\n").map((line, idx) => idx === 0 ? line : "  " + line).join("\n")}}
-/>`;
-        c.vanilla = { html, code: html };
+        const html = `<div data-chart='${configJson.replace(/'/g, "&#39;")}'></div>`;
+        const code = `${html}\n\n<script>\n  import { Chart } from "ui-library";\n  Chart.init(document);\n</script>`;
+        const configLines = JSON.stringify(config, null, 2).split("\n").map((line, idx) => idx === 0 ? line : "  " + line).join("\n");
+        const reactLines = [
+          'import { Chart } from "ui-library/react";',
+          '',
+          '<Chart',
+          `  config={${configLines}}`,
+          '/>',
+        ].join("\n");
+        const svelteLines = [
+          '<script>',
+          '  import { Chart } from "ui-library/svelte";',
+          '</script>',
+          '',
+          '<Chart',
+          `  config={${configLines}}`,
+          '/>',
+        ].join("\n");
+        c.vanilla = { html, code };
         c.react.children = null;
         c.svelte.children = null;
-        c.react.props = { config, canvasStyle: { minHeight: 260 } };
-        c.svelte.props = { config, canvasStyle: "min-height:260px" };
-        c.react.code = react;
-        c.svelte.code = svelte;
+        c.react.props = { config };
+        c.svelte.props = { config };
+        c.react.code = reactLines;
+        c.svelte.code = svelteLines;
       }
     }
     if (name === "DatePicker") {

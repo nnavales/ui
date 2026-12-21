@@ -361,9 +361,9 @@
   </UiSvelte.Button>
 {:else if componentName === "Resizable"}
   <UiSvelte.ResizableGroup {...props} style={(props as any)?.vertical ? "height:240px;" : undefined}>
-    <UiSvelte.ResizablePanel defaultSize={50}>Panel A</UiSvelte.ResizablePanel>
+    <UiSvelte.ResizablePanel defaultSize={50}><div class="card" style="height:100%;padding:var(--spacing-4);">Panel A</div></UiSvelte.ResizablePanel>
     <UiSvelte.ResizableHandle />
-    <UiSvelte.ResizablePanel defaultSize={50}>Panel B</UiSvelte.ResizablePanel>
+    <UiSvelte.ResizablePanel defaultSize={50}><div class="card" style="height:100%;padding:var(--spacing-4);">Panel B</div></UiSvelte.ResizablePanel>
   </UiSvelte.ResizableGroup>
 {:else if componentName === "Modal"}
   <UiSvelte.Button onclick={() => (modalOpen = true)}>Open modal</UiSvelte.Button>

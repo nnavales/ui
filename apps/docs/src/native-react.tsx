@@ -651,9 +651,9 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const vertical = Boolean((spec.props as any)?.vertical);
     return (
       <UiReact.ResizableGroup {...(spec.props as UiReact.ResizableGroupProps)} style={vertical ? ({ height: 240 } as any) : undefined}>
-        <UiReact.ResizablePanel defaultSize={50}>Panel A</UiReact.ResizablePanel>
+        <UiReact.ResizablePanel defaultSize={50}><div className="card" style={{ height: "100%", padding: "var(--spacing-4)" }}>Panel A</div></UiReact.ResizablePanel>
         <UiReact.ResizableHandle />
-        <UiReact.ResizablePanel defaultSize={50}>Panel B</UiReact.ResizablePanel>
+        <UiReact.ResizablePanel defaultSize={50}><div className="card" style={{ height: "100%", padding: "var(--spacing-4)" }}>Panel B</div></UiReact.ResizablePanel>
       </UiReact.ResizableGroup>
     );
   }
