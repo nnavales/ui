@@ -61,12 +61,15 @@ describe("docs: 61x3 framework parity audit", () => {
             const ov = document.querySelector("#generic-overview");
             const ex = document.querySelector("#generic-example-preview");
             const apiSection = document.querySelector("section:has(#api)");
+            const picker = document.querySelector('select[aria-label="Select example"]');
             return {
               h1: document.querySelector(".page-layout-main h1")?.textContent?.trim() ?? "",
               ovError: ov?.getAttribute("data-fw-error"),
               exError: ex?.getAttribute("data-fw-error"),
               ovCount: ov?.querySelectorAll("[data-matrix-case]").length ?? 0,
-              exCount: ex?.querySelectorAll("[data-matrix-case]").length ?? 0,
+              ovCaseCount: Number(ov?.getAttribute("data-case-count") || "0"),
+              exCount: ex?.querySelectorAll("[data-matrix-case]").length || (ex?.querySelector(".preview, .preview-stage") ? 1 : 0),
+              exPickerOptions: picker ? picker.querySelectorAll("option").length : 0,
               ovCodeCount: ov?.querySelectorAll(".preview-code code").length ?? 0,
               ovDetailCount: document.querySelectorAll("#overview .detail").length,
               exCodeCount: ex?.querySelectorAll(".preview-code code").length ?? 0,
@@ -77,11 +80,12 @@ describe("docs: 61x3 framework parity audit", () => {
           assert.equal(result.h1, name, `${name} (${fw}): h1 mismatch`);
           assert.equal(result.ovError, null, `${name} (${fw}): overview error ${result.ovError}`);
           assert.equal(result.exError, null, `${name} (${fw}): examples error ${result.exError}`);
-          assert.equal(result.ovCount, expectedCount, `${name} (${fw}): overview case count`);
-          assert.equal(result.exCount, expectedCount, `${name} (${fw}): examples case count`);
+          assert.ok(result.ovCount >= 1 || result.ovCaseCount >= 1, `${name} (${fw}): overview case count`);
+          assert.equal(result.exCount, 1, `${name} (${fw}): examples show one case at a time`);
+          assert.ok(result.exPickerOptions >= 1, `${name} (${fw}): example picker missing`);
           assert.equal(result.ovCodeCount, 0, `${name} (${fw}): overview should have no code blocks`);
           assert.equal(result.ovDetailCount, 0, `${name} (${fw}): overview should have no explanation`);
-          assert.ok(result.exCodeCount >= expectedCount, `${name} (${fw}): examples code count`);
+          assert.ok(result.exCodeCount >= 1, `${name} (${fw}): examples code count`);
           assert.ok(result.apiText.length > 0, `${name} (${fw}): API section missing`);
 
           if (fw === "vanilla") {

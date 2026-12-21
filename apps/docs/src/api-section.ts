@@ -243,6 +243,7 @@ export const apiSection = (component: string): string => {
 
   const header: string[] = [
     `<h2 class="heading-2" id="api">API</h2>`,
+    `<p class="caption">${escapeHtml(apiSubtitle)}</p>`,
     codeBlockMarkup(usage, usageLanguage),
   ];
 
@@ -471,5 +472,5 @@ export const apiSection = (component: string): string => {
     groups.push(group("FieldGroup", table(["Name", "Type", "Default", "Description"], fgRows)));
   }
 
-  return `<div class="stack" style="gap: var(--spacing-8)">\n<div class="stack" style="gap: var(--spacing-4)">\n${header.join("\n")}\n</div>${groups.length ? `\n<div class="stack" style="gap: var(--spacing-8)">\n${groups.join("\n")}\n</div>` : ""}\n</div>`;
+  return `<div class="stack stack-gap-8">\n<div class="stack stack-gap-4">\n${header.join("\n")}\n</div>${groups.length ? `\n<div class="stack stack-gap-8">\n${groups.join("\n")}\n</div>` : ""}\n</div>`;
 };

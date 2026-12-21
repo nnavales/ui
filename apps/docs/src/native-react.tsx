@@ -119,7 +119,7 @@ function ModalSpecimen(): ReactNode {
     <>
       <Button onClick={() => setOpen(true)}>Open modal</Button>
       <M label="Modal" open={open} onOpenChange={(detail: { open: boolean }) => setOpen(detail.open)}>
-        <div className="card" style={{ position: "fixed", inset: 0, zIndex: "calc(var(--z-floating) + 1)", width: "min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)))", height: "max-content", margin: "auto" }}>
+        <div className="card preview-modal-panel">
           <div className="card-header">
             <h2 className="card-title">Modal title</h2>
             <p className="card-description">Add your content here.</p>
@@ -300,16 +300,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const { Carousel: C, CarouselItem: CI } = UiReact as any;
     return (
       <C>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+        <CI><div className="card p-8 text-center">Slide 1</div></CI>
+        <CI><div className="card p-8 text-center">Slide 2</div></CI>
+        <CI><div className="card p-8 text-center">Slide 3</div></CI>
       </C>
     );
   }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
-      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+      <CM trigger={<div className="preview-dashed-trigger">Right click here</div>}>
         <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
         <CMI value="duplicate">Duplicate</CMI>
         <CMS />
@@ -332,7 +332,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
+      <NM className="preview-nav-demo">
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>
@@ -356,7 +356,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "Sidebar") {
     const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
     return (
-      <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+      <S title="Docs" footer={<span className="muted">v1.0</span>} className="preview-sidebar-demo">
         <div className="sidebar-actions">
           <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SL>
           <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SL>
@@ -405,7 +405,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const variant = (spec.props as any).__case || "base";
     if (variant === "truncate") {
       return (
-        <DT style={{ ["--width" as any]: "calc(var(--u) * 100)" } as any}>
+        <DT className="preview-datatable-narrow">
           <DTS>
             <table className="table">
               <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Email</th><th className="table-head">Role</th></tr></thead>
@@ -485,9 +485,9 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const p = spec.props as any;
     const img = p.__image ? <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Product photo" /> : undefined;
     const action = p.__action ? <Button icon aria-label="More">⋯</Button> : undefined;
-    const footer = p.__footer ? <span style={{ fontSize: "var(--text-xs)", color: "var(--muted-foreground)" }}>Footer</span> : undefined;
+    const footer = p.__footer ? <span className="caption">Footer</span> : undefined;
     const body = p.__inset ? <div className="card-inset">Nested content.</div> : ((spec as any).children === "__INSET__" ? <div className="card-inset">Nested content.</div> : ((spec as any).children ?? (p.__content ? "Card content." : null)));
-    return <C cover={Boolean(p.cover)} interactive={Boolean(p.interactive)} size={p.size} image={img} title={p.title} description={p.description} action={action} footer={footer} footerSeparated={Boolean(p.footerSeparated)} style={p.__portrait ? { width: "calc(var(--u) * 48)", minBlockSize: "calc(var(--u) * 72)" } : undefined}>{body}</C>;
+    return <C cover={Boolean(p.cover)} interactive={Boolean(p.interactive)} size={p.size} image={img} title={p.title} description={p.description} action={action} footer={footer} footerSeparated={Boolean(p.footerSeparated)} className={p.__portrait ? "w-48 min-bs-72" : undefined}>{body}</C>;
   }
   if (component === "MetricCard" && (spec.props as any).__icon) {
     const { MetricCard: MC } = UiReact as any;
@@ -507,7 +507,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       <MC
         title="Revenue"
         value="$12,400"
-        icon={<span className="metric-card-dot" style={{ color: "var(--accent-green)" }} aria-hidden="true" />}
+        icon={<span className="metric-card-dot preview-metric-dot-success" aria-hidden="true" />}
         actions={
           <>
             <Button icon aria-label="More">⋯</Button>
@@ -530,12 +530,12 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       const [val, setVal] = useState<number | number[]>(p.defaultValue ?? 35);
       const label = Array.isArray(val) ? val.join(", ") : String(val);
       return (
-        <div className="stack" style={{ gap: "var(--spacing-2)", width: "100%" } as any}>
-          <div className="cluster" style={{ justifyContent: "space-between" } as any}>
+        <div className="stack preview-slider-demo">
+          <div className="cluster preview-slider-row">
             <span className="caption">Value</span>
             <span className="caption">{label}</span>
           </div>
-          <Sl {...p} value={val} onValueChange={(d: any) => setVal(Array.isArray(d.values) ? [...d.values] : d.values)} style={vertical ? { height: "calc(var(--u) * 40)" } : undefined} />
+          <Sl {...p} value={val} onValueChange={(d: any) => setVal(Array.isArray(d.values) ? [...d.values] : d.values)} className={vertical ? "preview-slider-vertical" : undefined} />
         </div>
       );
     }
@@ -598,7 +598,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const id = (p.htmlFor as string) || (p.required ? "label-demo-name" : "label-demo-email");
     const label = (spec.children as string) || (p.required ? "Name" : "Email");
     return (
-      <div className="stack" style={{ gap: "var(--spacing-2)" } as any}>
+      <div className="stack stack-gap-2">
         <Lbl {...p} htmlFor={id}>{label}</Lbl>
         <input className="input" id={id} type={p.required ? "text" : "email"} placeholder={p.required ? "Your name" : "you@example.com"} required={Boolean(p.required)} />
       </div>
@@ -629,10 +629,10 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     return (
       <UiReact.ScrollArea
         orientation={orientation}
-        style={horizontal ? { maxWidth: "calc(var(--u) * 72)" } : { maxHeight: "calc(var(--u) * 24)" }}
+        className={horizontal ? "preview-scroll-horizontal" : "preview-scroll-vertical"}
       >
         {horizontal ? (
-          <div className="cluster" style={{ flexWrap: "nowrap", width: "max-content" }}>
+          <div className="cluster preview-scroll-row">
             {["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"].map((n) => (
               <UiReact.Badge key={n}>{n}</UiReact.Badge>
             ))}
@@ -650,10 +650,10 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "Resizable") {
     const vertical = Boolean((spec.props as any)?.vertical);
     return (
-      <UiReact.ResizableGroup {...(spec.props as UiReact.ResizableGroupProps)} style={vertical ? ({ height: 240 } as any) : undefined}>
-        <UiReact.ResizablePanel defaultSize={50}><div className="card" style={{ height: "100%", padding: "var(--spacing-4)" }}>Panel A</div></UiReact.ResizablePanel>
+      <UiReact.ResizableGroup {...(spec.props as UiReact.ResizableGroupProps)} className={vertical ? "preview-resizable-vertical" : undefined}>
+        <UiReact.ResizablePanel defaultSize={50}><div className="card preview-resizable-panel">Panel A</div></UiReact.ResizablePanel>
         <UiReact.ResizableHandle />
-        <UiReact.ResizablePanel defaultSize={50}><div className="card" style={{ height: "100%", padding: "var(--spacing-4)" }}>Panel B</div></UiReact.ResizablePanel>
+        <UiReact.ResizablePanel defaultSize={50}><div className="card preview-resizable-panel">Panel B</div></UiReact.ResizablePanel>
       </UiReact.ResizableGroup>
     );
   }
@@ -697,16 +697,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const { Carousel: C, CarouselItem: CI } = UiReact as any;
     return (
       <C>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+        <CI><div className="card p-8 text-center">Slide 1</div></CI>
+        <CI><div className="card p-8 text-center">Slide 2</div></CI>
+        <CI><div className="card p-8 text-center">Slide 3</div></CI>
       </C>
     );
   }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
-      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+      <CM trigger={<div className="preview-dashed-trigger">Right click here</div>}>
         <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
         <CMI value="duplicate">Duplicate</CMI>
         <CMS />
@@ -729,7 +729,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
+      <NM className="preview-nav-demo">
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>
@@ -753,7 +753,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "Sidebar") {
     const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
     return (
-      <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+      <S title="Docs" footer={<span className="muted">v1.0</span>} className="preview-sidebar-demo">
         <div className="sidebar-actions">
           <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SL>
           <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SL>
@@ -802,7 +802,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const variant = (spec.props as any).__case || "base";
     if (variant === "truncate") {
       return (
-        <DT style={{ ["--width" as any]: "calc(var(--u) * 100)" } as any}>
+        <DT className="preview-datatable-narrow">
           <DTS>
             <table className="table">
               <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Email</th><th className="table-head">Role</th></tr></thead>
@@ -876,16 +876,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const { Carousel: C, CarouselItem: CI } = UiReact as any;
     return (
       <C>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+        <CI><div className="card p-8 text-center">Slide 1</div></CI>
+        <CI><div className="card p-8 text-center">Slide 2</div></CI>
+        <CI><div className="card p-8 text-center">Slide 3</div></CI>
       </C>
     );
   }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
-      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+      <CM trigger={<div className="preview-dashed-trigger">Right click here</div>}>
         <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
         <CMI value="duplicate">Duplicate</CMI>
         <CMS />
@@ -908,7 +908,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
+      <NM className="preview-nav-demo">
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>
@@ -932,7 +932,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "Sidebar") {
     const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
     return (
-      <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+      <S title="Docs" footer={<span className="muted">v1.0</span>} className="preview-sidebar-demo">
         <div className="sidebar-actions">
           <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SL>
           <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SL>
@@ -1012,16 +1012,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const { Carousel: C, CarouselItem: CI } = UiReact as any;
     return (
       <C>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+        <CI><div className="card p-8 text-center">Slide 1</div></CI>
+        <CI><div className="card p-8 text-center">Slide 2</div></CI>
+        <CI><div className="card p-8 text-center">Slide 3</div></CI>
       </C>
     );
   }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
-      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+      <CM trigger={<div className="preview-dashed-trigger">Right click here</div>}>
         <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
         <CMI value="duplicate">Duplicate</CMI>
         <CMS />
@@ -1044,7 +1044,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
+      <NM className="preview-nav-demo">
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>
@@ -1068,7 +1068,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "Sidebar") {
     const { Sidebar: S, SidebarGroup: SG, SidebarLink: SL } = UiReact as any;
     return (
-      <S title="Docs" footer={<span className="muted">v1.0</span>} style={{ position: "static", height: "auto", minHeight: "calc(var(--u) * 40)" } as any}>
+      <S title="Docs" footer={<span className="muted">v1.0</span>} className="preview-sidebar-demo">
         <div className="sidebar-actions">
           <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Home</span></SL>
           <SL href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg><span>Docs</span></SL>
@@ -1104,16 +1104,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const { Carousel: C, CarouselItem: CI } = UiReact as any;
     return (
       <C>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+        <CI><div className="card p-8 text-center">Slide 1</div></CI>
+        <CI><div className="card p-8 text-center">Slide 2</div></CI>
+        <CI><div className="card p-8 text-center">Slide 3</div></CI>
       </C>
     );
   }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
-      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+      <CM trigger={<div className="preview-dashed-trigger">Right click here</div>}>
         <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
         <CMI value="duplicate">Duplicate</CMI>
         <CMS />
@@ -1135,9 +1135,9 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const { Carousel: C, CarouselItem: CI } = UiReact as any;
     return (
       <C>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+        <CI><div className="card p-8 text-center">Slide 1</div></CI>
+        <CI><div className="card p-8 text-center">Slide 2</div></CI>
+        <CI><div className="card p-8 text-center">Slide 3</div></CI>
       </C>
     );
   }
@@ -1152,16 +1152,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const { Carousel: C, CarouselItem: CI } = UiReact as any;
     return (
       <C>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+        <CI><div className="card p-8 text-center">Slide 1</div></CI>
+        <CI><div className="card p-8 text-center">Slide 2</div></CI>
+        <CI><div className="card p-8 text-center">Slide 3</div></CI>
       </C>
     );
   }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
-      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+      <CM trigger={<div className="preview-dashed-trigger">Right click here</div>}>
         <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
         <CMI value="duplicate">Duplicate</CMI>
         <CMS />
@@ -1194,16 +1194,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     const { Carousel: C, CarouselItem: CI } = UiReact as any;
     return (
       <C>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
-        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+        <CI><div className="card p-8 text-center">Slide 1</div></CI>
+        <CI><div className="card p-8 text-center">Slide 2</div></CI>
+        <CI><div className="card p-8 text-center">Slide 3</div></CI>
       </C>
     );
   }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
-      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+      <CM trigger={<div className="preview-dashed-trigger">Right click here</div>}>
         <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
         <CMI value="duplicate">Duplicate</CMI>
         <CMS />
@@ -1226,7 +1226,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
+      <NM className="preview-nav-demo">
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>

@@ -781,18 +781,18 @@ const mountComponentMatrix = async (
       const iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>';
       const table = document.createElement("table");
       table.className = "docs-matrix-table";
-      table.innerHTML = `<thead><tr><th style="text-align:left">Variant</th>${sizes.map(s=>`<th style="text-align:center">${s.label}</th>`).join("")}</tr></thead>
-      <tbody>${variants.map(v=>`<tr><td style="text-align:left">${v.label}</td>${sizes.map(s=>`<td style="text-align:center"><button type="button" class="${[v.cls,s.cls].filter(Boolean).join(" ")}">Button</button></td>`).join("")}</tr>`).join("")}
-      <tr><td style="text-align:left">Icon</td>${sizes.map(s=>`<td style="text-align:center"><button type="button" class="${["btn","btn-icon",s.cls].filter(Boolean).join(" ")}" aria-label="Search">${iconSvg}</button></td>`).join("")}</tr>
+      table.innerHTML = `<thead><tr><th class="text-left">Variant</th>${sizes.map(s=>`<th class="text-center">${s.label}</th>`).join("")}</tr></thead>
+      <tbody>${variants.map(v=>`<tr><td class="text-left">${v.label}</td>${sizes.map(s=>`<td class="text-center"><button type="button" class="${[v.cls,s.cls].filter(Boolean).join(" ")}">Button</button></td>`).join("")}</tr>`).join("")}
+      <tr><td class="text-left">Icon</td>${sizes.map(s=>`<td class="text-center"><button type="button" class="${["btn","btn-icon",s.cls].filter(Boolean).join(" ")}" aria-label="Search">${iconSvg}</button></td>`).join("")}</tr>
       </tbody>`;
       const extras = document.createElement("div");
       extras.className = "stack";
       extras.style.marginTop = "var(--spacing-6)";
       extras.innerHTML = `<span class="caption">Layouts</span>
-        <div class="cluster" style="gap: var(--spacing-3); align-items:flex-start; flex-wrap:wrap;">
+        <div class="cluster cluster-gap-3 cluster-start">
           <button type="button" class="btn btn-block">Block</button>
-          <button type="button" class="btn btn-between" style="min-width:14rem"><span>Label</span><span aria-hidden="true">→</span></button>
-          <button type="button" class="btn btn-start" style="min-width:10rem"><span aria-hidden="true">←</span><span>Back</span></button>
+          <button type="button" class="btn btn-between min-w-56"><span>Label</span><span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn-start min-w-40"><span aria-hidden="true">←</span><span>Back</span></button>
         </div>`;
       overviewHostEl.replaceChildren(table, extras);
       overviewHostEl.dataset.fwMounted = "vanilla";
@@ -861,11 +861,11 @@ const mountComponentMatrix = async (
       ];
       const table = document.createElement("table");
       table.className = "docs-matrix-table";
-      table.innerHTML = `<thead><tr><th style="text-align:left">Variant</th>${sizes.map(s=>`<th style="text-align:center">${s.label}</th>`).join("")}</tr></thead><tbody>${variants.map(v=>`<tr><td style="text-align:left">${v.label}</td>${sizes.map(()=>`<td style="text-align:center"></td>`).join("")}</tr>`).join("")}<tr><td style="text-align:left">Icon</td>${sizes.map(()=>`<td style="text-align:center"></td>`).join("")}</tr></tbody>`;
+      table.innerHTML = `<thead><tr><th class="text-left">Variant</th>${sizes.map(s=>`<th class="text-center">${s.label}</th>`).join("")}</tr></thead><tbody>${variants.map(v=>`<tr><td class="text-left">${v.label}</td>${sizes.map(()=>`<td class="text-center"></td>`).join("")}</tr>`).join("")}<tr><td class="text-left">Icon</td>${sizes.map(()=>`<td class="text-center"></td>`).join("")}</tr></tbody>`;
       const extras = document.createElement("div");
       extras.className = "stack";
       extras.style.marginTop = "var(--spacing-6)";
-      extras.innerHTML = `<span class="caption">Layouts</span><div class="cluster" style="gap: var(--spacing-3); align-items:flex-start; flex-wrap:wrap;"></div>`;
+      extras.innerHTML = `<span class="caption">Layouts</span><div class="cluster cluster-gap-3 cluster-start"></div>`;
       overviewHostEl.replaceChildren(table, extras);
       const rows = [...table.querySelectorAll("tbody tr")];
       rows.forEach((row, vi) => {
@@ -985,11 +985,11 @@ const mountComponentMatrix = async (
     ];
     const table = document.createElement("table");
     table.className = "docs-matrix-table";
-    table.innerHTML = `<thead><tr><th style="text-align:left">Variant</th>${sizes.map(s=>`<th style="text-align:center">${s.label}</th>`).join("")}</tr></thead><tbody>${variants.map(v=>`<tr><td style="text-align:left">${v.label}</td>${sizes.map(()=>`<td style="text-align:center"></td>`).join("")}</tr>`).join("")}<tr><td style="text-align:left">Icon</td>${sizes.map(()=>`<td style="text-align:center"></td>`).join("")}</tr></tbody>`;
+    table.innerHTML = `<thead><tr><th class="text-left">Variant</th>${sizes.map(s=>`<th class="text-center">${s.label}</th>`).join("")}</tr></thead><tbody>${variants.map(v=>`<tr><td class="text-left">${v.label}</td>${sizes.map(()=>`<td class="text-center"></td>`).join("")}</tr>`).join("")}<tr><td class="text-left">Icon</td>${sizes.map(()=>`<td class="text-center"></td>`).join("")}</tr></tbody>`;
     const extras = document.createElement("div");
     extras.className = "stack";
     extras.style.marginTop = "var(--spacing-6)";
-    extras.innerHTML = `<span class="caption">Layouts</span><div class="cluster" style="gap: var(--spacing-3); align-items:flex-start; flex-wrap:wrap;"></div>`;
+    extras.innerHTML = `<span class="caption">Layouts</span><div class="cluster cluster-gap-3 cluster-start"></div>`;
     overviewHostEl.replaceChildren(table, extras);
     const rows = [...table.querySelectorAll("tbody tr")];
     rows.forEach((row, vi) => {

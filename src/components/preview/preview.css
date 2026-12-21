@@ -17,6 +17,53 @@
     background: var(--surface);
 }
 
+/* Constrain viewport-sized demos inside preview stages. */
+.preview-stage .center-screen {
+    min-height: calc(var(--u) * 28);
+}
+
+.preview-modal-panel {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-floating) + 1);
+    width: min(calc(var(--u) * 96), calc(100vw - var(--spacing-8)));
+    height: max-content;
+    margin: auto;
+}
+
+.preview-dashed-trigger {
+    padding: var(--spacing-8);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    color: var(--muted-foreground);
+}
+
+.preview-sidebar-demo {
+    position: static;
+    height: auto;
+    min-height: calc(var(--u) * 40);
+}
+
+.preview-nav-demo {
+    min-height: calc(var(--u) * 28);
+    align-items: flex-start;
+}
+
+.preview-datatable-narrow {
+    --width: calc(var(--u) * 100);
+}
+
+.preview-slider-demo { gap: var(--spacing-2); width: 100%; }
+.preview-slider-row { justify-content: space-between; }
+.preview-slider-vertical { height: calc(var(--u) * 40); }
+.preview-scroll-vertical { max-height: calc(var(--u) * 24); }
+.preview-scroll-horizontal { max-width: calc(var(--u) * 72); }
+.preview-scroll-row { flex-wrap: nowrap; width: max-content; }
+.preview-resizable-vertical { height: calc(var(--u) * 60); }
+.preview-resizable-panel { height: 100%; padding: var(--spacing-4); }
+.preview-metric-dot-success { color: var(--accent-green); }
+
 .preview-frame {
     display: block;
     width: 100%;

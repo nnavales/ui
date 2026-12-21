@@ -57,7 +57,7 @@ ${
     <span class="spacer"></span>
     <div id="generic-example-picker"></div>
   </div>
-  <div id="generic-example-preview" class="stack" style="gap: var(--spacing-8)"><span class="caption">Loading example...</span></div>
+  <div id="generic-example-preview" class="stack stack-gap-8"><span class="caption">Loading example...</span></div>
 </section>
 `
     : `

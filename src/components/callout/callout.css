@@ -9,6 +9,12 @@
     line-height: 1.5;
 }
 
+.callout-body {
+    display: grid;
+    gap: var(--spacing-1);
+    min-width: 0;
+}
+
 .callout-title {
     margin: 0;
     font-weight: var(--font-semibold);
