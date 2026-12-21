@@ -3146,29 +3146,29 @@
         "title": "Popover",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"popover\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
+          "html": "<div class=\"popover\">\n  <button type=\"button\" class=\"btn btn-secondary\">Open popover</button>\n  <div class=\"popover-content\">Popover content.</div>\n</div>",
+          "code": "<div class=\"popover\">\n  <button type=\"button\" class=\"btn btn-secondary\">Open popover</button>\n  <div class=\"popover-content\">Popover content.</div>\n</div>"
         },
         "react": {
           "component": "Popover",
           "props": {},
           "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover />"
+          "code": "import { Popover, Button } from \"ui-library/react\";\n\n<Popover\n  trigger={<Button variant=\"secondary\">Open popover</Button>}\n  content=\"Popover content.\"\n/>"
         },
         "svelte": {
           "component": "Popover",
           "props": {},
           "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover />"
+          "code": "<script>\n  import { Popover, Button } from \"ui-library/svelte\";\n</script>\n\n<Popover>\n  {#snippet trigger()}<Button variant=\"secondary\">Open popover</Button>{/snippet}\n  {#snippet content()}Popover content.{/snippet}\n</Popover>"
         }
       },
       {
         "id": "prop-side-top",
-        "title": "side: top",
-        "kind": "prop",
+        "title": "Top",
+        "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"popover\" data-side=\"top\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover\" data-side=\"top\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
+          "html": "<div class=\"popover\" data-side=\"top\">\n  <button type=\"button\" class=\"btn btn-secondary\">Open popover</button>\n  <div class=\"popover-content\">Popover content.</div>\n</div>",
+          "code": "<div class=\"popover\" data-side=\"top\">\n  <button type=\"button\" class=\"btn btn-secondary\">Open popover</button>\n  <div class=\"popover-content\">Popover content.</div>\n</div>"
         },
         "react": {
           "component": "Popover",
@@ -3176,7 +3176,7 @@
             "side": "top"
           },
           "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover side=\"top\" />"
+          "code": "import { Popover, Button } from \"ui-library/react\";\n\n<Popover side=\"top\"\n  trigger={<Button variant=\"secondary\">Open popover</Button>}\n  content=\"Popover content.\"\n/>"
         },
         "svelte": {
           "component": "Popover",
@@ -3184,66 +3184,16 @@
             "side": "top"
           },
           "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover side=\"top\" />"
-        }
-      },
-      {
-        "id": "prop-side-bottom",
-        "title": "side: bottom",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"popover\" data-side=\"bottom\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover\" data-side=\"bottom\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Popover",
-          "props": {
-            "side": "bottom"
-          },
-          "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover side=\"bottom\" />"
-        },
-        "svelte": {
-          "component": "Popover",
-          "props": {
-            "side": "bottom"
-          },
-          "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover side=\"bottom\" />"
-        }
-      },
-      {
-        "id": "prop-side-left",
-        "title": "side: left",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"popover\" data-side=\"left\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover\" data-side=\"left\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Popover",
-          "props": {
-            "side": "left"
-          },
-          "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover side=\"left\" />"
-        },
-        "svelte": {
-          "component": "Popover",
-          "props": {
-            "side": "left"
-          },
-          "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover side=\"left\" />"
+          "code": "<script>\n  import { Popover, Button } from \"ui-library/svelte\";\n</script>\n\n<Popover side=\"top\">\n  {#snippet trigger()}<Button variant=\"secondary\">Open popover</Button>{/snippet}\n  {#snippet content()}Popover content.{/snippet}\n</Popover>"
         }
       },
       {
         "id": "prop-side-right",
-        "title": "side: right",
-        "kind": "prop",
+        "title": "Right",
+        "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"popover\" data-side=\"right\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover\" data-side=\"right\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
+          "html": "<div class=\"popover\" data-side=\"right\">\n  <button type=\"button\" class=\"btn btn-secondary\">Open popover</button>\n  <div class=\"popover-content\">Popover content.</div>\n</div>",
+          "code": "<div class=\"popover\" data-side=\"right\">\n  <button type=\"button\" class=\"btn btn-secondary\">Open popover</button>\n  <div class=\"popover-content\">Popover content.</div>\n</div>"
         },
         "react": {
           "component": "Popover",
@@ -3251,7 +3201,7 @@
             "side": "right"
           },
           "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover side=\"right\" />"
+          "code": "import { Popover, Button } from \"ui-library/react\";\n\n<Popover side=\"right\"\n  trigger={<Button variant=\"secondary\">Open popover</Button>}\n  content=\"Popover content.\"\n/>"
         },
         "svelte": {
           "component": "Popover",
@@ -3259,157 +3209,7 @@
             "side": "right"
           },
           "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover side=\"right\" />"
-        }
-      },
-      {
-        "id": "prop-align-start",
-        "title": "align: start",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"popover\" data-align=\"start\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover\" data-align=\"start\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Popover",
-          "props": {
-            "align": "start"
-          },
-          "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover align=\"start\" />"
-        },
-        "svelte": {
-          "component": "Popover",
-          "props": {
-            "align": "start"
-          },
-          "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover align=\"start\" />"
-        }
-      },
-      {
-        "id": "prop-align-center",
-        "title": "align: center",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"popover\" data-align=\"center\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover\" data-align=\"center\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Popover",
-          "props": {
-            "align": "center"
-          },
-          "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover align=\"center\" />"
-        },
-        "svelte": {
-          "component": "Popover",
-          "props": {
-            "align": "center"
-          },
-          "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover align=\"center\" />"
-        }
-      },
-      {
-        "id": "prop-align-end",
-        "title": "align: end",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"popover\" data-align=\"end\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover\" data-align=\"end\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Popover",
-          "props": {
-            "align": "end"
-          },
-          "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover align=\"end\" />"
-        },
-        "svelte": {
-          "component": "Popover",
-          "props": {
-            "align": "end"
-          },
-          "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover align=\"end\" />"
-        }
-      },
-      {
-        "id": "prop-variant-popover",
-        "title": "variant: popover",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"popover popover-popover\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover popover-popover\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Popover",
-          "props": {
-            "variant": "popover"
-          },
-          "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover variant=\"popover\" />"
-        },
-        "svelte": {
-          "component": "Popover",
-          "props": {
-            "variant": "popover"
-          },
-          "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover variant=\"popover\" />"
-        }
-      },
-      {
-        "id": "prop-variant-tooltip",
-        "title": "variant: tooltip",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"popover popover-tooltip\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover popover-tooltip\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Popover",
-          "props": {
-            "variant": "tooltip"
-          },
-          "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover variant=\"tooltip\" />"
-        },
-        "svelte": {
-          "component": "Popover",
-          "props": {
-            "variant": "tooltip"
-          },
-          "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover variant=\"tooltip\" />"
-        }
-      },
-      {
-        "id": "prop-variant-hover-card",
-        "title": "variant: hover-card",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"popover popover-hover-card\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>",
-          "code": "<div class=\"popover popover-hover-card\"><button type=\"button\" class=\"btn popover-trigger\">Open popover</button><div class=\"popover-content\" hidden>Popover content</div></div>\n\n<script>\n  import { Popover } from \"ui-library\";\n  Popover.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Popover",
-          "props": {
-            "variant": "hover-card"
-          },
-          "children": null,
-          "code": "import { Popover } from \"ui-library/react\";\n\n<Popover variant=\"hover-card\" />"
-        },
-        "svelte": {
-          "component": "Popover",
-          "props": {
-            "variant": "hover-card"
-          },
-          "children": null,
-          "code": "<script>\n  import { Popover } from \"ui-library/svelte\";\n</script>\n\n<Popover variant=\"hover-card\" />"
+          "code": "<script>\n  import { Popover, Button } from \"ui-library/svelte\";\n</script>\n\n<Popover side=\"right\">\n  {#snippet trigger()}<Button variant=\"secondary\">Open popover</Button>{/snippet}\n  {#snippet content()}Popover content.{/snippet}\n</Popover>"
         }
       }
     ],

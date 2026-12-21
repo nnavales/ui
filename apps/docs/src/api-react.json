@@ -2201,68 +2201,57 @@
     "Popover": {
       "props": [
         {
-          "name": "side",
-          "type": "PopoverSide",
-          "optional": true,
-          "values": [
-            "top",
-            "bottom",
-            "left",
-            "right"
-          ],
-          "defaultValue": "-"
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Trigger element."
         },
         {
-          "name": "align",
-          "type": "PopoverAlign",
-          "optional": true,
-          "values": [
-            "start",
-            "center",
-            "end"
-          ],
-          "defaultValue": "-"
+          "name": "content",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Popover content."
         },
         {
           "name": "open",
           "type": "boolean",
           "optional": true,
-          "description": "Controlled open state. Synced through the engine controller when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled visibility."
         },
         {
-          "name": "defaultOpen",
-          "type": "boolean",
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "optional": true,
+          "defaultValue": "\"bottom\"",
+          "description": "Preferred side."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "defaultValue": "\"center\"",
+          "description": "Alignment on the side axis."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onOpenChange",
-          "type": "(detail: PopoverChangeDetail) => void",
-          "description": ""
-        }
-      ],
-      "slots": [
-        {
-          "name": "trigger",
-          "type": "ReactNode"
-        },
-        {
-          "name": "content",
-          "type": "ReactNode"
-        }
-      ]
+      "events": [],
+      "slots": []
     },
     "Tooltip": {
       "props": [

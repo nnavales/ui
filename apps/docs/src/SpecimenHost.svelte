@@ -431,6 +431,12 @@
   ]) as any[]}
   {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
   <UiSvelte.Accordion {...props} items={accItems} />
+{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+  {@const C = Resolved as any}
+  <C {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
+    {#snippet content()}{componentName} content.{/snippet}
+  </C>
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">
@@ -612,6 +618,12 @@
     <UiSvelte.CarouselItem>Slide 1</UiSvelte.CarouselItem>
     <UiSvelte.CarouselItem>Slide 2</UiSvelte.CarouselItem>
   </UiSvelte.Carousel>
+{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+  {@const C = Resolved as any}
+  <C {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
+    {#snippet content()}{componentName} content.{/snippet}
+  </C>
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">
@@ -675,12 +687,24 @@
     {/snippet}
     <UiSvelte.ContextMenuItem>Action</UiSvelte.ContextMenuItem>
   </UiSvelte.ContextMenu>
+{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+  {@const C = Resolved as any}
+  <C {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
+    {#snippet content()}{componentName} content.{/snippet}
+  </C>
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu {...props}>
     <UiSvelte.NavigationMenuItem>
       <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
     </UiSvelte.NavigationMenuItem>
   </UiSvelte.NavigationMenu>
+{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+  {@const C = Resolved as any}
+  <C {...props}>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
+    {#snippet content()}{componentName} content.{/snippet}
+  </C>
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">

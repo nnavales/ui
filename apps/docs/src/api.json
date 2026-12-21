@@ -4298,52 +4298,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "trigger",
-          "type": "string | Node",
-          "values": [],
-          "optional": false,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "content",
-          "type": "string | Node",
-          "values": [],
-          "optional": false,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "variant",
-          "type": "PopoverVariant",
-          "values": [
-            "popover",
-            "tooltip",
-            "hover-card"
-          ],
-          "optional": true,
-          "defaultValue": "\"popover\"",
-          "description": ""
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {
         "PopoverChangeDetail": [
@@ -4399,24 +4354,6 @@
             "start"
           ],
           "defaultValue": "center"
-        },
-        {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-placement",
-          "values": [
-            "bottom",
-            "left",
-            "right",
-            "top"
-          ],
-          "defaultValue": "-"
         },
         {
           "name": "data-side",

@@ -1030,6 +1030,44 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "Popover") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Popover", null, {}, "base", { frameworkClass: null });
+      addCase("Top", null, { side: "top" }, "variant", { frameworkClass: null });
+      addCase("Right", null, { side: "right" }, "variant", { frameworkClass: null });
+      for (const c of cases) {
+        const side = c.title === "Top" ? "top" : c.title === "Right" ? "right" : "bottom";
+        const sideAttr = side !== "bottom" ? ` data-side="${side}"` : "";
+        const html = `<div class="popover"${sideAttr}>
+  <button type="button" class="btn btn-secondary">Open popover</button>
+  <div class="popover-content">Popover content.</div>
+</div>`;
+        const code = html;
+        const sideProp = side !== "bottom" ? ` side="${side}"` : "";
+        const react = `import { Popover, Button } from "ui-library/react";
+
+<Popover${sideProp}
+  trigger={<Button variant="secondary">Open popover</Button>}
+  content="Popover content."
+/>`;
+        const svelte = `<script>
+  import { Popover, Button } from "ui-library/svelte";
+</script>
+
+<Popover${sideProp}>
+  {#snippet trigger()}<Button variant="secondary">Open popover</Button>{/snippet}
+  {#snippet content()}Popover content.{/snippet}
+</Popover>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = side !== "bottom" ? { side } : {};
+        c.svelte.props = side !== "bottom" ? { side } : {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "NavigationMenu") {
       cases.length = 0;
       seen.clear();

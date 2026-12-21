@@ -1274,6 +1274,19 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.Popover) {
+  reactComponents.Popover.props = [
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Popover content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Popover.events = [];
+  reactComponents.Popover.slots = [];
+}
 if (reactComponents.NavigationMenu) {
   reactComponents.NavigationMenu.props = [
     { name: "NavigationMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`." },
@@ -1505,6 +1518,19 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.Popover) {
+  reactComponents.Popover.props = [
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Popover content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Popover.events = [];
+  reactComponents.Popover.slots = [];
+}
 if (reactComponents.NavigationMenu) {
   reactComponents.NavigationMenu.props = [
     { name: "NavigationMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`." },
@@ -1519,6 +1545,19 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.Popover) {
+  svelteComponents.Popover.props = [
+    { name: "trigger", type: "Snippet | string", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "Snippet | string", optional: false, defaultValue: "-", description: "Popover content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Popover.events = [];
+  svelteComponents.Popover.slots = [];
 }
 if (svelteComponents.NavigationMenu) {
   svelteComponents.NavigationMenu.props = [
@@ -1787,6 +1826,10 @@ for (const c of Object.values(components)) {
     const hidden = new Set(["sheet-close"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "Popover") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open", "data-placement"].includes(a.name));
   }
   if (c.name === "NavigationMenu") {
     const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);
