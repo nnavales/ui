@@ -779,6 +779,37 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Attachment") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Attachment", null, { state: "done" }, "base", { frameworkClass: null });
+      addCase("uploading", null, { state: "uploading" }, "state", { frameworkClass: "attachment-uploading" });
+      addCase("error", null, { state: "error" }, "state", { frameworkClass: "attachment-error" });
+      addCase("actions", null, { state: "done", __actions: true }, "layout", { frameworkClass: null });
+      addCase("trigger", null, { state: "done", triggerLabel: "Open file", triggerHref: "#" }, "state", { frameworkClass: null });
+      const fileIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>';
+      for (const c of cases) {
+        const p = c.react.props;
+        const state = p.state || "done";
+        const cls = ["attachment", `attachment-${state}`].filter(Boolean).join(" ");
+        const title = state === "uploading" ? "Uploading..." : state === "error" ? "Upload failed" : "report.pdf";
+        const desc = state === "uploading" ? "45%" : state === "error" ? "Try again" : "2.4 MB";
+        const actions = p.__actions ? '<div class="attachment-actions"><button class="btn btn-icon" type="button" aria-label="Remove">✕</button></div>' : "";
+        const trigger = p.triggerLabel ? `<a class="attachment-trigger" href="#" aria-label="Open file"></a>` : "";
+        const html = `<div class="${cls}"><span class="attachment-media"><span>${fileIcon}</span></span><div class="attachment-content"><span class="attachment-title">${title}</span><span class="attachment-description">${desc}</span></div>${actions}${trigger}</div>`;
+        const code = `<div class="${cls}">\n  <span class="attachment-media"><span>${fileIcon}</span></span>\n  <div class="attachment-content">\n    <span class="attachment-title">${title}</span>\n    <span class="attachment-description">${desc}</span>\n  </div>${actions ? `\n  <div class="attachment-actions">\n    <button class="btn btn-icon" type="button" aria-label="Remove">✕</button>\n  </div>` : ""}${trigger ? `\n  <a class="attachment-trigger" href="#" aria-label="Open file"></a>` : ""}\n</div>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { title, description: desc, state, icon: "__FILE__", ...(p.__actions ? { __actions: true } : {}), ...(p.triggerLabel ? { triggerLabel: "Open file", triggerHref: "#" } : {}) };
+        c.svelte.props = { ...c.react.props };
+        const rProps = [`title="${title}"`, `description="${desc}"`, `state="${state}"`, `icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>}`, p.__actions ? `actions={<Button icon aria-label="Remove">✕</Button>}` : "", p.triggerLabel ? `triggerLabel="Open file" triggerHref="#"` : ""].filter(Boolean).join(" ");
+        c.react.code = `import { Attachment${p.__actions ? ", Button" : ""} } from "ui-library/react";\n\n<Attachment ${rProps} />`;
+        const sActions = p.__actions ? `\n{#snippet actions()}<Button icon aria-label="Remove">✕</Button>{/snippet}` : "";
+        const sProps = [`title="${title}"`, `description="${desc}"`, `state="${state}"`, `{icon}`, p.__actions ? `{actions}` : "", p.triggerLabel ? `triggerLabel="Open file" triggerHref="#"` : ""].filter(Boolean).join(" ");
+        c.svelte.code = `<script>\n  import { Attachment${p.__actions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n{#snippet icon()}${fileIcon}{/snippet}${sActions}\n\n<Attachment ${sProps} />`;
+      }
+    }
     if (name === "DataTable") {
       cases.length = 0;
       seen.clear();

@@ -141,6 +141,14 @@
     <UiSvelte.AvatarMore>+2</UiSvelte.AvatarMore>
   </UiSvelte.AvatarGroup>
 
+{:else if componentName === "Attachment"}
+  {#snippet attachmentIcon()}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+  {/snippet}
+  {#snippet attachmentActions()}
+    <UiSvelte.Button icon aria-label="Remove">✕</UiSvelte.Button>
+  {/snippet}
+  <UiSvelte.Attachment title={(props as any).title} description={(props as any).description} state={(props as any).state} icon={attachmentIcon} actions={(props as any).__actions ? attachmentActions : undefined} triggerLabel={(props as any).triggerLabel} triggerHref={(props as any).triggerHref} />
 {:else if componentName === "DataTable"}
   {#if (props as any).__case === "truncate"}
     <UiSvelte.DataTable style="--width: calc(var(--u) * 100)">
@@ -380,6 +388,14 @@
 {:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
   {@const Floating = Resolved as any}
   <Floating {...props} trigger={triggerBtn} content={popoverContent} />
+{:else if componentName === "Attachment"}
+  {#snippet attachmentIcon()}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+  {/snippet}
+  {#snippet attachmentActions()}
+    <UiSvelte.Button icon aria-label="Remove">✕</UiSvelte.Button>
+  {/snippet}
+  <UiSvelte.Attachment title={(props as any).title} description={(props as any).description} state={(props as any).state} icon={attachmentIcon} actions={(props as any).__actions ? attachmentActions : undefined} triggerLabel={(props as any).triggerLabel} triggerHref={(props as any).triggerHref} />
 {:else if componentName === "DataTable"}
   {#if (props as any).__case === "truncate"}
     <UiSvelte.DataTable style="--width: calc(var(--u) * 100)">
@@ -458,6 +474,14 @@
       </UiSvelte.TableRow>
     </UiSvelte.TableBody>
   </UiSvelte.Table>
+{:else if componentName === "Attachment"}
+  {#snippet attachmentIcon()}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+  {/snippet}
+  {#snippet attachmentActions()}
+    <UiSvelte.Button icon aria-label="Remove">✕</UiSvelte.Button>
+  {/snippet}
+  <UiSvelte.Attachment title={(props as any).title} description={(props as any).description} state={(props as any).state} icon={attachmentIcon} actions={(props as any).__actions ? attachmentActions : undefined} triggerLabel={(props as any).triggerLabel} triggerHref={(props as any).triggerHref} />
 {:else if componentName === "DataTable"}
   <UiSvelte.DataTable {...props}>
     <UiSvelte.DataTableScroll>

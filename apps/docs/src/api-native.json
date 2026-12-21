@@ -78,200 +78,160 @@
         "title": "Attachment",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"attachment\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>",
-          "code": "<div class=\"attachment\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>"
+          "html": "<div class=\"attachment attachment-done\"><span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span><div class=\"attachment-content\"><span class=\"attachment-title\">report.pdf</span><span class=\"attachment-description\">2.4 MB</span></div></div>",
+          "code": "<div class=\"attachment attachment-done\">\n  <span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span>\n  <div class=\"attachment-content\">\n    <span class=\"attachment-title\">report.pdf</span>\n    <span class=\"attachment-description\">2.4 MB</span>\n  </div>\n</div>"
         },
         "react": {
           "component": "Attachment",
           "props": {
-            "name": "report.pdf",
-            "meta": "240 KB"
+            "title": "report.pdf",
+            "description": "2.4 MB",
+            "state": "done",
+            "icon": "__FILE__"
           },
           "children": null,
-          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" />"
+          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment title=\"report.pdf\" description=\"2.4 MB\" state=\"done\" icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>} />"
         },
         "svelte": {
           "component": "Attachment",
           "props": {
-            "name": "report.pdf",
-            "meta": "240 KB"
+            "title": "report.pdf",
+            "description": "2.4 MB",
+            "state": "done",
+            "icon": "__FILE__"
           },
           "children": null,
-          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" />"
-        }
-      },
-      {
-        "id": "class-attachment-done",
-        "title": "attachment-done",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"attachment attachment-done\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>",
-          "code": "<div class=\"attachment attachment-done\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>"
-        },
-        "react": {
-          "component": "Attachment",
-          "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "className": "attachment-done"
-          },
-          "children": null,
-          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" className=\"attachment-done\" />"
-        },
-        "svelte": {
-          "component": "Attachment",
-          "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "class": "attachment-done"
-          },
-          "children": null,
-          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" class=\"attachment-done\" />"
-        }
-      },
-      {
-        "id": "class-attachment-error",
-        "title": "attachment-error",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"attachment attachment-error\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>",
-          "code": "<div class=\"attachment attachment-error\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>"
-        },
-        "react": {
-          "component": "Attachment",
-          "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "className": "attachment-error"
-          },
-          "children": null,
-          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" className=\"attachment-error\" />"
-        },
-        "svelte": {
-          "component": "Attachment",
-          "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "class": "attachment-error"
-          },
-          "children": null,
-          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" class=\"attachment-error\" />"
-        }
-      },
-      {
-        "id": "class-attachment-uploading",
-        "title": "attachment-uploading",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"attachment attachment-uploading\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>",
-          "code": "<div class=\"attachment attachment-uploading\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>"
-        },
-        "react": {
-          "component": "Attachment",
-          "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "className": "attachment-uploading"
-          },
-          "children": null,
-          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" className=\"attachment-uploading\" />"
-        },
-        "svelte": {
-          "component": "Attachment",
-          "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "class": "attachment-uploading"
-          },
-          "children": null,
-          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" class=\"attachment-uploading\" />"
-        }
-      },
-      {
-        "id": "prop-state-done",
-        "title": "state: done",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"attachment\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>",
-          "code": "<div class=\"attachment\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>"
-        },
-        "react": {
-          "component": "Attachment",
-          "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "state": "done"
-          },
-          "children": null,
-          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" state=\"done\" />"
-        },
-        "svelte": {
-          "component": "Attachment",
-          "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "state": "done"
-          },
-          "children": null,
-          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" state=\"done\" />"
+          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>{/snippet}\n\n<Attachment title=\"report.pdf\" description=\"2.4 MB\" state=\"done\" {icon} />"
         }
       },
       {
         "id": "prop-state-uploading",
-        "title": "state: uploading",
-        "kind": "prop",
+        "title": "uploading",
+        "kind": "state",
         "vanilla": {
-          "html": "<div class=\"attachment\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>",
-          "code": "<div class=\"attachment\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>"
+          "html": "<div class=\"attachment attachment-uploading\"><span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span><div class=\"attachment-content\"><span class=\"attachment-title\">Uploading...</span><span class=\"attachment-description\">45%</span></div></div>",
+          "code": "<div class=\"attachment attachment-uploading\">\n  <span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span>\n  <div class=\"attachment-content\">\n    <span class=\"attachment-title\">Uploading...</span>\n    <span class=\"attachment-description\">45%</span>\n  </div>\n</div>"
         },
         "react": {
           "component": "Attachment",
           "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "state": "uploading"
+            "title": "Uploading...",
+            "description": "45%",
+            "state": "uploading",
+            "icon": "__FILE__"
           },
           "children": null,
-          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" state=\"uploading\" />"
+          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment title=\"Uploading...\" description=\"45%\" state=\"uploading\" icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>} />"
         },
         "svelte": {
           "component": "Attachment",
           "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "state": "uploading"
+            "title": "Uploading...",
+            "description": "45%",
+            "state": "uploading",
+            "icon": "__FILE__"
           },
           "children": null,
-          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" state=\"uploading\" />"
+          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>{/snippet}\n\n<Attachment title=\"Uploading...\" description=\"45%\" state=\"uploading\" {icon} />"
         }
       },
       {
         "id": "prop-state-error",
-        "title": "state: error",
-        "kind": "prop",
+        "title": "error",
+        "kind": "state",
         "vanilla": {
-          "html": "<div class=\"attachment\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>",
-          "code": "<div class=\"attachment\"><span class=\"attachment-icon\" aria-hidden=\"true\"></span><div class=\"attachment-body\"><span class=\"attachment-name\">report.pdf</span><span class=\"attachment-meta\">240 KB</span></div></div>"
+          "html": "<div class=\"attachment attachment-error\"><span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span><div class=\"attachment-content\"><span class=\"attachment-title\">Upload failed</span><span class=\"attachment-description\">Try again</span></div></div>",
+          "code": "<div class=\"attachment attachment-error\">\n  <span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span>\n  <div class=\"attachment-content\">\n    <span class=\"attachment-title\">Upload failed</span>\n    <span class=\"attachment-description\">Try again</span>\n  </div>\n</div>"
         },
         "react": {
           "component": "Attachment",
           "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "state": "error"
+            "title": "Upload failed",
+            "description": "Try again",
+            "state": "error",
+            "icon": "__FILE__"
           },
           "children": null,
-          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" state=\"error\" />"
+          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment title=\"Upload failed\" description=\"Try again\" state=\"error\" icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>} />"
         },
         "svelte": {
           "component": "Attachment",
           "props": {
-            "name": "report.pdf",
-            "meta": "240 KB",
-            "state": "error"
+            "title": "Upload failed",
+            "description": "Try again",
+            "state": "error",
+            "icon": "__FILE__"
           },
           "children": null,
-          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n<Attachment name=\"report.pdf\" meta=\"240 KB\" state=\"error\" />"
+          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>{/snippet}\n\n<Attachment title=\"Upload failed\" description=\"Try again\" state=\"error\" {icon} />"
+        }
+      },
+      {
+        "id": "prop-state-done-actions-true",
+        "title": "actions",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"attachment attachment-done\"><span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span><div class=\"attachment-content\"><span class=\"attachment-title\">report.pdf</span><span class=\"attachment-description\">2.4 MB</span></div><div class=\"attachment-actions\"><button class=\"btn btn-icon\" type=\"button\" aria-label=\"Remove\">✕</button></div></div>",
+          "code": "<div class=\"attachment attachment-done\">\n  <span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span>\n  <div class=\"attachment-content\">\n    <span class=\"attachment-title\">report.pdf</span>\n    <span class=\"attachment-description\">2.4 MB</span>\n  </div>\n  <div class=\"attachment-actions\">\n    <button class=\"btn btn-icon\" type=\"button\" aria-label=\"Remove\">✕</button>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "Attachment",
+          "props": {
+            "title": "report.pdf",
+            "description": "2.4 MB",
+            "state": "done",
+            "icon": "__FILE__",
+            "__actions": true
+          },
+          "children": null,
+          "code": "import { Attachment, Button } from \"ui-library/react\";\n\n<Attachment title=\"report.pdf\" description=\"2.4 MB\" state=\"done\" icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>} actions={<Button icon aria-label=\"Remove\">✕</Button>} />"
+        },
+        "svelte": {
+          "component": "Attachment",
+          "props": {
+            "title": "report.pdf",
+            "description": "2.4 MB",
+            "state": "done",
+            "icon": "__FILE__",
+            "__actions": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Attachment, Button } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>{/snippet}\n{#snippet actions()}<Button icon aria-label=\"Remove\">✕</Button>{/snippet}\n\n<Attachment title=\"report.pdf\" description=\"2.4 MB\" state=\"done\" {icon} {actions} />"
+        }
+      },
+      {
+        "id": "prop-state-done-triggerlabel-open-file-triggerhref",
+        "title": "trigger",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"attachment attachment-done\"><span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span><div class=\"attachment-content\"><span class=\"attachment-title\">report.pdf</span><span class=\"attachment-description\">2.4 MB</span></div><a class=\"attachment-trigger\" href=\"#\" aria-label=\"Open file\"></a></div>",
+          "code": "<div class=\"attachment attachment-done\">\n  <span class=\"attachment-media\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span>\n  <div class=\"attachment-content\">\n    <span class=\"attachment-title\">report.pdf</span>\n    <span class=\"attachment-description\">2.4 MB</span>\n  </div>\n  <a class=\"attachment-trigger\" href=\"#\" aria-label=\"Open file\"></a>\n</div>"
+        },
+        "react": {
+          "component": "Attachment",
+          "props": {
+            "title": "report.pdf",
+            "description": "2.4 MB",
+            "state": "done",
+            "icon": "__FILE__",
+            "triggerLabel": "Open file",
+            "triggerHref": "#"
+          },
+          "children": null,
+          "code": "import { Attachment } from \"ui-library/react\";\n\n<Attachment title=\"report.pdf\" description=\"2.4 MB\" state=\"done\" icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>} triggerLabel=\"Open file\" triggerHref=\"#\" />"
+        },
+        "svelte": {
+          "component": "Attachment",
+          "props": {
+            "title": "report.pdf",
+            "description": "2.4 MB",
+            "state": "done",
+            "icon": "__FILE__",
+            "triggerLabel": "Open file",
+            "triggerHref": "#"
+          },
+          "children": null,
+          "code": "<script>\n  import { Attachment } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>{/snippet}\n\n<Attachment title=\"report.pdf\" description=\"2.4 MB\" state=\"done\" {icon} triggerLabel=\"Open file\" triggerHref=\"#\" />"
         }
       }
     ],

@@ -7,7 +7,7 @@ export type AttachmentState = "done" | "uploading" | "error";
 export type AttachmentProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & {
   state?: AttachmentState;
   /** Icon node rendered inside the media slot. */
-  media: ReactNode;
+  icon: ReactNode;
   title: ReactNode;
   description?: ReactNode;
   /** Action controls rendered above the hover overlay. */
@@ -28,7 +28,7 @@ export type AttachmentProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> 
 export const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(function Attachment(
   {
     state = "done",
-    media,
+    icon,
     title,
     description,
     actions,
@@ -47,7 +47,7 @@ export const Attachment = forwardRef<HTMLDivElement, AttachmentProps>(function A
       {...rest}
     >
       <span className="attachment-media">
-        <span>{media}</span>
+        <span>{icon}</span>
       </span>
       <div className="attachment-content">
         <span className="attachment-title">{title}</span>

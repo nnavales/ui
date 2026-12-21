@@ -7,7 +7,7 @@
   export interface AttachmentProps extends Omit<HTMLAttributes, "class"> {
     state?: AttachmentState;
     /** Icon node rendered inside the media slot. */
-    media: Snippet | string;
+    icon: Snippet | string;
     title: Snippet | string;
     description?: Snippet | string;
     /** Action controls rendered above the hover overlay. */
@@ -27,7 +27,7 @@
 
   let {
     state = "done",
-    media,
+    icon,
     title,
     description,
     actions,
@@ -41,7 +41,7 @@
 
 <div class={cx("attachment", `attachment-${state}`, className)} {...rest}>
   <span class="attachment-media">
-    <span>{#if typeof media === "string"}{media}{:else}{@render media()}{/if}</span>
+    <span>{#if typeof icon === "string"}{icon}{:else}{@render icon()}{/if}</span>
   </span>
   <div class="attachment-content">
     <span class="attachment-title">{#if typeof title === "string"}{title}{:else}{@render title()}{/if}</span>

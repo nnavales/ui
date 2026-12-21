@@ -1084,6 +1084,20 @@ const toastOptionsReact = [
   { name: "actionProps", type: "{ children?: string; onClick?: () => void }", optional: true, defaultValue: "-", description: "Optional action button shown in the toast." },
 ];
 if (reactComponents.Toast) reactComponents.Toast.props = toastOptionsReact;
+if (reactComponents.Attachment) {
+  reactComponents.Attachment.props = [
+    { name: "title", type: "ReactNode", optional: false, defaultValue: "-", description: "File name or title." },
+    { name: "icon", type: "ReactNode", optional: false, defaultValue: "-", description: "Leading icon." },
+    { name: "description", type: "ReactNode", optional: true, defaultValue: "-", description: "Secondary text (size, status)." },
+    { name: "state", type: '"done" | "uploading" | "error"', optional: true, values: ["done","uploading","error"], defaultValue: '"done"', description: "Visual state." },
+    { name: "actions", type: "ReactNode", optional: true, defaultValue: "-", description: "Trailing actions." },
+    { name: "triggerLabel", type: "string", optional: true, defaultValue: "-", description: "Makes the whole row clickable; used as aria-label." },
+    { name: "triggerHref", type: "string", optional: true, defaultValue: "-", description: "When set with triggerLabel, renders the trigger as a link." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Extra content between body and actions." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Attachment.slots = [];
+}
 if (reactComponents.DataTable) {
   reactComponents.DataTable.props = [
     { name: "sortComparators", type: "Partial<Record<string, DataTableSortComparator>>", optional: true, defaultValue: "-", description: "Per-column comparators for client-side sorting." },
@@ -1235,6 +1249,20 @@ const toastOptions = [
 ];
 if (reactComponents.Toast) reactComponents.Toast.props = toastOptions;
 if (svelteComponents.Toast) svelteComponents.Toast.props = toastOptions;
+if (svelteComponents.Attachment) {
+  svelteComponents.Attachment.props = [
+    { name: "title", type: "Snippet | string", optional: false, defaultValue: "-", description: "File name or title." },
+    { name: "icon", type: "Snippet | string", optional: false, defaultValue: "-", description: "Leading icon." },
+    { name: "description", type: "Snippet | string", optional: true, defaultValue: "-", description: "Secondary text (size, status)." },
+    { name: "state", type: '"done" | "uploading" | "error"', optional: true, values: ["done","uploading","error"], defaultValue: '"done"', description: "Visual state." },
+    { name: "actions", type: "Snippet | string", optional: true, defaultValue: "-", description: "Trailing actions." },
+    { name: "triggerLabel", type: "string", optional: true, defaultValue: "-", description: "Makes the whole row clickable; used as aria-label." },
+    { name: "triggerHref", type: "string", optional: true, defaultValue: "-", description: "When set with triggerLabel, renders the trigger as a link." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Extra content between body and actions." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Attachment.slots = [];
+}
 if (svelteComponents.DataTable) {
   svelteComponents.DataTable.props = [
     { name: "sortComparators", type: "Partial<Record<string, DataTableSortComparator>>", optional: true, defaultValue: "-", description: "Per-column comparators for client-side sorting." },

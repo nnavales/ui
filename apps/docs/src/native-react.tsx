@@ -209,6 +209,12 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "Attachment") {
+    const { Attachment: A, Button } = UiReact as any;
+    const p = spec.props as any;
+    const icon = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>;
+    return <A title={p.title} description={p.description} state={p.state} icon={icon} actions={p.__actions ? <Button icon aria-label="Remove">✕</Button> : undefined} triggerLabel={p.triggerLabel} triggerHref={p.triggerHref} />;
+  }
   if (component === "DataTable") {
     const { DataTable: DT, DataTableScroll: DTS, DataTableSortButton: DTSB } = UiReact as any;
     const variant = (spec.props as any).__case || "base";
@@ -477,6 +483,12 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       content: `${component} content`,
     } as never);
   }
+  if (component === "Attachment") {
+    const { Attachment: A, Button } = UiReact as any;
+    const p = spec.props as any;
+    const icon = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>;
+    return <A title={p.title} description={p.description} state={p.state} icon={icon} actions={p.__actions ? <Button icon aria-label="Remove">✕</Button> : undefined} triggerLabel={p.triggerLabel} triggerHref={p.triggerHref} />;
+  }
   if (component === "DataTable") {
     const { DataTable: DT, DataTableScroll: DTS, DataTableSortButton: DTSB } = UiReact as any;
     const variant = (spec.props as any).__case || "base";
@@ -551,6 +563,12 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
         </UiReact.TableBody>
       </UiReact.Table>
     );
+  }
+  if (component === "Attachment") {
+    const { Attachment: A, Button } = UiReact as any;
+    const p = spec.props as any;
+    const icon = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>;
+    return <A title={p.title} description={p.description} state={p.state} icon={icon} actions={p.__actions ? <Button icon aria-label="Remove">✕</Button> : undefined} triggerLabel={p.triggerLabel} triggerHref={p.triggerHref} />;
   }
   if (component === "DataTable") {
     return (

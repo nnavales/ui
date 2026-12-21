@@ -1625,58 +1625,76 @@
     "Attachment": {
       "props": [
         {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "File name or title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Leading icon."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Secondary text (size, status)."
+        },
+        {
           "name": "state",
-          "type": "AttachmentState",
+          "type": "\"done\" | \"uploading\" | \"error\"",
           "optional": true,
           "values": [
             "done",
             "uploading",
             "error"
           ],
-          "defaultValue": "\"done\""
+          "defaultValue": "\"done\"",
+          "description": "Visual state."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Trailing actions."
         },
         {
           "name": "triggerLabel",
           "type": "string",
           "optional": true,
-          "description": "When set, renders the full-card overlay link or button.\nProvide `triggerHref` for a link, otherwise a button is rendered.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Makes the whole row clickable; used as aria-label."
         },
         {
           "name": "triggerHref",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "When set with triggerLabel, renders the trigger as a link."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Extra content between body and actions."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "media",
-          "type": "ReactNode"
-        },
-        {
-          "name": "title",
-          "type": "ReactNode"
-        },
-        {
-          "name": "description",
-          "type": "ReactNode"
-        },
-        {
-          "name": "actions",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "Accordion": {
       "props": [
