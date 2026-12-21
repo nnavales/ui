@@ -1207,6 +1207,20 @@ if (reactComponents.Breadcrumb) {
   ];
   reactComponents.Breadcrumb.events = [];
 }
+if (reactComponents.Pagination) {
+  reactComponents.Pagination.props = [
+    { name: "Pagination", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `aria-label` (Pagination), `children`, `className`." },
+    { name: "PaginationContent", type: "ReactNode", optional: true, defaultValue: "-", description: "List container (`ol`). Props: `children`, `className`." },
+    { name: "PaginationItem", type: "ReactNode", optional: true, defaultValue: "-", description: "List item (`li`). Props: `children`, `className`." },
+    { name: "PaginationLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Page link/button. Props: `href`, `current`, `disabled`, `children`, `className`." },
+    { name: "PaginationPrevious", type: "ReactNode", optional: true, defaultValue: "-", description: "Previous button. Props: `aria-label` (Previous), `children`, `className`." },
+    { name: "PaginationNext", type: "ReactNode", optional: true, defaultValue: "-", description: "Next button. Props: `aria-label` (Next), `children`, `className`." },
+    { name: "PaginationEllipsis", type: "ReactNode", optional: true, defaultValue: "-", description: "Ellipsis item. Props: `children` (…), `className`." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Pagination.slots = [];
+}
 
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-react.json"),
@@ -1331,6 +1345,34 @@ if (svelteComponents.Breadcrumb) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Breadcrumb.events = [];
+}
+if (reactComponents.Pagination) {
+  reactComponents.Pagination.props = [
+    { name: "Pagination", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `aria-label` (Pagination), `children`, `className`." },
+    { name: "PaginationContent", type: "ReactNode", optional: true, defaultValue: "-", description: "List container (`ol`). Props: `children`, `className`." },
+    { name: "PaginationItem", type: "ReactNode", optional: true, defaultValue: "-", description: "List item (`li`). Props: `children`, `className`." },
+    { name: "PaginationLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Page link/button. Props: `href`, `current`, `disabled`, `children`, `className`." },
+    { name: "PaginationPrevious", type: "ReactNode", optional: true, defaultValue: "-", description: "Previous button. Props: `aria-label` (Previous), `children`, `className`." },
+    { name: "PaginationNext", type: "ReactNode", optional: true, defaultValue: "-", description: "Next button. Props: `aria-label` (Next), `children`, `className`." },
+    { name: "PaginationEllipsis", type: "ReactNode", optional: true, defaultValue: "-", description: "Ellipsis item. Props: `children` (…), `className`." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Pagination.slots = [];
+}
+if (svelteComponents.Pagination) {
+  svelteComponents.Pagination.props = [
+    { name: "Pagination", type: "Snippet", optional: true, defaultValue: "-", description: "Root nav. Props: `aria-label` (Pagination), `children`, `class`." },
+    { name: "PaginationContent", type: "Snippet", optional: true, defaultValue: "-", description: "List container (`ol`). Props: `children`, `class`." },
+    { name: "PaginationItem", type: "Snippet", optional: true, defaultValue: "-", description: "List item (`li`). Props: `children`, `class`." },
+    { name: "PaginationLink", type: "Snippet", optional: true, defaultValue: "-", description: "Page link/button. Props: `href`, `current`, `disabled`, `children`, `class`." },
+    { name: "PaginationPrevious", type: "Snippet", optional: true, defaultValue: "-", description: "Previous button. Props: `aria-label` (Previous), `children`, `class`." },
+    { name: "PaginationNext", type: "Snippet", optional: true, defaultValue: "-", description: "Next button. Props: `aria-label` (Next), `children`, `class`." },
+    { name: "PaginationEllipsis", type: "Snippet", optional: true, defaultValue: "-", description: "Ellipsis item. Props: `children` (…), `class`." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Pagination.slots = [];
 }
 if (svelteComponents.Attachment) {
   svelteComponents.Attachment.props = [

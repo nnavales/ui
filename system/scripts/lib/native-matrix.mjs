@@ -779,6 +779,57 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Pagination") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Pagination", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<nav class="pagination" aria-label="Pagination"><ol class="pagination-content"><li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li><li class="pagination-item"><a class="pagination-link" href="#">1</a></li><li class="pagination-item"><a class="pagination-link" href="#" aria-current="page">2</a></li><li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">…</span></li><li class="pagination-item"><a class="pagination-link" href="#">9</a></li><li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li></ol></nav>`;
+        const code = `<nav class="pagination" aria-label="Pagination">
+  <ol class="pagination-content">
+    <li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li>
+    <li class="pagination-item"><a class="pagination-link" href="#">1</a></li>
+    <li class="pagination-item"><a class="pagination-link" href="#" aria-current="page">2</a></li>
+    <li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">…</span></li>
+    <li class="pagination-item"><a class="pagination-link" href="#">9</a></li>
+    <li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li>
+  </ol>
+</nav>`;
+        const react = `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "ui-library/react";
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious /></PaginationItem>
+    <PaginationItem><PaginationLink href="#">1</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink href="#" current>2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationEllipsis /></PaginationItem>
+    <PaginationItem><PaginationLink href="#">9</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationNext /></PaginationItem>
+  </PaginationContent>
+</Pagination>`;
+        const svelte = `<script>
+  import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "ui-library/svelte";
+</script>
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious /></PaginationItem>
+    <PaginationItem><PaginationLink href="#">1</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationLink href="#" current>2</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationEllipsis /></PaginationItem>
+    <PaginationItem><PaginationLink href="#">9</PaginationLink></PaginationItem>
+    <PaginationItem><PaginationNext /></PaginationItem>
+  </PaginationContent>
+</Pagination>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Breadcrumb") {
       cases.length = 0;
       seen.clear();

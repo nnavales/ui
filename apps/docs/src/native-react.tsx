@@ -209,6 +209,21 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "Pagination") {
+    const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
+    return (
+      <P>
+        <PC>
+          <PI><PP /></PI>
+          <PI><PL href="#">1</PL></PI>
+          <PI><PL href="#" current>2</PL></PI>
+          <PI><PE /></PI>
+          <PI><PL href="#">9</PL></PI>
+          <PI><PN /></PI>
+        </PC>
+      </P>
+    );
+  }
   if (component === "Tabs") {
     const { Tabs: T } = UiReact as any;
     const p = spec.props as any;
@@ -492,6 +507,21 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       content: `${component} content`,
     } as never);
   }
+  if (component === "Pagination") {
+    const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
+    return (
+      <P>
+        <PC>
+          <PI><PP /></PI>
+          <PI><PL href="#">1</PL></PI>
+          <PI><PL href="#" current>2</PL></PI>
+          <PI><PE /></PI>
+          <PI><PL href="#">9</PL></PI>
+          <PI><PN /></PI>
+        </PC>
+      </P>
+    );
+  }
   if (component === "Tabs") {
     const { Tabs: T } = UiReact as any;
     const p = spec.props as any;
@@ -580,6 +610,21 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
           </UiReact.TableRow>
         </UiReact.TableBody>
       </UiReact.Table>
+    );
+  }
+  if (component === "Pagination") {
+    const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
+    return (
+      <P>
+        <PC>
+          <PI><PP /></PI>
+          <PI><PL href="#">1</PL></PI>
+          <PI><PL href="#" current>2</PL></PI>
+          <PI><PE /></PI>
+          <PI><PL href="#">9</PL></PI>
+          <PI><PN /></PI>
+        </PC>
+      </P>
     );
   }
   if (component === "Tabs") {

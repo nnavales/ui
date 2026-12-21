@@ -381,6 +381,17 @@
   ]) as any[]}
   {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
   <UiSvelte.Accordion {...props} items={accItems} />
+{:else if componentName === "Pagination"}
+  <UiSvelte.Pagination>
+    <UiSvelte.PaginationContent>
+      <UiSvelte.PaginationItem><UiSvelte.PaginationPrevious /></UiSvelte.PaginationItem>
+      <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#">1</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
+      <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#" current>2</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
+      <UiSvelte.PaginationItem><UiSvelte.PaginationEllipsis /></UiSvelte.PaginationItem>
+      <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#">9</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
+      <UiSvelte.PaginationItem><UiSvelte.PaginationNext /></UiSvelte.PaginationItem>
+    </UiSvelte.PaginationContent>
+  </UiSvelte.Pagination>
 {:else if componentName === "Tabs"}
   {@const rawTabs = ((props as any).items ?? [
     { value: "alpha", label: "Alpha", content: "First panel" },
