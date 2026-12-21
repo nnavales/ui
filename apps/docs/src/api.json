@@ -5399,7 +5399,6 @@
         "--radius",
         "--spacing-1",
         "--spacing-2",
-        "--spacing-4",
         "--surface",
         "--text-sm"
       ],
@@ -5410,9 +5409,7 @@
         "pagination-item",
         "pagination-link",
         "pagination-next",
-        "pagination-previous",
-        "pagination-rows",
-        "pagination-rows-per-page"
+        "pagination-previous"
       ],
       "classes": [
         {
@@ -5449,16 +5446,6 @@
           "name": "pagination-previous",
           "kind": "Part",
           "description": "Previous part of Pagination."
-        },
-        {
-          "name": "pagination-rows",
-          "kind": "Part",
-          "description": "Rows part of Pagination."
-        },
-        {
-          "name": "pagination-rows-per-page",
-          "kind": "Part",
-          "description": "Rows per page part of Pagination."
         }
       ],
       "dataAttributes": [

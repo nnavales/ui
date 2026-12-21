@@ -72,19 +72,6 @@
 }
 
 
-.pagination-rows {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-4);
-    width: 100%;
-}
-
-.pagination-rows-per-page {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-2);
-}
-
 .pagination-ellipsis {
     display: inline-flex;
     align-items: center;
