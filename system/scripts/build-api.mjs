@@ -1188,6 +1188,18 @@ if (reactComponents.MetricCard) {
   reactComponents.MetricCard.slots = [];
 }
 
+if (reactComponents.Tabs) {
+  reactComponents.Tabs.props = [
+    { name: "items", type: "readonly TabsItem[]", optional: false, defaultValue: "-", description: "Tabs to render. Each item: { value, label, content?, count?, disabled? }." },
+    { name: "value", type: "string", optional: true, defaultValue: "-", description: "Controlled active tab value." },
+    { name: "defaultValue", type: "string", optional: true, defaultValue: "-", description: "Initial active tab when uncontrolled." },
+    { name: "listLabel", type: "string", optional: true, defaultValue: "-", description: "Accessible label for the tab list." },
+    { name: "onValueChange", type: "(detail: TabsChangeDetail) => void", optional: true, defaultValue: "-", description: "Fires when the active tab changes." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Tabs.events = [];
+}
+
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-react.json"),
   JSON.stringify({ version: pkgVersion(), components: reactComponents }, null, 2),
@@ -1272,6 +1284,29 @@ if (svelteComponents.Accordion) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Accordion.events = [];
+}
+if (reactComponents.Tabs) {
+  reactComponents.Tabs.props = [
+    { name: "items", type: "readonly TabsItem[]", optional: false, defaultValue: "-", description: "Tabs to render. Each item: { value, label, content?, count?, disabled? }." },
+    { name: "value", type: "string", optional: true, defaultValue: "-", description: "Controlled active tab value." },
+    { name: "defaultValue", type: "string", optional: true, defaultValue: "-", description: "Initial active tab when uncontrolled." },
+    { name: "listLabel", type: "string", optional: true, defaultValue: "-", description: "Accessible label for the tab list." },
+    { name: "onValueChange", type: "(detail: TabsChangeDetail) => void", optional: true, defaultValue: "-", description: "Fires when the active tab changes." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Tabs.events = [];
+}
+if (svelteComponents.Tabs) {
+  svelteComponents.Tabs.props = [
+    { name: "items", type: "readonly TabsItem[]", optional: false, defaultValue: "-", description: "Tabs to render. Each item: { value, label, content?, count?, disabled? }." },
+    { name: "value", type: "string", optional: true, defaultValue: "-", description: "Controlled active tab value." },
+    { name: "defaultValue", type: "string", optional: true, defaultValue: "-", description: "Initial active tab when uncontrolled." },
+    { name: "listLabel", type: "string", optional: true, defaultValue: "-", description: "Accessible label for the tab list." },
+    { name: "onValueChange", type: "(detail: TabsChangeDetail) => void", optional: true, defaultValue: "-", description: "Fires when the active tab changes." },
+    { name: "controller", type: "ElementController<TabsController, HTMLElement>", optional: true, defaultValue: "-", description: "Bindable engine controller." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Tabs.events = [];
 }
 if (svelteComponents.Attachment) {
   svelteComponents.Attachment.props = [
@@ -1502,155 +1537,9 @@ for (const c of Object.values(components)) {
     c.nestedOptions = {};
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
   }
-  if (["Select", "Tabs", "Toast"].includes(c.name)) {
-    c.nestedOptions = {};
-  }
-  if (c.name === "MetricCard") {
-    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
-    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
-    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Toast") {
-    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
-    c.dataAttributes = [];
-    c.cssVars = [];
-    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
-    for (const o of c.options) {
-      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
-      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
-      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
-      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
-      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
-    }
-  }
-  if (c.name === "Card") {
-    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
-    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
-    for (const cl of c.classes || []) {
-      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
-      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
-      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
-      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
-      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
-      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
-      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
-      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
-      if (cl.name === "card-header") { cl.description = "Header container."; }
-      if (cl.name === "card-content") { cl.description = "Main content area."; }
-      if (cl.name === "card-footer") { cl.description = "Footer container."; }
-      if (cl.name === "card-image") { cl.description = "Image/media area."; }
-      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
-    }
-    c.cssVars = [];
+  if (c.name === "Tabs") {
     c.options = [];
-  }
-  if (c.name === "DataTable") {
-    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
-  }
-  if (c.name === "Accordion") {
-    c.options = [];
-    c.nestedOptions = {};
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
-  }
-  if (["Select", "Tabs", "Toast"].includes(c.name)) {
-    c.nestedOptions = {};
-  }
-  if (c.name === "MetricCard") {
-    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
-    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
-    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Toast") {
-    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
-    c.dataAttributes = [];
-    c.cssVars = [];
-    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
-    for (const o of c.options) {
-      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
-      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
-      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
-      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
-      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
-    }
-  }
-  if (c.name === "Card") {
-    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
-    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
-    for (const cl of c.classes || []) {
-      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
-      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
-      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
-      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
-      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
-      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
-      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
-      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
-      if (cl.name === "card-header") { cl.description = "Header container."; }
-      if (cl.name === "card-content") { cl.description = "Main content area."; }
-      if (cl.name === "card-footer") { cl.description = "Footer container."; }
-      if (cl.name === "card-image") { cl.description = "Image/media area."; }
-      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
-    }
-    c.cssVars = [];
-    c.options = [];
-  }
-  if (c.name === "DataTable") {
-    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
-  }
-  if (c.name === "Accordion") {
-    c.options = [];
-    c.nestedOptions = {};
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-selected"].includes(a.name));
   }
   if (["Select", "Tabs", "Toast"].includes(c.name)) {
     c.nestedOptions = {};
@@ -1727,9 +1616,7 @@ for (const c of Object.values(components)) {
     c.nestedOptions = {};
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
   }
-  if (["Select", "Tabs", "Toast"].includes(c.name)) {
-    c.nestedOptions = {};
-  }
+
   if (c.name === "MetricCard") {
     const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
@@ -1802,9 +1689,7 @@ for (const c of Object.values(components)) {
     c.nestedOptions = {};
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
   }
-  if (["Select", "Tabs", "Toast"].includes(c.name)) {
-    c.nestedOptions = {};
-  }
+
   if (c.name === "MetricCard") {
     const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
@@ -1877,9 +1762,153 @@ for (const c of Object.values(components)) {
     c.nestedOptions = {};
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
   }
-  if (["Select", "Tabs", "Toast"].includes(c.name)) {
-    c.nestedOptions = {};
+
+  if (c.name === "MetricCard") {
+    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
+    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
+    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
   }
+  if (c.name === "Combobox") {
+    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
+    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  }
+  if (c.name === "Toast") {
+    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
+    c.dataAttributes = [];
+    c.cssVars = [];
+    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
+    for (const o of c.options) {
+      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
+      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
+      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
+      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
+      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
+    }
+  }
+  if (c.name === "Card") {
+    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
+    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
+    for (const cl of c.classes || []) {
+      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
+      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
+      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
+      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
+      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
+      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
+      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
+      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
+      if (cl.name === "card-header") { cl.description = "Header container."; }
+      if (cl.name === "card-content") { cl.description = "Main content area."; }
+      if (cl.name === "card-footer") { cl.description = "Footer container."; }
+      if (cl.name === "card-image") { cl.description = "Image/media area."; }
+      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
+    }
+    c.cssVars = [];
+    c.options = [];
+  }
+  if (c.name === "DataTable") {
+    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
+  }
+  if (c.name === "Accordion") {
+    c.options = [];
+    c.nestedOptions = {};
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
+  }
+
+  if (c.name === "MetricCard") {
+    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
+    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
+    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
+  }
+  if (c.name === "Combobox") {
+    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
+    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "ToggleGroup") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
+  }
+  if (c.name === "Avatar") {
+    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
+  }
+  if (c.name === "Toast") {
+    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
+    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
+    c.dataAttributes = [];
+    c.cssVars = [];
+    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
+    for (const o of c.options) {
+      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
+      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
+      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
+      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
+      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
+    }
+  }
+  if (c.name === "Card") {
+    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
+    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
+    for (const cl of c.classes || []) {
+      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
+      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
+      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
+      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
+      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
+      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
+      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
+      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
+      if (cl.name === "card-header") { cl.description = "Header container."; }
+      if (cl.name === "card-content") { cl.description = "Main content area."; }
+      if (cl.name === "card-footer") { cl.description = "Footer container."; }
+      if (cl.name === "card-image") { cl.description = "Image/media area."; }
+      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
+    }
+    c.cssVars = [];
+    c.options = [];
+  }
+  if (c.name === "DataTable") {
+    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
+  }
+  if (c.name === "Accordion") {
+    c.options = [];
+    c.nestedOptions = {};
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
+  }
+
   if (c.name === "MetricCard") {
     const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));

@@ -779,6 +779,48 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Tabs") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Tabs", null, { __case: "base" }, "base", { frameworkClass: null });
+      addCase("line", "tabs-line", { __case: "line" }, "variant", { frameworkClass: "tabs-line" });
+      addCase("count", "tabs-line", { __case: "count" }, "content", { frameworkClass: "tabs-line" });
+      addCase("sm", "tabs-line tabs-sm", { __case: "sm" }, "size", { frameworkClass: "tabs-line tabs-sm" });
+      addCase("lg", "tabs-line tabs-lg", { __case: "lg" }, "size", { frameworkClass: "tabs-line tabs-lg" });
+      for (const c of cases) {
+        const variant = c.title === "count" ? "count" : c.title === "line" ? "line" : c.title === "sm" ? "sm" : c.title === "lg" ? "lg" : "base";
+        const cls = variant === "line" || variant === "count" ? "tabs-line" : variant === "sm" ? "tabs-line tabs-sm" : variant === "lg" ? "tabs-line tabs-lg" : "";
+        const rootCls = ["tabs", cls].filter(Boolean).join(" ");
+        const withCount = variant === "count";
+        const triggerA = withCount ? `Alpha <span class="tabs-count">12</span>` : `Alpha`;
+        const triggerB = withCount ? `Beta <span class="tabs-count">3</span>` : `Beta`;
+        const html = `<div class="${rootCls}"><div class="tabs-list" role="tablist" aria-label="Tabs"><button type="button" class="tabs-trigger" role="tab" data-value="alpha" aria-selected="true">${triggerA}</button><button type="button" class="tabs-trigger" role="tab" data-value="beta" aria-selected="false" tabindex="-1">${triggerB}</button><span class="tabs-indicator" aria-hidden="true"></span></div><div class="tabs-content" role="tabpanel" data-value="alpha">First panel</div><div class="tabs-content" role="tabpanel" data-value="beta" hidden>Second panel</div></div>`;
+        const code = `<div class="${rootCls}">
+  <div class="tabs-list" role="tablist" aria-label="Tabs">
+    <button type="button" class="tabs-trigger" role="tab" data-value="alpha" aria-selected="true">${withCount ? "Alpha <span class=\"tabs-count\">12</span>" : "Alpha"}</button>
+    <button type="button" class="tabs-trigger" role="tab" data-value="beta" aria-selected="false" tabindex="-1">${withCount ? "Beta <span class=\"tabs-count\">3</span>" : "Beta"}</button>
+  </div>
+  <div class="tabs-content" role="tabpanel" data-value="alpha">First panel</div>
+  <div class="tabs-content" role="tabpanel" data-value="beta" hidden>Second panel</div>
+</div>`;
+        const items = withCount
+          ? `[\n    { value: "alpha", label: "Alpha", count: 12, content: "First panel" },\n    { value: "beta", label: "Beta", count: 3, content: "Second panel" },\n  ]`
+          : `[\n    { value: "alpha", label: "Alpha", content: "First panel" },\n    { value: "beta", label: "Beta", content: "Second panel" },\n  ]`;
+        const rClass = cls ? ` className="${cls}"` : "";
+        const sClass = cls ? ` class="${cls}"` : "";
+        const react = `import { Tabs } from "ui-library/react";\n\nconst items = ${items};\n\n<Tabs${rClass} items={items} />`;
+        const svelte = `<script>\n  import { Tabs } from "ui-library/svelte";\n\n  const items = ${items};\n</script>\n\n<Tabs${sClass} {items} />`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { className: cls || undefined, items: withCount
+          ? [{ value: "alpha", label: "Alpha", count: 12, content: "First panel" }, { value: "beta", label: "Beta", count: 3, content: "Second panel" }]
+          : [{ value: "alpha", label: "Alpha", content: "First panel" }, { value: "beta", label: "Beta", content: "Second panel" }] };
+        c.svelte.props = { class: cls || undefined, items: c.react.props.items };
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Accordion") {
       cases.length = 0;
       seen.clear();

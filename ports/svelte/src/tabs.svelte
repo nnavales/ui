@@ -13,6 +13,7 @@
     value: string;
     label: Snippet | string;
     content?: Snippet;
+    count?: Snippet | string | number;
     disabled?: boolean;
   };
 
@@ -80,6 +81,9 @@
         disabled={item.disabled}
       >
         {#if typeof item.label === "string"}{item.label}{:else}{@render item.label()}{/if}
+        {#if item.count !== undefined}
+          <span class="tabs-count">{#if typeof item.count === "string" || typeof item.count === "number"}{item.count}{:else}{@render item.count()}{/if}</span>
+        {/if}
       </button>
     {/each}
   </div>

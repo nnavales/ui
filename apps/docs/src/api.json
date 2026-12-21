@@ -6670,40 +6670,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "items",
-          "type": "TabsItemOptions[]",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "value",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {
         "TabsChangeDetail": [
@@ -6724,6 +6691,7 @@
         "TabsChangeDetail"
       ],
       "tokensUsed": [
+        "--bg",
         "--border",
         "--control-height-sm",
         "--duration-fast",
@@ -6733,19 +6701,22 @@
         "--icon-size",
         "--leading-normal",
         "--muted-foreground",
+        "--spacing-1",
         "--spacing-2",
         "--spacing-3",
         "--spacing-4",
         "--text-md",
         "--text-sm",
+        "--text-xs",
         "--u"
       ],
       "cssClasses": [
         "tabs",
         "tabs-content",
+        "tabs-count",
+        "tabs-indicator",
         "tabs-lg",
         "tabs-line",
-        "tabs-line-full",
         "tabs-list",
         "tabs-sm",
         "tabs-trigger"
@@ -6767,14 +6738,19 @@
           "description": "Small size."
         },
         {
-          "name": "tabs-line-full",
-          "kind": "Layout",
-          "description": "Full-size layout."
-        },
-        {
           "name": "tabs-content",
           "kind": "Part",
           "description": "Content part of Tabs."
+        },
+        {
+          "name": "tabs-count",
+          "kind": "Part",
+          "description": "Count part of Tabs."
+        },
+        {
+          "name": "tabs-indicator",
+          "kind": "Part",
+          "description": "Indicator part of Tabs."
         },
         {
           "name": "tabs-line",
@@ -6793,14 +6769,6 @@
         }
       ],
       "dataAttributes": [
-        {
-          "name": "aria-selected",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
         {
           "name": "data-value",
           "values": [],

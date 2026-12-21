@@ -209,6 +209,15 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "Tabs") {
+    const { Tabs: T } = UiReact as any;
+    const p = spec.props as any;
+    const items = (p.items ?? [
+      { value: "alpha", label: "Alpha", content: "First panel" },
+      { value: "beta", label: "Beta", content: "Second panel" },
+    ]).map((it: any) => ({ ...it, content: it.content ?? (it.value === "alpha" ? "First panel" : "Second panel") }));
+    return <T {...p} items={items} className={p.className} />;
+  }
   if (component === "Attachment") {
     const { Attachment: A, Button } = UiReact as any;
     const p = spec.props as any;
@@ -483,6 +492,15 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       content: `${component} content`,
     } as never);
   }
+  if (component === "Tabs") {
+    const { Tabs: T } = UiReact as any;
+    const p = spec.props as any;
+    const items = (p.items ?? [
+      { value: "alpha", label: "Alpha", content: "First panel" },
+      { value: "beta", label: "Beta", content: "Second panel" },
+    ]).map((it: any) => ({ ...it, content: it.content ?? (it.value === "alpha" ? "First panel" : "Second panel") }));
+    return <T {...p} items={items} className={p.className} />;
+  }
   if (component === "Attachment") {
     const { Attachment: A, Button } = UiReact as any;
     const p = spec.props as any;
@@ -563,6 +581,15 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
         </UiReact.TableBody>
       </UiReact.Table>
     );
+  }
+  if (component === "Tabs") {
+    const { Tabs: T } = UiReact as any;
+    const p = spec.props as any;
+    const items = (p.items ?? [
+      { value: "alpha", label: "Alpha", content: "First panel" },
+      { value: "beta", label: "Beta", content: "Second panel" },
+    ]).map((it: any) => ({ ...it, content: it.content ?? (it.value === "alpha" ? "First panel" : "Second panel") }));
+    return <T {...p} items={items} className={p.className} />;
   }
   if (component === "Attachment") {
     const { Attachment: A, Button } = UiReact as any;

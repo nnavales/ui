@@ -7,6 +7,7 @@ export type TabsItemOptions = {
  value: string;
  label: string;
  content?: string | Node;
+ count?: string | number;
  disabled?: boolean;
 };
 
@@ -57,6 +58,7 @@ function mount(tabs: HTMLElement): TabsController {
       entry.tabIndex = active ? 0 : -1;
     });
 
+    syncIndicator();
     if (emitEvent) emit(tabs, "tabschange", { value } satisfies TabsChangeDetail);
   };
 
@@ -66,6 +68,28 @@ function mount(tabs: HTMLElement): TabsController {
     list.setAttribute("aria-label", label);
     list.removeAttribute("aria-orientation");
   }
+
+  let indicator = list?.querySelector<HTMLElement>(".tabs-indicator") ?? null;
+  if (list && !indicator) {
+    indicator = document.createElement("span");
+    indicator.className = "tabs-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    list.append(indicator);
+  }
+
+  const syncIndicator = (): void => {
+    if (!list || !indicator) return;
+    const active = triggers.find((trigger) => trigger.getAttribute("aria-selected") === "true");
+    if (!active) {
+      indicator.style.width = "0px";
+      indicator.style.transform = "translateX(0px)";
+      return;
+    }
+    const listRect = list.getBoundingClientRect();
+    const rect = active.getBoundingClientRect();
+    indicator.style.width = `${rect.width}px`;
+    indicator.style.transform = `translateX(${rect.left - listRect.left + list.scrollLeft}px)`;
+  };
 
   const uidPrefix = `tabs-${++uid}`;
   triggers.forEach((trigger, index) => {
@@ -134,6 +158,10 @@ function mount(tabs: HTMLElement): TabsController {
     listeners.push(() => list.removeEventListener("keydown", onKeyDown));
   }
 
+  const onResize = (): void => syncIndicator();
+  window.addEventListener("resize", onResize);
+  listeners.push(() => window.removeEventListener("resize", onResize));
+
   const initial = triggers.find((trigger) => trigger.getAttribute("aria-selected") === "true");
   const initialValue = initial ? triggerValue(initial) : undefined;
   const fallback = triggers.find((trigger) => !trigger.disabled && !!triggerValue(trigger) && !!panelFor(triggerValue(trigger)!));
@@ -178,6 +206,12 @@ function create(options: TabsOptions = {}): HTMLElement {
     trigger.className = "tabs-trigger";
     trigger.dataset.value = entry.value;
     trigger.textContent = entry.label;
+    if (entry.count !== undefined) {
+      const count = document.createElement("span");
+      count.className = "tabs-count";
+      count.textContent = String(entry.count);
+      trigger.append(count);
+    }
     trigger.disabled = Boolean(entry.disabled);
     trigger.setAttribute("aria-selected", String(entry.value === initial));
     list.append(trigger);

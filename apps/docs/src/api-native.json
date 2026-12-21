@@ -6122,8 +6122,8 @@
         "title": "Tabs",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"tabs\"><div class=\"tabs-list\" role=\"tablist\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\">Beta</button></div><div class=\"tabs-content\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" data-value=\"beta\" hidden>Second panel</div></div>",
-          "code": "<div class=\"tabs\"><div class=\"tabs-list\" role=\"tablist\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\">Beta</button></div><div class=\"tabs-content\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" data-value=\"beta\" hidden>Second panel</div></div>\n\n<script>\n  import { Tabs } from \"ui-library\";\n  Tabs.init(document);\n</script>"
+          "html": "<div class=\"tabs\"><div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta</button><span class=\"tabs-indicator\" aria-hidden=\"true\"></span></div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div></div>",
+          "code": "<div class=\"tabs\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\">\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button>\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta</button>\n  </div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div>\n</div>"
         },
         "react": {
           "component": "Tabs",
@@ -6142,7 +6142,7 @@
             ]
           },
           "children": null,
-          "code": "import { Tabs } from \"ui-library/react\";\n\n<Tabs items={[{\"value\":\"alpha\",\"label\":\"Alpha\",\"content\":\"First panel\"},{\"value\":\"beta\",\"label\":\"Beta\",\"content\":\"Second panel\"}]} />"
+          "code": "import { Tabs } from \"ui-library/react\";\n\nconst items = [\n    { value: \"alpha\", label: \"Alpha\", content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", content: \"Second panel\" },\n  ];\n\n<Tabs items={items} />"
         },
         "svelte": {
           "component": "Tabs",
@@ -6161,20 +6161,123 @@
             ]
           },
           "children": null,
-          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n</script>\n\n<Tabs items={[{\"value\":\"alpha\",\"label\":\"Alpha\",\"content\":\"First panel\"},{\"value\":\"beta\",\"label\":\"Beta\",\"content\":\"Second panel\"}]} />"
+          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"alpha\", label: \"Alpha\", content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", content: \"Second panel\" },\n  ];\n</script>\n\n<Tabs {items} />"
         }
       },
       {
-        "id": "class-tabs-lg",
-        "title": "tabs-lg",
+        "id": "class-tabs-line",
+        "title": "line",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<div class=\"tabs tabs-line\"><div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta</button><span class=\"tabs-indicator\" aria-hidden=\"true\"></span></div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div></div>",
+          "code": "<div class=\"tabs tabs-line\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\">\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button>\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta</button>\n  </div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div>\n</div>"
+        },
+        "react": {
+          "component": "Tabs",
+          "props": {
+            "className": "tabs-line",
+            "items": [
+              {
+                "value": "alpha",
+                "label": "Alpha",
+                "content": "First panel"
+              },
+              {
+                "value": "beta",
+                "label": "Beta",
+                "content": "Second panel"
+              }
+            ]
+          },
+          "children": null,
+          "code": "import { Tabs } from \"ui-library/react\";\n\nconst items = [\n    { value: \"alpha\", label: \"Alpha\", content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", content: \"Second panel\" },\n  ];\n\n<Tabs className=\"tabs-line\" items={items} />"
+        },
+        "svelte": {
+          "component": "Tabs",
+          "props": {
+            "class": "tabs-line",
+            "items": [
+              {
+                "value": "alpha",
+                "label": "Alpha",
+                "content": "First panel"
+              },
+              {
+                "value": "beta",
+                "label": "Beta",
+                "content": "Second panel"
+              }
+            ]
+          },
+          "children": null,
+          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"alpha\", label: \"Alpha\", content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", content: \"Second panel\" },\n  ];\n</script>\n\n<Tabs class=\"tabs-line\" {items} />"
+        }
+      },
+      {
+        "id": "class-tabs-line",
+        "title": "count",
+        "kind": "content",
+        "vanilla": {
+          "html": "<div class=\"tabs tabs-line\"><div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha <span class=\"tabs-count\">12</span></button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta <span class=\"tabs-count\">3</span></button><span class=\"tabs-indicator\" aria-hidden=\"true\"></span></div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div></div>",
+          "code": "<div class=\"tabs tabs-line\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\">\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha <span class=\"tabs-count\">12</span></button>\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta <span class=\"tabs-count\">3</span></button>\n  </div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div>\n</div>"
+        },
+        "react": {
+          "component": "Tabs",
+          "props": {
+            "className": "tabs-line",
+            "items": [
+              {
+                "value": "alpha",
+                "label": "Alpha",
+                "count": 12,
+                "content": "First panel"
+              },
+              {
+                "value": "beta",
+                "label": "Beta",
+                "count": 3,
+                "content": "Second panel"
+              }
+            ]
+          },
+          "children": null,
+          "code": "import { Tabs } from \"ui-library/react\";\n\nconst items = [\n    { value: \"alpha\", label: \"Alpha\", count: 12, content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", count: 3, content: \"Second panel\" },\n  ];\n\n<Tabs className=\"tabs-line\" items={items} />"
+        },
+        "svelte": {
+          "component": "Tabs",
+          "props": {
+            "class": "tabs-line",
+            "items": [
+              {
+                "value": "alpha",
+                "label": "Alpha",
+                "count": 12,
+                "content": "First panel"
+              },
+              {
+                "value": "beta",
+                "label": "Beta",
+                "count": 3,
+                "content": "Second panel"
+              }
+            ]
+          },
+          "children": null,
+          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"alpha\", label: \"Alpha\", count: 12, content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", count: 3, content: \"Second panel\" },\n  ];\n</script>\n\n<Tabs class=\"tabs-line\" {items} />"
+        }
+      },
+      {
+        "id": "class-tabs-line-tabs-sm",
+        "title": "sm",
         "kind": "size",
         "vanilla": {
-          "html": "<div class=\"tabs tabs-lg\"><div class=\"tabs-list\" role=\"tablist\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\">Beta</button></div><div class=\"tabs-content\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" data-value=\"beta\" hidden>Second panel</div></div>",
-          "code": "<div class=\"tabs tabs-lg\"><div class=\"tabs-list\" role=\"tablist\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\">Beta</button></div><div class=\"tabs-content\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" data-value=\"beta\" hidden>Second panel</div></div>\n\n<script>\n  import { Tabs } from \"ui-library\";\n  Tabs.init(document);\n</script>"
+          "html": "<div class=\"tabs tabs-line tabs-sm\"><div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta</button><span class=\"tabs-indicator\" aria-hidden=\"true\"></span></div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div></div>",
+          "code": "<div class=\"tabs tabs-line tabs-sm\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\">\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button>\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta</button>\n  </div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div>\n</div>"
         },
         "react": {
           "component": "Tabs",
           "props": {
+            "className": "tabs-line tabs-sm",
             "items": [
               {
                 "value": "alpha",
@@ -6186,15 +6289,15 @@
                 "label": "Beta",
                 "content": "Second panel"
               }
-            ],
-            "className": "tabs-lg"
+            ]
           },
           "children": null,
-          "code": "import { Tabs } from \"ui-library/react\";\n\n<Tabs items={[{\"value\":\"alpha\",\"label\":\"Alpha\",\"content\":\"First panel\"},{\"value\":\"beta\",\"label\":\"Beta\",\"content\":\"Second panel\"}]} className=\"tabs-lg\" />"
+          "code": "import { Tabs } from \"ui-library/react\";\n\nconst items = [\n    { value: \"alpha\", label: \"Alpha\", content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", content: \"Second panel\" },\n  ];\n\n<Tabs className=\"tabs-line tabs-sm\" items={items} />"
         },
         "svelte": {
           "component": "Tabs",
           "props": {
+            "class": "tabs-line tabs-sm",
             "items": [
               {
                 "value": "alpha",
@@ -6206,24 +6309,24 @@
                 "label": "Beta",
                 "content": "Second panel"
               }
-            ],
-            "class": "tabs-lg"
+            ]
           },
           "children": null,
-          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n</script>\n\n<Tabs items={[{\"value\":\"alpha\",\"label\":\"Alpha\",\"content\":\"First panel\"},{\"value\":\"beta\",\"label\":\"Beta\",\"content\":\"Second panel\"}]} class=\"tabs-lg\" />"
+          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"alpha\", label: \"Alpha\", content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", content: \"Second panel\" },\n  ];\n</script>\n\n<Tabs class=\"tabs-line tabs-sm\" {items} />"
         }
       },
       {
-        "id": "class-tabs-sm",
-        "title": "tabs-sm",
+        "id": "class-tabs-line-tabs-lg",
+        "title": "lg",
         "kind": "size",
         "vanilla": {
-          "html": "<div class=\"tabs tabs-sm\"><div class=\"tabs-list\" role=\"tablist\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\">Beta</button></div><div class=\"tabs-content\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" data-value=\"beta\" hidden>Second panel</div></div>",
-          "code": "<div class=\"tabs tabs-sm\"><div class=\"tabs-list\" role=\"tablist\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\">Beta</button></div><div class=\"tabs-content\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" data-value=\"beta\" hidden>Second panel</div></div>\n\n<script>\n  import { Tabs } from \"ui-library\";\n  Tabs.init(document);\n</script>"
+          "html": "<div class=\"tabs tabs-line tabs-lg\"><div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta</button><span class=\"tabs-indicator\" aria-hidden=\"true\"></span></div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div></div>",
+          "code": "<div class=\"tabs tabs-line tabs-lg\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Tabs\">\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button>\n    <button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\" tabindex=\"-1\">Beta</button>\n  </div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"alpha\">First panel</div>\n  <div class=\"tabs-content\" role=\"tabpanel\" data-value=\"beta\" hidden>Second panel</div>\n</div>"
         },
         "react": {
           "component": "Tabs",
           "props": {
+            "className": "tabs-line tabs-lg",
             "items": [
               {
                 "value": "alpha",
@@ -6235,15 +6338,15 @@
                 "label": "Beta",
                 "content": "Second panel"
               }
-            ],
-            "className": "tabs-sm"
+            ]
           },
           "children": null,
-          "code": "import { Tabs } from \"ui-library/react\";\n\n<Tabs items={[{\"value\":\"alpha\",\"label\":\"Alpha\",\"content\":\"First panel\"},{\"value\":\"beta\",\"label\":\"Beta\",\"content\":\"Second panel\"}]} className=\"tabs-sm\" />"
+          "code": "import { Tabs } from \"ui-library/react\";\n\nconst items = [\n    { value: \"alpha\", label: \"Alpha\", content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", content: \"Second panel\" },\n  ];\n\n<Tabs className=\"tabs-line tabs-lg\" items={items} />"
         },
         "svelte": {
           "component": "Tabs",
           "props": {
+            "class": "tabs-line tabs-lg",
             "items": [
               {
                 "value": "alpha",
@@ -6255,60 +6358,10 @@
                 "label": "Beta",
                 "content": "Second panel"
               }
-            ],
-            "class": "tabs-sm"
+            ]
           },
           "children": null,
-          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n</script>\n\n<Tabs items={[{\"value\":\"alpha\",\"label\":\"Alpha\",\"content\":\"First panel\"},{\"value\":\"beta\",\"label\":\"Beta\",\"content\":\"Second panel\"}]} class=\"tabs-sm\" />"
-        }
-      },
-      {
-        "id": "class-tabs-line-full",
-        "title": "tabs-line-full",
-        "kind": "layout",
-        "vanilla": {
-          "html": "<div class=\"tabs tabs-line-full\"><div class=\"tabs-list\" role=\"tablist\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\">Beta</button></div><div class=\"tabs-content\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" data-value=\"beta\" hidden>Second panel</div></div>",
-          "code": "<div class=\"tabs tabs-line-full\"><div class=\"tabs-list\" role=\"tablist\"><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"alpha\" aria-selected=\"true\">Alpha</button><button type=\"button\" class=\"tabs-trigger\" role=\"tab\" data-value=\"beta\" aria-selected=\"false\">Beta</button></div><div class=\"tabs-content\" data-value=\"alpha\">First panel</div><div class=\"tabs-content\" data-value=\"beta\" hidden>Second panel</div></div>\n\n<script>\n  import { Tabs } from \"ui-library\";\n  Tabs.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Tabs",
-          "props": {
-            "items": [
-              {
-                "value": "alpha",
-                "label": "Alpha",
-                "content": "First panel"
-              },
-              {
-                "value": "beta",
-                "label": "Beta",
-                "content": "Second panel"
-              }
-            ],
-            "className": "tabs-line-full"
-          },
-          "children": null,
-          "code": "import { Tabs } from \"ui-library/react\";\n\n<Tabs items={[{\"value\":\"alpha\",\"label\":\"Alpha\",\"content\":\"First panel\"},{\"value\":\"beta\",\"label\":\"Beta\",\"content\":\"Second panel\"}]} className=\"tabs-line-full\" />"
-        },
-        "svelte": {
-          "component": "Tabs",
-          "props": {
-            "items": [
-              {
-                "value": "alpha",
-                "label": "Alpha",
-                "content": "First panel"
-              },
-              {
-                "value": "beta",
-                "label": "Beta",
-                "content": "Second panel"
-              }
-            ],
-            "class": "tabs-line-full"
-          },
-          "children": null,
-          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n</script>\n\n<Tabs items={[{\"value\":\"alpha\",\"label\":\"Alpha\",\"content\":\"First panel\"},{\"value\":\"beta\",\"label\":\"Beta\",\"content\":\"Second panel\"}]} class=\"tabs-line-full\" />"
+          "code": "<script>\n  import { Tabs } from \"ui-library/svelte\";\n\n  const items = [\n    { value: \"alpha\", label: \"Alpha\", content: \"First panel\" },\n    { value: \"beta\", label: \"Beta\", content: \"Second panel\" },\n  ];\n</script>\n\n<Tabs class=\"tabs-line tabs-lg\" {items} />"
         }
       }
     ],

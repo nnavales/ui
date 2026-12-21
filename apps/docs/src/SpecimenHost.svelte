@@ -382,13 +382,12 @@
   {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
   <UiSvelte.Accordion {...props} items={accItems} />
 {:else if componentName === "Tabs"}
-  <UiSvelte.Tabs
-    {...props}
-    items={[
-      { value: "alpha", label: "Alpha", content: tabOne },
-      { value: "beta", label: "Beta", content: tabTwo },
-    ]}
-  />
+  {@const rawTabs = ((props as any).items ?? [
+    { value: "alpha", label: "Alpha", content: "First panel" },
+    { value: "beta", label: "Beta", content: "Second panel" },
+  ]) as any[]}
+  {@const tabItems = rawTabs.map((it: any) => ({ ...it, content: it.value === "alpha" ? tabOne : tabTwo }))}
+  <UiSvelte.Tabs {...props} items={tabItems} />
 {:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
   {@const Floating = Resolved as any}
   <Floating {...props} trigger={triggerBtn} content={popoverContent} />

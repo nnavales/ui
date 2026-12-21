@@ -3,11 +3,12 @@
 }
 
 .tabs-list {
+    position: relative;
     display: inline-flex;
     align-items: center;
     max-inline-size: 100%;
     flex-wrap: wrap;
-    gap: var(--spacing-4);
+    gap: var(--spacing-3);
     padding: 0;
     background: transparent;
 }
@@ -18,7 +19,8 @@
     justify-content: center;
     gap: var(--spacing-2);
     height: var(--control-h, calc(var(--u) * 8));
-    padding: 0;
+    padding-inline: var(--spacing-2);
+    padding-block: 0;
     font-size: var(--text-sm);
     font-weight: var(--font-medium);
     color: var(--muted-foreground);
@@ -40,6 +42,24 @@
 .tabs-trigger[aria-selected="true"] {
     color: var(--foreground);
     background: transparent;
+}
+
+.tabs-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: calc(var(--u) * 4);
+    padding: 0 var(--spacing-1);
+    border-radius: var(--radius-pill, 999px);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    color: var(--muted-foreground);
+    background: var(--surface-muted, color-mix(in srgb, var(--foreground) 8%, transparent));
+}
+
+.tabs-trigger[aria-selected="true"] .tabs-count {
+    color: var(--bg);
+    background: var(--foreground);
 }
 
 .tabs-trigger:disabled {
@@ -66,7 +86,9 @@
 }
 
 .tabs-line .tabs-list {
-    gap: var(--spacing-4);
+    display: flex;
+    width: 100%;
+    gap: var(--spacing-3);
     padding: 0;
     background: transparent;
     border-block-end: 1px solid var(--border);
@@ -74,24 +96,36 @@
 }
 
 .tabs-line .tabs-trigger {
-    height: var(--control-h, calc(var(--u) * 8));
-    padding-inline: 0;
+    height: auto;
+    min-height: var(--control-h, calc(var(--u) * 8));
+    padding-inline: var(--spacing-2);
+    padding-block: var(--spacing-2);
     border-radius: 0;
     background: transparent;
-    border-block-end: calc(var(--u) * 0.5) solid transparent;
     margin-block-end: -1px;
 }
 
 .tabs-line .tabs-trigger[aria-selected="true"] {
     color: var(--foreground);
     background: transparent;
-    border-block-end-color: var(--foreground);
 }
 
-.tabs-line-full .tabs-list {
-    display: flex;
-    width: 100%;
+.tabs-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: none;
+    height: calc(var(--u) * 0.5);
+    background: var(--foreground);
+    border-radius: 999px;
+    transition: transform var(--duration-fast) var(--ease-out), width var(--duration-fast) var(--ease-out);
+    pointer-events: none;
 }
+
+.tabs-line .tabs-indicator {
+    display: block;
+}
+
 
 .tabs-sm .tabs-trigger { --control-h: var(--control-height-sm); }
 .tabs-lg .tabs-trigger { --control-h: calc(var(--u) * 9); }

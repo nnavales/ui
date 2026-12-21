@@ -1757,47 +1757,46 @@
           "name": "items",
           "type": "readonly TabsItem[]",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Tabs to render. Each item: { value, label, content?, count?, disabled? }."
         },
         {
           "name": "value",
           "type": "string",
           "optional": true,
-          "description": "Controlled active value. Synced through the engine when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled active tab value."
         },
         {
           "name": "defaultValue",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial active tab when uncontrolled."
         },
         {
           "name": "listLabel",
           "type": "string",
           "optional": true,
-          "description": "Accessible name for the tab list.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Accessible label for the tab list."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(detail: TabsChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the active tab changes."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: TabsChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": []
     },
     "Breadcrumb": {

@@ -14,6 +14,7 @@ export type TabsItem = {
   value: string;
   label: ReactNode;
   content?: ReactNode;
+  count?: ReactNode;
   disabled?: boolean;
 };
 
@@ -75,6 +76,7 @@ export const Tabs = forwardRef<ElementController<TabsController, HTMLElement>, T
               disabled={item.disabled}
             >
               {item.label}
+              {item.count !== undefined ? <span className="tabs-count">{item.count}</span> : null}
             </button>
           ))}
         </div>
