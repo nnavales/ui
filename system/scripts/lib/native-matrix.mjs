@@ -1030,6 +1030,51 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "Carousel") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Carousel", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<div class="carousel">
+  <div class="carousel-viewport">
+    <div class="carousel-content">
+      <div class="carousel-item"><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></div>
+      <div class="carousel-item"><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 2</div></div>
+      <div class="carousel-item"><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 3</div></div>
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <button type="button" class="btn btn-icon carousel-prev" aria-label="Previous slide"></button>
+    <div class="carousel-dots"></div>
+    <button type="button" class="btn btn-icon carousel-next" aria-label="Next slide"></button>
+  </div>
+</div>`;
+        const code = html;
+        const react = `import { Carousel, CarouselItem } from "ui-library/react";
+
+<Carousel>
+  <CarouselItem><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CarouselItem>
+  <CarouselItem><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CarouselItem>
+  <CarouselItem><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CarouselItem>
+</Carousel>`;
+        const svelte = `<script>
+  import { Carousel, CarouselItem } from "ui-library/svelte";
+</script>
+
+<Carousel>
+  <CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></CarouselItem>
+  <CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 2</div></CarouselItem>
+  <CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 3</div></CarouselItem>
+</Carousel>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Chart") {
       cases.length = 0;
       seen.clear();

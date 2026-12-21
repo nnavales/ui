@@ -437,6 +437,12 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "Carousel"}
+  <UiSvelte.Carousel>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 2</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 3</div></UiSvelte.CarouselItem>
+  </UiSvelte.Carousel>
 {:else if componentName === "ContextMenu"}
   <UiSvelte.ContextMenu>
     {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
@@ -641,6 +647,12 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "Carousel"}
+  <UiSvelte.Carousel>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 2</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 3</div></UiSvelte.CarouselItem>
+  </UiSvelte.Carousel>
 {:else if componentName === "ContextMenu"}
   <UiSvelte.ContextMenu>
     {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
@@ -707,6 +719,12 @@
       </UiSvelte.PaginationItem>
     </UiSvelte.PaginationContent>
   </UiSvelte.Pagination>
+{:else if componentName === "Carousel"}
+  <UiSvelte.Carousel>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 2</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 3</div></UiSvelte.CarouselItem>
+  </UiSvelte.Carousel>
 {:else if componentName === "ContextMenu"}
   <UiSvelte.ContextMenu>
     {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
@@ -722,6 +740,12 @@
     </UiSvelte.DropdownMenuTrigger>
     <UiSvelte.DropdownMenuItem>Action</UiSvelte.DropdownMenuItem>
   </UiSvelte.DropdownMenu>
+{:else if componentName === "Carousel"}
+  <UiSvelte.Carousel>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 2</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 3</div></UiSvelte.CarouselItem>
+  </UiSvelte.Carousel>
 {:else if componentName === "ContextMenu"}
   <UiSvelte.ContextMenu {...props}>
     {#snippet target()}
@@ -735,6 +759,12 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "Carousel"}
+  <UiSvelte.Carousel>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 2</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 3</div></UiSvelte.CarouselItem>
+  </UiSvelte.Carousel>
 {:else if componentName === "ContextMenu"}
   <UiSvelte.ContextMenu>
     {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
@@ -764,6 +794,12 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "Carousel"}
+  <UiSvelte.Carousel>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 1</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 2</div></UiSvelte.CarouselItem>
+    <UiSvelte.CarouselItem><div class="card" style="padding:var(--spacing-8);text-align:center;">Slide 3</div></UiSvelte.CarouselItem>
+  </UiSvelte.Carousel>
 {:else if componentName === "ContextMenu"}
   <UiSvelte.ContextMenu>
     {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}

@@ -1254,7 +1254,6 @@
         "carousel",
         "carousel-content",
         "carousel-controls",
-        "carousel-controls-between",
         "carousel-controls-end",
         "carousel-dot",
         "carousel-dots",
@@ -1266,11 +1265,6 @@
           "name": "carousel",
           "kind": "Base",
           "description": "Carousel with engine-owned transform, drag and measurement."
-        },
-        {
-          "name": "carousel-controls-between",
-          "kind": "Layout",
-          "description": "Space-between layout for children."
         },
         {
           "name": "carousel-content",
@@ -1314,19 +1308,6 @@
           "values": [
             "true"
           ],
-          "defaultValue": "-"
-        },
-        {
-          "name": "data-dragging",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-goto",
-          "values": [],
           "defaultValue": "-"
         }
       ],

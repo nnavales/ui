@@ -1274,6 +1274,20 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.Carousel) {
+  reactComponents.Carousel.props = [
+    { name: "Carousel", type: "ReactNode", optional: true, defaultValue: "-", description: "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `className`." },
+    { name: "CarouselItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Slide wrapper. Props: `children`, `className`." },
+    { name: "value", type: "number", optional: true, defaultValue: "-", description: "Carousel: controlled active index." },
+    { name: "onValueChange", type: "(detail: { index: number }) => void", optional: true, defaultValue: "-", description: "Carousel: fires when the active slide changes." },
+    { name: "perView", type: "number", optional: true, defaultValue: "1", description: "Carousel: slides visible at once." },
+    { name: "spacing", type: "string", optional: true, defaultValue: "-", description: "Carousel: gap between slides (CSS length)." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Slides." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Carousel.events = [];
+  reactComponents.Carousel.slots = [];
+}
 if (reactComponents.Chart) {
   reactComponents.Chart.props = [
     { name: "config", type: "ChartConfig", optional: false, defaultValue: "-", description: "Chart configuration." },
@@ -1624,6 +1638,20 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.Carousel) {
+  reactComponents.Carousel.props = [
+    { name: "Carousel", type: "ReactNode", optional: true, defaultValue: "-", description: "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `className`." },
+    { name: "CarouselItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Slide wrapper. Props: `children`, `className`." },
+    { name: "value", type: "number", optional: true, defaultValue: "-", description: "Carousel: controlled active index." },
+    { name: "onValueChange", type: "(detail: { index: number }) => void", optional: true, defaultValue: "-", description: "Carousel: fires when the active slide changes." },
+    { name: "perView", type: "number", optional: true, defaultValue: "1", description: "Carousel: slides visible at once." },
+    { name: "spacing", type: "string", optional: true, defaultValue: "-", description: "Carousel: gap between slides (CSS length)." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Slides." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Carousel.events = [];
+  reactComponents.Carousel.slots = [];
+}
 if (reactComponents.Chart) {
   reactComponents.Chart.props = [
     { name: "config", type: "ChartConfig", optional: false, defaultValue: "-", description: "Chart configuration." },
@@ -1757,6 +1785,20 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.Carousel) {
+  svelteComponents.Carousel.props = [
+    { name: "Carousel", type: "Snippet", optional: true, defaultValue: "-", description: "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `class`." },
+    { name: "CarouselItem", type: "Snippet", optional: true, defaultValue: "-", description: "Slide wrapper. Props: `children`, `class`." },
+    { name: "value", type: "number", optional: true, defaultValue: "-", description: "Carousel: controlled active index." },
+    { name: "onValueChange", type: "(detail: { index: number }) => void", optional: true, defaultValue: "-", description: "Carousel: fires when the active slide changes." },
+    { name: "perView", type: "number", optional: true, defaultValue: "1", description: "Carousel: slides visible at once." },
+    { name: "spacing", type: "string", optional: true, defaultValue: "-", description: "Carousel: gap between slides (CSS length)." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Slides." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Carousel.events = [];
+  svelteComponents.Carousel.slots = [];
 }
 if (svelteComponents.Chart) {
   svelteComponents.Chart.props = [
@@ -2186,6 +2228,13 @@ for (const c of Object.values(components)) {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed", "data-value"].includes(a.name));
     const hidden = new Set(["chart-card-error", "chart-card-control", "chart-card-control-label", "chart-card-controls", "chart-card-desc", "chart-card-expand", "chart-card-header", "chart-card-legend", "chart-card-legend-item", "chart-card-legend-strip", "chart-card-modal", "chart-card-modal-panel", "chart-card-title"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "Carousel") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-dragging", "data-goto"].includes(a.name));
+    const hidden = new Set(["carousel-controls-between"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }

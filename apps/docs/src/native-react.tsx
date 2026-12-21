@@ -296,6 +296,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "Carousel") {
+    const { Carousel: C, CarouselItem: CI } = UiReact as any;
+    return (
+      <C>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+      </C>
+    );
+  }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
@@ -664,6 +674,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       content: `${component} content`,
     } as never);
   }
+  if (component === "Carousel") {
+    const { Carousel: C, CarouselItem: CI } = UiReact as any;
+    return (
+      <C>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+      </C>
+    );
+  }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
@@ -833,6 +853,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Table>
     );
   }
+  if (component === "Carousel") {
+    const { Carousel: C, CarouselItem: CI } = UiReact as any;
+    return (
+      <C>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+      </C>
+    );
+  }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
@@ -959,6 +989,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Carousel>
     );
   }
+  if (component === "Carousel") {
+    const { Carousel: C, CarouselItem: CI } = UiReact as any;
+    return (
+      <C>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+      </C>
+    );
+  }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
@@ -1041,6 +1081,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Pagination>
     );
   }
+  if (component === "Carousel") {
+    const { Carousel: C, CarouselItem: CI } = UiReact as any;
+    return (
+      <C>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+      </C>
+    );
+  }
   if (component === "ContextMenu") {
     const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
     return (
@@ -1062,11 +1112,31 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.DropdownMenu>
     );
   }
+  if (component === "Carousel") {
+    const { Carousel: C, CarouselItem: CI } = UiReact as any;
+    return (
+      <C>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+      </C>
+    );
+  }
   if (component === "ContextMenu") {
     return (
       <UiReact.ContextMenu {...(spec.props as UiReact.ContextMenuProps)} target={<Button>Right click</Button>}>
         <UiReact.ContextMenuItem>Action</UiReact.ContextMenuItem>
       </UiReact.ContextMenu>
+    );
+  }
+  if (component === "Carousel") {
+    const { Carousel: C, CarouselItem: CI } = UiReact as any;
+    return (
+      <C>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+      </C>
     );
   }
   if (component === "ContextMenu") {
@@ -1099,6 +1169,16 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
           <UiReact.NavigationMenuLink href="#">Docs</UiReact.NavigationMenuLink>
         </UiReact.NavigationMenuItem>
       </UiReact.NavigationMenu>
+    );
+  }
+  if (component === "Carousel") {
+    const { Carousel: C, CarouselItem: CI } = UiReact as any;
+    return (
+      <C>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 2</div></CI>
+        <CI><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CI>
+      </C>
     );
   }
   if (component === "ContextMenu") {

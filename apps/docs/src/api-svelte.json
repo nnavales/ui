@@ -2807,92 +2807,63 @@
     "Carousel": {
       "props": [
         {
+          "name": "Carousel",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `class`."
+        },
+        {
+          "name": "CarouselItem",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Slide wrapper. Props: `children`, `class`."
+        },
+        {
           "name": "value",
           "type": "number",
           "optional": true,
-          "description": "Controlled index. Synced through the engine when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Carousel: controlled active index."
         },
         {
-          "name": "defaultValue",
-          "type": "number",
+          "name": "onValueChange",
+          "type": "(detail: { index: number }) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Carousel: fires when the active slide changes."
         },
         {
           "name": "perView",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "1",
+          "description": "Carousel: slides visible at once."
         },
         {
           "name": "spacing",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Carousel: gap between slides (CSS length)."
         },
         {
-          "name": "previousLabel",
-          "type": "string",
+          "name": "children",
+          "type": "Snippet",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"Previous slide\""
-        },
-        {
-          "name": "nextLabel",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "\"Next slide\""
-        },
-        {
-          "name": "showControls",
-          "type": "boolean",
-          "optional": true,
-          "values": [],
-          "defaultValue": "true"
-        },
-        {
-          "name": "controlsEnd",
-          "type": "boolean",
-          "optional": true,
-          "description": "Aligns the controls row to the end instead of centered.",
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "showDots",
-          "type": "boolean",
-          "optional": true,
-          "values": [],
-          "defaultValue": "true"
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<CarouselController, HTMLElement>",
-          "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Slides."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: CarouselChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },
