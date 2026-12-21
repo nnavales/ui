@@ -431,7 +431,16 @@
   ]) as any[]}
   {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
   <UiSvelte.Accordion {...props} items={accItems} />
-{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+{:else if componentName === "Tooltip"}
+  <UiSvelte.Tooltip {...props}>
+    {#snippet trigger()}
+      <UiSvelte.Button icon variant="secondary" aria-label="Edit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+      </UiSvelte.Button>
+    {/snippet}
+    {#snippet content()}Edit{/snippet}
+  </UiSvelte.Tooltip>
+{:else if componentName === "Popover" || componentName === "HoverCard"}
   {@const C = Resolved as any}
   <C {...props}>
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
@@ -641,7 +650,16 @@
     <UiSvelte.CarouselItem>Slide 1</UiSvelte.CarouselItem>
     <UiSvelte.CarouselItem>Slide 2</UiSvelte.CarouselItem>
   </UiSvelte.Carousel>
-{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+{:else if componentName === "Tooltip"}
+  <UiSvelte.Tooltip {...props}>
+    {#snippet trigger()}
+      <UiSvelte.Button icon variant="secondary" aria-label="Edit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+      </UiSvelte.Button>
+    {/snippet}
+    {#snippet content()}Edit{/snippet}
+  </UiSvelte.Tooltip>
+{:else if componentName === "Popover" || componentName === "HoverCard"}
   {@const C = Resolved as any}
   <C {...props}>
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
@@ -753,7 +771,16 @@
     {/snippet}
     <UiSvelte.ContextMenuItem>Action</UiSvelte.ContextMenuItem>
   </UiSvelte.ContextMenu>
-{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+{:else if componentName === "Tooltip"}
+  <UiSvelte.Tooltip {...props}>
+    {#snippet trigger()}
+      <UiSvelte.Button icon variant="secondary" aria-label="Edit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+      </UiSvelte.Button>
+    {/snippet}
+    {#snippet content()}Edit{/snippet}
+  </UiSvelte.Tooltip>
+{:else if componentName === "Popover" || componentName === "HoverCard"}
   {@const C = Resolved as any}
   <C {...props}>
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
@@ -788,7 +815,16 @@
       <UiSvelte.NavigationMenuLink href="#">Docs</UiSvelte.NavigationMenuLink>
     </UiSvelte.NavigationMenuItem>
   </UiSvelte.NavigationMenu>
-{:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
+{:else if componentName === "Tooltip"}
+  <UiSvelte.Tooltip {...props}>
+    {#snippet trigger()}
+      <UiSvelte.Button icon variant="secondary" aria-label="Edit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+      </UiSvelte.Button>
+    {/snippet}
+    {#snippet content()}Edit{/snippet}
+  </UiSvelte.Tooltip>
+{:else if componentName === "Popover" || componentName === "HoverCard"}
   {@const C = Resolved as any}
   <C {...props}>
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}

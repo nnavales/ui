@@ -666,7 +666,19 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "Sheet") {
     return <SheetSpecimen props={spec.props} />;
   }
-  if (component === "Popover" || component === "Tooltip" || component === "HoverCard") {
+  if (component === "Tooltip") {
+    const { Tooltip: TT, Button: Btn } = UiReact as any;
+    return createElement(TT as never, {
+      ...spec.props,
+      trigger: (
+        <Btn icon variant="secondary" aria-label="Edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+        </Btn>
+      ),
+      content: "Edit",
+    } as never);
+  }
+  if (component === "Popover" || component === "HoverCard") {
     const C = (UiReact as unknown as Record<string, unknown>)[component];
     if (!C) return null;
     return createElement(C as never, {
