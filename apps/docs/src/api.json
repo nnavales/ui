@@ -5946,7 +5946,6 @@
       "cssClasses": [
         "sheet",
         "sheet-bottom",
-        "sheet-close",
         "sheet-content",
         "sheet-description",
         "sheet-floating",
@@ -5967,11 +5966,6 @@
           "name": "sheet-bottom",
           "kind": "Part",
           "description": "Bottom part of Sheet."
-        },
-        {
-          "name": "sheet-close",
-          "kind": "Part",
-          "description": "Close part of Sheet."
         },
         {
           "name": "sheet-content",

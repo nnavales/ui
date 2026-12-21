@@ -779,6 +779,90 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Sheet") {
+      cases.length = 0;
+      seen.clear();
+      const sideCases = [
+        { title: "Sheet", side: "right", floating: false },
+        { title: "Left", side: "left", floating: false },
+        { title: "Top", side: "top", floating: false },
+        { title: "Bottom", side: "bottom", floating: false },
+        { title: "Floating", side: "right", floating: true },
+      ];
+      for (const sc of sideCases) addCase(sc.title, null, { side: sc.side, floating: sc.floating || undefined }, "variant", { frameworkClass: null });
+      for (let i = 0; i < cases.length; i++) {
+        const c = cases[i];
+        const sc = sideCases[i];
+        const cls = ["sheet", `sheet-${sc.side}`, sc.floating ? "sheet-floating" : "", "modal"].filter(Boolean).join(" ");
+        const title = "Sheet title";
+        const desc = "Sheet description.";
+        const id = `demo-sheet-${sc.title.toLowerCase()}`;
+        const html = `<button type="button" class="btn" data-modal-target="${id}">Open sheet</button>
+<aside class="${cls}" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" hidden>
+  <div class="sheet-header">
+    <h2 class="sheet-title">${title}</h2>
+    <p class="sheet-description">${desc}</p>
+  </div>
+  <div class="sheet-content">Sheet content goes here.</div>
+  <div class="sheet-footer">
+    <button type="button" class="btn btn-secondary modal-close">Close</button>
+  </div>
+</aside>`;
+        const code = `<button type="button" class="btn" data-modal-target="${id}">Open sheet</button>
+
+<aside class="${cls}" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" hidden>
+  <div class="sheet-header">
+    <h2 class="sheet-title">${title}</h2>
+    <p class="sheet-description">${desc}</p>
+  </div>
+  <div class="sheet-content">Sheet content goes here.</div>
+  <div class="sheet-footer">
+    <button type="button" class="btn btn-secondary modal-close">Close</button>
+  </div>
+</aside>`;
+        const sideProp = sc.side !== "right" ? ` side="${sc.side}"` : "";
+        const floatingProp = sc.floating ? " floating" : "";
+        const react = `import { useState } from "react";
+import { Sheet, Button } from "ui-library/react";
+
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Open sheet</Button>
+<Sheet
+  open={open}
+  onOpenChange={({ open }) => setOpen(open)}
+  title="${title}"
+  description="${desc}"${sideProp}${floatingProp}
+  footer={<Button variant="secondary" className="modal-close">Close</Button>}
+>
+  Sheet content goes here.
+</Sheet>`;
+        const svelte = `<script>
+  import { Sheet, Button } from "ui-library/svelte";
+  let open = $state(false);
+</script>
+
+<Button onclick={() => (open = true)}>Open sheet</Button>
+<Sheet
+  {open}
+  onOpenChange={(d) => (open = d.open)}
+  title="${title}"
+  description="${desc}"${sideProp}${floatingProp}
+>
+  Sheet content goes here.
+  {#snippet footer()}
+    <Button variant="secondary" class="modal-close">Close</Button>
+  {/snippet}
+</Sheet>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { title, description: desc, side: sc.side, floating: sc.floating || undefined };
+        c.svelte.props = { title, description: desc, side: sc.side, floating: sc.floating || undefined };
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Dialog") {
       cases.length = 0;
       seen.clear();

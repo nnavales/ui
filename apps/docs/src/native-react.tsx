@@ -174,6 +174,31 @@ function DialogSpecimen({ props }: { props: Record<string, unknown> }): ReactNod
   );
 }
 
+function SheetSpecimen({ props }: { props: Record<string, unknown> }): ReactNode {
+  const [open, setOpen] = useState(false);
+  const { Sheet: S } = UiReact as any;
+  const side = (props.side as any) || "right";
+  const floating = Boolean(props.floating);
+  const title = (props.title as string) || "Sheet title";
+  const description = (props.description as string) || undefined;
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open sheet</Button>
+      <S
+        open={open}
+        onOpenChange={(detail: { open: boolean }) => setOpen(detail.open)}
+        title={title}
+        description={description}
+        side={side}
+        floating={floating}
+        footer={<Button variant="secondary" className="modal-close">Close</Button>}
+      >
+        Sheet content goes here.
+      </S>
+    </>
+  );
+}
+
 function OverlaySpecimen({
   componentName,
   props,
@@ -605,7 +630,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     return <DialogSpecimen props={spec.props} />;
   }
   if (component === "Sheet") {
-    return <OverlaySpecimen componentName={component} props={spec.props} children={spec.children} />;
+    return <SheetSpecimen props={spec.props} />;
   }
   if (component === "Popover" || component === "Tooltip" || component === "HoverCard") {
     const C = (UiReact as unknown as Record<string, unknown>)[component];

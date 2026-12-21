@@ -2177,83 +2177,78 @@
     "Sheet": {
       "props": [
         {
-          "name": "side",
-          "type": "SheetSide",
+          "name": "title",
+          "type": "Snippet | string",
           "optional": true,
-          "values": [
-            "right",
-            "left",
-            "top",
-            "bottom"
-          ],
-          "defaultValue": "\"right\""
+          "defaultValue": "-",
+          "description": "Sheet title."
         },
         {
-          "name": "floating",
-          "type": "boolean",
+          "name": "description",
+          "type": "Snippet | string",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "modal",
-          "type": "boolean",
-          "optional": true,
-          "description": "When false, no overlay or scroll lock. Defaults to true.",
-          "values": [],
-          "defaultValue": "true"
+          "defaultValue": "-",
+          "description": "Supporting text below the title."
         },
         {
           "name": "open",
           "type": "boolean",
           "optional": true,
-          "description": "Controlled open state. Synced through the engine when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled visibility."
         },
         {
-          "name": "defaultOpen",
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
+        },
+        {
+          "name": "side",
+          "type": "\"right\" | \"left\" | \"top\" | \"bottom\"",
+          "optional": true,
+          "defaultValue": "\"right\"",
+          "description": "Edge the sheet slides from."
+        },
+        {
+          "name": "floating",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Uses floating sheet styling."
         },
         {
-          "name": "controller",
-          "type": "ModalHandle",
+          "name": "modal",
+          "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "true",
+          "description": "When false, no overlay or scroll lock."
+        },
+        {
+          "name": "footer",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer actions."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sheet body content."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onOpenChange",
-          "type": "(detail: ModalChangeDetail) => void",
-          "description": ""
-        }
-      ],
-      "slots": [
-        {
-          "name": "title",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "description",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "footer",
-          "type": "Snippet"
-        }
-      ],
+      "events": [],
+      "slots": [],
       "controller": true
     },
     "Popover": {

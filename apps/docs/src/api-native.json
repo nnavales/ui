@@ -5520,132 +5520,146 @@
         "title": "Sheet",
         "kind": "base",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-right\">Open sheet</button><aside class=\"sheet sheet-right  modal\" id=\"demo-sheet-right\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-right\">Open sheet</button><aside class=\"sheet sheet-right  modal\" id=\"demo-sheet-right\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>\n\n<script>\n  import { Sheet } from \"ui-library\";\n  Sheet.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Sheet",
-          "props": {
-            "title": "Sheet title"
-          },
-          "children": "Sheet content.",
-          "code": "import { Sheet } from \"ui-library/react\";\n\n<Sheet title=\"Sheet title\">Sheet content.</Sheet>"
-        },
-        "svelte": {
-          "component": "Sheet",
-          "props": {
-            "title": "Sheet title"
-          },
-          "children": "Sheet content.",
-          "code": "<script>\n  import { Sheet } from \"ui-library/svelte\";\n</script>\n\n<Sheet title=\"Sheet title\">Sheet content.</Sheet>"
-        }
-      },
-      {
-        "id": "prop-side-right",
-        "title": "side: right",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-right\">Open sheet</button><aside class=\"sheet sheet-right  modal\" id=\"demo-sheet-right\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-right\">Open sheet</button><aside class=\"sheet sheet-right  modal\" id=\"demo-sheet-right\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>\n\n<script>\n  import { Sheet } from \"ui-library\";\n  Sheet.init(document);\n</script>"
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-sheet\">Open sheet</button>\n<aside class=\"sheet sheet-right modal\" id=\"demo-sheet-sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-sheet\">Open sheet</button>\n\n<aside class=\"sheet sheet-right modal\" id=\"demo-sheet-sheet\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>"
         },
         "react": {
           "component": "Sheet",
           "props": {
             "title": "Sheet title",
+            "description": "Sheet description.",
             "side": "right"
           },
-          "children": "Sheet content.",
-          "code": "import { Sheet } from \"ui-library/react\";\n\n<Sheet title=\"Sheet title\" side=\"right\">Sheet content.</Sheet>"
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Sheet, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open sheet</Button>\n<Sheet\n  open={open}\n  onOpenChange={({ open }) => setOpen(open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\"\n  footer={<Button variant=\"secondary\" className=\"modal-close\">Close</Button>}\n>\n  Sheet content goes here.\n</Sheet>"
         },
         "svelte": {
           "component": "Sheet",
           "props": {
             "title": "Sheet title",
+            "description": "Sheet description.",
             "side": "right"
           },
-          "children": "Sheet content.",
-          "code": "<script>\n  import { Sheet } from \"ui-library/svelte\";\n</script>\n\n<Sheet title=\"Sheet title\" side=\"right\">Sheet content.</Sheet>"
+          "children": null,
+          "code": "<script>\n  import { Sheet, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open sheet</Button>\n<Sheet\n  {open}\n  onOpenChange={(d) => (open = d.open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\"\n>\n  Sheet content goes here.\n  {#snippet footer()}\n    <Button variant=\"secondary\" class=\"modal-close\">Close</Button>\n  {/snippet}\n</Sheet>"
         }
       },
       {
-        "id": "prop-side-left",
-        "title": "side: left",
-        "kind": "prop",
+        "id": "prop-side-left-floating-undefined",
+        "title": "Left",
+        "kind": "variant",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-left\">Open sheet</button><aside class=\"sheet sheet-left  modal\" id=\"demo-sheet-left\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-left\">Open sheet</button><aside class=\"sheet sheet-left  modal\" id=\"demo-sheet-left\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>\n\n<script>\n  import { Sheet } from \"ui-library\";\n  Sheet.init(document);\n</script>"
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-left\">Open sheet</button>\n<aside class=\"sheet sheet-left modal\" id=\"demo-sheet-left\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-left\">Open sheet</button>\n\n<aside class=\"sheet sheet-left modal\" id=\"demo-sheet-left\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>"
         },
         "react": {
           "component": "Sheet",
           "props": {
             "title": "Sheet title",
+            "description": "Sheet description.",
             "side": "left"
           },
-          "children": "Sheet content.",
-          "code": "import { Sheet } from \"ui-library/react\";\n\n<Sheet title=\"Sheet title\" side=\"left\">Sheet content.</Sheet>"
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Sheet, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open sheet</Button>\n<Sheet\n  open={open}\n  onOpenChange={({ open }) => setOpen(open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\" side=\"left\"\n  footer={<Button variant=\"secondary\" className=\"modal-close\">Close</Button>}\n>\n  Sheet content goes here.\n</Sheet>"
         },
         "svelte": {
           "component": "Sheet",
           "props": {
             "title": "Sheet title",
+            "description": "Sheet description.",
             "side": "left"
           },
-          "children": "Sheet content.",
-          "code": "<script>\n  import { Sheet } from \"ui-library/svelte\";\n</script>\n\n<Sheet title=\"Sheet title\" side=\"left\">Sheet content.</Sheet>"
+          "children": null,
+          "code": "<script>\n  import { Sheet, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open sheet</Button>\n<Sheet\n  {open}\n  onOpenChange={(d) => (open = d.open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\" side=\"left\"\n>\n  Sheet content goes here.\n  {#snippet footer()}\n    <Button variant=\"secondary\" class=\"modal-close\">Close</Button>\n  {/snippet}\n</Sheet>"
         }
       },
       {
-        "id": "prop-side-top",
-        "title": "side: top",
-        "kind": "prop",
+        "id": "prop-side-top-floating-undefined",
+        "title": "Top",
+        "kind": "variant",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-top\">Open sheet</button><aside class=\"sheet sheet-top  modal\" id=\"demo-sheet-top\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-top\">Open sheet</button><aside class=\"sheet sheet-top  modal\" id=\"demo-sheet-top\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>\n\n<script>\n  import { Sheet } from \"ui-library\";\n  Sheet.init(document);\n</script>"
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-top\">Open sheet</button>\n<aside class=\"sheet sheet-top modal\" id=\"demo-sheet-top\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-top\">Open sheet</button>\n\n<aside class=\"sheet sheet-top modal\" id=\"demo-sheet-top\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>"
         },
         "react": {
           "component": "Sheet",
           "props": {
             "title": "Sheet title",
+            "description": "Sheet description.",
             "side": "top"
           },
-          "children": "Sheet content.",
-          "code": "import { Sheet } from \"ui-library/react\";\n\n<Sheet title=\"Sheet title\" side=\"top\">Sheet content.</Sheet>"
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Sheet, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open sheet</Button>\n<Sheet\n  open={open}\n  onOpenChange={({ open }) => setOpen(open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\" side=\"top\"\n  footer={<Button variant=\"secondary\" className=\"modal-close\">Close</Button>}\n>\n  Sheet content goes here.\n</Sheet>"
         },
         "svelte": {
           "component": "Sheet",
           "props": {
             "title": "Sheet title",
+            "description": "Sheet description.",
             "side": "top"
           },
-          "children": "Sheet content.",
-          "code": "<script>\n  import { Sheet } from \"ui-library/svelte\";\n</script>\n\n<Sheet title=\"Sheet title\" side=\"top\">Sheet content.</Sheet>"
+          "children": null,
+          "code": "<script>\n  import { Sheet, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open sheet</Button>\n<Sheet\n  {open}\n  onOpenChange={(d) => (open = d.open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\" side=\"top\"\n>\n  Sheet content goes here.\n  {#snippet footer()}\n    <Button variant=\"secondary\" class=\"modal-close\">Close</Button>\n  {/snippet}\n</Sheet>"
         }
       },
       {
-        "id": "prop-side-bottom",
-        "title": "side: bottom",
-        "kind": "prop",
+        "id": "prop-side-bottom-floating-undefined",
+        "title": "Bottom",
+        "kind": "variant",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-bottom\">Open sheet</button><aside class=\"sheet sheet-bottom  modal\" id=\"demo-sheet-bottom\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-sheet-bottom\">Open sheet</button><aside class=\"sheet sheet-bottom  modal\" id=\"demo-sheet-bottom\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet\"><div class=\"sheet-header\"><h2 class=\"sheet-title\">Sheet title</h2><p class=\"sheet-description detail\">A short description.</p></div><div class=\"sheet-content\">Sheet content.</div><div class=\"sheet-footer\"><button type=\"button\" class=\"btn modal-close\">Close</button></div></aside>\n\n<script>\n  import { Sheet } from \"ui-library\";\n  Sheet.init(document);\n</script>"
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-bottom\">Open sheet</button>\n<aside class=\"sheet sheet-bottom modal\" id=\"demo-sheet-bottom\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-bottom\">Open sheet</button>\n\n<aside class=\"sheet sheet-bottom modal\" id=\"demo-sheet-bottom\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>"
         },
         "react": {
           "component": "Sheet",
           "props": {
             "title": "Sheet title",
+            "description": "Sheet description.",
             "side": "bottom"
           },
-          "children": "Sheet content.",
-          "code": "import { Sheet } from \"ui-library/react\";\n\n<Sheet title=\"Sheet title\" side=\"bottom\">Sheet content.</Sheet>"
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Sheet, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open sheet</Button>\n<Sheet\n  open={open}\n  onOpenChange={({ open }) => setOpen(open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\" side=\"bottom\"\n  footer={<Button variant=\"secondary\" className=\"modal-close\">Close</Button>}\n>\n  Sheet content goes here.\n</Sheet>"
         },
         "svelte": {
           "component": "Sheet",
           "props": {
             "title": "Sheet title",
+            "description": "Sheet description.",
             "side": "bottom"
           },
-          "children": "Sheet content.",
-          "code": "<script>\n  import { Sheet } from \"ui-library/svelte\";\n</script>\n\n<Sheet title=\"Sheet title\" side=\"bottom\">Sheet content.</Sheet>"
+          "children": null,
+          "code": "<script>\n  import { Sheet, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open sheet</Button>\n<Sheet\n  {open}\n  onOpenChange={(d) => (open = d.open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\" side=\"bottom\"\n>\n  Sheet content goes here.\n  {#snippet footer()}\n    <Button variant=\"secondary\" class=\"modal-close\">Close</Button>\n  {/snippet}\n</Sheet>"
+        }
+      },
+      {
+        "id": "prop-side-right-floating-true",
+        "title": "Floating",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-floating\">Open sheet</button>\n<aside class=\"sheet sheet-right sheet-floating modal\" id=\"demo-sheet-floating\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-sheet-floating\">Open sheet</button>\n\n<aside class=\"sheet sheet-right sheet-floating modal\" id=\"demo-sheet-floating\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Sheet title\" hidden>\n  <div class=\"sheet-header\">\n    <h2 class=\"sheet-title\">Sheet title</h2>\n    <p class=\"sheet-description\">Sheet description.</p>\n  </div>\n  <div class=\"sheet-content\">Sheet content goes here.</div>\n  <div class=\"sheet-footer\">\n    <button type=\"button\" class=\"btn btn-secondary modal-close\">Close</button>\n  </div>\n</aside>"
+        },
+        "react": {
+          "component": "Sheet",
+          "props": {
+            "title": "Sheet title",
+            "description": "Sheet description.",
+            "side": "right",
+            "floating": true
+          },
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Sheet, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open sheet</Button>\n<Sheet\n  open={open}\n  onOpenChange={({ open }) => setOpen(open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\" floating\n  footer={<Button variant=\"secondary\" className=\"modal-close\">Close</Button>}\n>\n  Sheet content goes here.\n</Sheet>"
+        },
+        "svelte": {
+          "component": "Sheet",
+          "props": {
+            "title": "Sheet title",
+            "description": "Sheet description.",
+            "side": "right",
+            "floating": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Sheet, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open sheet</Button>\n<Sheet\n  {open}\n  onOpenChange={(d) => (open = d.open)}\n  title=\"Sheet title\"\n  description=\"Sheet description.\" floating\n>\n  Sheet content goes here.\n  {#snippet footer()}\n    <Button variant=\"secondary\" class=\"modal-close\">Close</Button>\n  {/snippet}\n</Sheet>"
         }
       }
     ],

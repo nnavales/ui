@@ -1231,6 +1231,22 @@ if (reactComponents.Sidebar) {
   ];
   reactComponents.Sidebar.slots = [];
 }
+if (reactComponents.Sheet) {
+  reactComponents.Sheet.props = [
+    { name: "title", type: "ReactNode", optional: true, defaultValue: "-", description: "Sheet title." },
+    { name: "description", type: "ReactNode", optional: true, defaultValue: "-", description: "Supporting text below the title." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"right" | "left" | "top" | "bottom"', optional: true, defaultValue: '"right"', description: "Edge the sheet slides from." },
+    { name: "floating", type: "boolean", optional: true, defaultValue: "false", description: "Uses floating sheet styling." },
+    { name: "modal", type: "boolean", optional: true, defaultValue: "true", description: "When false, no overlay or scroll lock." },
+    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer actions." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Sheet body content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Sheet.events = [];
+  reactComponents.Sheet.slots = [];
+}
 if (reactComponents.Dialog) {
   reactComponents.Dialog.props = [
     { name: "title", type: "ReactNode", optional: false, defaultValue: "-", description: "Dialog title." },
@@ -1445,6 +1461,22 @@ if (svelteComponents.Sidebar) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Sidebar.slots = [];
+}
+if (svelteComponents.Sheet) {
+  svelteComponents.Sheet.props = [
+    { name: "title", type: "Snippet | string", optional: true, defaultValue: "-", description: "Sheet title." },
+    { name: "description", type: "Snippet | string", optional: true, defaultValue: "-", description: "Supporting text below the title." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"right" | "left" | "top" | "bottom"', optional: true, defaultValue: '"right"', description: "Edge the sheet slides from." },
+    { name: "floating", type: "boolean", optional: true, defaultValue: "false", description: "Uses floating sheet styling." },
+    { name: "modal", type: "boolean", optional: true, defaultValue: "true", description: "When false, no overlay or scroll lock." },
+    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Footer actions." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Sheet body content." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Sheet.events = [];
+  svelteComponents.Sheet.slots = [];
 }
 if (svelteComponents.Dialog) {
   svelteComponents.Dialog.props = [
@@ -1747,6 +1779,12 @@ for (const c of Object.values(components)) {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open"].includes(a.name));
     const hidden = new Set(["modal-overlay"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "Sheet") {
+    c.options = [];
+    const hidden = new Set(["sheet-close"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }

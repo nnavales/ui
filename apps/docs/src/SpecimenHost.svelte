@@ -12,6 +12,7 @@
   let { componentName, targetComponent, props, children = null, html = null }: SpecimenHostProps = $props();
   let overlayOpen = $state(false);
   let modalOpen = $state(false);
+  let sheetOpen = $state(false);
   let sliderValue = $state<number | number[]>(35);
   $effect(() => {
     sliderValue = ((props as any).defaultValue as number | number[]) ?? 35;
@@ -408,15 +409,20 @@
     {/snippet}
   </UiSvelte.Dialog>
 {:else if componentName === "Sheet"}
-  {@const Overlay = Resolved as any}
-  <UiSvelte.Button onclick={() => (overlayOpen = true)}>Open {componentName}</UiSvelte.Button>
-  <Overlay
-    {...props}
-    open={overlayOpen}
-    onOpenChange={(detail: { open: boolean }) => (overlayOpen = detail.open)}
+  <UiSvelte.Button onclick={() => (sheetOpen = true)}>Open sheet</UiSvelte.Button>
+  <UiSvelte.Sheet
+    open={sheetOpen}
+    onOpenChange={(detail: { open: boolean }) => (sheetOpen = detail.open)}
+    title={(props as any).title ?? "Sheet title"}
+    description={(props as any).description}
+    side={(props as any).side ?? "right"}
+    floating={Boolean((props as any).floating)}
   >
-    {children ?? `${componentName} content.`}
-  </Overlay>
+    Sheet content goes here.
+    {#snippet footer()}
+      <UiSvelte.Button variant="secondary" class="modal-close">Close</UiSvelte.Button>
+    {/snippet}
+  </UiSvelte.Sheet>
 {:else if componentName === "Accordion"}
   {@const rawItems = ((props as any).items ?? [
     { value: "one", trigger: "Section one", open: true },
