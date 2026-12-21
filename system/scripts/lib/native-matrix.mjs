@@ -1030,6 +1030,46 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "Tooltip") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Tooltip", null, {}, "base", { frameworkClass: null });
+      addCase("Bottom", null, { side: "bottom" }, "variant", { frameworkClass: null });
+      addCase("Right", null, { side: "right" }, "variant", { frameworkClass: null });
+      for (const c of cases) {
+        const side = c.title === "Bottom" ? "bottom" : c.title === "Right" ? "right" : "top";
+        const sideAttr = side !== "top" ? ` data-side="${side}"` : "";
+        const html = `<div class="tooltip"${sideAttr}>
+  <button type="button" class="btn btn-icon btn-secondary" aria-label="Edit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+  </button>
+  <div class="tooltip-content">Edit</div>
+</div>`;
+        const code = html;
+        const sideProp = side !== "top" ? ` side="${side}"` : "";
+        const react = `import { Tooltip, Button } from "ui-library/react";
+
+<Tooltip${sideProp}
+  trigger={<Button icon variant="secondary" aria-label="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg></Button>}
+  content="Edit"
+/>`;
+        const svelte = `<script>
+  import { Tooltip, Button } from "ui-library/svelte";
+</script>
+
+<Tooltip${sideProp}>
+  {#snippet trigger()}<Button icon variant="secondary" aria-label="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></Button>{/snippet}
+  {#snippet content()}Edit{/snippet}
+</Tooltip>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = side !== "top" ? { side } : {};
+        c.svelte.props = side !== "top" ? { side } : {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Popover") {
       cases.length = 0;
       seen.clear();

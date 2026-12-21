@@ -4427,24 +4427,6 @@
           "defaultValue": "center"
         },
         {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-placement",
-          "values": [
-            "top",
-            "bottom",
-            "left",
-            "right"
-          ],
-          "defaultValue": "-"
-        },
-        {
           "name": "data-side",
           "values": [
             "top",

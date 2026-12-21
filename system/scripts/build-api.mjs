@@ -1274,6 +1274,19 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.Tooltip) {
+  reactComponents.Tooltip.props = [
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Tooltip content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"top"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Tooltip.events = [];
+  reactComponents.Tooltip.slots = [];
+}
 if (reactComponents.Popover) {
   reactComponents.Popover.props = [
     { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
@@ -1518,6 +1531,19 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.Tooltip) {
+  reactComponents.Tooltip.props = [
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Tooltip content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"top"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Tooltip.events = [];
+  reactComponents.Tooltip.slots = [];
+}
 if (reactComponents.Popover) {
   reactComponents.Popover.props = [
     { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
@@ -1545,6 +1571,19 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.Tooltip) {
+  svelteComponents.Tooltip.props = [
+    { name: "trigger", type: "Snippet | string", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "Snippet | string", optional: false, defaultValue: "-", description: "Tooltip content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"top"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Tooltip.events = [];
+  svelteComponents.Tooltip.slots = [];
 }
 if (svelteComponents.Popover) {
   svelteComponents.Popover.props = [
@@ -1828,6 +1867,10 @@ for (const c of Object.values(components)) {
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }
   if (c.name === "Popover") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open", "data-placement"].includes(a.name));
+  }
+  if (c.name === "Tooltip") {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open", "data-placement"].includes(a.name));
   }
