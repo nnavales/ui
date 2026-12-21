@@ -1321,35 +1321,96 @@
     "Card": {
       "props": [
         {
+          "name": "image",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Media shown at the top of the card (or as cover background)."
+        },
+        {
           "name": "cover",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Makes the image fill the card as a cover background."
+        },
+        {
+          "name": "title",
+          "type": "Snippet | string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Structured header title."
+        },
+        {
+          "name": "description",
+          "type": "Snippet | string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Structured header description."
+        },
+        {
+          "name": "action",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Action shown at the top-right of the header."
+        },
+        {
+          "name": "header",
+          "type": "Snippet | string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Free-form header content. Takes precedence over title/description/action."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Main card content."
+        },
+        {
+          "name": "footer",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer content."
+        },
+        {
+          "name": "footerSeparated",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Shows a separator line above the footer."
+        },
+        {
+          "name": "size",
+          "type": "\"compact\" | \"spacious\"",
+          "optional": true,
+          "values": [
+            "compact",
+            "spacious"
+          ],
+          "defaultValue": "-",
+          "description": "Padding size."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Adds hover/press feedback for clickable cards."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "image",
-          "type": "Snippet"
-        },
-        {
-          "name": "header",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "footer",
-          "type": "Snippet"
-        }
-      ],
+      "slots": [],
       "controller": false
     },
     "Item": {

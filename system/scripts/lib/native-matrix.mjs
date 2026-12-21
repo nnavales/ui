@@ -676,6 +676,69 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         }
       }
     }
+    if (name === "Card") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Card", null, { __content: true }, "base", { frameworkClass: null });
+      addCase("header", null, { __title: true, __description: true, __content: true }, "layout", { frameworkClass: null });
+      addCase("action", null, { __title: true, __description: true, __action: true, __content: true }, "layout", { frameworkClass: null });
+      addCase("footer", null, { __title: true, __description: true, __content: true, __footer: true }, "layout", { frameworkClass: null });
+      addCase("footer separated", null, { __title: true, __description: true, __content: true, __footer: true, footerSeparated: true }, "variant", { frameworkClass: "card-footer-separated" });
+      addCase("image", null, { __image: true, __title: true, __description: true, __content: true }, "layout", { frameworkClass: null });
+      addCase("cover", null, { __image: true, __title: true, __description: true, __content: true, cover: true }, "variant", { frameworkClass: "card-cover" });
+      addCase("portrait", null, { __image: true, __title: true, __content: true, __portrait: true }, "layout", { frameworkClass: null });
+      addCase("compact", null, { __title: true, __description: true, __content: true, __footer: true, size: "compact" }, "size", { frameworkClass: "card-compact" });
+      addCase("interactive", null, { __title: true, __description: true, __content: true, interactive: true }, "state", { frameworkClass: "card-interactive" });
+      addCase("inset", null, { __title: true, __content: true, __inset: true }, "layout", { frameworkClass: null });
+      for (const c of cases) {
+        const p = c.react.props;
+        const hasImage = Boolean(p.__image);
+        const hasTitle = Boolean(p.__title);
+        const hasDescription = Boolean(p.__description);
+        const hasAction = Boolean(p.__action);
+        const hasContent = Boolean(p.__content);
+        const hasFooter = Boolean(p.__footer);
+        const hasInset = Boolean(p.__inset);
+        const cover = Boolean(p.cover);
+        const interactive = Boolean(p.interactive);
+        const footerSeparated = Boolean(p.footerSeparated);
+        const portrait = Boolean(p.__portrait);
+        const size = p.size;
+        const cls = ["card", cover ? "card-cover" : "", size === "compact" ? "card-compact" : size === "spacious" ? "card-spacious" : "", interactive ? "card-interactive" : ""].filter(Boolean).join(" ");
+        const styleAttr = portrait ? ' style="width: calc(var(--u) * 48); min-block-size: calc(var(--u) * 72);"': "";
+        const styleProp = portrait ? ' style={{ width: "calc(var(--u) * 48)", minBlockSize: "calc(var(--u) * 72)" }}' : "";
+        const styleSvelte = portrait ? ' style="width: calc(var(--u) * 48); min-block-size: calc(var(--u) * 72);"' : "";
+        const img = '<img class="card-image" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Product photo">';
+        const headerInner = (hasTitle || hasDescription || hasAction)
+          ? `<div class="card-header-row"><div class="card-header-text">${hasTitle ? '<div class="card-title">Card title</div>' : ""}${hasDescription ? '<div class="card-description">Short description.</div>' : ""}</div>${hasAction ? '<div class="card-action"><button class="btn btn-icon" type="button" aria-label="More">⋯</button></div>' : ""}</div>`
+          : "";
+        const header = headerInner ? `<div class="card-header">${headerInner}</div>` : "";
+        const content = hasContent ? `<div class="card-content">${hasInset ? '<div class="card-inset">Nested content.</div>' : "Card content."}</div>` : "";
+        const footer = hasFooter ? `<div class="card-footer${footerSeparated ? " card-footer-separated" : ""}"><span style="font-size: var(--text-xs); color: var(--muted-foreground);">Footer</span></div>` : "";
+        const parts = `${hasImage ? img : ""}${header}${content}${footer}`;
+        const codeHeader = headerInner
+          ? `  <div class="card-header">\n    <div class="card-header-row">\n      <div class="card-header-text">\n${hasTitle ? '        <div class="card-title">Card title</div>\n' : ""}${hasDescription ? '        <div class="card-description">Short description.</div>\n' : ""}      </div>\n${hasAction ? '      <div class="card-action">\n        <button class="btn btn-icon" type="button" aria-label="More">⋯</button>\n      </div>\n' : ""}    </div>\n  </div>\n`
+          : "";
+        c.vanilla = { html: `<div class="${cls}"${styleAttr}>${parts}</div>`, code: `<div class="${cls}"${styleAttr}>\n${hasImage ? `  ${img}\n` : ""}${codeHeader}${hasContent ? `  <div class="card-content">${hasInset ? '\n    <div class="card-inset">Nested content.</div>\n  ' : "Card content."}</div>\n` : ""}${hasFooter ? `  <div class="card-footer${footerSeparated ? " card-footer-separated" : ""}">Footer</div>\n` : ""}</div>` };
+        c.react.children = hasContent ? (hasInset ? "__INSET__" : "Card content.") : null;
+        c.svelte.children = hasContent ? (hasInset ? "__INSET__" : "Card content.") : null;
+        c.react.props = { ...(cover ? { cover: true } : {}), ...(interactive ? { interactive: true } : {}), ...(size ? { size } : {}), ...(hasImage ? { __image: true } : {}), ...(hasTitle ? { title: "Card title" } : {}), ...(hasDescription ? { description: "Short description." } : {}), ...(hasAction ? { __action: true } : {}), ...(hasFooter ? { __footer: true } : {}), ...(footerSeparated ? { footerSeparated: true } : {}), ...(hasInset ? { __inset: true } : {}), ...(portrait ? { __portrait: true } : {}) };
+        c.svelte.props = { ...c.react.props };
+        const rProps = `${cover ? " cover" : ""}${interactive ? " interactive" : ""}${size ? ` size="${size}"` : ""}`;
+        const imgProp = hasImage ? `\n  image={<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Product photo" />}` : "";
+        const titleProp = hasTitle ? `\n  title="Card title"` : "";
+        const descProp = hasDescription ? `\n  description="Short description."` : "";
+        const actionProp = hasAction ? `\n  action={<Button icon aria-label="More">⋯</Button>}` : "";
+        const footerProp = hasFooter ? `\n  footer={<span>Footer</span>}${footerSeparated ? "\n  footerSeparated" : ""}` : "";
+        const body = hasInset ? `\n  <div className="card-inset">Nested content.</div>\n` : hasContent ? "\n  Card content.\n" : "";
+        c.react.code = `import { Card${hasAction ? ", Button" : ""} } from "ui-library/react";\n\n<Card${rProps}${imgProp}${titleProp}${descProp}${actionProp}${footerProp}${styleProp}>${body}</Card>`;
+        const sImg = hasImage ? `\n  {#snippet image()}<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Product photo" />{/snippet}` : "";
+        const sAction = hasAction ? `\n  {#snippet action()}<Button icon aria-label="More">⋯</Button>{/snippet}` : "";
+        const sFooter = hasFooter ? `\n  {#snippet footer()}<span>Footer</span>{/snippet}` : "";
+        const sBody = hasInset ? `\n  <div class="card-inset">Nested content.</div>\n` : hasContent ? "\n  Card content.\n" : "";
+        c.svelte.code = `<script>\n  import { Card${hasAction ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n${sImg}${sAction}${sFooter}\n\n<Card${rProps}${hasImage ? " {image}" : ""}${hasTitle ? ' title="Card title"' : ""}${hasDescription ? ' description="Short description."' : ""}${hasAction ? " {action}" : ""}${hasFooter ? " {footer}" : ""}${footerSeparated ? " footerSeparated" : ""}${styleSvelte}>${sBody}</Card>`;
+      }
+    }
     if (name === "Toast") {
       cases.length = 0;
       seen.clear();

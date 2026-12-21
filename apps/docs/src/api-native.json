@@ -1117,45 +1117,312 @@
         "title": "Card",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"card\"><div class=\"card-header\"><h4 class=\"card-title\">Card title</h4><p class=\"card-description\">Short description.</p></div><div class=\"card-body\"><p>Card content.</p></div></div>",
-          "code": "<div class=\"card\"><div class=\"card-header\"><h4 class=\"card-title\">Card title</h4><p class=\"card-description\">Short description.</p></div><div class=\"card-body\"><p>Card content.</p></div></div>"
+          "html": "<div class=\"card\"><div class=\"card-content\">Card content.</div></div>",
+          "code": "<div class=\"card\">\n  <div class=\"card-content\">Card content.</div>\n</div>"
         },
         "react": {
           "component": "Card",
           "props": {},
-          "children": "Card body content.",
-          "code": "import { Card } from \"ui-library/react\";\n\n<Card>Card body content.</Card>"
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card>\n  Card content.\n</Card>"
         },
         "svelte": {
           "component": "Card",
           "props": {},
-          "children": "Card body content.",
-          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n<Card>Card body content.</Card>"
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n\n<Card>\n  Card content.\n</Card>"
         }
       },
       {
-        "id": "class-card-cover",
-        "title": "card-cover",
-        "kind": "variant",
+        "id": "prop-title-true-description-true-content-true",
+        "title": "header",
+        "kind": "layout",
         "vanilla": {
-          "html": "<div class=\"card card-cover\"><div class=\"card-header\"><h4 class=\"card-title\">Card title</h4><p class=\"card-description\">Short description.</p></div><div class=\"card-body\"><p>Card content.</p></div></div>",
-          "code": "<div class=\"card card-cover\"><div class=\"card-header\"><h4 class=\"card-title\">Card title</h4><p class=\"card-description\">Short description.</p></div><div class=\"card-body\"><p>Card content.</p></div></div>"
+          "html": "<div class=\"card\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div><div class=\"card-description\">Short description.</div></div></div></div><div class=\"card-content\">Card content.</div></div>",
+          "code": "<div class=\"card\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n        <div class=\"card-description\">Short description.</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n</div>"
         },
         "react": {
           "component": "Card",
           "props": {
-            "className": "card-cover"
+            "title": "Card title",
+            "description": "Short description."
           },
-          "children": "Card body content.",
-          "code": "import { Card } from \"ui-library/react\";\n\n<Card className=\"card-cover\">Card body content.</Card>"
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card\n  title=\"Card title\"\n  description=\"Short description.\">\n  Card content.\n</Card>"
         },
         "svelte": {
           "component": "Card",
           "props": {
-            "class": "card-cover"
+            "title": "Card title",
+            "description": "Short description."
           },
-          "children": "Card body content.",
-          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n<Card class=\"card-cover\">Card body content.</Card>"
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n\n<Card title=\"Card title\" description=\"Short description.\">\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-title-true-description-true-action-true-content-true",
+        "title": "action",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"card\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div><div class=\"card-description\">Short description.</div></div><div class=\"card-action\"><button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button></div></div></div><div class=\"card-content\">Card content.</div></div>",
+          "code": "<div class=\"card\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n        <div class=\"card-description\">Short description.</div>\n      </div>\n      <div class=\"card-action\">\n        <button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "title": "Card title",
+            "description": "Short description.",
+            "__action": true
+          },
+          "children": "Card content.",
+          "code": "import { Card, Button } from \"ui-library/react\";\n\n<Card\n  title=\"Card title\"\n  description=\"Short description.\"\n  action={<Button icon aria-label=\"More\">⋯</Button>}>\n  Card content.\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "title": "Card title",
+            "description": "Short description.",
+            "__action": true
+          },
+          "children": "Card content.",
+          "code": "<script>\n  import { Card, Button } from \"ui-library/svelte\";\n</script>\n\n  {#snippet action()}<Button icon aria-label=\"More\">⋯</Button>{/snippet}\n\n<Card title=\"Card title\" description=\"Short description.\" {action}>\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-title-true-description-true-content-true-footer-true",
+        "title": "footer",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"card\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div><div class=\"card-description\">Short description.</div></div></div></div><div class=\"card-content\">Card content.</div><div class=\"card-footer\"><span style=\"font-size: var(--text-xs); color: var(--muted-foreground);\">Footer</span></div></div>",
+          "code": "<div class=\"card\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n        <div class=\"card-description\">Short description.</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n  <div class=\"card-footer\">Footer</div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "title": "Card title",
+            "description": "Short description.",
+            "__footer": true
+          },
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card\n  title=\"Card title\"\n  description=\"Short description.\"\n  footer={<span>Footer</span>}>\n  Card content.\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "title": "Card title",
+            "description": "Short description.",
+            "__footer": true
+          },
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n  {#snippet footer()}<span>Footer</span>{/snippet}\n\n<Card title=\"Card title\" description=\"Short description.\" {footer}>\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-title-true-description-true-content-true-footer-true-footerseparated-true",
+        "title": "footer separated",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<div class=\"card\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div><div class=\"card-description\">Short description.</div></div></div></div><div class=\"card-content\">Card content.</div><div class=\"card-footer card-footer-separated\"><span style=\"font-size: var(--text-xs); color: var(--muted-foreground);\">Footer</span></div></div>",
+          "code": "<div class=\"card\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n        <div class=\"card-description\">Short description.</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n  <div class=\"card-footer card-footer-separated\">Footer</div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "title": "Card title",
+            "description": "Short description.",
+            "__footer": true,
+            "footerSeparated": true
+          },
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card\n  title=\"Card title\"\n  description=\"Short description.\"\n  footer={<span>Footer</span>}\n  footerSeparated>\n  Card content.\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "title": "Card title",
+            "description": "Short description.",
+            "__footer": true,
+            "footerSeparated": true
+          },
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n  {#snippet footer()}<span>Footer</span>{/snippet}\n\n<Card title=\"Card title\" description=\"Short description.\" {footer} footerSeparated>\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-image-true-title-true-description-true-content-true",
+        "title": "image",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"card\"><img class=\"card-image\" src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div><div class=\"card-description\">Short description.</div></div></div></div><div class=\"card-content\">Card content.</div></div>",
+          "code": "<div class=\"card\">\n  <img class=\"card-image\" src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n        <div class=\"card-description\">Short description.</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "__image": true,
+            "title": "Card title",
+            "description": "Short description."
+          },
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card\n  image={<img src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\" />}\n  title=\"Card title\"\n  description=\"Short description.\">\n  Card content.\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "__image": true,
+            "title": "Card title",
+            "description": "Short description."
+          },
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n  {#snippet image()}<img src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\" />{/snippet}\n\n<Card {image} title=\"Card title\" description=\"Short description.\">\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-image-true-title-true-description-true-content-true-cover-true",
+        "title": "cover",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<div class=\"card card-cover\"><img class=\"card-image\" src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div><div class=\"card-description\">Short description.</div></div></div></div><div class=\"card-content\">Card content.</div></div>",
+          "code": "<div class=\"card card-cover\">\n  <img class=\"card-image\" src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n        <div class=\"card-description\">Short description.</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "cover": true,
+            "__image": true,
+            "title": "Card title",
+            "description": "Short description."
+          },
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card cover\n  image={<img src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\" />}\n  title=\"Card title\"\n  description=\"Short description.\">\n  Card content.\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "cover": true,
+            "__image": true,
+            "title": "Card title",
+            "description": "Short description."
+          },
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n  {#snippet image()}<img src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\" />{/snippet}\n\n<Card cover {image} title=\"Card title\" description=\"Short description.\">\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-image-true-title-true-content-true-portrait-true",
+        "title": "portrait",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"card\" style=\"width: calc(var(--u) * 48); min-block-size: calc(var(--u) * 72);\"><img class=\"card-image\" src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div></div></div></div><div class=\"card-content\">Card content.</div></div>",
+          "code": "<div class=\"card\" style=\"width: calc(var(--u) * 48); min-block-size: calc(var(--u) * 72);\">\n  <img class=\"card-image\" src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "__image": true,
+            "title": "Card title",
+            "__portrait": true
+          },
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card\n  image={<img src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\" />}\n  title=\"Card title\" style={{ width: \"calc(var(--u) * 48)\", minBlockSize: \"calc(var(--u) * 72)\" }}>\n  Card content.\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "__image": true,
+            "title": "Card title",
+            "__portrait": true
+          },
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n  {#snippet image()}<img src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80\" alt=\"Product photo\" />{/snippet}\n\n<Card {image} title=\"Card title\" style=\"width: calc(var(--u) * 48); min-block-size: calc(var(--u) * 72);\">\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-title-true-description-true-content-true-footer-true-size-compact",
+        "title": "compact",
+        "kind": "size",
+        "vanilla": {
+          "html": "<div class=\"card card-compact\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div><div class=\"card-description\">Short description.</div></div></div></div><div class=\"card-content\">Card content.</div><div class=\"card-footer\"><span style=\"font-size: var(--text-xs); color: var(--muted-foreground);\">Footer</span></div></div>",
+          "code": "<div class=\"card card-compact\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n        <div class=\"card-description\">Short description.</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n  <div class=\"card-footer\">Footer</div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "size": "compact",
+            "title": "Card title",
+            "description": "Short description.",
+            "__footer": true
+          },
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card size=\"compact\"\n  title=\"Card title\"\n  description=\"Short description.\"\n  footer={<span>Footer</span>}>\n  Card content.\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "size": "compact",
+            "title": "Card title",
+            "description": "Short description.",
+            "__footer": true
+          },
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n  {#snippet footer()}<span>Footer</span>{/snippet}\n\n<Card size=\"compact\" title=\"Card title\" description=\"Short description.\" {footer}>\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-title-true-description-true-content-true-interactive-true",
+        "title": "interactive",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"card card-interactive\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div><div class=\"card-description\">Short description.</div></div></div></div><div class=\"card-content\">Card content.</div></div>",
+          "code": "<div class=\"card card-interactive\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n        <div class=\"card-description\">Short description.</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">Card content.</div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "interactive": true,
+            "title": "Card title",
+            "description": "Short description."
+          },
+          "children": "Card content.",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card interactive\n  title=\"Card title\"\n  description=\"Short description.\">\n  Card content.\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "interactive": true,
+            "title": "Card title",
+            "description": "Short description."
+          },
+          "children": "Card content.",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n\n<Card interactive title=\"Card title\" description=\"Short description.\">\n  Card content.\n</Card>"
+        }
+      },
+      {
+        "id": "prop-title-true-content-true-inset-true",
+        "title": "inset",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"card\"><div class=\"card-header\"><div class=\"card-header-row\"><div class=\"card-header-text\"><div class=\"card-title\">Card title</div></div></div></div><div class=\"card-content\"><div class=\"card-inset\">Nested content.</div></div></div>",
+          "code": "<div class=\"card\">\n  <div class=\"card-header\">\n    <div class=\"card-header-row\">\n      <div class=\"card-header-text\">\n        <div class=\"card-title\">Card title</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"card-content\">\n    <div class=\"card-inset\">Nested content.</div>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "Card",
+          "props": {
+            "title": "Card title",
+            "__inset": true
+          },
+          "children": "__INSET__",
+          "code": "import { Card } from \"ui-library/react\";\n\n<Card\n  title=\"Card title\">\n  <div className=\"card-inset\">Nested content.</div>\n</Card>"
+        },
+        "svelte": {
+          "component": "Card",
+          "props": {
+            "title": "Card title",
+            "__inset": true
+          },
+          "children": "__INSET__",
+          "code": "<script>\n  import { Card } from \"ui-library/svelte\";\n</script>\n\n\n<Card title=\"Card title\">\n  <div class=\"card-inset\">Nested content.</div>\n</Card>"
         }
       }
     ],

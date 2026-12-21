@@ -67,6 +67,20 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
 {/snippet}
 
+{#snippet cardImage()}
+  <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Product photo" />
+{/snippet}
+{#snippet cardHeader()}
+  <div style="font-size: var(--text-sm); font-weight: var(--font-semibold);">Card title</div>
+  <div style="font-size: var(--text-xs); color: var(--muted-foreground);">Short description.</div>
+{/snippet}
+{#snippet cardFooter()}
+  <span style="font-size: var(--text-xs); color: var(--muted-foreground);">Footer</span>
+{/snippet}
+{#snippet cardAction()}
+  <UiSvelte.Button icon aria-label="More">⋯</UiSvelte.Button>
+{/snippet}
+
 {#if targetComponent === null || html}
   <div>
     {@html html ?? ""}
@@ -119,6 +133,26 @@
     <UiSvelte.Avatar>C</UiSvelte.Avatar>
     <UiSvelte.AvatarMore>+2</UiSvelte.AvatarMore>
   </UiSvelte.AvatarGroup>
+
+{:else if componentName === "Card"}
+  <UiSvelte.Card
+    cover={Boolean((props as any).cover)}
+    interactive={Boolean((props as any).interactive)}
+    size={(props as any).size}
+    image={(props as any).__image ? cardImage : undefined}
+    title={(props as any).title}
+    description={(props as any).description}
+    action={(props as any).__action ? cardAction : undefined}
+    footer={(props as any).__footer ? cardFooter : undefined}
+    footerSeparated={Boolean((props as any).footerSeparated)}
+    style={(props as any).__portrait ? "width: calc(var(--u) * 48); min-block-size: calc(var(--u) * 72);" : undefined}
+  >
+    {#if (props as any).__inset || children === "__INSET__"}
+      <div class="card-inset">Nested content.</div>
+    {:else}
+      {children ?? ((props as any).__content ? "Card content." : "")}
+    {/if}
+  </UiSvelte.Card>
 
 {:else if componentName === "MetricCard" && (props as any).__icon}
   <UiSvelte.MetricCard title="Revenue" value="$12,400" icon={metricSvgIcon} change="12%" trend="up" />

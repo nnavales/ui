@@ -1045,7 +1045,7 @@
     },
     "Card": {
       "name": "Card",
-      "description": "Presentational card with header, content and footer slots.",
+      "description": "Presentational card with image, header, content and footer slots.",
       "jsApi": [
         {
           "name": "init",
@@ -1092,40 +1092,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "header",
-          "type": "ContentValue",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "content",
-          "type": "ContentValue",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "footer",
-          "type": "ContentValue",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {},
       "coreEvents": [],
@@ -1133,52 +1100,111 @@
       "tokensUsed": [
         "--bg",
         "--border",
+        "--card-padding",
+        "--card-radius",
+        "--duration-fast",
+        "--ease-out",
         "--edge",
+        "--font-semibold",
+        "--foreground",
+        "--leading-normal",
+        "--leading-tight",
+        "--muted-foreground",
         "--radius",
         "--spacing-1",
         "--spacing-3",
         "--spacing-4",
         "--surface",
+        "--text-md",
+        "--text-sm",
         "--u"
       ],
       "cssClasses": [
         "card",
+        "card-action",
+        "card-compact",
         "card-content",
         "card-cover",
+        "card-description",
         "card-footer",
+        "card-footer-separated",
         "card-header",
-        "card-image"
+        "card-image",
+        "card-inset",
+        "card-interactive",
+        "card-spacious",
+        "card-title"
       ],
       "classes": [
         {
           "name": "card",
           "kind": "Base",
-          "description": "Presentational card with header, content and footer slots."
+          "description": "Presentational card with image, header, content and footer slots."
+        },
+        {
+          "name": "card-action",
+          "kind": "Part",
+          "description": "Action area at the top-right of the header."
         },
         {
           "name": "card-cover",
           "kind": "Variant",
-          "description": "Cover layout variant. The image fills the card as a background."
+          "description": "Cover layout: image fills the card behind content."
+        },
+        {
+          "name": "card-compact",
+          "kind": "Variant",
+          "description": "Compact padding."
         },
         {
           "name": "card-content",
           "kind": "Part",
-          "description": "Content part of Card."
+          "description": "Main content area."
+        },
+        {
+          "name": "card-description",
+          "kind": "Part",
+          "description": "Description inside the header."
         },
         {
           "name": "card-footer",
           "kind": "Part",
-          "description": "Footer part of Card."
+          "description": "Footer container."
+        },
+        {
+          "name": "card-footer-separated",
+          "kind": "Variant",
+          "description": "Shows a separator line above the footer."
         },
         {
           "name": "card-header",
           "kind": "Part",
-          "description": "Header part of Card."
+          "description": "Header container."
         },
         {
           "name": "card-image",
           "kind": "Part",
-          "description": "Image part of Card."
+          "description": "Image/media area."
+        },
+        {
+          "name": "card-inset",
+          "kind": "Part",
+          "description": "Nested block using the opposite surface tone."
+        },
+        {
+          "name": "card-interactive",
+          "kind": "State",
+          "description": "Adds hover/press feedback for clickable cards."
+        },
+        {
+          "name": "card-spacious",
+          "kind": "Variant",
+          "description": "Spacious padding."
+        },
+        {
+          "name": "card-title",
+          "kind": "Part",
+          "description": "Title inside the header."
         }
       ],
       "dataAttributes": [],

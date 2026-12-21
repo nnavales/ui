@@ -209,6 +209,15 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "Card") {
+    const { Card: C, Button } = UiReact as any;
+    const p = spec.props as any;
+    const img = p.__image ? <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Product photo" /> : undefined;
+    const action = p.__action ? <Button icon aria-label="More">⋯</Button> : undefined;
+    const footer = p.__footer ? <span style={{ fontSize: "var(--text-xs)", color: "var(--muted-foreground)" }}>Footer</span> : undefined;
+    const body = p.__inset ? <div className="card-inset">Nested content.</div> : ((spec as any).children === "__INSET__" ? <div className="card-inset">Nested content.</div> : ((spec as any).children ?? (p.__content ? "Card content." : null)));
+    return <C cover={Boolean(p.cover)} interactive={Boolean(p.interactive)} size={p.size} image={img} title={p.title} description={p.description} action={action} footer={footer} footerSeparated={Boolean(p.footerSeparated)} style={p.__portrait ? { width: "calc(var(--u) * 48)", minBlockSize: "calc(var(--u) * 72)" } : undefined}>{body}</C>;
+  }
   if (component === "MetricCard" && (spec.props as any).__icon) {
     const { MetricCard: MC } = UiReact as any;
     return (

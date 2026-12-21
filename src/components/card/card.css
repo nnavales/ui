@@ -1,26 +1,51 @@
 .card {
+    --card-padding: var(--spacing-4);
+    --card-radius: var(--radius);
     display: flex;
     flex-direction: column;
     width: 100%;
     background: var(--surface);
-    border-radius: var(--radius);
+    border-radius: var(--card-radius);
     box-shadow: var(--edge);
-    overflow: hidden;
+    overflow: visible;
 }
+
+.card-compact { --card-padding: var(--spacing-3); }
+.card-spacious { --card-padding: calc(var(--u) * 5); }
 
 .card-image {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    overflow: hidden;
     /* Nested inside the .card surface: take the opposite tone. */
     background: var(--bg);
+}
+
+.card-image > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card > .card-image:first-child {
+    border-start-start-radius: var(--card-radius);
+    border-start-end-radius: var(--card-radius);
+}
+
+.card > .card-image:last-child {
+    border-end-start-radius: var(--card-radius);
+    border-end-end-radius: var(--card-radius);
 }
 
 .card-cover {
     position: relative;
     isolation: isolate;
     min-block-size: calc(var(--u) * 50);
+    overflow: hidden;
+    border-radius: var(--card-radius);
 }
 
 .card-cover > .card-image {
@@ -30,6 +55,16 @@
     height: 100%;
     aspect-ratio: auto;
     z-index: 0;
+    border-radius: 0;
+}
+
+.card-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.08) 55%, transparent);
+    pointer-events: none;
 }
 
 .card-cover > :not(.card-image) {
@@ -37,16 +72,61 @@
     z-index: 1;
 }
 
+.card-cover .card-header,
+.card-cover .card-content,
+.card-cover .card-footer {
+    color: #fff;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.card-cover .card-description {
+    color: rgb(255 255 255 / 0.78);
+}
+
 .card-header {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-1);
-    padding: var(--spacing-4);
+    padding: var(--card-padding);
+}
+
+.card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-3);
+}
+
+.card-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    min-inline-size: 0;
+}
+
+.card-title {
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: var(--font-semibold);
+    line-height: var(--leading-tight);
+    color: inherit;
+}
+
+.card-description {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--muted-foreground);
+}
+
+.card-action {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
 }
 
 .card-content {
     flex: 1;
-    padding: var(--spacing-4);
+    padding: var(--card-padding);
 }
 
 .card-header + .card-content {
@@ -57,6 +137,49 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-3);
-    padding: var(--spacing-4);
+    padding: var(--card-padding);
+}
+
+.card-footer-separated {
     border-block-start: 1px solid var(--border);
+}
+
+.card-inset {
+    background: var(--bg);
+    border-radius: var(--radius);
+    box-shadow: var(--edge);
+    padding: var(--card-padding);
+}
+
+/* Clickable card */
+.card-interactive,
+a.card,
+button.card {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.card-interactive:hover,
+a.card:hover,
+button.card:hover {
+    background: color-mix(in srgb, var(--surface) 92%, var(--foreground));
+}
+
+.card-interactive:active,
+a.card:active,
+button.card:active {
+    background: color-mix(in srgb, var(--surface) 86%, var(--foreground));
+}
+
+.card-interactive:focus,
+.card-interactive:focus-visible,
+a.card:focus,
+a.card:focus-visible,
+button.card:focus,
+button.card:focus-visible {
+    outline: none;
 }
