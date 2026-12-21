@@ -103,11 +103,6 @@
         {/if}
       </div>
     {/if}
-    <pre class="code-block-content">
-      <code class={language ? `language-${language}` : undefined}>{code}</code>
-      {#if highlight}
-        <div class="line-highlight" data-line={highlight}></div>
-      {/if}
-    </pre>
+    <pre class="code-block-content"><code class={language ? `language-${language}` : undefined}>{code}</code>{#if highlight}<div class="line-highlight" data-line={highlight}></div>{/if}</pre>
   </div>
 {/key}
