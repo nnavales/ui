@@ -1274,6 +1274,20 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.Command) {
+  reactComponents.Command.props = [
+    { name: "items", type: "Array<{ value: string; label: ReactNode; disabled?: boolean }>", optional: true, defaultValue: "-", description: "Flat list items." },
+    { name: "groups", type: "Array<{ label?: ReactNode; items: CommandItemData[] }>", optional: true, defaultValue: "-", description: "Grouped list items." },
+    { name: "placeholder", type: "string", optional: true, defaultValue: "-", description: "Search input placeholder." },
+    { name: "emptyText", type: "string", optional: true, defaultValue: '"No results found."', description: "Text shown when no items match." },
+    { name: "onAction", type: "(detail: { value: string }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
+    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer content." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Custom list content (takes precedence over items/groups)." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Command.events = [];
+  reactComponents.Command.slots = [];
+}
 if (reactComponents.ContextMenu) {
   reactComponents.ContextMenu.props = [
     { name: "ContextMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `onAction`, `children`, `className`." },
@@ -1587,6 +1601,20 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.Command) {
+  reactComponents.Command.props = [
+    { name: "items", type: "Array<{ value: string; label: ReactNode; disabled?: boolean }>", optional: true, defaultValue: "-", description: "Flat list items." },
+    { name: "groups", type: "Array<{ label?: ReactNode; items: CommandItemData[] }>", optional: true, defaultValue: "-", description: "Grouped list items." },
+    { name: "placeholder", type: "string", optional: true, defaultValue: "-", description: "Search input placeholder." },
+    { name: "emptyText", type: "string", optional: true, defaultValue: '"No results found."', description: "Text shown when no items match." },
+    { name: "onAction", type: "(detail: { value: string }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
+    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer content." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Custom list content (takes precedence over items/groups)." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Command.events = [];
+  reactComponents.Command.slots = [];
+}
 if (reactComponents.ContextMenu) {
   reactComponents.ContextMenu.props = [
     { name: "ContextMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `onAction`, `children`, `className`." },
@@ -1683,6 +1711,20 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.Command) {
+  svelteComponents.Command.props = [
+    { name: "items", type: "Array<{ value: string; label: Snippet | string; disabled?: boolean }>", optional: true, defaultValue: "-", description: "Flat list items." },
+    { name: "groups", type: "Array<{ label?: Snippet | string; items: CommandItemData[] }>", optional: true, defaultValue: "-", description: "Grouped list items." },
+    { name: "placeholder", type: "string", optional: true, defaultValue: "-", description: "Search input placeholder." },
+    { name: "emptyText", type: "string", optional: true, defaultValue: '"No results found."', description: "Text shown when no items match." },
+    { name: "onAction", type: "(detail: { value: string }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
+    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Footer content." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Custom list content (takes precedence over items/groups)." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Command.events = [];
+  svelteComponents.Command.slots = [];
 }
 if (svelteComponents.ContextMenu) {
   svelteComponents.ContextMenu.props = [
@@ -2062,6 +2104,10 @@ for (const c of Object.values(components)) {
     const hidden = new Set(["context-menu-indicator"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "Command") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted"].includes(a.name));
   }
   if (c.name === "NavigationMenu") {
     const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);

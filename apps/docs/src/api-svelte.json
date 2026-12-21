@@ -2653,76 +2653,64 @@
     "Command": {
       "props": [
         {
-          "name": "groups",
-          "type": "readonly CommandGroupData[]",
-          "optional": true,
-          "description": "Grouped entries rendered into the list. Ignored when `children` are provided.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
           "name": "items",
-          "type": "readonly CommandItemData[]",
+          "type": "Array<{ value: string; label: Snippet | string; disabled?: boolean }>",
           "optional": true,
-          "description": "Flat entries rendered into the list. Ignored when `children` are provided.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Flat list items."
         },
         {
-          "name": "emptyText",
-          "type": "string",
+          "name": "groups",
+          "type": "Array<{ label?: Snippet | string; items: CommandItemData[] }>",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Grouped list items."
         },
         {
           "name": "placeholder",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Search input placeholder."
         },
         {
-          "name": "inputProps",
-          "type": "Omit<HTMLInputAttributes, \"class\" | \"value\" | \"onchange\" | \"placeholder\" | \"type\">",
+          "name": "emptyText",
+          "type": "string",
           "optional": true,
-          "values": [
-            "class",
-            "value",
-            "onchange",
-            "placeholder",
-            "type"
-          ],
-          "defaultValue": "-"
+          "defaultValue": "\"No results found.\"",
+          "description": "Text shown when no items match."
         },
         {
-          "name": "controller",
-          "type": "ElementController<CommandController, HTMLElement>",
+          "name": "onAction",
+          "type": "(detail: { value: string }) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Fires when an item is selected."
+        },
+        {
+          "name": "footer",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer content."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Custom list content (takes precedence over items/groups)."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onAction",
-          "type": "(detail: CommandActionDetail) => void",
-          "description": ""
-        }
-      ],
-      "slots": [
-        {
-          "name": "footer",
-          "type": "Snippet"
-        }
-      ],
+      "events": [],
+      "slots": [],
       "controller": true
     },
     "DatePicker": {

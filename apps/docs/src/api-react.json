@@ -2595,71 +2595,64 @@
     "Command": {
       "props": [
         {
-          "name": "groups",
-          "type": "readonly CommandGroupData[]",
-          "optional": true,
-          "description": "Grouped entries rendered into the list. Ignored when `children` are provided.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
           "name": "items",
-          "type": "readonly CommandItemData[]",
+          "type": "Array<{ value: string; label: ReactNode; disabled?: boolean }>",
           "optional": true,
-          "description": "Flat entries rendered into the list. Ignored when `children` are provided.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Flat list items."
         },
         {
-          "name": "emptyText",
-          "type": "string",
+          "name": "groups",
+          "type": "Array<{ label?: ReactNode; items: CommandItemData[] }>",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Grouped list items."
         },
         {
           "name": "placeholder",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Search input placeholder."
         },
         {
-          "name": "inputProps",
-          "type": "Omit<InputHTMLAttributes<HTMLInputElement>, \"className\" | \"value\" | \"onChange\">",
+          "name": "emptyText",
+          "type": "string",
           "optional": true,
-          "values": [
-            "className",
-            "value",
-            "onChange"
-          ],
-          "defaultValue": "-"
+          "defaultValue": "\"No results found.\"",
+          "description": "Text shown when no items match."
+        },
+        {
+          "name": "onAction",
+          "type": "(detail: { value: string }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when an item is selected."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer content."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Custom list content (takes precedence over items/groups)."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onAction",
-          "type": "(detail: CommandActionDetail) => void",
-          "description": ""
-        }
-      ],
-      "slots": [
-        {
-          "name": "children",
-          "type": "ReactNode"
-        },
-        {
-          "name": "footer",
-          "type": "ReactNode"
-        }
-      ]
+      "events": [],
+      "slots": []
     },
     "DatePicker": {
       "props": [

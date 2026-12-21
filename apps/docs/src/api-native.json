@@ -1988,195 +1988,52 @@
         "title": "Command",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>",
-          "code": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>\n\n<script>\n  import { Command } from \"ui-library\";\n  Command.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Command",
-          "props": {},
-          "children": "Content",
-          "code": "import { Command } from \"ui-library/react\";\n\n<Command>Content</Command>"
-        },
-        "svelte": {
-          "component": "Command",
-          "props": {},
-          "children": null,
-          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command />"
-        }
-      },
-      {
-        "id": "prop-inputprops-classname",
-        "title": "inputProps: className",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>",
-          "code": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>\n\n<script>\n  import { Command } from \"ui-library\";\n  Command.init(document);\n</script>"
+          "html": "<div class=\"command\">\n  <div class=\"command-search\">\n    <svg class=\"command-search-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"m21 21-4.35-4.35\"></path></svg>\n    <input class=\"input command-input\" type=\"search\" placeholder=\"Type a command...\" />\n  </div>\n  <div class=\"command-list\">\n    <div class=\"command-item\" data-value=\"calendar\">Calendar</div>\n    <div class=\"command-item\" data-value=\"search\">Search</div>\n    <div class=\"command-item\" data-value=\"settings\">Settings</div>\n    <div class=\"command-empty\" hidden>No results found.</div>\n  </div>\n</div>",
+          "code": "<div class=\"command\">\n  <div class=\"command-search\">\n    <svg class=\"command-search-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"></circle><path d=\"m21 21-4.35-4.35\"></path></svg>\n    <input class=\"input command-input\" type=\"search\" placeholder=\"Type a command...\" />\n  </div>\n  <div class=\"command-list\">\n    <div class=\"command-item\" data-value=\"calendar\">Calendar</div>\n    <div class=\"command-item\" data-value=\"search\">Search</div>\n    <div class=\"command-item\" data-value=\"settings\">Settings</div>\n    <div class=\"command-empty\" hidden>No results found.</div>\n  </div>\n</div>"
         },
         "react": {
           "component": "Command",
           "props": {
-            "inputProps": "className"
+            "placeholder": "Type a command...",
+            "items": [
+              {
+                "value": "calendar",
+                "label": "Calendar"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "settings",
+                "label": "Settings"
+              }
+            ]
           },
-          "children": "Content",
-          "code": "import { Command } from \"ui-library/react\";\n\n<Command inputProps=\"className\">Content</Command>"
+          "children": null,
+          "code": "import { Command } from \"ui-library/react\";\n\n<Command\n  placeholder=\"Type a command...\"\n  items={[\n    { value: \"calendar\", label: \"Calendar\" },\n    { value: \"search\", label: \"Search\" },\n    { value: \"settings\", label: \"Settings\" },\n  ]}\n/>"
         },
         "svelte": {
           "component": "Command",
           "props": {
-            "inputProps": "className"
+            "placeholder": "Type a command...",
+            "items": [
+              {
+                "value": "calendar",
+                "label": "Calendar"
+              },
+              {
+                "value": "search",
+                "label": "Search"
+              },
+              {
+                "value": "settings",
+                "label": "Settings"
+              }
+            ]
           },
           "children": null,
-          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command inputProps=\"className\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-value",
-        "title": "inputProps: value",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>",
-          "code": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>\n\n<script>\n  import { Command } from \"ui-library\";\n  Command.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Command",
-          "props": {
-            "inputProps": "value"
-          },
-          "children": "Content",
-          "code": "import { Command } from \"ui-library/react\";\n\n<Command inputProps=\"value\">Content</Command>"
-        },
-        "svelte": {
-          "component": "Command",
-          "props": {
-            "inputProps": "value"
-          },
-          "children": null,
-          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command inputProps=\"value\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-onchange",
-        "title": "inputProps: onChange",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>",
-          "code": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>\n\n<script>\n  import { Command } from \"ui-library\";\n  Command.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Command",
-          "props": {
-            "inputProps": "onChange"
-          },
-          "children": "Content",
-          "code": "import { Command } from \"ui-library/react\";\n\n<Command inputProps=\"onChange\">Content</Command>"
-        },
-        "svelte": {
-          "component": "Command",
-          "props": {
-            "inputProps": "onChange"
-          },
-          "children": null,
-          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command inputProps=\"onChange\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-class",
-        "title": "inputProps: class",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>",
-          "code": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>\n\n<script>\n  import { Command } from \"ui-library\";\n  Command.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Command",
-          "props": {
-            "inputProps": "class"
-          },
-          "children": "Content",
-          "code": "import { Command } from \"ui-library/react\";\n\n<Command inputProps=\"class\">Content</Command>"
-        },
-        "svelte": {
-          "component": "Command",
-          "props": {
-            "inputProps": "class"
-          },
-          "children": null,
-          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command inputProps=\"class\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-onchange",
-        "title": "inputProps: onchange",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>",
-          "code": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>\n\n<script>\n  import { Command } from \"ui-library\";\n  Command.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Command",
-          "props": {
-            "inputProps": "onchange"
-          },
-          "children": "Content",
-          "code": "import { Command } from \"ui-library/react\";\n\n<Command inputProps=\"onchange\">Content</Command>"
-        },
-        "svelte": {
-          "component": "Command",
-          "props": {
-            "inputProps": "onchange"
-          },
-          "children": null,
-          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command inputProps=\"onchange\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-placeholder",
-        "title": "inputProps: placeholder",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>",
-          "code": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>\n\n<script>\n  import { Command } from \"ui-library\";\n  Command.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Command",
-          "props": {
-            "inputProps": "placeholder"
-          },
-          "children": "Content",
-          "code": "import { Command } from \"ui-library/react\";\n\n<Command inputProps=\"placeholder\">Content</Command>"
-        },
-        "svelte": {
-          "component": "Command",
-          "props": {
-            "inputProps": "placeholder"
-          },
-          "children": null,
-          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command inputProps=\"placeholder\" />"
-        }
-      },
-      {
-        "id": "prop-inputprops-type",
-        "title": "inputProps: type",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>",
-          "code": "<div class=\"command\"><div class=\"command-header\"><input class=\"command-input\" placeholder=\"Search...\" aria-label=\"Command\"></div><div class=\"command-list\"><div class=\"command-item\" data-value=\"calendar\">Calendar</div><div class=\"command-item\" data-value=\"settings\">Settings</div></div></div>\n\n<script>\n  import { Command } from \"ui-library\";\n  Command.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Command",
-          "props": {
-            "inputProps": "type"
-          },
-          "children": "Content",
-          "code": "import { Command } from \"ui-library/react\";\n\n<Command inputProps=\"type\">Content</Command>"
-        },
-        "svelte": {
-          "component": "Command",
-          "props": {
-            "inputProps": "type"
-          },
-          "children": null,
-          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command inputProps=\"type\" />"
+          "code": "<script>\n  import { Command } from \"ui-library/svelte\";\n</script>\n\n<Command\n  placeholder=\"Type a command...\"\n  items={[\n    { value: \"calendar\", label: \"Calendar\" },\n    { value: \"search\", label: \"Search\" },\n    { value: \"settings\", label: \"Settings\" },\n  ]}\n/>"
         }
       }
     ],

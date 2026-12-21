@@ -2634,14 +2634,6 @@
           "defaultValue": "-"
         },
         {
-          "name": "data-highlighted",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
           "name": "data-value",
           "values": [],
           "defaultValue": "-"

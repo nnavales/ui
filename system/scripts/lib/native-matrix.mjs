@@ -1030,6 +1030,60 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "Command") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Command", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const items = [
+          { value: "calendar", label: "Calendar" },
+          { value: "search", label: "Search" },
+          { value: "settings", label: "Settings" },
+        ];
+        const html = `<div class="command">
+  <div class="command-search">
+    <svg class="command-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+    <input class="input command-input" type="search" placeholder="Type a command..." />
+  </div>
+  <div class="command-list">
+    <div class="command-item" data-value="calendar">Calendar</div>
+    <div class="command-item" data-value="search">Search</div>
+    <div class="command-item" data-value="settings">Settings</div>
+    <div class="command-empty" hidden>No results found.</div>
+  </div>
+</div>`;
+        const code = html;
+        const react = `import { Command } from "ui-library/react";
+
+<Command
+  placeholder="Type a command..."
+  items={[
+    { value: "calendar", label: "Calendar" },
+    { value: "search", label: "Search" },
+    { value: "settings", label: "Settings" },
+  ]}
+/>`;
+        const svelte = `<script>
+  import { Command } from "ui-library/svelte";
+</script>
+
+<Command
+  placeholder="Type a command..."
+  items={[
+    { value: "calendar", label: "Calendar" },
+    { value: "search", label: "Search" },
+    { value: "settings", label: "Settings" },
+  ]}
+/>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { placeholder: "Type a command...", items };
+        c.svelte.props = { placeholder: "Type a command...", items };
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "ContextMenu") {
       cases.length = 0;
       seen.clear();
