@@ -1460,6 +1460,39 @@ if (reactComponents.NavigationMenu) {
   reactComponents.NavigationMenu.slots = [];
 }
 
+for (const [name, c] of Object.entries(reactComponents)) {
+  c.props = (c.props || []).filter((p) => !["controller"].includes(p.name));
+  if (name === "Calendar") {
+    c.events = [];
+    c.props = (c.props || []).filter((p) => !["onNavigate","onHover","onFocusMove"].includes(p.name));
+    if (!c.props.some((p) => p.name === "onChange")) c.props.push({ name: "onChange", type: "(detail: { value: Date | null }) => void", optional: true, defaultValue: "-", description: "Fires when the selected date changes." });
+  }
+  if (name === "DataTable") { c.events = []; }
+  if (["Combobox","Select","Slider","ToggleGroup","Progress"].includes(name)) {
+    const props = c.props || [];
+    const pnames = new Set(props.map((p) => p.name));
+    for (const ev of (c.events || [])) {
+      if (!pnames.has(ev.name)) {
+        const row = { name: ev.name, type: ev.type || "-", optional: true, defaultValue: "-", description: ev.description || "Event handler." };
+        const classIdx = props.findIndex((p) => p.name === "className" || p.name === "class");
+        if (classIdx >= 0) props.splice(classIdx, 0, row); else props.push(row);
+        pnames.add(ev.name);
+      }
+    }
+    c.props = props;
+    c.events = [];
+  }
+  const pnames = new Set((c.props || []).map((p) => p.name));
+  c.slots = (c.slots || []).filter((s) => !pnames.has(s.name));
+  const propsArr = c.props || [];
+  const classIdx = propsArr.findIndex((p) => p.name === "className" || p.name === "class");
+  if (classIdx !== -1 && classIdx !== propsArr.length - 1) {
+    const [cls] = propsArr.splice(classIdx, 1);
+    propsArr.push(cls);
+  }
+  c.props = propsArr;
+}
+
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-react.json"),
   JSON.stringify({ version: pkgVersion(), components: reactComponents }, null, 2),
@@ -2147,6 +2180,47 @@ if (svelteComponents.Calendar) {
     if (prop.name === "min" || prop.name === "max") { prop.description = prop.description || (prop.name === "min" ? "Minimum selectable date." : "Maximum selectable date."); }
   }
 }
+for (const [name, c] of Object.entries(svelteComponents)) {
+  c.props = (c.props || []).filter((p) => !["controller", "defaultOpen"].includes(p.name));
+  c.events = c.events || [];
+  c.slots = c.slots || [];
+
+  if (name === "Calendar") {
+    c.events = [];
+    c.props = (c.props || []).filter((p) => !["onNavigate","onHover","onFocusMove"].includes(p.name));
+    if (!c.props.some((p) => p.name === "onChange")) c.props.push({ name: "onChange", type: "(detail: { value: Date | null }) => void", optional: true, defaultValue: "-", description: "Fires when the selected date changes." });
+  }
+  if (name === "DataTable") { c.events = []; }
+  if (["Combobox","Select","Slider","ToggleGroup","Progress"].includes(name)) {
+    const props = c.props || [];
+    const pnames = new Set(props.map((p) => p.name));
+    for (const ev of (c.events || [])) {
+      if (!pnames.has(ev.name)) {
+        const row = { name: ev.name, type: ev.type || "-", optional: true, defaultValue: "-", description: ev.description || "Event handler." };
+        const classIdx = props.findIndex((p) => p.name === "className" || p.name === "class");
+        if (classIdx >= 0) props.splice(classIdx, 0, row); else props.push(row);
+        pnames.add(ev.name);
+      }
+    }
+    c.props = props;
+    c.events = [];
+  }
+  const pnames = new Set((c.props || []).map((p) => p.name));
+  c.slots = (c.slots || []).filter((s) => !pnames.has(s.name));
+  const propsArr = c.props || [];
+  const needsChildren = new Set(["Stack","Center","Grid","Container","Cluster","ScrollArea","Kbd","CodeInline","Callout","Empty","Button","Label","Field","Separator","Spacer"]);
+  if (needsChildren.has(name) && !propsArr.some((p)=>p.name==="children")) {
+    const classIdx2 = propsArr.findIndex((p) => p.name === "className" || p.name === "class");
+    const row = { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." };
+    if (classIdx2 >= 0) propsArr.splice(classIdx2, 0, row); else propsArr.push(row);
+  }
+  const classIdx = propsArr.findIndex((p) => p.name === "className" || p.name === "class");
+  if (classIdx !== -1 && classIdx !== propsArr.length - 1) {
+    const [cls] = propsArr.splice(classIdx, 1);
+    propsArr.push(cls);
+  }
+  c.props = propsArr;
+}
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-svelte.json"),
   JSON.stringify({ version: pkgVersion(), components: svelteComponents }, null, 2),
@@ -2334,6 +2408,15 @@ for (const c of Object.values(components)) {
   if (c.name === "DatePicker") {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "aria-pressed", "data-open", "data-mode"].includes(a.name));
+  }
+  if (c.name === "Calendar") {
+    c.options = [];
+  }
+  if (c.name === "Select") {
+    c.options = [];
+  }
+  if (c.name === "DataTable") {
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted"].includes(a.name));
   }
   if (c.name === "Chart") {
     c.options = [];

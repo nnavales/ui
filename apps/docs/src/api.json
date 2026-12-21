@@ -756,51 +756,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "locale",
-          "type": "Language",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "mode",
-          "type": "CalendarMode",
-          "values": [
-            "single",
-            "range"
-          ],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "min",
-          "type": "DateInput",
-          "values": [],
-          "optional": true,
-          "defaultValue": "null",
-          "description": ""
-        },
-        {
-          "name": "max",
-          "type": "DateInput",
-          "values": [],
-          "optional": true,
-          "defaultValue": "null",
-          "description": ""
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {
         "CalendarChangeDetail": [
@@ -2558,14 +2514,6 @@
           "name": "data-check",
           "values": [],
           "defaultValue": "-"
-        },
-        {
-          "name": "data-highlighted",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
         },
         {
           "name": "data-icon",
@@ -4835,48 +4783,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "items",
-          "type": "SelectItemOptions[]",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "value",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "placeholder",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "\"\"",
-          "description": ""
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {
         "SelectChangeDetail": [

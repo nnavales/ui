@@ -12,6 +12,13 @@
           "defaultValue": "-"
         },
         {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
+        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -33,6 +40,13 @@
           "description": "Centers in the viewport (min-height 100dvh).",
           "values": [],
           "defaultValue": "false"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "class",
@@ -73,6 +87,13 @@
           "defaultValue": "-"
         },
         {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
+        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -103,6 +124,13 @@
           "defaultValue": "-"
         },
         {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
+        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -125,6 +153,13 @@
           "defaultValue": "-"
         },
         {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
+        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -137,7 +172,15 @@
       "controller": false
     },
     "Spacer": {
-      "props": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        }
+      ],
       "events": [],
       "slots": [],
       "controller": false,
@@ -154,6 +197,13 @@
             "vertical"
           ],
           "defaultValue": "\"horizontal\""
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "class",
@@ -180,11 +230,11 @@
           "defaultValue": "\"vertical\""
         },
         {
-          "name": "controller",
-          "type": "ElementController<ScrollAreaHandle, HTMLElement>",
+          "name": "children",
+          "type": "Snippet",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "class",
@@ -201,6 +251,13 @@
     "Kbd": {
       "props": [
         {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
+        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -214,6 +271,13 @@
     },
     "CodeInline": {
       "props": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
         {
           "name": "class",
           "type": "string",
@@ -242,6 +306,13 @@
           "defaultValue": "\"info\""
         },
         {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
+        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -260,6 +331,13 @@
     },
     "Empty": {
       "props": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
         {
           "name": "class",
           "type": "string",
@@ -344,6 +422,13 @@
           "defaultValue": "false"
         },
         {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
+        },
+        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -364,6 +449,13 @@
           "description": "Decorative asterisk. The control itself must carry required or aria-required.",
           "values": [],
           "defaultValue": "false"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "class",
@@ -394,6 +486,13 @@
           "description": "Places title/content and control on the same row.",
           "values": [],
           "defaultValue": "false"
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content."
         },
         {
           "name": "class",
@@ -459,14 +558,6 @@
             "lg"
           ],
           "defaultValue": "\"md\""
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<TextareaController, HTMLElement>",
-          "optional": true,
-          "description": "Internal controller.",
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
         },
         {
           "name": "class",
@@ -579,11 +670,11 @@
           "defaultValue": "false"
         },
         {
-          "name": "controller",
-          "type": "ElementController<SliderController, HTMLElement>",
+          "name": "onValueChange",
+          "type": "(detail: SliderChangeDetail) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Event handler."
         },
         {
           "name": "class",
@@ -593,13 +684,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: SliderChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },
@@ -681,11 +766,11 @@
           "defaultValue": "false"
         },
         {
-          "name": "controller",
-          "type": "ElementController<SelectController, HTMLElement>",
+          "name": "onValueChange",
+          "type": "(detail: SelectChangeDetail) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Event handler."
         },
         {
           "name": "class",
@@ -695,13 +780,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: SelectChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },
@@ -725,13 +804,6 @@
           "description": "Convenience options. When omitted, render option elements as children.",
           "values": [],
           "defaultValue": "-"
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<ComponentController, HTMLElement>",
-          "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
         },
         {
           "name": "class",
@@ -798,11 +870,11 @@
           "defaultValue": "-"
         },
         {
-          "name": "controller",
-          "type": "ElementController<CalendarController, HTMLElement>",
+          "name": "onChange",
+          "type": "(detail: { value: Date | null }) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Fires when the selected date changes."
         },
         {
           "name": "class",
@@ -812,28 +884,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onChange",
-          "type": "(detail: CalendarChangeDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onNavigate",
-          "type": "(detail: CalendarNavigateDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onHover",
-          "type": "(detail: CalendarHoverDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onFocusMove",
-          "type": "(detail: CalendarFocusMoveDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },
@@ -886,11 +937,11 @@
           "defaultValue": "-"
         },
         {
-          "name": "controller",
-          "type": "ElementController<ComboboxController, HTMLElement>",
+          "name": "onValueChange",
+          "type": "(detail: ComboboxChangeDetail) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Item markup, composed with `ComboboxItem` and `ComboboxGroup`."
         },
         {
           "name": "class",
@@ -900,13 +951,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: ComboboxChangeDetail) => void",
-          "description": "Item markup, composed with `ComboboxItem` and `ComboboxGroup`."
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },
@@ -956,11 +1001,11 @@
           "defaultValue": "\"md\""
         },
         {
-          "name": "controller",
-          "type": "ElementController<ToggleGroupController, HTMLElement>",
+          "name": "onValueChange",
+          "type": "(detail: ToggleGroupChangeDetail) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Event handler."
         },
         {
           "name": "class",
@@ -970,13 +1015,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: ToggleGroupChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },
@@ -1089,11 +1128,11 @@
           "defaultValue": "true"
         },
         {
-          "name": "controller",
-          "type": "ElementController<ProgressController, HTMLElement>",
+          "name": "onValueChange",
+          "type": "(detail: ProgressChangeDetail) => void",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Called when the value changes through the controller."
         },
         {
           "name": "class",
@@ -1103,14 +1142,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: ProgressChangeDetail) => void",
-          "description": "Called when the value changes through the controller.",
-          "defaultValue": "-"
-        }
-      ],
+      "events": [],
       "slots": [
         {
           "name": "label",
@@ -1298,13 +1330,6 @@
           ],
           "defaultValue": "-",
           "description": "Compact size."
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<MetricCardController, HTMLElement>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Bindable engine controller."
         },
         {
           "name": "class",
@@ -1612,13 +1637,6 @@
           "description": "Content."
         },
         {
-          "name": "controller",
-          "type": "ElementController<DataTableController, HTMLElement>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: bindable engine controller."
-        },
-        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -1626,28 +1644,7 @@
           "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onSortChange",
-          "type": "(detail: DataTableSortChangeDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onSelectionChange",
-          "type": "(detail: DataTableSelectionChangeDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onRowAction",
-          "type": "(detail: DataTableActionDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onLoadMore",
-          "type": "(detail: DataTableLoadMoreDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [],
       "controller": true
     },
@@ -1764,13 +1761,6 @@
           "description": "Fires when an item opens or closes."
         },
         {
-          "name": "controller",
-          "type": "ElementController<AccordionController, HTMLElement>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Bindable engine controller."
-        },
-        {
           "name": "class",
           "type": "string",
           "optional": true,
@@ -1818,13 +1808,6 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when the active tab changes."
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<TabsController, HTMLElement>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Bindable engine controller."
         },
         {
           "name": "class",
@@ -2028,13 +2011,6 @@
           "optional": true,
           "defaultValue": "-",
           "description": "NavigationMenu: fires when open state changes."
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<NavigationMenuController, HTMLElement>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "NavigationMenu: bindable engine controller."
         },
         {
           "name": "children",
@@ -3023,13 +2999,6 @@
           "optional": true,
           "values": [],
           "defaultValue": "\"Copy\""
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<CodeBlockController, HTMLElement>",
-          "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
         },
         {
           "name": "class",

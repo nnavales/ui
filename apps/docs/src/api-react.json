@@ -606,6 +606,13 @@
           "defaultValue": "false"
         },
         {
+          "name": "onValueChange",
+          "type": "(detail: SliderChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Event handler."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true,
@@ -613,13 +620,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: SliderChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": []
     },
     "Select": {
@@ -700,6 +701,13 @@
           "defaultValue": "false"
         },
         {
+          "name": "onValueChange",
+          "type": "(detail: SelectChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Event handler."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true,
@@ -707,13 +715,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: SelectChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [
         {
           "name": "children",
@@ -811,6 +813,13 @@
           "defaultValue": "-"
         },
         {
+          "name": "onChange",
+          "type": "(detail: { value: Date | null }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected date changes."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true,
@@ -818,28 +827,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onChange",
-          "type": "(detail: CalendarChangeDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onNavigate",
-          "type": "(detail: CalendarNavigateDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onHover",
-          "type": "(detail: CalendarHoverDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onFocusMove",
-          "type": "(detail: CalendarFocusMoveDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": []
     },
     "Combobox": {
@@ -891,6 +879,13 @@
           "defaultValue": "-"
         },
         {
+          "name": "onValueChange",
+          "type": "(detail: ComboboxChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Event handler."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true,
@@ -898,13 +893,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: ComboboxChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": [
         {
           "name": "children",
@@ -958,6 +947,13 @@
           "defaultValue": "\"md\""
         },
         {
+          "name": "onValueChange",
+          "type": "(detail: ToggleGroupChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Event handler."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true,
@@ -965,13 +961,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: ToggleGroupChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": []
     },
     "Badge": {
@@ -1091,6 +1081,13 @@
           "defaultValue": "true"
         },
         {
+          "name": "onValueChange",
+          "type": "(detail: ProgressChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Called when the value changes through the controller."
+        },
+        {
           "name": "className",
           "type": "string",
           "optional": true,
@@ -1098,14 +1095,7 @@
           "defaultValue": "-"
         }
       ],
-      "events": [
-        {
-          "name": "onValueChange",
-          "type": "(detail: ProgressChangeDetail) => void",
-          "description": "Called when the value changes through the controller.",
-          "defaultValue": "-"
-        }
-      ],
+      "events": [],
       "slots": [
         {
           "name": "label",
@@ -1605,28 +1595,7 @@
           "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onSortChange",
-          "type": "(detail: DataTableSortChangeDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onSelectionChange",
-          "type": "(detail: DataTableSelectionChangeDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onRowAction",
-          "type": "(detail: DataTableActionDetail) => void",
-          "description": ""
-        },
-        {
-          "name": "onLoadMore",
-          "type": "(detail: DataTableLoadMoreDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": []
     },
     "Attachment": {
