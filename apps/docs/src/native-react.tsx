@@ -212,7 +212,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM>
+      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>
@@ -544,7 +544,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM>
+      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>
@@ -683,7 +683,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM>
+      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>
@@ -779,7 +779,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM>
+      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>
@@ -857,7 +857,7 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
-      <NM>
+      <NM style={{ minHeight: "calc(var(--u) * 28)", alignItems: "flex-start" } as any}>
         <ul className="navigation-menu-list">
           <NMI>
             <NMT>Getting started</NMT>

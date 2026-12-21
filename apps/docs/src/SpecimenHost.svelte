@@ -382,7 +382,7 @@
   {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
   <UiSvelte.Accordion {...props} items={accItems} />
 {:else if componentName === "NavigationMenu"}
-  <UiSvelte.NavigationMenu>
+  <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">
       <UiSvelte.NavigationMenuItem>
         <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
@@ -556,7 +556,7 @@
     <UiSvelte.CarouselItem>Slide 2</UiSvelte.CarouselItem>
   </UiSvelte.Carousel>
 {:else if componentName === "NavigationMenu"}
-  <UiSvelte.NavigationMenu>
+  <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">
       <UiSvelte.NavigationMenuItem>
         <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
@@ -618,7 +618,7 @@
     </UiSvelte.NavigationMenuItem>
   </UiSvelte.NavigationMenu>
 {:else if componentName === "NavigationMenu"}
-  <UiSvelte.NavigationMenu>
+  <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">
       <UiSvelte.NavigationMenuItem>
         <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
