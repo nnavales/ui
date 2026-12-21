@@ -382,7 +382,32 @@
       </div>
     </div>
   </UiSvelte.Modal>
-{:else if componentName === "Dialog" || componentName === "Sheet"}
+{:else if componentName === "Dialog"}
+  {@const destructive = Boolean((props as any).destructive)}
+  {@const centered = Boolean((props as any).centered)}
+  <UiSvelte.Button onclick={() => (overlayOpen = true)}>Open dialog</UiSvelte.Button>
+  <UiSvelte.Dialog
+    open={overlayOpen}
+    onOpenChange={(detail: { open: boolean }) => (overlayOpen = detail.open)}
+    title={(props as any).title ?? "Dialog"}
+    description={(props as any).description}
+    {centered}
+    {destructive}
+  >
+    Dialog content goes here.
+    {#snippet icon()}
+      {#if destructive}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+      {:else}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
+      {/if}
+    {/snippet}
+    {#snippet footer()}
+      <UiSvelte.Button variant="secondary" class="modal-close">Cancel</UiSvelte.Button>
+      <UiSvelte.Button variant={destructive ? "destructive" : undefined}>{destructive ? "Delete" : "Continue"}</UiSvelte.Button>
+    {/snippet}
+  </UiSvelte.Dialog>
+{:else if componentName === "Sheet"}
   {@const Overlay = Resolved as any}
   <UiSvelte.Button onclick={() => (overlayOpen = true)}>Open {componentName}</UiSvelte.Button>
   <Overlay

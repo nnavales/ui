@@ -1231,6 +1231,22 @@ if (reactComponents.Sidebar) {
   ];
   reactComponents.Sidebar.slots = [];
 }
+if (reactComponents.Dialog) {
+  reactComponents.Dialog.props = [
+    { name: "title", type: "ReactNode", optional: false, defaultValue: "-", description: "Dialog title." },
+    { name: "description", type: "ReactNode", optional: true, defaultValue: "-", description: "Supporting text below the title." },
+    { name: "icon", type: "ReactNode", optional: true, defaultValue: "-", description: "Icon shown in the header." },
+    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer actions." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "centered", type: "boolean", optional: true, defaultValue: "false", description: "Centers header and content." },
+    { name: "destructive", type: "boolean", optional: true, defaultValue: "false", description: "Applies destructive styling." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Dialog body content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Dialog.events = [];
+  reactComponents.Dialog.slots = [];
+}
 if (reactComponents.Modal) {
   reactComponents.Modal.props = [
     { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
@@ -1429,6 +1445,22 @@ if (svelteComponents.Sidebar) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Sidebar.slots = [];
+}
+if (svelteComponents.Dialog) {
+  svelteComponents.Dialog.props = [
+    { name: "title", type: "Snippet | string", optional: false, defaultValue: "-", description: "Dialog title." },
+    { name: "description", type: "Snippet | string", optional: true, defaultValue: "-", description: "Supporting text below the title." },
+    { name: "icon", type: "Snippet", optional: true, defaultValue: "-", description: "Icon shown in the header." },
+    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Footer actions." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "centered", type: "boolean", optional: true, defaultValue: "false", description: "Centers header and content." },
+    { name: "destructive", type: "boolean", optional: true, defaultValue: "false", description: "Applies destructive styling." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Dialog body content." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Dialog.events = [];
+  svelteComponents.Dialog.slots = [];
 }
 if (svelteComponents.Modal) {
   svelteComponents.Modal.props = [

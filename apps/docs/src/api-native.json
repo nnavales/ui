@@ -2506,51 +2506,84 @@
         "title": "Dialog",
         "kind": "base",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-dialog-base\">Open dialog</button><div class=\"dialog modal \" id=\"demo-dialog-base\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Dialog\"><div class=\"dialog-header\"><h2 class=\"dialog-title\">Dialog title</h2><p class=\"dialog-description detail\">Dialog description.</p></div><div class=\"dialog-content\">Dialog content.</div><div class=\"dialog-footer\"><button type=\"button\" class=\"btn modal-close\">Cancel</button><button type=\"button\" class=\"btn btn-action modal-close\">Confirm</button></div></div>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-dialog-base\">Open dialog</button><div class=\"dialog modal \" id=\"demo-dialog-base\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Dialog\"><div class=\"dialog-header\"><h2 class=\"dialog-title\">Dialog title</h2><p class=\"dialog-description detail\">Dialog description.</p></div><div class=\"dialog-content\">Dialog content.</div><div class=\"dialog-footer\"><button type=\"button\" class=\"btn modal-close\">Cancel</button><button type=\"button\" class=\"btn btn-action modal-close\">Confirm</button></div></div>\n\n<script>\n  import { Dialog } from \"ui-library\";\n  Dialog.init(document);\n</script>"
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-dialog-dialog\">Open dialog</button>\n<div class=\"dialog\" id=\"demo-dialog-dialog\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Save changes?\" hidden>\n  <div class=\"dialog-header\">\n    <span class=\"dialog-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\"></path></svg></span></span>\n    <h2 class=\"dialog-title\">Save changes?</h2>\n    <p class=\"dialog-description\">Your changes will be applied.</p>\n  </div>\n  <div class=\"dialog-content\">Dialog content goes here.</div>\n  <div class=\"dialog-footer\"><button type=\"button\" class=\"btn btn-secondary modal-close\">Cancel</button><button type=\"button\" class=\"btn\">Continue</button></div>\n</div>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-dialog-dialog\">Open dialog</button>\n\n<div class=\"dialog\" id=\"demo-dialog-dialog\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Save changes?\" hidden>\n  <div class=\"dialog-header\">\n    <span class=\"dialog-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\"></path></svg></span></span>\n    <h2 class=\"dialog-title\">Save changes?</h2>\n    <p class=\"dialog-description\">Your changes will be applied.</p>\n  </div>\n  <div class=\"dialog-content\">Dialog content goes here.</div>\n  <div class=\"dialog-footer\"><button type=\"button\" class=\"btn btn-secondary modal-close\">Cancel</button><button type=\"button\" class=\"btn\">Continue</button></div>\n</div>"
         },
         "react": {
           "component": "Dialog",
           "props": {
-            "title": "Dialog title"
+            "title": "Save changes?",
+            "description": "Your changes will be applied."
           },
-          "children": "Dialog content.",
-          "code": "import { Dialog } from \"ui-library/react\";\n\n<Dialog title=\"Dialog title\">Dialog content.</Dialog>"
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Dialog, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open dialog</Button>\n<Dialog\n  open={open}\n  onOpenChange={({ open }) => setOpen(open)}\n  title=\"Save changes?\"\n  description=\"Your changes will be applied.\"\n  icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\" /></svg>}\n  footer={<><Button variant=\"secondary\" className=\"modal-close\">Cancel</Button><Button>Continue</Button></>}\n>\n  Dialog content goes here.\n</Dialog>"
         },
         "svelte": {
           "component": "Dialog",
           "props": {
-            "title": "Dialog title"
+            "title": "Save changes?",
+            "description": "Your changes will be applied."
           },
-          "children": "Dialog content.",
-          "code": "<script>\n  import { Dialog } from \"ui-library/svelte\";\n</script>\n\n<Dialog title=\"Dialog title\">Dialog content.</Dialog>"
+          "children": null,
+          "code": "<script>\n  import { Dialog, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open dialog</Button>\n<Dialog\n  {open}\n  onOpenChange={(d) => (open = d.open)}\n  title=\"Save changes?\"\n  description=\"Your changes will be applied.\"\n>\n  {#snippet icon()}\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\" /></svg>\n  {/snippet}\n  Dialog content goes here.\n  {#snippet footer()}\n    <Button variant=\"secondary\" class=\"modal-close\">Cancel</Button>\n    <Button>Continue</Button>\n  {/snippet}\n</Dialog>"
         }
       },
       {
-        "id": "class-dialog-destructive",
-        "title": "dialog-destructive",
+        "id": "prop-centered-true",
+        "title": "Centered",
         "kind": "variant",
         "vanilla": {
-          "html": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-dialog-dialog-destructive\">Open dialog</button><div class=\"dialog modal dialog-destructive\" id=\"demo-dialog-dialog-destructive\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Dialog\"><div class=\"dialog-header\"><h2 class=\"dialog-title\">Dialog title</h2><p class=\"dialog-description detail\">Dialog description.</p></div><div class=\"dialog-content\">Dialog content.</div><div class=\"dialog-footer\"><button type=\"button\" class=\"btn modal-close\">Cancel</button><button type=\"button\" class=\"btn btn-action modal-close\">Confirm</button></div></div>",
-          "code": "<button type=\"button\" class=\"btn modal-open\" data-modal-target=\"demo-dialog-dialog-destructive\">Open dialog</button><div class=\"dialog modal dialog-destructive\" id=\"demo-dialog-dialog-destructive\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Dialog\"><div class=\"dialog-header\"><h2 class=\"dialog-title\">Dialog title</h2><p class=\"dialog-description detail\">Dialog description.</p></div><div class=\"dialog-content\">Dialog content.</div><div class=\"dialog-footer\"><button type=\"button\" class=\"btn modal-close\">Cancel</button><button type=\"button\" class=\"btn btn-action modal-close\">Confirm</button></div></div>\n\n<script>\n  import { Dialog } from \"ui-library\";\n  Dialog.init(document);\n</script>"
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-dialog-centered\">Open dialog</button>\n<div class=\"dialog dialog-centered\" id=\"demo-dialog-centered\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Invite member\" hidden>\n  <div class=\"dialog-header\">\n    <span class=\"dialog-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\"></path></svg></span></span>\n    <h2 class=\"dialog-title\">Invite member</h2>\n    <p class=\"dialog-description\">Send an invitation to collaborate.</p>\n  </div>\n  <div class=\"dialog-content\">Dialog content goes here.</div>\n  <div class=\"dialog-footer\"><button type=\"button\" class=\"btn btn-secondary modal-close\">Cancel</button><button type=\"button\" class=\"btn\">Continue</button></div>\n</div>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-dialog-centered\">Open dialog</button>\n\n<div class=\"dialog dialog-centered\" id=\"demo-dialog-centered\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Invite member\" hidden>\n  <div class=\"dialog-header\">\n    <span class=\"dialog-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\"></path></svg></span></span>\n    <h2 class=\"dialog-title\">Invite member</h2>\n    <p class=\"dialog-description\">Send an invitation to collaborate.</p>\n  </div>\n  <div class=\"dialog-content\">Dialog content goes here.</div>\n  <div class=\"dialog-footer\"><button type=\"button\" class=\"btn btn-secondary modal-close\">Cancel</button><button type=\"button\" class=\"btn\">Continue</button></div>\n</div>"
         },
         "react": {
           "component": "Dialog",
           "props": {
-            "title": "Dialog title",
-            "className": "dialog-destructive"
+            "title": "Invite member",
+            "description": "Send an invitation to collaborate.",
+            "centered": true
           },
-          "children": "Dialog content.",
-          "code": "import { Dialog } from \"ui-library/react\";\n\n<Dialog title=\"Dialog title\" className=\"dialog-destructive\">Dialog content.</Dialog>"
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Dialog, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open dialog</Button>\n<Dialog\n  open={open}\n  onOpenChange={({ open }) => setOpen(open)}\n  title=\"Invite member\"\n  description=\"Send an invitation to collaborate.\" centered\n  icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\" /></svg>}\n  footer={<><Button variant=\"secondary\" className=\"modal-close\">Cancel</Button><Button>Continue</Button></>}\n>\n  Dialog content goes here.\n</Dialog>"
         },
         "svelte": {
           "component": "Dialog",
           "props": {
-            "title": "Dialog title",
-            "class": "dialog-destructive"
+            "title": "Invite member",
+            "description": "Send an invitation to collaborate.",
+            "centered": true
           },
-          "children": "Dialog content.",
-          "code": "<script>\n  import { Dialog } from \"ui-library/svelte\";\n</script>\n\n<Dialog title=\"Dialog title\" class=\"dialog-destructive\">Dialog content.</Dialog>"
+          "children": null,
+          "code": "<script>\n  import { Dialog, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open dialog</Button>\n<Dialog\n  {open}\n  onOpenChange={(d) => (open = d.open)}\n  title=\"Invite member\"\n  description=\"Send an invitation to collaborate.\" centered\n>\n  {#snippet icon()}\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\" /></svg>\n  {/snippet}\n  Dialog content goes here.\n  {#snippet footer()}\n    <Button variant=\"secondary\" class=\"modal-close\">Cancel</Button>\n    <Button>Continue</Button>\n  {/snippet}\n</Dialog>"
+        }
+      },
+      {
+        "id": "prop-destructive-true",
+        "title": "Destructive",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-dialog-destructive\">Open dialog</button>\n<div class=\"dialog dialog-destructive\" id=\"demo-dialog-destructive\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Delete item?\" hidden>\n  <div class=\"dialog-header\">\n    <span class=\"dialog-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path></svg></span></span>\n    <h2 class=\"dialog-title\">Delete item?</h2>\n    <p class=\"dialog-description\">This action cannot be undone.</p>\n  </div>\n  <div class=\"dialog-content\">Dialog content goes here.</div>\n  <div class=\"dialog-footer\"><button type=\"button\" class=\"btn btn-secondary modal-close\">Cancel</button><button type=\"button\" class=\"btn btn-destructive\">Delete</button></div>\n</div>",
+          "code": "<button type=\"button\" class=\"btn\" data-modal-target=\"demo-dialog-destructive\">Open dialog</button>\n\n<div class=\"dialog dialog-destructive\" id=\"demo-dialog-destructive\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Delete item?\" hidden>\n  <div class=\"dialog-header\">\n    <span class=\"dialog-icon\"><span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"></path><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"></path><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"></path></svg></span></span>\n    <h2 class=\"dialog-title\">Delete item?</h2>\n    <p class=\"dialog-description\">This action cannot be undone.</p>\n  </div>\n  <div class=\"dialog-content\">Dialog content goes here.</div>\n  <div class=\"dialog-footer\"><button type=\"button\" class=\"btn btn-secondary modal-close\">Cancel</button><button type=\"button\" class=\"btn btn-destructive\">Delete</button></div>\n</div>"
+        },
+        "react": {
+          "component": "Dialog",
+          "props": {
+            "title": "Delete item?",
+            "description": "This action cannot be undone.",
+            "destructive": true
+          },
+          "children": null,
+          "code": "import { useState } from \"react\";\nimport { Dialog, Button } from \"ui-library/react\";\n\nconst [open, setOpen] = useState(false);\n\n<Button onClick={() => setOpen(true)}>Open dialog</Button>\n<Dialog\n  open={open}\n  onOpenChange={({ open }) => setOpen(open)}\n  title=\"Delete item?\"\n  description=\"This action cannot be undone.\" destructive\n  icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\" /><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /></svg>}\n  footer={<><Button variant=\"secondary\" className=\"modal-close\">Cancel</Button><Button variant=\"destructive\">Delete</Button></>}\n>\n  Dialog content goes here.\n</Dialog>"
+        },
+        "svelte": {
+          "component": "Dialog",
+          "props": {
+            "title": "Delete item?",
+            "description": "This action cannot be undone.",
+            "destructive": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Dialog, Button } from \"ui-library/svelte\";\n  let open = $state(false);\n</script>\n\n<Button onclick={() => (open = true)}>Open dialog</Button>\n<Dialog\n  {open}\n  onOpenChange={(d) => (open = d.open)}\n  title=\"Delete item?\"\n  description=\"This action cannot be undone.\" destructive\n>\n  {#snippet icon()}\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\" /><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /></svg>\n  {/snippet}\n  Dialog content goes here.\n  {#snippet footer()}\n    <Button variant=\"secondary\" class=\"modal-close\">Cancel</Button>\n    <Button variant=\"destructive\">Delete</Button>\n  {/snippet}\n</Dialog>"
         }
       }
     ],

@@ -2100,74 +2100,78 @@
     "Dialog": {
       "props": [
         {
-          "name": "centered",
-          "type": "boolean",
-          "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "name": "title",
+          "type": "Snippet | string",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Dialog title."
         },
         {
-          "name": "destructive",
-          "type": "boolean",
+          "name": "description",
+          "type": "Snippet | string",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "-",
+          "description": "Supporting text below the title."
+        },
+        {
+          "name": "icon",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Icon shown in the header."
+        },
+        {
+          "name": "footer",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer actions."
         },
         {
           "name": "open",
           "type": "boolean",
           "optional": true,
-          "description": "Controlled visibility. The engine toggles hidden; keep the host mounted.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled visibility."
         },
         {
-          "name": "defaultOpen",
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
+        },
+        {
+          "name": "centered",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Centers header and content."
         },
         {
-          "name": "controller",
-          "type": "ModalHandle",
+          "name": "destructive",
+          "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "false",
+          "description": "Applies destructive styling."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Dialog body content."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onOpenChange",
-          "type": "(detail: ModalChangeDetail) => void",
-          "description": ""
-        }
-      ],
-      "slots": [
-        {
-          "name": "title",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "description",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "icon",
-          "type": "Snippet"
-        },
-        {
-          "name": "footer",
-          "type": "Snippet"
-        }
-      ],
+      "events": [],
+      "slots": [],
       "controller": true
     },
     "Sheet": {

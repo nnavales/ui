@@ -134,6 +134,46 @@ function ModalSpecimen(): ReactNode {
   );
 }
 
+function DialogSpecimen({ props }: { props: Record<string, unknown> }): ReactNode {
+  const [open, setOpen] = useState(false);
+  const { Dialog: D } = UiReact as any;
+  const destructive = Boolean(props.destructive);
+  const centered = Boolean(props.centered);
+  const title = (props.title as string) || "Dialog";
+  const description = (props.description as string) || undefined;
+  const icon = destructive ? (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+    </svg>
+  );
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <D
+        open={open}
+        onOpenChange={(detail: { open: boolean }) => setOpen(detail.open)}
+        title={title}
+        description={description}
+        icon={icon}
+        centered={centered}
+        destructive={destructive}
+        footer={
+          <>
+            <Button variant="secondary" className="modal-close">Cancel</Button>
+            <Button variant={destructive ? "destructive" : undefined}>{destructive ? "Delete" : "Continue"}</Button>
+          </>
+        }
+      >
+        Dialog content goes here.
+      </D>
+    </>
+  );
+}
+
 function OverlaySpecimen({
   componentName,
   props,
@@ -561,7 +601,10 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   if (component === "Modal") {
     return <ModalSpecimen />;
   }
-  if (component === "Dialog" || component === "Sheet") {
+  if (component === "Dialog") {
+    return <DialogSpecimen props={spec.props} />;
+  }
+  if (component === "Sheet") {
     return <OverlaySpecimen componentName={component} props={spec.props} children={spec.children} />;
   }
   if (component === "Popover" || component === "Tooltip" || component === "HoverCard") {

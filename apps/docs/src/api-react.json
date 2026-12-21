@@ -2049,50 +2049,78 @@
     "Dialog": {
       "props": [
         {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Dialog title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Supporting text below the title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Icon shown in the header."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer actions."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Controlled visibility."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
+        },
+        {
           "name": "centered",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Centers header and content."
         },
         {
           "name": "destructive",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Applies destructive styling."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Dialog body content."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "title",
-          "type": "ReactNode"
-        },
-        {
-          "name": "description",
-          "type": "ReactNode"
-        },
-        {
-          "name": "icon",
-          "type": "ReactNode"
-        },
-        {
-          "name": "footer",
-          "type": "ReactNode"
-        },
-        {
-          "name": "children",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "Sheet": {
       "props": [

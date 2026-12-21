@@ -779,6 +779,96 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Dialog") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Dialog", null, {}, "base", { frameworkClass: null });
+      addCase("Centered", null, { centered: true }, "variant", { frameworkClass: null });
+      addCase("Destructive", null, { destructive: true }, "variant", { frameworkClass: null });
+      for (const c of cases) {
+        const centered = c.title === "Centered";
+        const destructive = c.title === "Destructive";
+        const cls = ["dialog", centered ? "dialog-centered" : "", destructive ? "dialog-destructive" : ""].filter(Boolean).join(" ");
+        const icon = destructive
+          ? '<span class="dialog-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg></span></span>'
+          : '<span class="dialog-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg></span></span>';
+        const title = destructive ? "Delete item?" : centered ? "Invite member" : "Save changes?";
+        const desc = destructive ? "This action cannot be undone." : centered ? "Send an invitation to collaborate." : "Your changes will be applied.";
+        const footer = destructive
+          ? '<div class="dialog-footer"><button type="button" class="btn btn-secondary modal-close">Cancel</button><button type="button" class="btn btn-destructive">Delete</button></div>'
+          : '<div class="dialog-footer"><button type="button" class="btn btn-secondary modal-close">Cancel</button><button type="button" class="btn">Continue</button></div>';
+        const id = `demo-dialog-${c.title.toLowerCase()}`;
+        const html = `<button type="button" class="btn" data-modal-target="${id}">Open dialog</button>
+<div class="${cls}" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" hidden>
+  <div class="dialog-header">
+    ${icon}
+    <h2 class="dialog-title">${title}</h2>
+    <p class="dialog-description">${desc}</p>
+  </div>
+  <div class="dialog-content">Dialog content goes here.</div>
+  ${footer}
+</div>`;
+        const code = `<button type="button" class="btn" data-modal-target="${id}">Open dialog</button>
+
+<div class="${cls}" id="${id}" role="dialog" aria-modal="true" aria-label="${title}" hidden>
+  <div class="dialog-header">
+    ${icon}
+    <h2 class="dialog-title">${title}</h2>
+    <p class="dialog-description">${desc}</p>
+  </div>
+  <div class="dialog-content">Dialog content goes here.</div>
+  ${footer}
+</div>`;
+        const reactProps = [centered ? " centered" : "", destructive ? " destructive" : ""].join("");
+        const iconSvg = destructive
+          ? '<path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />'
+          : '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />';
+        const react = `import { useState } from "react";
+import { Dialog, Button } from "ui-library/react";
+
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Open dialog</Button>
+<Dialog
+  open={open}
+  onOpenChange={({ open }) => setOpen(open)}
+  title="${title}"
+  description="${desc}"${reactProps}
+  icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">${iconSvg}</svg>}
+  footer={<><Button variant="secondary" className="modal-close">Cancel</Button><Button${destructive ? ' variant="destructive"' : ""}>${destructive ? "Delete" : "Continue"}</Button></>}
+>
+  Dialog content goes here.
+</Dialog>`;
+        const svelte = `<script>
+  import { Dialog, Button } from "ui-library/svelte";
+  let open = $state(false);
+</script>
+
+<Button onclick={() => (open = true)}>Open dialog</Button>
+<Dialog
+  {open}
+  onOpenChange={(d) => (open = d.open)}
+  title="${title}"
+  description="${desc}"${centered ? " centered" : ""}${destructive ? " destructive" : ""}
+>
+  {#snippet icon()}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconSvg}</svg>
+  {/snippet}
+  Dialog content goes here.
+  {#snippet footer()}
+    <Button variant="secondary" class="modal-close">Cancel</Button>
+    <Button${destructive ? ' variant="destructive"' : ""}>${destructive ? "Delete" : "Continue"}</Button>
+  {/snippet}
+</Dialog>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { title, description: desc, centered: centered || undefined, destructive: destructive || undefined };
+        c.svelte.props = { title, description: desc, centered: centered || undefined, destructive: destructive || undefined };
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Modal") {
       cases.length = 0;
       seen.clear();
