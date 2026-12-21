@@ -2870,25 +2870,39 @@
     "Resizable": {
       "props": [
         {
-          "name": "vertical",
-          "type": "boolean",
+          "name": "ResizableGroup",
+          "type": "Snippet",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "-",
+          "description": "Group container. Props: `vertical`, `children`, `class`."
         },
         {
-          "name": "controller",
-          "type": "ElementController<ResizableController, HTMLElement>",
+          "name": "ResizablePanel",
+          "type": "Snippet",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Panel. Props: `defaultSize` (number), `children`, `class`."
+        },
+        {
+          "name": "ResizableHandle",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Drag handle. Props: `visible` (true), `class`."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Panels and handles."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],

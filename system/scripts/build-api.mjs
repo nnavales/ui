@@ -1274,6 +1274,17 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.Resizable) {
+  reactComponents.Resizable.props = [
+    { name: "ResizableGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Group container. Props: `vertical`, `children`, `className`." },
+    { name: "ResizablePanel", type: "ReactNode", optional: true, defaultValue: "-", description: "Panel. Props: `defaultSize` (number), `children`, `className`." },
+    { name: "ResizableHandle", type: "ReactNode", optional: true, defaultValue: "-", description: "Drag handle. Props: `visible` (true), `className`." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Panels and handles." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Resizable.events = [];
+  reactComponents.Resizable.slots = [];
+}
 if (reactComponents.Carousel) {
   reactComponents.Carousel.props = [
     { name: "Carousel", type: "ReactNode", optional: true, defaultValue: "-", description: "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `className`." },
@@ -1638,6 +1649,17 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.Resizable) {
+  reactComponents.Resizable.props = [
+    { name: "ResizableGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Group container. Props: `vertical`, `children`, `className`." },
+    { name: "ResizablePanel", type: "ReactNode", optional: true, defaultValue: "-", description: "Panel. Props: `defaultSize` (number), `children`, `className`." },
+    { name: "ResizableHandle", type: "ReactNode", optional: true, defaultValue: "-", description: "Drag handle. Props: `visible` (true), `className`." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Panels and handles." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Resizable.events = [];
+  reactComponents.Resizable.slots = [];
+}
 if (reactComponents.Carousel) {
   reactComponents.Carousel.props = [
     { name: "Carousel", type: "ReactNode", optional: true, defaultValue: "-", description: "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `className`." },
@@ -1785,6 +1807,17 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.Resizable) {
+  svelteComponents.Resizable.props = [
+    { name: "ResizableGroup", type: "Snippet", optional: true, defaultValue: "-", description: "Group container. Props: `vertical`, `children`, `class`." },
+    { name: "ResizablePanel", type: "Snippet", optional: true, defaultValue: "-", description: "Panel. Props: `defaultSize` (number), `children`, `class`." },
+    { name: "ResizableHandle", type: "Snippet", optional: true, defaultValue: "-", description: "Drag handle. Props: `visible` (true), `class`." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Panels and handles." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Resizable.events = [];
+  svelteComponents.Resizable.slots = [];
 }
 if (svelteComponents.Carousel) {
   svelteComponents.Carousel.props = [
@@ -2237,6 +2270,10 @@ for (const c of Object.values(components)) {
     const hidden = new Set(["carousel-controls-between"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "Resizable") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-dragging"].includes(a.name));
   }
   if (c.name === "NavigationMenu") {
     const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);

@@ -2808,27 +2808,43 @@
     "Resizable": {
       "props": [
         {
-          "name": "vertical",
-          "type": "boolean",
+          "name": "ResizableGroup",
+          "type": "ReactNode",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "-",
+          "description": "Group container. Props: `vertical`, `children`, `className`."
+        },
+        {
+          "name": "ResizablePanel",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Panel. Props: `defaultSize` (number), `children`, `className`."
+        },
+        {
+          "name": "ResizableHandle",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Drag handle. Props: `visible` (true), `className`."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Panels and handles."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "children",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "AmbientBackground": {
       "props": [

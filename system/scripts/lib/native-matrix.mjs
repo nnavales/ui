@@ -1030,6 +1030,46 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "Resizable") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Resizable", null, {}, "base", { frameworkClass: null });
+      addCase("Vertical", null, { vertical: true }, "variant", { frameworkClass: null });
+      for (const c of cases) {
+        const vertical = c.title === "Vertical";
+        const cls = vertical ? "resizable-group resizable-vertical" : "resizable-group";
+        const style = vertical ? " style=\"height:240px;\"" : "";
+        const html = `<div class="${cls}"${style}>
+  <div class="resizable-panel" data-default-size="50"><div class="card" style="height:100%;padding:var(--spacing-4);">Panel A</div></div>
+  <div class="resizable-handle resizable-handle-visible"></div>
+  <div class="resizable-panel" data-default-size="50"><div class="card" style="height:100%;padding:var(--spacing-4);">Panel B</div></div>
+</div>`;
+        const code = html;
+        const react = `import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/react";
+
+<ResizableGroup${vertical ? " vertical" : ""}${vertical ? ' style={{ height: 240 }}' : ""}>
+  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>
+</ResizableGroup>`;
+        const svelte = `<script>
+  import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/svelte";
+</script>
+
+<ResizableGroup${vertical ? " vertical" : ""}${vertical ? ' style="height:240px;"' : ""}>
+  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>
+</ResizableGroup>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = vertical ? { vertical: true } : {};
+        c.svelte.props = vertical ? { vertical: true } : {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Carousel") {
       cases.length = 0;
       seen.clear();

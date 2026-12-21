@@ -6889,14 +6889,6 @@
           "name": "data-default-size",
           "values": [],
           "defaultValue": "-"
-        },
-        {
-          "name": "data-dragging",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
         }
       ],
       "cssVars": []

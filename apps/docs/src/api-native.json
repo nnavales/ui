@@ -6336,13 +6336,13 @@
         "title": "Resizable",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"resizable-group\" style=\"min-height:calc(var(--u) * 24);\"><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel A</div></div><div class=\"resizable-handle resizable-handle-visible\"></div><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel B</div></div></div>",
-          "code": "<div class=\"resizable-group\" style=\"min-height:calc(var(--u) * 24);\"><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel A</div></div><div class=\"resizable-handle resizable-handle-visible\"></div><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel B</div></div></div>\n\n<script>\n  import { Resizable } from \"ui-library\";\n  Resizable.init(document);\n</script>"
+          "html": "<div class=\"resizable-group\">\n  <div class=\"resizable-panel\" data-default-size=\"50\"><div class=\"card\" style=\"height:100%;padding:var(--spacing-4);\">Panel A</div></div>\n  <div class=\"resizable-handle resizable-handle-visible\"></div>\n  <div class=\"resizable-panel\" data-default-size=\"50\"><div class=\"card\" style=\"height:100%;padding:var(--spacing-4);\">Panel B</div></div>\n</div>",
+          "code": "<div class=\"resizable-group\">\n  <div class=\"resizable-panel\" data-default-size=\"50\"><div class=\"card\" style=\"height:100%;padding:var(--spacing-4);\">Panel A</div></div>\n  <div class=\"resizable-handle resizable-handle-visible\"></div>\n  <div class=\"resizable-panel\" data-default-size=\"50\"><div class=\"card\" style=\"height:100%;padding:var(--spacing-4);\">Panel B</div></div>\n</div>"
         },
         "react": {
           "component": "ResizableGroup",
           "props": {},
-          "children": "Content",
+          "children": null,
           "code": "import { ResizableGroup, ResizablePanel, ResizableHandle } from \"ui-library/react\";\n\n<ResizableGroup>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>"
         },
         "svelte": {
@@ -6353,53 +6353,28 @@
         }
       },
       {
-        "id": "class-resizable-vertical",
-        "title": "resizable-vertical",
-        "kind": "layout",
+        "id": "prop-vertical-true",
+        "title": "Vertical",
+        "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"resizable-group resizable-vertical\" style=\"min-height:calc(var(--u) * 24);\"><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel A</div></div><div class=\"resizable-handle resizable-handle-visible\"></div><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel B</div></div></div>",
-          "code": "<div class=\"resizable-group resizable-vertical\" style=\"min-height:calc(var(--u) * 24);\"><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel A</div></div><div class=\"resizable-handle resizable-handle-visible\"></div><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel B</div></div></div>\n\n<script>\n  import { Resizable } from \"ui-library\";\n  Resizable.init(document);\n</script>"
+          "html": "<div class=\"resizable-group resizable-vertical\" style=\"height:240px;\">\n  <div class=\"resizable-panel\" data-default-size=\"50\"><div class=\"card\" style=\"height:100%;padding:var(--spacing-4);\">Panel A</div></div>\n  <div class=\"resizable-handle resizable-handle-visible\"></div>\n  <div class=\"resizable-panel\" data-default-size=\"50\"><div class=\"card\" style=\"height:100%;padding:var(--spacing-4);\">Panel B</div></div>\n</div>",
+          "code": "<div class=\"resizable-group resizable-vertical\" style=\"height:240px;\">\n  <div class=\"resizable-panel\" data-default-size=\"50\"><div class=\"card\" style=\"height:100%;padding:var(--spacing-4);\">Panel A</div></div>\n  <div class=\"resizable-handle resizable-handle-visible\"></div>\n  <div class=\"resizable-panel\" data-default-size=\"50\"><div class=\"card\" style=\"height:100%;padding:var(--spacing-4);\">Panel B</div></div>\n</div>"
         },
         "react": {
           "component": "ResizableGroup",
           "props": {
-            "className": "resizable-vertical"
+            "vertical": true
           },
-          "children": "Content",
-          "code": "import { ResizableGroup, ResizablePanel, ResizableHandle } from \"ui-library/react\";\n\n<ResizableGroup className=\"resizable-vertical\">\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>"
+          "children": null,
+          "code": "import { ResizableGroup, ResizablePanel, ResizableHandle } from \"ui-library/react\";\n\n<ResizableGroup vertical style={{ height: 240 }}>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>"
         },
         "svelte": {
           "component": "ResizableGroup",
           "props": {
-            "class": "resizable-vertical"
+            "vertical": true
           },
           "children": null,
-          "code": "<script>\n  import { ResizableGroup, ResizablePanel, ResizableHandle } from \"ui-library/svelte\";\n</script>\n\n<ResizableGroup class=\"resizable-vertical\">\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>"
-        }
-      },
-      {
-        "id": "class-resizable-handle-visible",
-        "title": "resizable-handle-visible",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"resizable-group resizable-handle-visible\" style=\"min-height:calc(var(--u) * 24);\"><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel A</div></div><div class=\"resizable-handle resizable-handle-visible\"></div><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel B</div></div></div>",
-          "code": "<div class=\"resizable-group resizable-handle-visible\" style=\"min-height:calc(var(--u) * 24);\"><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel A</div></div><div class=\"resizable-handle resizable-handle-visible\"></div><div class=\"resizable-panel\" data-default-size=\"50\"><div style=\"padding:var(--spacing-3)\">Panel B</div></div></div>\n\n<script>\n  import { Resizable } from \"ui-library\";\n  Resizable.init(document);\n</script>"
-        },
-        "react": {
-          "component": "ResizableGroup",
-          "props": {
-            "className": "resizable-handle-visible"
-          },
-          "children": "Content",
-          "code": "import { ResizableGroup, ResizablePanel, ResizableHandle } from \"ui-library/react\";\n\n<ResizableGroup className=\"resizable-handle-visible\">\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>"
-        },
-        "svelte": {
-          "component": "ResizableGroup",
-          "props": {
-            "class": "resizable-handle-visible"
-          },
-          "children": null,
-          "code": "<script>\n  import { ResizableGroup, ResizablePanel, ResizableHandle } from \"ui-library/svelte\";\n</script>\n\n<ResizableGroup class=\"resizable-handle-visible\">\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>"
+          "code": "<script>\n  import { ResizableGroup, ResizablePanel, ResizableHandle } from \"ui-library/svelte\";\n</script>\n\n<ResizableGroup vertical style=\"height:240px;\">\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>"
         }
       }
     ],

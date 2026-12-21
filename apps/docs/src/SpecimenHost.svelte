@@ -360,7 +360,7 @@
     Show toast
   </UiSvelte.Button>
 {:else if componentName === "Resizable"}
-  <UiSvelte.ResizableGroup {...props}>
+  <UiSvelte.ResizableGroup {...props} style={(props as any)?.vertical ? "height:240px;" : undefined}>
     <UiSvelte.ResizablePanel defaultSize={50}>Panel A</UiSvelte.ResizablePanel>
     <UiSvelte.ResizableHandle />
     <UiSvelte.ResizablePanel defaultSize={50}>Panel B</UiSvelte.ResizablePanel>
