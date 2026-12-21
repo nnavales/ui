@@ -779,6 +779,57 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Accordion") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Accordion", null, { __case: "base" }, "base", { frameworkClass: null });
+      addCase("multiple", null, { __case: "multiple" }, "state", { frameworkClass: null });
+      addCase("disabled", null, { __case: "disabled" }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const variant = c.react.props.__case || "base";
+        const itemsBase = [
+          { value: "one", trigger: "Section one", content: "Content one" },
+          { value: "two", trigger: "Section two", content: "Content two" },
+          { value: "three", trigger: "Section three", content: "Content three" },
+        ];
+        const itemsDisabled = [
+          { value: "one", trigger: "Section one", content: "Content one" },
+          { value: "two", trigger: "Section two (disabled)", content: "Content two", disabled: true },
+          { value: "three", trigger: "Section three", content: "Content three" },
+        ];
+        let html = "";
+        let code = "";
+        let react = "";
+        let svelte = "";
+        if (variant === "multiple") {
+          html = `<div class="accordion" data-multiple><div class="accordion-item" data-value="one" data-open><button type="button" class="accordion-trigger" aria-expanded="true">Section one</button><div class="accordion-content">Content one</div></div><div class="accordion-item" data-value="two" data-open><button type="button" class="accordion-trigger" aria-expanded="true">Section two</button><div class="accordion-content">Content two</div></div><div class="accordion-item" data-value="three"><button type="button" class="accordion-trigger" aria-expanded="false">Section three</button><div class="accordion-content" hidden>Content three</div></div></div>`;
+          code = `<div class="accordion" data-multiple>\n  <div class="accordion-item" data-value="one" data-open>\n    <button type="button" class="accordion-trigger" aria-expanded="true">Section one</button>\n    <div class="accordion-content">Content one</div>\n  </div>\n  <div class="accordion-item" data-value="two" data-open>\n    <button type="button" class="accordion-trigger" aria-expanded="true">Section two</button>\n    <div class="accordion-content">Content two</div>\n  </div>\n  <div class="accordion-item" data-value="three">\n    <button type="button" class="accordion-trigger" aria-expanded="false">Section three</button>\n    <div class="accordion-content" hidden>Content three</div>\n  </div>\n</div>`;
+          react = `import { Accordion } from "ui-library/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two", content: "Content two", open: true },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion multiple items={items} />`;
+          svelte = `<script>\n  import { Accordion } from "ui-library/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two", content: "Content two", open: true },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion multiple {items} />`;
+          c.react.props = { multiple: true, items: itemsBase.map((it) => ({ ...it, open: it.value === "one" || it.value === "two" })) };
+          c.svelte.props = { ...c.react.props };
+        } else if (variant === "disabled") {
+          html = `<div class="accordion"><div class="accordion-item" data-value="one" data-open><button type="button" class="accordion-trigger" aria-expanded="true">Section one</button><div class="accordion-content">Content one</div></div><div class="accordion-item" data-value="two"><button type="button" class="accordion-trigger" aria-expanded="false" disabled>Section two (disabled)</button><div class="accordion-content" hidden>Content two</div></div><div class="accordion-item" data-value="three"><button type="button" class="accordion-trigger" aria-expanded="false">Section three</button><div class="accordion-content" hidden>Content three</div></div></div>`;
+          code = `<div class="accordion">\n  <div class="accordion-item" data-value="one" data-open>\n    <button type="button" class="accordion-trigger" aria-expanded="true">Section one</button>\n    <div class="accordion-content">Content one</div>\n  </div>\n  <div class="accordion-item" data-value="two">\n    <button type="button" class="accordion-trigger" aria-expanded="false" disabled>Section two (disabled)</button>\n    <div class="accordion-content" hidden>Content two</div>\n  </div>\n  <div class="accordion-item" data-value="three">\n    <button type="button" class="accordion-trigger" aria-expanded="false">Section three</button>\n    <div class="accordion-content" hidden>Content three</div>\n  </div>\n</div>`;
+          react = `import { Accordion } from "ui-library/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two (disabled)", content: "Content two", disabled: true },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion items={items} />`;
+          svelte = `<script>\n  import { Accordion } from "ui-library/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two (disabled)", content: "Content two", disabled: true },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion {items} />`;
+          c.react.props = { items: itemsDisabled.map((it) => ({ ...it, open: it.value === "one" })) };
+          c.svelte.props = { ...c.react.props };
+        } else {
+          html = `<div class="accordion"><div class="accordion-item" data-value="one" data-open><button type="button" class="accordion-trigger" aria-expanded="true">Section one</button><div class="accordion-content">Content one</div></div><div class="accordion-item" data-value="two"><button type="button" class="accordion-trigger" aria-expanded="false">Section two</button><div class="accordion-content" hidden>Content two</div></div><div class="accordion-item" data-value="three"><button type="button" class="accordion-trigger" aria-expanded="false">Section three</button><div class="accordion-content" hidden>Content three</div></div></div>`;
+          code = `<div class="accordion">\n  <div class="accordion-item" data-value="one" data-open>\n    <button type="button" class="accordion-trigger" aria-expanded="true">Section one</button>\n    <div class="accordion-content">Content one</div>\n  </div>\n  <div class="accordion-item" data-value="two">\n    <button type="button" class="accordion-trigger" aria-expanded="false">Section two</button>\n    <div class="accordion-content" hidden>Content two</div>\n  </div>\n  <div class="accordion-item" data-value="three">\n    <button type="button" class="accordion-trigger" aria-expanded="false">Section three</button>\n    <div class="accordion-content" hidden>Content three</div>\n  </div>\n</div>`;
+          react = `import { Accordion } from "ui-library/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two", content: "Content two" },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion items={items} />`;
+          svelte = `<script>\n  import { Accordion } from "ui-library/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two", content: "Content two" },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion {items} />`;
+          c.react.props = { items: itemsBase.map((it) => ({ ...it, open: it.value === "one" })) };
+          c.svelte.props = { ...c.react.props };
+        }
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Attachment") {
       cases.length = 0;
       seen.clear();

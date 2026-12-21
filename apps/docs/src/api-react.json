@@ -1535,46 +1535,67 @@
     "DataTable": {
       "props": [
         {
+          "name": "DataTable",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Root. Props: `sortComparators`, `onSortChange`, `onSelectionChange`, `onRowAction`, `onLoadMore`, `children`, `className`."
+        },
+        {
+          "name": "DataTableScroll",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Scrollable region. Props: `tabIndex` (0), `role` (`\"region\"`), `children`, `className`."
+        },
+        {
+          "name": "DataTableSortButton",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sort trigger inside `th[data-sort-key]`. Props: `children`, `className`."
+        },
+        {
           "name": "sortComparators",
           "type": "Partial<Record<string, DataTableSortComparator>>",
           "optional": true,
           "defaultValue": "-",
-          "description": "Per-column comparators for client-side sorting."
+          "description": "DataTable: per-column comparators for client-side sorting."
         },
         {
           "name": "onSortChange",
           "type": "(detail: DataTableSortChangeDetail) => void",
           "optional": true,
           "defaultValue": "-",
-          "description": "Fires when sort changes."
+          "description": "DataTable: fires when sort changes."
         },
         {
           "name": "onSelectionChange",
           "type": "(detail: DataTableSelectionChangeDetail) => void",
           "optional": true,
           "defaultValue": "-",
-          "description": "Fires when row selection changes."
+          "description": "DataTable: fires when row selection changes."
         },
         {
           "name": "onRowAction",
           "type": "(detail: DataTableActionDetail) => void",
           "optional": true,
           "defaultValue": "-",
-          "description": "Fires when a row action button is clicked."
+          "description": "DataTable: fires when a row action button is clicked."
         },
         {
           "name": "onLoadMore",
           "type": "(detail: DataTableLoadMoreDetail) => void",
           "optional": true,
           "defaultValue": "-",
-          "description": "Fires when the scroll sentinel is reached."
+          "description": "DataTable: fires when the scroll sentinel is reached."
         },
         {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Table markup (`DataTableScroll`, `table`, rows)."
+          "description": "Content."
         },
         {
           "name": "className",
@@ -1582,20 +1603,6 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Additional CSS classes."
-        },
-        {
-          "name": "tabIndex",
-          "type": "number",
-          "optional": true,
-          "defaultValue": "0",
-          "description": "DataTableScroll: makes the scroll region keyboard-focusable."
-        },
-        {
-          "name": "role",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "\"region\"",
-          "description": "DataTableScroll: ARIA role for the scroll region."
         }
       ],
       "events": [
@@ -1702,46 +1709,46 @@
           "name": "items",
           "type": "readonly AccordionItem[]",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Items to render. Each item: { value?, trigger, content, open?, disabled? }."
         },
         {
           "name": "multiple",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Allows multiple items open at once."
         },
         {
           "name": "openValue",
           "type": "readonly string[] | string | null",
           "optional": true,
-          "description": "Controlled open values. Synced through the engine controller when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled open value(s)."
         },
         {
           "name": "defaultOpenValue",
           "type": "readonly string[] | string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial open value(s) when uncontrolled."
+        },
+        {
+          "name": "onChange",
+          "type": "(detail: AccordionChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when an item opens or closes."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onChange",
-          "type": "(detail: AccordionChangeDetail) => void",
-          "description": ""
-        }
-      ],
+      "events": [],
       "slots": []
     },
     "Tabs": {

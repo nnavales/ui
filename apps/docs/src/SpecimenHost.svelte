@@ -41,6 +41,10 @@
   Content two
 {/snippet}
 
+{#snippet accThree()}
+  Content three
+{/snippet}
+
 {#snippet tabOne()}
   First panel
 {/snippet}
@@ -370,13 +374,13 @@
     {children ?? `${componentName} content.`}
   </Overlay>
 {:else if componentName === "Accordion"}
-  <UiSvelte.Accordion
-    {...props}
-    items={[
-      { value: "one", trigger: "Section one", content: accOne },
-      { value: "two", trigger: "Section two", content: accTwo },
-    ]}
-  />
+  {@const rawItems = ((props as any).items ?? [
+    { value: "one", trigger: "Section one", open: true },
+    { value: "two", trigger: "Section two" },
+    { value: "three", trigger: "Section three" },
+  ]) as any[]}
+  {@const accItems = rawItems.map((it: any) => ({ ...it, content: it.value === "one" ? accOne : it.value === "two" ? accTwo : accThree }))}
+  <UiSvelte.Accordion {...props} items={accItems} />
 {:else if componentName === "Tabs"}
   <UiSvelte.Tabs
     {...props}

@@ -80,76 +80,8 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "items",
-          "type": "AccordionItemOptions[]",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "multiple",
-          "type": "boolean",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
-      "nestedOptions": {
-        "AccordionItemOptions": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "trigger",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "content",
-            "type": "string | Node",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "open",
-            "type": "boolean",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "disabled",
-            "type": "boolean",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
+      "options": [],
+      "nestedOptions": {},
       "detailFields": {
         "AccordionChangeDetail": [
           {
@@ -221,33 +153,12 @@
       ],
       "dataAttributes": [
         {
-          "name": "aria-expanded",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
           "name": "data-multiple",
           "values": [
             "false",
             "true"
           ],
           "defaultValue": "false"
-        },
-        {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-value",
-          "values": [],
-          "defaultValue": "-"
         }
       ],
       "cssVars": []
@@ -5901,42 +5812,7 @@
           "description": ""
         }
       ],
-      "nestedOptions": {
-        "SelectItemOptions": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "label",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "selected",
-            "type": "boolean",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "disabled",
-            "type": "boolean",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
+      "nestedOptions": {},
       "detailFields": {
         "SelectChangeDetail": [
           {
@@ -6828,42 +6704,7 @@
           "description": ""
         }
       ],
-      "nestedOptions": {
-        "TabsItemOptions": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "label",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "content",
-            "type": "string | Node",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "disabled",
-            "type": "boolean",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
+      "nestedOptions": {},
       "detailFields": {
         "TabsChangeDetail": [
           {
@@ -7155,26 +6996,7 @@
           "description": "Optional action button shown in the toast."
         }
       ],
-      "nestedOptions": {
-        "ToastActionOptions": [
-          {
-            "name": "children",
-            "type": "string",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "onClick",
-            "type": "() => void",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
+      "nestedOptions": {},
       "detailFields": {},
       "coreEvents": [],
       "detailTypes": [],
