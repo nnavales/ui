@@ -385,10 +385,12 @@
   <UiSvelte.Pagination>
     <UiSvelte.PaginationContent>
       <UiSvelte.PaginationItem><UiSvelte.PaginationPrevious /></UiSvelte.PaginationItem>
-      <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#">1</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
-      <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#" current>2</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
-      <UiSvelte.PaginationItem><UiSvelte.PaginationEllipsis /></UiSvelte.PaginationItem>
-      <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#">9</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
+      {#if (props as any).__case !== "simple"}
+        <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#">1</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
+        <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#" current>2</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
+        <UiSvelte.PaginationItem><UiSvelte.PaginationEllipsis /></UiSvelte.PaginationItem>
+        <UiSvelte.PaginationItem><UiSvelte.PaginationLink href="#">9</UiSvelte.PaginationLink></UiSvelte.PaginationItem>
+      {/if}
       <UiSvelte.PaginationItem><UiSvelte.PaginationNext /></UiSvelte.PaginationItem>
     </UiSvelte.PaginationContent>
   </UiSvelte.Pagination>

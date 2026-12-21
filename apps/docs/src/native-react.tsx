@@ -211,14 +211,12 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   }
   if (component === "Pagination") {
     const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
+    const simple = (spec.props as any).__case === "simple";
     return (
       <P>
         <PC>
           <PI><PP /></PI>
-          <PI><PL href="#">1</PL></PI>
-          <PI><PL href="#" current>2</PL></PI>
-          <PI><PE /></PI>
-          <PI><PL href="#">9</PL></PI>
+          {!simple ? <><PI><PL href="#">1</PL></PI><PI><PL href="#" current>2</PL></PI><PI><PE /></PI><PI><PL href="#">9</PL></PI></> : null}
           <PI><PN /></PI>
         </PC>
       </P>
@@ -509,14 +507,12 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   }
   if (component === "Pagination") {
     const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
+    const simple = (spec.props as any).__case === "simple";
     return (
       <P>
         <PC>
           <PI><PP /></PI>
-          <PI><PL href="#">1</PL></PI>
-          <PI><PL href="#" current>2</PL></PI>
-          <PI><PE /></PI>
-          <PI><PL href="#">9</PL></PI>
+          {!simple ? <><PI><PL href="#">1</PL></PI><PI><PL href="#" current>2</PL></PI><PI><PE /></PI><PI><PL href="#">9</PL></PI></> : null}
           <PI><PN /></PI>
         </PC>
       </P>
@@ -614,14 +610,12 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
   }
   if (component === "Pagination") {
     const { Pagination: P, PaginationContent: PC, PaginationItem: PI, PaginationLink: PL, PaginationPrevious: PP, PaginationNext: PN, PaginationEllipsis: PE } = UiReact as any;
+    const simple = (spec.props as any).__case === "simple";
     return (
       <P>
         <PC>
           <PI><PP /></PI>
-          <PI><PL href="#">1</PL></PI>
-          <PI><PL href="#" current>2</PL></PI>
-          <PI><PE /></PI>
-          <PI><PL href="#">9</PL></PI>
+          {!simple ? <><PI><PL href="#">1</PL></PI><PI><PL href="#" current>2</PL></PI><PI><PE /></PI><PI><PL href="#">9</PL></PI></> : null}
           <PI><PN /></PI>
         </PC>
       </P>

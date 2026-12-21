@@ -782,20 +782,26 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     if (name === "Pagination") {
       cases.length = 0;
       seen.clear();
-      addCase("Pagination", null, {}, "base", { frameworkClass: null });
+      addCase("Pagination", null, { __case: "base" }, "base", { frameworkClass: null });
+      addCase("simple", null, { __case: "simple" }, "variant", { frameworkClass: null });
       for (const c of cases) {
-        const html = `<nav class="pagination" aria-label="Pagination"><ol class="pagination-content"><li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li><li class="pagination-item"><a class="pagination-link" href="#">1</a></li><li class="pagination-item"><a class="pagination-link" href="#" aria-current="page">2</a></li><li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">…</span></li><li class="pagination-item"><a class="pagination-link" href="#">9</a></li><li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li></ol></nav>`;
-        const code = `<nav class="pagination" aria-label="Pagination">
-  <ol class="pagination-content">
-    <li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li>
-    <li class="pagination-item"><a class="pagination-link" href="#">1</a></li>
-    <li class="pagination-item"><a class="pagination-link" href="#" aria-current="page">2</a></li>
-    <li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">…</span></li>
-    <li class="pagination-item"><a class="pagination-link" href="#">9</a></li>
-    <li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li>
-  </ol>
-</nav>`;
-        const react = `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "ui-library/react";
+        const simple = c.title === "simple";
+        const html = simple
+          ? `<nav class="pagination" aria-label="Pagination"><ol class="pagination-content"><li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li><li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li></ol></nav>`
+          : `<nav class="pagination" aria-label="Pagination"><ol class="pagination-content"><li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li><li class="pagination-item"><a class="pagination-link" href="#">1</a></li><li class="pagination-item"><a class="pagination-link" href="#" aria-current="page">2</a></li><li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">…</span></li><li class="pagination-item"><a class="pagination-link" href="#">9</a></li><li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li></ol></nav>`;
+        const code = simple
+          ? `<nav class="pagination" aria-label="Pagination">\n  <ol class="pagination-content">\n    <li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li>\n    <li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li>\n  </ol>\n</nav>`
+          : `<nav class="pagination" aria-label="Pagination">\n  <ol class="pagination-content">\n    <li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li>\n    <li class="pagination-item"><a class="pagination-link" href="#">1</a></li>\n    <li class="pagination-item"><a class="pagination-link" href="#" aria-current="page">2</a></li>\n    <li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">…</span></li>\n    <li class="pagination-item"><a class="pagination-link" href="#">9</a></li>\n    <li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li>\n  </ol>\n</nav>`;
+        const react = simple
+          ? `import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from "ui-library/react";
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious /></PaginationItem>
+    <PaginationItem><PaginationNext /></PaginationItem>
+  </PaginationContent>
+</Pagination>`
+          : `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "ui-library/react";
 
 <Pagination>
   <PaginationContent>
@@ -807,7 +813,18 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
     <PaginationItem><PaginationNext /></PaginationItem>
   </PaginationContent>
 </Pagination>`;
-        const svelte = `<script>
+        const svelte = simple
+          ? `<script>
+  import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from "ui-library/svelte";
+</script>
+
+<Pagination>
+  <PaginationContent>
+    <PaginationItem><PaginationPrevious /></PaginationItem>
+    <PaginationItem><PaginationNext /></PaginationItem>
+  </PaginationContent>
+</Pagination>`
+          : `<script>
   import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "ui-library/svelte";
 </script>
 
@@ -824,8 +841,8 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.vanilla = { html, code };
         c.react.children = null;
         c.svelte.children = null;
-        c.react.props = {};
-        c.svelte.props = {};
+        c.react.props = { __case: c.title };
+        c.svelte.props = { __case: c.title };
         c.react.code = react;
         c.svelte.code = svelte;
       }

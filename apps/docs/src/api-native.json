@@ -4626,15 +4626,44 @@
         },
         "react": {
           "component": "Pagination",
-          "props": {},
+          "props": {
+            "__case": "Pagination"
+          },
           "children": null,
           "code": "import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from \"ui-library/react\";\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious /></PaginationItem>\n    <PaginationItem><PaginationLink href=\"#\">1</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink href=\"#\" current>2</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationEllipsis /></PaginationItem>\n    <PaginationItem><PaginationLink href=\"#\">9</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationNext /></PaginationItem>\n  </PaginationContent>\n</Pagination>"
         },
         "svelte": {
           "component": "Pagination",
-          "props": {},
+          "props": {
+            "__case": "Pagination"
+          },
           "children": null,
           "code": "<script>\n  import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from \"ui-library/svelte\";\n</script>\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious /></PaginationItem>\n    <PaginationItem><PaginationLink href=\"#\">1</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink href=\"#\" current>2</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationEllipsis /></PaginationItem>\n    <PaginationItem><PaginationLink href=\"#\">9</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationNext /></PaginationItem>\n  </PaginationContent>\n</Pagination>"
+        }
+      },
+      {
+        "id": "prop-case-simple",
+        "title": "simple",
+        "kind": "variant",
+        "vanilla": {
+          "html": "<nav class=\"pagination\" aria-label=\"Pagination\"><ol class=\"pagination-content\"><li class=\"pagination-item\"><button type=\"button\" class=\"pagination-previous\" aria-label=\"Previous\"></button></li><li class=\"pagination-item\"><button type=\"button\" class=\"pagination-next\" aria-label=\"Next\"></button></li></ol></nav>",
+          "code": "<nav class=\"pagination\" aria-label=\"Pagination\">\n  <ol class=\"pagination-content\">\n    <li class=\"pagination-item\"><button type=\"button\" class=\"pagination-previous\" aria-label=\"Previous\"></button></li>\n    <li class=\"pagination-item\"><button type=\"button\" class=\"pagination-next\" aria-label=\"Next\"></button></li>\n  </ol>\n</nav>"
+        },
+        "react": {
+          "component": "Pagination",
+          "props": {
+            "__case": "simple"
+          },
+          "children": null,
+          "code": "import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from \"ui-library/react\";\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious /></PaginationItem>\n    <PaginationItem><PaginationNext /></PaginationItem>\n  </PaginationContent>\n</Pagination>"
+        },
+        "svelte": {
+          "component": "Pagination",
+          "props": {
+            "__case": "simple"
+          },
+          "children": null,
+          "code": "<script>\n  import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from \"ui-library/svelte\";\n</script>\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious /></PaginationItem>\n    <PaginationItem><PaginationNext /></PaginationItem>\n  </PaginationContent>\n</Pagination>"
         }
       }
     ],
