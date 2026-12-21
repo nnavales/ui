@@ -2782,32 +2782,22 @@
           "name": "config",
           "type": "ChartConfig",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Chart configuration."
         },
         {
           "name": "canvasStyle",
           "type": "string",
           "optional": true,
-          "description": "Inline style applied to the chart canvas element after mount, for example a minHeight.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "controller",
-          "type": "import(\"../../../system/dist/esm/components/chart/chart.js\").ChartController | null",
-          "optional": true,
-          "values": [
-            "../../../system/dist/esm/components/chart/chart.js"
-          ],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Inline style applied to the chart canvas (for example minHeight)."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],

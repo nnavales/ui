@@ -2722,23 +2722,22 @@
           "name": "config",
           "type": "ChartConfig",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Chart configuration."
         },
         {
           "name": "canvasStyle",
           "type": "CSSProperties",
           "optional": true,
-          "description": "Inline styles applied to the chart canvas element after mount, for example a minHeight.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Inline styles applied to the chart canvas (for example minHeight)."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],

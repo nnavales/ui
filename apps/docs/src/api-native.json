@@ -1594,127 +1594,20 @@
         "title": "Chart",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"chart-card\" data-chart-preset=\"line\" style=\"min-height:260px;\"></div>",
-          "code": "<div class=\"chart-card\" data-chart-preset=\"line\" style=\"min-height:260px;\"></div>\n\n<script>\n  import { Chart } from \"ui-library\";\n  Chart.init(document);\n</script>"
+          "html": "<div class=\"chart-canvas\" style=\"min-height:240px\" data-chart='{\"type\":\"line\",\"data\":{\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"series\":[{\"name\":\"Visits\",\"data\":[120,200,150,80,70]}]}}'></div>",
+          "code": "<div class=\"chart-canvas\" style=\"min-height:240px\" data-chart='{\"type\":\"line\",\"data\":{\"x\":[\"Mon\",\"Tue\",\"Wed\",\"Thu\",\"Fri\"],\"series\":[{\"name\":\"Visits\",\"data\":[120,200,150,80,70]}]}}'></div>"
         },
         "react": {
           "component": "Chart",
-          "props": {
-            "config": {
-              "preset": "line",
-              "data": {
-                "labels": [
-                  "Jan",
-                  "Feb",
-                  "Mar"
-                ],
-                "series": [
-                  {
-                    "name": "Sales",
-                    "data": [
-                      40,
-                      65,
-                      50
-                    ]
-                  }
-                ]
-              }
-            }
-          },
+          "props": {},
           "children": null,
-          "code": "import { Chart } from \"ui-library/react\";\n\n<Chart config={{\"preset\":\"line\",\"data\":{\"labels\":[\"Jan\",\"Feb\",\"Mar\"],\"series\":[{\"name\":\"Sales\",\"data\":[40,65,50]}]}}} />"
+          "code": "import { Chart } from \"ui-library/react\";\n\n<Chart\n  canvasStyle={{ minHeight: 240 }}\n  config={{\n    type: \"line\",\n    data: {\n      x: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"],\n      series: [{ name: \"Visits\", data: [120, 200, 150, 80, 70] }],\n    },\n  }}\n/>"
         },
         "svelte": {
           "component": "Chart",
-          "props": {
-            "config": {
-              "preset": "line",
-              "data": {
-                "labels": [
-                  "Jan",
-                  "Feb",
-                  "Mar"
-                ],
-                "series": [
-                  {
-                    "name": "Sales",
-                    "data": [
-                      40,
-                      65,
-                      50
-                    ]
-                  }
-                ]
-              }
-            }
-          },
+          "props": {},
           "children": null,
-          "code": "<script>\n  import { Chart } from \"ui-library/svelte\";\n</script>\n\n<Chart config={{\"preset\":\"line\",\"data\":{\"labels\":[\"Jan\",\"Feb\",\"Mar\"],\"series\":[{\"name\":\"Sales\",\"data\":[40,65,50]}]}}} />"
-        }
-      },
-      {
-        "id": "class-chart-card-error",
-        "title": "chart-card-error",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"chart-card chart-card-error\" data-chart-preset=\"line\" style=\"min-height:260px;\"></div>",
-          "code": "<div class=\"chart-card chart-card-error\" data-chart-preset=\"line\" style=\"min-height:260px;\"></div>\n\n<script>\n  import { Chart } from \"ui-library\";\n  Chart.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Chart",
-          "props": {
-            "config": {
-              "preset": "line",
-              "data": {
-                "labels": [
-                  "Jan",
-                  "Feb",
-                  "Mar"
-                ],
-                "series": [
-                  {
-                    "name": "Sales",
-                    "data": [
-                      40,
-                      65,
-                      50
-                    ]
-                  }
-                ]
-              }
-            },
-            "className": "chart-card-error"
-          },
-          "children": null,
-          "code": "import { Chart } from \"ui-library/react\";\n\n<Chart config={{\"preset\":\"line\",\"data\":{\"labels\":[\"Jan\",\"Feb\",\"Mar\"],\"series\":[{\"name\":\"Sales\",\"data\":[40,65,50]}]}}} className=\"chart-card-error\" />"
-        },
-        "svelte": {
-          "component": "Chart",
-          "props": {
-            "config": {
-              "preset": "line",
-              "data": {
-                "labels": [
-                  "Jan",
-                  "Feb",
-                  "Mar"
-                ],
-                "series": [
-                  {
-                    "name": "Sales",
-                    "data": [
-                      40,
-                      65,
-                      50
-                    ]
-                  }
-                ]
-              }
-            },
-            "class": "chart-card-error"
-          },
-          "children": null,
-          "code": "<script>\n  import { Chart } from \"ui-library/svelte\";\n</script>\n\n<Chart config={{\"preset\":\"line\",\"data\":{\"labels\":[\"Jan\",\"Feb\",\"Mar\"],\"series\":[{\"name\":\"Sales\",\"data\":[40,65,50]}]}}} class=\"chart-card-error\" />"
+          "code": "<script>\n  import { Chart } from \"ui-library/svelte\";\n</script>\n\n<Chart\n  canvasStyle=\"min-height:240px\"\n  config={{\n    type: \"line\",\n    data: {\n      x: [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"],\n      series: [{ name: \"Visits\", data: [120, 200, 150, 80, 70] }],\n    },\n  }}\n/>"
         }
       }
     ],

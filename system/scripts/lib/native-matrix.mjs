@@ -1030,6 +1030,47 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "Chart") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Chart", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const react = `import { Chart } from "ui-library/react";
+
+<Chart
+  canvasStyle={{ minHeight: 240 }}
+  config={{
+    type: "line",
+    data: {
+      x: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      series: [{ name: "Visits", data: [120, 200, 150, 80, 70] }],
+    },
+  }}
+/>`;
+        const svelte = `<script>
+  import { Chart } from "ui-library/svelte";
+</script>
+
+<Chart
+  canvasStyle="min-height:240px"
+  config={{
+    type: "line",
+    data: {
+      x: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      series: [{ name: "Visits", data: [120, 200, 150, 80, 70] }],
+    },
+  }}
+/>`;
+        const html = `<div class="chart-canvas" style="min-height:240px" data-chart='{"type":"line","data":{"x":["Mon","Tue","Wed","Thu","Fri"],"series":[{"name":"Visits","data":[120,200,150,80,70]}]}}'></div>`;
+        c.vanilla = { html, code: html };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "DatePicker") {
       cases.length = 0;
       seen.clear();

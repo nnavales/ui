@@ -1458,168 +1458,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "title",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Card title. Passing it (or any other chrome option) adds the card header."
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "legend",
-          "type": "boolean",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Render the interactive legend strip."
-        },
-        {
-          "name": "expand",
-          "type": "boolean",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Add the fullscreen button."
-        },
-        {
-          "name": "labels",
-          "type": "boolean",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Show data labels on series that support them (bar, pie)."
-        },
-        {
-          "name": "barWidth",
-          "type": "number | string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Bar thickness (px or category percentage). Overrides the slim default cap."
-        },
-        {
-          "name": "colors",
-          "type": "TokenOverrides | null",
-          "values": [],
-          "optional": true,
-          "defaultValue": "null",
-          "description": "Override theme color tokens by name, e.g. { chart1: \"#f00\" }."
-        },
-        {
-          "name": "palette",
-          "type": "string[] | null",
-          "values": [],
-          "optional": true,
-          "defaultValue": "null",
-          "description": "Replace the categorical palette."
-        },
-        {
-          "name": "card",
-          "type": "boolean",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Force or suppress the card surface. Chrome still depends on header options."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Extra classes for the card root."
-        },
-        {
-          "name": "controls",
-          "type": "ChartControl[]",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "onControlChange",
-          "type": "(change: ChartControlChange) => ChartConfigPatch | void",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "preset",
-          "type": "string",
-          "values": [],
-          "optional": false,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "data",
-          "type": "ChartData",
-          "values": [],
-          "optional": false,
-          "defaultValue": "null",
-          "description": ""
-        },
-        {
-          "name": "option",
-          "type": "never",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "value",
-          "type": "string | number",
-          "values": [],
-          "optional": false,
-          "defaultValue": "\"\"",
-          "description": ""
-        },
-        {
-          "name": "label",
-          "type": "string | number",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "showLabels",
-          "type": "boolean",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Show data labels inside charts when supported (bar/pie). Default false."
-        },
-        {
-          "name": "header",
-          "type": "ChartCardOptions | boolean | null",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "trigger",
-          "type": "HTMLElement | null",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {
         "ControlChangeDetail": [
@@ -1692,19 +1531,6 @@
         "chart-canvas",
         "chart-card",
         "chart-card-canvas",
-        "chart-card-control",
-        "chart-card-control-label",
-        "chart-card-controls",
-        "chart-card-desc",
-        "chart-card-error",
-        "chart-card-expand",
-        "chart-card-header",
-        "chart-card-legend",
-        "chart-card-legend-item",
-        "chart-card-legend-strip",
-        "chart-card-modal",
-        "chart-card-modal-panel",
-        "chart-card-title",
         "chart-chrome"
       ],
       "classes": [
@@ -1712,11 +1538,6 @@
           "name": "chart-card",
           "kind": "Base",
           "description": "ECharts chart mounted by the engine into an empty container."
-        },
-        {
-          "name": "chart-card-error",
-          "kind": "State",
-          "description": "Error state."
         },
         {
           "name": "chart-canvas",
@@ -1729,66 +1550,6 @@
           "description": "Canvas part of Chart."
         },
         {
-          "name": "chart-card-control",
-          "kind": "Part",
-          "description": "Control part of Chart."
-        },
-        {
-          "name": "chart-card-control-label",
-          "kind": "Part",
-          "description": "Control label part of Chart."
-        },
-        {
-          "name": "chart-card-controls",
-          "kind": "Part",
-          "description": "Controls part of Chart."
-        },
-        {
-          "name": "chart-card-desc",
-          "kind": "Part",
-          "description": "Desc part of Chart."
-        },
-        {
-          "name": "chart-card-expand",
-          "kind": "Part",
-          "description": "Expand part of Chart."
-        },
-        {
-          "name": "chart-card-header",
-          "kind": "Part",
-          "description": "Header part of Chart."
-        },
-        {
-          "name": "chart-card-legend",
-          "kind": "Part",
-          "description": "Legend part of Chart."
-        },
-        {
-          "name": "chart-card-legend-item",
-          "kind": "Part",
-          "description": "Legend item part of Chart."
-        },
-        {
-          "name": "chart-card-legend-strip",
-          "kind": "Part",
-          "description": "Legend strip part of Chart."
-        },
-        {
-          "name": "chart-card-modal",
-          "kind": "Part",
-          "description": "Modal part of Chart."
-        },
-        {
-          "name": "chart-card-modal-panel",
-          "kind": "Part",
-          "description": "Modal panel part of Chart."
-        },
-        {
-          "name": "chart-card-title",
-          "kind": "Part",
-          "description": "Title part of Chart."
-        },
-        {
           "name": "chart-chrome",
           "kind": "Part",
           "description": "Chart chrome part of Chart."
@@ -1796,25 +1557,12 @@
       ],
       "dataAttributes": [
         {
-          "name": "aria-pressed",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
           "name": "data-chart",
           "values": [],
           "defaultValue": "-"
         },
         {
           "name": "data-chart-config",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "data-value",
           "values": [],
           "defaultValue": "-"
         }

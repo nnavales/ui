@@ -1274,6 +1274,15 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.Chart) {
+  reactComponents.Chart.props = [
+    { name: "config", type: "ChartConfig", optional: false, defaultValue: "-", description: "Chart configuration." },
+    { name: "canvasStyle", type: "CSSProperties", optional: true, defaultValue: "-", description: "Inline styles applied to the chart canvas (for example minHeight)." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Chart.events = [];
+  reactComponents.Chart.slots = [];
+}
 if (reactComponents.DatePicker) {
   reactComponents.DatePicker.props = [
     { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
@@ -1615,6 +1624,15 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.Chart) {
+  reactComponents.Chart.props = [
+    { name: "config", type: "ChartConfig", optional: false, defaultValue: "-", description: "Chart configuration." },
+    { name: "canvasStyle", type: "CSSProperties", optional: true, defaultValue: "-", description: "Inline styles applied to the chart canvas (for example minHeight)." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Chart.events = [];
+  reactComponents.Chart.slots = [];
+}
 if (reactComponents.DatePicker) {
   reactComponents.DatePicker.props = [
     { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
@@ -1739,6 +1757,15 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.Chart) {
+  svelteComponents.Chart.props = [
+    { name: "config", type: "ChartConfig", optional: false, defaultValue: "-", description: "Chart configuration." },
+    { name: "canvasStyle", type: "string", optional: true, defaultValue: "-", description: "Inline style applied to the chart canvas (for example minHeight)." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Chart.events = [];
+  svelteComponents.Chart.slots = [];
 }
 if (svelteComponents.DatePicker) {
   svelteComponents.DatePicker.props = [
@@ -2154,6 +2181,13 @@ for (const c of Object.values(components)) {
   if (c.name === "DatePicker") {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "aria-pressed", "data-open", "data-mode"].includes(a.name));
+  }
+  if (c.name === "Chart") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed", "data-value"].includes(a.name));
+    const hidden = new Set(["chart-card-error", "chart-card-control", "chart-card-control-label", "chart-card-controls", "chart-card-desc", "chart-card-expand", "chart-card-header", "chart-card-legend", "chart-card-legend-item", "chart-card-legend-strip", "chart-card-modal", "chart-card-modal-panel", "chart-card-title"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }
   if (c.name === "NavigationMenu") {
     const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);
