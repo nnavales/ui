@@ -475,7 +475,8 @@ const uniquifyIds = (container: HTMLElement): void => {
 };
 
 const initVanillaContainer = (container: HTMLElement, componentName: string): void => {
-  const api = (uiLibrary as Record<string, unknown>)[componentName] as
+  const apiName = (componentName === "Tooltip" || componentName === "HoverCard") ? "Popover" : componentName;
+  const api = (uiLibrary as Record<string, unknown>)[apiName] as
     | { init?: (root: ParentNode) => unknown; destroy?: (root: ParentNode) => unknown; create?: (el: Element, opts: unknown) => unknown; mount?: (target: HTMLElement, config: unknown) => unknown }
     | undefined;
 
