@@ -224,24 +224,7 @@
           "description": ""
         }
       ],
-      "options": [
-        {
-          "name": "accent",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": ""
-        }
-      ],
+      "options": [],
       "nestedOptions": {},
       "detailFields": {},
       "coreEvents": [],
@@ -255,10 +238,7 @@
       ],
       "cssClasses": [
         "ambient-background-content",
-        "hero",
-        "layer",
-        "layer-grid",
-        "layer-shader"
+        "hero"
       ],
       "classes": [
         {
@@ -270,21 +250,6 @@
           "name": "ambient-background-content",
           "kind": "Part",
           "description": "Ambient background content part of AmbientBackground."
-        },
-        {
-          "name": "layer",
-          "kind": "Part",
-          "description": "Layer part of AmbientBackground."
-        },
-        {
-          "name": "layer-grid",
-          "kind": "Part",
-          "description": "Layer grid part of AmbientBackground."
-        },
-        {
-          "name": "layer-shader",
-          "kind": "Part",
-          "description": "Layer shader part of AmbientBackground."
         }
       ],
       "dataAttributes": [

@@ -201,20 +201,20 @@
         "title": "AmbientBackground",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"hero\" style=\"min-height:calc(var(--u) * 40);\"><div class=\"hero-content\"><p class=\"heading-3\">Ambient Background</p><p class=\"caption\">Subtle motion backdrop.</p></div></div>",
-          "code": "<div class=\"hero\" style=\"min-height:calc(var(--u) * 40);\"><div class=\"hero-content\"><p class=\"heading-3\">Ambient Background</p><p class=\"caption\">Subtle motion backdrop.</p></div></div>\n\n<script>\n  import { AmbientBackground } from \"ui-library\";\n  AmbientBackground.init(document);\n</script>"
+          "html": "<section class=\"hero\" data-accent=\"var(--primary)\" style=\"min-height:180px;padding:var(--spacing-8);\">\n  <div class=\"ambient-background-content stack\">\n    <h2 class=\"heading-3\">Ambient background</h2>\n    <p class=\"muted\">Animated backdrop layers.</p>\n  </div>\n</section>",
+          "code": "<section class=\"hero\" data-accent=\"var(--primary)\" style=\"min-height:180px;padding:var(--spacing-8);\">\n  <div class=\"ambient-background-content stack\">\n    <h2 class=\"heading-3\">Ambient background</h2>\n    <p class=\"muted\">Animated backdrop layers.</p>\n  </div>\n</section>"
         },
         "react": {
           "component": "AmbientBackground",
           "props": {},
-          "children": "Ambient background hero",
-          "code": "import { AmbientBackground } from \"ui-library/react\";\n\n<AmbientBackground>Ambient background hero</AmbientBackground>"
+          "children": null,
+          "code": "import { AmbientBackground } from \"ui-library/react\";\n\n<AmbientBackground accent=\"var(--primary)\" style={{ minHeight: 180, padding: \"var(--spacing-8)\" }}>\n  <div className=\"ambient-background-content stack\">\n    <h2 className=\"heading-3\">Ambient background</h2>\n    <p className=\"muted\">Animated backdrop layers.</p>\n  </div>\n</AmbientBackground>"
         },
         "svelte": {
           "component": "AmbientBackground",
           "props": {},
-          "children": "Ambient background hero",
-          "code": "<script>\n  import { AmbientBackground } from \"ui-library/svelte\";\n</script>\n\n<AmbientBackground>Ambient background hero</AmbientBackground>"
+          "children": null,
+          "code": "<script>\n  import { AmbientBackground } from \"ui-library/svelte\";\n</script>\n\n<AmbientBackground accent=\"var(--primary)\" style=\"min-height:180px;padding:var(--spacing-8);\">\n  <div class=\"ambient-background-content stack\">\n    <h2 class=\"heading-3\">Ambient background</h2>\n    <p class=\"muted\">Animated backdrop layers.</p>\n  </div>\n</AmbientBackground>"
         }
       }
     ],

@@ -1030,6 +1030,45 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "AmbientBackground") {
+      cases.length = 0;
+      seen.clear();
+      addCase("AmbientBackground", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<section class="hero" data-accent="var(--primary)" style="min-height:180px;padding:var(--spacing-8);">
+  <div class="ambient-background-content stack">
+    <h2 class="heading-3">Ambient background</h2>
+    <p class="muted">Animated backdrop layers.</p>
+  </div>
+</section>`;
+        const code = html;
+        const react = `import { AmbientBackground } from "ui-library/react";
+
+<AmbientBackground accent="var(--primary)" style={{ minHeight: 180, padding: "var(--spacing-8)" }}>
+  <div className="ambient-background-content stack">
+    <h2 className="heading-3">Ambient background</h2>
+    <p className="muted">Animated backdrop layers.</p>
+  </div>
+</AmbientBackground>`;
+        const svelte = `<script>
+  import { AmbientBackground } from "ui-library/svelte";
+</script>
+
+<AmbientBackground accent="var(--primary)" style="min-height:180px;padding:var(--spacing-8);">
+  <div class="ambient-background-content stack">
+    <h2 class="heading-3">Ambient background</h2>
+    <p class="muted">Animated backdrop layers.</p>
+  </div>
+</AmbientBackground>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Resizable") {
       cases.length = 0;
       seen.clear();

@@ -1274,6 +1274,15 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.AmbientBackground) {
+  reactComponents.AmbientBackground.props = [
+    { name: "accent", type: "string | null", optional: true, defaultValue: "-", description: "Accent color used by the background layers." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content rendered above the background." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.AmbientBackground.events = [];
+  reactComponents.AmbientBackground.slots = [];
+}
 if (reactComponents.Resizable) {
   reactComponents.Resizable.props = [
     { name: "ResizableGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Group container. Props: `vertical`, `children`, `className`." },
@@ -1649,6 +1658,15 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.AmbientBackground) {
+  reactComponents.AmbientBackground.props = [
+    { name: "accent", type: "string | null", optional: true, defaultValue: "-", description: "Accent color used by the background layers." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content rendered above the background." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.AmbientBackground.events = [];
+  reactComponents.AmbientBackground.slots = [];
+}
 if (reactComponents.Resizable) {
   reactComponents.Resizable.props = [
     { name: "ResizableGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Group container. Props: `vertical`, `children`, `className`." },
@@ -1807,6 +1825,15 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.AmbientBackground) {
+  svelteComponents.AmbientBackground.props = [
+    { name: "accent", type: "string | null", optional: true, defaultValue: "-", description: "Accent color used by the background layers." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content rendered above the background." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.AmbientBackground.events = [];
+  svelteComponents.AmbientBackground.slots = [];
 }
 if (svelteComponents.Resizable) {
   svelteComponents.Resizable.props = [
@@ -2274,6 +2301,12 @@ for (const c of Object.values(components)) {
   if (c.name === "Resizable") {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-dragging"].includes(a.name));
+  }
+  if (c.name === "AmbientBackground") {
+    c.options = [];
+    const hidden = new Set(["layer", "layer-grid", "layer-shader"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }
   if (c.name === "NavigationMenu") {
     const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);

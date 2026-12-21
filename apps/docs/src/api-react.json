@@ -2852,24 +2852,26 @@
           "name": "accent",
           "type": "string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Accent color used by the background layers."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered above the background."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "children",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "Mermaid": {
       "props": [

@@ -2915,22 +2915,22 @@
           "name": "accent",
           "type": "string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Accent color used by the background layers."
         },
         {
-          "name": "controller",
-          "type": "ElementController<AmbientComponent, HTMLElement>",
+          "name": "children",
+          "type": "Snippet",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Content rendered above the background."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
