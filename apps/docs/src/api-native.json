@@ -5628,8 +5628,8 @@
         "title": "CodeBlock",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n  </div>\n</div>",
-          "code": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n  </div>\n</div>"
+          "html": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n  </pre>\n</div>",
+          "code": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n  </pre>\n</div>"
         },
         "react": {
           "component": "CodeBlock",
@@ -5654,40 +5654,11 @@
       },
       {
         "id": "prop-",
-        "title": "With filename",
-        "kind": "example",
-        "vanilla": {
-          "html": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">user.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n  </div>\n</div>",
-          "code": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">user.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n  </div>\n</div>"
-        },
-        "react": {
-          "component": "CodeBlock",
-          "props": {
-            "code": "type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}",
-            "language": "ts",
-            "filename": "user.ts"
-          },
-          "children": null,
-          "code": "import { CodeBlock } from \"ui-library/react\";\n\n<CodeBlock filename=\"user.ts\" language=\"ts\" code={`type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return \\`Hello, ${user.name}\\`;\n}`} />"
-        },
-        "svelte": {
-          "component": "CodeBlock",
-          "props": {
-            "code": "type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}",
-            "language": "ts",
-            "filename": "user.ts"
-          },
-          "children": null,
-          "code": "<script>\n  import { CodeBlock } from \"ui-library/svelte\";\n</script>\n\n<CodeBlock filename=\"user.ts\" language=\"ts\" code={`type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return \\`Hello, ${user.name}\\`;\n}`} />"
-        }
-      },
-      {
-        "id": "prop-",
         "title": "Line numbers",
         "kind": "example",
         "vanilla": {
-          "html": "<div class=\"code-block line-numbers\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n  </div>\n</div>",
-          "code": "<div class=\"code-block line-numbers\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n  </div>\n</div>"
+          "html": "<div class=\"code-block line-numbers\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n  </pre>\n</div>",
+          "code": "<div class=\"code-block line-numbers\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n  </pre>\n</div>"
         },
         "react": {
           "component": "CodeBlock",
@@ -5717,8 +5688,8 @@
         "title": "Highlighted lines",
         "kind": "example",
         "vanilla": {
-          "html": "<div class=\"code-block line-numbers\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n      <div class=\"line-highlight\" data-line=\"2-4\"></div>\n  </div>\n</div>",
-          "code": "<div class=\"code-block line-numbers\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n      <div class=\"line-highlight\" data-line=\"2-4\"></div>\n  </div>\n</div>"
+          "html": "<div class=\"code-block line-numbers\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n    <div class=\"line-highlight\" data-line=\"2-4\"></div>\n  </pre>\n</div>",
+          "code": "<div class=\"code-block line-numbers\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">greet.ts</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n    <div class=\"line-highlight\" data-line=\"2-4\"></div>\n  </pre>\n</div>"
         },
         "react": {
           "component": "CodeBlock",
@@ -5747,11 +5718,73 @@
       },
       {
         "id": "prop-",
+        "title": "No header",
+        "kind": "example",
+        "vanilla": {
+          "html": "<div class=\"code-block no-header\">\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n  </pre>\n</div>",
+          "code": "<div class=\"code-block no-header\">\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n  </pre>\n</div>"
+        },
+        "react": {
+          "component": "CodeBlock",
+          "props": {
+            "code": "type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}",
+            "language": "ts",
+            "header": false,
+            "copy": false
+          },
+          "children": null,
+          "code": "import { CodeBlock } from \"ui-library/react\";\n\n<CodeBlock language=\"ts\" header={false} copy={false} code={`type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return \\`Hello, ${user.name}\\`;\n}`} />"
+        },
+        "svelte": {
+          "component": "CodeBlock",
+          "props": {
+            "code": "type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}",
+            "language": "ts",
+            "header": false,
+            "copy": false
+          },
+          "children": null,
+          "code": "<script>\n  import { CodeBlock } from \"ui-library/svelte\";\n</script>\n\n<CodeBlock language=\"ts\" header={false} copy={false} code={`type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return \\`Hello, ${user.name}\\`;\n}`} />"
+        }
+      },
+      {
+        "id": "prop-",
+        "title": "No copy",
+        "kind": "example",
+        "vanilla": {
+          "html": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">terminal</span>\n    \n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-bash\">npm install ui-library\nnpm run dev</code>\n  </pre>\n</div>",
+          "code": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">terminal</span>\n    \n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-bash\">npm install ui-library\nnpm run dev</code>\n  </pre>\n</div>"
+        },
+        "react": {
+          "component": "CodeBlock",
+          "props": {
+            "code": "npm install ui-library\nnpm run dev",
+            "language": "bash",
+            "filename": "terminal",
+            "copy": false
+          },
+          "children": null,
+          "code": "import { CodeBlock } from \"ui-library/react\";\n\n<CodeBlock filename=\"terminal\" language=\"bash\" copy={false} code={`npm install ui-library\nnpm run dev`} />"
+        },
+        "svelte": {
+          "component": "CodeBlock",
+          "props": {
+            "code": "npm install ui-library\nnpm run dev",
+            "language": "bash",
+            "filename": "terminal",
+            "copy": false
+          },
+          "children": null,
+          "code": "<script>\n  import { CodeBlock } from \"ui-library/svelte\";\n</script>\n\n<CodeBlock filename=\"terminal\" language=\"bash\" copy={false} code={`npm install ui-library\nnpm run dev`} />"
+        }
+      },
+      {
+        "id": "prop-",
         "title": "Bash",
         "kind": "example",
         "vanilla": {
-          "html": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">terminal</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-bash\">npm install ui-library\nnpm run dev</code></pre>\n  </div>\n</div>",
-          "code": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">terminal</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-bash\">npm install ui-library\nnpm run dev</code></pre>\n  </div>\n</div>"
+          "html": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">terminal</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-bash\">npm install ui-library\nnpm run dev</code>\n  </pre>\n</div>",
+          "code": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">terminal</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-bash\">npm install ui-library\nnpm run dev</code>\n  </pre>\n</div>"
         },
         "react": {
           "component": "CodeBlock",
@@ -5779,8 +5812,8 @@
         "title": "JSON",
         "kind": "example",
         "vanilla": {
-          "html": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">package.json</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-json\">{\n  \"name\": \"ui-library\",\n  \"version\": \"1.0.0\",\n  \"private\": true\n}</code></pre>\n  </div>\n</div>",
-          "code": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">package.json</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-json\">{\n  \"name\": \"ui-library\",\n  \"version\": \"1.0.0\",\n  \"private\": true\n}</code></pre>\n  </div>\n</div>"
+          "html": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">package.json</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-json\">{\n  \"name\": \"ui-library\",\n  \"version\": \"1.0.0\",\n  \"private\": true\n}</code>\n  </pre>\n</div>",
+          "code": "<div class=\"code-block\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">package.json</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-json\">{\n  \"name\": \"ui-library\",\n  \"version\": \"1.0.0\",\n  \"private\": true\n}</code>\n  </pre>\n</div>"
         },
         "react": {
           "component": "CodeBlock",
@@ -5808,8 +5841,8 @@
         "title": "Collapsed",
         "kind": "example",
         "vanilla": {
-          "html": "<div class=\"code-block line-numbers\" style=\"--code-block-collapsed-height:120px\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">long.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}\n\ntype User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}\n\ntype User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n  </div>\n</div>",
-          "code": "<div class=\"code-block line-numbers\" style=\"--code-block-collapsed-height:120px\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">long.ts</span>\n    <button type=\"button\" class=\"code-block-copy\">Copy</button>\n  </div>\n  <div class=\"code-block-content\">\n    <pre><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}\n\ntype User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}\n\ntype User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code></pre>\n  </div>\n</div>"
+          "html": "<div class=\"code-block line-numbers\" style=\"--code-block-collapsed-height:120px\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">long.ts</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}\n\ntype User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}\n\ntype User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n  </pre>\n</div>",
+          "code": "<div class=\"code-block line-numbers\" style=\"--code-block-collapsed-height:120px\">\n  <div class=\"code-block-header\">\n    <span class=\"code-block-filename\">long.ts</span>\n    <button type=\"button\" class=\"code-block-copy\" aria-label=\"Copy code\"></button>\n  </div>\n  <pre class=\"code-block-content\"><code class=\"language-ts\">type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}\n\ntype User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}\n\ntype User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return `Hello, ${user.name}`;\n}</code>\n  </pre>\n</div>"
         },
         "react": {
           "component": "CodeBlock",

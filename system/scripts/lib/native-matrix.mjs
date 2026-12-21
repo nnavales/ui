@@ -1862,36 +1862,43 @@ const [open, setOpen] = useState(false);
       const codeBash = `npm install ui-library\nnpm run dev`;
       const codeJson = `{\n  "name": "ui-library",\n  "version": "1.0.0",\n  "private": true\n}`;
       const items = [
-        { title: "CodeBlock", kind: "base", lang: "ts", filename: "greet.ts", codeText: codeTs, lineNumbers: false, highlight: "", collapsed: "" },
-        { title: "With filename", kind: "example", lang: "ts", filename: "user.ts", codeText: codeTs, lineNumbers: false, highlight: "", collapsed: "" },
-        { title: "Line numbers", kind: "example", lang: "ts", filename: "greet.ts", codeText: codeTs, lineNumbers: true, highlight: "", collapsed: "" },
-        { title: "Highlighted lines", kind: "example", lang: "ts", filename: "greet.ts", codeText: codeTs, lineNumbers: true, highlight: "2-4", collapsed: "" },
-        { title: "Bash", kind: "example", lang: "bash", filename: "terminal", codeText: codeBash, lineNumbers: false, highlight: "", collapsed: "" },
-        { title: "JSON", kind: "example", lang: "json", filename: "package.json", codeText: codeJson, lineNumbers: false, highlight: "", collapsed: "" },
-        { title: "Collapsed", kind: "example", lang: "ts", filename: "long.ts", codeText: codeTs + "\n\n" + codeTs + "\n\n" + codeTs, lineNumbers: true, highlight: "", collapsed: "120px" },
+        { title: "CodeBlock", kind: "base", lang: "ts", filename: "greet.ts", codeText: codeTs, lineNumbers: false, highlight: "", collapsed: "", header: true, copy: true },
+        { title: "Line numbers", kind: "example", lang: "ts", filename: "greet.ts", codeText: codeTs, lineNumbers: true, highlight: "", collapsed: "", header: true, copy: true },
+        { title: "Highlighted lines", kind: "example", lang: "ts", filename: "greet.ts", codeText: codeTs, lineNumbers: true, highlight: "2-4", collapsed: "", header: true, copy: true },
+        { title: "No header", kind: "example", lang: "ts", filename: "", codeText: codeTs, lineNumbers: false, highlight: "", collapsed: "", header: false, copy: false },
+
+        { title: "No copy", kind: "example", lang: "bash", filename: "terminal", codeText: codeBash, lineNumbers: false, highlight: "", collapsed: "", header: true, copy: false },
+        { title: "Bash", kind: "example", lang: "bash", filename: "terminal", codeText: codeBash, lineNumbers: false, highlight: "", collapsed: "", header: true, copy: true },
+        { title: "JSON", kind: "example", lang: "json", filename: "package.json", codeText: codeJson, lineNumbers: false, highlight: "", collapsed: "", header: true, copy: true },
+        { title: "Collapsed", kind: "example", lang: "ts", filename: "long.ts", codeText: codeTs + "\n\n" + codeTs + "\n\n" + codeTs, lineNumbers: true, highlight: "", collapsed: "120px", header: true, copy: true },
       ];
       for (const item of items) {
         seen.clear();
         addCase(item.title, null, {}, item.kind, { frameworkClass: null });
         const c = cases[cases.length - 1];
         const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-        const cls = ["code-block", item.lineNumbers ? "line-numbers" : ""].filter(Boolean).join(" ");
+        const cls = ["code-block", item.lineNumbers ? "line-numbers" : "", (!item.header ? "no-header" : "")].filter(Boolean).join(" ");
         const style = item.collapsed ? ` style="--code-block-collapsed-height:${item.collapsed}"` : "";
         const dataLine = item.highlight ? ` data-line="${item.highlight}"` : "";
-        const header = item.filename ? `\n  <div class="code-block-header">\n    <span class="code-block-filename">${esc(item.filename)}</span>\n    <button type="button" class="code-block-copy">Copy</button>\n  </div>` : "";
-        const hl = item.highlight ? `\n      <div class="line-highlight"${dataLine}></div>` : "";
+        let header = "";
+        if (item.header) {
+          header = `\n  <div class="code-block-header">\n    ${item.filename ? `<span class="code-block-filename">${esc(item.filename)}</span>` : "<span></span>"}\n    ${item.copy ? `<button type="button" class="code-block-copy" aria-label="Copy code"></button>` : ""}
+  </div>`;
+        } else if (item.copy) {
+          header = `\n  <button type="button" class="code-block-copy" aria-label="Copy code"></button>`;
+        }
+        const hl = item.highlight ? `\n    <div class="line-highlight"${dataLine}></div>` : "";
         const html = `<div class="${cls}"${style}>${header}
-  <div class="code-block-content">
-    <pre><code class="language-${item.lang}">${esc(item.codeText)}</code></pre>${hl}
-  </div>
+  <pre class="code-block-content"><code class="language-${item.lang}">${esc(item.codeText)}</code>${hl}
+  </pre>
 </div>`;
-        const react = `import { CodeBlock } from "ui-library/react";\n\n<CodeBlock${item.filename ? ` filename=\"${item.filename}\"` : ""} language=\"${item.lang}\"${item.lineNumbers ? " lineNumbers" : ""}${item.highlight ? ` highlight=\"${item.highlight}\"` : ""}${item.collapsed ? ` collapsedHeight={120}` : ""} code={\`${item.codeText.replace(/`/g, "\\`")}\`} />`;
-        const svelte = `<script>\n  import { CodeBlock } from "ui-library/svelte";\n</script>\n\n<CodeBlock${item.filename ? ` filename=\"${item.filename}\"` : ""} language=\"${item.lang}\"${item.lineNumbers ? " lineNumbers" : ""}${item.highlight ? ` highlight=\"${item.highlight}\"` : ""}${item.collapsed ? ` collapsedHeight=\"120px\"` : ""} code={\`${item.codeText.replace(/`/g, "\\`")}\`} />`;
+        const react = `import { CodeBlock } from "ui-library/react";\n\n<CodeBlock${item.filename ? ` filename=\"${item.filename}\"` : ""} language=\"${item.lang}\"${item.lineNumbers ? " lineNumbers" : ""}${item.highlight ? ` highlight=\"${item.highlight}\"` : ""}${item.collapsed ? ` collapsedHeight={120}` : ""}${item.header === false ? " header={false}" : ""}${item.copy === false ? " copy={false}" : ""} code={\`${item.codeText.replace(/`/g, "\\`")}\`} />`;
+        const svelte = `<script>\n  import { CodeBlock } from "ui-library/svelte";\n</script>\n\n<CodeBlock${item.filename ? ` filename=\"${item.filename}\"` : ""} language=\"${item.lang}\"${item.lineNumbers ? " lineNumbers" : ""}${item.highlight ? ` highlight=\"${item.highlight}\"` : ""}${item.collapsed ? ` collapsedHeight=\"120px\"` : ""}${item.header === false ? " header={false}" : ""}${item.copy === false ? " copy={false}" : ""} code={\`${item.codeText.replace(/`/g, "\\`")}\`} />`;
         c.vanilla = { html, code: html };
         c.react.children = null;
         c.svelte.children = null;
-        c.react.props = { code: item.codeText, language: item.lang, ...(item.filename ? { filename: item.filename } : {}), ...(item.lineNumbers ? { lineNumbers: true } : {}), ...(item.highlight ? { highlight: item.highlight } : {}), ...(item.collapsed ? { collapsedHeight: 120 } : {}) };
-        c.svelte.props = { code: item.codeText, language: item.lang, ...(item.filename ? { filename: item.filename } : {}), ...(item.lineNumbers ? { lineNumbers: true } : {}), ...(item.highlight ? { highlight: item.highlight } : {}), ...(item.collapsed ? { collapsedHeight: "120px" } : {}) };
+        c.react.props = { code: item.codeText, language: item.lang, ...(item.filename ? { filename: item.filename } : {}), ...(item.lineNumbers ? { lineNumbers: true } : {}), ...(item.highlight ? { highlight: item.highlight } : {}), ...(item.collapsed ? { collapsedHeight: 120 } : {}), ...(item.header === false ? { header: false } : {}), ...(item.copy === false ? { copy: false } : {}) };
+        c.svelte.props = { code: item.codeText, language: item.lang, ...(item.filename ? { filename: item.filename } : {}), ...(item.lineNumbers ? { lineNumbers: true } : {}), ...(item.highlight ? { highlight: item.highlight } : {}), ...(item.collapsed ? { collapsedHeight: "120px" } : {}), ...(item.header === false ? { header: false } : {}), ...(item.copy === false ? { copy: false } : {}) };
         c.react.code = react;
         c.svelte.code = svelte;
       }
