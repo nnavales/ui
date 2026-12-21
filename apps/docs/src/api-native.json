@@ -3018,78 +3018,24 @@
         "title": "Mermaid",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"mermaid\"><pre class=\"mermaid-source\">graph LR\n  A[Start] --> B[End]</pre></div>",
-          "code": "<div class=\"mermaid\"><pre class=\"mermaid-source\">graph LR\n  A[Start] --> B[End]</pre></div>\n\n<script>\n  import { Mermaid } from \"ui-library\";\n  Mermaid.init(document);\n</script>"
+          "html": "<pre class=\"mermaid\"><code class=\"mermaid-source\">graph TD; A-->B;</code><div class=\"mermaid-render\"></div></pre>",
+          "code": "<pre class=\"mermaid\"><code class=\"mermaid-source\">graph TD; A-->B;</code><div class=\"mermaid-render\"></div></pre>"
         },
         "react": {
           "component": "Mermaid",
           "props": {
-            "source": "graph LR\n  A[Start] --> B[End]"
+            "source": "graph TD; A-->B;"
           },
           "children": null,
-          "code": "import { Mermaid } from \"ui-library/react\";\n\n<Mermaid source=\"graph LR\n  A[Start] --&gt; B[End]\" />"
+          "code": "import { Mermaid } from \"ui-library/react\";\n\n<Mermaid source={\"graph TD; A-->B;\"} />"
         },
         "svelte": {
           "component": "Mermaid",
           "props": {
-            "source": "graph LR\n  A[Start] --> B[End]"
+            "source": "graph TD; A-->B;"
           },
           "children": null,
-          "code": "<script>\n  import { Mermaid } from \"ui-library/svelte\";\n</script>\n\n<Mermaid source=\"graph LR\n  A[Start] --&gt; B[End]\" />"
-        }
-      },
-      {
-        "id": "class-mermaid-error",
-        "title": "mermaid-error",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"mermaid mermaid-error\"><pre class=\"mermaid-source\">graph LR\n  A[Start] --> B[End]</pre></div>",
-          "code": "<div class=\"mermaid mermaid-error\"><pre class=\"mermaid-source\">graph LR\n  A[Start] --> B[End]</pre></div>\n\n<script>\n  import { Mermaid } from \"ui-library\";\n  Mermaid.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Mermaid",
-          "props": {
-            "source": "graph LR\n  A[Start] --> B[End]",
-            "className": "mermaid-error"
-          },
-          "children": null,
-          "code": "import { Mermaid } from \"ui-library/react\";\n\n<Mermaid source=\"graph LR\n  A[Start] --&gt; B[End]\" className=\"mermaid-error\" />"
-        },
-        "svelte": {
-          "component": "Mermaid",
-          "props": {
-            "source": "graph LR\n  A[Start] --> B[End]",
-            "class": "mermaid-error"
-          },
-          "children": null,
-          "code": "<script>\n  import { Mermaid } from \"ui-library/svelte\";\n</script>\n\n<Mermaid source=\"graph LR\n  A[Start] --&gt; B[End]\" class=\"mermaid-error\" />"
-        }
-      },
-      {
-        "id": "class-pele-error",
-        "title": "pele-error",
-        "kind": "other",
-        "vanilla": {
-          "html": "<div class=\"mermaid pele-error\"><pre class=\"mermaid-source\">graph LR\n  A[Start] --> B[End]</pre></div>",
-          "code": "<div class=\"mermaid pele-error\"><pre class=\"mermaid-source\">graph LR\n  A[Start] --> B[End]</pre></div>\n\n<script>\n  import { Mermaid } from \"ui-library\";\n  Mermaid.init(document);\n</script>"
-        },
-        "react": {
-          "component": "Mermaid",
-          "props": {
-            "source": "graph LR\n  A[Start] --> B[End]",
-            "className": "pele-error"
-          },
-          "children": null,
-          "code": "import { Mermaid } from \"ui-library/react\";\n\n<Mermaid source=\"graph LR\n  A[Start] --&gt; B[End]\" className=\"pele-error\" />"
-        },
-        "svelte": {
-          "component": "Mermaid",
-          "props": {
-            "source": "graph LR\n  A[Start] --> B[End]",
-            "class": "pele-error"
-          },
-          "children": null,
-          "code": "<script>\n  import { Mermaid } from \"ui-library/svelte\";\n</script>\n\n<Mermaid source=\"graph LR\n  A[Start] --&gt; B[End]\" class=\"pele-error\" />"
+          "code": "<script>\n  import { Mermaid } from \"ui-library/svelte\";\n</script>\n\n<Mermaid source={\"graph TD; A-->B;\"} />"
         }
       }
     ],

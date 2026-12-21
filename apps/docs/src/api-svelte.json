@@ -2943,22 +2943,15 @@
           "name": "source",
           "type": "string",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<MermaidController, HTMLElement>",
-          "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Mermaid diagram source."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
@@ -3054,31 +3047,24 @@
       "props": [
         {
           "name": "items",
-          "type": "readonly TocItem[]",
+          "type": "Array<{ id: string; label: string; level?: number }>",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Table of contents items."
         },
         {
           "name": "title",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"On this page\""
-        },
-        {
-          "name": "controller",
-          "type": "ElementController<TocController, HTMLElement>",
-          "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "\"On this page\"",
+          "description": "Title text."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],

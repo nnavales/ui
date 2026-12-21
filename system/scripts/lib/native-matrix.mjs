@@ -1030,6 +1030,30 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "Mermaid") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Mermaid", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const source = "graph TD; A-->B;";
+        const html = `<pre class="mermaid"><code class="mermaid-source">${source}</code><div class="mermaid-render"></div></pre>`;
+        const react = `import { Mermaid } from "ui-library/react";
+
+<Mermaid source={"${source}"} />`;
+        const svelte = `<script>
+  import { Mermaid } from "ui-library/svelte";
+</script>
+
+<Mermaid source={"${source}"} />`;
+        c.vanilla = { html, code: html };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { source };
+        c.svelte.props = { source };
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "AmbientBackground") {
       cases.length = 0;
       seen.clear();

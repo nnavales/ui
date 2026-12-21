@@ -1274,6 +1274,23 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.Toc) {
+  reactComponents.Toc.props = [
+    { name: "items", type: "Array<{ id: string; label: string; level?: number }>", optional: false, defaultValue: "-", description: "Table of contents items." },
+    { name: "title", type: "string", optional: true, defaultValue: '"On this page"', description: "Title text." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Toc.events = [];
+  reactComponents.Toc.slots = [];
+}
+if (reactComponents.Mermaid) {
+  reactComponents.Mermaid.props = [
+    { name: "source", type: "string", optional: false, defaultValue: "-", description: "Mermaid diagram source." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Mermaid.events = [];
+  reactComponents.Mermaid.slots = [];
+}
 if (reactComponents.AmbientBackground) {
   reactComponents.AmbientBackground.props = [
     { name: "accent", type: "string | null", optional: true, defaultValue: "-", description: "Accent color used by the background layers." },
@@ -1658,6 +1675,23 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.Toc) {
+  reactComponents.Toc.props = [
+    { name: "items", type: "Array<{ id: string; label: string; level?: number }>", optional: false, defaultValue: "-", description: "Table of contents items." },
+    { name: "title", type: "string", optional: true, defaultValue: '"On this page"', description: "Title text." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Toc.events = [];
+  reactComponents.Toc.slots = [];
+}
+if (reactComponents.Mermaid) {
+  reactComponents.Mermaid.props = [
+    { name: "source", type: "string", optional: false, defaultValue: "-", description: "Mermaid diagram source." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Mermaid.events = [];
+  reactComponents.Mermaid.slots = [];
+}
 if (reactComponents.AmbientBackground) {
   reactComponents.AmbientBackground.props = [
     { name: "accent", type: "string | null", optional: true, defaultValue: "-", description: "Accent color used by the background layers." },
@@ -1825,6 +1859,23 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.Toc) {
+  svelteComponents.Toc.props = [
+    { name: "items", type: "Array<{ id: string; label: string; level?: number }>", optional: false, defaultValue: "-", description: "Table of contents items." },
+    { name: "title", type: "string", optional: true, defaultValue: '"On this page"', description: "Title text." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Toc.events = [];
+  svelteComponents.Toc.slots = [];
+}
+if (svelteComponents.Mermaid) {
+  svelteComponents.Mermaid.props = [
+    { name: "source", type: "string", optional: false, defaultValue: "-", description: "Mermaid diagram source." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Mermaid.events = [];
+  svelteComponents.Mermaid.slots = [];
 }
 if (svelteComponents.AmbientBackground) {
   svelteComponents.AmbientBackground.props = [
@@ -2307,6 +2358,21 @@ for (const c of Object.values(components)) {
     const hidden = new Set(["layer", "layer-grid", "layer-shader"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "Mermaid") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-rendered"].includes(a.name));
+    const hidden = new Set(["pele-error", "mermaid-error"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "CodeBlock") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded"].includes(a.name));
+    const keepPrefix = ["code-block", "line-numbers", "line-highlight", "diff-", "language-"];
+    const keep = (n) => keepPrefix.some(p => n.startsWith(p)) || n === "line-numbers-rows";
+    c.classes = (c.classes || []).filter((cl) => keep(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => keep(n));
   }
   if (c.name === "NavigationMenu") {
     const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);

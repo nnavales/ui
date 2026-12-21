@@ -2879,15 +2879,15 @@
           "name": "source",
           "type": "string",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Mermaid diagram source."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
@@ -2981,24 +2981,24 @@
       "props": [
         {
           "name": "items",
-          "type": "readonly TocItem[]",
+          "type": "Array<{ id: string; label: string; level?: number }>",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Table of contents items."
         },
         {
           "name": "title",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"On this page\""
+          "defaultValue": "\"On this page\"",
+          "description": "Title text."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
