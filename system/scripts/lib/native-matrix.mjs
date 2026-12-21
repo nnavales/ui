@@ -779,6 +779,35 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
+    if (name === "Breadcrumb") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Breadcrumb", null, { __case: "base" }, "base", { frameworkClass: null });
+      addCase("ellipsis", null, { __case: "ellipsis" }, "content", { frameworkClass: null });
+      for (const c of cases) {
+        const variant = c.title === "ellipsis" ? "ellipsis" : "base";
+        const html = variant === "ellipsis"
+          ? `<nav class="breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li><li class="breadcrumb-separator" aria-hidden="true">/</li><li class="breadcrumb-item"><span class="breadcrumb-ellipsis" aria-hidden="true">…</span></li><li class="breadcrumb-separator" aria-hidden="true">/</li><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Library</a></li><li class="breadcrumb-separator" aria-hidden="true">/</li><li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page"><span>Data</span></span></li></ol></nav>`
+          : `<nav class="breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li><li class="breadcrumb-separator" aria-hidden="true">/</li><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Library</a></li><li class="breadcrumb-separator" aria-hidden="true">/</li><li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page"><span>Data</span></span></li></ol></nav>`;
+        const code = variant === "ellipsis"
+          ? `<nav class="breadcrumb" aria-label="Breadcrumb">\n  <ol class="breadcrumb-list">\n    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>\n    <li class="breadcrumb-separator" aria-hidden="true">/</li>\n    <li class="breadcrumb-item"><span class="breadcrumb-ellipsis" aria-hidden="true">…</span></li>\n    <li class="breadcrumb-separator" aria-hidden="true">/</li>\n    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Library</a></li>\n    <li class="breadcrumb-separator" aria-hidden="true">/</li>\n    <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page"><span>Data</span></span></li>\n  </ol>\n</nav>`
+          : `<nav class="breadcrumb" aria-label="Breadcrumb">\n  <ol class="breadcrumb-list">\n    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>\n    <li class="breadcrumb-separator" aria-hidden="true">/</li>\n    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Library</a></li>\n    <li class="breadcrumb-separator" aria-hidden="true">/</li>\n    <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page"><span>Data</span></span></li>\n  </ol>\n</nav>`;
+        const items = variant === "ellipsis"
+          ? `[\n    { label: "Home", href: "#" },\n    { type: "ellipsis" },\n    { label: "Library", href: "#" },\n    { label: "Data", current: true },\n  ]`
+          : `[\n    { label: "Home", href: "#" },\n    { label: "Library", href: "#" },\n    { label: "Data", current: true },\n  ]`;
+        const react = `import { Breadcrumb } from "ui-library/react";\n\nconst items = ${items};\n\n<Breadcrumb items={items} />`;
+        const svelte = `<script>\n  import { Breadcrumb } from "ui-library/svelte";\n\n  const items = ${items};\n</script>\n\n<Breadcrumb {items} />`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { items: variant === "ellipsis"
+          ? [{ label: "Home", href: "#" }, { type: "ellipsis" }, { label: "Library", href: "#" }, { label: "Data", current: true }]
+          : [{ label: "Home", href: "#" }, { label: "Library", href: "#" }, { label: "Data", current: true }] };
+        c.svelte.props = { ...c.react.props };
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Tabs") {
       cases.length = 0;
       seen.clear();

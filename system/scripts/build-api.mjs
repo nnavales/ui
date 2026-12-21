@@ -1199,6 +1199,14 @@ if (reactComponents.Tabs) {
   ];
   reactComponents.Tabs.events = [];
 }
+if (reactComponents.Breadcrumb) {
+  reactComponents.Breadcrumb.props = [
+    { name: "items", type: "readonly BreadcrumbEntry[]", optional: false, defaultValue: "-", description: "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }." },
+    { name: "aria-label", type: "string", optional: true, defaultValue: '"Breadcrumb"', description: "Accessible label for the nav." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Breadcrumb.events = [];
+}
 
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-react.json"),
@@ -1307,6 +1315,22 @@ if (svelteComponents.Tabs) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Tabs.events = [];
+}
+if (reactComponents.Breadcrumb) {
+  reactComponents.Breadcrumb.props = [
+    { name: "items", type: "readonly BreadcrumbEntry[]", optional: false, defaultValue: "-", description: "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }." },
+    { name: "aria-label", type: "string", optional: true, defaultValue: '"Breadcrumb"', description: "Accessible label for the nav." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.Breadcrumb.events = [];
+}
+if (svelteComponents.Breadcrumb) {
+  svelteComponents.Breadcrumb.props = [
+    { name: "items", type: "readonly BreadcrumbEntry[]", optional: false, defaultValue: "-", description: "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }." },
+    { name: "aria-label", type: "string", optional: true, defaultValue: '"Breadcrumb"', description: "Accessible label for the nav." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.Breadcrumb.events = [];
 }
 if (svelteComponents.Attachment) {
   svelteComponents.Attachment.props = [

@@ -1805,15 +1805,22 @@
           "name": "items",
           "type": "readonly BreadcrumbEntry[]",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "\"Breadcrumb\"",
+          "description": "Accessible label for the nav."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],

@@ -823,8 +823,8 @@
         "title": "Breadcrumb",
         "kind": "base",
         "vanilla": {
-          "html": "<nav class=\"breadcrumb\" aria-label=\"Breadcrumb\"><ol class=\"breadcrumb-list\"><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Home</a></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-separator\" aria-hidden=\"true\">/</span></li><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Library</a></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-separator\" aria-hidden=\"true\">/</span></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-page\" aria-current=\"page\">Component</span></li></ol></nav>",
-          "code": "<nav class=\"breadcrumb\" aria-label=\"Breadcrumb\"><ol class=\"breadcrumb-list\"><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Home</a></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-separator\" aria-hidden=\"true\">/</span></li><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Library</a></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-separator\" aria-hidden=\"true\">/</span></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-page\" aria-current=\"page\">Component</span></li></ol></nav>"
+          "html": "<nav class=\"breadcrumb\" aria-label=\"Breadcrumb\"><ol class=\"breadcrumb-list\"><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Home</a></li><li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Library</a></li><li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-current\" aria-current=\"page\"><span>Data</span></span></li></ol></nav>",
+          "code": "<nav class=\"breadcrumb\" aria-label=\"Breadcrumb\">\n  <ol class=\"breadcrumb-list\">\n    <li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Home</a></li>\n    <li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li>\n    <li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Library</a></li>\n    <li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li>\n    <li class=\"breadcrumb-item\"><span class=\"breadcrumb-current\" aria-current=\"page\"><span>Data</span></span></li>\n  </ol>\n</nav>"
         },
         "react": {
           "component": "Breadcrumb",
@@ -839,12 +839,13 @@
                 "href": "#"
               },
               {
-                "label": "Component"
+                "label": "Data",
+                "current": true
               }
             ]
           },
           "children": null,
-          "code": "import { Breadcrumb } from \"ui-library/react\";\n\n<Breadcrumb items={[{\"label\":\"Home\",\"href\":\"#\"},{\"label\":\"Library\",\"href\":\"#\"},{\"label\":\"Component\"}]} />"
+          "code": "import { Breadcrumb } from \"ui-library/react\";\n\nconst items = [\n    { label: \"Home\", href: \"#\" },\n    { label: \"Library\", href: \"#\" },\n    { label: \"Data\", current: true },\n  ];\n\n<Breadcrumb items={items} />"
         },
         "svelte": {
           "component": "Breadcrumb",
@@ -859,21 +860,22 @@
                 "href": "#"
               },
               {
-                "label": "Component"
+                "label": "Data",
+                "current": true
               }
             ]
           },
           "children": null,
-          "code": "<script>\n  import { Breadcrumb } from \"ui-library/svelte\";\n</script>\n\n<Breadcrumb items={[{\"label\":\"Home\",\"href\":\"#\"},{\"label\":\"Library\",\"href\":\"#\"},{\"label\":\"Component\"}]} />"
+          "code": "<script>\n  import { Breadcrumb } from \"ui-library/svelte\";\n\n  const items = [\n    { label: \"Home\", href: \"#\" },\n    { label: \"Library\", href: \"#\" },\n    { label: \"Data\", current: true },\n  ];\n</script>\n\n<Breadcrumb {items} />"
         }
       },
       {
-        "id": "class-breadcrumb-current",
-        "title": "breadcrumb-current",
-        "kind": "other",
+        "id": "prop-case-ellipsis",
+        "title": "ellipsis",
+        "kind": "content",
         "vanilla": {
-          "html": "<nav class=\"breadcrumb breadcrumb-current\" aria-label=\"Breadcrumb\"><ol class=\"breadcrumb-list\"><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Home</a></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-separator\" aria-hidden=\"true\">/</span></li><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Library</a></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-separator\" aria-hidden=\"true\">/</span></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-page\" aria-current=\"page\">Component</span></li></ol></nav>",
-          "code": "<nav class=\"breadcrumb breadcrumb-current\" aria-label=\"Breadcrumb\"><ol class=\"breadcrumb-list\"><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Home</a></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-separator\" aria-hidden=\"true\">/</span></li><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Library</a></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-separator\" aria-hidden=\"true\">/</span></li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-page\" aria-current=\"page\">Component</span></li></ol></nav>"
+          "html": "<nav class=\"breadcrumb\" aria-label=\"Breadcrumb\"><ol class=\"breadcrumb-list\"><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Home</a></li><li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-ellipsis\" aria-hidden=\"true\">…</span></li><li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Library</a></li><li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li><li class=\"breadcrumb-item\"><span class=\"breadcrumb-current\" aria-current=\"page\"><span>Data</span></span></li></ol></nav>",
+          "code": "<nav class=\"breadcrumb\" aria-label=\"Breadcrumb\">\n  <ol class=\"breadcrumb-list\">\n    <li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Home</a></li>\n    <li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li>\n    <li class=\"breadcrumb-item\"><span class=\"breadcrumb-ellipsis\" aria-hidden=\"true\">…</span></li>\n    <li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li>\n    <li class=\"breadcrumb-item\"><a class=\"breadcrumb-link\" href=\"#\">Library</a></li>\n    <li class=\"breadcrumb-separator\" aria-hidden=\"true\">/</li>\n    <li class=\"breadcrumb-item\"><span class=\"breadcrumb-current\" aria-current=\"page\"><span>Data</span></span></li>\n  </ol>\n</nav>"
         },
         "react": {
           "component": "Breadcrumb",
@@ -884,17 +886,20 @@
                 "href": "#"
               },
               {
+                "type": "ellipsis"
+              },
+              {
                 "label": "Library",
                 "href": "#"
               },
               {
-                "label": "Component"
+                "label": "Data",
+                "current": true
               }
-            ],
-            "className": "breadcrumb-current"
+            ]
           },
           "children": null,
-          "code": "import { Breadcrumb } from \"ui-library/react\";\n\n<Breadcrumb items={[{\"label\":\"Home\",\"href\":\"#\"},{\"label\":\"Library\",\"href\":\"#\"},{\"label\":\"Component\"}]} className=\"breadcrumb-current\" />"
+          "code": "import { Breadcrumb } from \"ui-library/react\";\n\nconst items = [\n    { label: \"Home\", href: \"#\" },\n    { type: \"ellipsis\" },\n    { label: \"Library\", href: \"#\" },\n    { label: \"Data\", current: true },\n  ];\n\n<Breadcrumb items={items} />"
         },
         "svelte": {
           "component": "Breadcrumb",
@@ -905,17 +910,20 @@
                 "href": "#"
               },
               {
+                "type": "ellipsis"
+              },
+              {
                 "label": "Library",
                 "href": "#"
               },
               {
-                "label": "Component"
+                "label": "Data",
+                "current": true
               }
-            ],
-            "class": "breadcrumb-current"
+            ]
           },
           "children": null,
-          "code": "<script>\n  import { Breadcrumb } from \"ui-library/svelte\";\n</script>\n\n<Breadcrumb items={[{\"label\":\"Home\",\"href\":\"#\"},{\"label\":\"Library\",\"href\":\"#\"},{\"label\":\"Component\"}]} class=\"breadcrumb-current\" />"
+          "code": "<script>\n  import { Breadcrumb } from \"ui-library/svelte\";\n\n  const items = [\n    { label: \"Home\", href: \"#\" },\n    { type: \"ellipsis\" },\n    { label: \"Library\", href: \"#\" },\n    { label: \"Data\", current: true },\n  ];\n</script>\n\n<Breadcrumb {items} />"
         }
       }
     ],
