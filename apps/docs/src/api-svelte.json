@@ -2072,25 +2072,11 @@
           "description": "Controlled visibility."
         },
         {
-          "name": "defaultOpen",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Initial visibility when uncontrolled."
-        },
-        {
           "name": "onOpenChange",
           "type": "(detail: { open: boolean }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when visibility changes."
-        },
-        {
-          "name": "controller",
-          "type": "ModalHandle",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Bindable imperative handle (open/close/toggle/isOpen)."
         },
         {
           "name": "children",
