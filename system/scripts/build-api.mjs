@@ -1244,6 +1244,7 @@ if (reactComponents.NavigationMenu) {
     { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   reactComponents.NavigationMenu.events = [];
+  reactComponents.NavigationMenu.slots = [];
 }
 
 writeFileSync(
@@ -1431,6 +1432,7 @@ if (reactComponents.NavigationMenu) {
     { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   reactComponents.NavigationMenu.events = [];
+  reactComponents.NavigationMenu.slots = [];
 }
 if (svelteComponents.NavigationMenu) {
   svelteComponents.NavigationMenu.props = [
@@ -1446,6 +1448,7 @@ if (svelteComponents.NavigationMenu) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.NavigationMenu.events = [];
+  svelteComponents.NavigationMenu.slots = [];
 }
 if (svelteComponents.Attachment) {
   svelteComponents.Attachment.props = [

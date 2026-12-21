@@ -2003,12 +2003,7 @@
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "children",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "Modal": {
       "props": [
