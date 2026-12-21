@@ -5290,13 +5290,8 @@
       "cssClasses": [
         "navigation-menu",
         "navigation-menu-content",
-        "navigation-menu-content-grid",
-        "navigation-menu-group",
-        "navigation-menu-indicator",
         "navigation-menu-item",
         "navigation-menu-link",
-        "navigation-menu-link-description",
-        "navigation-menu-link-title",
         "navigation-menu-list",
         "navigation-menu-trigger"
       ],
@@ -5312,21 +5307,6 @@
           "description": "Content part of NavigationMenu."
         },
         {
-          "name": "navigation-menu-content-grid",
-          "kind": "Part",
-          "description": "Content grid part of NavigationMenu."
-        },
-        {
-          "name": "navigation-menu-group",
-          "kind": "Part",
-          "description": "Group part of NavigationMenu."
-        },
-        {
-          "name": "navigation-menu-indicator",
-          "kind": "Part",
-          "description": "Indicator part of NavigationMenu."
-        },
-        {
           "name": "navigation-menu-item",
           "kind": "Part",
           "description": "Item part of NavigationMenu."
@@ -5335,16 +5315,6 @@
           "name": "navigation-menu-link",
           "kind": "Part",
           "description": "Link variant."
-        },
-        {
-          "name": "navigation-menu-link-description",
-          "kind": "Part",
-          "description": "Link description part of NavigationMenu."
-        },
-        {
-          "name": "navigation-menu-link-title",
-          "kind": "Part",
-          "description": "Link title part of NavigationMenu."
         },
         {
           "name": "navigation-menu-list",
@@ -5364,14 +5334,6 @@
             "page"
           ],
           "defaultValue": "-"
-        },
-        {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
         }
       ],
       "cssVars": []

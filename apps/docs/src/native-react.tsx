@@ -214,8 +214,8 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     return (
       <NM>
         <ul className="navigation-menu-list">
-          <NMI data-open="">
-            <NMT aria-expanded="true">Getting started</NMT>
+          <NMI>
+            <NMT>Getting started</NMT>
             <NMC>
               <NML href="#">Introduction</NML>
               <NML href="#">Installation</NML>
@@ -546,8 +546,8 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     return (
       <NM>
         <ul className="navigation-menu-list">
-          <NMI data-open="">
-            <NMT aria-expanded="true">Getting started</NMT>
+          <NMI>
+            <NMT>Getting started</NMT>
             <NMC>
               <NML href="#">Introduction</NML>
               <NML href="#">Installation</NML>
@@ -685,8 +685,8 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     return (
       <NM>
         <ul className="navigation-menu-list">
-          <NMI data-open="">
-            <NMT aria-expanded="true">Getting started</NMT>
+          <NMI>
+            <NMT>Getting started</NMT>
             <NMC>
               <NML href="#">Introduction</NML>
               <NML href="#">Installation</NML>
@@ -781,8 +781,8 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     return (
       <NM>
         <ul className="navigation-menu-list">
-          <NMI data-open="">
-            <NMT aria-expanded="true">Getting started</NMT>
+          <NMI>
+            <NMT>Getting started</NMT>
             <NMC>
               <NML href="#">Introduction</NML>
               <NML href="#">Installation</NML>
@@ -859,8 +859,8 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
     return (
       <NM>
         <ul className="navigation-menu-list">
-          <NMI data-open="">
-            <NMT aria-expanded="true">Getting started</NMT>
+          <NMI>
+            <NMT>Getting started</NMT>
             <NMC>
               <NML href="#">Introduction</NML>
               <NML href="#">Installation</NML>

@@ -1686,6 +1686,12 @@ for (const c of Object.values(components)) {
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }
+  if (c.name === "NavigationMenu") {
+    const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open"].includes(a.name));
+  }
   if (["Select", "Tabs", "Toast"].includes(c.name)) {
     c.nestedOptions = {};
   }

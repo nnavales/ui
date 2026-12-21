@@ -4598,7 +4598,7 @@
         "title": "NavigationMenu",
         "kind": "base",
         "vanilla": {
-          "html": "<nav class=\"navigation-menu\"><ul class=\"navigation-menu-list\"><li class=\"navigation-menu-item\" data-open><button type=\"button\" class=\"navigation-menu-trigger\" aria-expanded=\"true\">Getting started</button><div class=\"navigation-menu-content\"><a class=\"navigation-menu-link\" href=\"#\">Introduction</a><a class=\"navigation-menu-link\" href=\"#\">Installation</a></div></li><li class=\"navigation-menu-item\"><a class=\"navigation-menu-link\" href=\"#\">Docs</a></li></ul></nav>",
+          "html": "<nav class=\"navigation-menu\" style=\"min-height:calc(var(--u) * 28);align-items:flex-start;\"><ul class=\"navigation-menu-list\"><li class=\"navigation-menu-item\"><button type=\"button\" class=\"navigation-menu-trigger\">Getting started</button><div class=\"navigation-menu-content\" hidden><a class=\"navigation-menu-link\" href=\"#\">Introduction</a><a class=\"navigation-menu-link\" href=\"#\">Installation</a></div></li><li class=\"navigation-menu-item\"><a class=\"navigation-menu-link\" href=\"#\">Docs</a></li></ul></nav>",
           "code": "<nav class=\"navigation-menu\">\n  <ul class=\"navigation-menu-list\">\n    <li class=\"navigation-menu-item\">\n      <button type=\"button\" class=\"navigation-menu-trigger\">Getting started</button>\n      <div class=\"navigation-menu-content\" hidden>\n        <a class=\"navigation-menu-link\" href=\"#\">Introduction</a>\n        <a class=\"navigation-menu-link\" href=\"#\">Installation</a>\n      </div>\n    </li>\n    <li class=\"navigation-menu-item\">\n      <a class=\"navigation-menu-link\" href=\"#\">Docs</a>\n    </li>\n  </ul>\n</nav>"
         },
         "react": {

@@ -384,8 +384,8 @@
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu>
     <ul class="navigation-menu-list">
-      <UiSvelte.NavigationMenuItem data-open="">
-        <UiSvelte.NavigationMenuTrigger aria-expanded="true">Getting started</UiSvelte.NavigationMenuTrigger>
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
         <UiSvelte.NavigationMenuContent>
           <UiSvelte.NavigationMenuLink href="#">Introduction</UiSvelte.NavigationMenuLink>
           <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>
@@ -558,8 +558,8 @@
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu>
     <ul class="navigation-menu-list">
-      <UiSvelte.NavigationMenuItem data-open="">
-        <UiSvelte.NavigationMenuTrigger aria-expanded="true">Getting started</UiSvelte.NavigationMenuTrigger>
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
         <UiSvelte.NavigationMenuContent>
           <UiSvelte.NavigationMenuLink href="#">Introduction</UiSvelte.NavigationMenuLink>
           <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>
@@ -620,8 +620,8 @@
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu>
     <ul class="navigation-menu-list">
-      <UiSvelte.NavigationMenuItem data-open="">
-        <UiSvelte.NavigationMenuTrigger aria-expanded="true">Getting started</UiSvelte.NavigationMenuTrigger>
+      <UiSvelte.NavigationMenuItem>
+        <UiSvelte.NavigationMenuTrigger>Getting started</UiSvelte.NavigationMenuTrigger>
         <UiSvelte.NavigationMenuContent>
           <UiSvelte.NavigationMenuLink href="#">Introduction</UiSvelte.NavigationMenuLink>
           <UiSvelte.NavigationMenuLink href="#">Installation</UiSvelte.NavigationMenuLink>

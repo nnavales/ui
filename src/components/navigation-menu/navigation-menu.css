@@ -46,7 +46,9 @@
 }
 
 .navigation-menu-trigger:hover,
-.navigation-menu-link:hover {
+.navigation-menu-link:hover,
+.navigation-menu-item:hover > .navigation-menu-trigger,
+.navigation-menu-item:hover > .navigation-menu-link {
     color: var(--foreground);
     background: var(--hover);
 }
@@ -60,10 +62,10 @@
     content: "";
     width: calc(var(--u) * 1.5);
     height: calc(var(--u) * 1.5);
-    margin-inline-start: var(--spacing-1);
+    margin-inline-start: var(--spacing-2);
     border-inline-end: 1.5px solid currentColor;
     border-block-end: 1.5px solid currentColor;
-    transform: translateY(calc(var(--u) * -0.5)) rotate(45deg);
+    transform: translateY(-1px) rotate(45deg);
     transition: transform var(--duration-fast) var(--ease-out);
 }
 
