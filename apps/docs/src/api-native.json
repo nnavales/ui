@@ -298,7 +298,7 @@
         }
       },
       {
-        "id": "prop-src-https-i-pravatar-cc-80-img-12-alt-user-avatar",
+        "id": "prop-imagesrc-https-i-pravatar-cc-80-img-12-imagealt-user-avatar",
         "title": "image",
         "kind": "prop",
         "vanilla": {
@@ -308,20 +308,20 @@
         "react": {
           "component": "Avatar",
           "props": {
-            "src": "https://i.pravatar.cc/80?img=12",
-            "alt": "User avatar"
+            "imageSrc": "https://i.pravatar.cc/80?img=12",
+            "imageAlt": "User avatar"
           },
           "children": null,
-          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar src=\"https://i.pravatar.cc/80?img=12\" alt=\"User avatar\" />"
+          "code": "import { Avatar } from \"ui-library/react\";\n\n<Avatar imageSrc=\"https://i.pravatar.cc/80?img=12\" imageAlt=\"User avatar\" />"
         },
         "svelte": {
           "component": "Avatar",
           "props": {
-            "src": "https://i.pravatar.cc/80?img=12",
-            "alt": "User avatar"
+            "imageSrc": "https://i.pravatar.cc/80?img=12",
+            "imageAlt": "User avatar"
           },
           "children": null,
-          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar src=\"https://i.pravatar.cc/80?img=12\" alt=\"User avatar\" />"
+          "code": "<script>\n  import { Avatar } from \"ui-library/svelte\";\n</script>\n\n<Avatar imageSrc=\"https://i.pravatar.cc/80?img=12\" imageAlt=\"User avatar\" />"
         }
       },
       {
@@ -2120,45 +2120,124 @@
         "title": "DataTable",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"data-table\" data-page-size=\"5\"><div class=\"data-table-toolbar\"><span class=\"caption\">2 rows</span></div><div class=\"data-table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\" data-sort-key=\"name\"><button type=\"button\" class=\"data-table-sort-button\" data-sort=\"none\">Name</button></th><th class=\"table-head\" data-sort-key=\"role\"><button type=\"button\" class=\"data-table-sort-button\" data-sort=\"none\">Role</button></th></tr></thead><tbody class=\"data-table-body\"><tr class=\"table-row\"><td class=\"table-cell\" data-key=\"name\">Ada</td><td class=\"table-cell\" data-key=\"role\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\" data-key=\"name\">Linus</td><td class=\"table-cell\" data-key=\"role\">Maintainer</td></tr></tbody></table></div></div>",
-          "code": "<div class=\"data-table\" data-page-size=\"5\"><div class=\"data-table-toolbar\"><span class=\"caption\">2 rows</span></div><div class=\"data-table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\" data-sort-key=\"name\"><button type=\"button\" class=\"data-table-sort-button\" data-sort=\"none\">Name</button></th><th class=\"table-head\" data-sort-key=\"role\"><button type=\"button\" class=\"data-table-sort-button\" data-sort=\"none\">Role</button></th></tr></thead><tbody class=\"data-table-body\"><tr class=\"table-row\"><td class=\"table-cell\" data-key=\"name\">Ada</td><td class=\"table-cell\" data-key=\"role\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\" data-key=\"name\">Linus</td><td class=\"table-cell\" data-key=\"role\">Maintainer</td></tr></tbody></table></div></div>\n\n<script>\n  import { DataTable } from \"ui-library\";\n  DataTable.init(document);\n</script>"
+          "html": "<div class=\"data-table\"><div class=\"data-table-scroll\"><table class=\"table\"><thead><tr class=\"table-row\"><th class=\"table-head\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select all rows\" /></th><th class=\"table-head\" data-sort-key=\"name\"><button class=\"data-table-sort\" type=\"button\">Name<span class=\"data-table-sort-icon\" data-icon=\"sort\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m17 11-5-5-5 5\"></path><path d=\"m17 13-5 5-5-5\"></path></svg></span></button></th><th class=\"table-head\" data-sort-key=\"role\"><button class=\"data-table-sort\" type=\"button\">Role<span class=\"data-table-sort-icon\" data-icon=\"sort\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m17 11-5-5-5 5\"></path><path d=\"m17 13-5 5-5-5\"></path></svg></span></button></th></tr></thead><tbody><tr class=\"table-row\" data-id=\"1\"><td class=\"table-cell\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select row\" /></td><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Admin</td></tr><tr class=\"table-row\" data-id=\"2\"><td class=\"table-cell\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select row\" /></td><td class=\"table-cell\">Lin</td><td class=\"table-cell\">Editor</td></tr></tbody></table></div></div>",
+          "code": "<div class=\"data-table\">\n  <div class=\"data-table-scroll\">\n    <table class=\"table\">\n      <thead>\n        <tr class=\"table-row\">\n          <th class=\"table-head\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select all rows\" /></th>\n          <th class=\"table-head\" data-sort-key=\"name\"><button class=\"data-table-sort\" type=\"button\">Name</button></th>\n          <th class=\"table-head\" data-sort-key=\"role\"><button class=\"data-table-sort\" type=\"button\">Role</button></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"table-row\" data-id=\"1\"><td class=\"table-cell\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select row\" /></td><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Admin</td></tr>\n        <tr class=\"table-row\" data-id=\"2\"><td class=\"table-cell\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select row\" /></td><td class=\"table-cell\">Lin</td><td class=\"table-cell\">Editor</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>"
         },
         "react": {
           "component": "DataTable",
-          "props": {},
-          "children": "Content",
-          "code": "import { DataTable } from \"ui-library/react\";\n\n<DataTable>Content</DataTable>"
+          "props": {
+            "__case": "base"
+          },
+          "children": null,
+          "code": "import { DataTable, DataTableScroll, DataTableSortButton } from \"ui-library/react\";\n\n<DataTable>\n  <DataTableScroll>\n    <table className=\"table\">\n      <thead>\n        <tr className=\"table-row\">\n          <th className=\"table-head\" data-check><input className=\"checkbox\" type=\"checkbox\" aria-label=\"Select all rows\" /></th>\n          <th className=\"table-head\" data-sort-key=\"name\"><DataTableSortButton>Name</DataTableSortButton></th>\n          <th className=\"table-head\" data-sort-key=\"role\"><DataTableSortButton>Role</DataTableSortButton></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr className=\"table-row\" data-id=\"1\"><td className=\"table-cell\" data-check><input className=\"checkbox\" type=\"checkbox\" aria-label=\"Select row\" /></td><td className=\"table-cell\">Ada</td><td className=\"table-cell\">Admin</td></tr>\n        <tr className=\"table-row\" data-id=\"2\"><td className=\"table-cell\" data-check><input className=\"checkbox\" type=\"checkbox\" aria-label=\"Select row\" /></td><td className=\"table-cell\">Lin</td><td className=\"table-cell\">Editor</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
         },
         "svelte": {
           "component": "DataTable",
-          "props": {},
+          "props": {
+            "__case": "base"
+          },
           "children": null,
-          "code": "<script>\n  import { DataTable } from \"ui-library/svelte\";\n</script>\n\n<DataTable />"
+          "code": "<script>\n  import { DataTable, DataTableScroll, DataTableSortButton } from \"ui-library/svelte\";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class=\"table\">\n      <thead>\n        <tr class=\"table-row\">\n          <th class=\"table-head\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select all rows\" /></th>\n          <th class=\"table-head\" data-sort-key=\"name\"><DataTableSortButton>Name</DataTableSortButton></th>\n          <th class=\"table-head\" data-sort-key=\"role\"><DataTableSortButton>Role</DataTableSortButton></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"table-row\" data-id=\"1\"><td class=\"table-cell\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select row\" /></td><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Admin</td></tr>\n        <tr class=\"table-row\" data-id=\"2\"><td class=\"table-cell\" data-check><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Select row\" /></td><td class=\"table-cell\">Lin</td><td class=\"table-cell\">Editor</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
         }
       },
       {
-        "id": "class-data-table-primary",
-        "title": "data-table-primary",
-        "kind": "variant",
+        "id": "prop-case-numeric",
+        "title": "numeric",
+        "kind": "layout",
         "vanilla": {
-          "html": "<div class=\"data-table data-table-primary\" data-page-size=\"5\"><div class=\"data-table-toolbar\"><span class=\"caption\">2 rows</span></div><div class=\"data-table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\" data-sort-key=\"name\"><button type=\"button\" class=\"data-table-sort-button\" data-sort=\"none\">Name</button></th><th class=\"table-head\" data-sort-key=\"role\"><button type=\"button\" class=\"data-table-sort-button\" data-sort=\"none\">Role</button></th></tr></thead><tbody class=\"data-table-body\"><tr class=\"table-row\"><td class=\"table-cell\" data-key=\"name\">Ada</td><td class=\"table-cell\" data-key=\"role\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\" data-key=\"name\">Linus</td><td class=\"table-cell\" data-key=\"role\">Maintainer</td></tr></tbody></table></div></div>",
-          "code": "<div class=\"data-table data-table-primary\" data-page-size=\"5\"><div class=\"data-table-toolbar\"><span class=\"caption\">2 rows</span></div><div class=\"data-table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\" data-sort-key=\"name\"><button type=\"button\" class=\"data-table-sort-button\" data-sort=\"none\">Name</button></th><th class=\"table-head\" data-sort-key=\"role\"><button type=\"button\" class=\"data-table-sort-button\" data-sort=\"none\">Role</button></th></tr></thead><tbody class=\"data-table-body\"><tr class=\"table-row\"><td class=\"table-cell\" data-key=\"name\">Ada</td><td class=\"table-cell\" data-key=\"role\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\" data-key=\"name\">Linus</td><td class=\"table-cell\" data-key=\"role\">Maintainer</td></tr></tbody></table></div></div>\n\n<script>\n  import { DataTable } from \"ui-library\";\n  DataTable.init(document);\n</script>"
+          "html": "<div class=\"data-table\"><div class=\"data-table-scroll\"><table class=\"table\"><thead><tr class=\"table-row\"><th class=\"table-head\">Item</th><th class=\"table-head\" data-numeric>Qty</th><th class=\"table-head\" data-numeric>Price</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Apples</td><td class=\"table-cell\" data-numeric>12</td><td class=\"table-cell\" data-numeric>$9.00</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Oranges</td><td class=\"table-cell\" data-numeric>6</td><td class=\"table-cell\" data-numeric>$4.50</td></tr></tbody></table></div></div>",
+          "code": "<div class=\"data-table\">\n  <div class=\"data-table-scroll\">\n    <table class=\"table\">\n      <thead>\n        <tr class=\"table-row\">\n          <th class=\"table-head\">Item</th>\n          <th class=\"table-head\" data-numeric>Qty</th>\n          <th class=\"table-head\" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"table-row\"><td class=\"table-cell\">Apples</td><td class=\"table-cell\" data-numeric>12</td><td class=\"table-cell\" data-numeric>$9.00</td></tr>\n        <tr class=\"table-row\"><td class=\"table-cell\">Oranges</td><td class=\"table-cell\" data-numeric>6</td><td class=\"table-cell\" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>"
         },
         "react": {
           "component": "DataTable",
           "props": {
-            "className": "data-table-primary"
+            "__case": "numeric"
           },
-          "children": "Content",
-          "code": "import { DataTable } from \"ui-library/react\";\n\n<DataTable className=\"data-table-primary\">Content</DataTable>"
+          "children": null,
+          "code": "import { DataTable, DataTableScroll } from \"ui-library/react\";\n\n<DataTable>\n  <DataTableScroll>\n    <table className=\"table\">\n      <thead>\n        <tr className=\"table-row\">\n          <th className=\"table-head\">Item</th>\n          <th className=\"table-head\" data-numeric>Qty</th>\n          <th className=\"table-head\" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr className=\"table-row\"><td className=\"table-cell\">Apples</td><td className=\"table-cell\" data-numeric>12</td><td className=\"table-cell\" data-numeric>$9.00</td></tr>\n        <tr className=\"table-row\"><td className=\"table-cell\">Oranges</td><td className=\"table-cell\" data-numeric>6</td><td className=\"table-cell\" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
         },
         "svelte": {
           "component": "DataTable",
           "props": {
-            "class": "data-table-primary"
+            "__case": "numeric"
           },
           "children": null,
-          "code": "<script>\n  import { DataTable } from \"ui-library/svelte\";\n</script>\n\n<DataTable class=\"data-table-primary\" />"
+          "code": "<script>\n  import { DataTable, DataTableScroll } from \"ui-library/svelte\";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class=\"table\">\n      <thead>\n        <tr class=\"table-row\">\n          <th class=\"table-head\">Item</th>\n          <th class=\"table-head\" data-numeric>Qty</th>\n          <th class=\"table-head\" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"table-row\"><td class=\"table-cell\">Apples</td><td class=\"table-cell\" data-numeric>12</td><td class=\"table-cell\" data-numeric>$9.00</td></tr>\n        <tr class=\"table-row\"><td class=\"table-cell\">Oranges</td><td class=\"table-cell\" data-numeric>6</td><td class=\"table-cell\" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
+        }
+      },
+      {
+        "id": "prop-case-truncate",
+        "title": "truncate",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"data-table\" style=\"--width: calc(var(--u) * 100)\"><div class=\"data-table-scroll\"><table class=\"table\"><thead><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Email</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada Lovelace</td><td class=\"table-cell\"><span class=\"data-table-truncate\">ada.lovelace.with.a.very.long.email.address@example.com</span></td><td class=\"table-cell\">Administrator with a very long role name that should truncate</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Lin</td><td class=\"table-cell\"><span class=\"data-table-truncate\">lin@example.com</span></td><td class=\"table-cell\">Editor</td></tr></tbody></table></div></div>",
+          "code": "<div class=\"data-table\" style=\"--width: calc(var(--u) * 100)\">\n  <div class=\"data-table-scroll\">\n    <table class=\"table\">\n      <thead>\n        <tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Email</th><th class=\"table-head\">Role</th></tr>\n      </thead>\n      <tbody>\n        <tr class=\"table-row\">\n          <td class=\"table-cell\">Ada Lovelace</td>\n          <td class=\"table-cell\"><span class=\"data-table-truncate\">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td class=\"table-cell\">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "DataTable",
+          "props": {
+            "__case": "truncate"
+          },
+          "children": null,
+          "code": "import { DataTable, DataTableScroll } from \"ui-library/react\";\n\n<DataTable style={{ [\"--width\" as any]: \"calc(var(--u) * 100)\" }}>\n  <DataTableScroll>\n    <table className=\"table\">\n      <thead><tr className=\"table-row\"><th className=\"table-head\">Name</th><th className=\"table-head\">Email</th><th className=\"table-head\">Role</th></tr></thead>\n      <tbody>\n        <tr className=\"table-row\">\n          <td className=\"table-cell\">Ada Lovelace</td>\n          <td className=\"table-cell\"><span className=\"data-table-truncate\">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td className=\"table-cell\">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
+        },
+        "svelte": {
+          "component": "DataTable",
+          "props": {
+            "__case": "truncate"
+          },
+          "children": null,
+          "code": "<script>\n  import { DataTable, DataTableScroll } from \"ui-library/svelte\";\n</script>\n\n<DataTable style=\"--width: calc(var(--u) * 100)\">\n  <DataTableScroll>\n    <table class=\"table\">\n      <thead><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Email</th><th class=\"table-head\">Role</th></tr></thead>\n      <tbody>\n        <tr class=\"table-row\">\n          <td class=\"table-cell\">Ada Lovelace</td>\n          <td class=\"table-cell\"><span class=\"data-table-truncate\">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td class=\"table-cell\">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
+        }
+      },
+      {
+        "id": "prop-case-actions",
+        "title": "actions",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"data-table\"><div class=\"data-table-scroll\"><table class=\"table\"><thead><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th><th class=\"table-head\" data-options aria-label=\"Options\"></th></tr></thead><tbody><tr class=\"table-row\" data-id=\"1\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Admin</td><td class=\"table-cell\" data-options><div class=\"data-table-actions\"><button class=\"btn btn-icon\" type=\"button\" aria-label=\"Edit\" data-action=\"edit\">✎</button><button class=\"btn btn-icon\" type=\"button\" aria-label=\"Delete\" data-action=\"delete\">✕</button></div></td></tr></tbody></table></div></div>",
+          "code": "<div class=\"data-table\">\n  <div class=\"data-table-scroll\">\n    <table class=\"table\">\n      <thead>\n        <tr class=\"table-row\">\n          <th class=\"table-head\">Name</th>\n          <th class=\"table-head\">Role</th>\n          <th class=\"table-head\" data-options aria-label=\"Options\"></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"table-row\" data-id=\"1\">\n          <td class=\"table-cell\">Ada</td>\n          <td class=\"table-cell\">Admin</td>\n          <td class=\"table-cell\" data-options>\n            <div class=\"data-table-actions\">\n              <button class=\"btn btn-icon\" type=\"button\" aria-label=\"Edit\" data-action=\"edit\">✎</button>\n              <button class=\"btn btn-icon\" type=\"button\" aria-label=\"Delete\" data-action=\"delete\">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "DataTable",
+          "props": {
+            "__case": "actions"
+          },
+          "children": null,
+          "code": "import { DataTable, DataTableScroll } from \"ui-library/react\";\n\n<DataTable>\n  <DataTableScroll>\n    <table className=\"table\">\n      <thead>\n        <tr className=\"table-row\">\n          <th className=\"table-head\">Name</th>\n          <th className=\"table-head\">Role</th>\n          <th className=\"table-head\" data-options aria-label=\"Options\" />\n        </tr>\n      </thead>\n      <tbody>\n        <tr className=\"table-row\" data-id=\"1\">\n          <td className=\"table-cell\">Ada</td>\n          <td className=\"table-cell\">Admin</td>\n          <td className=\"table-cell\" data-options>\n            <div className=\"data-table-actions\">\n              <button className=\"btn btn-icon\" type=\"button\" aria-label=\"Edit\" data-action=\"edit\">✎</button>\n              <button className=\"btn btn-icon\" type=\"button\" aria-label=\"Delete\" data-action=\"delete\">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
+        },
+        "svelte": {
+          "component": "DataTable",
+          "props": {
+            "__case": "actions"
+          },
+          "children": null,
+          "code": "<script>\n  import { DataTable, DataTableScroll } from \"ui-library/svelte\";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class=\"table\">\n      <thead>\n        <tr class=\"table-row\">\n          <th class=\"table-head\">Name</th>\n          <th class=\"table-head\">Role</th>\n          <th class=\"table-head\" data-options aria-label=\"Options\"></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"table-row\" data-id=\"1\">\n          <td class=\"table-cell\">Ada</td>\n          <td class=\"table-cell\">Admin</td>\n          <td class=\"table-cell\" data-options>\n            <div class=\"data-table-actions\">\n              <button class=\"btn btn-icon\" type=\"button\" aria-label=\"Edit\" data-action=\"edit\">✎</button>\n              <button class=\"btn btn-icon\" type=\"button\" aria-label=\"Delete\" data-action=\"delete\">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
+        }
+      },
+      {
+        "id": "prop-case-empty",
+        "title": "empty",
+        "kind": "state",
+        "vanilla": {
+          "html": "<div class=\"data-table\"><div class=\"data-table-scroll\"><table class=\"table\"><thead><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row data-table-empty\"><td class=\"table-cell\" colspan=\"2\">No results.</td></tr></tbody></table></div></div>",
+          "code": "<div class=\"data-table\">\n  <div class=\"data-table-scroll\">\n    <table class=\"table\">\n      <thead>\n        <tr class=\"table-row\">\n          <th class=\"table-head\">Name</th>\n          <th class=\"table-head\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"table-row data-table-empty\">\n          <td class=\"table-cell\" colspan=\"2\">No results.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "DataTable",
+          "props": {
+            "__case": "empty"
+          },
+          "children": null,
+          "code": "import { DataTable, DataTableScroll } from \"ui-library/react\";\n\n<DataTable>\n  <DataTableScroll>\n    <table className=\"table\">\n      <thead><tr className=\"table-row\"><th className=\"table-head\">Name</th><th className=\"table-head\">Role</th></tr></thead>\n      <tbody><tr className=\"table-row data-table-empty\"><td className=\"table-cell\" colSpan={2}>No results.</td></tr></tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
+        },
+        "svelte": {
+          "component": "DataTable",
+          "props": {
+            "__case": "empty"
+          },
+          "children": null,
+          "code": "<script>\n  import { DataTable, DataTableScroll } from \"ui-library/svelte\";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class=\"table\">\n      <thead><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead>\n      <tbody><tr class=\"table-row data-table-empty\"><td class=\"table-cell\" colspan=\"2\">No results.</td></tr></tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>"
         }
       }
     ],
@@ -3567,20 +3646,144 @@
         "title": "Item",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"item\"><div class=\"item-content\"><p class=\"item-title\">Item title</p><p class=\"item-description\">Item description.</p></div></div>",
-          "code": "<div class=\"item\"><div class=\"item-content\"><p class=\"item-title\">Item title</p><p class=\"item-description\">Item description.</p></div></div>"
+          "html": "<div class=\"item\"><p class=\"item-title\">Item title</p><p class=\"item-description\">Item description.</p></div>",
+          "code": "<div class=\"item\">\n  <p class=\"item-title\">Item title</p>\n  <p class=\"item-description\">Item description.</p>\n</div>"
         },
         "react": {
           "component": "Item",
-          "props": {},
-          "children": "Item description.",
-          "code": "import { Item } from \"ui-library/react\";\n\n<Item>Item description.</Item>"
+          "props": {
+            "title": "Item title",
+            "description": "Item description."
+          },
+          "children": null,
+          "code": "import { Item } from \"ui-library/react\";\n\n<Item title=\"Item title\" description=\"Item description.\" />"
         },
         "svelte": {
           "component": "Item",
-          "props": {},
-          "children": "Item description.",
-          "code": "<script>\n  import { Item } from \"ui-library/svelte\";\n</script>\n\n<Item>Item description.</Item>"
+          "props": {
+            "title": "Item title",
+            "description": "Item description."
+          },
+          "children": null,
+          "code": "<script>\n  import { Item } from \"ui-library/svelte\";\n</script>\n\n<Item title=\"Item title\" description=\"Item description.\" />"
+        }
+      },
+      {
+        "id": "prop-title-item-title-description-item-description-icon-true",
+        "title": "icon",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"item\"><span class=\"item-media\"><span class=\"item-media-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span></span><p class=\"item-title\">Item title</p><p class=\"item-description\">Item description.</p></div>",
+          "code": "<div class=\"item\">\n  <span class=\"item-media\">\n    <span class=\"item-media-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg></span>\n  </span>\n  <p class=\"item-title\">Item title</p>\n  <p class=\"item-description\">Item description.</p>\n</div>"
+        },
+        "react": {
+          "component": "Item",
+          "props": {
+            "title": "Item title",
+            "description": "Item description.",
+            "__icon": true
+          },
+          "children": null,
+          "code": "import { Item } from \"ui-library/react\";\n\n<Item title=\"Item title\" description=\"Item description.\" icon={<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>} />"
+        },
+        "svelte": {
+          "component": "Item",
+          "props": {
+            "title": "Item title",
+            "description": "Item description.",
+            "__icon": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Item } from \"ui-library/svelte\";\n</script>\n\n{#snippet icon()}<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z\"/><path d=\"M15 3v6h6\"/></svg>{/snippet}\n<Item title=\"Item title\" description=\"Item description.\" {icon} />"
+        }
+      },
+      {
+        "id": "prop-title-item-title-description-item-description-image-true",
+        "title": "image",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"item\"><span class=\"item-media item-media-image\"><img src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80\" alt=\"\" /></span><p class=\"item-title\">Item title</p><p class=\"item-description\">Item description.</p></div>",
+          "code": "<div class=\"item\">\n  <span class=\"item-media item-media-image\">\n    <img src=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80\" alt=\"\" />\n  </span>\n  <p class=\"item-title\">Item title</p>\n  <p class=\"item-description\">Item description.</p>\n</div>"
+        },
+        "react": {
+          "component": "Item",
+          "props": {
+            "title": "Item title",
+            "description": "Item description.",
+            "imageSrc": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80",
+            "imageAlt": ""
+          },
+          "children": null,
+          "code": "import { Item } from \"ui-library/react\";\n\n<Item title=\"Item title\" description=\"Item description.\" imageSrc=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80\" imageAlt=\"\" />"
+        },
+        "svelte": {
+          "component": "Item",
+          "props": {
+            "title": "Item title",
+            "description": "Item description.",
+            "imageSrc": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80",
+            "imageAlt": ""
+          },
+          "children": null,
+          "code": "<script>\n  import { Item } from \"ui-library/svelte\";\n</script>\n\n<Item title=\"Item title\" description=\"Item description.\" imageSrc=\"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80\" imageAlt=\"\" />"
+        }
+      },
+      {
+        "id": "prop-title-item-title-description-item-description-actions-true",
+        "title": "actions",
+        "kind": "layout",
+        "vanilla": {
+          "html": "<div class=\"item\"><p class=\"item-title\">Item title</p><p class=\"item-description\">Item description.</p><div class=\"item-actions\"><button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button></div></div>",
+          "code": "<div class=\"item\">\n  <p class=\"item-title\">Item title</p>\n  <p class=\"item-description\">Item description.</p>\n  <div class=\"item-actions\">\n    <button class=\"btn btn-icon\" type=\"button\" aria-label=\"More\">⋯</button>\n  </div>\n</div>"
+        },
+        "react": {
+          "component": "Item",
+          "props": {
+            "title": "Item title",
+            "description": "Item description.",
+            "__actions": true
+          },
+          "children": null,
+          "code": "import { Item, Button } from \"ui-library/react\";\n\n<Item title=\"Item title\" description=\"Item description.\" actions={<Button icon aria-label=\"More\">⋯</Button>} />"
+        },
+        "svelte": {
+          "component": "Item",
+          "props": {
+            "title": "Item title",
+            "description": "Item description.",
+            "__actions": true
+          },
+          "children": null,
+          "code": "<script>\n  import { Item, Button } from \"ui-library/svelte\";\n</script>\n\n{#snippet actions()}<Button icon aria-label=\"More\">⋯</Button>{/snippet}\n<Item title=\"Item title\" description=\"Item description.\" {actions} />"
+        }
+      },
+      {
+        "id": "prop-title-item-title-description-item-description-href",
+        "title": "link",
+        "kind": "state",
+        "vanilla": {
+          "html": "<a class=\"item item-link\" href=\"#\"><p class=\"item-title\">Item title</p><p class=\"item-description\">Item description.</p></a>",
+          "code": "<a class=\"item item-link\" href=\"#\">\n  <p class=\"item-title\">Item title</p>\n  <p class=\"item-description\">Item description.</p>\n</a>"
+        },
+        "react": {
+          "component": "Item",
+          "props": {
+            "title": "Item title",
+            "description": "Item description.",
+            "href": "#"
+          },
+          "children": null,
+          "code": "import { Item } from \"ui-library/react\";\n\n<Item title=\"Item title\" description=\"Item description.\" href=\"#\" />"
+        },
+        "svelte": {
+          "component": "Item",
+          "props": {
+            "title": "Item title",
+            "description": "Item description.",
+            "href": "#"
+          },
+          "children": null,
+          "code": "<script>\n  import { Item } from \"ui-library/svelte\";\n</script>\n\n<Item title=\"Item title\" description=\"Item description.\" href=\"#\" />"
         }
       }
     ],
@@ -5761,120 +5964,49 @@
         "title": "Table",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>",
-          "code": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>"
+          "html": "<table class=\"table\">\n  <thead class=\"table-header\">\n    <tr class=\"table-row\">\n      <th class=\"table-head\" scope=\"col\">Name</th>\n      <th class=\"table-head\" scope=\"col\">Status</th>\n      <th class=\"table-head\" scope=\"col\">Role</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Active</td><td class=\"table-cell\">Admin</td></tr>\n    <tr class=\"table-row\"><td class=\"table-cell\">Lin</td><td class=\"table-cell\">Pending</td><td class=\"table-cell\">Editor</td></tr>\n  </tbody>\n</table>",
+          "code": "<table class=\"table\">\n  <thead class=\"table-header\">\n    <tr class=\"table-row\">\n      <th class=\"table-head\" scope=\"col\">Name</th>\n      <th class=\"table-head\" scope=\"col\">Status</th>\n      <th class=\"table-head\" scope=\"col\">Role</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Active</td><td class=\"table-cell\">Admin</td></tr>\n    <tr class=\"table-row\"><td class=\"table-cell\">Lin</td><td class=\"table-cell\">Pending</td><td class=\"table-cell\">Editor</td></tr>\n  </tbody>\n</table>"
         },
         "react": {
           "component": "Table",
-          "props": {},
-          "children": "Content",
-          "code": "import { Table } from \"ui-library/react\";\n\n<Table>Content</Table>"
+          "props": {
+            "__footer": false
+          },
+          "children": null,
+          "code": "import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from \"ui-library/react\";\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>\n</Table>"
         },
         "svelte": {
           "component": "Table",
-          "props": {},
+          "props": {
+            "__footer": false
+          },
           "children": null,
-          "code": "<script>\n  import { Table } from \"ui-library/svelte\";\n</script>\n\n<Table />"
+          "code": "<script>\n  import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from \"ui-library/svelte\";\n</script>\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>\n</Table>"
         }
       },
       {
-        "id": "prop-scope-col",
-        "title": "scope: col",
-        "kind": "prop",
+        "id": "prop-footer-true",
+        "title": "footer",
+        "kind": "layout",
         "vanilla": {
-          "html": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>",
-          "code": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>"
+          "html": "<table class=\"table\">\n  <thead class=\"table-header\">\n    <tr class=\"table-row\">\n      <th class=\"table-head\" scope=\"col\">Name</th>\n      <th class=\"table-head\" scope=\"col\">Status</th>\n      <th class=\"table-head\" scope=\"col\">Role</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Active</td><td class=\"table-cell\">Admin</td></tr>\n    <tr class=\"table-row\"><td class=\"table-cell\">Lin</td><td class=\"table-cell\">Pending</td><td class=\"table-cell\">Editor</td></tr>\n  </tbody>\n  <tfoot class=\"table-footer\">\n    <tr class=\"table-row\"><td class=\"table-cell\" colspan=\"2\">Total</td><td class=\"table-cell\">2</td></tr>\n  </tfoot>\n</table>",
+          "code": "<table class=\"table\">\n  <thead class=\"table-header\">\n    <tr class=\"table-row\">\n      <th class=\"table-head\" scope=\"col\">Name</th>\n      <th class=\"table-head\" scope=\"col\">Status</th>\n      <th class=\"table-head\" scope=\"col\">Role</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Active</td><td class=\"table-cell\">Admin</td></tr>\n    <tr class=\"table-row\"><td class=\"table-cell\">Lin</td><td class=\"table-cell\">Pending</td><td class=\"table-cell\">Editor</td></tr>\n  </tbody>\n  <tfoot class=\"table-footer\">\n    <tr class=\"table-row\"><td class=\"table-cell\" colspan=\"2\">Total</td><td class=\"table-cell\">2</td></tr>\n  </tfoot>\n</table>"
         },
         "react": {
           "component": "Table",
           "props": {
-            "scope": "col"
+            "__footer": true
           },
-          "children": "Content",
-          "code": "import { Table } from \"ui-library/react\";\n\n<Table scope=\"col\">Content</Table>"
+          "children": null,
+          "code": "import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter } from \"ui-library/react\";\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>\n  <TableFooter>\n    <TableRow><TableCell colSpan={2}>Total</TableCell><TableCell>2</TableCell></TableRow>\n  </TableFooter>\n</Table>"
         },
         "svelte": {
           "component": "Table",
           "props": {
-            "scope": "col"
+            "__footer": true
           },
           "children": null,
-          "code": "<script>\n  import { Table } from \"ui-library/svelte\";\n</script>\n\n<Table scope=\"col\" />"
-        }
-      },
-      {
-        "id": "prop-scope-row",
-        "title": "scope: row",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>",
-          "code": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>"
-        },
-        "react": {
-          "component": "Table",
-          "props": {
-            "scope": "row"
-          },
-          "children": "Content",
-          "code": "import { Table } from \"ui-library/react\";\n\n<Table scope=\"row\">Content</Table>"
-        },
-        "svelte": {
-          "component": "Table",
-          "props": {
-            "scope": "row"
-          },
-          "children": null,
-          "code": "<script>\n  import { Table } from \"ui-library/svelte\";\n</script>\n\n<Table scope=\"row\" />"
-        }
-      },
-      {
-        "id": "prop-scope-colgroup",
-        "title": "scope: colgroup",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>",
-          "code": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>"
-        },
-        "react": {
-          "component": "Table",
-          "props": {
-            "scope": "colgroup"
-          },
-          "children": "Content",
-          "code": "import { Table } from \"ui-library/react\";\n\n<Table scope=\"colgroup\">Content</Table>"
-        },
-        "svelte": {
-          "component": "Table",
-          "props": {
-            "scope": "colgroup"
-          },
-          "children": null,
-          "code": "<script>\n  import { Table } from \"ui-library/svelte\";\n</script>\n\n<Table scope=\"colgroup\" />"
-        }
-      },
-      {
-        "id": "prop-scope-rowgroup",
-        "title": "scope: rowgroup",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>",
-          "code": "<div class=\"table-scroll\"><table class=\"table\"><thead class=\"table-header\"><tr class=\"table-row\"><th class=\"table-head\">Name</th><th class=\"table-head\">Role</th></tr></thead><tbody><tr class=\"table-row\"><td class=\"table-cell\">Ada</td><td class=\"table-cell\">Engineer</td></tr><tr class=\"table-row\"><td class=\"table-cell\">Linus</td><td class=\"table-cell\">Maintainer</td></tr></tbody></table></div>"
-        },
-        "react": {
-          "component": "Table",
-          "props": {
-            "scope": "rowgroup"
-          },
-          "children": "Content",
-          "code": "import { Table } from \"ui-library/react\";\n\n<Table scope=\"rowgroup\">Content</Table>"
-        },
-        "svelte": {
-          "component": "Table",
-          "props": {
-            "scope": "rowgroup"
-          },
-          "children": null,
-          "code": "<script>\n  import { Table } from \"ui-library/svelte\";\n</script>\n\n<Table scope=\"rowgroup\" />"
+          "code": "<script>\n  import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter } from \"ui-library/svelte\";\n</script>\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>\n  <TableFooter>\n    <TableRow><TableCell colspan={2}>Total</TableCell><TableCell>2</TableCell></TableRow>\n  </TableFooter>\n</Table>"
         }
       }
     ],

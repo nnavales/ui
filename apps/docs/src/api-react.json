@@ -1014,7 +1014,7 @@
           "defaultValue": "\"md\""
         },
         {
-          "name": "src",
+          "name": "imageSrc",
           "type": "string",
           "optional": true,
           "description": "When set, renders a bare `<img>` instead of `children`.",
@@ -1022,7 +1022,7 @@
           "defaultValue": "-"
         },
         {
-          "name": "alt",
+          "name": "imageAlt",
           "type": "string",
           "optional": true,
           "values": [],
@@ -1404,98 +1404,133 @@
     "Item": {
       "props": [
         {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Item title."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Secondary text below the title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Leading icon. Ignored when imageSrc is set."
+        },
+        {
           "name": "imageSrc",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Image URL for the leading media."
         },
         {
           "name": "imageAlt",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"\""
+          "defaultValue": "\"\"",
+          "description": "Alt text for imageSrc."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Trailing actions."
         },
         {
           "name": "href",
           "type": "string",
           "optional": true,
-          "description": "When set, the whole item is a link.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "When set, renders the item as a link."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "media",
-          "type": "ReactNode"
-        },
-        {
-          "name": "title",
-          "type": "ReactNode"
-        },
-        {
-          "name": "description",
-          "type": "ReactNode"
-        },
-        {
-          "name": "actions",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "Table": {
       "props": [
         {
-          "name": "scope",
-          "type": "\"col\" | \"row\" | \"colgroup\" | \"rowgroup\"",
+          "name": "Table",
+          "type": "ReactNode",
           "optional": true,
-          "values": [
-            "col",
-            "row",
-            "colgroup",
-            "rowgroup"
-          ],
-          "defaultValue": "\"col\""
+          "defaultValue": "-",
+          "description": "Root table."
         },
         {
-          "name": "className",
-          "type": "string",
+          "name": "TableHeader",
+          "type": "ReactNode",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Header section (`thead`)."
         },
         {
-          "name": "tabIndex",
-          "type": "number",
+          "name": "TableBody",
+          "type": "ReactNode",
           "optional": true,
-          "values": [],
-          "defaultValue": "0"
+          "defaultValue": "-",
+          "description": "Body section (`tbody`)."
         },
         {
-          "name": "role",
-          "type": "string",
+          "name": "TableFooter",
+          "type": "ReactNode",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"region\""
+          "defaultValue": "-",
+          "description": "Footer section (`tfoot`)."
+        },
+        {
+          "name": "TableRow",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Row (`tr`)."
+        },
+        {
+          "name": "TableHead",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Header cell (`th`). Prop: `scope` = \"col\" | \"row\" | \"colgroup\" | \"rowgroup\" (default \"col\")."
+        },
+        {
+          "name": "TableCell",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Data cell (`td`)."
+        },
+        {
+          "name": "TableCaption",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Caption (`caption`)."
+        },
+        {
+          "name": "TableScroll",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Scrollable region wrapper. Props: `tabIndex` (0), `role` (\"region\")."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "children",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "DataTable": {
       "props": [
@@ -1503,16 +1538,64 @@
           "name": "sortComparators",
           "type": "Partial<Record<string, DataTableSortComparator>>",
           "optional": true,
-          "description": "Per-column row comparators, registered with the engine after mount.\nWhen given, the engine reorders existing row nodes on sort. Without\nthem, sorting only updates `aria-sort` and emits for you to re-render.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Per-column comparators for client-side sorting."
+        },
+        {
+          "name": "onSortChange",
+          "type": "(detail: DataTableSortChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when sort changes."
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(detail: DataTableSelectionChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when row selection changes."
+        },
+        {
+          "name": "onRowAction",
+          "type": "(detail: DataTableActionDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when a row action button is clicked."
+        },
+        {
+          "name": "onLoadMore",
+          "type": "(detail: DataTableLoadMoreDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the scroll sentinel is reached."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Table markup (`DataTableScroll`, `table`, rows)."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
+        },
+        {
+          "name": "tabIndex",
+          "type": "number",
+          "optional": true,
+          "defaultValue": "0",
+          "description": "DataTableScroll: makes the scroll region keyboard-focusable."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "\"region\"",
+          "description": "DataTableScroll: ARIA role for the scroll region."
         }
       ],
       "events": [
@@ -1537,12 +1620,7 @@
           "description": ""
         }
       ],
-      "slots": [
-        {
-          "name": "children",
-          "type": "ReactNode"
-        }
-      ]
+      "slots": []
     },
     "Attachment": {
       "props": [

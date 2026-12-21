@@ -4,7 +4,7 @@ import { cx, mergeRefs } from "./internal.js";
 
 export type ItemProps = Omit<HTMLAttributes<HTMLElement>, "className"> & {
   /** Icon node rendered in the media slot. Ignored when `imageSrc` is set. */
-  media?: ReactNode;
+  icon?: ReactNode;
   imageSrc?: string;
   imageAlt?: string;
   title: ReactNode;
@@ -19,7 +19,7 @@ export type ItemProps = Omit<HTMLAttributes<HTMLElement>, "className"> & {
 /** CSS-only list item. Renders an anchor when `href` is provided, a plain div otherwise. */
 export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
   {
-    media,
+    icon,
     imageSrc,
     imageAlt = "",
     title,
@@ -38,9 +38,9 @@ export const Item = forwardRef<HTMLElement, ItemProps>(function Item(
         <span className="item-media item-media-image">
           <img src={imageSrc} alt={imageAlt} />
         </span>
-      ) : media ? (
+      ) : icon ? (
         <span className="item-media">
-          <span className="item-media-icon">{media}</span>
+          <span className="item-media-icon">{icon}</span>
         </span>
       ) : null}
       <p className="item-title">{title}</p>

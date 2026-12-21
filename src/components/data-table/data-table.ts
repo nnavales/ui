@@ -2,6 +2,7 @@ import { createComponent, type ComponentApi, type ComponentController, type Elem
 import { emit, findAll } from "../../internal/dom.js";
 import { resolveLocale } from "../../internal/locale.js";
 import { t } from "../../internal/i18n.js";
+import { Icons } from "../icon/icons.js";
 
 export type DataTableSortDirection = "ascending" | "descending" | null;
 
@@ -57,6 +58,17 @@ function mount(host: HTMLElement): DataTableController {
   const optionsHead = head?.querySelector<HTMLElement>("th[data-options]");
   if (optionsHead && !optionsHead.textContent.trim()) {
     optionsHead.setAttribute("aria-label", t("dataTable.options", lang));
+  }
+
+  // Inject default sort icon when the user didn't provide one.
+  for (const btn of findAll<HTMLElement>(head ?? host, ".data-table-sort")) {
+    if (btn.querySelector(".data-table-sort-icon")) continue;
+    const icon = document.createElement("span");
+    icon.className = "data-table-sort-icon";
+    icon.setAttribute("data-icon", "sort");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = Icons.sort;
+    btn.append(icon);
   }
 
   const rowId = (row: HTMLElement): string => row.dataset.id ?? "";
@@ -345,6 +357,7 @@ function mount(host: HTMLElement): DataTableController {
     if (!(target instanceof Element)) return null;
     const cell = target.closest<HTMLElement>(".table-head, .table-cell");
     if (!cell) return null;
+    if (cell.hasAttribute("data-check") || cell.hasAttribute("data-options")) return null;
     // Truncated exactly when the rendered content crosses the content
     // box: that is when the ellipsis appears, on either side, whatever
     // element between cursor and cell carries the text.

@@ -6,8 +6,8 @@
   export interface AvatarProps extends Omit<HTMLAttributes, "class"> {
     size?: AvatarSize;
     /** When set, renders a bare `<img>` instead of children. */
-    src?: string;
-    alt?: string;
+    imageSrc?: string;
+    imageAlt?: string;
     /** Presence dot. Its color is set through `statusColor`. */
     status?: boolean;
     statusColor?: string;
@@ -20,8 +20,8 @@
 
   let {
     size = "md",
-    src,
-    alt = "",
+    imageSrc,
+    imageAlt = "",
     status = false,
     statusColor,
     class: className,
@@ -34,8 +34,8 @@
   class={cx("avatar", size !== "md" && `avatar-${size}`, className)}
   {...rest}
 >
-  {#if src}
-    <img {src} {alt} />
+  {#if imageSrc}
+    <img src={imageSrc} alt={imageAlt} />
   {:else}
     {@render children?.()}
   {/if}

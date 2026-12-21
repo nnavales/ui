@@ -4,7 +4,7 @@
 
   export interface ItemProps extends Omit<HTMLAttributes, "class"> {
     /** Icon node rendered in the media slot. Ignored when `imageSrc` is set. */
-    media?: Snippet | string;
+    icon?: Snippet | string;
     imageSrc?: string;
     imageAlt?: string;
     title: Snippet | string;
@@ -21,7 +21,7 @@
   import { cx } from "./internal.js";
 
   let {
-    media,
+    icon,
     imageSrc,
     imageAlt = "",
     title,
@@ -40,9 +40,9 @@
     <span class="item-media item-media-image">
       <img src={imageSrc} alt={imageAlt} />
     </span>
-  {:else if media}
+  {:else if icon}
     <span class="item-media">
-      <span class="item-media-icon">{#if typeof media === "string"}{media}{:else}{@render media()}{/if}</span>
+      <span class="item-media-icon">{#if typeof icon === "string"}{icon}{:else}{@render icon()}{/if}</span>
     </span>
   {/if}
   <p class="item-title">{#if typeof title === "string"}{title}{:else}{@render title()}{/if}</p>

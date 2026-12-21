@@ -71,6 +71,12 @@
     width: calc(var(--u) * 10);
 }
 
+.data-table thead th[data-options],
+.data-table .table-cell[data-options] {
+    width: calc(var(--u) * 20);
+    white-space: nowrap;
+}
+
 .data-table-sort {
     display: flex;
     align-items: center;

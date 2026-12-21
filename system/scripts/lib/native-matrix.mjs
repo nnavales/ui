@@ -739,6 +739,128 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.code = `<script>\n  import { Card${hasAction ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n${sImg}${sAction}${sFooter}\n\n<Card${rProps}${hasImage ? " {image}" : ""}${hasTitle ? ' title="Card title"' : ""}${hasDescription ? ' description="Short description."' : ""}${hasAction ? " {action}" : ""}${hasFooter ? " {footer}" : ""}${footerSeparated ? " footerSeparated" : ""}${styleSvelte}>${sBody}</Card>`;
       }
     }
+    if (name === "Item") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Item", null, { title: "Item title", description: "Item description." }, "base", { frameworkClass: null });
+      addCase("icon", null, { title: "Item title", description: "Item description.", __icon: true }, "layout", { frameworkClass: null });
+      addCase("image", null, { title: "Item title", description: "Item description.", __image: true }, "layout", { frameworkClass: null });
+      addCase("actions", null, { title: "Item title", description: "Item description.", __actions: true }, "layout", { frameworkClass: null });
+      addCase("link", null, { title: "Item title", description: "Item description.", href: "#" }, "state", { frameworkClass: "item-link" });
+      for (const c of cases) {
+        const p = c.react.props;
+        const title = p.title;
+        const description = p.description;
+        const href = p.href;
+        const hasIcon = Boolean(p.__icon);
+        const hasImage = Boolean(p.__image);
+        const hasActions = Boolean(p.__actions);
+        const cls = ["item", href ? "item-link" : ""].filter(Boolean).join(" ");
+        const iconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>';
+        const mediaHtml = hasImage
+          ? '<span class="item-media item-media-image"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80" alt="" /></span>'
+          : hasIcon
+          ? `<span class="item-media"><span class="item-media-icon">${iconSvg}</span></span>`
+          : "";
+        const actionsHtml = hasActions ? '<div class="item-actions"><button class="btn btn-icon" type="button" aria-label="More">⋯</button></div>' : "";
+        const inner = `${mediaHtml}<p class="item-title">${title}</p>${description ? `<p class="item-description">${description}</p>` : ""}${actionsHtml}`;
+        const tag = href ? "a" : "div";
+        const hrefAttr = href ? ` href="${href}"` : "";
+        c.vanilla = { html: `<${tag} class="${cls}"${hrefAttr}>${inner}</${tag}>`, code: `<${tag} class="${cls}"${hrefAttr}>\n${hasImage ? '  <span class="item-media item-media-image">\n    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80" alt="" />\n  </span>\n' : hasIcon ? `  <span class="item-media">\n    <span class="item-media-icon">${iconSvg}</span>\n  </span>\n` : ""}  <p class="item-title">${title}</p>\n${description ? `  <p class="item-description">${description}</p>\n` : ""}${hasActions ? '  <div class="item-actions">\n    <button class="btn btn-icon" type="button" aria-label="More">⋯</button>\n  </div>\n' : ""}</${tag}>` };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { title, ...(description ? { description } : {}), ...(href ? { href } : {}), ...(hasIcon ? { __icon: true } : {}), ...(hasImage ? { imageSrc: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80", imageAlt: "" } : {}), ...(hasActions ? { __actions: true } : {}) };
+        c.svelte.props = { ...c.react.props };
+        const rProps = [`title="${title}"`, description ? `description="${description}"` : "", href ? `href="#"` : "", hasImage ? `imageSrc="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80" imageAlt=""` : "", hasIcon ? `icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>}` : "", hasActions ? `actions={<Button icon aria-label="More">⋯</Button>}` : ""].filter(Boolean).join(" ");
+        c.react.code = `import { Item${hasActions ? ", Button" : ""} } from "ui-library/react";\n\n<Item ${rProps} />`;
+        const sProps = [`title="${title}"`, description ? `description="${description}"` : "", href ? `href="#"` : "", hasImage ? `imageSrc="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80" imageAlt=""` : "", hasActions ? `{actions}` : ""].filter(Boolean).join(" ");
+        const sIcon = hasIcon ? `{#snippet icon()}${iconSvg}{/snippet}\n` : "";
+        const sActions = hasActions ? `{#snippet actions()}<Button icon aria-label="More">⋯</Button>{/snippet}\n` : "";
+        c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
+      }
+    }
+    if (name === "DataTable") {
+      cases.length = 0;
+      seen.clear();
+      addCase("DataTable", null, { __case: "base" }, "base", { frameworkClass: null });
+      addCase("numeric", null, { __case: "numeric" }, "layout", { frameworkClass: null });
+      addCase("truncate", null, { __case: "truncate" }, "layout", { frameworkClass: null });
+      addCase("actions", null, { __case: "actions" }, "layout", { frameworkClass: null });
+      addCase("empty", null, { __case: "empty" }, "state", { frameworkClass: null });
+      for (const c of cases) {
+        const variant = c.react.props.__case || "base";
+        const sortIcon = '<span class="data-table-sort-icon" data-icon="sort" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 11-5-5-5 5"></path><path d="m17 13-5 5-5-5"></path></svg></span>';
+        let html = "";
+        let code = "";
+        let react = "";
+        let svelte = "";
+        if (variant === "truncate") {
+          html = `<div class="data-table" style="--width: calc(var(--u) * 100)"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr></thead><tbody><tr class="table-row"><td class="table-cell">Ada Lovelace</td><td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td><td class="table-cell">Administrator with a very long role name that should truncate</td></tr><tr class="table-row"><td class="table-cell">Lin</td><td class="table-cell"><span class="data-table-truncate">lin@example.com</span></td><td class="table-cell">Editor</td></tr></tbody></table></div></div>`;
+          code = `<div class="data-table" style="--width: calc(var(--u) * 100)">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr>\n      </thead>\n      <tbody>\n        <tr class="table-row">\n          <td class="table-cell">Ada Lovelace</td>\n          <td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td class="table-cell">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
+          react = `import { DataTable, DataTableScroll } from "ui-library/react";\n\n<DataTable style={{ ["--width" as any]: "calc(var(--u) * 100)" }}>\n  <DataTableScroll>\n    <table className="table">\n      <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Email</th><th className="table-head">Role</th></tr></thead>\n      <tbody>\n        <tr className="table-row">\n          <td className="table-cell">Ada Lovelace</td>\n          <td className="table-cell"><span className="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td className="table-cell">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll } from "ui-library/svelte";\n</script>\n\n<DataTable style="--width: calc(var(--u) * 100)">\n  <DataTableScroll>\n    <table class="table">\n      <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr></thead>\n      <tbody>\n        <tr class="table-row">\n          <td class="table-cell">Ada Lovelace</td>\n          <td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td class="table-cell">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+        } else if (variant === "numeric") {
+          html = `<div class="data-table"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head">Item</th><th class="table-head" data-numeric>Qty</th><th class="table-head" data-numeric>Price</th></tr></thead><tbody><tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr><tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr></tbody></table></div></div>`;
+          code = `<div class="data-table">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Item</th>\n          <th class="table-head" data-numeric>Qty</th>\n          <th class="table-head" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr>\n        <tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
+          react = `import { DataTable, DataTableScroll } from "ui-library/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head">Item</th>\n          <th className="table-head" data-numeric>Qty</th>\n          <th className="table-head" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row"><td className="table-cell">Apples</td><td className="table-cell" data-numeric>12</td><td className="table-cell" data-numeric>$9.00</td></tr>\n        <tr className="table-row"><td className="table-cell">Oranges</td><td className="table-cell" data-numeric>6</td><td className="table-cell" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll } from "ui-library/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Item</th>\n          <th class="table-head" data-numeric>Qty</th>\n          <th class="table-head" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr>\n        <tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+        } else if (variant === "actions") {
+          html = `<div class="data-table"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th><th class="table-head" data-options aria-label="Options"></th></tr></thead><tbody><tr class="table-row" data-id="1"><td class="table-cell">Ada</td><td class="table-cell">Admin</td><td class="table-cell" data-options><div class="data-table-actions"><button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button><button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button></div></td></tr></tbody></table></div></div>`;
+          code = `<div class="data-table">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Name</th>\n          <th class="table-head">Role</th>\n          <th class="table-head" data-options aria-label="Options"></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1">\n          <td class="table-cell">Ada</td>\n          <td class="table-cell">Admin</td>\n          <td class="table-cell" data-options>\n            <div class="data-table-actions">\n              <button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button>\n              <button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
+          react = `import { DataTable, DataTableScroll } from "ui-library/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head">Name</th>\n          <th className="table-head">Role</th>\n          <th className="table-head" data-options aria-label="Options" />\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row" data-id="1">\n          <td className="table-cell">Ada</td>\n          <td className="table-cell">Admin</td>\n          <td className="table-cell" data-options>\n            <div className="data-table-actions">\n              <button className="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button>\n              <button className="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll } from "ui-library/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Name</th>\n          <th class="table-head">Role</th>\n          <th class="table-head" data-options aria-label="Options"></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1">\n          <td class="table-cell">Ada</td>\n          <td class="table-cell">Admin</td>\n          <td class="table-cell" data-options>\n            <div class="data-table-actions">\n              <button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button>\n              <button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+        } else if (variant === "empty") {
+          html = `<div class="data-table"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th></tr></thead><tbody><tr class="table-row data-table-empty"><td class="table-cell" colspan="2">No results.</td></tr></tbody></table></div></div>`;
+          code = `<div class="data-table">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Name</th>\n          <th class="table-head">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row data-table-empty">\n          <td class="table-cell" colspan="2">No results.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
+          react = `import { DataTable, DataTableScroll } from "ui-library/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Role</th></tr></thead>\n      <tbody><tr className="table-row data-table-empty"><td className="table-cell" colSpan={2}>No results.</td></tr></tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll } from "ui-library/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th></tr></thead>\n      <tbody><tr class="table-row data-table-empty"><td class="table-cell" colspan="2">No results.</td></tr></tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+        } else {
+          html = `<div class="data-table"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th><th class="table-head" data-sort-key="name"><button class="data-table-sort" type="button">Name${sortIcon}</button></th><th class="table-head" data-sort-key="role"><button class="data-table-sort" type="button">Role${sortIcon}</button></th></tr></thead><tbody><tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr><tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr></tbody></table></div></div>`;
+          code = `<div class="data-table">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th>\n          <th class="table-head" data-sort-key="name"><button class="data-table-sort" type="button">Name</button></th>\n          <th class="table-head" data-sort-key="role"><button class="data-table-sort" type="button">Role</button></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr>\n        <tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
+          react = `import { DataTable, DataTableScroll, DataTableSortButton } from "ui-library/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head" data-check><input className="checkbox" type="checkbox" aria-label="Select all rows" /></th>\n          <th className="table-head" data-sort-key="name"><DataTableSortButton>Name</DataTableSortButton></th>\n          <th className="table-head" data-sort-key="role"><DataTableSortButton>Role</DataTableSortButton></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row" data-id="1"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Ada</td><td className="table-cell">Admin</td></tr>\n        <tr className="table-row" data-id="2"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Lin</td><td className="table-cell">Editor</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll, DataTableSortButton } from "ui-library/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th>\n          <th class="table-head" data-sort-key="name"><DataTableSortButton>Name</DataTableSortButton></th>\n          <th class="table-head" data-sort-key="role"><DataTableSortButton>Role</DataTableSortButton></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr>\n        <tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+        }
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { __case: variant };
+        c.svelte.props = { __case: variant };
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
+    if (name === "Table") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Table", null, { __footer: false }, "base", { frameworkClass: null });
+      addCase("footer", null, { __footer: true }, "layout", { frameworkClass: null });
+      for (const c of cases) {
+        const hasFooter = Boolean(c.react.props.__footer);
+        const html = `<table class="table">
+  <thead class="table-header">
+    <tr class="table-row">
+      <th class="table-head" scope="col">Name</th>
+      <th class="table-head" scope="col">Status</th>
+      <th class="table-head" scope="col">Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="table-row"><td class="table-cell">Ada</td><td class="table-cell">Active</td><td class="table-cell">Admin</td></tr>
+    <tr class="table-row"><td class="table-cell">Lin</td><td class="table-cell">Pending</td><td class="table-cell">Editor</td></tr>
+  </tbody>${hasFooter ? `
+  <tfoot class="table-footer">
+    <tr class="table-row"><td class="table-cell" colspan="2">Total</td><td class="table-cell">2</td></tr>
+  </tfoot>` : ""}
+</table>`;
+        c.vanilla = { html, code: html };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = { __footer: hasFooter };
+        c.svelte.props = { __footer: hasFooter };
+        c.react.code = `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell${hasFooter ? ", TableFooter" : ""} } from "ui-library/react";\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>${hasFooter ? "\n  <TableFooter>\n    <TableRow><TableCell colSpan={2}>Total</TableCell><TableCell>2</TableCell></TableRow>\n  </TableFooter>" : ""}\n</Table>`;
+        c.svelte.code = `<script>\n  import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell${hasFooter ? ", TableFooter" : ""} } from "ui-library/svelte";\n</script>\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>${hasFooter ? "\n  <TableFooter>\n    <TableRow><TableCell colspan={2}>Total</TableCell><TableCell>2</TableCell></TableRow>\n  </TableFooter>" : ""}\n</Table>`;
+      }
+    }
     if (name === "Toast") {
       cases.length = 0;
       seen.clear();
@@ -856,7 +978,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       seen.clear();
       const img = "https://i.pravatar.cc/80?img=12";
       addCase("Avatar", null, {}, "base", { frameworkClass: null });
-      addCase("image", null, { src: img, alt: "User avatar" }, "prop", { frameworkClass: null });
+      addCase("image", null, { imageSrc: img, imageAlt: "User avatar" }, "prop", { frameworkClass: null });
       addCase("sm", null, { size: "sm" }, "size", { frameworkClass: null });
       addCase("lg", null, { size: "lg" }, "size", { frameworkClass: null });
       addCase("status", null, { status: true, statusColor: "var(--success)" }, "state", { frameworkClass: null });
@@ -877,8 +999,8 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
           continue;
         }
         const size = p.size;
-        const src = p.src;
-        const alt = p.alt || "";
+        const src = p.imageSrc;
+        const alt = p.imageAlt || "";
         const status = Boolean(p.status);
         const statusColor = p.statusColor;
         const cls = ["avatar", size === "sm" ? "avatar-sm" : size === "lg" ? "avatar-lg" : ""].filter(Boolean).join(" ");
@@ -890,9 +1012,9 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         };
         c.react.children = src ? null : "NN";
         c.svelte.children = src ? null : "NN";
-        c.react.props = { ...(size ? { size } : {}), ...(src ? { src, alt } : {}), ...(status ? { status: true, statusColor } : {}) };
+        c.react.props = { ...(size ? { size } : {}), ...(src ? { imageSrc: src, imageAlt: alt } : {}), ...(status ? { status: true, statusColor } : {}) };
         c.svelte.props = { ...c.react.props };
-        const extra = `${size ? ` size="${size}"` : ""}${src ? ` src="${src}" alt="${alt}"` : ""}${status ? ` status statusColor="${statusColor}"` : ""}`;
+        const extra = `${size ? ` size="${size}"` : ""}${src ? ` imageSrc="${src}" imageAlt="${alt}"` : ""}${status ? ` status statusColor="${statusColor}"` : ""}`;
         c.react.code = src
           ? `import { Avatar } from "ui-library/react";\n\n<Avatar${extra} />`
           : `import { Avatar } from "ui-library/react";\n\n<Avatar${extra}>NN</Avatar>`;

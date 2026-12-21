@@ -3157,9 +3157,7 @@
         "data-table-scroll",
         "data-table-sort",
         "data-table-sort-icon",
-        "data-table-to-top",
-        "data-table-truncate",
-        "data-table-sentinel"
+        "data-table-truncate"
       ],
       "classes": [
         {
@@ -3188,11 +3186,6 @@
           "description": "Scroll part of DataTable."
         },
         {
-          "name": "data-table-sentinel",
-          "kind": "Part",
-          "description": "Sentinel part of DataTable."
-        },
-        {
           "name": "data-table-sort",
           "kind": "Part",
           "description": "Sort part of DataTable."
@@ -3201,11 +3194,6 @@
           "name": "data-table-sort-icon",
           "kind": "Part",
           "description": "Icon element."
-        },
-        {
-          "name": "data-table-to-top",
-          "kind": "Part",
-          "description": "To top part of DataTable."
         },
         {
           "name": "data-table-truncate",
@@ -3243,6 +3231,13 @@
           "defaultValue": "false"
         },
         {
+          "name": "data-icon",
+          "values": [
+            "sort"
+          ],
+          "defaultValue": "-"
+        },
+        {
           "name": "data-id",
           "values": [
             "any string"
@@ -3276,10 +3271,6 @@
         }
       ],
       "cssVars": [
-        {
-          "name": "--control-h",
-          "value": "calc(var(--control-height-md) - var(--border-width))"
-        },
         {
           "name": "--height",
           "value": "none"

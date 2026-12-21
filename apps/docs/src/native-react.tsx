@@ -209,6 +209,86 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "DataTable") {
+    const { DataTable: DT, DataTableScroll: DTS, DataTableSortButton: DTSB } = UiReact as any;
+    const variant = (spec.props as any).__case || "base";
+    if (variant === "truncate") {
+      return (
+        <DT style={{ ["--width" as any]: "calc(var(--u) * 100)" } as any}>
+          <DTS>
+            <table className="table">
+              <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Email</th><th className="table-head">Role</th></tr></thead>
+              <tbody>
+                <tr className="table-row">
+                  <td className="table-cell">Ada Lovelace</td>
+                  <td className="table-cell"><span className="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>
+                  <td className="table-cell">Administrator with a very long role name that should truncate</td>
+                </tr>
+                <tr className="table-row"><td className="table-cell">Lin</td><td className="table-cell"><span className="data-table-truncate">lin@example.com</span></td><td className="table-cell">Editor</td></tr>
+              </tbody>
+            </table>
+          </DTS>
+        </DT>
+      );
+    }
+    if (variant === "numeric") {
+      return (
+        <DT><DTS><table className="table"><thead><tr className="table-row"><th className="table-head">Item</th><th className="table-head" data-numeric>Qty</th><th className="table-head" data-numeric>Price</th></tr></thead><tbody><tr className="table-row"><td className="table-cell">Apples</td><td className="table-cell" data-numeric>12</td><td className="table-cell" data-numeric>$9.00</td></tr><tr className="table-row"><td className="table-cell">Oranges</td><td className="table-cell" data-numeric>6</td><td className="table-cell" data-numeric>$4.50</td></tr></tbody></table></DTS></DT>
+      );
+    }
+    if (variant === "actions") {
+      return (
+        <DT><DTS><table className="table"><thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Role</th><th className="table-head" data-options aria-label="Options" /></tr></thead><tbody><tr className="table-row" data-id="1"><td className="table-cell">Ada</td><td className="table-cell">Admin</td><td className="table-cell" data-options><div className="data-table-actions"><button className="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button><button className="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button></div></td></tr></tbody></table></DTS></DT>
+      );
+    }
+    if (variant === "empty") {
+      return (
+        <DT><DTS><table className="table"><thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Role</th></tr></thead><tbody><tr className="table-row data-table-empty"><td className="table-cell" colSpan={2}>No results.</td></tr></tbody></table></DTS></DT>
+      );
+    }
+    return (
+      <DT>
+        <DTS>
+          <table className="table">
+            <thead>
+              <tr className="table-row">
+                <th className="table-head" data-check><input className="checkbox" type="checkbox" aria-label="Select all rows" /></th>
+                <th className="table-head" data-sort-key="name"><DTSB>Name</DTSB></th>
+                <th className="table-head" data-sort-key="role"><DTSB>Role</DTSB></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="table-row" data-id="1"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Ada</td><td className="table-cell">Admin</td></tr>
+              <tr className="table-row" data-id="2"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Lin</td><td className="table-cell">Editor</td></tr>
+            </tbody>
+          </table>
+        </DTS>
+      </DT>
+    );
+  }
+  if (component === "Table") {
+    const { Table: T, TableHeader: TH, TableBody: TB, TableRow: TR, TableHead: THd, TableCell: TC, TableFooter: TF } = UiReact as any;
+    const hasFooter = Boolean((spec.props as any).__footer);
+    return (
+      <T>
+        <TH>
+          <TR><THd>Name</THd><THd>Status</THd><THd>Role</THd></TR>
+        </TH>
+        <TB>
+          <TR><TC>Ada</TC><TC>Active</TC><TC>Admin</TC></TR>
+          <TR><TC>Lin</TC><TC>Pending</TC><TC>Editor</TC></TR>
+        </TB>
+        {hasFooter ? <TF><TR><TC colSpan={2}>Total</TC><TC>2</TC></TR></TF> : null}
+      </T>
+    );
+  }
+  if (component === "Item") {
+    const { Item: It, Button } = UiReact as any;
+    const p = spec.props as any;
+    const icon = p.__icon ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg> : undefined;
+    const actions = p.__actions ? <Button icon aria-label="More">⋯</Button> : undefined;
+    return <It title={p.title} description={p.description} href={p.href} imageSrc={p.imageSrc} imageAlt={p.imageAlt} icon={icon} actions={actions} />;
+  }
   if (component === "Card") {
     const { Card: C, Button } = UiReact as any;
     const p = spec.props as any;
@@ -396,6 +476,63 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       trigger: <Button>Trigger</Button>,
       content: `${component} content`,
     } as never);
+  }
+  if (component === "DataTable") {
+    const { DataTable: DT, DataTableScroll: DTS, DataTableSortButton: DTSB } = UiReact as any;
+    const variant = (spec.props as any).__case || "base";
+    if (variant === "truncate") {
+      return (
+        <DT style={{ ["--width" as any]: "calc(var(--u) * 100)" } as any}>
+          <DTS>
+            <table className="table">
+              <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Email</th><th className="table-head">Role</th></tr></thead>
+              <tbody>
+                <tr className="table-row">
+                  <td className="table-cell">Ada Lovelace</td>
+                  <td className="table-cell"><span className="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>
+                  <td className="table-cell">Administrator with a very long role name that should truncate</td>
+                </tr>
+                <tr className="table-row"><td className="table-cell">Lin</td><td className="table-cell"><span className="data-table-truncate">lin@example.com</span></td><td className="table-cell">Editor</td></tr>
+              </tbody>
+            </table>
+          </DTS>
+        </DT>
+      );
+    }
+    if (variant === "numeric") {
+      return (
+        <DT><DTS><table className="table"><thead><tr className="table-row"><th className="table-head">Item</th><th className="table-head" data-numeric>Qty</th><th className="table-head" data-numeric>Price</th></tr></thead><tbody><tr className="table-row"><td className="table-cell">Apples</td><td className="table-cell" data-numeric>12</td><td className="table-cell" data-numeric>$9.00</td></tr><tr className="table-row"><td className="table-cell">Oranges</td><td className="table-cell" data-numeric>6</td><td className="table-cell" data-numeric>$4.50</td></tr></tbody></table></DTS></DT>
+      );
+    }
+    if (variant === "actions") {
+      return (
+        <DT><DTS><table className="table"><thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Role</th><th className="table-head" data-options aria-label="Options" /></tr></thead><tbody><tr className="table-row" data-id="1"><td className="table-cell">Ada</td><td className="table-cell">Admin</td><td className="table-cell" data-options><div className="data-table-actions"><button className="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button><button className="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button></div></td></tr></tbody></table></DTS></DT>
+      );
+    }
+    if (variant === "empty") {
+      return (
+        <DT><DTS><table className="table"><thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Role</th></tr></thead><tbody><tr className="table-row data-table-empty"><td className="table-cell" colSpan={2}>No results.</td></tr></tbody></table></DTS></DT>
+      );
+    }
+    return (
+      <DT>
+        <DTS>
+          <table className="table">
+            <thead>
+              <tr className="table-row">
+                <th className="table-head" data-check><input className="checkbox" type="checkbox" aria-label="Select all rows" /></th>
+                <th className="table-head" data-sort-key="name"><DTSB>Name</DTSB></th>
+                <th className="table-head" data-sort-key="role"><DTSB>Role</DTSB></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="table-row" data-id="1"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Ada</td><td className="table-cell">Admin</td></tr>
+              <tr className="table-row" data-id="2"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Lin</td><td className="table-cell">Editor</td></tr>
+            </tbody>
+          </table>
+        </DTS>
+      </DT>
+    );
   }
   if (component === "Table") {
     return (

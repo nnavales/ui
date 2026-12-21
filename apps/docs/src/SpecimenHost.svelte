@@ -81,6 +81,13 @@
   <UiSvelte.Button icon aria-label="More">⋯</UiSvelte.Button>
 {/snippet}
 
+{#snippet itemIcon()}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>
+{/snippet}
+{#snippet itemActions()}
+  <UiSvelte.Button icon aria-label="More">⋯</UiSvelte.Button>
+{/snippet}
+
 {#if targetComponent === null || html}
   <div>
     {@html html ?? ""}
@@ -134,6 +141,98 @@
     <UiSvelte.AvatarMore>+2</UiSvelte.AvatarMore>
   </UiSvelte.AvatarGroup>
 
+{:else if componentName === "DataTable"}
+  {#if (props as any).__case === "truncate"}
+    <UiSvelte.DataTable style="--width: calc(var(--u) * 100)">
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr></thead>
+          <tbody>
+            <tr class="table-row">
+              <td class="table-cell">Ada Lovelace</td>
+              <td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>
+              <td class="table-cell">Administrator with a very long role name that should truncate</td>
+            </tr>
+            <tr class="table-row"><td class="table-cell">Lin</td><td class="table-cell"><span class="data-table-truncate">lin@example.com</span></td><td class="table-cell">Editor</td></tr>
+          </tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {:else if (props as any).__case === "numeric"}
+    <UiSvelte.DataTable>
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-head">Item</th><th class="table-head" data-numeric>Qty</th><th class="table-head" data-numeric>Price</th></tr></thead>
+          <tbody><tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr><tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr></tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {:else if (props as any).__case === "actions"}
+    <UiSvelte.DataTable>
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th><th class="table-head" data-options aria-label="Options"></th></tr></thead>
+          <tbody><tr class="table-row" data-id="1"><td class="table-cell">Ada</td><td class="table-cell">Admin</td><td class="table-cell" data-options><div class="data-table-actions"><button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button><button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button></div></td></tr></tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {:else if (props as any).__case === "empty"}
+    <UiSvelte.DataTable>
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th></tr></thead>
+          <tbody><tr class="table-row data-table-empty"><td class="table-cell" colspan="2">No results.</td></tr></tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {:else}
+    <UiSvelte.DataTable>
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead>
+            <tr class="table-row">
+              <th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th>
+              <th class="table-head" data-sort-key="name"><UiSvelte.DataTableSortButton>Name</UiSvelte.DataTableSortButton></th>
+              <th class="table-head" data-sort-key="role"><UiSvelte.DataTableSortButton>Role</UiSvelte.DataTableSortButton></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr>
+            <tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr>
+          </tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {/if}
+{:else if componentName === "Table"}
+  <UiSvelte.Table>
+    <UiSvelte.TableHeader>
+      <UiSvelte.TableRow>
+        <UiSvelte.TableHead>Name</UiSvelte.TableHead>
+        <UiSvelte.TableHead>Status</UiSvelte.TableHead>
+        <UiSvelte.TableHead>Role</UiSvelte.TableHead>
+      </UiSvelte.TableRow>
+    </UiSvelte.TableHeader>
+    <UiSvelte.TableBody>
+      <UiSvelte.TableRow><UiSvelte.TableCell>Ada</UiSvelte.TableCell><UiSvelte.TableCell>Active</UiSvelte.TableCell><UiSvelte.TableCell>Admin</UiSvelte.TableCell></UiSvelte.TableRow>
+      <UiSvelte.TableRow><UiSvelte.TableCell>Lin</UiSvelte.TableCell><UiSvelte.TableCell>Pending</UiSvelte.TableCell><UiSvelte.TableCell>Editor</UiSvelte.TableCell></UiSvelte.TableRow>
+    </UiSvelte.TableBody>
+    {#if (props as any).__footer}
+      <UiSvelte.TableFooter>
+        <UiSvelte.TableRow><UiSvelte.TableCell colspan={2}>Total</UiSvelte.TableCell><UiSvelte.TableCell>2</UiSvelte.TableCell></UiSvelte.TableRow>
+      </UiSvelte.TableFooter>
+    {/if}
+  </UiSvelte.Table>
+{:else if componentName === "Item"}
+  <UiSvelte.Item
+    title={(props as any).title}
+    description={(props as any).description}
+    href={(props as any).href}
+    imageSrc={(props as any).imageSrc}
+    imageAlt={(props as any).imageAlt}
+    icon={(props as any).__icon ? itemIcon : undefined}
+    actions={(props as any).__actions ? itemActions : undefined}
+  />
 {:else if componentName === "Card"}
   <UiSvelte.Card
     cover={Boolean((props as any).cover)}
@@ -281,6 +380,69 @@
 {:else if componentName === "Popover" || componentName === "Tooltip" || componentName === "HoverCard"}
   {@const Floating = Resolved as any}
   <Floating {...props} trigger={triggerBtn} content={popoverContent} />
+{:else if componentName === "DataTable"}
+  {#if (props as any).__case === "truncate"}
+    <UiSvelte.DataTable style="--width: calc(var(--u) * 100)">
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr></thead>
+          <tbody>
+            <tr class="table-row">
+              <td class="table-cell">Ada Lovelace</td>
+              <td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>
+              <td class="table-cell">Administrator with a very long role name that should truncate</td>
+            </tr>
+            <tr class="table-row"><td class="table-cell">Lin</td><td class="table-cell"><span class="data-table-truncate">lin@example.com</span></td><td class="table-cell">Editor</td></tr>
+          </tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {:else if (props as any).__case === "numeric"}
+    <UiSvelte.DataTable>
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-head">Item</th><th class="table-head" data-numeric>Qty</th><th class="table-head" data-numeric>Price</th></tr></thead>
+          <tbody><tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr><tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr></tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {:else if (props as any).__case === "actions"}
+    <UiSvelte.DataTable>
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th><th class="table-head" data-options aria-label="Options"></th></tr></thead>
+          <tbody><tr class="table-row" data-id="1"><td class="table-cell">Ada</td><td class="table-cell">Admin</td><td class="table-cell" data-options><div class="data-table-actions"><button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button><button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button></div></td></tr></tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {:else if (props as any).__case === "empty"}
+    <UiSvelte.DataTable>
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th></tr></thead>
+          <tbody><tr class="table-row data-table-empty"><td class="table-cell" colspan="2">No results.</td></tr></tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {:else}
+    <UiSvelte.DataTable>
+      <UiSvelte.DataTableScroll>
+        <table class="table">
+          <thead>
+            <tr class="table-row">
+              <th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th>
+              <th class="table-head" data-sort-key="name"><UiSvelte.DataTableSortButton>Name</UiSvelte.DataTableSortButton></th>
+              <th class="table-head" data-sort-key="role"><UiSvelte.DataTableSortButton>Role</UiSvelte.DataTableSortButton></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr>
+            <tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr>
+          </tbody>
+        </table>
+      </UiSvelte.DataTableScroll>
+    </UiSvelte.DataTable>
+  {/if}
 {:else if componentName === "Table"}
   <UiSvelte.Table {...props}>
     <UiSvelte.TableHeader>

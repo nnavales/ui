@@ -1016,7 +1016,7 @@
           "defaultValue": "\"md\""
         },
         {
-          "name": "src",
+          "name": "imageSrc",
           "type": "string",
           "optional": true,
           "description": "When set, renders a bare `<img>` instead of children.",
@@ -1024,7 +1024,7 @@
           "defaultValue": "-"
         },
         {
-          "name": "alt",
+          "name": "imageAlt",
           "type": "string",
           "optional": true,
           "values": [],
@@ -1416,64 +1416,130 @@
     "Item": {
       "props": [
         {
+          "name": "title",
+          "type": "Snippet | string",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Item title."
+        },
+        {
+          "name": "description",
+          "type": "Snippet | string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Secondary text below the title."
+        },
+        {
+          "name": "icon",
+          "type": "Snippet | string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Leading icon. Ignored when imageSrc is set."
+        },
+        {
           "name": "imageSrc",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Image URL for the leading media."
         },
         {
           "name": "imageAlt",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"\""
+          "defaultValue": "\"\"",
+          "description": "Alt text for imageSrc."
+        },
+        {
+          "name": "actions",
+          "type": "Snippet | string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Trailing actions."
         },
         {
           "name": "href",
           "type": "string",
           "optional": true,
-          "description": "When set, the whole item is a link.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "When set, renders the item as a link."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
       "events": [],
-      "slots": [
-        {
-          "name": "media",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "title",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "description",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "actions",
-          "type": "Snippet | string"
-        }
-      ],
+      "slots": [],
       "controller": false
     },
     "Table": {
       "props": [
         {
-          "name": "class",
-          "type": "string",
+          "name": "Table",
+          "type": "Snippet",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Root table."
+        },
+        {
+          "name": "TableHeader",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Header section (`thead`)."
+        },
+        {
+          "name": "TableBody",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Body section (`tbody`)."
+        },
+        {
+          "name": "TableFooter",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer section (`tfoot`)."
+        },
+        {
+          "name": "TableRow",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Row (`tr`)."
+        },
+        {
+          "name": "TableHead",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Header cell (`th`). Prop: `scope` = \"col\" | \"row\" | \"colgroup\" | \"rowgroup\" (default \"col\")."
+        },
+        {
+          "name": "TableCell",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Data cell (`td`)."
+        },
+        {
+          "name": "TableCaption",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Caption (`caption`)."
+        },
+        {
+          "name": "TableScroll",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Scrollable region wrapper. Props: `tabIndex` (0), `role` (\"region\")."
         }
       ],
       "events": [],
@@ -1486,23 +1552,71 @@
           "name": "sortComparators",
           "type": "Partial<Record<string, DataTableSortComparator>>",
           "optional": true,
-          "description": "Full table markup: scroll region, table, head and body, as in the stories. \nPer-column row comparators, registered with the engine after mount.\nWhen given, the engine reorders existing row nodes on sort. Without\nthem, sorting only updates `aria-sort` and emits for you to re-render.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Per-column comparators for client-side sorting."
+        },
+        {
+          "name": "onSortChange",
+          "type": "(detail: DataTableSortChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when sort changes."
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(detail: DataTableSelectionChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when row selection changes."
+        },
+        {
+          "name": "onRowAction",
+          "type": "(detail: DataTableActionDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when a row action button is clicked."
+        },
+        {
+          "name": "onLoadMore",
+          "type": "(detail: DataTableLoadMoreDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the scroll sentinel is reached."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Table markup (`DataTableScroll`, `table`, rows)."
         },
         {
           "name": "controller",
           "type": "ElementController<DataTableController, HTMLElement>",
           "optional": true,
-          "values": [],
-          "defaultValue": "$bindable(undefined)"
+          "defaultValue": "-",
+          "description": "Bindable engine controller."
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
+        },
+        {
+          "name": "tabIndex",
+          "type": "number",
+          "optional": true,
+          "defaultValue": "0",
+          "description": "DataTableScroll: makes the scroll region keyboard-focusable."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "\"region\"",
+          "description": "DataTableScroll: ARIA role for the scroll region."
         }
       ],
       "events": [
