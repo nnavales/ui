@@ -784,7 +784,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       seen.clear();
       addCase("NavigationMenu", null, {}, "base", { frameworkClass: null });
       for (const c of cases) {
-        const html = `<nav class="navigation-menu"><ul class="navigation-menu-list"><li class="navigation-menu-item"><button type="button" class="navigation-menu-trigger">Getting started</button><div class="navigation-menu-content" hidden><a class="navigation-menu-link" href="#">Introduction</a><a class="navigation-menu-link" href="#">Installation</a></div></li><li class="navigation-menu-item"><a class="navigation-menu-link" href="#">Docs</a></li></ul></nav>`;
+        const html = `<nav class="navigation-menu"><ul class="navigation-menu-list"><li class="navigation-menu-item" data-open><button type="button" class="navigation-menu-trigger" aria-expanded="true">Getting started</button><div class="navigation-menu-content"><a class="navigation-menu-link" href="#">Introduction</a><a class="navigation-menu-link" href="#">Installation</a></div></li><li class="navigation-menu-item"><a class="navigation-menu-link" href="#">Docs</a></li></ul></nav>`;
         const code = `<nav class="navigation-menu">
   <ul class="navigation-menu-list">
     <li class="navigation-menu-item">
