@@ -786,7 +786,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
       for (const c of cases) {
         const html = `<button type="button" class="btn" data-modal-target="demo-modal">Open modal</button>
 <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Modal" hidden>
-  <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
+  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
     <div class="card-body stack">
       <h2 class="heading-4">Modal</h2>
       <p class="muted">Modal content.</p>
@@ -799,7 +799,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         const code = `<button type="button" class="btn" data-modal-target="demo-modal">Open modal</button>
 
 <div class="modal" id="demo-modal" role="dialog" aria-modal="true" aria-label="Modal" hidden>
-  <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
+  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
     <div class="card-body stack">
       <h2 class="heading-4">Modal</h2>
       <p class="muted">Modal content.</p>
@@ -816,7 +816,7 @@ const [open, setOpen] = useState(false);
 
 <Button onClick={() => setOpen(true)}>Open modal</Button>
 <Modal label="Modal" open={open} onOpenChange={({ open }) => setOpen(open)}>
-  <div className="card" style={{ width: "min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))", margin: "auto" }}>
+  <div className="card" style={{ position: "fixed", inset: 0, zIndex: "calc(var(--z-floating) + 1)", width: "min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))", height: "max-content", margin: "auto" }}>
     <div className="card-body stack">
       <h2 className="heading-4">Modal</h2>
       <p className="muted">Modal content.</p>
@@ -833,7 +833,7 @@ const [open, setOpen] = useState(false);
 
 <Button onclick={() => (open = true)}>Open modal</Button>
 <Modal label="Modal" {open} onOpenChange={(d) => (open = d.open)}>
-  <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
+  <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
     <div class="card-body stack">
       <h2 class="heading-4">Modal</h2>
       <p class="muted">Modal content.</p>

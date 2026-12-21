@@ -119,7 +119,7 @@ function ModalSpecimen(): ReactNode {
     <>
       <Button onClick={() => setOpen(true)}>Open modal</Button>
       <M label="Modal" open={open} onOpenChange={(detail: { open: boolean }) => setOpen(detail.open)}>
-        <div className="card" style={{ width: "min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))", margin: "auto" }}>
+        <div className="card" style={{ position: "fixed", inset: 0, zIndex: "calc(var(--z-floating) + 1)", width: "min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)))", height: "max-content", margin: "auto" }}>
           <div className="card-body stack">
             <h2 className="heading-4">Modal</h2>
             <p className="muted">Modal content.</p>

@@ -371,7 +371,7 @@
     open={modalOpen}
     onOpenChange={(detail: { open: boolean }) => (modalOpen = detail.open)}
   >
-    <div class="card" style="width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));margin:auto;">
+    <div class="card" style="position:fixed;inset:0;z-index:calc(var(--z-floating) + 1);width:min(calc(var(--u) * 100), calc(100vw - var(--spacing-8)));height:max-content;margin:auto;">
       <div class="card-body stack">
         <h2 class="heading-4">Modal</h2>
         <p class="muted">Modal content.</p>
