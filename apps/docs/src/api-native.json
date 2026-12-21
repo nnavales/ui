@@ -2948,29 +2948,29 @@
         "title": "HoverCard",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"hover-card\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>",
-          "code": "<div class=\"hover-card\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>\n\n<script>\n  import { HoverCard } from \"ui-library\";\n  HoverCard.init(document);\n</script>"
+          "html": "<div class=\"hover-card\">\n  <a class=\"link\" href=\"#\">@nahuel</a>\n  <div class=\"hover-card-content\">\n    <strong>Nahuel</strong>\n    <p class=\"muted\">Building UI components.</p>\n  </div>\n</div>",
+          "code": "<div class=\"hover-card\">\n  <a class=\"link\" href=\"#\">@nahuel</a>\n  <div class=\"hover-card-content\">\n    <strong>Nahuel</strong>\n    <p class=\"muted\">Building UI components.</p>\n  </div>\n</div>"
         },
         "react": {
           "component": "HoverCard",
           "props": {},
           "children": null,
-          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard />"
+          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard\n  trigger={<a className=\"link\" href=\"#\">@nahuel</a>}\n  content={<><strong>Nahuel</strong><p className=\"muted\">Building UI components.</p></>}\n/>"
         },
         "svelte": {
           "component": "HoverCard",
           "props": {},
           "children": null,
-          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard />"
+          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard>\n  {#snippet trigger()}<a class=\"link\" href=\"#\">@nahuel</a>{/snippet}\n  {#snippet content()}<strong>Nahuel</strong><p class=\"muted\">Building UI components.</p>{/snippet}\n</HoverCard>"
         }
       },
       {
         "id": "prop-side-top",
-        "title": "side: top",
-        "kind": "prop",
+        "title": "Top",
+        "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"hover-card\" data-side=\"top\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>",
-          "code": "<div class=\"hover-card\" data-side=\"top\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>\n\n<script>\n  import { HoverCard } from \"ui-library\";\n  HoverCard.init(document);\n</script>"
+          "html": "<div class=\"hover-card\" data-side=\"top\">\n  <a class=\"link\" href=\"#\">@nahuel</a>\n  <div class=\"hover-card-content\">\n    <strong>Nahuel</strong>\n    <p class=\"muted\">Building UI components.</p>\n  </div>\n</div>",
+          "code": "<div class=\"hover-card\" data-side=\"top\">\n  <a class=\"link\" href=\"#\">@nahuel</a>\n  <div class=\"hover-card-content\">\n    <strong>Nahuel</strong>\n    <p class=\"muted\">Building UI components.</p>\n  </div>\n</div>"
         },
         "react": {
           "component": "HoverCard",
@@ -2978,7 +2978,7 @@
             "side": "top"
           },
           "children": null,
-          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard side=\"top\" />"
+          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard side=\"top\"\n  trigger={<a className=\"link\" href=\"#\">@nahuel</a>}\n  content={<><strong>Nahuel</strong><p className=\"muted\">Building UI components.</p></>}\n/>"
         },
         "svelte": {
           "component": "HoverCard",
@@ -2986,66 +2986,16 @@
             "side": "top"
           },
           "children": null,
-          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard side=\"top\" />"
-        }
-      },
-      {
-        "id": "prop-side-bottom",
-        "title": "side: bottom",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"hover-card\" data-side=\"bottom\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>",
-          "code": "<div class=\"hover-card\" data-side=\"bottom\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>\n\n<script>\n  import { HoverCard } from \"ui-library\";\n  HoverCard.init(document);\n</script>"
-        },
-        "react": {
-          "component": "HoverCard",
-          "props": {
-            "side": "bottom"
-          },
-          "children": null,
-          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard side=\"bottom\" />"
-        },
-        "svelte": {
-          "component": "HoverCard",
-          "props": {
-            "side": "bottom"
-          },
-          "children": null,
-          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard side=\"bottom\" />"
-        }
-      },
-      {
-        "id": "prop-side-left",
-        "title": "side: left",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"hover-card\" data-side=\"left\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>",
-          "code": "<div class=\"hover-card\" data-side=\"left\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>\n\n<script>\n  import { HoverCard } from \"ui-library\";\n  HoverCard.init(document);\n</script>"
-        },
-        "react": {
-          "component": "HoverCard",
-          "props": {
-            "side": "left"
-          },
-          "children": null,
-          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard side=\"left\" />"
-        },
-        "svelte": {
-          "component": "HoverCard",
-          "props": {
-            "side": "left"
-          },
-          "children": null,
-          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard side=\"left\" />"
+          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard side=\"top\">\n  {#snippet trigger()}<a class=\"link\" href=\"#\">@nahuel</a>{/snippet}\n  {#snippet content()}<strong>Nahuel</strong><p class=\"muted\">Building UI components.</p>{/snippet}\n</HoverCard>"
         }
       },
       {
         "id": "prop-side-right",
-        "title": "side: right",
-        "kind": "prop",
+        "title": "Right",
+        "kind": "variant",
         "vanilla": {
-          "html": "<div class=\"hover-card\" data-side=\"right\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>",
-          "code": "<div class=\"hover-card\" data-side=\"right\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>\n\n<script>\n  import { HoverCard } from \"ui-library\";\n  HoverCard.init(document);\n</script>"
+          "html": "<div class=\"hover-card\" data-side=\"right\">\n  <a class=\"link\" href=\"#\">@nahuel</a>\n  <div class=\"hover-card-content\">\n    <strong>Nahuel</strong>\n    <p class=\"muted\">Building UI components.</p>\n  </div>\n</div>",
+          "code": "<div class=\"hover-card\" data-side=\"right\">\n  <a class=\"link\" href=\"#\">@nahuel</a>\n  <div class=\"hover-card-content\">\n    <strong>Nahuel</strong>\n    <p class=\"muted\">Building UI components.</p>\n  </div>\n</div>"
         },
         "react": {
           "component": "HoverCard",
@@ -3053,7 +3003,7 @@
             "side": "right"
           },
           "children": null,
-          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard side=\"right\" />"
+          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard side=\"right\"\n  trigger={<a className=\"link\" href=\"#\">@nahuel</a>}\n  content={<><strong>Nahuel</strong><p className=\"muted\">Building UI components.</p></>}\n/>"
         },
         "svelte": {
           "component": "HoverCard",
@@ -3061,82 +3011,7 @@
             "side": "right"
           },
           "children": null,
-          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard side=\"right\" />"
-        }
-      },
-      {
-        "id": "prop-align-start",
-        "title": "align: start",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"hover-card\" data-align=\"start\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>",
-          "code": "<div class=\"hover-card\" data-align=\"start\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>\n\n<script>\n  import { HoverCard } from \"ui-library\";\n  HoverCard.init(document);\n</script>"
-        },
-        "react": {
-          "component": "HoverCard",
-          "props": {
-            "align": "start"
-          },
-          "children": null,
-          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard align=\"start\" />"
-        },
-        "svelte": {
-          "component": "HoverCard",
-          "props": {
-            "align": "start"
-          },
-          "children": null,
-          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard align=\"start\" />"
-        }
-      },
-      {
-        "id": "prop-align-center",
-        "title": "align: center",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"hover-card\" data-align=\"center\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>",
-          "code": "<div class=\"hover-card\" data-align=\"center\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>\n\n<script>\n  import { HoverCard } from \"ui-library\";\n  HoverCard.init(document);\n</script>"
-        },
-        "react": {
-          "component": "HoverCard",
-          "props": {
-            "align": "center"
-          },
-          "children": null,
-          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard align=\"center\" />"
-        },
-        "svelte": {
-          "component": "HoverCard",
-          "props": {
-            "align": "center"
-          },
-          "children": null,
-          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard align=\"center\" />"
-        }
-      },
-      {
-        "id": "prop-align-end",
-        "title": "align: end",
-        "kind": "prop",
-        "vanilla": {
-          "html": "<div class=\"hover-card\" data-align=\"end\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>",
-          "code": "<div class=\"hover-card\" data-align=\"end\"><a href=\"#\" class=\"link hovercard-trigger\">Hover card trigger</a><div class=\"hovercard-content\" hidden>Hover card content</div></div>\n\n<script>\n  import { HoverCard } from \"ui-library\";\n  HoverCard.init(document);\n</script>"
-        },
-        "react": {
-          "component": "HoverCard",
-          "props": {
-            "align": "end"
-          },
-          "children": null,
-          "code": "import { HoverCard } from \"ui-library/react\";\n\n<HoverCard align=\"end\" />"
-        },
-        "svelte": {
-          "component": "HoverCard",
-          "props": {
-            "align": "end"
-          },
-          "children": null,
-          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard align=\"end\" />"
+          "code": "<script>\n  import { HoverCard } from \"ui-library/svelte\";\n</script>\n\n<HoverCard side=\"right\">\n  {#snippet trigger()}<a class=\"link\" href=\"#\">@nahuel</a>{/snippet}\n  {#snippet content()}<strong>Nahuel</strong><p class=\"muted\">Building UI components.</p>{/snippet}\n</HoverCard>"
         }
       }
     ],

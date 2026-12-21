@@ -1274,6 +1274,19 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.HoverCard) {
+  reactComponents.HoverCard.props = [
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Hover card content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.HoverCard.events = [];
+  reactComponents.HoverCard.slots = [];
+}
 if (reactComponents.Tooltip) {
   reactComponents.Tooltip.props = [
     { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
@@ -1531,6 +1544,19 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.HoverCard) {
+  reactComponents.HoverCard.props = [
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Hover card content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.HoverCard.events = [];
+  reactComponents.HoverCard.slots = [];
+}
 if (reactComponents.Tooltip) {
   reactComponents.Tooltip.props = [
     { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
@@ -1571,6 +1597,19 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.HoverCard) {
+  svelteComponents.HoverCard.props = [
+    { name: "trigger", type: "Snippet | string", optional: false, defaultValue: "-", description: "Trigger element." },
+    { name: "content", type: "Snippet | string", optional: false, defaultValue: "-", description: "Hover card content." },
+    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
+    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
+    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
+    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.HoverCard.events = [];
+  svelteComponents.HoverCard.slots = [];
 }
 if (svelteComponents.Tooltip) {
   svelteComponents.Tooltip.props = [
@@ -1873,6 +1912,13 @@ for (const c of Object.values(components)) {
   if (c.name === "Tooltip") {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open", "data-placement"].includes(a.name));
+  }
+  if (c.name === "HoverCard") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open", "data-placement"].includes(a.name));
+    const hidden = new Set(["alert"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }
   if (c.name === "NavigationMenu") {
     const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);

@@ -1030,6 +1030,47 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "HoverCard") {
+      cases.length = 0;
+      seen.clear();
+      addCase("HoverCard", null, {}, "base", { frameworkClass: null });
+      addCase("Top", null, { side: "top" }, "variant", { frameworkClass: null });
+      addCase("Right", null, { side: "right" }, "variant", { frameworkClass: null });
+      for (const c of cases) {
+        const side = c.title === "Top" ? "top" : c.title === "Right" ? "right" : "bottom";
+        const sideAttr = side !== "bottom" ? ` data-side="${side}"` : "";
+        const html = `<div class="hover-card"${sideAttr}>
+  <a class="link" href="#">@nahuel</a>
+  <div class="hover-card-content">
+    <strong>Nahuel</strong>
+    <p class="muted">Building UI components.</p>
+  </div>
+</div>`;
+        const code = html;
+        const sideProp = side !== "bottom" ? ` side="${side}"` : "";
+        const react = `import { HoverCard } from "ui-library/react";
+
+<HoverCard${sideProp}
+  trigger={<a className="link" href="#">@nahuel</a>}
+  content={<><strong>Nahuel</strong><p className="muted">Building UI components.</p></>}
+/>`;
+        const svelte = `<script>
+  import { HoverCard } from "ui-library/svelte";
+</script>
+
+<HoverCard${sideProp}>
+  {#snippet trigger()}<a class="link" href="#">@nahuel</a>{/snippet}
+  {#snippet content()}<strong>Nahuel</strong><p class="muted">Building UI components.</p>{/snippet}
+</HoverCard>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = side !== "bottom" ? { side } : {};
+        c.svelte.props = side !== "bottom" ? { side } : {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "Tooltip") {
       cases.length = 0;
       seen.clear();
