@@ -3872,7 +3872,6 @@
         "dropdown-menu-checkbox-item",
         "dropdown-menu-content",
         "dropdown-menu-group",
-        "dropdown-menu-indicator",
         "dropdown-menu-item",
         "dropdown-menu-item-destructive",
         "dropdown-menu-label",
@@ -3909,11 +3908,6 @@
           "name": "dropdown-menu-group",
           "kind": "Part",
           "description": "Group part of DropdownMenu."
-        },
-        {
-          "name": "dropdown-menu-indicator",
-          "kind": "Part",
-          "description": "Indicator part of DropdownMenu."
         },
         {
           "name": "dropdown-menu-item",
@@ -3963,14 +3957,6 @@
       ],
       "dataAttributes": [
         {
-          "name": "aria-checked",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
           "name": "aria-disabled",
           "values": [
             "false",
@@ -3986,22 +3972,6 @@
             "start"
           ],
           "defaultValue": "start"
-        },
-        {
-          "name": "data-highlighted",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-open",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
         },
         {
           "name": "data-value",

@@ -1030,6 +1030,52 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "DropdownMenu") {
+      cases.length = 0;
+      seen.clear();
+      addCase("DropdownMenu", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<div class="dropdown-menu">
+  <button type="button" class="btn btn-secondary dropdown-menu-trigger">Open menu</button>
+  <div class="dropdown-menu-content">
+    <div class="dropdown-menu-label">Actions</div>
+    <button type="button" class="dropdown-menu-item" data-value="edit">Edit <span class="dropdown-menu-shortcut">⌘E</span></button>
+    <button type="button" class="dropdown-menu-item" data-value="duplicate">Duplicate</button>
+    <div class="dropdown-menu-separator"></div>
+    <button type="button" class="dropdown-menu-item dropdown-menu-item-destructive" data-value="delete">Delete</button>
+  </div>
+</div>`;
+        const code = html;
+        const react = `import { DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Button } from "ui-library/react";
+
+<DropdownMenu trigger={<Button variant="secondary">Open menu</Button>}>
+  <DropdownMenuLabel>Actions</DropdownMenuLabel>
+  <DropdownMenuItem value="edit">Edit <DropdownMenuShortcut>⌘E</DropdownMenuShortcut></DropdownMenuItem>
+  <DropdownMenuItem value="duplicate">Duplicate</DropdownMenuItem>
+  <DropdownMenuSeparator />
+  <DropdownMenuItem destructive value="delete">Delete</DropdownMenuItem>
+</DropdownMenu>`;
+        const svelte = `<script>
+  import { DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Button } from "ui-library/svelte";
+</script>
+
+<DropdownMenu>
+  {#snippet trigger()}<Button variant="secondary">Open menu</Button>{/snippet}
+  <DropdownMenuLabel>Actions</DropdownMenuLabel>
+  <DropdownMenuItem value="edit">Edit <DropdownMenuShortcut>⌘E</DropdownMenuShortcut></DropdownMenuItem>
+  <DropdownMenuItem value="duplicate">Duplicate</DropdownMenuItem>
+  <DropdownMenuSeparator />
+  <DropdownMenuItem destructive value="delete">Delete</DropdownMenuItem>
+</DropdownMenu>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "HoverCard") {
       cases.length = 0;
       seen.clear();

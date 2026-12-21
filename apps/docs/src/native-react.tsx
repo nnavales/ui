@@ -296,6 +296,18 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "DropdownMenu") {
+    const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
+    return (
+      <DM trigger={<Button variant="secondary">Open menu</Button>}>
+        <DML>Actions</DML>
+        <DMI value="edit">Edit <DMSC>⌘E</DMSC></DMI>
+        <DMI value="duplicate">Duplicate</DMI>
+        <DMS />
+        <DMI destructive value="delete">Delete</DMI>
+      </DM>
+    );
+  }
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
@@ -641,6 +653,18 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       content: `${component} content`,
     } as never);
   }
+  if (component === "DropdownMenu") {
+    const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
+    return (
+      <DM trigger={<Button variant="secondary">Open menu</Button>}>
+        <DML>Actions</DML>
+        <DMI value="edit">Edit <DMSC>⌘E</DMSC></DMI>
+        <DMI value="duplicate">Duplicate</DMI>
+        <DMS />
+        <DMI destructive value="delete">Delete</DMI>
+      </DM>
+    );
+  }
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
@@ -787,6 +811,18 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Table>
     );
   }
+  if (component === "DropdownMenu") {
+    const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
+    return (
+      <DM trigger={<Button variant="secondary">Open menu</Button>}>
+        <DML>Actions</DML>
+        <DMI value="edit">Edit <DMSC>⌘E</DMSC></DMI>
+        <DMI value="duplicate">Duplicate</DMI>
+        <DMS />
+        <DMI destructive value="delete">Delete</DMI>
+      </DM>
+    );
+  }
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
@@ -890,6 +926,18 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Carousel>
     );
   }
+  if (component === "DropdownMenu") {
+    const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
+    return (
+      <DM trigger={<Button variant="secondary">Open menu</Button>}>
+        <DML>Actions</DML>
+        <DMI value="edit">Edit <DMSC>⌘E</DMSC></DMI>
+        <DMI value="duplicate">Duplicate</DMI>
+        <DMS />
+        <DMI destructive value="delete">Delete</DMI>
+      </DM>
+    );
+  }
   if (component === "NavigationMenu") {
     const { NavigationMenu: NM, NavigationMenuItem: NMI, NavigationMenuTrigger: NMT, NavigationMenuContent: NMC, NavigationMenuLink: NML } = UiReact as any;
     return (
@@ -966,6 +1014,18 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.ContextMenu>
     );
   }
+  if (component === "DropdownMenu") {
+    const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
+    return (
+      <DM trigger={<Button variant="secondary">Open menu</Button>}>
+        <DML>Actions</DML>
+        <DMI value="edit">Edit <DMSC>⌘E</DMSC></DMI>
+        <DMI value="duplicate">Duplicate</DMI>
+        <DMS />
+        <DMI destructive value="delete">Delete</DMI>
+      </DM>
+    );
+  }
   if (component === "NavigationMenu") {
     return (
       <UiReact.NavigationMenu {...(spec.props as UiReact.NavigationMenuProps)}>
@@ -973,6 +1033,18 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
           <UiReact.NavigationMenuLink href="#">Docs</UiReact.NavigationMenuLink>
         </UiReact.NavigationMenuItem>
       </UiReact.NavigationMenu>
+    );
+  }
+  if (component === "DropdownMenu") {
+    const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
+    return (
+      <DM trigger={<Button variant="secondary">Open menu</Button>}>
+        <DML>Actions</DML>
+        <DMI value="edit">Edit <DMSC>⌘E</DMSC></DMI>
+        <DMI value="duplicate">Duplicate</DMI>
+        <DMS />
+        <DMI destructive value="delete">Delete</DMI>
+      </DM>
     );
   }
   if (component === "NavigationMenu") {

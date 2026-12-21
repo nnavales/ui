@@ -2366,48 +2366,120 @@
     "DropdownMenu": {
       "props": [
         {
-          "name": "align",
-          "type": "DropdownMenuAlign",
+          "name": "DropdownMenu",
+          "type": "ReactNode",
           "optional": true,
-          "values": [
-            "start",
-            "center",
-            "end"
-          ],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Root menu. Props: `trigger`, `align` (\"start\" | \"center\" | \"end\"), `onAction`, `children`, `className`."
         },
         {
-          "name": "defaultOpen",
-          "type": "boolean",
+          "name": "DropdownMenuItem",
+          "type": "ReactNode",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "-",
+          "description": "Menu item. Props: `value`, `destructive`, `children`."
+        },
+        {
+          "name": "DropdownMenuCheckboxItem",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Checkbox item. Props: `value`, `defaultChecked`, `children`."
+        },
+        {
+          "name": "DropdownMenuRadioGroup",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Radio group wrapper. Props: `children`."
+        },
+        {
+          "name": "DropdownMenuRadioItem",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Radio item. Props: `value`, `defaultChecked`, `children`."
+        },
+        {
+          "name": "DropdownMenuSub",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Submenu wrapper. Props: `children`."
+        },
+        {
+          "name": "DropdownMenuSubTrigger",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Submenu trigger. Props: `children`."
+        },
+        {
+          "name": "DropdownMenuSubContent",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Submenu content. Props: `children`."
+        },
+        {
+          "name": "DropdownMenuLabel",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Section label. Props: `children`."
+        },
+        {
+          "name": "DropdownMenuSeparator",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Visual separator."
+        },
+        {
+          "name": "DropdownMenuShortcut",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Keyboard shortcut hint. Props: `children`."
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "DropdownMenu: trigger element."
+        },
+        {
+          "name": "onAction",
+          "type": "(detail: { value: string; checked?: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "DropdownMenu: fires when an item is selected."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "defaultValue": "\"start\"",
+          "description": "DropdownMenu: content alignment."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Menu content."
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
       ],
-      "events": [
-        {
-          "name": "onAction",
-          "type": "(detail: DropdownMenuActionDetail) => void",
-          "description": ""
-        }
-      ],
-      "slots": [
-        {
-          "name": "trigger",
-          "type": "ReactNode"
-        },
-        {
-          "name": "children",
-          "type": "ReactNode"
-        }
-      ]
+      "events": [],
+      "slots": []
     },
     "ContextMenu": {
       "props": [

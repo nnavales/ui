@@ -437,6 +437,15 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "DropdownMenu"}
+  <UiSvelte.DropdownMenu>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open menu</UiSvelte.Button>{/snippet}
+    <UiSvelte.DropdownMenuLabel>Actions</UiSvelte.DropdownMenuLabel>
+    <UiSvelte.DropdownMenuItem value="edit">Edit <UiSvelte.DropdownMenuShortcut>⌘E</UiSvelte.DropdownMenuShortcut></UiSvelte.DropdownMenuItem>
+    <UiSvelte.DropdownMenuItem value="duplicate">Duplicate</UiSvelte.DropdownMenuItem>
+    <UiSvelte.DropdownMenuSeparator />
+    <UiSvelte.DropdownMenuItem destructive value="delete">Delete</UiSvelte.DropdownMenuItem>
+  </UiSvelte.DropdownMenu>
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">
@@ -624,6 +633,15 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "DropdownMenu"}
+  <UiSvelte.DropdownMenu>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open menu</UiSvelte.Button>{/snippet}
+    <UiSvelte.DropdownMenuLabel>Actions</UiSvelte.DropdownMenuLabel>
+    <UiSvelte.DropdownMenuItem value="edit">Edit <UiSvelte.DropdownMenuShortcut>⌘E</UiSvelte.DropdownMenuShortcut></UiSvelte.DropdownMenuItem>
+    <UiSvelte.DropdownMenuItem value="duplicate">Duplicate</UiSvelte.DropdownMenuItem>
+    <UiSvelte.DropdownMenuSeparator />
+    <UiSvelte.DropdownMenuItem destructive value="delete">Delete</UiSvelte.DropdownMenuItem>
+  </UiSvelte.DropdownMenu>
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">
@@ -693,6 +711,15 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "DropdownMenu"}
+  <UiSvelte.DropdownMenu>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open menu</UiSvelte.Button>{/snippet}
+    <UiSvelte.DropdownMenuLabel>Actions</UiSvelte.DropdownMenuLabel>
+    <UiSvelte.DropdownMenuItem value="edit">Edit <UiSvelte.DropdownMenuShortcut>⌘E</UiSvelte.DropdownMenuShortcut></UiSvelte.DropdownMenuItem>
+    <UiSvelte.DropdownMenuItem value="duplicate">Duplicate</UiSvelte.DropdownMenuItem>
+    <UiSvelte.DropdownMenuSeparator />
+    <UiSvelte.DropdownMenuItem destructive value="delete">Delete</UiSvelte.DropdownMenuItem>
+  </UiSvelte.DropdownMenu>
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu {...props}>
     <UiSvelte.NavigationMenuItem>
@@ -705,6 +732,15 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "DropdownMenu"}
+  <UiSvelte.DropdownMenu>
+    {#snippet trigger()}<UiSvelte.Button variant="secondary">Open menu</UiSvelte.Button>{/snippet}
+    <UiSvelte.DropdownMenuLabel>Actions</UiSvelte.DropdownMenuLabel>
+    <UiSvelte.DropdownMenuItem value="edit">Edit <UiSvelte.DropdownMenuShortcut>⌘E</UiSvelte.DropdownMenuShortcut></UiSvelte.DropdownMenuItem>
+    <UiSvelte.DropdownMenuItem value="duplicate">Duplicate</UiSvelte.DropdownMenuItem>
+    <UiSvelte.DropdownMenuSeparator />
+    <UiSvelte.DropdownMenuItem destructive value="delete">Delete</UiSvelte.DropdownMenuItem>
+  </UiSvelte.DropdownMenu>
 {:else if componentName === "NavigationMenu"}
   <UiSvelte.NavigationMenu style="min-height:calc(var(--u) * 28);align-items:flex-start;">
     <ul class="navigation-menu-list">
