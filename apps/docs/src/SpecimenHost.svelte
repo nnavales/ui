@@ -437,6 +437,14 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "ContextMenu"}
+  <UiSvelte.ContextMenu>
+    {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
+    <UiSvelte.ContextMenuItem value="edit">Edit <UiSvelte.ContextMenuShortcut>⌘E</UiSvelte.ContextMenuShortcut></UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuItem value="duplicate">Duplicate</UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuSeparator />
+    <UiSvelte.ContextMenuItem destructive value="delete">Delete</UiSvelte.ContextMenuItem>
+  </UiSvelte.ContextMenu>
 {:else if componentName === "DropdownMenu"}
   <UiSvelte.DropdownMenu>
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open menu</UiSvelte.Button>{/snippet}
@@ -633,6 +641,14 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "ContextMenu"}
+  <UiSvelte.ContextMenu>
+    {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
+    <UiSvelte.ContextMenuItem value="edit">Edit <UiSvelte.ContextMenuShortcut>⌘E</UiSvelte.ContextMenuShortcut></UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuItem value="duplicate">Duplicate</UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuSeparator />
+    <UiSvelte.ContextMenuItem destructive value="delete">Delete</UiSvelte.ContextMenuItem>
+  </UiSvelte.ContextMenu>
 {:else if componentName === "DropdownMenu"}
   <UiSvelte.DropdownMenu>
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open menu</UiSvelte.Button>{/snippet}
@@ -691,6 +707,14 @@
       </UiSvelte.PaginationItem>
     </UiSvelte.PaginationContent>
   </UiSvelte.Pagination>
+{:else if componentName === "ContextMenu"}
+  <UiSvelte.ContextMenu>
+    {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
+    <UiSvelte.ContextMenuItem value="edit">Edit <UiSvelte.ContextMenuShortcut>⌘E</UiSvelte.ContextMenuShortcut></UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuItem value="duplicate">Duplicate</UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuSeparator />
+    <UiSvelte.ContextMenuItem destructive value="delete">Delete</UiSvelte.ContextMenuItem>
+  </UiSvelte.ContextMenu>
 {:else if componentName === "DropdownMenu"}
   <UiSvelte.DropdownMenu {...props}>
     <UiSvelte.DropdownMenuTrigger>
@@ -711,6 +735,14 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "ContextMenu"}
+  <UiSvelte.ContextMenu>
+    {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
+    <UiSvelte.ContextMenuItem value="edit">Edit <UiSvelte.ContextMenuShortcut>⌘E</UiSvelte.ContextMenuShortcut></UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuItem value="duplicate">Duplicate</UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuSeparator />
+    <UiSvelte.ContextMenuItem destructive value="delete">Delete</UiSvelte.ContextMenuItem>
+  </UiSvelte.ContextMenu>
 {:else if componentName === "DropdownMenu"}
   <UiSvelte.DropdownMenu>
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open menu</UiSvelte.Button>{/snippet}
@@ -732,6 +764,14 @@
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open {componentName.toLowerCase()}</UiSvelte.Button>{/snippet}
     {#snippet content()}{componentName} content.{/snippet}
   </C>
+{:else if componentName === "ContextMenu"}
+  <UiSvelte.ContextMenu>
+    {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
+    <UiSvelte.ContextMenuItem value="edit">Edit <UiSvelte.ContextMenuShortcut>⌘E</UiSvelte.ContextMenuShortcut></UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuItem value="duplicate">Duplicate</UiSvelte.ContextMenuItem>
+    <UiSvelte.ContextMenuSeparator />
+    <UiSvelte.ContextMenuItem destructive value="delete">Delete</UiSvelte.ContextMenuItem>
+  </UiSvelte.ContextMenu>
 {:else if componentName === "DropdownMenu"}
   <UiSvelte.DropdownMenu>
     {#snippet trigger()}<UiSvelte.Button variant="secondary">Open menu</UiSvelte.Button>{/snippet}

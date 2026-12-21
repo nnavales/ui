@@ -1030,6 +1030,49 @@ const [open, setOpen] = useState(false);
         c.svelte.code = svelte;
       }
     }
+    if (name === "ContextMenu") {
+      cases.length = 0;
+      seen.clear();
+      addCase("ContextMenu", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<div class="context-menu">
+  <div class="context-menu-trigger" style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>
+  <div class="context-menu-content">
+    <button type="button" class="context-menu-item" data-value="edit">Edit <span class="context-menu-shortcut">⌘E</span></button>
+    <button type="button" class="context-menu-item" data-value="duplicate">Duplicate</button>
+    <div class="context-menu-separator"></div>
+    <button type="button" class="context-menu-item context-menu-item-destructive" data-value="delete">Delete</button>
+  </div>
+</div>`;
+        const code = html;
+        const react = `import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from "ui-library/react";
+
+<ContextMenu trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+  <ContextMenuItem value="edit">Edit <ContextMenuShortcut>⌘E</ContextMenuShortcut></ContextMenuItem>
+  <ContextMenuItem value="duplicate">Duplicate</ContextMenuItem>
+  <ContextMenuSeparator />
+  <ContextMenuItem destructive value="delete">Delete</ContextMenuItem>
+</ContextMenu>`;
+        const svelte = `<script>
+  import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from "ui-library/svelte";
+</script>
+
+<ContextMenu>
+  {#snippet trigger()}<div style="padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);">Right click here</div>{/snippet}
+  <ContextMenuItem value="edit">Edit <ContextMenuShortcut>⌘E</ContextMenuShortcut></ContextMenuItem>
+  <ContextMenuItem value="duplicate">Duplicate</ContextMenuItem>
+  <ContextMenuSeparator />
+  <ContextMenuItem destructive value="delete">Delete</ContextMenuItem>
+</ContextMenu>`;
+        c.vanilla = { html, code };
+        c.react.children = null;
+        c.svelte.children = null;
+        c.react.props = {};
+        c.svelte.props = {};
+        c.react.code = react;
+        c.svelte.code = svelte;
+      }
+    }
     if (name === "DropdownMenu") {
       cases.length = 0;
       seen.clear();

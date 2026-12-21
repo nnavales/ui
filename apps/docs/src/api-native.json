@@ -2186,45 +2186,20 @@
         "title": "ContextMenu",
         "kind": "base",
         "vanilla": {
-          "html": "<div class=\"context-menu\"><div class=\"context-menu-trigger\" style=\"padding:var(--spacing-4); border:1px dashed var(--border); border-radius:var(--radius);\">Right click here</div><div class=\"context-menu-content\" hidden><button type=\"button\" class=\"context-menu-item\" data-value=\"copy\">Copy</button><button type=\"button\" class=\"context-menu-item\" data-value=\"paste\">Paste</button></div></div>",
-          "code": "<div class=\"context-menu\"><div class=\"context-menu-trigger\" style=\"padding:var(--spacing-4); border:1px dashed var(--border); border-radius:var(--radius);\">Right click here</div><div class=\"context-menu-content\" hidden><button type=\"button\" class=\"context-menu-item\" data-value=\"copy\">Copy</button><button type=\"button\" class=\"context-menu-item\" data-value=\"paste\">Paste</button></div></div>\n\n<script>\n  import { ContextMenu } from \"ui-library\";\n  ContextMenu.init(document);\n</script>"
+          "html": "<div class=\"context-menu\">\n  <div class=\"context-menu-trigger\" style=\"padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);\">Right click here</div>\n  <div class=\"context-menu-content\">\n    <button type=\"button\" class=\"context-menu-item\" data-value=\"edit\">Edit <span class=\"context-menu-shortcut\">⌘E</span></button>\n    <button type=\"button\" class=\"context-menu-item\" data-value=\"duplicate\">Duplicate</button>\n    <div class=\"context-menu-separator\"></div>\n    <button type=\"button\" class=\"context-menu-item context-menu-item-destructive\" data-value=\"delete\">Delete</button>\n  </div>\n</div>",
+          "code": "<div class=\"context-menu\">\n  <div class=\"context-menu-trigger\" style=\"padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);\">Right click here</div>\n  <div class=\"context-menu-content\">\n    <button type=\"button\" class=\"context-menu-item\" data-value=\"edit\">Edit <span class=\"context-menu-shortcut\">⌘E</span></button>\n    <button type=\"button\" class=\"context-menu-item\" data-value=\"duplicate\">Duplicate</button>\n    <div class=\"context-menu-separator\"></div>\n    <button type=\"button\" class=\"context-menu-item context-menu-item-destructive\" data-value=\"delete\">Delete</button>\n  </div>\n</div>"
         },
         "react": {
           "component": "ContextMenu",
           "props": {},
-          "children": "Content",
-          "code": "import { ContextMenu } from \"ui-library/react\";\n\n<ContextMenu>Content</ContextMenu>"
+          "children": null,
+          "code": "import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from \"ui-library/react\";\n\n<ContextMenu trigger={<div style={{ padding: \"var(--spacing-8)\", border: \"1px dashed var(--border)\", borderRadius: \"var(--radius)\", textAlign: \"center\", color: \"var(--muted-foreground)\" }}>Right click here</div>}>\n  <ContextMenuItem value=\"edit\">Edit <ContextMenuShortcut>⌘E</ContextMenuShortcut></ContextMenuItem>\n  <ContextMenuItem value=\"duplicate\">Duplicate</ContextMenuItem>\n  <ContextMenuSeparator />\n  <ContextMenuItem destructive value=\"delete\">Delete</ContextMenuItem>\n</ContextMenu>"
         },
         "svelte": {
           "component": "ContextMenu",
           "props": {},
           "children": null,
-          "code": "<script>\n  import { ContextMenu } from \"ui-library/svelte\";\n</script>\n\n<ContextMenu />"
-        }
-      },
-      {
-        "id": "class-context-menu-item-destructive",
-        "title": "context-menu-item-destructive",
-        "kind": "variant",
-        "vanilla": {
-          "html": "<div class=\"context-menu context-menu-item-destructive\"><div class=\"context-menu-trigger\" style=\"padding:var(--spacing-4); border:1px dashed var(--border); border-radius:var(--radius);\">Right click here</div><div class=\"context-menu-content\" hidden><button type=\"button\" class=\"context-menu-item\" data-value=\"copy\">Copy</button><button type=\"button\" class=\"context-menu-item\" data-value=\"paste\">Paste</button></div></div>",
-          "code": "<div class=\"context-menu context-menu-item-destructive\"><div class=\"context-menu-trigger\" style=\"padding:var(--spacing-4); border:1px dashed var(--border); border-radius:var(--radius);\">Right click here</div><div class=\"context-menu-content\" hidden><button type=\"button\" class=\"context-menu-item\" data-value=\"copy\">Copy</button><button type=\"button\" class=\"context-menu-item\" data-value=\"paste\">Paste</button></div></div>\n\n<script>\n  import { ContextMenu } from \"ui-library\";\n  ContextMenu.init(document);\n</script>"
-        },
-        "react": {
-          "component": "ContextMenu",
-          "props": {
-            "className": "context-menu-item-destructive"
-          },
-          "children": "Content",
-          "code": "import { ContextMenu } from \"ui-library/react\";\n\n<ContextMenu className=\"context-menu-item-destructive\">Content</ContextMenu>"
-        },
-        "svelte": {
-          "component": "ContextMenu",
-          "props": {
-            "class": "context-menu-item-destructive"
-          },
-          "children": null,
-          "code": "<script>\n  import { ContextMenu } from \"ui-library/svelte\";\n</script>\n\n<ContextMenu class=\"context-menu-item-destructive\" />"
+          "code": "<script>\n  import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from \"ui-library/svelte\";\n</script>\n\n<ContextMenu>\n  {#snippet trigger()}<div style=\"padding:var(--spacing-8);border:1px dashed var(--border);border-radius:var(--radius);text-align:center;color:var(--muted-foreground);\">Right click here</div>{/snippet}\n  <ContextMenuItem value=\"edit\">Edit <ContextMenuShortcut>⌘E</ContextMenuShortcut></ContextMenuItem>\n  <ContextMenuItem value=\"duplicate\">Duplicate</ContextMenuItem>\n  <ContextMenuSeparator />\n  <ContextMenuItem destructive value=\"delete\">Delete</ContextMenuItem>\n</ContextMenu>"
         }
       }
     ],

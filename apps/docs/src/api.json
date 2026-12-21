@@ -2759,7 +2759,6 @@
         "context-menu-checkbox-item",
         "context-menu-content",
         "context-menu-group",
-        "context-menu-indicator",
         "context-menu-item",
         "context-menu-item-destructive",
         "context-menu-label",
@@ -2796,11 +2795,6 @@
           "name": "context-menu-group",
           "kind": "Part",
           "description": "Group part of ContextMenu."
-        },
-        {
-          "name": "context-menu-indicator",
-          "kind": "Part",
-          "description": "Indicator part of ContextMenu."
         },
         {
           "name": "context-menu-item",
@@ -2850,31 +2844,7 @@
       ],
       "dataAttributes": [
         {
-          "name": "aria-checked",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
           "name": "aria-disabled",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-highlighted",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
-        },
-        {
-          "name": "data-open",
           "values": [
             "false",
             "true"

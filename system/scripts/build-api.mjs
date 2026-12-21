@@ -1274,6 +1274,27 @@ if (reactComponents.Modal) {
   reactComponents.Modal.events = [];
   reactComponents.Modal.slots = [];
 }
+if (reactComponents.ContextMenu) {
+  reactComponents.ContextMenu.props = [
+    { name: "ContextMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `onAction`, `children`, `className`." },
+    { name: "ContextMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
+    { name: "ContextMenuCheckboxItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
+    { name: "ContextMenuRadioGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
+    { name: "ContextMenuRadioItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
+    { name: "ContextMenuSub", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
+    { name: "ContextMenuSubTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
+    { name: "ContextMenuSubContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
+    { name: "ContextMenuLabel", type: "ReactNode", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
+    { name: "ContextMenuSeparator", type: "ReactNode", optional: true, defaultValue: "-", description: "Visual separator." },
+    { name: "ContextMenuShortcut", type: "ReactNode", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "ContextMenu: right-click area." },
+    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "ContextMenu: fires when an item is selected." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.ContextMenu.events = [];
+  reactComponents.ContextMenu.slots = [];
+}
 if (reactComponents.DropdownMenu) {
   reactComponents.DropdownMenu.props = [
     { name: "DropdownMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `align` (\"start\" | \"center\" | \"end\"), `onAction`, `children`, `className`." },
@@ -1566,6 +1587,27 @@ if (svelteComponents.Modal) {
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
 }
+if (reactComponents.ContextMenu) {
+  reactComponents.ContextMenu.props = [
+    { name: "ContextMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `onAction`, `children`, `className`." },
+    { name: "ContextMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
+    { name: "ContextMenuCheckboxItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
+    { name: "ContextMenuRadioGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
+    { name: "ContextMenuRadioItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
+    { name: "ContextMenuSub", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
+    { name: "ContextMenuSubTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
+    { name: "ContextMenuSubContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
+    { name: "ContextMenuLabel", type: "ReactNode", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
+    { name: "ContextMenuSeparator", type: "ReactNode", optional: true, defaultValue: "-", description: "Visual separator." },
+    { name: "ContextMenuShortcut", type: "ReactNode", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
+    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "ContextMenu: right-click area." },
+    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "ContextMenu: fires when an item is selected." },
+    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content." },
+    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  reactComponents.ContextMenu.events = [];
+  reactComponents.ContextMenu.slots = [];
+}
 if (reactComponents.DropdownMenu) {
   reactComponents.DropdownMenu.props = [
     { name: "DropdownMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `align` (\"start\" | \"center\" | \"end\"), `onAction`, `children`, `className`." },
@@ -1641,6 +1683,27 @@ if (reactComponents.NavigationMenu) {
   ];
   reactComponents.NavigationMenu.events = [];
   reactComponents.NavigationMenu.slots = [];
+}
+if (svelteComponents.ContextMenu) {
+  svelteComponents.ContextMenu.props = [
+    { name: "ContextMenu", type: "Snippet", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `onAction`, `children`, `class`." },
+    { name: "ContextMenuItem", type: "Snippet", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
+    { name: "ContextMenuCheckboxItem", type: "Snippet", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
+    { name: "ContextMenuRadioGroup", type: "Snippet", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
+    { name: "ContextMenuRadioItem", type: "Snippet", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
+    { name: "ContextMenuSub", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
+    { name: "ContextMenuSubTrigger", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
+    { name: "ContextMenuSubContent", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
+    { name: "ContextMenuLabel", type: "Snippet", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
+    { name: "ContextMenuSeparator", type: "Snippet", optional: true, defaultValue: "-", description: "Visual separator." },
+    { name: "ContextMenuShortcut", type: "Snippet", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
+    { name: "trigger", type: "Snippet", optional: false, defaultValue: "-", description: "ContextMenu: right-click area." },
+    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "ContextMenu: fires when an item is selected." },
+    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Menu content." },
+    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
+  ];
+  svelteComponents.ContextMenu.events = [];
+  svelteComponents.ContextMenu.slots = [];
 }
 if (svelteComponents.DropdownMenu) {
   svelteComponents.DropdownMenu.props = [
@@ -1990,6 +2053,13 @@ for (const c of Object.values(components)) {
     c.options = [];
     c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted", "data-open", "aria-checked"].includes(a.name));
     const hidden = new Set(["dropdown-menu-indicator"]);
+    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
+    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
+  }
+  if (c.name === "ContextMenu") {
+    c.options = [];
+    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted", "data-open", "aria-checked"].includes(a.name));
+    const hidden = new Set(["context-menu-indicator"]);
     c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
     c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
   }

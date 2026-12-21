@@ -296,6 +296,17 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </AvGroup>
     );
   }
+  if (component === "ContextMenu") {
+    const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
+    return (
+      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+        <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
+        <CMI value="duplicate">Duplicate</CMI>
+        <CMS />
+        <CMI destructive value="delete">Delete</CMI>
+      </CM>
+    );
+  }
   if (component === "DropdownMenu") {
     const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
     return (
@@ -653,6 +664,17 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       content: `${component} content`,
     } as never);
   }
+  if (component === "ContextMenu") {
+    const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
+    return (
+      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+        <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
+        <CMI value="duplicate">Duplicate</CMI>
+        <CMS />
+        <CMI destructive value="delete">Delete</CMI>
+      </CM>
+    );
+  }
   if (component === "DropdownMenu") {
     const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
     return (
@@ -811,6 +833,17 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Table>
     );
   }
+  if (component === "ContextMenu") {
+    const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
+    return (
+      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+        <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
+        <CMI value="duplicate">Duplicate</CMI>
+        <CMS />
+        <CMI destructive value="delete">Delete</CMI>
+      </CM>
+    );
+  }
   if (component === "DropdownMenu") {
     const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
     return (
@@ -926,6 +959,17 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Carousel>
     );
   }
+  if (component === "ContextMenu") {
+    const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
+    return (
+      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+        <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
+        <CMI value="duplicate">Duplicate</CMI>
+        <CMS />
+        <CMI destructive value="delete">Delete</CMI>
+      </CM>
+    );
+  }
   if (component === "DropdownMenu") {
     const { DropdownMenu: DM, DropdownMenuItem: DMI, DropdownMenuLabel: DML, DropdownMenuSeparator: DMS, DropdownMenuShortcut: DMSC } = UiReact as any;
     return (
@@ -997,6 +1041,17 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </UiReact.Pagination>
     );
   }
+  if (component === "ContextMenu") {
+    const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
+    return (
+      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+        <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
+        <CMI value="duplicate">Duplicate</CMI>
+        <CMS />
+        <CMI destructive value="delete">Delete</CMI>
+      </CM>
+    );
+  }
   if (component === "DropdownMenu") {
     return (
       <UiReact.DropdownMenu {...(spec.props as UiReact.DropdownMenuProps)}>
@@ -1012,6 +1067,17 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       <UiReact.ContextMenu {...(spec.props as UiReact.ContextMenuProps)} target={<Button>Right click</Button>}>
         <UiReact.ContextMenuItem>Action</UiReact.ContextMenuItem>
       </UiReact.ContextMenu>
+    );
+  }
+  if (component === "ContextMenu") {
+    const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
+    return (
+      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+        <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
+        <CMI value="duplicate">Duplicate</CMI>
+        <CMS />
+        <CMI destructive value="delete">Delete</CMI>
+      </CM>
     );
   }
   if (component === "DropdownMenu") {
@@ -1033,6 +1099,17 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
           <UiReact.NavigationMenuLink href="#">Docs</UiReact.NavigationMenuLink>
         </UiReact.NavigationMenuItem>
       </UiReact.NavigationMenu>
+    );
+  }
+  if (component === "ContextMenu") {
+    const { ContextMenu: CM, ContextMenuItem: CMI, ContextMenuSeparator: CMS, ContextMenuShortcut: CMSC } = UiReact as any;
+    return (
+      <CM trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
+        <CMI value="edit">Edit <CMSC>⌘E</CMSC></CMI>
+        <CMI value="duplicate">Duplicate</CMI>
+        <CMS />
+        <CMI destructive value="delete">Delete</CMI>
+      </CM>
     );
   }
   if (component === "DropdownMenu") {

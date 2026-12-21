@@ -2484,30 +2484,113 @@
     "ContextMenu": {
       "props": [
         {
-          "name": "className",
-          "type": "string",
+          "name": "ContextMenu",
+          "type": "ReactNode",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        }
-      ],
-      "events": [
+          "defaultValue": "-",
+          "description": "Root menu. Props: `trigger`, `onAction`, `children`, `className`."
+        },
         {
-          "name": "onAction",
-          "type": "(detail: ContextMenuActionDetail) => void",
-          "description": ""
-        }
-      ],
-      "slots": [
+          "name": "ContextMenuItem",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Menu item. Props: `value`, `destructive`, `children`."
+        },
+        {
+          "name": "ContextMenuCheckboxItem",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Checkbox item. Props: `value`, `defaultChecked`, `children`."
+        },
+        {
+          "name": "ContextMenuRadioGroup",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Radio group wrapper. Props: `children`."
+        },
+        {
+          "name": "ContextMenuRadioItem",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Radio item. Props: `value`, `defaultChecked`, `children`."
+        },
+        {
+          "name": "ContextMenuSub",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Submenu wrapper. Props: `children`."
+        },
+        {
+          "name": "ContextMenuSubTrigger",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Submenu trigger. Props: `children`."
+        },
+        {
+          "name": "ContextMenuSubContent",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Submenu content. Props: `children`."
+        },
+        {
+          "name": "ContextMenuLabel",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Section label. Props: `children`."
+        },
+        {
+          "name": "ContextMenuSeparator",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Visual separator."
+        },
+        {
+          "name": "ContextMenuShortcut",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Keyboard shortcut hint. Props: `children`."
+        },
         {
           "name": "trigger",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "ContextMenu: right-click area."
+        },
+        {
+          "name": "onAction",
+          "type": "(detail: { value: string; checked?: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "ContextMenu: fires when an item is selected."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Menu content."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes."
         }
-      ]
+      ],
+      "events": [],
+      "slots": []
     },
     "Command": {
       "props": [
