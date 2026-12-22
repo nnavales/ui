@@ -63,7 +63,8 @@ Use `ui pdf --help` or read `ports/pdf/export.mjs` for supported flags.
 - The exporter uses Playwright + a system Chromium/Chrome binary (`CHROMIUM_PATH` can override).
 - Keep content in the Doc/PdfCover structure; do not invent unsupported fields.
 - Prefer `ports/pdf/template.json` as the starting point for new documents.
-- For charts/diagrams in documents, use documented component/config shapes.
+- Charts support all Chart presets via `config.preset` (+ data/options) or raw `config.option`; Mermaid is supported via `mermaid` blocks.
+- Prefer adding `title`/`caption` (or chart `config.title`) to images, charts, and mermaid blocks for context/readability.
 
 ## Output
 
