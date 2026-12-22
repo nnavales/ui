@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,8 +44,7 @@ const skillsUsage = `Usage: ui skills <command> [options]
 
 Commands:
   list                        List available skills
-  install [--dir <path>] [--force]
-                              Install skills into a project (default: .agents/skills)`;
+  install [--force]           Install skills to ~/.agents/skills and ~/.claude/skills`;
 
 function fail(message) {
   console.error(message);
@@ -166,54 +166,54 @@ function skillsList() {
   }
 }
 
+function installSkillTo(name, targetRoot, force) {
+  const src = resolve(SKILLS_DIR, name);
+  const dest = resolve(targetRoot, name);
+  if (existsSync(dest) && !force) {
+    console.error(`skip ${dest} (exists, use --force to overwrite)`);
+    return;
+  }
+  cpSync(src, dest, { recursive: true, force: true });
+  if (name === "ui-library") {
+    const contextRoot = resolve(dest, "context");
+    mkdirSync(resolve(contextRoot, "components"), { recursive: true });
+    mkdirSync(resolve(contextRoot, "recipes"), { recursive: true });
+    cpSync(resolve(ROOT, "llms.txt"), resolve(contextRoot, "llms.txt"));
+    cpSync(resolve(ROOT, "docs/components"), resolve(contextRoot, "components"), { recursive: true, force: true });
+    cpSync(resolve(ROOT, "docs/recipes"), resolve(contextRoot, "recipes"), { recursive: true, force: true });
+  }
+  if (name === "ui-library-png") {
+    const contextRoot = resolve(dest, "context");
+    mkdirSync(resolve(contextRoot, "png/templates"), { recursive: true });
+    mkdirSync(resolve(contextRoot, "examples"), { recursive: true });
+    cpSync(resolve(ROOT, "docs/png"), resolve(contextRoot, "png"), { recursive: true, force: true });
+    cpSync(resolve(ROOT, "docs/PNG.md"), resolve(contextRoot, "PNG.md"));
+    cpSync(resolve(ROOT, "ports/png/examples"), resolve(contextRoot, "examples"), { recursive: true, force: true });
+  }
+  if (name === "ui-library-pdf") {
+    const contextRoot = resolve(dest, "context");
+    mkdirSync(resolve(contextRoot, "pdf"), { recursive: true });
+    cpSync(resolve(ROOT, "docs/pdf"), resolve(contextRoot, "pdf"), { recursive: true, force: true });
+    cpSync(resolve(ROOT, "docs/PDF.md"), resolve(contextRoot, "PDF.md"));
+    cpSync(resolve(ROOT, "ports/pdf/template.json"), resolve(contextRoot, "template.json"));
+  }
+  console.log(`installed ${name} -> ${dest}`);
+}
+
 function skillsInstall(installArgs) {
-  let dir = ".agents/skills";
   let force = false;
   const rest = [];
-  for (let i = 0; i < installArgs.length; i += 1) {
-    if (installArgs[i] === "--dir") dir = installArgs[++i];
-    else if (installArgs[i].startsWith("--dir=")) dir = installArgs[i].slice("--dir=".length);
-    else if (installArgs[i] === "--force") force = true;
-    else rest.push(installArgs[i]);
+  for (const arg of installArgs) {
+    if (arg === "--force") force = true;
+    else rest.push(arg);
   }
-  if (!dir) fail("ui skills install: --dir needs a path");
   if (rest.length) fail(`ui skills install: unexpected argument "${rest[0]}"`);
-  const targetRoot = resolve(process.cwd(), dir);
-  mkdirSync(targetRoot, { recursive: true });
   const names = listSkills();
   if (!names.length) fail("ui skills install: no bundled skills found");
-  for (const name of names) {
-    const src = resolve(SKILLS_DIR, name);
-    const dest = resolve(targetRoot, name);
-    if (existsSync(dest) && !force) {
-      console.error(`skip ${dest} (exists, use --force to overwrite)`);
-      continue;
-    }
-    cpSync(src, dest, { recursive: true, force: true });
-    if (name === "ui-library") {
-      const contextRoot = resolve(dest, "context");
-      mkdirSync(resolve(contextRoot, "components"), { recursive: true });
-      mkdirSync(resolve(contextRoot, "recipes"), { recursive: true });
-      cpSync(resolve(ROOT, "llms.txt"), resolve(contextRoot, "llms.txt"));
-      cpSync(resolve(ROOT, "docs/components"), resolve(contextRoot, "components"), { recursive: true, force: true });
-      cpSync(resolve(ROOT, "docs/recipes"), resolve(contextRoot, "recipes"), { recursive: true, force: true });
-    }
-    if (name === "ui-library-png") {
-      const contextRoot = resolve(dest, "context");
-      mkdirSync(resolve(contextRoot, "png/templates"), { recursive: true });
-      mkdirSync(resolve(contextRoot, "examples"), { recursive: true });
-      cpSync(resolve(ROOT, "docs/png"), resolve(contextRoot, "png"), { recursive: true, force: true });
-      cpSync(resolve(ROOT, "docs/PNG.md"), resolve(contextRoot, "PNG.md"));
-      cpSync(resolve(ROOT, "ports/png/examples"), resolve(contextRoot, "examples"), { recursive: true, force: true });
-    }
-    if (name === "ui-library-pdf") {
-      const contextRoot = resolve(dest, "context");
-      mkdirSync(resolve(contextRoot, "pdf"), { recursive: true });
-      cpSync(resolve(ROOT, "docs/pdf"), resolve(contextRoot, "pdf"), { recursive: true, force: true });
-      cpSync(resolve(ROOT, "docs/PDF.md"), resolve(contextRoot, "PDF.md"));
-      cpSync(resolve(ROOT, "ports/pdf/template.json"), resolve(contextRoot, "template.json"));
-    }
-    console.log(`installed ${name} -> ${dest}`);
+  const targets = [resolve(homedir(), ".agents/skills"), resolve(homedir(), ".claude/skills")];
+  for (const targetRoot of targets) {
+    mkdirSync(targetRoot, { recursive: true });
+    for (const name of names) installSkillTo(name, targetRoot, force);
   }
 }
 
