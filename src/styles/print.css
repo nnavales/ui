@@ -111,11 +111,11 @@
         background: color-mix(in srgb, var(--foreground) 14%, var(--bg));
     }
 
-    /* Chart titles center on paper; captions keep their starting
-       edge alignment. The code block header (filename and copy
-       button) never prints. */
+    /* Media titles and captions center on paper. */
     .chart-card-title,
-    .doc-section p.caption {
+    .doc-figure-title,
+    .doc-section .caption,
+    .doc-section figcaption {
         text-align: center;
     }
 
@@ -126,10 +126,7 @@
         background: transparent;
     }
 
-    /* Mermaid captions center like chart and table titles. */
-    .doc-figure > .mermaid + figcaption {
-        text-align: center;
-    }
+
 
     .code-block-header {
         display: none;

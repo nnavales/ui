@@ -42,6 +42,7 @@
     line-height: var(--leading-tight);
     color: var(--foreground);
     align-self: center;
+    text-align: center;
 }
 
 .chart-card-desc {

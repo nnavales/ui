@@ -66,10 +66,13 @@
 
 .doc-figure-title {
     margin: 0;
+    margin-block-end: var(--spacing-1);
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
     text-align: center;
+    align-self: stretch;
+    inline-size: 100%;
 }
 
 .doc-section .caption,
