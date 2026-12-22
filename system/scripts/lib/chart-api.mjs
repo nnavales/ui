@@ -18,6 +18,7 @@ const PRESET_META = {
       { name: "labels", type: LABELS, description: "Category labels for the x-axis." },
       { name: "series", type: SERIES, description: "Line series. Each entry draws one line." },
       { name: "yAxis", type: "{ min?: number; max?: number }", optional: true, description: "Optional value-axis bounds." },
+      { name: "endLabels", type: "boolean", optional: true, description: "Show value/name labels at line ends (multi-series)." },
     ],
   },
   area: {

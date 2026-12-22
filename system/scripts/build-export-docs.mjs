@@ -266,7 +266,7 @@ pdf.push("- `chart` — `config` (Chart config), `caption?`");
 pdf.push("- `code` — `language`, `code`, `filename?`, `caption?`");
 pdf.push("- `table` — `headers[]`, `rows[][]`, `align?` (`left|right` per column), `caption?`");
 pdf.push("- `divider`");
-pdf.push("- `html` — `html` (raw markup)");
+pdf.push("- `html` — `html` (raw markup), `title?`, `caption?`");
 pdf.push("- `mermaid` — `code`, `title?`, `caption?`");
 pdf.push("");
 pdf.push("### Inline links");

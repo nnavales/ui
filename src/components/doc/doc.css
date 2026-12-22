@@ -64,12 +64,11 @@
     min-width: 0;
 }
 
-.doc-mermaid-title {
+.doc-figure-title {
     margin: 0;
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
-    text-align: center;
 }
 
 .doc-image {

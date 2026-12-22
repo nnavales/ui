@@ -279,7 +279,7 @@ function renderBlockContent(block: DocBlock): HTMLElement {
       host.append(h("pre", "mermaid-source", block.code));
       if (!block.title && !block.caption) return host;
       const figure = h("figure", "doc-figure");
-      if (block.title) figure.append(h("h3", "doc-mermaid-title", block.title));
+      if (block.title) figure.append(h("h3", "doc-figure-title", block.title));
       figure.append(host);
       if (block.caption) figure.append(h("figcaption", "caption", block.caption));
       return figure;
@@ -291,7 +291,7 @@ function renderBlockContent(block: DocBlock): HTMLElement {
       wrap.innerHTML = block.html;
       if (!block.title && !block.caption) return wrap;
       const figure = h("figure", "doc-figure");
-      if (block.title) figure.append(h("h3", "doc-mermaid-title", block.title));
+      if (block.title) figure.append(h("h3", "doc-figure-title", block.title));
       figure.append(wrap);
       if (block.caption) {
         const cap = h("figcaption", "caption");
