@@ -109,7 +109,11 @@ if (command === "check") {
   node("system/scripts/build-api.mjs");
 } else if (command === "api:freeze") {
   node("system/scripts/api-freeze.mjs", process.argv.slice(3));
+} else if (command === "llms") {
+  node("system/scripts/build-llms.mjs");
+} else if (command === "llms:check") {
+  node("system/scripts/build-llms.mjs", ["--check"]);
 } else {
-  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png|pdf|react|svelte|docs|api|api:freeze>");
+  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png|pdf|react|svelte|docs|api|api:freeze|llms|llms:check>");
   process.exit(1);
 }

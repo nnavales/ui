@@ -1,0 +1,132 @@
+# ui-library
+
+> Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system. No runtime dependencies. React and Svelte wrappers share the same engine.
+
+## Imports
+
+### Vanilla
+
+```js
+import "ui-library/styles.css";
+import { Dialog, Toast } from "ui-library";
+
+Dialog.init(document);
+Toast.show({ title: "Saved" });
+```
+
+### React
+
+```tsx
+import "ui-library/styles.css";
+import { Button, Dialog, Select } from "ui-library/react";
+```
+
+### Svelte
+
+```svelte
+<script lang="ts">
+  import "ui-library/styles.css";
+  import { Button, Dialog, Select } from "ui-library/svelte";
+</script>
+```
+
+## Key rules
+
+- Import one CSS entry once: `styles.css` for the full bundle, `core.css` for tokens and base only, or `pdf.css` for documents.
+- Vanilla CSS-only components use classes directly. Components with behavior expose `init`, `of`, and `destroy`; call `Component.init(document)` after the markup exists.
+- Use native HTML semantics and ARIA first. Use only the documented public classes, data attributes, and CSS variables.
+- Use the `--u` scale and design tokens. Do not write literal sizes in component markup or CSS.
+- Dark is the default theme. Set `data-theme="light"` on `<html>` to opt into light.
+- Sizes are per control: `sm` and `lg`, with default `md` and no class or prop value. Only components with a size option expose them.
+- Components declare only `--width` and `--height` as local size overrides. Layout utilities use their own documented variables.
+- React and Svelte wrappers keep the engine API. Events are `on*` callbacks, slots are `ReactNode` or Svelte `Snippet` values, and the class prop is `className` in React or `class` in Svelte.
+- `Chart` and `CodeBlock` load optional peers. In vanilla pages, load `ui-library/echarts.js` or `ui-library/prism.js` before module code. `Mermaid` loads its renderer on demand.
+- The API in each component page is generated from the frozen JSON contract. Treat it as the source of truth.
+
+## Components
+
+### 1 · Layout and text
+
+- [Stack](docs/components/stack.md): Use Stack to arrange related content vertically with consistent spacing.
+- [Center](docs/components/center.md): Use Center to place one block or message in the middle of its parent on both axes.
+- [Grid](docs/components/grid.md): Use Grid to lay out cards, tiles, and repeated items in responsive columns.
+- [Container](docs/components/container.md): Use Container to cap the inline width of page content and center it.
+- [Cluster](docs/components/cluster.md): Use Cluster to place related controls or tags in a horizontal row that wraps.
+- [Spacer](docs/components/spacer.md): Use Spacer to push siblings apart inside Cluster or another flex row.
+- [Separator](docs/components/separator.md): Use Separator to divide groups of content or actions.
+- [ScrollArea](docs/components/scroll-area.md): Use ScrollArea to contain long content in a bounded region with its own scrollbar.
+- [Kbd](docs/components/kbd.md): Use Kbd to show a keyboard key or shortcut in help text and menus.
+- [CodeInline](docs/components/code-inline.md): Use CodeInline to mark a command, file name, token, or short identifier in body text.
+- [Callout](docs/components/callout.md): Use Callout to show a note, warning, success message, or error that must stay next to the content.
+- [Empty](docs/components/empty.md): Use Empty when a list, table, or panel has no items to show.
+
+### 2 · Controls
+
+- [Button](docs/components/button.md): Use Button for an action that changes state or submits data.
+- [Label](docs/components/label.md): Use Label to name a form control.
+- [Field](docs/components/field.md): Use Field to wrap a label, control, description, and error message.
+- [Input](docs/components/input.md): Use Input for a single line of text, email, number, or search.
+- [Textarea](docs/components/textarea.md): Use Textarea for multi-line text such as notes, comments, or descriptions.
+- [Checkbox](docs/components/checkbox.md): Use Checkbox to let users select one or more independent options.
+- [Radio](docs/components/radio.md): Use Radio to let users choose one option from a small visible set.
+- [Switch](docs/components/switch.md): Use Switch to turn a setting on or off and apply it at once.
+- [Slider](docs/components/slider.md): Use Slider to pick a number or a range from a continuous scale.
+- [Select](docs/components/select.md): Use Select to let users pick one value from a list of five or more options.
+- [NativeSelect](docs/components/native-select.md): Use NativeSelect for a short list of fixed options where the browser control is enough.
+- [Calendar](docs/components/calendar.md): Use Calendar to select one date from a month grid.
+- [Combobox](docs/components/combobox.md): Use Combobox to let users search and pick one or more values from a list.
+- [ToggleGroup](docs/components/toggle-group.md): Use ToggleGroup to pick one option from a small set of modes, such as alignment.
+
+### 3 · Feedback
+
+- [Badge](docs/components/badge.md): Use Badge to mark a status, category, or count in a compact label.
+- [Avatar](docs/components/avatar.md): Use Avatar to represent a person or team with an image or initials.
+- [Progress](docs/components/progress.md): Use Progress to show how much of a task is complete.
+- [Skeleton](docs/components/skeleton.md): Use Skeleton to reserve space while content loads.
+- [Spinner](docs/components/spinner.md): Use Spinner to show that work is in progress when the duration is unknown.
+- [Toast](docs/components/toast.md): Use Toast to confirm a completed action or report a short-lived problem.
+- [MetricCard](docs/components/metric-card.md): Use MetricCard to show one key number with a label, trend, and optional actions.
+
+### 4 · Structure and navigation
+
+- [Card](docs/components/card.md): Use Card to group related content and actions in one surface.
+- [Item](docs/components/item.md): Use Item to show a row with media, title, description, and actions.
+- [Table](docs/components/table.md): Use Table to show structured rows and columns of data.
+- [DataTable](docs/components/data-table.md): Use DataTable to add sorting, selection, row actions, and load-more to table markup you own.
+- [Attachment](docs/components/attachment.md): Use Attachment to show a file row with its name, details, and actions.
+- [Accordion](docs/components/accordion.md): Use Accordion to show several collapsible sections in a vertical stack.
+- [Tabs](docs/components/tabs.md): Use Tabs to switch between related panels in the same view.
+- [Breadcrumb](docs/components/breadcrumb.md): Use Breadcrumb to show the path from the site root to the current page.
+- [Pagination](docs/components/pagination.md): Use Pagination to move through a long list of pages or results.
+- [Sidebar](docs/components/sidebar.md): Use Sidebar to give an application a persistent navigation shell.
+- [NavigationMenu](docs/components/navigation-menu.md): Use NavigationMenu for the primary navigation of a site or application shell.
+
+### 5 · Overlays
+
+- [Modal](docs/components/modal.md): Use Modal to build a custom overlay, such as a command palette or a complex form.
+- [Dialog](docs/components/dialog.md): Use Dialog to confirm an action, show a short form, or present focused content.
+- [Sheet](docs/components/sheet.md): Use Sheet for a side panel with filters, details, or a short form.
+- [Popover](docs/components/popover.md): Use Popover to show interactive content anchored to a trigger on click.
+- [Tooltip](docs/components/tooltip.md): Use Tooltip to explain an icon button or a short label on hover and focus.
+- [HoverCard](docs/components/hover-card.md): Use HoverCard to show a small preview when the pointer or focus rests on a link or name.
+- [DropdownMenu](docs/components/dropdown-menu.md): Use DropdownMenu to show a list of actions from a trigger button.
+- [ContextMenu](docs/components/context-menu.md): Use ContextMenu to show actions for the item under the pointer on right-click.
+- [Command](docs/components/command.md): Use Command to give users a searchable list of actions or destinations.
+
+### 6 · Composed
+
+- [DatePicker](docs/components/date-picker.md): Use DatePicker to let users choose one date or a date range from a calendar popover.
+- [Chart](docs/components/chart.md): Use Chart to show trends, comparisons, distributions, and part-to-whole data.
+- [Carousel](docs/components/carousel.md): Use Carousel to show a small set of slides or cards one screen at a time.
+- [Resizable](docs/components/resizable.md): Use Resizable to split a view into two or more panels that users can resize.
+- [AmbientBackground](docs/components/ambient-background.md): Use AmbientBackground as a decorative backdrop for hero sections and landing pages.
+- [Mermaid](docs/components/mermaid.md): Use Mermaid to render a diagram from Mermaid source text in documentation.
+- [CodeBlock](docs/components/code-block.md): Use CodeBlock to show source code, configuration, or command output.
+- [Toc](docs/components/toc.md): Use Toc to list the sections of a long page and highlight the current one.
+
+## Recipes
+
+- [Confirm dialog](docs/recipes/confirm-dialog.md): Ask for confirmation before a destructive action with Dialog and Button.
+- [Form validation](docs/recipes/form-validation.md): Validate fields with Field, Input, and Button, show errors inline, and confirm success with Toast.
+- [Sidebar layout](docs/recipes/sidebar-layout.md): Combine Sidebar with a centered content column for an application shell.
+- [Table actions](docs/recipes/table-actions.md): Build a DataTable with sortable columns, row selection, and per-row actions.

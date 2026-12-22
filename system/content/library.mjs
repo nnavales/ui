@@ -1,0 +1,30 @@
+export default {
+  title: "ui-library",
+  summary:
+    "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system. No runtime dependencies. React and Svelte wrappers share the same engine.",
+  imports: {
+    vanilla: `import "ui-library/styles.css";
+import { Dialog, Toast } from "ui-library";
+
+Dialog.init(document);
+Toast.show({ title: "Saved" });`,
+    react: `import "ui-library/styles.css";
+import { Button, Dialog, Select } from "ui-library/react";`,
+    svelte: `<script lang="ts">
+  import "ui-library/styles.css";
+  import { Button, Dialog, Select } from "ui-library/svelte";
+</script>`,
+  },
+  rules: [
+    "Import one CSS entry once: `styles.css` for the full bundle, `core.css` for tokens and base only, or `pdf.css` for documents.",
+    "Vanilla CSS-only components use classes directly. Components with behavior expose `init`, `of`, and `destroy`; call `Component.init(document)` after the markup exists.",
+    "Use native HTML semantics and ARIA first. Use only the documented public classes, data attributes, and CSS variables.",
+    "Use the `--u` scale and design tokens. Do not write literal sizes in component markup or CSS.",
+    "Dark is the default theme. Set `data-theme=\"light\"` on `<html>` to opt into light.",
+    "Sizes are per control: `sm` and `lg`, with default `md` and no class or prop value. Only components with a size option expose them.",
+    "Components declare only `--width` and `--height` as local size overrides. Layout utilities use their own documented variables.",
+    "React and Svelte wrappers keep the engine API. Events are `on*` callbacks, slots are `ReactNode` or Svelte `Snippet` values, and the class prop is `className` in React or `class` in Svelte.",
+    "`Chart` and `CodeBlock` load optional peers. In vanilla pages, load `ui-library/echarts.js` or `ui-library/prism.js` before module code. `Mermaid` loads its renderer on demand.",
+    "The API in each component page is generated from the frozen JSON contract. Treat it as the source of truth.",
+  ],
+};

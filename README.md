@@ -126,7 +126,9 @@ npm run dev:react # React demo with hot reload
 npm run check    # token contract, locale and types
 npm run build:api # regenerate the frozen API JSON from sources
 npm run api:freeze # check the API fingerprint (pass -- update after reviewing the diff)
-npm test         # rebuild, check the API freeze, then the browser suite
+npm run build:llms # regenerate llms.txt, component docs, and recipes
+npm run llms:check # verify generated LLM docs are up to date
+npm test         # rebuild, check the API freeze and LLM docs, then the browser suite
 npm run build    # every artifact plus browser assertions
 npm run export   # PDF and PNG exports
 npm run png -- --template code   # social post PNGs (2048x1152, both themes)
