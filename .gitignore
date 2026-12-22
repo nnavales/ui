@@ -17,3 +17,9 @@ apps/docs/src/native-svelte/auto/
 
 # local examples (not part of repo)
 examples/
+
+# local env / logs / packs
+.env
+.env.*
+npm-debug.log*
+*.tgz

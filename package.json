@@ -115,5 +115,27 @@
     "pdf": "node system/scripts/run.mjs pdf",
     "prepack": "node system/scripts/run.mjs dist",
     "prepare": "node system/scripts/build-vendor.mjs && node system/scripts/build-css.mjs && node system/scripts/build-esm.mjs && node system/scripts/build-js.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nnavales/ui.git"
+  },
+  "homepage": "https://github.com/nnavales/ui#readme",
+  "bugs": {
+    "url": "https://github.com/nnavales/ui/issues"
+  },
+  "keywords": [
+    "ui",
+    "design-system",
+    "components",
+    "react",
+    "svelte",
+    "vanilla",
+    "css",
+    "pdf",
+    "png"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
