@@ -44,7 +44,7 @@ const skillsUsage = `Usage: ui skills <command> [options]
 Commands:
   list                        List available skills
   install [--dir <path>] [--force]
-                              Install skills into a project (default: .opencode/skills)`;
+                              Install skills into a project (default: .agents/skills)`;
 
 function fail(message) {
   console.error(message);
@@ -167,7 +167,7 @@ function skillsList() {
 }
 
 function skillsInstall(installArgs) {
-  let dir = ".opencode/skills";
+  let dir = ".agents/skills";
   let force = false;
   const rest = [];
   for (let i = 0; i < installArgs.length; i += 1) {
