@@ -1,6 +1,6 @@
 ---
 name: ui-library-pdf
-description: Generate PDF documents with @nnavales/ui's PDF/Doc export pipeline. Use when the user asks to create a report, document, printable PDF, or export Doc/PdfCover content to PDF.
+description: Generate PDF and static HTML document copies with @nnavales/ui's Doc export pipeline. Use when the user asks to create a report, document, printable PDF, static HTML doc, or export Doc/PdfCover content.
 ---
 
 # UI Library PDF Export
