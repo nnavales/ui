@@ -115,7 +115,9 @@
     "pdf": "node system/scripts/run.mjs pdf",
     "prepack": "node system/scripts/run.mjs dist",
     "prepare": "node system/scripts/build-vendor.mjs && node system/scripts/build-css.mjs && node system/scripts/build-esm.mjs && node system/scripts/build-js.mjs",
-    "version": "node system/scripts/run.mjs api && node system/scripts/run.mjs llms && git add apps/docs/src/api.json apps/docs/src/api-react.json apps/docs/src/api-svelte.json llms.txt docs/components docs/recipes"
+    "version": "node system/scripts/run.mjs api && node system/scripts/run.mjs llms && git add apps/docs/src/api.json apps/docs/src/api-react.json apps/docs/src/api-svelte.json llms.txt docs/components docs/recipes",
+    "build:export-docs": "node system/scripts/build-export-docs.mjs",
+    "export-docs:check": "node system/scripts/build-export-docs.mjs --check"
   },
   "repository": {
     "type": "git",

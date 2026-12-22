@@ -7,17 +7,21 @@ description: Generate PNG images with @nnavales/ui's PNG export pipeline. Use wh
 
 Use this skill to create PNG assets with the `ports/png` exporter.
 
+PNG is **template-driven**: you pick a template and fill its JSON data (not a free-form Doc model). The catalog is the template list.
+
 ## Source of truth
 
-- `docs/PNG.md` — templates, canvas sizes, workflow.
-- `ports/png/examples/` — example JSON per template.
+- `docs/png/README.md` — catalog, pipeline, options (generated).
+- `docs/png/templates/<template>.md` — per-template fields and example JSON (generated).
+- `docs/PNG.md` — full manual.
+- `ports/png/examples/<template>.json` — source example JSON.
 - `ports/png/export.mjs` — exporter behavior/flags.
 
 ## Catalog
 
-- List templates: `ui png list` (or read `docs/PNG.md`).
-- Example data per template: `ports/png/examples/<template>.json`.
-- Full template reference (canvas sizes, defaults, fields): `docs/PNG.md`.
+- List templates: `ui png list` or read `docs/png/README.md`.
+- Per-template reference: `docs/png/templates/<template>.md`.
+- Example data: `ports/png/examples/<template>.json`.
 
 ## Workflow
 

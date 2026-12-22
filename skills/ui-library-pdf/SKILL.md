@@ -7,17 +7,20 @@ description: Generate PDF documents with @nnavales/ui's PDF/Doc export pipeline.
 
 Use this skill to create PDF documents with the `ports/pdf` exporter.
 
+PDF is **document-model driven**: you build a Doc JSON (metadata/header/sections/blocks) or provide HTML, then export. It is not template-catalog driven like PNG.
+
 ## Source of truth
 
+- `docs/pdf/README.md` — pipeline, commands, options, model summary (generated).
+- `docs/PDF.md` — full manual.
 - `ports/pdf/template.json` — starter document structure.
 - `ports/pdf/export.mjs` — exporter behavior/flags.
-- `docs/PNG.md` is for PNG only; do not use it for PDF.
 
 ## Catalog / starting points
 
+- Read `docs/pdf/README.md` for pipeline/options.
 - Base template: `ports/pdf/template.json` (`ui pdf create --out <doc.json>`).
-- Exporter: `ports/pdf/export.mjs`.
-- Document model: Doc/PdfCover JSON structure (metadata, header, sections/blocks).
+- Supported block types and document model: see `docs/pdf/README.md` and `docs/PDF.md`.
 
 ## Workflow
 

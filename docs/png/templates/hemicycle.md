@@ -1,0 +1,73 @@
+# hemicycle
+
+Parliament seat semicircle
+
+- **Template id:** `hemicycle`
+- **Canvas:** 1024x576 (16:9), export 2048x1152 (scale 2)
+- **Example data:** `ports/png/examples/hemicycle.json`
+
+## Scaffold
+
+```bash
+ui png create hemicycle --out hemicycle.json
+```
+
+## Export
+
+```bash
+ui png --data hemicycle.json --out hemicycle.png
+```
+
+## Data fields
+
+| Field | Type | Example |
+| --- | --- | --- |
+| `template` | string | hemicycle |
+| `kicker` | string | EDIT: sección |
+| `title` | string | EDIT: título del hemiciclo |
+| `subtitle` | string | EDIT: composición de la cámara, en una línea. |
+| `parties` | array | [5 items] |
+| `footer` | array | [2 items] |
+
+## Example JSON
+
+```json
+{
+  "template": "hemicycle",
+  "kicker": "EDIT: sección",
+  "title": "EDIT: título del hemiciclo",
+  "subtitle": "EDIT: composición de la cámara, en una línea.",
+  "parties": [
+    {
+      "name": "Partido A",
+      "seats": 142,
+      "color": "var(--accent-red)"
+    },
+    {
+      "name": "Partido B",
+      "seats": 98,
+      "color": "var(--accent-sky)"
+    },
+    {
+      "name": "Partido C",
+      "seats": 61,
+      "color": "var(--accent-yellow)"
+    },
+    {
+      "name": "Partido D",
+      "seats": 32,
+      "color": "var(--accent-green)"
+    },
+    {
+      "name": "Partido E",
+      "seats": 17,
+      "color": "var(--accent-rose)"
+    }
+  ],
+  "footer": [
+    "EDIT: @tu-handle",
+    "EDIT: fuente de datos"
+  ]
+}
+```
+
