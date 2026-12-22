@@ -95,8 +95,8 @@ import {
   Toast,
   ToggleGroup,
   Tooltip,
-} from "ui-library/react";
-import type { ChartConfig, ChartData, ModalHandle } from "ui-library/react";
+} from "@nnavales/ui/react";
+import type { ChartConfig, ChartData, ModalHandle } from "@nnavales/ui/react";
 import { Glyph } from "../src/icon.js";
 import { API_DATA } from "./api-data.ts";
 import { Cell, Story } from "./story.tsx";

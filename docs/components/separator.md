@@ -23,7 +23,7 @@ Separates content horizontally or vertically.
 ### React
 
 ```tsx
-import { Separator } from "ui-library/react";
+import { Separator } from "@nnavales/ui/react";
 
 <Separator />
 ```
@@ -32,7 +32,7 @@ import { Separator } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Separator } from "ui-library/svelte";
+  import { Separator } from "@nnavales/ui/svelte";
 </script>
 
 <Separator />
@@ -104,7 +104,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Labeled divider
 
 ```tsx
-import { Separator } from "ui-library/react";
+import { Separator } from "@nnavales/ui/react";
 
 <Separator>or</Separator>
 ```
@@ -112,7 +112,7 @@ import { Separator } from "ui-library/react";
 #### Vertical in a row
 
 ```tsx
-import { Button, Cluster, Separator } from "ui-library/react";
+import { Button, Cluster, Separator } from "@nnavales/ui/react";
 
 <Cluster>
   <Button variant="ghost">Edit</Button>
@@ -127,7 +127,7 @@ import { Button, Cluster, Separator } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Separator } from "ui-library/svelte";
+  import { Separator } from "@nnavales/ui/svelte";
 </script>
 
 <Separator>or</Separator>
@@ -137,7 +137,7 @@ import { Button, Cluster, Separator } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Cluster, Separator } from "ui-library/svelte";
+  import { Button, Cluster, Separator } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>

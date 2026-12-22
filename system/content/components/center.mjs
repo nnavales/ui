@@ -12,13 +12,13 @@ export default {
     vanilla: `<div class="center">
   <p>Centered content</p>
 </div>`,
-    react: `import { Center } from "ui-library/react";
+    react: `import { Center } from "@nnavales/ui/react";
 
 <Center>
   <p>Centered content</p>
 </Center>`,
     svelte: `<script>
-  import { Center } from "ui-library/svelte";
+  import { Center } from "@nnavales/ui/svelte";
 </script>
 
 <Center>
@@ -38,12 +38,12 @@ export default {
 </div>`],
     ],
     react: [
-      [`Full viewport`, `import { Center } from "ui-library/react";
+      [`Full viewport`, `import { Center } from "@nnavales/ui/react";
 
 <Center screen>
   <p>Signed in. Redirecting...</p>
 </Center>`],
-      [`Error message`, `import { Center, Stack } from "ui-library/react";
+      [`Error message`, `import { Center, Stack } from "@nnavales/ui/react";
 
 <Center>
   <Stack>
@@ -54,14 +54,14 @@ export default {
     ],
     svelte: [
       [`Full viewport`, `<script>
-  import { Center } from "ui-library/svelte";
+  import { Center } from "@nnavales/ui/svelte";
 </script>
 
 <Center screen>
   <p>Signed in. Redirecting...</p>
 </Center>`],
       [`Error message`, `<script>
-  import { Center, Stack } from "ui-library/svelte";
+  import { Center, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Center>

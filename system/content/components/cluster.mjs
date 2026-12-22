@@ -13,14 +13,14 @@ export default {
   <button class="btn">Save</button>
   <button class="btn btn-ghost">Cancel</button>
 </div>`,
-    react: `import { Cluster, Button } from "ui-library/react";
+    react: `import { Cluster, Button } from "@nnavales/ui/react";
 
 <Cluster>
   <Button>Save</Button>
   <Button variant="ghost">Cancel</Button>
 </Cluster>`,
     svelte: `<script>
-  import { Cluster, Button } from "ui-library/svelte";
+  import { Cluster, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>
@@ -43,7 +43,7 @@ export default {
 </div>`],
     ],
     react: [
-      [`Toolbar with spacer`, `import { Button, Cluster, Spacer } from "ui-library/react";
+      [`Toolbar with spacer`, `import { Button, Cluster, Spacer } from "@nnavales/ui/react";
 
 <Cluster>
   <strong>Filters</strong>
@@ -51,7 +51,7 @@ export default {
   <Button size="sm">Reset</Button>
   <Button size="sm" variant="action">Apply</Button>
 </Cluster>`],
-      [`Wrapping tags`, `import { Badge, Cluster } from "ui-library/react";
+      [`Wrapping tags`, `import { Badge, Cluster } from "@nnavales/ui/react";
 
 <Cluster gap={2}>
   <Badge>Design</Badge>
@@ -61,7 +61,7 @@ export default {
     ],
     svelte: [
       [`Toolbar with spacer`, `<script>
-  import { Button, Cluster, Spacer } from "ui-library/svelte";
+  import { Button, Cluster, Spacer } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>
@@ -71,7 +71,7 @@ export default {
   <Button size="sm" variant="action">Apply</Button>
 </Cluster>`],
       [`Wrapping tags`, `<script>
-  import { Badge, Cluster } from "ui-library/svelte";
+  import { Badge, Cluster } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster gap={2}>

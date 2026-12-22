@@ -32,7 +32,7 @@ live inside `Modal` or `Dialog`, which the engine closes on action.
   </div>
 </div>
 <script type="module">
-  import { Command } from "ui-library";
+  import { Command } from "@nnavales/ui";
   Command.init(document);
 </script>
 ```
@@ -40,7 +40,7 @@ live inside `Modal` or `Dialog`, which the engine closes on action.
 ### React
 
 ```tsx
-import { Command } from "ui-library/react";
+import { Command } from "@nnavales/ui/react";
 
 <Command
   placeholder="Type a command..."
@@ -55,7 +55,7 @@ import { Command } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Command } from "ui-library/svelte";
+  import { Command } from "@nnavales/ui/svelte";
 </script>
 
 <Command
@@ -165,7 +165,7 @@ import { Command } from "ui-library/react";
   <div class="command-footer"><span class="command-footer-hint">Esc to close</span></div>
 </div>
 <script type="module">
-  import { Command } from "ui-library";
+  import { Command } from "@nnavales/ui";
   Command.init(document);
 </script>
 ```
@@ -182,7 +182,7 @@ import { Command } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Command } from "ui-library";
+  import { Command } from "@nnavales/ui";
   Command.init(document);
 </script>
 ```
@@ -192,7 +192,7 @@ import { Command } from "ui-library/react";
 #### Action handler
 
 ```tsx
-import { Command } from "ui-library/react";
+import { Command } from "@nnavales/ui/react";
 
 <Command
   placeholder="Type a command..."
@@ -207,7 +207,7 @@ import { Command } from "ui-library/react";
 #### Empty state text
 
 ```tsx
-import { Command } from "ui-library/react";
+import { Command } from "@nnavales/ui/react";
 
 <Command
   placeholder="Search actions..."
@@ -222,7 +222,7 @@ import { Command } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Command } from "ui-library/svelte";
+  import { Command } from "@nnavales/ui/svelte";
 </script>
 
 <Command
@@ -239,7 +239,7 @@ import { Command } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Command } from "ui-library/svelte";
+  import { Command } from "@nnavales/ui/svelte";
 </script>
 
 <Command

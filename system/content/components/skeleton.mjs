@@ -10,11 +10,11 @@ export default {
   ],
   minimal: {
     vanilla: `<div class="skeleton" style="width: 16rem; height: 1rem"></div>`,
-    react: `import { Skeleton } from "ui-library/react";
+    react: `import { Skeleton } from "@nnavales/ui/react";
 
 <Skeleton style={{ width: "16rem", height: "1rem" }} />`,
     svelte: `<script>
-  import { Skeleton } from "ui-library/svelte";
+  import { Skeleton } from "@nnavales/ui/svelte";
 </script>
 
 <Skeleton style="width: 16rem; height: 1rem" />`,
@@ -35,14 +35,14 @@ export default {
 </div>`],
     ],
     react: [
-      [`Card placeholder`, `import { Skeleton, Stack } from "ui-library/react";
+      [`Card placeholder`, `import { Skeleton, Stack } from "@nnavales/ui/react";
 
 <Stack>
   <Skeleton style={{ width: "60%", height: "1.25rem" }} />
   <Skeleton style={{ width: "100%", height: "0.75rem" }} />
   <Skeleton style={{ width: "80%", height: "0.75rem" }} />
 </Stack>`],
-      [`Avatar placeholder`, `import { Cluster, Skeleton, Stack } from "ui-library/react";
+      [`Avatar placeholder`, `import { Cluster, Skeleton, Stack } from "@nnavales/ui/react";
 
 <Cluster>
   <Skeleton style={{ width: "2.5rem", height: "2.5rem", borderRadius: "999px" }} />
@@ -54,7 +54,7 @@ export default {
     ],
     svelte: [
       [`Card placeholder`, `<script>
-  import { Skeleton, Stack } from "ui-library/svelte";
+  import { Skeleton, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Stack>
@@ -63,7 +63,7 @@ export default {
   <Skeleton style="width: 80%; height: 0.75rem" />
 </Stack>`],
       [`Avatar placeholder`, `<script>
-  import { Cluster, Skeleton, Stack } from "ui-library/svelte";
+  import { Cluster, Skeleton, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>

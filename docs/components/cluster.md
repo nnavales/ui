@@ -26,7 +26,7 @@ Wrapping horizontal row for related items.
 ### React
 
 ```tsx
-import { Cluster, Button } from "ui-library/react";
+import { Cluster, Button } from "@nnavales/ui/react";
 
 <Cluster>
   <Button>Save</Button>
@@ -38,7 +38,7 @@ import { Cluster, Button } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Cluster, Button } from "ui-library/svelte";
+  import { Cluster, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>
@@ -117,7 +117,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Toolbar with spacer
 
 ```tsx
-import { Button, Cluster, Spacer } from "ui-library/react";
+import { Button, Cluster, Spacer } from "@nnavales/ui/react";
 
 <Cluster>
   <strong>Filters</strong>
@@ -130,7 +130,7 @@ import { Button, Cluster, Spacer } from "ui-library/react";
 #### Wrapping tags
 
 ```tsx
-import { Badge, Cluster } from "ui-library/react";
+import { Badge, Cluster } from "@nnavales/ui/react";
 
 <Cluster gap={2}>
   <Badge>Design</Badge>
@@ -145,7 +145,7 @@ import { Badge, Cluster } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Cluster, Spacer } from "ui-library/svelte";
+  import { Button, Cluster, Spacer } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>
@@ -160,7 +160,7 @@ import { Badge, Cluster } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Badge, Cluster } from "ui-library/svelte";
+  import { Badge, Cluster } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster gap={2}>

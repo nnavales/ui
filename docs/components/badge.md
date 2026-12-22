@@ -23,7 +23,7 @@ CSS-only badge. For a link badge, use a real anchor with class `badge` in markup
 ### React
 
 ```tsx
-import { Badge } from "ui-library/react";
+import { Badge } from "@nnavales/ui/react";
 
 <Badge>Active</Badge>
 ```
@@ -32,7 +32,7 @@ import { Badge } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Badge } from "ui-library/svelte";
+  import { Badge } from "@nnavales/ui/svelte";
 </script>
 
 <Badge>Active</Badge>
@@ -92,7 +92,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Custom badge
 
 ```tsx
-import { Badge } from "ui-library/react";
+import { Badge } from "@nnavales/ui/react";
 
 <Badge custom>Beta</Badge>
 ```
@@ -109,7 +109,7 @@ import { Badge } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Badge } from "ui-library/svelte";
+  import { Badge } from "@nnavales/ui/svelte";
 </script>
 
 <Badge custom>Beta</Badge>

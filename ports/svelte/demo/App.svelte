@@ -84,8 +84,8 @@
     Toast,
     ToggleGroup,
     Tooltip,
-  } from "ui-library/svelte";
-  import type { ChartConfig, DocDocument, ModalHandle } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
+  import type { ChartConfig, DocDocument, ModalHandle } from "@nnavales/ui/svelte";
 
   const chartConfig: ChartConfig = {
     preset: "bar",

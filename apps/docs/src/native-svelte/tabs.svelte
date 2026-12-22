@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Tabs } from "ui-library/svelte";
+  import { Tabs } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet first()}First panel{/snippet}

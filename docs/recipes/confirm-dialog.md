@@ -25,7 +25,7 @@ This recipe shows a delete action. The page opens a destructive Dialog, waits fo
   </div>
 </div>
 <script type="module">
-  import { Modal, Toast } from "ui-library";
+  import { Modal, Toast } from "@nnavales/ui";
   Modal.init(document);
 
   document.getElementById("confirm-delete").addEventListener("click", () => {
@@ -39,7 +39,7 @@ This recipe shows a delete action. The page opens a destructive Dialog, waits fo
 
 ```tsx
 import { useState } from "react";
-import { Button, Dialog, Toast } from "ui-library/react";
+import { Button, Dialog, Toast } from "@nnavales/ui/react";
 
 export function DeleteProject() {
   const [open, setOpen] = useState(false);
@@ -79,7 +79,7 @@ export function DeleteProject() {
 
 ```svelte
 <script lang="ts">
-  import { Button, Dialog, Toast } from "ui-library/svelte";
+  import { Button, Dialog, Toast } from "@nnavales/ui/svelte";
   let open = $state(false);
 
   function confirmDelete() {

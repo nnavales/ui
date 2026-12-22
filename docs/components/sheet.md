@@ -32,7 +32,7 @@ and visibility is engine-owned.
   </div>
 </aside>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>
 ```
@@ -41,7 +41,7 @@ and visibility is engine-owned.
 
 ```tsx
 import { useState } from "react";
-import { Button, Sheet } from "ui-library/react";
+import { Button, Sheet } from "@nnavales/ui/react";
 
 export function FiltersSheet() {
   const [open, setOpen] = useState(false);
@@ -66,7 +66,7 @@ export function FiltersSheet() {
 
 ```svelte
 <script>
-  import { Button, Sheet } from "ui-library/svelte";
+  import { Button, Sheet } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -161,7 +161,7 @@ export function FiltersSheet() {
   <div class="sheet-content"><p>Panel content.</p></div>
 </aside>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>
 ```
@@ -177,7 +177,7 @@ export function FiltersSheet() {
   <div class="sheet-content"><p>Floating panel content.</p></div>
 </aside>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>
 ```
@@ -188,7 +188,7 @@ export function FiltersSheet() {
 
 ```tsx
 import { useState } from "react";
-import { Button, Sheet } from "ui-library/react";
+import { Button, Sheet } from "@nnavales/ui/react";
 
 export function NavSheet() {
   const [open, setOpen] = useState(false);
@@ -207,7 +207,7 @@ export function NavSheet() {
 
 ```tsx
 import { useState } from "react";
-import { Button, Sheet } from "ui-library/react";
+import { Button, Sheet } from "@nnavales/ui/react";
 
 export function DetailSheet() {
   const [open, setOpen] = useState(false);
@@ -228,7 +228,7 @@ export function DetailSheet() {
 
 ```svelte
 <script>
-  import { Button, Sheet } from "ui-library/svelte";
+  import { Button, Sheet } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -242,7 +242,7 @@ export function DetailSheet() {
 
 ```svelte
 <script>
-  import { Button, Sheet } from "ui-library/svelte";
+  import { Button, Sheet } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 

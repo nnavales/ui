@@ -197,8 +197,8 @@ npm run pdf -- --data ports/pdf/template.json --out ports/pdf/out/doc.pdf --html
 ## Library API
 
 ```html
-<link rel="stylesheet" href="ui-library/pdf.css" />
-<script src="ui-library/pdf.js"></script>
+<link rel="stylesheet" href="@nnavales/ui/pdf.css" />
+<script src="@nnavales/ui/pdf.js"></script>
 <div id="doc"></div>
 ```
 
@@ -222,6 +222,6 @@ UI.Doc.mount(document.getElementById("doc"), {
 });
 ```
 
-ESM: `import { Doc } from "ui-library"`, same call.
+ESM: `import { Doc } from "@nnavales/ui"`, same call.
 `Doc.render(doc)` returns the `<main class="page">` element instead
 of appending it.

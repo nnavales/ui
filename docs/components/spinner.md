@@ -23,7 +23,7 @@ CSS-only loading spinner with `role="status"`. Add `aria-label` when it needs a 
 ### React
 
 ```tsx
-import { Spinner } from "ui-library/react";
+import { Spinner } from "@nnavales/ui/react";
 
 <Spinner aria-label="Loading" />
 ```
@@ -32,7 +32,7 @@ import { Spinner } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Spinner } from "ui-library/svelte";
+  import { Spinner } from "@nnavales/ui/svelte";
 </script>
 
 <Spinner aria-label="Loading" />
@@ -94,7 +94,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Small inline spinner
 
 ```tsx
-import { Cluster, Spinner } from "ui-library/react";
+import { Cluster, Spinner } from "@nnavales/ui/react";
 
 <Cluster><Spinner size="sm" aria-label="Saving" /> Saving changes</Cluster>
 ```
@@ -102,7 +102,7 @@ import { Cluster, Spinner } from "ui-library/react";
 #### Large spinner
 
 ```tsx
-import { Center, Spinner } from "ui-library/react";
+import { Center, Spinner } from "@nnavales/ui/react";
 
 <Center><Spinner size="lg" aria-label="Loading results" /></Center>
 ```
@@ -113,7 +113,7 @@ import { Center, Spinner } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Cluster, Spinner } from "ui-library/svelte";
+  import { Cluster, Spinner } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster><Spinner size="sm" aria-label="Saving" /> Saving changes</Cluster>
@@ -123,7 +123,7 @@ import { Center, Spinner } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Center, Spinner } from "ui-library/svelte";
+  import { Center, Spinner } from "@nnavales/ui/svelte";
 </script>
 
 <Center><Spinner size="lg" aria-label="Loading results" /></Center>

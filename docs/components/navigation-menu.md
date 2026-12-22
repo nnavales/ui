@@ -30,7 +30,7 @@ Navigation menu with hover and keyboard driven dropdown panels. Compose items wi
   </ul>
 </nav>
 <script type="module">
-  import { NavigationMenu } from "ui-library";
+  import { NavigationMenu } from "@nnavales/ui";
   NavigationMenu.init(document);
 </script>
 ```
@@ -44,7 +44,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuTrigger,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <NavigationMenu aria-label="Main">
   <NavigationMenuItem><NavigationMenuLink href="/" current>Home</NavigationMenuLink></NavigationMenuItem>
@@ -68,7 +68,7 @@ import {
     NavigationMenuItem,
     NavigationMenuLink,
     NavigationMenuTrigger,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <NavigationMenu aria-label="Main">
@@ -240,7 +240,7 @@ Link inside a menu item or panel.
   </ul>
 </nav>
 <script type="module">
-  import { NavigationMenu } from "ui-library";
+  import { NavigationMenu } from "@nnavales/ui";
   NavigationMenu.init(document);
 </script>
 ```
@@ -260,7 +260,7 @@ Link inside a menu item or panel.
   </ul>
 </nav>
 <script type="module">
-  import { NavigationMenu } from "ui-library";
+  import { NavigationMenu } from "@nnavales/ui";
   NavigationMenu.init(document);
 </script>
 ```
@@ -274,7 +274,7 @@ import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <NavigationMenu indicator aria-label="Main">
   <NavigationMenuItem><NavigationMenuLink href="/" current>Home</NavigationMenuLink></NavigationMenuItem>
@@ -291,7 +291,7 @@ import {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuTrigger,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <NavigationMenu aria-label="Docs" onOpenChange={(detail) => console.log(detail.open)}>
   <NavigationMenuItem>
@@ -314,7 +314,7 @@ import {
     NavigationMenu,
     NavigationMenuItem,
     NavigationMenuLink,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <NavigationMenu indicator aria-label="Main">
@@ -333,7 +333,7 @@ import {
     NavigationMenuItem,
     NavigationMenuLink,
     NavigationMenuTrigger,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <NavigationMenu aria-label="Docs" onOpenChange={(detail) => console.log(detail.open)}>

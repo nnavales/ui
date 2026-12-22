@@ -27,7 +27,7 @@ section is in view with aria-current.
   </ul>
 </nav>
 <script type="module">
-  import { Toc } from "ui-library";
+  import { Toc } from "@nnavales/ui";
   Toc.init(document);
 </script>
 ```
@@ -35,7 +35,7 @@ section is in view with aria-current.
 ### React
 
 ```tsx
-import { Toc } from "ui-library/react";
+import { Toc } from "@nnavales/ui/react";
 
 <Toc
   title="On this page"
@@ -51,7 +51,7 @@ import { Toc } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Toc } from "ui-library/svelte";
+  import { Toc } from "@nnavales/ui/svelte";
 </script>
 
 <Toc
@@ -127,7 +127,7 @@ import { Toc } from "ui-library/react";
   </ul>
 </nav>
 <script type="module">
-  import { Toc } from "ui-library";
+  import { Toc } from "@nnavales/ui";
   Toc.init(document);
 </script>
 ```
@@ -143,7 +143,7 @@ import { Toc } from "ui-library/react";
   </ul>
 </nav>
 <script type="module">
-  import { Toc } from "ui-library";
+  import { Toc } from "@nnavales/ui";
   Toc.init(document);
 </script>
 ```
@@ -153,7 +153,7 @@ import { Toc } from "ui-library/react";
 #### Nested sections
 
 ```tsx
-import { Toc } from "ui-library/react";
+import { Toc } from "@nnavales/ui/react";
 
 <Toc
   title="Contents"
@@ -168,7 +168,7 @@ import { Toc } from "ui-library/react";
 #### Custom title
 
 ```tsx
-import { Toc } from "ui-library/react";
+import { Toc } from "@nnavales/ui/react";
 
 <Toc
   title="Section index"
@@ -185,7 +185,7 @@ import { Toc } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Toc } from "ui-library/svelte";
+  import { Toc } from "@nnavales/ui/svelte";
 </script>
 
 <Toc
@@ -202,7 +202,7 @@ import { Toc } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Toc } from "ui-library/svelte";
+  import { Toc } from "@nnavales/ui/svelte";
 </script>
 
 <Toc

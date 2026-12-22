@@ -847,7 +847,7 @@ main.page {
 }
 `;
   const finalHtml = snapshot.replace(
-    /<link[^>]*href="[^"]*ui-library-pdf\.css"[^>]*>/,
+    /<link[^>]*href="[^"]*@nnavales/ui-pdf\.css"[^>]*>/,
     () =>
       `<style>\n${inlineFonts(unwrapPrint(readFileSync(resolve(dist, "ui-library-pdf.css"), "utf8")))}${webStyle}</style>`,
   );

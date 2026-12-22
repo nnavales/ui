@@ -15,13 +15,13 @@ export default {
     <p>Your session expires in 10 minutes.</p>
   </div>
 </div>`,
-    react: `import { Callout } from "ui-library/react";
+    react: `import { Callout } from "@nnavales/ui/react";
 
 <Callout title="Heads up">
   <p>Your session expires in 10 minutes.</p>
 </Callout>`,
     svelte: `<script>
-  import { Callout } from "ui-library/svelte";
+  import { Callout } from "@nnavales/ui/svelte";
 </script>
 
 <Callout>
@@ -45,12 +45,12 @@ export default {
 </div>`],
     ],
     react: [
-      [`Success message`, `import { Callout } from "ui-library/react";
+      [`Success message`, `import { Callout } from "@nnavales/ui/react";
 
 <Callout tone="success" title="Changes saved">
   <p>The new settings apply immediately.</p>
 </Callout>`],
-      [`Danger message`, `import { Callout } from "ui-library/react";
+      [`Danger message`, `import { Callout } from "@nnavales/ui/react";
 
 <Callout tone="danger" title="Delete failed">
   <p>The project still has active deployments.</p>
@@ -58,7 +58,7 @@ export default {
     ],
     svelte: [
       [`Success message`, `<script>
-  import { Callout } from "ui-library/svelte";
+  import { Callout } from "@nnavales/ui/svelte";
 </script>
 
 <Callout tone="success">
@@ -66,7 +66,7 @@ export default {
   <p>The new settings apply immediately.</p>
 </Callout>`],
       [`Danger message`, `<script>
-  import { Callout } from "ui-library/svelte";
+  import { Callout } from "@nnavales/ui/svelte";
 </script>
 
 <Callout tone="danger">

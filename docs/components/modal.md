@@ -31,7 +31,7 @@ vanilla stories do, or use `Dialog` for the styled variant.
   </div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>
 ```
@@ -40,7 +40,7 @@ vanilla stories do, or use `Dialog` for the styled variant.
 
 ```tsx
 import { useState } from "react";
-import { Button, Modal } from "ui-library/react";
+import { Button, Modal } from "@nnavales/ui/react";
 
 export function ExampleModal() {
   const [open, setOpen] = useState(false);
@@ -62,7 +62,7 @@ export function ExampleModal() {
 
 ```svelte
 <script>
-  import { Button, Modal } from "ui-library/svelte";
+  import { Button, Modal } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -148,7 +148,7 @@ export function ExampleModal() {
   </div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>
 ```
@@ -161,7 +161,7 @@ export function ExampleModal() {
   <div class="card"><div class="card-content"><p>Opened from a controller.</p></div></div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
   const trigger = document.getElementById("open-modal");
   const host = document.getElementById("script-modal");
@@ -175,7 +175,7 @@ export function ExampleModal() {
 
 ```tsx
 import { useState } from "react";
-import { Button, Modal } from "ui-library/react";
+import { Button, Modal } from "@nnavales/ui/react";
 
 export function ConfirmModal() {
   const [open, setOpen] = useState(false);
@@ -201,7 +201,7 @@ export function ConfirmModal() {
 
 ```tsx
 import { useState } from "react";
-import { Button, Input, Label, Modal } from "ui-library/react";
+import { Button, Input, Label, Modal } from "@nnavales/ui/react";
 
 export function SettingsModal() {
   const [open, setOpen] = useState(false);
@@ -226,7 +226,7 @@ export function SettingsModal() {
 
 ```svelte
 <script>
-  import { Button, Modal } from "ui-library/svelte";
+  import { Button, Modal } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -247,7 +247,7 @@ export function SettingsModal() {
 
 ```svelte
 <script>
-  import { Button, Input, Label, Modal } from "ui-library/svelte";
+  import { Button, Input, Label, Modal } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 

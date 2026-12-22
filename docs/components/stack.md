@@ -26,7 +26,7 @@ Vertical flex layout utility. The container owns the spacing.
 ### React
 
 ```tsx
-import { Stack } from "ui-library/react";
+import { Stack } from "@nnavales/ui/react";
 
 <Stack>
   <p>First item</p>
@@ -38,7 +38,7 @@ import { Stack } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Stack } from "ui-library/svelte";
+  import { Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Stack>
@@ -120,7 +120,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Custom gap
 
 ```tsx
-import { Stack } from "ui-library/react";
+import { Stack } from "@nnavales/ui/react";
 
 <Stack gap={4}>
   <h2>Account</h2>
@@ -131,7 +131,7 @@ import { Stack } from "ui-library/react";
 #### Nested sections
 
 ```tsx
-import { Stack } from "ui-library/react";
+import { Stack } from "@nnavales/ui/react";
 
 <Stack gap={6}>
   <section>
@@ -151,7 +151,7 @@ import { Stack } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Stack } from "ui-library/svelte";
+  import { Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Stack gap={4}>
@@ -164,7 +164,7 @@ import { Stack } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Stack } from "ui-library/svelte";
+  import { Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Stack gap={6}>

@@ -16,17 +16,17 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>`,
-    react: `import { Button, Popover } from "ui-library/react";
+    react: `import { Button, Popover } from "@nnavales/ui/react";
 
 <Popover
   trigger={<Button>Options</Button>}
   content={<p>Popover content.</p>}
 />`,
     svelte: `<script>
-  import { Button, Popover } from "ui-library/svelte";
+  import { Button, Popover } from "@nnavales/ui/svelte";
 </script>
 
 <Popover content="Popover content.">
@@ -49,7 +49,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>`],
       [`Controlled open`, `<div class="popover" id="settings-popover" data-side="left">
@@ -60,7 +60,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
   const host = document.getElementById("settings-popover");
   const controller = Popover.of(host);
@@ -69,7 +69,7 @@ export default {
 </script>`],
     ],
     react: [
-      [`Filter form`, `import { Button, Popover } from "ui-library/react";
+      [`Filter form`, `import { Button, Popover } from "@nnavales/ui/react";
 
 <Popover
   side="bottom"
@@ -87,7 +87,7 @@ export default {
   }
 />`],
       [`Controlled open`, `import { useState } from "react";
-import { Button, Popover } from "ui-library/react";
+import { Button, Popover } from "@nnavales/ui/react";
 
 export function SettingsPopover() {
   const [open, setOpen] = useState(false);
@@ -104,7 +104,7 @@ export function SettingsPopover() {
     ],
     svelte: [
       [`Filter form`, `<script>
-  import { Button, Popover } from "ui-library/svelte";
+  import { Button, Popover } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet filters()}
@@ -122,7 +122,7 @@ export function SettingsPopover() {
   {#snippet trigger()}<Button>Filters</Button>{/snippet}
 </Popover>`],
       [`Controlled open`, `<script>
-  import { Button, Popover } from "ui-library/svelte";
+  import { Button, Popover } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 

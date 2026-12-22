@@ -13,16 +13,16 @@ export default {
   <p>Scrollable content</p>
 </div>
 <script type="module">
-  import { ScrollArea } from "ui-library";
+  import { ScrollArea } from "@nnavales/ui";
   ScrollArea.init(document);
 </script>`,
-    react: `import { ScrollArea } from "ui-library/react";
+    react: `import { ScrollArea } from "@nnavales/ui/react";
 
 <ScrollArea style={{ maxHeight: "calc(var(--u) * 40)" }}>
   <p>Scrollable content</p>
 </ScrollArea>`,
     svelte: `<script>
-  import { ScrollArea } from "ui-library/svelte";
+  import { ScrollArea } from "@nnavales/ui/svelte";
 </script>
 
 <ScrollArea style="max-height: calc(var(--u) * 40)">
@@ -40,7 +40,7 @@ export default {
   </ul>
 </div>
 <script type="module">
-  import { ScrollArea } from "ui-library";
+  import { ScrollArea } from "@nnavales/ui";
   ScrollArea.init(document);
 </script>`],
       [`Horizontal row`, `<div class="scroll-area" aria-orientation="horizontal" style="max-width: calc(var(--u) * 80)">
@@ -52,12 +52,12 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { ScrollArea } from "ui-library";
+  import { ScrollArea } from "@nnavales/ui";
   ScrollArea.init(document);
 </script>`],
     ],
     react: [
-      [`Vertical list`, `import { ScrollArea } from "ui-library/react";
+      [`Vertical list`, `import { ScrollArea } from "@nnavales/ui/react";
 
 <ScrollArea style={{ maxHeight: "calc(var(--u) * 32)" }}>
   <ul>
@@ -67,7 +67,7 @@ export default {
     <li>Fourth entry</li>
   </ul>
 </ScrollArea>`],
-      [`Horizontal row`, `import { Badge, Cluster, ScrollArea } from "ui-library/react";
+      [`Horizontal row`, `import { Badge, Cluster, ScrollArea } from "@nnavales/ui/react";
 
 <ScrollArea orientation="horizontal" style={{ maxWidth: "calc(var(--u) * 80)" }}>
   <Cluster>
@@ -80,7 +80,7 @@ export default {
     ],
     svelte: [
       [`Vertical list`, `<script>
-  import { ScrollArea } from "ui-library/svelte";
+  import { ScrollArea } from "@nnavales/ui/svelte";
 </script>
 
 <ScrollArea style="max-height: calc(var(--u) * 32)">
@@ -92,7 +92,7 @@ export default {
   </ul>
 </ScrollArea>`],
       [`Horizontal row`, `<script>
-  import { Badge, Cluster, ScrollArea } from "ui-library/svelte";
+  import { Badge, Cluster, ScrollArea } from "@nnavales/ui/svelte";
 </script>
 
 <ScrollArea orientation="horizontal" style="max-width: calc(var(--u) * 80)">

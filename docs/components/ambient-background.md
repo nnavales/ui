@@ -26,7 +26,7 @@ changes are pushed through the controller without remounting.
   </div>
 </section>
 <script type="module">
-  import { AmbientBackground } from "ui-library";
+  import { AmbientBackground } from "@nnavales/ui";
   AmbientBackground.init(document);
 </script>
 ```
@@ -34,7 +34,7 @@ changes are pushed through the controller without remounting.
 ### React
 
 ```tsx
-import { AmbientBackground } from "ui-library/react";
+import { AmbientBackground } from "@nnavales/ui/react";
 
 <AmbientBackground>
   <h1>Build faster</h1>
@@ -46,7 +46,7 @@ import { AmbientBackground } from "ui-library/react";
 
 ```svelte
 <script>
-  import { AmbientBackground } from "ui-library/svelte";
+  import { AmbientBackground } from "@nnavales/ui/svelte";
 </script>
 
 <AmbientBackground>
@@ -116,7 +116,7 @@ import { AmbientBackground } from "ui-library/react";
   </div>
 </section>
 <script type="module">
-  import { AmbientBackground } from "ui-library";
+  import { AmbientBackground } from "@nnavales/ui";
   AmbientBackground.init(document);
   AmbientBackground.setAccent(document.getElementById("hero"), "#f97316");
 </script>
@@ -129,7 +129,7 @@ import { AmbientBackground } from "ui-library/react";
   <div class="ambient-background-content"><h1>Default accent</h1></div>
 </section>
 <script type="module">
-  import { AmbientBackground } from "ui-library";
+  import { AmbientBackground } from "@nnavales/ui";
   AmbientBackground.init(document);
   AmbientBackground.setAccent(document.getElementById("hero"), null);
 </script>
@@ -140,7 +140,7 @@ import { AmbientBackground } from "ui-library/react";
 #### Custom accent
 
 ```tsx
-import { AmbientBackground } from "ui-library/react";
+import { AmbientBackground } from "@nnavales/ui/react";
 
 <AmbientBackground accent="#f97316" style={{ minHeight: "60dvh" }}>
   <h1>Ship with confidence</h1>
@@ -150,7 +150,7 @@ import { AmbientBackground } from "ui-library/react";
 #### Default accent
 
 ```tsx
-import { AmbientBackground } from "ui-library/react";
+import { AmbientBackground } from "@nnavales/ui/react";
 
 <AmbientBackground accent={null}>
   <h1>Default accent</h1>
@@ -163,7 +163,7 @@ import { AmbientBackground } from "ui-library/react";
 
 ```svelte
 <script>
-  import { AmbientBackground } from "ui-library/svelte";
+  import { AmbientBackground } from "@nnavales/ui/svelte";
 </script>
 
 <AmbientBackground accent="#f97316" style="min-height: 60dvh">
@@ -175,7 +175,7 @@ import { AmbientBackground } from "ui-library/react";
 
 ```svelte
 <script>
-  import { AmbientBackground } from "ui-library/svelte";
+  import { AmbientBackground } from "@nnavales/ui/svelte";
 </script>
 
 <AmbientBackground accent={null}>

@@ -27,11 +27,11 @@ export default defineConfig(({ command }) => {
           ]
         : []),
         {
-          find: /^ui-library\/svelte$/,
+          find: /^@nnavales\/ui\/svelte$/,
           replacement: resolve(ROOT, serve ? "ports/svelte/src/index.ts" : "ports/svelte/dist/index.js"),
         },
         {
-          find: /^ui-library$/,
+          find: /^@nnavales\/ui$/,
           replacement: resolve(ROOT, serve ? "src/index.ts" : "system/dist/esm/index.js"),
         },
       ],

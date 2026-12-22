@@ -39,7 +39,7 @@ This recipe shows a documentation layout. A Sidebar holds the navigation on the 
   </main>
 </div>
 <script type="module">
-  import { Sidebar } from "ui-library";
+  import { Sidebar } from "@nnavales/ui";
   Sidebar.init(document);
 </script>
 ```
@@ -47,7 +47,7 @@ This recipe shows a documentation layout. A Sidebar holds the navigation on the 
 ## React
 
 ```tsx
-import { Container, Sidebar, SidebarGroup, SidebarLink, Stack } from "ui-library/react";
+import { Container, Sidebar, SidebarGroup, SidebarLink, Stack } from "@nnavales/ui/react";
 
 export function AppShell() {
   return (
@@ -79,7 +79,7 @@ export function AppShell() {
 
 ```svelte
 <script lang="ts">
-  import { Container, Sidebar, SidebarGroup, SidebarLink, Stack } from "ui-library/svelte";
+  import { Container, Sidebar, SidebarGroup, SidebarLink, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <div class="cluster" style="align-items: stretch; min-height: 100dvh">

@@ -1,6 +1,6 @@
 ---
 name: ui-library-png
-description: Generate PNG images with ui-library's PNG export pipeline. Use when the user asks to create a social post image, chart image, OG image, poster, or export a ui-library PNG template to PNG.
+description: Generate PNG images with @nnavales/ui's PNG export pipeline. Use when the user asks to create a social post image, chart image, OG image, poster, or export a @nnavales/ui PNG template to PNG.
 ---
 
 # UI Library PNG Export
@@ -29,7 +29,7 @@ Use this skill to create PNG assets with the `ports/png` exporter.
 
 ## Commands
 
-CLI (preferred when `ui-library` is installed):
+CLI (preferred when `@nnavales/ui` is installed):
 
 ```bash
 ui png list

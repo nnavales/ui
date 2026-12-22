@@ -18,10 +18,10 @@ export default {
   </ul>
 </nav>
 <script type="module">
-  import { Toc } from "ui-library";
+  import { Toc } from "@nnavales/ui";
   Toc.init(document);
 </script>`,
-    react: `import { Toc } from "ui-library/react";
+    react: `import { Toc } from "@nnavales/ui/react";
 
 <Toc
   title="On this page"
@@ -32,7 +32,7 @@ export default {
   ]}
 />`,
     svelte: `<script>
-  import { Toc } from "ui-library/svelte";
+  import { Toc } from "@nnavales/ui/svelte";
 </script>
 
 <Toc
@@ -55,7 +55,7 @@ export default {
   </ul>
 </nav>
 <script type="module">
-  import { Toc } from "ui-library";
+  import { Toc } from "@nnavales/ui";
   Toc.init(document);
 </script>`],
       [`Custom title`, `<nav class="toc" aria-label="Section index">
@@ -66,12 +66,12 @@ export default {
   </ul>
 </nav>
 <script type="module">
-  import { Toc } from "ui-library";
+  import { Toc } from "@nnavales/ui";
   Toc.init(document);
 </script>`],
     ],
     react: [
-      [`Nested sections`, `import { Toc } from "ui-library/react";
+      [`Nested sections`, `import { Toc } from "@nnavales/ui/react";
 
 <Toc
   title="Contents"
@@ -81,7 +81,7 @@ export default {
     { id: "install-react", label: "React", level: 3 },
   ]}
 />`],
-      [`Custom title`, `import { Toc } from "ui-library/react";
+      [`Custom title`, `import { Toc } from "@nnavales/ui/react";
 
 <Toc
   title="Section index"
@@ -93,7 +93,7 @@ export default {
     ],
     svelte: [
       [`Nested sections`, `<script>
-  import { Toc } from "ui-library/svelte";
+  import { Toc } from "@nnavales/ui/svelte";
 </script>
 
 <Toc
@@ -105,7 +105,7 @@ export default {
   ]}
 />`],
       [`Custom title`, `<script>
-  import { Toc } from "ui-library/svelte";
+  import { Toc } from "@nnavales/ui/svelte";
 </script>
 
 <Toc

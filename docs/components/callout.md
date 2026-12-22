@@ -28,7 +28,7 @@ Highlighted note box. Default is info; use a tone class/prop for other states.
 ### React
 
 ```tsx
-import { Callout } from "ui-library/react";
+import { Callout } from "@nnavales/ui/react";
 
 <Callout title="Heads up">
   <p>Your session expires in 10 minutes.</p>
@@ -39,7 +39,7 @@ import { Callout } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Callout } from "ui-library/svelte";
+  import { Callout } from "@nnavales/ui/svelte";
 </script>
 
 <Callout>
@@ -118,7 +118,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Success message
 
 ```tsx
-import { Callout } from "ui-library/react";
+import { Callout } from "@nnavales/ui/react";
 
 <Callout tone="success" title="Changes saved">
   <p>The new settings apply immediately.</p>
@@ -128,7 +128,7 @@ import { Callout } from "ui-library/react";
 #### Danger message
 
 ```tsx
-import { Callout } from "ui-library/react";
+import { Callout } from "@nnavales/ui/react";
 
 <Callout tone="danger" title="Delete failed">
   <p>The project still has active deployments.</p>
@@ -141,7 +141,7 @@ import { Callout } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Callout } from "ui-library/svelte";
+  import { Callout } from "@nnavales/ui/svelte";
 </script>
 
 <Callout tone="success">
@@ -154,7 +154,7 @@ import { Callout } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Callout } from "ui-library/svelte";
+  import { Callout } from "@nnavales/ui/svelte";
 </script>
 
 <Callout tone="danger">

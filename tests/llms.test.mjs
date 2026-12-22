@@ -216,7 +216,7 @@ describe("llms docs: generated artifacts", () => {
           }
         }
         if (block.lang === "tsx" || block.lang === "svelte" || block.lang === "js") {
-          for (const m of block.code.matchAll(/import\s*\{([^}]+)\}\s*from\s*"ui-library[^"]*"/g)) {
+          for (const m of block.code.matchAll(/import\s*\{([^}]+)\}\s*from\s*"@nnavales/ui[^"]*"/g)) {
             for (const part of m[1].split(",")) {
               const token = part.trim().split(/\s+as\s+/)[0].trim();
               if (!token || token === "type") continue;

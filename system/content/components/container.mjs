@@ -12,13 +12,13 @@ export default {
     vanilla: `<div class="container">
   <p>Page content</p>
 </div>`,
-    react: `import { Container } from "ui-library/react";
+    react: `import { Container } from "@nnavales/ui/react";
 
 <Container>
   <p>Page content</p>
 </Container>`,
     svelte: `<script>
-  import { Container } from "ui-library/svelte";
+  import { Container } from "@nnavales/ui/svelte";
 </script>
 
 <Container>
@@ -38,7 +38,7 @@ export default {
 </div>`],
     ],
     react: [
-      [`Narrow form`, `import { Container, Stack } from "ui-library/react";
+      [`Narrow form`, `import { Container, Stack } from "@nnavales/ui/react";
 
 <Container maxWidth="calc(var(--u) * 120)">
   <form>
@@ -48,7 +48,7 @@ export default {
     </Stack>
   </form>
 </Container>`],
-      [`Scrollable panel`, `import { Container } from "ui-library/react";
+      [`Scrollable panel`, `import { Container } from "@nnavales/ui/react";
 
 <Container maxHeight="calc(var(--u) * 80)" style={{ overflow: "auto" }}>
   <p>Long panel content</p>
@@ -56,7 +56,7 @@ export default {
     ],
     svelte: [
       [`Narrow form`, `<script>
-  import { Container, Stack } from "ui-library/svelte";
+  import { Container, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Container maxWidth="calc(var(--u) * 120)">
@@ -68,7 +68,7 @@ export default {
   </form>
 </Container>`],
       [`Scrollable panel`, `<script>
-  import { Container } from "ui-library/svelte";
+  import { Container } from "@nnavales/ui/svelte";
 </script>
 
 <Container maxHeight="calc(var(--u) * 80)" style="overflow: auto">

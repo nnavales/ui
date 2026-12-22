@@ -21,7 +21,7 @@ inline config objects do not repaint on unrelated re-renders.
 ```html
 <div id="revenue"></div>
 <script type="module">
-  import { Chart } from "ui-library";
+  import { Chart } from "@nnavales/ui";
   Chart.mount(document.getElementById("revenue"), {
     preset: "bar",
     data: { labels: ["Q1", "Q2", "Q3", "Q4"], series: [{ name: "Revenue", data: [42, 58, 71, 64] }] },
@@ -34,7 +34,7 @@ inline config objects do not repaint on unrelated re-renders.
 ### React
 
 ```tsx
-import { Chart } from "ui-library/react";
+import { Chart } from "@nnavales/ui/react";
 
 <Chart
   config={{
@@ -50,7 +50,7 @@ import { Chart } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Chart } from "ui-library/svelte";
+  import { Chart } from "@nnavales/ui/svelte";
 
   const config = {
     preset: "bar",
@@ -211,7 +211,7 @@ Specialized statistical, hierarchical, flow and domain charts.
 ```html
 <div id="sessions"></div>
 <script type="module">
-  import { Chart } from "ui-library";
+  import { Chart } from "@nnavales/ui";
   Chart.mount(document.getElementById("sessions"), {
     preset: "line",
     data: { labels: ["Jan", "Feb", "Mar", "Apr"], series: [{ name: "Sessions", data: [18, 24, 21, 32] }] },
@@ -227,7 +227,7 @@ Specialized statistical, hierarchical, flow and domain charts.
 ```html
 <div id="traffic"></div>
 <script type="module">
-  import { Chart } from "ui-library";
+  import { Chart } from "@nnavales/ui";
   Chart.mount(document.getElementById("traffic"), {
     preset: "pie",
     data: {
@@ -249,7 +249,7 @@ Specialized statistical, hierarchical, flow and domain charts.
 #### Line chart with expand
 
 ```tsx
-import { Chart } from "ui-library/react";
+import { Chart } from "@nnavales/ui/react";
 
 <Chart
   config={{
@@ -266,7 +266,7 @@ import { Chart } from "ui-library/react";
 #### Pie chart with labels
 
 ```tsx
-import { Chart } from "ui-library/react";
+import { Chart } from "@nnavales/ui/react";
 
 <Chart
   config={{
@@ -291,7 +291,7 @@ import { Chart } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Chart } from "ui-library/svelte";
+  import { Chart } from "@nnavales/ui/svelte";
 </script>
 
 <Chart config={{
@@ -307,7 +307,7 @@ import { Chart } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Chart } from "ui-library/svelte";
+  import { Chart } from "@nnavales/ui/svelte";
 </script>
 
 <Chart config={{

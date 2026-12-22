@@ -17,7 +17,7 @@ export default {
   <div class="metric-card-change"><span>+12%</span><span class="metric-card-change-label">this month</span></div>
   <div class="metric-card-footer"><span class="caption">Updated 2 minutes ago</span></div>
 </div>`,
-    react: `import { MetricCard } from "ui-library/react";
+    react: `import { MetricCard } from "@nnavales/ui/react";
 
 <MetricCard
   title="Revenue"
@@ -28,7 +28,7 @@ export default {
   footer="Updated 2 minutes ago"
 />`,
     svelte: `<script>
-  import { MetricCard } from "ui-library/svelte";
+  import { MetricCard } from "@nnavales/ui/svelte";
 </script>
 
 <MetricCard
@@ -59,7 +59,7 @@ export default {
 </div>`],
     ],
     react: [
-      [`Downward trend with action`, `import { Button, MetricCard } from "ui-library/react";
+      [`Downward trend with action`, `import { Button, MetricCard } from "@nnavales/ui/react";
 
 <MetricCard
   title="Churn"
@@ -70,13 +70,13 @@ export default {
   inverse
   actions={<Button variant="ghost" icon aria-label="Info">i</Button>}
 />`],
-      [`Small card`, `import { MetricCard } from "ui-library/react";
+      [`Small card`, `import { MetricCard } from "@nnavales/ui/react";
 
 <MetricCard size="sm" title="Open tickets" value="38" footerSeparated footer="Assigned to you" />`],
     ],
     svelte: [
       [`Downward trend with action`, `<script>
-  import { Button, MetricCard } from "ui-library/svelte";
+  import { Button, MetricCard } from "@nnavales/ui/svelte";
 </script>
 
 <MetricCard
@@ -92,7 +92,7 @@ export default {
   {/snippet}
 </MetricCard>`],
       [`Small card`, `<script>
-  import { MetricCard } from "ui-library/svelte";
+  import { MetricCard } from "@nnavales/ui/svelte";
 </script>
 
 <MetricCard size="sm" title="Open tickets" value="38" footerSeparated footer="Assigned to you" />`],

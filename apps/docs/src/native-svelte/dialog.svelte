@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Dialog } from "ui-library/svelte";
+  import { Button, Dialog } from "@nnavales/ui/svelte";
 
   let open = $state(false);
 </script>

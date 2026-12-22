@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Checkbox } from "ui-library/svelte";
+  import { Checkbox } from "@nnavales/ui/svelte";
 </script>
 
 <label class="label"><Checkbox /> Accept terms</label>

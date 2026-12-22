@@ -24,7 +24,7 @@ no `aria-checked` is rendered. Renders the bare input.
 ### React
 
 ```tsx
-import { Label, Switch } from "ui-library/react";
+import { Label, Switch } from "@nnavales/ui/react";
 
 <Label><Switch role="switch" /> Notifications</Label>
 ```
@@ -33,7 +33,7 @@ import { Label, Switch } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Label, Switch } from "ui-library/svelte";
+  import { Label, Switch } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Switch role="switch" /> Notifications</Label>
@@ -95,7 +95,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Checked and disabled
 
 ```tsx
-import { Label, Switch } from "ui-library/react";
+import { Label, Switch } from "@nnavales/ui/react";
 
 <Label><Switch role="switch" defaultChecked /> Dark mode</Label>
 <Label><Switch role="switch" disabled /> Managed by your team</Label>
@@ -104,7 +104,7 @@ import { Label, Switch } from "ui-library/react";
 #### Setting row
 
 ```tsx
-import { Field, Switch } from "ui-library/react";
+import { Field, Switch } from "@nnavales/ui/react";
 
 <Field title="Product updates" htmlFor="updates" description="Receive a weekly summary." horizontal>
   <Switch id="updates" role="switch" defaultChecked />
@@ -117,7 +117,7 @@ import { Field, Switch } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Label, Switch } from "ui-library/svelte";
+  import { Label, Switch } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Switch role="switch" defaultChecked /> Dark mode</Label>
@@ -128,7 +128,7 @@ import { Field, Switch } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Field, Switch } from "ui-library/svelte";
+  import { Field, Switch } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Product updates" htmlFor="updates" description="Receive a weekly summary." horizontal>

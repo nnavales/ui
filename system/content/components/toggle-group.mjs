@@ -15,10 +15,10 @@ export default {
   <button class="toggle-group-item" type="button" data-value="right" aria-pressed="false">Right</button>
 </div>
 <script type="module">
-  import { ToggleGroup } from "ui-library";
+  import { ToggleGroup } from "@nnavales/ui";
   ToggleGroup.init(document);
 </script>`,
-    react: `import { ToggleGroup } from "ui-library/react";
+    react: `import { ToggleGroup } from "@nnavales/ui/react";
 
 <ToggleGroup
   aria-label="Alignment"
@@ -30,7 +30,7 @@ export default {
   ]}
 />`,
     svelte: `<script>
-  import { ToggleGroup } from "ui-library/svelte";
+  import { ToggleGroup } from "@nnavales/ui/svelte";
 </script>
 
 <ToggleGroup
@@ -50,7 +50,7 @@ export default {
   <button class="toggle-group-item" type="button" data-value="comfortable" aria-pressed="false">Comfortable</button>
 </div>
 <script type="module">
-  import { ToggleGroup } from "ui-library";
+  import { ToggleGroup } from "@nnavales/ui";
   ToggleGroup.init(document);
 </script>`],
       [`No default selection`, `<div class="toggle-group" role="group" aria-label="View">
@@ -58,12 +58,12 @@ export default {
   <button class="toggle-group-item" type="button" data-value="grid" aria-pressed="false">Grid</button>
 </div>
 <script type="module">
-  import { ToggleGroup } from "ui-library";
+  import { ToggleGroup } from "@nnavales/ui";
   ToggleGroup.init(document);
 </script>`],
     ],
     react: [
-      [`Vertical group`, `import { ToggleGroup } from "ui-library/react";
+      [`Vertical group`, `import { ToggleGroup } from "@nnavales/ui/react";
 
 <ToggleGroup
   aria-label="Density"
@@ -76,7 +76,7 @@ export default {
   ]}
 />`],
       [`Controlled value`, `import { useState } from "react";
-import { ToggleGroup } from "ui-library/react";
+import { ToggleGroup } from "@nnavales/ui/react";
 
 export function ViewToggle() {
   const [view, setView] = useState<string | null>(null);
@@ -95,7 +95,7 @@ export function ViewToggle() {
     ],
     svelte: [
       [`Vertical group`, `<script>
-  import { ToggleGroup } from "ui-library/svelte";
+  import { ToggleGroup } from "@nnavales/ui/svelte";
 </script>
 
 <ToggleGroup
@@ -109,7 +109,7 @@ export function ViewToggle() {
   ]}
 />`],
       [`No default selection`, `<script>
-  import { ToggleGroup } from "ui-library/svelte";
+  import { ToggleGroup } from "@nnavales/ui/svelte";
 </script>
 
 <ToggleGroup

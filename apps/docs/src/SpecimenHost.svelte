@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as UiSvelte from "ui-library/svelte";
+  import * as UiSvelte from "@nnavales/ui/svelte";
 
   export interface SpecimenHostProps {
     componentName: string;

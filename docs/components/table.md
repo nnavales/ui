@@ -38,7 +38,7 @@ CSS-only table composed from the `Table*` parts in this file.
 ### React
 
 ```tsx
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableScroll } from "ui-library/react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableScroll } from "@nnavales/ui/react";
 
 <TableScroll aria-label="Team members">
   <Table>
@@ -56,7 +56,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableScr
 
 ```svelte
 <script>
-  import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableScroll } from "ui-library/svelte";
+  import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableScroll } from "@nnavales/ui/svelte";
 </script>
 
 <TableScroll aria-label="Team members">
@@ -289,7 +289,7 @@ Scrollable region wrapper.
 #### With footer and caption
 
 ```tsx
-import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, TableScroll } from "ui-library/react";
+import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, TableScroll } from "@nnavales/ui/react";
 
 <TableScroll aria-label="Invoices">
   <Table>
@@ -311,7 +311,7 @@ import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, Tabl
 #### Row header
 
 ```tsx
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "ui-library/react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@nnavales/ui/react";
 
 <Table>
   <TableHeader>
@@ -330,7 +330,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "u
 
 ```svelte
 <script>
-  import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, TableScroll } from "ui-library/svelte";
+  import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow, TableScroll } from "@nnavales/ui/svelte";
 </script>
 
 <TableScroll aria-label="Invoices">
@@ -354,7 +354,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "u
 
 ```svelte
 <script>
-  import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "ui-library/svelte";
+  import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@nnavales/ui/svelte";
 </script>
 
 <Table>

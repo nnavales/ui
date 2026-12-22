@@ -13,14 +13,14 @@ export default {
   <p>First item</p>
   <p>Second item</p>
 </div>`,
-    react: `import { Stack } from "ui-library/react";
+    react: `import { Stack } from "@nnavales/ui/react";
 
 <Stack>
   <p>First item</p>
   <p>Second item</p>
 </Stack>`,
     svelte: `<script>
-  import { Stack } from "ui-library/svelte";
+  import { Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Stack>
@@ -46,13 +46,13 @@ export default {
 </div>`],
     ],
     react: [
-      [`Custom gap`, `import { Stack } from "ui-library/react";
+      [`Custom gap`, `import { Stack } from "@nnavales/ui/react";
 
 <Stack gap={4}>
   <h2>Account</h2>
   <p>Manage your profile and preferences.</p>
 </Stack>`],
-      [`Nested sections`, `import { Stack } from "ui-library/react";
+      [`Nested sections`, `import { Stack } from "@nnavales/ui/react";
 
 <Stack gap={6}>
   <section>
@@ -67,7 +67,7 @@ export default {
     ],
     svelte: [
       [`Custom gap`, `<script>
-  import { Stack } from "ui-library/svelte";
+  import { Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Stack gap={4}>
@@ -75,7 +75,7 @@ export default {
   <p>Manage your profile and preferences.</p>
 </Stack>`],
       [`Nested sections`, `<script>
-  import { Stack } from "ui-library/svelte";
+  import { Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Stack gap={6}>

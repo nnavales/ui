@@ -1,4 +1,4 @@
-# ui-library
+# @nnavales/ui
 
 Accessible, responsive vanilla JavaScript and CSS component library with a
 centralized design system. No runtime dependencies. Node `>=20` is only
@@ -7,7 +7,7 @@ needed to build.
 ## Install
 
 ```bash
-npm install ui-library
+npm install @nnavales/ui
 ```
 
 ## Use
@@ -15,11 +15,11 @@ npm install ui-library
 Import the CSS once, then the components you need.
 
 ```html
-<link rel="stylesheet" href="node_modules/ui-library/styles.css">
+<link rel="stylesheet" href="node_modules/@nnavales/ui/styles.css">
 ```
 
 ```js
-import { Select, Modal, Toast } from "ui-library";
+import { Select, Modal, Toast } from "@nnavales/ui";
 Select.init(document);
 Modal.init(document);
 Toast.show({ title: "Saved" });
@@ -66,12 +66,12 @@ canvas sizes, fixed layout and export flags.
 
 ## React
 
-The React entry (`ui-library/react`, requires the `react` peer) wraps the
+The React entry (`@nnavales/ui/react`, requires the `react` peer) wraps the
 same engine. Import the CSS once as above, then use components:
 
 ```tsx
-import { Select, Modal, Toast } from "ui-library/react";
-import "ui-library/styles.css";
+import { Select, Modal, Toast } from "@nnavales/ui/react";
+import "@nnavales/ui/styles.css";
 
 <Select
   placeholder="Pick a fruit"
@@ -99,17 +99,17 @@ cannot load, the component degrades instead of breaking.
 
 | Component | Engine | Without it |
 |---|---|---|
-| `CodeBlock` | Prism, classic script `ui-library/prism.js` | Source stays visible, unhighlighted |
-| `Chart` | ECharts, classic script `ui-library/echarts.js` | Card shows a render error state |
+| `CodeBlock` | Prism, classic script `@nnavales/ui/prism.js` | Source stays visible, unhighlighted |
+| `Chart` | ECharts, classic script `@nnavales/ui/echarts.js` | Card shows a render error state |
 | `Mermaid` | Pele, lazy ESM inside the package | Diagram source stays visible as text |
 
 Prism and ECharts load as classic scripts before the module that
 initializes the component:
 
 ```html
-<script src="node_modules/ui-library/echarts.js"></script>
+<script src="node_modules/@nnavales/ui/echarts.js"></script>
 <script type="module">
-  import { Chart } from "ui-library";
+  import { Chart } from "@nnavales/ui";
   Chart.init(document);
 </script>
 ```

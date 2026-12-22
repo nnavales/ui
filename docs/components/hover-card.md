@@ -25,7 +25,7 @@ Hover and focus preview card.
   </div>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>
 ```
@@ -33,7 +33,7 @@ Hover and focus preview card.
 ### React
 
 ```tsx
-import { Button, HoverCard } from "ui-library/react";
+import { Button, HoverCard } from "@nnavales/ui/react";
 
 <HoverCard
   trigger={<Button variant="ghost">Ada Lovelace</Button>}
@@ -45,7 +45,7 @@ import { Button, HoverCard } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, HoverCard } from "ui-library/svelte";
+  import { Button, HoverCard } from "@nnavales/ui/svelte";
 </script>
 
 <HoverCard content="Engineer and writer.">
@@ -119,7 +119,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
   </div>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>
 ```
@@ -135,7 +135,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
   </div>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>
 ```
@@ -145,7 +145,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Rich preview
 
 ```tsx
-import { HoverCard } from "ui-library/react";
+import { HoverCard } from "@nnavales/ui/react";
 
 <HoverCard
   side="right"
@@ -163,7 +163,7 @@ import { HoverCard } from "ui-library/react";
 #### Project preview
 
 ```tsx
-import { HoverCard } from "ui-library/react";
+import { HoverCard } from "@nnavales/ui/react";
 
 <HoverCard
   align="start"
@@ -178,7 +178,7 @@ import { HoverCard } from "ui-library/react";
 
 ```svelte
 <script>
-  import { HoverCard } from "ui-library/svelte";
+  import { HoverCard } from "@nnavales/ui/svelte";
 </script>
 
 <HoverCard side="right" content="Product designer. Worked on the design system.">
@@ -190,7 +190,7 @@ import { HoverCard } from "ui-library/react";
 
 ```svelte
 <script>
-  import { HoverCard } from "ui-library/svelte";
+  import { HoverCard } from "@nnavales/ui/svelte";
 </script>
 
 <HoverCard align="start" content="Deployment dashboard for two environments.">

@@ -21,11 +21,11 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>`,
     react: `import { useState } from "react";
-import { Button, Dialog } from "ui-library/react";
+import { Button, Dialog } from "@nnavales/ui/react";
 
 export function RenameDialog() {
   const [open, setOpen] = useState(false);
@@ -45,7 +45,7 @@ export function RenameDialog() {
   );
 }`,
     svelte: `<script>
-  import { Button, Dialog } from "ui-library/svelte";
+  import { Button, Dialog } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -77,7 +77,7 @@ export function RenameDialog() {
   </div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>`],
       [`Centered dialog`, `<div class="dialog dialog-centered" role="dialog" aria-modal="true" aria-labelledby="invite-title">
@@ -90,13 +90,13 @@ export function RenameDialog() {
   </div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>`],
     ],
     react: [
       [`Destructive dialog`, `import { useState } from "react";
-import { Button, Dialog } from "ui-library/react";
+import { Button, Dialog } from "@nnavales/ui/react";
 
 export function DeleteDialog() {
   const [open, setOpen] = useState(false);
@@ -118,7 +118,7 @@ export function DeleteDialog() {
   );
 }`],
       [`Centered dialog`, `import { useState } from "react";
-import { Button, Dialog } from "ui-library/react";
+import { Button, Dialog } from "@nnavales/ui/react";
 
 export function InviteDialog() {
   const [open, setOpen] = useState(false);
@@ -134,7 +134,7 @@ export function InviteDialog() {
     ],
     svelte: [
       [`Destructive dialog`, `<script>
-  import { Button, Dialog } from "ui-library/svelte";
+  import { Button, Dialog } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -153,7 +153,7 @@ export function InviteDialog() {
   {/snippet}
 </Dialog>`],
       [`Centered dialog`, `<script>
-  import { Button, Dialog } from "ui-library/svelte";
+  import { Button, Dialog } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 

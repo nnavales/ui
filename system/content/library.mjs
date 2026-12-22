@@ -1,18 +1,18 @@
 export default {
-  title: "ui-library",
+  title: "@nnavales/ui",
   summary:
     "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system. No runtime dependencies. React and Svelte wrappers share the same engine.",
   imports: {
-    vanilla: `import "ui-library/styles.css";
-import { Dialog, Toast } from "ui-library";
+    vanilla: `import "@nnavales/ui/styles.css";
+import { Dialog, Toast } from "@nnavales/ui";
 
 Dialog.init(document);
 Toast.show({ title: "Saved" });`,
-    react: `import "ui-library/styles.css";
-import { Button, Dialog, Select } from "ui-library/react";`,
+    react: `import "@nnavales/ui/styles.css";
+import { Button, Dialog, Select } from "@nnavales/ui/react";`,
     svelte: `<script lang="ts">
-  import "ui-library/styles.css";
-  import { Button, Dialog, Select } from "ui-library/svelte";
+  import "@nnavales/ui/styles.css";
+  import { Button, Dialog, Select } from "@nnavales/ui/svelte";
 </script>`,
   },
   rules: [
@@ -24,7 +24,7 @@ import { Button, Dialog, Select } from "ui-library/react";`,
     "Sizes are per control: `sm` and `lg`, with default `md` and no class or prop value. Only components with a size option expose them.",
     "Components declare only `--width` and `--height` as local size overrides. Layout utilities use their own documented variables.",
     "React and Svelte wrappers keep the engine API. Events are `on*` callbacks, slots are `ReactNode` or Svelte `Snippet` values, and the class prop is `className` in React or `class` in Svelte.",
-    "`Chart` and `CodeBlock` load optional peers. In vanilla pages, load `ui-library/echarts.js` or `ui-library/prism.js` before module code. `Mermaid` loads its renderer on demand.",
+    "`Chart` and `CodeBlock` load optional peers. In vanilla pages, load `@nnavales/ui/echarts.js` or `@nnavales/ui/prism.js` before module code. `Mermaid` loads its renderer on demand.",
     "The API in each component page is generated from the frozen JSON contract. Treat it as the source of truth.",
   ],
   foundations: [

@@ -16,11 +16,11 @@ export default {
     <p class="attachment-description">2.4 MB</p>
   </div>
 </div>`,
-    react: `import { Attachment } from "ui-library/react";
+    react: `import { Attachment } from "@nnavales/ui/react";
 
 <Attachment title="report.pdf" description="2.4 MB" icon="PDF" />`,
     svelte: `<script>
-  import { Attachment } from "ui-library/svelte";
+  import { Attachment } from "@nnavales/ui/svelte";
 </script>
 
 <Attachment title="report.pdf" description="2.4 MB" icon="PDF" />`,
@@ -49,7 +49,7 @@ export default {
 </div>`],
     ],
     react: [
-      [`Uploading file`, `import { Attachment, Button } from "ui-library/react";
+      [`Uploading file`, `import { Attachment, Button } from "@nnavales/ui/react";
 
 <Attachment
   state="uploading"
@@ -58,7 +58,7 @@ export default {
   icon="ZIP"
   actions={<Button size="sm" variant="ghost">Cancel</Button>}
 />`],
-      [`Failed upload`, `import { Attachment, Button } from "ui-library/react";
+      [`Failed upload`, `import { Attachment, Button } from "@nnavales/ui/react";
 
 <Attachment
   state="error"
@@ -70,7 +70,7 @@ export default {
     ],
     svelte: [
       [`Uploading file`, `<script>
-  import { Attachment, Button } from "ui-library/svelte";
+  import { Attachment, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Attachment
@@ -84,7 +84,7 @@ export default {
   {/snippet}
 </Attachment>`],
       [`Failed upload`, `<script>
-  import { Attachment, Button } from "ui-library/svelte";
+  import { Attachment, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Attachment

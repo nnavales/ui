@@ -22,11 +22,11 @@ export default {
   </div>
 </aside>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>`,
     react: `import { useState } from "react";
-import { Button, Sheet } from "ui-library/react";
+import { Button, Sheet } from "@nnavales/ui/react";
 
 export function FiltersSheet() {
   const [open, setOpen] = useState(false);
@@ -46,7 +46,7 @@ export function FiltersSheet() {
   );
 }`,
     svelte: `<script>
-  import { Button, Sheet } from "ui-library/svelte";
+  import { Button, Sheet } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -73,7 +73,7 @@ export function FiltersSheet() {
   <div class="sheet-content"><p>Panel content.</p></div>
 </aside>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>`],
       [`Floating sheet`, `<button class="btn modal-open" type="button" data-modal-target="detail-sheet">Open</button>
@@ -84,13 +84,13 @@ export function FiltersSheet() {
   <div class="sheet-content"><p>Floating panel content.</p></div>
 </aside>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>`],
     ],
     react: [
       [`Left sheet`, `import { useState } from "react";
-import { Button, Sheet } from "ui-library/react";
+import { Button, Sheet } from "@nnavales/ui/react";
 
 export function NavSheet() {
   const [open, setOpen] = useState(false);
@@ -104,7 +104,7 @@ export function NavSheet() {
   );
 }`],
       [`Floating sheet`, `import { useState } from "react";
-import { Button, Sheet } from "ui-library/react";
+import { Button, Sheet } from "@nnavales/ui/react";
 
 export function DetailSheet() {
   const [open, setOpen] = useState(false);
@@ -120,7 +120,7 @@ export function DetailSheet() {
     ],
     svelte: [
       [`Left sheet`, `<script>
-  import { Button, Sheet } from "ui-library/svelte";
+  import { Button, Sheet } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -129,7 +129,7 @@ export function DetailSheet() {
   <p>Panel content.</p>
 </Sheet>`],
       [`Floating sheet`, `<script>
-  import { Button, Sheet } from "ui-library/svelte";
+  import { Button, Sheet } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 

@@ -77,7 +77,7 @@ const SIGNATURE_PROPS = {
     ],
   },
   CodeBlock: {
-    code: 'import { Button } from "ui-library";\n\nButton.init(document);',
+    code: 'import { Button } from "@nnavales/ui";\n\nButton.init(document);',
     language: "js",
   },
   Mermaid: {
@@ -110,7 +110,7 @@ const CHILDREN_DEFAULTS = {
   Badge: "Badge",
   Label: "Email",
   Kbd: "⌘K",
-  CodeInline: "npm install ui-library",
+  CodeInline: "npm install @nnavales/ui",
   Callout: "Notice content.",
   Card: "Card body content.",
   Item: "Item description.",
@@ -180,7 +180,7 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
 
   const wrap = (html, init = false) => ({
     html,
-    code: init ? `${html}\n\n<script>\n  import { ${name} } from "ui-library";\n  ${name}.init(document);\n</script>` : html,
+    code: init ? `${html}\n\n<script>\n  import { ${name} } from "@nnavales/ui";\n  ${name}.init(document);\n</script>` : html,
   });
 
   switch (name) {
@@ -193,7 +193,7 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
     case "Kbd":
       return wrap(`<kbd class="${fullCls}">⌘K</kbd>`);
     case "CodeInline":
-      return wrap(`<code class="${fullCls}">npm install ui-library</code>`);
+      return wrap(`<code class="${fullCls}">npm install @nnavales/ui</code>`);
     case "Separator":
       return wrap(`<hr class="${fullCls}"${classModifier === "separator-vertical" ? ' style="min-block-size: calc(var(--u) * 6)"' : ""}>`);
     case "Skeleton":
@@ -288,7 +288,7 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
       const type = propOverrides.type ? `, type: "${propOverrides.type}"` : "";
       return {
         html: `<button type="button" class="btn" data-toast-type="${escapeHtml(propOverrides.type ?? "default")}">Show toast</button>`,
-        code: `<button type="button" class="btn" id="toast-btn">Show toast</button>\n\n<script>\n  import { Toast } from "ui-library";\n  document.getElementById("toast-btn")?.addEventListener("click", () => {\n    Toast.show({ title: "Saved"${type} });\n  });\n</script>`,
+        code: `<button type="button" class="btn" id="toast-btn">Show toast</button>\n\n<script>\n  import { Toast } from "@nnavales/ui";\n  document.getElementById("toast-btn")?.addEventListener("click", () => {\n    Toast.show({ title: "Saved"${type} });\n  });\n</script>`,
       };
     }
     case "Dialog": {
@@ -349,30 +349,30 @@ const buildReactCode = (name, props, children, classModifier) => {
       .filter(([k]) => k !== "style")
       .map(([k, v]) => jsxAttr(k, v))
       .join("");
-    return `import { ${name}, Badge } from "ui-library/react";\n\n<${name}${attrs}>\n  <Badge>Centered</Badge>\n</${name}>`;
+    return `import { ${name}, Badge } from "@nnavales/ui/react";\n\n<${name}${attrs}>\n  <Badge>Centered</Badge>\n</${name}>`;
   }
   if (LAYOUT_CHILD_COMPONENTS.has(name)) {
     const attrs = Object.entries(props)
       .map(([k, v]) => jsxAttr(k, v))
       .join("");
-    return `import { ${name}, Badge } from "ui-library/react";\n\n<${name}${attrs}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</${name}>`;
+    return `import { ${name}, Badge } from "@nnavales/ui/react";\n\n<${name}${attrs}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</${name}>`;
   }
   if (name === "Resizable") {
     const attrs = Object.entries(props)
       .map(([k, v]) => jsxAttr(k, v))
       .join("");
-    return `import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/react";\n\n<ResizableGroup${attrs}>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>`;
+    return `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@nnavales/ui/react";\n\n<ResizableGroup${attrs}>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>`;
   }
   if (name === "Toast") {
     const typeArg = props.type ? `, type: ${JSON.stringify(props.type)}` : "";
-    return `import { Button, Toast } from "ui-library/react";\n\n<Button onClick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
+    return `import { Button, Toast } from "@nnavales/ui/react";\n\n<Button onClick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
   }
   const codeProps = name === "Separator" ? Object.fromEntries(Object.entries(props).filter(([k]) => k !== "style")) : props;
   const attrs = Object.entries(codeProps)
     .map(([k, v]) => jsxAttr(k, v))
     .join("");
   const tag = children ? `<${name}${attrs}>${children}</${name}>` : `<${name}${attrs} />`;
-  return `import { ${name} } from "ui-library/react";\n\n${tag}`;
+  return `import { ${name} } from "@nnavales/ui/react";\n\n${tag}`;
 };
 
 const buildSvelteCode = (name, props, children, vanillaHtml, classModifier) => {
@@ -385,30 +385,30 @@ const buildSvelteCode = (name, props, children, vanillaHtml, classModifier) => {
       .filter(([k]) => k !== "style")
       .map(([k, v]) => svelteAttr(k, v))
       .join("");
-    return `<script>\n  import { ${name}, Badge } from "ui-library/svelte";\n</script>\n\n<${name}${attrs}>\n  <Badge>Centered</Badge>\n</${name}>`;
+    return `<script>\n  import { ${name}, Badge } from "@nnavales/ui/svelte";\n</script>\n\n<${name}${attrs}>\n  <Badge>Centered</Badge>\n</${name}>`;
   }
   if (LAYOUT_CHILD_COMPONENTS.has(name)) {
     const attrs = Object.entries(props)
       .map(([k, v]) => svelteAttr(k, v))
       .join("");
-    return `<script>\n  import { ${name}, Badge } from "ui-library/svelte";\n</script>\n\n<${name}${attrs}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</${name}>`;
+    return `<script>\n  import { ${name}, Badge } from "@nnavales/ui/svelte";\n</script>\n\n<${name}${attrs}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</${name}>`;
   }
   if (name === "Resizable") {
     const attrs = Object.entries(props)
       .map(([k, v]) => svelteAttr(k, v))
       .join("");
-    return `<script>\n  import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/svelte";\n</script>\n\n<ResizableGroup${attrs}>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>`;
+    return `<script>\n  import { ResizableGroup, ResizablePanel, ResizableHandle } from "@nnavales/ui/svelte";\n</script>\n\n<ResizableGroup${attrs}>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>`;
   }
   if (name === "Toast") {
     const typeArg = props.type ? `, type: ${JSON.stringify(props.type)}` : "";
-    return `<script>\n  import { Button, Toast } from "ui-library/svelte";\n</script>\n\n<Button onclick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
+    return `<script>\n  import { Button, Toast } from "@nnavales/ui/svelte";\n</script>\n\n<Button onclick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
   }
   const codeProps = name === "Separator" ? Object.fromEntries(Object.entries(props).filter(([k]) => k !== "style")) : props;
   const attrs = Object.entries(codeProps)
     .map(([k, v]) => svelteAttr(k, v))
     .join("");
   const tag = children ? `<${name}${attrs}>${children}</${name}>` : `<${name}${attrs} />`;
-  return `<script>\n  import { ${name} } from "ui-library/svelte";\n</script>\n\n${tag}`;
+  return `<script>\n  import { ${name} } from "@nnavales/ui/svelte";\n</script>\n\n${tag}`;
 };
 
 export const buildCanonicalMatrix = ({ components, reactComponents, svelteComponents, primaryClasses }) => {
@@ -589,8 +589,8 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
           };
           c.react.children = null;
           c.svelte.children = null;
-          c.react.code = `import { Field, FieldGroup } from "ui-library/react";\n\n<FieldGroup>\n  <Field title="Name" htmlFor="name">\n    <input id="name" className="input" type="text" placeholder="Jane Doe" />\n  </Field>\n  <Field title="Email" htmlFor="email" description="We will never share your email.">\n    <input id="email" className="input" type="email" placeholder="you@example.com" />\n  </Field>\n</FieldGroup>`;
-          c.svelte.code = `<script>\n  import { Field, FieldGroup } from "ui-library/svelte";\n</script>\n\n<FieldGroup>\n  <Field title="Name" htmlFor="name">\n    <input id="name" class="input" type="text" placeholder="Jane Doe" />\n  </Field>\n  <Field title="Email" htmlFor="email" description="We will never share your email.">\n    <input id="email" class="input" type="email" placeholder="you@example.com" />\n  </Field>\n</FieldGroup>`;
+          c.react.code = `import { Field, FieldGroup } from "@nnavales/ui/react";\n\n<FieldGroup>\n  <Field title="Name" htmlFor="name">\n    <input id="name" className="input" type="text" placeholder="Jane Doe" />\n  </Field>\n  <Field title="Email" htmlFor="email" description="We will never share your email.">\n    <input id="email" className="input" type="email" placeholder="you@example.com" />\n  </Field>\n</FieldGroup>`;
+          c.svelte.code = `<script>\n  import { Field, FieldGroup } from "@nnavales/ui/svelte";\n</script>\n\n<FieldGroup>\n  <Field title="Name" htmlFor="name">\n    <input id="name" class="input" type="text" placeholder="Jane Doe" />\n  </Field>\n  <Field title="Email" htmlFor="email" description="We will never share your email.">\n    <input id="email" class="input" type="email" placeholder="you@example.com" />\n  </Field>\n</FieldGroup>`;
           c.svelte.props = { ...c.react.props };
           continue;
         }
@@ -614,8 +614,8 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         const inputSvelte = isCheck
           ? `<input id="${id}" class="checkbox" type="checkbox" />`
           : `<input id="${id}" class="input" type="email" placeholder="you@example.com" aria-invalid={${err ? "true" : "false"}}${err ? ` aria-describedby="${id}-error"` : ""} />`;
-        c.react.code = `import { Field } from "ui-library/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
-        c.svelte.code = `<script>\n  import { Field } from "ui-library/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
+        c.react.code = `import { Field } from "@nnavales/ui/react";\n\n<Field ${propsStr}>\n  ${inputReact}\n</Field>`;
+        c.svelte.code = `<script>\n  import { Field } from "@nnavales/ui/svelte";\n</script>\n\n<Field ${propsStr}>\n  ${inputSvelte}\n</Field>`;
         c.svelte.props = { ...c.react.props };
       }
     }
@@ -668,11 +668,11 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.svelte.props = { ...c.react.props };
         const extra = `${size ? ` size="sm"` : ""}${inverse ? " inverse" : ""}${trend ? ` trend="${trend}"` : ""}${hasFooter ? ` footer="Updated just now"` : ""}${hasChange ? ` change="${changeValue}"` : ""}${hasChangeLabel ? ` changeLabel="vs last month"` : ""}`;
         if (full) {
-          c.react.code = `import { MetricCard, Button, Tooltip } from "ui-library/react";\n\n<MetricCard\n  title="Revenue"\n  value="$12,400"\n  icon={<span className="metric-card-dot" style={{ color: "var(--accent-green)" }} aria-hidden="true" />}\n  actions={\n    <>\n      <Button icon aria-label="More">⋯</Button>\n      <Tooltip content="Refresh" trigger={<Button icon aria-label="Refresh">↻</Button>} />\n      <Button icon aria-label="Open">↗</Button>\n    </>\n  }\n  change="12%"\n  changeLabel="vs last month"\n  trend="up"\n  footer="Updated just now"\n/>`;
-          c.svelte.code = `<script>\n  import { MetricCard, Button, Tooltip } from "ui-library/svelte";\n</script>\n\n{#snippet icon()}<span class="metric-card-dot" style="color: var(--accent-green)" aria-hidden="true"></span>{/snippet}\n{#snippet actions()}\n  <Button icon aria-label="More">⋯</Button>\n  <Tooltip content="Refresh"><Button icon aria-label="Refresh">↻</Button></Tooltip>\n  <Button icon aria-label="Open">↗</Button>\n{/snippet}\n\n<MetricCard\n  title="Revenue"\n  value="$12,400"\n  {icon}\n  {actions}\n  change="12%"\n  changeLabel="vs last month"\n  trend="up"\n  footer="Updated just now"\n/>`;
+          c.react.code = `import { MetricCard, Button, Tooltip } from "@nnavales/ui/react";\n\n<MetricCard\n  title="Revenue"\n  value="$12,400"\n  icon={<span className="metric-card-dot" style={{ color: "var(--accent-green)" }} aria-hidden="true" />}\n  actions={\n    <>\n      <Button icon aria-label="More">⋯</Button>\n      <Tooltip content="Refresh" trigger={<Button icon aria-label="Refresh">↻</Button>} />\n      <Button icon aria-label="Open">↗</Button>\n    </>\n  }\n  change="12%"\n  changeLabel="vs last month"\n  trend="up"\n  footer="Updated just now"\n/>`;
+          c.svelte.code = `<script>\n  import { MetricCard, Button, Tooltip } from "@nnavales/ui/svelte";\n</script>\n\n{#snippet icon()}<span class="metric-card-dot" style="color: var(--accent-green)" aria-hidden="true"></span>{/snippet}\n{#snippet actions()}\n  <Button icon aria-label="More">⋯</Button>\n  <Tooltip content="Refresh"><Button icon aria-label="Refresh">↻</Button></Tooltip>\n  <Button icon aria-label="Open">↗</Button>\n{/snippet}\n\n<MetricCard\n  title="Revenue"\n  value="$12,400"\n  {icon}\n  {actions}\n  change="12%"\n  changeLabel="vs last month"\n  trend="up"\n  footer="Updated just now"\n/>`;
         } else {
-          c.react.code = `import { MetricCard } from "ui-library/react";\n\n<MetricCard title="${title}" value="${value}"${extra} />`;
-          c.svelte.code = `<script>\n  import { MetricCard } from "ui-library/svelte";\n</script>\n\n<MetricCard title="${title}" value="${value}"${extra} />`;
+          c.react.code = `import { MetricCard } from "@nnavales/ui/react";\n\n<MetricCard title="${title}" value="${value}"${extra} />`;
+          c.svelte.code = `<script>\n  import { MetricCard } from "@nnavales/ui/svelte";\n</script>\n\n<MetricCard title="${title}" value="${value}"${extra} />`;
         }
       }
     }
@@ -731,12 +731,12 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         const actionProp = hasAction ? `\n  action={<Button icon aria-label="More">⋯</Button>}` : "";
         const footerProp = hasFooter ? `\n  footer={<span>Footer</span>}${footerSeparated ? "\n  footerSeparated" : ""}` : "";
         const body = hasInset ? `\n  <div className="card-inset">Nested content.</div>\n` : hasContent ? "\n  Card content.\n" : "";
-        c.react.code = `import { Card${hasAction ? ", Button" : ""} } from "ui-library/react";\n\n<Card${rProps}${imgProp}${titleProp}${descProp}${actionProp}${footerProp}${styleProp}>${body}</Card>`;
+        c.react.code = `import { Card${hasAction ? ", Button" : ""} } from "@nnavales/ui/react";\n\n<Card${rProps}${imgProp}${titleProp}${descProp}${actionProp}${footerProp}${styleProp}>${body}</Card>`;
         const sImg = hasImage ? `\n  {#snippet image()}<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="Product photo" />{/snippet}` : "";
         const sAction = hasAction ? `\n  {#snippet action()}<Button icon aria-label="More">⋯</Button>{/snippet}` : "";
         const sFooter = hasFooter ? `\n  {#snippet footer()}<span>Footer</span>{/snippet}` : "";
         const sBody = hasInset ? `\n  <div class="card-inset">Nested content.</div>\n` : hasContent ? "\n  Card content.\n" : "";
-        c.svelte.code = `<script>\n  import { Card${hasAction ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n${sImg}${sAction}${sFooter}\n\n<Card${rProps}${hasImage ? " {image}" : ""}${hasTitle ? ' title="Card title"' : ""}${hasDescription ? ' description="Short description."' : ""}${hasAction ? " {action}" : ""}${hasFooter ? " {footer}" : ""}${footerSeparated ? " footerSeparated" : ""}${styleSvelte}>${sBody}</Card>`;
+        c.svelte.code = `<script>\n  import { Card${hasAction ? ", Button" : ""} } from "@nnavales/ui/svelte";\n</script>\n${sImg}${sAction}${sFooter}\n\n<Card${rProps}${hasImage ? " {image}" : ""}${hasTitle ? ' title="Card title"' : ""}${hasDescription ? ' description="Short description."' : ""}${hasAction ? " {action}" : ""}${hasFooter ? " {footer}" : ""}${footerSeparated ? " footerSeparated" : ""}${styleSvelte}>${sBody}</Card>`;
       }
     }
     if (name === "Item") {
@@ -772,11 +772,11 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         c.react.props = { title, ...(description ? { description } : {}), ...(href ? { href } : {}), ...(hasIcon ? { __icon: true } : {}), ...(hasImage ? { imageSrc: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80", imageAlt: "" } : {}), ...(hasActions ? { __actions: true } : {}) };
         c.svelte.props = { ...c.react.props };
         const rProps = [`title="${title}"`, description ? `description="${description}"` : "", href ? `href="#"` : "", hasImage ? `imageSrc="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80" imageAlt=""` : "", hasIcon ? `icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>}` : "", hasActions ? `actions={<Button icon aria-label="More">⋯</Button>}` : ""].filter(Boolean).join(" ");
-        c.react.code = `import { Item${hasActions ? ", Button" : ""} } from "ui-library/react";\n\n<Item ${rProps} />`;
+        c.react.code = `import { Item${hasActions ? ", Button" : ""} } from "@nnavales/ui/react";\n\n<Item ${rProps} />`;
         const sProps = [`title="${title}"`, description ? `description="${description}"` : "", href ? `href="#"` : "", hasImage ? `imageSrc="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=120&q=80" imageAlt=""` : "", hasActions ? `{actions}` : ""].filter(Boolean).join(" ");
         const sIcon = hasIcon ? `{#snippet icon()}${iconSvg}{/snippet}\n` : "";
         const sActions = hasActions ? `{#snippet actions()}<Button icon aria-label="More">⋯</Button>{/snippet}\n` : "";
-        c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
+        c.svelte.code = `<script>\n  import { Item${hasActions ? ", Button" : ""} } from "@nnavales/ui/svelte";\n</script>\n\n${sIcon}${sActions}<Item ${sProps}${hasIcon ? " {icon}" : ""} />`;
       }
     }
     if (name === "Sheet") {
@@ -823,7 +823,7 @@ export const buildCanonicalMatrix = ({ components, reactComponents, svelteCompon
         const sideProp = sc.side !== "right" ? ` side="${sc.side}"` : "";
         const floatingProp = sc.floating ? " floating" : "";
         const react = `import { useState } from "react";
-import { Sheet, Button } from "ui-library/react";
+import { Sheet, Button } from "@nnavales/ui/react";
 
 const [open, setOpen] = useState(false);
 
@@ -838,7 +838,7 @@ const [open, setOpen] = useState(false);
   Sheet content goes here.
 </Sheet>`;
         const svelte = `<script>
-  import { Sheet, Button } from "ui-library/svelte";
+  import { Sheet, Button } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -908,7 +908,7 @@ const [open, setOpen] = useState(false);
           ? '<path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />'
           : '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />';
         const react = `import { useState } from "react";
-import { Dialog, Button } from "ui-library/react";
+import { Dialog, Button } from "@nnavales/ui/react";
 
 const [open, setOpen] = useState(false);
 
@@ -924,7 +924,7 @@ const [open, setOpen] = useState(false);
   Dialog content goes here.
 </Dialog>`;
         const svelte = `<script>
-  import { Dialog, Button } from "ui-library/svelte";
+  import { Dialog, Button } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -986,7 +986,7 @@ const [open, setOpen] = useState(false);
   </div>
 </div>`;
         const react = `import { useState } from "react";
-import { Modal, Button } from "ui-library/react";
+import { Modal, Button } from "@nnavales/ui/react";
 
 const [open, setOpen] = useState(false);
 
@@ -1004,7 +1004,7 @@ const [open, setOpen] = useState(false);
   </div>
 </Modal>`;
         const svelte = `<script>
-  import { Modal, Button } from "ui-library/svelte";
+  import { Modal, Button } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -1037,11 +1037,11 @@ const [open, setOpen] = useState(false);
       for (const c of cases) {
         const source = "graph TD; A-->B;";
         const html = `<pre class="mermaid"><code class="mermaid-source">${source}</code><div class="mermaid-render"></div></pre>`;
-        const react = `import { Mermaid } from "ui-library/react";
+        const react = `import { Mermaid } from "@nnavales/ui/react";
 
 <Mermaid source={"${source}"} />`;
         const svelte = `<script>
-  import { Mermaid } from "ui-library/svelte";
+  import { Mermaid } from "@nnavales/ui/svelte";
 </script>
 
 <Mermaid source={"${source}"} />`;
@@ -1066,7 +1066,7 @@ const [open, setOpen] = useState(false);
   </div>
 </section>`;
         const code = html;
-        const react = `import { AmbientBackground } from "ui-library/react";
+        const react = `import { AmbientBackground } from "@nnavales/ui/react";
 
 <AmbientBackground accent="var(--primary)" style={{ minHeight: 180, padding: "var(--spacing-8)" }}>
   <div className="ambient-background-content stack">
@@ -1075,7 +1075,7 @@ const [open, setOpen] = useState(false);
   </div>
 </AmbientBackground>`;
         const svelte = `<script>
-  import { AmbientBackground } from "ui-library/svelte";
+  import { AmbientBackground } from "@nnavales/ui/svelte";
 </script>
 
 <AmbientBackground accent="var(--primary)" style="min-height:180px;padding:var(--spacing-8);">
@@ -1108,7 +1108,7 @@ const [open, setOpen] = useState(false);
   <div class="resizable-panel" data-default-size="50"><div class="card" style="height:100%;padding:var(--spacing-4);">Panel B</div></div>
 </div>`;
         const code = html;
-        const react = `import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/react";
+        const react = `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@nnavales/ui/react";
 
 <ResizableGroup${vertical ? " vertical" : ""}${vertical ? ' style={{ height: 240 }}' : ""}>
   <ResizablePanel defaultSize={50}><div className="card" style={{ height: "100%", padding: "var(--spacing-4)" }}>Panel A</div></ResizablePanel>
@@ -1116,7 +1116,7 @@ const [open, setOpen] = useState(false);
   <ResizablePanel defaultSize={50}><div className="card" style={{ height: "100%", padding: "var(--spacing-4)" }}>Panel B</div></ResizablePanel>
 </ResizableGroup>`;
         const svelte = `<script>
-  import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/svelte";
+  import { ResizableGroup, ResizablePanel, ResizableHandle } from "@nnavales/ui/svelte";
 </script>
 
 <ResizableGroup${vertical ? " vertical" : ""}${vertical ? ' style="height:240px;"' : ""}>
@@ -1153,7 +1153,7 @@ const [open, setOpen] = useState(false);
   </div>
 </div>`;
         const code = html;
-        const react = `import { Carousel, CarouselItem } from "ui-library/react";
+        const react = `import { Carousel, CarouselItem } from "@nnavales/ui/react";
 
 <Carousel>
   <CarouselItem><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 1</div></CarouselItem>
@@ -1161,7 +1161,7 @@ const [open, setOpen] = useState(false);
   <CarouselItem><div className="card" style={{ padding: "var(--spacing-8)", textAlign: "center" }}>Slide 3</div></CarouselItem>
 </Carousel>`;
         const svelte = `<script>
-  import { Carousel, CarouselItem } from "ui-library/svelte";
+  import { Carousel, CarouselItem } from "@nnavales/ui/svelte";
 </script>
 
 <Carousel>
@@ -1828,10 +1828,10 @@ const [open, setOpen] = useState(false);
         const config = item.config;
         const configJson = JSON.stringify(config);
         const html = `<div data-chart='${configJson.replace(/'/g, "&#39;")}'></div>`;
-        const code = `${html}\n\n<script>\n  import { Chart } from "ui-library";\n  Chart.init(document);\n</script>`;
+        const code = `${html}\n\n<script>\n  import { Chart } from "@nnavales/ui";\n  Chart.init(document);\n</script>`;
         const configLines = JSON.stringify(config, null, 2).split("\n").map((line, idx) => idx === 0 ? line : "  " + line).join("\n");
         const reactLines = [
-          'import { Chart } from "ui-library/react";',
+          'import { Chart } from "@nnavales/ui/react";',
           '',
           '<Chart',
           `  config={${configLines}}`,
@@ -1839,7 +1839,7 @@ const [open, setOpen] = useState(false);
         ].join("\n");
         const svelteLines = [
           '<script>',
-          '  import { Chart } from "ui-library/svelte";',
+          '  import { Chart } from "@nnavales/ui/svelte";',
           '</script>',
           '',
           '<Chart',
@@ -1859,8 +1859,8 @@ const [open, setOpen] = useState(false);
       cases.length = 0;
       seen.clear();
       const codeTs = `type User = {\n  id: string;\n  name: string;\n};\n\nexport function greet(user: User) {\n  return \`Hello, \${user.name}\`;\n}`;
-      const codeBash = `npm install ui-library\nnpm run dev`;
-      const codeJson = `{\n  "name": "ui-library",\n  "version": "1.0.0",\n  "private": true\n}`;
+      const codeBash = `npm install @nnavales/ui\nnpm run dev`;
+      const codeJson = `{\n  "name": "@nnavales/ui",\n  "version": "1.0.0",\n  "private": true\n}`;
       const items = [
         { title: "CodeBlock", kind: "base", lang: "ts", filename: "greet.ts", codeText: codeTs, lineNumbers: false, highlight: "", collapsed: "", header: true, copy: true },
         { title: "Line numbers", kind: "example", lang: "ts", filename: "greet.ts", codeText: codeTs, lineNumbers: true, highlight: "", collapsed: "", header: true, copy: true },
@@ -1892,8 +1892,8 @@ const [open, setOpen] = useState(false);
   <pre class="code-block-content"><code class="language-${item.lang}">${esc(item.codeText)}</code>${hl}
   </pre>
 </div>`;
-        const react = `import { CodeBlock } from "ui-library/react";\n\n<CodeBlock${item.filename ? ` filename=\"${item.filename}\"` : ""} language=\"${item.lang}\"${item.lineNumbers ? " lineNumbers" : ""}${item.highlight ? ` highlight=\"${item.highlight}\"` : ""}${item.collapsed ? ` collapsedHeight={120}` : ""}${item.header === false ? " header={false}" : ""}${item.copy === false ? " copy={false}" : ""} code={\`${item.codeText.replace(/`/g, "\\`")}\`} />`;
-        const svelte = `<script>\n  import { CodeBlock } from "ui-library/svelte";\n</script>\n\n<CodeBlock${item.filename ? ` filename=\"${item.filename}\"` : ""} language=\"${item.lang}\"${item.lineNumbers ? " lineNumbers" : ""}${item.highlight ? ` highlight=\"${item.highlight}\"` : ""}${item.collapsed ? ` collapsedHeight=\"120px\"` : ""}${item.header === false ? " header={false}" : ""}${item.copy === false ? " copy={false}" : ""} code={\`${item.codeText.replace(/`/g, "\\`")}\`} />`;
+        const react = `import { CodeBlock } from "@nnavales/ui/react";\n\n<CodeBlock${item.filename ? ` filename=\"${item.filename}\"` : ""} language=\"${item.lang}\"${item.lineNumbers ? " lineNumbers" : ""}${item.highlight ? ` highlight=\"${item.highlight}\"` : ""}${item.collapsed ? ` collapsedHeight={120}` : ""}${item.header === false ? " header={false}" : ""}${item.copy === false ? " copy={false}" : ""} code={\`${item.codeText.replace(/`/g, "\\`")}\`} />`;
+        const svelte = `<script>\n  import { CodeBlock } from "@nnavales/ui/svelte";\n</script>\n\n<CodeBlock${item.filename ? ` filename=\"${item.filename}\"` : ""} language=\"${item.lang}\"${item.lineNumbers ? " lineNumbers" : ""}${item.highlight ? ` highlight=\"${item.highlight}\"` : ""}${item.collapsed ? ` collapsedHeight=\"120px\"` : ""}${item.header === false ? " header={false}" : ""}${item.copy === false ? " copy={false}" : ""} code={\`${item.codeText.replace(/`/g, "\\`")}\`} />`;
         c.vanilla = { html, code: html };
         c.react.children = null;
         c.svelte.children = null;
@@ -1922,11 +1922,11 @@ const [open, setOpen] = useState(false);
   </div>
 </div>`;
         const code = html;
-        const react = `import { DatePicker } from "ui-library/react";
+        const react = `import { DatePicker } from "@nnavales/ui/react";
 
 <DatePicker format="PP"${range ? ' mode="range"' : ""} />`;
         const svelte = `<script>
-  import { DatePicker } from "ui-library/svelte";
+  import { DatePicker } from "@nnavales/ui/svelte";
 </script>
 
 <DatePicker format="PP"${range ? ' mode="range"' : ""} />`;
@@ -1961,7 +1961,7 @@ const [open, setOpen] = useState(false);
   </div>
 </div>`;
         const code = html;
-        const react = `import { Command } from "ui-library/react";
+        const react = `import { Command } from "@nnavales/ui/react";
 
 <Command
   placeholder="Type a command..."
@@ -1972,7 +1972,7 @@ const [open, setOpen] = useState(false);
   ]}
 />`;
         const svelte = `<script>
-  import { Command } from "ui-library/svelte";
+  import { Command } from "@nnavales/ui/svelte";
 </script>
 
 <Command
@@ -2007,7 +2007,7 @@ const [open, setOpen] = useState(false);
   </div>
 </div>`;
         const code = html;
-        const react = `import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from "ui-library/react";
+        const react = `import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from "@nnavales/ui/react";
 
 <ContextMenu trigger={<div style={{ padding: "var(--spacing-8)", border: "1px dashed var(--border)", borderRadius: "var(--radius)", textAlign: "center", color: "var(--muted-foreground)" }}>Right click here</div>}>
   <ContextMenuItem value="edit">Edit <ContextMenuShortcut>⌘E</ContextMenuShortcut></ContextMenuItem>
@@ -2016,7 +2016,7 @@ const [open, setOpen] = useState(false);
   <ContextMenuItem destructive value="delete">Delete</ContextMenuItem>
 </ContextMenu>`;
         const svelte = `<script>
-  import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from "ui-library/svelte";
+  import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut } from "@nnavales/ui/svelte";
 </script>
 
 <ContextMenu>
@@ -2051,7 +2051,7 @@ const [open, setOpen] = useState(false);
   </div>
 </div>`;
         const code = html;
-        const react = `import { DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Button } from "ui-library/react";
+        const react = `import { DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Button } from "@nnavales/ui/react";
 
 <DropdownMenu trigger={<Button variant="secondary">Open menu</Button>}>
   <DropdownMenuLabel>Actions</DropdownMenuLabel>
@@ -2061,7 +2061,7 @@ const [open, setOpen] = useState(false);
   <DropdownMenuItem destructive value="delete">Delete</DropdownMenuItem>
 </DropdownMenu>`;
         const svelte = `<script>
-  import { DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Button } from "ui-library/svelte";
+  import { DropdownMenu, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuShortcut, Button } from "@nnavales/ui/svelte";
 </script>
 
 <DropdownMenu>
@@ -2099,14 +2099,14 @@ const [open, setOpen] = useState(false);
 </div>`;
         const code = html;
         const sideProp = side !== "bottom" ? ` side="${side}"` : "";
-        const react = `import { HoverCard } from "ui-library/react";
+        const react = `import { HoverCard } from "@nnavales/ui/react";
 
 <HoverCard${sideProp}
   trigger={<a className="link" href="#">@nahuel</a>}
   content={<><strong>Nahuel</strong><p className="muted">Building UI components.</p></>}
 />`;
         const svelte = `<script>
-  import { HoverCard } from "ui-library/svelte";
+  import { HoverCard } from "@nnavales/ui/svelte";
 </script>
 
 <HoverCard${sideProp}>
@@ -2136,14 +2136,14 @@ const [open, setOpen] = useState(false);
   <div class="tooltip-content">Tooltip content</div>
 </div>`;
         const code = html;
-        const react = `import { Tooltip, Button } from "ui-library/react";
+        const react = `import { Tooltip, Button } from "@nnavales/ui/react";
 
 <Tooltip${side !== "top" ? ` side="${side}"` : ""}
   trigger={<Button variant="secondary">Hover me</Button>}
   content="Tooltip content"
 />`;
         const svelte = `<script>
-  import { Tooltip, Button } from "ui-library/svelte";
+  import { Tooltip, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Tooltip${side !== "top" ? ` side="${side}"` : ""}>
@@ -2174,14 +2174,14 @@ const [open, setOpen] = useState(false);
 </div>`;
         const code = html;
         const sideProp = side !== "bottom" ? ` side="${side}"` : "";
-        const react = `import { Popover, Button } from "ui-library/react";
+        const react = `import { Popover, Button } from "@nnavales/ui/react";
 
 <Popover${sideProp}
   trigger={<Button variant="secondary">Open popover</Button>}
   content="Popover content."
 />`;
         const svelte = `<script>
-  import { Popover, Button } from "ui-library/svelte";
+  import { Popover, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Popover${sideProp}>
@@ -2224,7 +2224,7 @@ const [open, setOpen] = useState(false);
     </li>
   </ul>
 </nav>`;
-        const react = `import { NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "ui-library/react";
+        const react = `import { NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "@nnavales/ui/react";
 
 <NavigationMenu>
   <ul className="navigation-menu-list">
@@ -2248,7 +2248,7 @@ const [open, setOpen] = useState(false);
   </ul>
 </NavigationMenu>`;
         const svelte = `<script>
-  import { NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "ui-library/svelte";
+  import { NavigationMenu, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "@nnavales/ui/svelte";
 </script>
 
 <NavigationMenu>
@@ -2308,7 +2308,7 @@ const [open, setOpen] = useState(false);
   </nav>
   <div class="sidebar-footer"><span class="muted">v1.0</span></div>
 </aside>`;
-        const react = `import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
+        const react = `import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 <Sidebar title="Docs" footer={<span className="muted">v1.0</span>}>
   <div className="sidebar-actions">
@@ -2325,7 +2325,7 @@ const [open, setOpen] = useState(false);
   </SidebarGroup>
 </Sidebar>`;
         const svelte = `<script>
-  import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/svelte";
+  import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/svelte";
 </script>
 
 <Sidebar title="Docs">
@@ -2366,7 +2366,7 @@ const [open, setOpen] = useState(false);
           ? `<nav class="pagination" aria-label="Pagination">\n  <ol class="pagination-content">\n    <li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li>\n    <li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li>\n  </ol>\n</nav>`
           : `<nav class="pagination" aria-label="Pagination">\n  <ol class="pagination-content">\n    <li class="pagination-item"><button type="button" class="pagination-previous" aria-label="Previous"></button></li>\n    <li class="pagination-item"><a class="pagination-link" href="#">1</a></li>\n    <li class="pagination-item"><a class="pagination-link" href="#" aria-current="page">2</a></li>\n    <li class="pagination-item"><span class="pagination-ellipsis" aria-hidden="true">…</span></li>\n    <li class="pagination-item"><a class="pagination-link" href="#">9</a></li>\n    <li class="pagination-item"><button type="button" class="pagination-next" aria-label="Next"></button></li>\n  </ol>\n</nav>`;
         const react = simple
-          ? `import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from "ui-library/react";
+          ? `import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from "@nnavales/ui/react";
 
 <Pagination>
   <PaginationContent>
@@ -2374,7 +2374,7 @@ const [open, setOpen] = useState(false);
     <PaginationItem><PaginationNext /></PaginationItem>
   </PaginationContent>
 </Pagination>`
-          : `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "ui-library/react";
+          : `import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@nnavales/ui/react";
 
 <Pagination>
   <PaginationContent>
@@ -2388,7 +2388,7 @@ const [open, setOpen] = useState(false);
 </Pagination>`;
         const svelte = simple
           ? `<script>
-  import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from "ui-library/svelte";
+  import { Pagination, PaginationContent, PaginationItem, PaginationPrevious, PaginationNext } from "@nnavales/ui/svelte";
 </script>
 
 <Pagination>
@@ -2398,7 +2398,7 @@ const [open, setOpen] = useState(false);
   </PaginationContent>
 </Pagination>`
           : `<script>
-  import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "ui-library/svelte";
+  import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationPrevious, PaginationNext, PaginationEllipsis } from "@nnavales/ui/svelte";
 </script>
 
 <Pagination>
@@ -2436,8 +2436,8 @@ const [open, setOpen] = useState(false);
         const items = variant === "ellipsis"
           ? `[\n    { label: "Home", href: "#" },\n    { type: "ellipsis" },\n    { label: "Library", href: "#" },\n    { label: "Data", current: true },\n  ]`
           : `[\n    { label: "Home", href: "#" },\n    { label: "Library", href: "#" },\n    { label: "Data", current: true },\n  ]`;
-        const react = `import { Breadcrumb } from "ui-library/react";\n\nconst items = ${items};\n\n<Breadcrumb items={items} />`;
-        const svelte = `<script>\n  import { Breadcrumb } from "ui-library/svelte";\n\n  const items = ${items};\n</script>\n\n<Breadcrumb {items} />`;
+        const react = `import { Breadcrumb } from "@nnavales/ui/react";\n\nconst items = ${items};\n\n<Breadcrumb items={items} />`;
+        const svelte = `<script>\n  import { Breadcrumb } from "@nnavales/ui/svelte";\n\n  const items = ${items};\n</script>\n\n<Breadcrumb {items} />`;
         c.vanilla = { html, code };
         c.react.children = null;
         c.svelte.children = null;
@@ -2478,8 +2478,8 @@ const [open, setOpen] = useState(false);
           : `[\n    { value: "alpha", label: "Alpha", content: "First panel" },\n    { value: "beta", label: "Beta", content: "Second panel" },\n  ]`;
         const rClass = cls ? ` className="${cls}"` : "";
         const sClass = cls ? ` class="${cls}"` : "";
-        const react = `import { Tabs } from "ui-library/react";\n\nconst items = ${items};\n\n<Tabs${rClass} items={items} />`;
-        const svelte = `<script>\n  import { Tabs } from "ui-library/svelte";\n\n  const items = ${items};\n</script>\n\n<Tabs${sClass} {items} />`;
+        const react = `import { Tabs } from "@nnavales/ui/react";\n\nconst items = ${items};\n\n<Tabs${rClass} items={items} />`;
+        const svelte = `<script>\n  import { Tabs } from "@nnavales/ui/svelte";\n\n  const items = ${items};\n</script>\n\n<Tabs${sClass} {items} />`;
         c.vanilla = { html, code };
         c.react.children = null;
         c.svelte.children = null;
@@ -2516,22 +2516,22 @@ const [open, setOpen] = useState(false);
         if (variant === "multiple") {
           html = `<div class="accordion" data-multiple><div class="accordion-item" data-value="one" data-open><button type="button" class="accordion-trigger" aria-expanded="true">Section one</button><div class="accordion-content">Content one</div></div><div class="accordion-item" data-value="two" data-open><button type="button" class="accordion-trigger" aria-expanded="true">Section two</button><div class="accordion-content">Content two</div></div><div class="accordion-item" data-value="three"><button type="button" class="accordion-trigger" aria-expanded="false">Section three</button><div class="accordion-content" hidden>Content three</div></div></div>`;
           code = `<div class="accordion" data-multiple>\n  <div class="accordion-item" data-value="one" data-open>\n    <button type="button" class="accordion-trigger" aria-expanded="true">Section one</button>\n    <div class="accordion-content">Content one</div>\n  </div>\n  <div class="accordion-item" data-value="two" data-open>\n    <button type="button" class="accordion-trigger" aria-expanded="true">Section two</button>\n    <div class="accordion-content">Content two</div>\n  </div>\n  <div class="accordion-item" data-value="three">\n    <button type="button" class="accordion-trigger" aria-expanded="false">Section three</button>\n    <div class="accordion-content" hidden>Content three</div>\n  </div>\n</div>`;
-          react = `import { Accordion } from "ui-library/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two", content: "Content two", open: true },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion multiple items={items} />`;
-          svelte = `<script>\n  import { Accordion } from "ui-library/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two", content: "Content two", open: true },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion multiple {items} />`;
+          react = `import { Accordion } from "@nnavales/ui/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two", content: "Content two", open: true },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion multiple items={items} />`;
+          svelte = `<script>\n  import { Accordion } from "@nnavales/ui/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two", content: "Content two", open: true },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion multiple {items} />`;
           c.react.props = { multiple: true, items: itemsBase.map((it) => ({ ...it, open: it.value === "one" || it.value === "two" })) };
           c.svelte.props = { ...c.react.props };
         } else if (variant === "disabled") {
           html = `<div class="accordion"><div class="accordion-item" data-value="one" data-open><button type="button" class="accordion-trigger" aria-expanded="true">Section one</button><div class="accordion-content">Content one</div></div><div class="accordion-item" data-value="two"><button type="button" class="accordion-trigger" aria-expanded="false" disabled>Section two (disabled)</button><div class="accordion-content" hidden>Content two</div></div><div class="accordion-item" data-value="three"><button type="button" class="accordion-trigger" aria-expanded="false">Section three</button><div class="accordion-content" hidden>Content three</div></div></div>`;
           code = `<div class="accordion">\n  <div class="accordion-item" data-value="one" data-open>\n    <button type="button" class="accordion-trigger" aria-expanded="true">Section one</button>\n    <div class="accordion-content">Content one</div>\n  </div>\n  <div class="accordion-item" data-value="two">\n    <button type="button" class="accordion-trigger" aria-expanded="false" disabled>Section two (disabled)</button>\n    <div class="accordion-content" hidden>Content two</div>\n  </div>\n  <div class="accordion-item" data-value="three">\n    <button type="button" class="accordion-trigger" aria-expanded="false">Section three</button>\n    <div class="accordion-content" hidden>Content three</div>\n  </div>\n</div>`;
-          react = `import { Accordion } from "ui-library/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two (disabled)", content: "Content two", disabled: true },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion items={items} />`;
-          svelte = `<script>\n  import { Accordion } from "ui-library/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two (disabled)", content: "Content two", disabled: true },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion {items} />`;
+          react = `import { Accordion } from "@nnavales/ui/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two (disabled)", content: "Content two", disabled: true },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion items={items} />`;
+          svelte = `<script>\n  import { Accordion } from "@nnavales/ui/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two (disabled)", content: "Content two", disabled: true },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion {items} />`;
           c.react.props = { items: itemsDisabled.map((it) => ({ ...it, open: it.value === "one" })) };
           c.svelte.props = { ...c.react.props };
         } else {
           html = `<div class="accordion"><div class="accordion-item" data-value="one" data-open><button type="button" class="accordion-trigger" aria-expanded="true">Section one</button><div class="accordion-content">Content one</div></div><div class="accordion-item" data-value="two"><button type="button" class="accordion-trigger" aria-expanded="false">Section two</button><div class="accordion-content" hidden>Content two</div></div><div class="accordion-item" data-value="three"><button type="button" class="accordion-trigger" aria-expanded="false">Section three</button><div class="accordion-content" hidden>Content three</div></div></div>`;
           code = `<div class="accordion">\n  <div class="accordion-item" data-value="one" data-open>\n    <button type="button" class="accordion-trigger" aria-expanded="true">Section one</button>\n    <div class="accordion-content">Content one</div>\n  </div>\n  <div class="accordion-item" data-value="two">\n    <button type="button" class="accordion-trigger" aria-expanded="false">Section two</button>\n    <div class="accordion-content" hidden>Content two</div>\n  </div>\n  <div class="accordion-item" data-value="three">\n    <button type="button" class="accordion-trigger" aria-expanded="false">Section three</button>\n    <div class="accordion-content" hidden>Content three</div>\n  </div>\n</div>`;
-          react = `import { Accordion } from "ui-library/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two", content: "Content two" },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion items={items} />`;
-          svelte = `<script>\n  import { Accordion } from "ui-library/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two", content: "Content two" },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion {items} />`;
+          react = `import { Accordion } from "@nnavales/ui/react";\n\nconst items = [\n  { value: "one", trigger: "Section one", content: "Content one", open: true },\n  { value: "two", trigger: "Section two", content: "Content two" },\n  { value: "three", trigger: "Section three", content: "Content three" },\n];\n\n<Accordion items={items} />`;
+          svelte = `<script>\n  import { Accordion } from "@nnavales/ui/svelte";\n\n  const items = [\n    { value: "one", trigger: "Section one", content: "Content one", open: true },\n    { value: "two", trigger: "Section two", content: "Content two" },\n    { value: "three", trigger: "Section three", content: "Content three" },\n  ];\n</script>\n\n<Accordion {items} />`;
           c.react.props = { items: itemsBase.map((it) => ({ ...it, open: it.value === "one" })) };
           c.svelte.props = { ...c.react.props };
         }
@@ -2567,10 +2567,10 @@ const [open, setOpen] = useState(false);
         c.react.props = { title, description: desc, state, icon: "__FILE__", ...(p.__actions ? { __actions: true } : {}), ...(p.triggerLabel ? { triggerLabel: "Open file", triggerHref: "#" } : {}) };
         c.svelte.props = { ...c.react.props };
         const rProps = [`title="${title}"`, `description="${desc}"`, `state="${state}"`, `icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/></svg>}`, p.__actions ? `actions={<Button icon aria-label="Remove">✕</Button>}` : "", p.triggerLabel ? `triggerLabel="Open file" triggerHref="#"` : ""].filter(Boolean).join(" ");
-        c.react.code = `import { Attachment${p.__actions ? ", Button" : ""} } from "ui-library/react";\n\n<Attachment ${rProps} />`;
+        c.react.code = `import { Attachment${p.__actions ? ", Button" : ""} } from "@nnavales/ui/react";\n\n<Attachment ${rProps} />`;
         const sActions = p.__actions ? `\n{#snippet actions()}<Button icon aria-label="Remove">✕</Button>{/snippet}` : "";
         const sProps = [`title="${title}"`, `description="${desc}"`, `state="${state}"`, `{icon}`, p.__actions ? `{actions}` : "", p.triggerLabel ? `triggerLabel="Open file" triggerHref="#"` : ""].filter(Boolean).join(" ");
-        c.svelte.code = `<script>\n  import { Attachment${p.__actions ? ", Button" : ""} } from "ui-library/svelte";\n</script>\n\n{#snippet icon()}${fileIcon}{/snippet}${sActions}\n\n<Attachment ${sProps} />`;
+        c.svelte.code = `<script>\n  import { Attachment${p.__actions ? ", Button" : ""} } from "@nnavales/ui/svelte";\n</script>\n\n{#snippet icon()}${fileIcon}{/snippet}${sActions}\n\n<Attachment ${sProps} />`;
       }
     }
     if (name === "DataTable") {
@@ -2591,28 +2591,28 @@ const [open, setOpen] = useState(false);
         if (variant === "truncate") {
           html = `<div class="data-table" style="--width: calc(var(--u) * 100)"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr></thead><tbody><tr class="table-row"><td class="table-cell">Ada Lovelace</td><td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td><td class="table-cell">Administrator with a very long role name that should truncate</td></tr><tr class="table-row"><td class="table-cell">Lin</td><td class="table-cell"><span class="data-table-truncate">lin@example.com</span></td><td class="table-cell">Editor</td></tr></tbody></table></div></div>`;
           code = `<div class="data-table" style="--width: calc(var(--u) * 100)">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr>\n      </thead>\n      <tbody>\n        <tr class="table-row">\n          <td class="table-cell">Ada Lovelace</td>\n          <td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td class="table-cell">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
-          react = `import { DataTable, DataTableScroll } from "ui-library/react";\n\n<DataTable style={{ ["--width" as any]: "calc(var(--u) * 100)" }}>\n  <DataTableScroll>\n    <table className="table">\n      <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Email</th><th className="table-head">Role</th></tr></thead>\n      <tbody>\n        <tr className="table-row">\n          <td className="table-cell">Ada Lovelace</td>\n          <td className="table-cell"><span className="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td className="table-cell">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
-          svelte = `<script>\n  import { DataTable, DataTableScroll } from "ui-library/svelte";\n</script>\n\n<DataTable style="--width: calc(var(--u) * 100)">\n  <DataTableScroll>\n    <table class="table">\n      <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr></thead>\n      <tbody>\n        <tr class="table-row">\n          <td class="table-cell">Ada Lovelace</td>\n          <td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td class="table-cell">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          react = `import { DataTable, DataTableScroll } from "@nnavales/ui/react";\n\n<DataTable style={{ ["--width" as any]: "calc(var(--u) * 100)" }}>\n  <DataTableScroll>\n    <table className="table">\n      <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Email</th><th className="table-head">Role</th></tr></thead>\n      <tbody>\n        <tr className="table-row">\n          <td className="table-cell">Ada Lovelace</td>\n          <td className="table-cell"><span className="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td className="table-cell">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll } from "@nnavales/ui/svelte";\n</script>\n\n<DataTable style="--width: calc(var(--u) * 100)">\n  <DataTableScroll>\n    <table class="table">\n      <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Email</th><th class="table-head">Role</th></tr></thead>\n      <tbody>\n        <tr class="table-row">\n          <td class="table-cell">Ada Lovelace</td>\n          <td class="table-cell"><span class="data-table-truncate">ada.lovelace.with.a.very.long.email.address@example.com</span></td>\n          <td class="table-cell">Administrator with a very long role name that should truncate</td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
         } else if (variant === "numeric") {
           html = `<div class="data-table"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head">Item</th><th class="table-head" data-numeric>Qty</th><th class="table-head" data-numeric>Price</th></tr></thead><tbody><tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr><tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr></tbody></table></div></div>`;
           code = `<div class="data-table">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Item</th>\n          <th class="table-head" data-numeric>Qty</th>\n          <th class="table-head" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr>\n        <tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
-          react = `import { DataTable, DataTableScroll } from "ui-library/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head">Item</th>\n          <th className="table-head" data-numeric>Qty</th>\n          <th className="table-head" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row"><td className="table-cell">Apples</td><td className="table-cell" data-numeric>12</td><td className="table-cell" data-numeric>$9.00</td></tr>\n        <tr className="table-row"><td className="table-cell">Oranges</td><td className="table-cell" data-numeric>6</td><td className="table-cell" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
-          svelte = `<script>\n  import { DataTable, DataTableScroll } from "ui-library/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Item</th>\n          <th class="table-head" data-numeric>Qty</th>\n          <th class="table-head" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr>\n        <tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          react = `import { DataTable, DataTableScroll } from "@nnavales/ui/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head">Item</th>\n          <th className="table-head" data-numeric>Qty</th>\n          <th className="table-head" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row"><td className="table-cell">Apples</td><td className="table-cell" data-numeric>12</td><td className="table-cell" data-numeric>$9.00</td></tr>\n        <tr className="table-row"><td className="table-cell">Oranges</td><td className="table-cell" data-numeric>6</td><td className="table-cell" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll } from "@nnavales/ui/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Item</th>\n          <th class="table-head" data-numeric>Qty</th>\n          <th class="table-head" data-numeric>Price</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row"><td class="table-cell">Apples</td><td class="table-cell" data-numeric>12</td><td class="table-cell" data-numeric>$9.00</td></tr>\n        <tr class="table-row"><td class="table-cell">Oranges</td><td class="table-cell" data-numeric>6</td><td class="table-cell" data-numeric>$4.50</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
         } else if (variant === "actions") {
           html = `<div class="data-table"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th><th class="table-head" data-options aria-label="Options"></th></tr></thead><tbody><tr class="table-row" data-id="1"><td class="table-cell">Ada</td><td class="table-cell">Admin</td><td class="table-cell" data-options><div class="data-table-actions"><button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button><button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button></div></td></tr></tbody></table></div></div>`;
           code = `<div class="data-table">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Name</th>\n          <th class="table-head">Role</th>\n          <th class="table-head" data-options aria-label="Options"></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1">\n          <td class="table-cell">Ada</td>\n          <td class="table-cell">Admin</td>\n          <td class="table-cell" data-options>\n            <div class="data-table-actions">\n              <button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button>\n              <button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
-          react = `import { DataTable, DataTableScroll } from "ui-library/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head">Name</th>\n          <th className="table-head">Role</th>\n          <th className="table-head" data-options aria-label="Options" />\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row" data-id="1">\n          <td className="table-cell">Ada</td>\n          <td className="table-cell">Admin</td>\n          <td className="table-cell" data-options>\n            <div className="data-table-actions">\n              <button className="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button>\n              <button className="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
-          svelte = `<script>\n  import { DataTable, DataTableScroll } from "ui-library/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Name</th>\n          <th class="table-head">Role</th>\n          <th class="table-head" data-options aria-label="Options"></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1">\n          <td class="table-cell">Ada</td>\n          <td class="table-cell">Admin</td>\n          <td class="table-cell" data-options>\n            <div class="data-table-actions">\n              <button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button>\n              <button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          react = `import { DataTable, DataTableScroll } from "@nnavales/ui/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head">Name</th>\n          <th className="table-head">Role</th>\n          <th className="table-head" data-options aria-label="Options" />\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row" data-id="1">\n          <td className="table-cell">Ada</td>\n          <td className="table-cell">Admin</td>\n          <td className="table-cell" data-options>\n            <div className="data-table-actions">\n              <button className="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button>\n              <button className="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll } from "@nnavales/ui/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Name</th>\n          <th class="table-head">Role</th>\n          <th class="table-head" data-options aria-label="Options"></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1">\n          <td class="table-cell">Ada</td>\n          <td class="table-cell">Admin</td>\n          <td class="table-cell" data-options>\n            <div class="data-table-actions">\n              <button class="btn btn-icon" type="button" aria-label="Edit" data-action="edit">✎</button>\n              <button class="btn btn-icon" type="button" aria-label="Delete" data-action="delete">✕</button>\n            </div>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
         } else if (variant === "empty") {
           html = `<div class="data-table"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th></tr></thead><tbody><tr class="table-row data-table-empty"><td class="table-cell" colspan="2">No results.</td></tr></tbody></table></div></div>`;
           code = `<div class="data-table">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head">Name</th>\n          <th class="table-head">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row data-table-empty">\n          <td class="table-cell" colspan="2">No results.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
-          react = `import { DataTable, DataTableScroll } from "ui-library/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Role</th></tr></thead>\n      <tbody><tr className="table-row data-table-empty"><td className="table-cell" colSpan={2}>No results.</td></tr></tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
-          svelte = `<script>\n  import { DataTable, DataTableScroll } from "ui-library/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th></tr></thead>\n      <tbody><tr class="table-row data-table-empty"><td class="table-cell" colspan="2">No results.</td></tr></tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          react = `import { DataTable, DataTableScroll } from "@nnavales/ui/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead><tr className="table-row"><th className="table-head">Name</th><th className="table-head">Role</th></tr></thead>\n      <tbody><tr className="table-row data-table-empty"><td className="table-cell" colSpan={2}>No results.</td></tr></tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll } from "@nnavales/ui/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead><tr class="table-row"><th class="table-head">Name</th><th class="table-head">Role</th></tr></thead>\n      <tbody><tr class="table-row data-table-empty"><td class="table-cell" colspan="2">No results.</td></tr></tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
         } else {
           html = `<div class="data-table"><div class="data-table-scroll"><table class="table"><thead><tr class="table-row"><th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th><th class="table-head" data-sort-key="name"><button class="data-table-sort" type="button">Name${sortIcon}</button></th><th class="table-head" data-sort-key="role"><button class="data-table-sort" type="button">Role${sortIcon}</button></th></tr></thead><tbody><tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr><tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr></tbody></table></div></div>`;
           code = `<div class="data-table">\n  <div class="data-table-scroll">\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th>\n          <th class="table-head" data-sort-key="name"><button class="data-table-sort" type="button">Name</button></th>\n          <th class="table-head" data-sort-key="role"><button class="data-table-sort" type="button">Role</button></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr>\n        <tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>`;
-          react = `import { DataTable, DataTableScroll, DataTableSortButton } from "ui-library/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head" data-check><input className="checkbox" type="checkbox" aria-label="Select all rows" /></th>\n          <th className="table-head" data-sort-key="name"><DataTableSortButton>Name</DataTableSortButton></th>\n          <th className="table-head" data-sort-key="role"><DataTableSortButton>Role</DataTableSortButton></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row" data-id="1"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Ada</td><td className="table-cell">Admin</td></tr>\n        <tr className="table-row" data-id="2"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Lin</td><td className="table-cell">Editor</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
-          svelte = `<script>\n  import { DataTable, DataTableScroll, DataTableSortButton } from "ui-library/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th>\n          <th class="table-head" data-sort-key="name"><DataTableSortButton>Name</DataTableSortButton></th>\n          <th class="table-head" data-sort-key="role"><DataTableSortButton>Role</DataTableSortButton></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr>\n        <tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          react = `import { DataTable, DataTableScroll, DataTableSortButton } from "@nnavales/ui/react";\n\n<DataTable>\n  <DataTableScroll>\n    <table className="table">\n      <thead>\n        <tr className="table-row">\n          <th className="table-head" data-check><input className="checkbox" type="checkbox" aria-label="Select all rows" /></th>\n          <th className="table-head" data-sort-key="name"><DataTableSortButton>Name</DataTableSortButton></th>\n          <th className="table-head" data-sort-key="role"><DataTableSortButton>Role</DataTableSortButton></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr className="table-row" data-id="1"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Ada</td><td className="table-cell">Admin</td></tr>\n        <tr className="table-row" data-id="2"><td className="table-cell" data-check><input className="checkbox" type="checkbox" aria-label="Select row" /></td><td className="table-cell">Lin</td><td className="table-cell">Editor</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
+          svelte = `<script>\n  import { DataTable, DataTableScroll, DataTableSortButton } from "@nnavales/ui/svelte";\n</script>\n\n<DataTable>\n  <DataTableScroll>\n    <table class="table">\n      <thead>\n        <tr class="table-row">\n          <th class="table-head" data-check><input class="checkbox" type="checkbox" aria-label="Select all rows" /></th>\n          <th class="table-head" data-sort-key="name"><DataTableSortButton>Name</DataTableSortButton></th>\n          <th class="table-head" data-sort-key="role"><DataTableSortButton>Role</DataTableSortButton></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class="table-row" data-id="1"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Ada</td><td class="table-cell">Admin</td></tr>\n        <tr class="table-row" data-id="2"><td class="table-cell" data-check><input class="checkbox" type="checkbox" aria-label="Select row" /></td><td class="table-cell">Lin</td><td class="table-cell">Editor</td></tr>\n      </tbody>\n    </table>\n  </DataTableScroll>\n</DataTable>`;
         }
         c.vanilla = { html, code };
         c.react.children = null;
@@ -2651,8 +2651,8 @@ const [open, setOpen] = useState(false);
         c.svelte.children = null;
         c.react.props = { __footer: hasFooter };
         c.svelte.props = { __footer: hasFooter };
-        c.react.code = `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell${hasFooter ? ", TableFooter" : ""} } from "ui-library/react";\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>${hasFooter ? "\n  <TableFooter>\n    <TableRow><TableCell colSpan={2}>Total</TableCell><TableCell>2</TableCell></TableRow>\n  </TableFooter>" : ""}\n</Table>`;
-        c.svelte.code = `<script>\n  import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell${hasFooter ? ", TableFooter" : ""} } from "ui-library/svelte";\n</script>\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>${hasFooter ? "\n  <TableFooter>\n    <TableRow><TableCell colspan={2}>Total</TableCell><TableCell>2</TableCell></TableRow>\n  </TableFooter>" : ""}\n</Table>`;
+        c.react.code = `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell${hasFooter ? ", TableFooter" : ""} } from "@nnavales/ui/react";\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>${hasFooter ? "\n  <TableFooter>\n    <TableRow><TableCell colSpan={2}>Total</TableCell><TableCell>2</TableCell></TableRow>\n  </TableFooter>" : ""}\n</Table>`;
+        c.svelte.code = `<script>\n  import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell${hasFooter ? ", TableFooter" : ""} } from "@nnavales/ui/svelte";\n</script>\n\n<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead>Status</TableHead>\n      <TableHead>Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow><TableCell>Ada</TableCell><TableCell>Active</TableCell><TableCell>Admin</TableCell></TableRow>\n    <TableRow><TableCell>Lin</TableCell><TableCell>Pending</TableCell><TableCell>Editor</TableCell></TableRow>\n  </TableBody>${hasFooter ? "\n  <TableFooter>\n    <TableRow><TableCell colspan={2}>Total</TableCell><TableCell>2</TableCell></TableRow>\n  </TableFooter>" : ""}\n</Table>`;
       }
     }
     if (name === "Toast") {
@@ -2666,14 +2666,14 @@ const [open, setOpen] = useState(false);
         const type = c.react.props.type || "default";
         c.vanilla = {
           html: `<button class="btn" data-toast-type="${type}">Show toast</button>`,
-          code: `import { Toast } from "ui-library";\n\nToast.show({ type: "${type}", title: "Saved" });`,
+          code: `import { Toast } from "@nnavales/ui";\n\nToast.show({ type: "${type}", title: "Saved" });`,
         };
         c.react.children = null;
         c.svelte.children = null;
         c.react.props = { type };
         c.svelte.props = { type };
-        c.react.code = `import { Button, Toast } from "ui-library/react";\n\n<Button onClick={() => Toast.show({ type: "${type}", title: "Saved" })}>\n  Show toast\n</Button>`;
-        c.svelte.code = `<script>\n  import { Button, Toast } from "ui-library/svelte";\n</script>\n\n<Button onclick={() => Toast.show({ type: "${type}", title: "Saved" })}>\n  Show toast\n</Button>`;
+        c.react.code = `import { Button, Toast } from "@nnavales/ui/react";\n\n<Button onClick={() => Toast.show({ type: "${type}", title: "Saved" })}>\n  Show toast\n</Button>`;
+        c.svelte.code = `<script>\n  import { Button, Toast } from "@nnavales/ui/svelte";\n</script>\n\n<Button onclick={() => Toast.show({ type: "${type}", title: "Saved" })}>\n  Show toast\n</Button>`;
       }
     }
     if (name === "Spinner") {
@@ -2697,8 +2697,8 @@ const [open, setOpen] = useState(false);
         c.svelte.props = { ...(size ? { size } : {}), ...(custom ? { custom: true, style: `color: ${color}` } : {}) };
         const extra = `${size ? ` size="${size}"` : ""}${custom ? ` custom style={{ color: "${color}" }}` : ""}`;
         const extraS = `${size ? ` size="${size}"` : ""}${custom ? ` custom style="color: ${color}"` : ""}`;
-        c.react.code = `import { Spinner } from "ui-library/react";\n\n<Spinner aria-label="Loading"${extra} />`;
-        c.svelte.code = `<script>\n  import { Spinner } from "ui-library/svelte";\n</script>\n\n<Spinner aria-label="Loading"${extraS} />`;
+        c.react.code = `import { Spinner } from "@nnavales/ui/react";\n\n<Spinner aria-label="Loading"${extra} />`;
+        c.svelte.code = `<script>\n  import { Spinner } from "@nnavales/ui/svelte";\n</script>\n\n<Spinner aria-label="Loading"${extraS} />`;
         // add aria-label in vanilla too
         c.vanilla.html = `<span class="${cls}" role="status" aria-label="Loading"${styleAttr}></span>`;
         c.vanilla.code = `<span class="${cls}" role="status" aria-label="Loading"${styleAttr}></span>`;
@@ -2727,14 +2727,14 @@ const [open, setOpen] = useState(false);
           ? { style: "width: 100%; height: calc(var(--u) * 24);" }
           : {};
         if (c.title === "Skeleton") {
-          c.react.code = `import { Skeleton } from "ui-library/react";\n\n<Skeleton />`;
-          c.svelte.code = `<script>\n  import { Skeleton } from "ui-library/svelte";\n</script>\n\n<Skeleton />`;
+          c.react.code = `import { Skeleton } from "@nnavales/ui/react";\n\n<Skeleton />`;
+          c.svelte.code = `<script>\n  import { Skeleton } from "@nnavales/ui/svelte";\n</script>\n\n<Skeleton />`;
         } else if (c.title === "circle") {
-          c.react.code = `import { Skeleton } from "ui-library/react";\n\n<Skeleton style={{ width: "calc(var(--u) * 10)", height: "calc(var(--u) * 10)", borderRadius: "var(--radius-full)" }} />`;
-          c.svelte.code = `<script>\n  import { Skeleton } from "ui-library/svelte";\n</script>\n\n<Skeleton style="width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);" />`;
+          c.react.code = `import { Skeleton } from "@nnavales/ui/react";\n\n<Skeleton style={{ width: "calc(var(--u) * 10)", height: "calc(var(--u) * 10)", borderRadius: "var(--radius-full)" }} />`;
+          c.svelte.code = `<script>\n  import { Skeleton } from "@nnavales/ui/svelte";\n</script>\n\n<Skeleton style="width: calc(var(--u) * 10); height: calc(var(--u) * 10); border-radius: var(--radius-full);" />`;
         } else {
-          c.react.code = `import { Skeleton } from "ui-library/react";\n\n<Skeleton style={{ width: "100%", height: "calc(var(--u) * 24)" }} />`;
-          c.svelte.code = `<script>\n  import { Skeleton } from "ui-library/svelte";\n</script>\n\n<Skeleton style="width: 100%; height: calc(var(--u) * 24);" />`;
+          c.react.code = `import { Skeleton } from "@nnavales/ui/react";\n\n<Skeleton style={{ width: "100%", height: "calc(var(--u) * 24)" }} />`;
+          c.svelte.code = `<script>\n  import { Skeleton } from "@nnavales/ui/svelte";\n</script>\n\n<Skeleton style="width: 100%; height: calc(var(--u) * 24);" />`;
         }
       }
     }
@@ -2756,15 +2756,15 @@ const [open, setOpen] = useState(false);
           : "";
         c.vanilla = {
           html: `<div class="progress-wrapper">${header}<progress class="progress" value="${val}" max="${max}"></progress></div>`,
-          code: `<div class="progress-wrapper">\n${label !== undefined || showValue ? `  <div class="progress-header">\n${label !== undefined ? `    <span class="progress-label">${label}</span>\n` : ""}${showValue ? `    <span class="progress-value">${pct}</span>\n` : ""}  </div>\n` : ""}  <progress class="progress" value="${val}" max="${max}"></progress>\n</div>\n\n<script>\n  import { Progress } from "ui-library";\n  Progress.init(document);\n</script>`,
+          code: `<div class="progress-wrapper">\n${label !== undefined || showValue ? `  <div class="progress-header">\n${label !== undefined ? `    <span class="progress-label">${label}</span>\n` : ""}${showValue ? `    <span class="progress-value">${pct}</span>\n` : ""}  </div>\n` : ""}  <progress class="progress" value="${val}" max="${max}"></progress>\n</div>\n\n<script>\n  import { Progress } from "@nnavales/ui";\n  Progress.init(document);\n</script>`,
         };
         c.react.children = null;
         c.svelte.children = null;
         c.react.props = { defaultValue: val, ...(label !== undefined ? { label } : {}), ...(p.showValue === false ? { showValue: false } : {}) };
         c.svelte.props = { ...c.react.props };
         const extra = ` defaultValue={${val}}${label !== undefined ? ` label="${label}"` : ""}${p.showValue === false ? " showValue={false}" : ""}`;
-        c.react.code = `import { Progress } from "ui-library/react";\n\n<Progress${extra} />`;
-        c.svelte.code = `<script>\n  import { Progress } from "ui-library/svelte";\n</script>\n\n<Progress defaultValue={${val}}${label !== undefined ? ` label="${label}"` : ""}${p.showValue === false ? " showValue={false}" : ""} />`;
+        c.react.code = `import { Progress } from "@nnavales/ui/react";\n\n<Progress${extra} />`;
+        c.svelte.code = `<script>\n  import { Progress } from "@nnavales/ui/svelte";\n</script>\n\n<Progress defaultValue={${val}}${label !== undefined ? ` label="${label}"` : ""}${p.showValue === false ? " showValue={false}" : ""} />`;
       }
     }
     if (name === "Avatar") {
@@ -2788,8 +2788,8 @@ const [open, setOpen] = useState(false);
           c.svelte.children = null;
           c.react.props = { __group: true };
           c.svelte.props = { __group: true };
-          c.react.code = `import { Avatar, AvatarGroup, AvatarMore } from "ui-library/react";\n\n<AvatarGroup>\n  <Avatar>A</Avatar>\n  <Avatar>B</Avatar>\n  <Avatar>C</Avatar>\n  <AvatarMore>+2</AvatarMore>\n</AvatarGroup>`;
-          c.svelte.code = `<script>\n  import { Avatar, AvatarGroup, AvatarMore } from "ui-library/svelte";\n</script>\n\n<AvatarGroup>\n  <Avatar>A</Avatar>\n  <Avatar>B</Avatar>\n  <Avatar>C</Avatar>\n  <AvatarMore>+2</AvatarMore>\n</AvatarGroup>`;
+          c.react.code = `import { Avatar, AvatarGroup, AvatarMore } from "@nnavales/ui/react";\n\n<AvatarGroup>\n  <Avatar>A</Avatar>\n  <Avatar>B</Avatar>\n  <Avatar>C</Avatar>\n  <AvatarMore>+2</AvatarMore>\n</AvatarGroup>`;
+          c.svelte.code = `<script>\n  import { Avatar, AvatarGroup, AvatarMore } from "@nnavales/ui/svelte";\n</script>\n\n<AvatarGroup>\n  <Avatar>A</Avatar>\n  <Avatar>B</Avatar>\n  <Avatar>C</Avatar>\n  <AvatarMore>+2</AvatarMore>\n</AvatarGroup>`;
           continue;
         }
         const size = p.size;
@@ -2810,11 +2810,11 @@ const [open, setOpen] = useState(false);
         c.svelte.props = { ...c.react.props };
         const extra = `${size ? ` size="${size}"` : ""}${src ? ` imageSrc="${src}" imageAlt="${alt}"` : ""}${status ? ` status statusColor="${statusColor}"` : ""}`;
         c.react.code = src
-          ? `import { Avatar } from "ui-library/react";\n\n<Avatar${extra} />`
-          : `import { Avatar } from "ui-library/react";\n\n<Avatar${extra}>NN</Avatar>`;
+          ? `import { Avatar } from "@nnavales/ui/react";\n\n<Avatar${extra} />`
+          : `import { Avatar } from "@nnavales/ui/react";\n\n<Avatar${extra}>NN</Avatar>`;
         c.svelte.code = src
-          ? `<script>\n  import { Avatar } from "ui-library/svelte";\n</script>\n\n<Avatar${extra} />`
-          : `<script>\n  import { Avatar } from "ui-library/svelte";\n</script>\n\n<Avatar${extra}>NN</Avatar>`;
+          ? `<script>\n  import { Avatar } from "@nnavales/ui/svelte";\n</script>\n\n<Avatar${extra} />`
+          : `<script>\n  import { Avatar } from "@nnavales/ui/svelte";\n</script>\n\n<Avatar${extra}>NN</Avatar>`;
       }
     }
     if (name === "Badge") {
@@ -2838,11 +2838,11 @@ const [open, setOpen] = useState(false);
         c.react.props = custom ? { custom: true, style: { color } } : {};
         c.svelte.props = custom ? { custom: true, style: `color: ${color}` } : {};
         c.react.code = custom
-          ? `import { Badge } from "ui-library/react";\n\n<Badge custom style={{ color: "${color}" }}>${accent}</Badge>`
-          : `import { Badge } from "ui-library/react";\n\n<Badge>Badge</Badge>`;
+          ? `import { Badge } from "@nnavales/ui/react";\n\n<Badge custom style={{ color: "${color}" }}>${accent}</Badge>`
+          : `import { Badge } from "@nnavales/ui/react";\n\n<Badge>Badge</Badge>`;
         c.svelte.code = custom
-          ? `<script>\n  import { Badge } from "ui-library/svelte";\n</script>\n\n<Badge custom style="color: ${color}">${accent}</Badge>`
-          : `<script>\n  import { Badge } from "ui-library/svelte";\n</script>\n\n<Badge>Badge</Badge>`;
+          ? `<script>\n  import { Badge } from "@nnavales/ui/svelte";\n</script>\n\n<Badge custom style="color: ${color}">${accent}</Badge>`
+          : `<script>\n  import { Badge } from "@nnavales/ui/svelte";\n</script>\n\n<Badge>Badge</Badge>`;
       }
     }
     if (name === "ToggleGroup") {
@@ -2866,15 +2866,15 @@ const [open, setOpen] = useState(false);
         const buttonsCode = items.map((it) => `  <button type="button" class="toggle-group-item" data-value="${it.value}" aria-pressed="${it.value === "left" ? "true" : "false"}">${it.label}</button>`).join("\n");
         c.vanilla = {
           html: `<div class="${cls}" role="group">${buttons}</div>`,
-          code: `<div class="${cls}" role="group">\n${buttonsCode}\n</div>\n\n<script>\n  import { ToggleGroup } from "ui-library";\n  ToggleGroup.init(document);\n</script>`,
+          code: `<div class="${cls}" role="group">\n${buttonsCode}\n</div>\n\n<script>\n  import { ToggleGroup } from "@nnavales/ui";\n  ToggleGroup.init(document);\n</script>`,
         };
         c.react.children = null;
         c.svelte.children = null;
         c.react.props = { items, defaultValue: "left", ...(size ? { size } : {}), ...(vertical ? { orientation: "vertical" } : {}) };
         c.svelte.props = { ...c.react.props };
         const extra = `${size ? ` size="${size}"` : ""}${vertical ? ' orientation="vertical"' : ""}`;
-        c.react.code = `import { ToggleGroup } from "ui-library/react";\n\nconst items = [\n  { value: "left", label: "Left" },\n  { value: "center", label: "Center" },\n  { value: "right", label: "Right" },\n];\n\n<ToggleGroup items={items} defaultValue="left"${extra} />`;
-        c.svelte.code = `<script>\n  import { ToggleGroup } from "ui-library/svelte";\n\n  const items = [\n    { value: "left", label: "Left" },\n    { value: "center", label: "Center" },\n    { value: "right", label: "Right" },\n  ];\n</script>\n\n<ToggleGroup {items} defaultValue="left"${extra} />`;
+        c.react.code = `import { ToggleGroup } from "@nnavales/ui/react";\n\nconst items = [\n  { value: "left", label: "Left" },\n  { value: "center", label: "Center" },\n  { value: "right", label: "Right" },\n];\n\n<ToggleGroup items={items} defaultValue="left"${extra} />`;
+        c.svelte.code = `<script>\n  import { ToggleGroup } from "@nnavales/ui/svelte";\n\n  const items = [\n    { value: "left", label: "Left" },\n    { value: "center", label: "Center" },\n    { value: "right", label: "Right" },\n  ];\n</script>\n\n<ToggleGroup {items} defaultValue="left"${extra} />`;
       }
     }
     if (name === "Combobox") {
@@ -2896,15 +2896,15 @@ const [open, setOpen] = useState(false);
         const items = `    <div class="combobox-item" data-value="next">Next.js</div>\n    <div class="combobox-item" data-value="svelte">SvelteKit</div>\n    <div class="combobox-item" data-value="astro">Astro</div>`;
         c.vanilla = {
           html: `<div class="combobox${sizeCls}"${attrs}><input class="input" placeholder="${placeholder}"${disabled ? " disabled" : ""} /><div class="combobox-content">${items.replace(/\n    /g, "")}</div></div>`,
-          code: `<div class="combobox${sizeCls}"${attrs}>\n  <input class="input" placeholder="${placeholder}"${disabled ? " disabled" : ""} />\n  <div class="combobox-content">\n${items}\n  </div>\n</div>\n\n<script>\n  import { Combobox } from "ui-library";\n  Combobox.init(document);\n</script>`,
+          code: `<div class="combobox${sizeCls}"${attrs}>\n  <input class="input" placeholder="${placeholder}"${disabled ? " disabled" : ""} />\n  <div class="combobox-content">\n${items}\n  </div>\n</div>\n\n<script>\n  import { Combobox } from "@nnavales/ui";\n  Combobox.init(document);\n</script>`,
         };
         c.react.children = null;
         c.svelte.children = null;
         c.react.props = { placeholder, ...(size ? { size } : {}), ...(multiple ? { multiple: true } : {}), ...(disabled ? { disabled: true } : {}) };
         c.svelte.props = { ...c.react.props };
         const extra = `${size ? ` size="${size}"` : ""}${multiple ? " multiple" : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Combobox, ComboboxItem } from "ui-library/react";\n\n<Combobox placeholder="${placeholder}"${extra}>\n  <ComboboxItem value="next">Next.js</ComboboxItem>\n  <ComboboxItem value="svelte">SvelteKit</ComboboxItem>\n  <ComboboxItem value="astro">Astro</ComboboxItem>\n</Combobox>`;
-        c.svelte.code = `<script>\n  import { Combobox, ComboboxItem } from "ui-library/svelte";\n</script>\n\n<Combobox placeholder="${placeholder}"${extra}>\n  <ComboboxItem value="next">Next.js</ComboboxItem>\n  <ComboboxItem value="svelte">SvelteKit</ComboboxItem>\n  <ComboboxItem value="astro">Astro</ComboboxItem>\n</Combobox>`;
+        c.react.code = `import { Combobox, ComboboxItem } from "@nnavales/ui/react";\n\n<Combobox placeholder="${placeholder}"${extra}>\n  <ComboboxItem value="next">Next.js</ComboboxItem>\n  <ComboboxItem value="svelte">SvelteKit</ComboboxItem>\n  <ComboboxItem value="astro">Astro</ComboboxItem>\n</Combobox>`;
+        c.svelte.code = `<script>\n  import { Combobox, ComboboxItem } from "@nnavales/ui/svelte";\n</script>\n\n<Combobox placeholder="${placeholder}"${extra}>\n  <ComboboxItem value="next">Next.js</ComboboxItem>\n  <ComboboxItem value="svelte">SvelteKit</ComboboxItem>\n  <ComboboxItem value="astro">Astro</ComboboxItem>\n</Combobox>`;
       }
     }
     if (name === "Calendar") {
@@ -2914,14 +2914,14 @@ const [open, setOpen] = useState(false);
       for (const c of cases) {
         c.vanilla = {
           html: `<div class="calendar-basic" data-calendar></div>`,
-          code: `<div class="calendar-basic" data-calendar></div>\n\n<script>\n  import { Calendar } from "ui-library";\n  Calendar.init(document);\n</script>`,
+          code: `<div class="calendar-basic" data-calendar></div>\n\n<script>\n  import { Calendar } from "@nnavales/ui";\n  Calendar.init(document);\n</script>`,
         };
         c.react.children = null;
         c.svelte.children = null;
         c.react.props = {};
         c.svelte.props = {};
-        c.react.code = `import { Calendar } from "ui-library/react";\n\n<Calendar />`;
-        c.svelte.code = `<script>\n  import { Calendar } from "ui-library/svelte";\n</script>\n\n<Calendar />`;
+        c.react.code = `import { Calendar } from "@nnavales/ui/react";\n\n<Calendar />`;
+        c.svelte.code = `<script>\n  import { Calendar } from "@nnavales/ui/svelte";\n</script>\n\n<Calendar />`;
       }
     }
     if (name === "NativeSelect") {
@@ -2948,15 +2948,15 @@ const [open, setOpen] = useState(false);
         const optsCode = options.map((o) => `  <option value="${o.value}">${o.label}</option>`).join("\n");
         c.vanilla = {
           html: `<div class="native-select-wrapper"><select class="${cls}" aria-label="Fruit"${attrs}>${optsHtml}</select></div>`,
-          code: `<select class="${cls}" aria-label="Fruit"${attrs}>\n${optsCode}\n</select>\n\n<script>\n  import { NativeSelect } from "ui-library";\n  NativeSelect.init(document);\n</script>`,
+          code: `<select class="${cls}" aria-label="Fruit"${attrs}>\n${optsCode}\n</select>\n\n<script>\n  import { NativeSelect } from "@nnavales/ui";\n  NativeSelect.init(document);\n</script>`,
         };
         c.react.props = { "aria-label": "Fruit", options, ...(size ? { size } : {}), ...(disabled ? { disabled: true } : {}), ...(invalid ? { "aria-invalid": "true" } : {}) };
         c.svelte.props = { ...c.react.props };
         c.react.children = null;
         c.svelte.children = null;
         const extra = `${size ? ` size="${size}"` : ""}${disabled ? " disabled" : ""}${invalid ? ' aria-invalid="true"' : ""}`;
-        c.react.code = `import { NativeSelect } from "ui-library/react";\n\nconst options = [\n  { value: "apple", label: "Apple" },\n  { value: "banana", label: "Banana" },\n  { value: "cherry", label: "Cherry" },\n];\n\n<NativeSelect aria-label="Fruit" options={options}${extra} />`;
-        c.svelte.code = `<script>\n  import { NativeSelect } from "ui-library/svelte";\n\n  const options = [\n    { value: "apple", label: "Apple" },\n    { value: "banana", label: "Banana" },\n    { value: "cherry", label: "Cherry" },\n  ];\n</script>\n\n<NativeSelect aria-label="Fruit" {options}${extra} />`;
+        c.react.code = `import { NativeSelect } from "@nnavales/ui/react";\n\nconst options = [\n  { value: "apple", label: "Apple" },\n  { value: "banana", label: "Banana" },\n  { value: "cherry", label: "Cherry" },\n];\n\n<NativeSelect aria-label="Fruit" options={options}${extra} />`;
+        c.svelte.code = `<script>\n  import { NativeSelect } from "@nnavales/ui/svelte";\n\n  const options = [\n    { value: "apple", label: "Apple" },\n    { value: "banana", label: "Banana" },\n    { value: "cherry", label: "Cherry" },\n  ];\n</script>\n\n<NativeSelect aria-label="Fruit" {options}${extra} />`;
       }
     }
     if (name === "Select") {
@@ -3006,7 +3006,7 @@ const [open, setOpen] = useState(false);
         const rootAttrs = ` class="select${sizeCls}" placeholder="${placeholder}"${disabled ? ' aria-disabled="true"' : ""}${invalid ? ' aria-invalid="true"' : ""}`;
         c.vanilla = {
           html: `<div${rootAttrs}>${searchHtml}${groupsHtml}</div>`,
-          code: `<div class="select${sizeCls}" placeholder="${placeholder}"${disabled ? ' aria-disabled="true"' : ""}${invalid ? ' aria-invalid="true"' : ""}>\n${searchable ? '  <div class="select-search">\n    <input class="input" type="search" placeholder="Search..." />\n  </div>\n' : ''}${groupsCode}\n</div>\n\n<script>\n  import { Select } from "ui-library";\n  Select.init(document);\n</script>`,
+          code: `<div class="select${sizeCls}" placeholder="${placeholder}"${disabled ? ' aria-disabled="true"' : ""}${invalid ? ' aria-invalid="true"' : ""}>\n${searchable ? '  <div class="select-search">\n    <input class="input" type="search" placeholder="Search..." />\n  </div>\n' : ''}${groupsCode}\n</div>\n\n<script>\n  import { Select } from "@nnavales/ui";\n  Select.init(document);\n</script>`,
         };
         c.react.children = null;
         c.svelte.children = null;
@@ -3019,8 +3019,8 @@ const [open, setOpen] = useState(false);
           ? { groups: caseGroups, placeholder, label, ...(size ? { size } : {}), ...(searchable ? { searchable: true } : {}), ...(disabled ? { disabled: true } : {}), ...(invalid ? { invalid: true } : {}) }
           : { items: caseItems, placeholder, label, ...(size ? { size } : {}), ...(searchable ? { searchable: true } : {}), ...(disabled ? { disabled: true } : {}), ...(invalid ? { invalid: true } : {}) };
         c.svelte.props = { ...c.react.props };
-        c.react.code = `import { Select } from "ui-library/react";\n\nconst ${dataName} = ${dataLiteral};\n\n<Select ${dataName}={${dataName}} placeholder="${placeholder}" label="${label}"${extra} />`;
-        c.svelte.code = `<script>\n  import { Select } from "ui-library/svelte";\n\n  const ${dataName} = ${dataLiteralSvelte};\n</script>\n\n<Select {${dataName}} placeholder="${placeholder}" label="${label}"${extra} />`;
+        c.react.code = `import { Select } from "@nnavales/ui/react";\n\nconst ${dataName} = ${dataLiteral};\n\n<Select ${dataName}={${dataName}} placeholder="${placeholder}" label="${label}"${extra} />`;
+        c.svelte.code = `<script>\n  import { Select } from "@nnavales/ui/svelte";\n\n  const ${dataName} = ${dataLiteralSvelte};\n</script>\n\n<Select {${dataName}} placeholder="${placeholder}" label="${label}"${extra} />`;
       }
     }
     if (name === "Slider") {
@@ -3042,7 +3042,7 @@ const [open, setOpen] = useState(false);
         const style = vertical ? ' style="height: calc(var(--u) * 40)"' : "";
         c.vanilla = {
           html: `<div class="stack" style="gap: var(--spacing-2); width: 100%"><div class="cluster" style="justify-content: space-between"><span class="caption">Value</span><span class="caption" data-slider-value>${valueStr}</span></div><div class="slider"${attrs}${style}></div></div>`,
-          code: `<div class="slider" data-min="0" data-max="100" data-value="${valueStr}" aria-label="${label}"${step !== undefined ? ` data-step="${step}"` : ""}${vertical ? ' aria-orientation="vertical"' : ""}${disabled ? ' aria-disabled="true"' : ""}></div>\n\n<script>\n  import { Slider } from "ui-library";\n  Slider.init(document);\n</script>`,
+          code: `<div class="slider" data-min="0" data-max="100" data-value="${valueStr}" aria-label="${label}"${step !== undefined ? ` data-step="${step}"` : ""}${vertical ? ' aria-orientation="vertical"' : ""}${disabled ? ' aria-disabled="true"' : ""}></div>\n\n<script>\n  import { Slider } from "@nnavales/ui";\n  Slider.init(document);\n</script>`,
         };
         c.react.props = { defaultValue: val, "aria-label": label, ...(step !== undefined ? { step } : {}), ...(vertical ? { orientation: "vertical" } : {}), ...(disabled ? { disabled: true } : {}) };
         c.svelte.props = { ...c.react.props };
@@ -3050,8 +3050,8 @@ const [open, setOpen] = useState(false);
         c.svelte.children = null;
         const valProp = Array.isArray(val) ? `{[${val.join(", ")}]}` : `{${val}}`;
         const extra = `${step !== undefined ? ` step={${step}}` : ""}${vertical ? ' orientation="vertical"' : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Slider } from "ui-library/react";\n\n<Slider defaultValue=${valProp} aria-label="${label}"${extra} />`;
-        c.svelte.code = `<script>\n  import { Slider } from "ui-library/svelte";\n</script>\n\n<Slider defaultValue=${valProp} aria-label="${label}"${extra} />`;
+        c.react.code = `import { Slider } from "@nnavales/ui/react";\n\n<Slider defaultValue=${valProp} aria-label="${label}"${extra} />`;
+        c.svelte.code = `<script>\n  import { Slider } from "@nnavales/ui/svelte";\n</script>\n\n<Slider defaultValue=${valProp} aria-label="${label}"${extra} />`;
       }
     }
     if (name === "Switch") {
@@ -3075,8 +3075,8 @@ const [open, setOpen] = useState(false);
         c.svelte.children = null;
         const rprops = `${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
         const sprops = `${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Switch } from "ui-library/react";\n\n<label className="label">\n  <Switch${rprops} />\n  Airplane mode\n</label>`;
-        c.svelte.code = `<script>\n  import { Switch } from "ui-library/svelte";\n</script>\n\n<label class="label">\n  <Switch${sprops} />\n  Airplane mode\n</label>`;
+        c.react.code = `import { Switch } from "@nnavales/ui/react";\n\n<label className="label">\n  <Switch${rprops} />\n  Airplane mode\n</label>`;
+        c.svelte.code = `<script>\n  import { Switch } from "@nnavales/ui/svelte";\n</script>\n\n<label class="label">\n  <Switch${sprops} />\n  Airplane mode\n</label>`;
       }
     }
     if (name === "Radio") {
@@ -3101,8 +3101,8 @@ const [open, setOpen] = useState(false);
         c.svelte.children = null;
         const rprops = ` name="${nameAttr}"${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
         const sprops = ` name="${nameAttr}"${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Radio } from "ui-library/react";\n\n<label className="label">\n  <Radio${rprops} />\n  Option\n</label>`;
-        c.svelte.code = `<script>\n  import { Radio } from "ui-library/svelte";\n</script>\n\n<label class="label">\n  <Radio${sprops} />\n  Option\n</label>`;
+        c.react.code = `import { Radio } from "@nnavales/ui/react";\n\n<label className="label">\n  <Radio${rprops} />\n  Option\n</label>`;
+        c.svelte.code = `<script>\n  import { Radio } from "@nnavales/ui/svelte";\n</script>\n\n<label class="label">\n  <Radio${sprops} />\n  Option\n</label>`;
       }
     }
     if (name === "Checkbox") {
@@ -3126,8 +3126,8 @@ const [open, setOpen] = useState(false);
         c.svelte.children = null;
         const rprops = `${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""}`;
         const sprops = `${checked ? " checked" : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Checkbox } from "ui-library/react";\n\n<label className="label">\n  <Checkbox${rprops} />\n  Accept terms\n</label>`;
-        c.svelte.code = `<script>\n  import { Checkbox } from "ui-library/svelte";\n</script>\n\n<label class="label">\n  <Checkbox${sprops} />\n  Accept terms\n</label>`;
+        c.react.code = `import { Checkbox } from "@nnavales/ui/react";\n\n<label className="label">\n  <Checkbox${rprops} />\n  Accept terms\n</label>`;
+        c.svelte.code = `<script>\n  import { Checkbox } from "@nnavales/ui/svelte";\n</script>\n\n<label class="label">\n  <Checkbox${sprops} />\n  Accept terms\n</label>`;
       }
     }
     if (name === "Textarea") {
@@ -3155,8 +3155,8 @@ const [open, setOpen] = useState(false);
         c.svelte.children = null;
         const sizeProp = size ? ` size="${size}"` : "";
         const stateProps = `${invalid ? ' aria-invalid="true"' : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Textarea } from "ui-library/react";\n\n<Textarea${sizeProp} placeholder="${ph}" aria-label="Message"${stateProps} />`;
-        c.svelte.code = `<script>\n  import { Textarea } from "ui-library/svelte";\n</script>\n\n<Textarea${sizeProp} placeholder="${ph}" aria-label="Message"${stateProps} />`;
+        c.react.code = `import { Textarea } from "@nnavales/ui/react";\n\n<Textarea${sizeProp} placeholder="${ph}" aria-label="Message"${stateProps} />`;
+        c.svelte.code = `<script>\n  import { Textarea } from "@nnavales/ui/svelte";\n</script>\n\n<Textarea${sizeProp} placeholder="${ph}" aria-label="Message"${stateProps} />`;
       }
     }
     if (name === "Input") {
@@ -3182,8 +3182,8 @@ const [open, setOpen] = useState(false);
         c.svelte.children = null;
         const sizeProp = size ? ` size="${size}"` : "";
         const stateProps = `${invalid ? ' aria-invalid="true"' : ""}${disabled ? " disabled" : ""}`;
-        c.react.code = `import { Input } from "ui-library/react";\n\n<Input${sizeProp} type="email" placeholder="${ph}"${stateProps} />`;
-        c.svelte.code = `<script>\n  import { Input } from "ui-library/svelte";\n</script>\n\n<Input${sizeProp} type="email" placeholder="${ph}"${stateProps} />`;
+        c.react.code = `import { Input } from "@nnavales/ui/react";\n\n<Input${sizeProp} type="email" placeholder="${ph}"${stateProps} />`;
+        c.svelte.code = `<script>\n  import { Input } from "@nnavales/ui/svelte";\n</script>\n\n<Input${sizeProp} type="email" placeholder="${ph}"${stateProps} />`;
       }
     }
     if (name === "Label") {
@@ -3196,10 +3196,10 @@ const [open, setOpen] = useState(false);
           };
           c.react.props = { htmlFor: "label-demo-email" };
           c.react.children = "Email";
-          c.react.code = `import { Label } from "ui-library/react";\n\n<div className="stack" style={{ gap: "var(--spacing-2)" }}>\n  <Label htmlFor="email">Email</Label>\n  <input className="input" id="email" type="email" placeholder="you@example.com" />\n</div>`;
+          c.react.code = `import { Label } from "@nnavales/ui/react";\n\n<div className="stack" style={{ gap: "var(--spacing-2)" }}>\n  <Label htmlFor="email">Email</Label>\n  <input className="input" id="email" type="email" placeholder="you@example.com" />\n</div>`;
           c.svelte.props = { for: "label-demo-email" };
           c.svelte.children = "Email";
-          c.svelte.code = `<script>\n  import { Label } from "ui-library/svelte";\n</script>\n\n<div class="stack" style="gap: var(--spacing-2)">\n  <Label for="email">Email</Label>\n  <input class="input" id="email" type="email" placeholder="you@example.com" />\n</div>`;
+          c.svelte.code = `<script>\n  import { Label } from "@nnavales/ui/svelte";\n</script>\n\n<div class="stack" style="gap: var(--spacing-2)">\n  <Label for="email">Email</Label>\n  <input class="input" id="email" type="email" placeholder="you@example.com" />\n</div>`;
         }
         if (c.title === "required") {
           c.vanilla = {
@@ -3208,10 +3208,10 @@ const [open, setOpen] = useState(false);
           };
           c.react.props = { htmlFor: "label-demo-name", required: true };
           c.react.children = "Name";
-          c.react.code = `import { Label } from "ui-library/react";\n\n<div className="stack" style={{ gap: "var(--spacing-2)" }}>\n  <Label htmlFor="name" required>Name</Label>\n  <input className="input" id="name" type="text" placeholder="Your name" required />\n</div>`;
+          c.react.code = `import { Label } from "@nnavales/ui/react";\n\n<div className="stack" style={{ gap: "var(--spacing-2)" }}>\n  <Label htmlFor="name" required>Name</Label>\n  <input className="input" id="name" type="text" placeholder="Your name" required />\n</div>`;
           c.svelte.props = { for: "label-demo-name", required: true };
           c.svelte.children = "Name";
-          c.svelte.code = `<script>\n  import { Label } from "ui-library/svelte";\n</script>\n\n<div class="stack" style="gap: var(--spacing-2)">\n  <Label for="name" required>Name</Label>\n  <input class="input" id="name" type="text" placeholder="Your name" required />\n</div>`;
+          c.svelte.code = `<script>\n  import { Label } from "@nnavales/ui/svelte";\n</script>\n\n<div class="stack" style="gap: var(--spacing-2)">\n  <Label for="name" required>Name</Label>\n  <input class="input" id="name" type="text" placeholder="Your name" required />\n</div>`;
         }
       }
     }
@@ -3237,23 +3237,23 @@ const [open, setOpen] = useState(false);
         if (c.title === "icon") {
           c.vanilla = { html: `<button type="button" class="btn btn-icon" aria-label="Search">${iconSvg}</button>`, code: `<button type="button" class="btn btn-icon" aria-label="Search">\n  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n    <circle cx="11" cy="11" r="8" />\n    <path d="m21 21-4.35-4.35" />\n  </svg>\n</button>` };
           c.react.children = null;
-          c.react.code = `import { Button } from "ui-library/react";\n\n<Button icon aria-label="Search">\n  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">\n    <circle cx="11" cy="11" r="8" />\n    <path d="m21 21-4.35-4.35" />\n  </svg>\n</Button>`;
+          c.react.code = `import { Button } from "@nnavales/ui/react";\n\n<Button icon aria-label="Search">\n  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">\n    <circle cx="11" cy="11" r="8" />\n    <path d="m21 21-4.35-4.35" />\n  </svg>\n</Button>`;
           c.svelte.children = null;
-          c.svelte.code = `<script>\n  import { Button } from "ui-library/svelte";\n</script>\n\n<Button icon aria-label="Search">\n  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n    <circle cx="11" cy="11" r="8" />\n    <path d="m21 21-4.35-4.35" />\n  </svg>\n</Button>`;
+          c.svelte.code = `<script>\n  import { Button } from "@nnavales/ui/svelte";\n</script>\n\n<Button icon aria-label="Search">\n  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n    <circle cx="11" cy="11" r="8" />\n    <path d="m21 21-4.35-4.35" />\n  </svg>\n</Button>`;
         }
         if (c.title === "between") {
           c.vanilla = { html: `<button type="button" class="btn btn-between"><span>Label</span><span aria-hidden="true">→</span></button>`, code: `<button type="button" class="btn btn-between"><span>Label</span><span aria-hidden="true">→</span></button>` };
           c.react.children = null;
-          c.react.code = `import { Button } from "ui-library/react";\n\n<Button between>\n  <span>Label</span>\n  <span aria-hidden="true">→</span>\n</Button>`;
+          c.react.code = `import { Button } from "@nnavales/ui/react";\n\n<Button between>\n  <span>Label</span>\n  <span aria-hidden="true">→</span>\n</Button>`;
           c.svelte.children = null;
-          c.svelte.code = `<script>\n  import { Button } from "ui-library/svelte";\n</script>\n\n<Button between>\n  <span>Label</span>\n  <span aria-hidden="true">→</span>\n</Button>`;
+          c.svelte.code = `<script>\n  import { Button } from "@nnavales/ui/svelte";\n</script>\n\n<Button between>\n  <span>Label</span>\n  <span aria-hidden="true">→</span>\n</Button>`;
         }
         if (c.title === "start") {
           c.vanilla = { html: `<button type="button" class="btn btn-start"><span aria-hidden="true">←</span><span>Back</span></button>`, code: `<button type="button" class="btn btn-start"><span aria-hidden="true">←</span><span>Back</span></button>` };
           c.react.children = null;
-          c.react.code = `import { Button } from "ui-library/react";\n\n<Button start>\n  <span aria-hidden="true">←</span>\n  <span>Back</span>\n</Button>`;
+          c.react.code = `import { Button } from "@nnavales/ui/react";\n\n<Button start>\n  <span aria-hidden="true">←</span>\n  <span>Back</span>\n</Button>`;
           c.svelte.children = null;
-          c.svelte.code = `<script>\n  import { Button } from "ui-library/svelte";\n</script>\n\n<Button start>\n  <span aria-hidden="true">←</span>\n  <span>Back</span>\n</Button>`;
+          c.svelte.code = `<script>\n  import { Button } from "@nnavales/ui/svelte";\n</script>\n\n<Button start>\n  <span aria-hidden="true">←</span>\n  <span>Back</span>\n</Button>`;
         }
       }
     }
@@ -3261,17 +3261,17 @@ const [open, setOpen] = useState(false);
       addCase("with icon", null, { title: "No results", description: "Try adjusting your search.", icon: "search" }, "prop", { frameworkClass: null });
       const iconCase = cases[cases.length - 1];
       if (iconCase) {
-        iconCase.react.code = `import { Empty } from "ui-library/react";\n\n<Empty\n  icon={\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="8" />\n      <path d="m21 21-4.35-4.35" />\n    </svg>\n  }\n  title="No results"\n  description="Try adjusting your search."\n/>`;
-        iconCase.svelte.code = `<script>\n  import { Empty } from "ui-library/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  {#snippet icon()}\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="8" />\n      <path d="m21 21-4.35-4.35" />\n    </svg>\n  {/snippet}\n</Empty>`;
+        iconCase.react.code = `import { Empty } from "@nnavales/ui/react";\n\n<Empty\n  icon={\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="8" />\n      <path d="m21 21-4.35-4.35" />\n    </svg>\n  }\n  title="No results"\n  description="Try adjusting your search."\n/>`;
+        iconCase.svelte.code = `<script>\n  import { Empty } from "@nnavales/ui/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  {#snippet icon()}\n    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">\n      <circle cx="11" cy="11" r="8" />\n      <path d="m21 21-4.35-4.35" />\n    </svg>\n  {/snippet}\n</Empty>`;
       }
       addCase("with actions", null, { title: "No results", description: "Try adjusting your search." }, "prop", { frameworkClass: null });
       // patch the last case for custom children/code
       const last = cases[cases.length - 1];
       if (last) {
         last.react.children = "Retry";
-        last.react.code = `import { Empty, Button } from "ui-library/react";\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n  <Button variant="secondary">Learn more</Button>\n</Empty>`;
+        last.react.code = `import { Empty, Button } from "@nnavales/ui/react";\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n  <Button variant="secondary">Learn more</Button>\n</Empty>`;
         last.svelte.children = "Retry";
-        last.svelte.code = `<script>\n  import { Empty, Button } from "ui-library/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n  <Button variant="secondary">Learn more</Button>\n</Empty>`;
+        last.svelte.code = `<script>\n  import { Empty, Button } from "@nnavales/ui/svelte";\n</script>\n\n<Empty title="No results" description="Try adjusting your search.">\n  <Button>Retry</Button>\n  <Button variant="secondary">Learn more</Button>\n</Empty>`;
         last.vanilla.html = `<div class="empty"><p class="empty-title">No results</p><p class="empty-description">Try another query.</p><div class="empty-actions"><button type="button" class="btn">Retry</button><button type="button" class="btn btn-secondary">Learn more</button></div></div>`;
         last.vanilla.code = last.vanilla.html;
       }

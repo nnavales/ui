@@ -17,14 +17,14 @@ export default {
   <pre class="code-block-content"><code class="language-javascript">const answer = 42;</code></pre>
 </div>
 <script type="module">
-  import { CodeBlock } from "ui-library";
+  import { CodeBlock } from "@nnavales/ui";
   CodeBlock.init(document);
 </script>`,
-    react: `import { CodeBlock } from "ui-library/react";
+    react: `import { CodeBlock } from "@nnavales/ui/react";
 
 <CodeBlock code="const answer = 42;" language="javascript" filename="answer.js" />`,
     svelte: `<script>
-  import { CodeBlock } from "ui-library/svelte";
+  import { CodeBlock } from "@nnavales/ui/svelte";
 </script>
 
 <CodeBlock code="const answer = 42;" language="javascript" filename="answer.js" />`,
@@ -40,7 +40,7 @@ export default {
 const total = prices.reduce((sum, n) => sum + n, 0);</code></pre>
 </div>
 <script type="module">
-  import { CodeBlock } from "ui-library";
+  import { CodeBlock } from "@nnavales/ui";
   CodeBlock.init(document);
 </script>`],
       [`Collapsed source`, `<div class="code-block" style="--code-block-collapsed-height: 6rem">
@@ -57,12 +57,12 @@ const total = prices.reduce((sum, n) => sum + n, 0);</code></pre>
   <button class="code-block-show-more" type="button">Show more</button>
 </div>
 <script type="module">
-  import { CodeBlock } from "ui-library";
+  import { CodeBlock } from "@nnavales/ui";
   CodeBlock.init(document);
 </script>`],
     ],
     react: [
-      [`With line numbers`, `import { CodeBlock } from "ui-library/react";
+      [`With line numbers`, `import { CodeBlock } from "@nnavales/ui/react";
 
 <CodeBlock
   language="javascript"
@@ -71,7 +71,7 @@ const total = prices.reduce((sum, n) => sum + n, 0);</code></pre>
   code={\`const prices = [12, 19, 14];
 const total = prices.reduce((sum, n) => sum + n, 0);\`}
 />`],
-      [`Collapsed source`, `import { CodeBlock } from "ui-library/react";
+      [`Collapsed source`, `import { CodeBlock } from "@nnavales/ui/react";
 
 <CodeBlock
   language="typescript"
@@ -86,7 +86,7 @@ const total = prices.reduce((sum, n) => sum + n, 0);\`}
     ],
     svelte: [
       [`With line numbers`, `<script>
-  import { CodeBlock } from "ui-library/svelte";
+  import { CodeBlock } from "@nnavales/ui/svelte";
 </script>
 
 <CodeBlock
@@ -97,7 +97,7 @@ const total = prices.reduce((sum, n) => sum + n, 0);\`}
 const total = prices.reduce((sum, n) => sum + n, 0);"}
 />`],
       [`Collapsed source`, `<script>
-  import { CodeBlock } from "ui-library/svelte";
+  import { CodeBlock } from "@nnavales/ui/svelte";
 </script>
 
 <CodeBlock

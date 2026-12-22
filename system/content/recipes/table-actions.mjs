@@ -45,7 +45,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { DataTable } from "ui-library";
+  import { DataTable } from "@nnavales/ui";
   DataTable.init(document);
 
   const host = document.getElementById("invoices-table");
@@ -66,7 +66,7 @@ export default {
   TableHead,
   TableHeader,
   TableRow,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 const invoices = [
   { id: "1043", amount: 80 },
@@ -124,7 +124,7 @@ export function InvoicesTable() {
     TableHead,
     TableHeader,
     TableRow,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 
   const invoices = [
     { id: "1043", amount: 80 },

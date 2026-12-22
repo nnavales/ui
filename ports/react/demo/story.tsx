@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { CodeBlock, cx } from "ui-library/react";
+import { CodeBlock, cx } from "@nnavales/ui/react";
 import type { ApiEntry } from "./api-data.ts";
 
 /** Labeled example cell, mirroring the `cell()` helper in the vanilla stories. */

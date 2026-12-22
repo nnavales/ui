@@ -33,7 +33,7 @@ the engine snapshots the slide list at mount.
   </div>
 </div>
 <script type="module">
-  import { Carousel } from "ui-library";
+  import { Carousel } from "@nnavales/ui";
   Carousel.init(document);
 </script>
 ```
@@ -41,7 +41,7 @@ the engine snapshots the slide list at mount.
 ### React
 
 ```tsx
-import { Carousel, CarouselItem } from "ui-library/react";
+import { Carousel, CarouselItem } from "@nnavales/ui/react";
 
 <Carousel aria-label="Featured work">
   <CarouselItem><h3>First slide</h3></CarouselItem>
@@ -53,7 +53,7 @@ import { Carousel, CarouselItem } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Carousel, CarouselItem } from "ui-library/svelte";
+  import { Carousel, CarouselItem } from "@nnavales/ui/svelte";
 </script>
 
 <Carousel aria-label="Featured work">
@@ -206,7 +206,7 @@ This subcomponent has no props.
   </div>
 </div>
 <script type="module">
-  import { Carousel } from "ui-library";
+  import { Carousel } from "@nnavales/ui";
   Carousel.init(document);
 </script>
 ```
@@ -227,7 +227,7 @@ This subcomponent has no props.
   </div>
 </div>
 <script type="module">
-  import { Carousel } from "ui-library";
+  import { Carousel } from "@nnavales/ui";
   Carousel.init(document);
 </script>
 ```
@@ -237,7 +237,7 @@ This subcomponent has no props.
 #### Three items per view
 
 ```tsx
-import { Carousel, CarouselItem } from "ui-library/react";
+import { Carousel, CarouselItem } from "@nnavales/ui/react";
 
 <Carousel aria-label="Product highlights" perView={3} spacing="var(--spacing-2)" controlsEnd>
   <CarouselItem><h3>Fast</h3></CarouselItem>
@@ -250,7 +250,7 @@ import { Carousel, CarouselItem } from "ui-library/react";
 
 ```tsx
 import { useState } from "react";
-import { Carousel, CarouselItem } from "ui-library/react";
+import { Carousel, CarouselItem } from "@nnavales/ui/react";
 
 export function Slides() {
   const [index, setIndex] = useState(0);
@@ -269,7 +269,7 @@ export function Slides() {
 
 ```svelte
 <script>
-  import { Carousel, CarouselItem } from "ui-library/svelte";
+  import { Carousel, CarouselItem } from "@nnavales/ui/svelte";
 </script>
 
 <Carousel aria-label="Product highlights" perView={3} spacing="var(--spacing-2)" controlsEnd>
@@ -283,7 +283,7 @@ export function Slides() {
 
 ```svelte
 <script>
-  import { Carousel, CarouselItem } from "ui-library/svelte";
+  import { Carousel, CarouselItem } from "@nnavales/ui/svelte";
 </script>
 
 <Carousel aria-label="Team photos" showDots={false}>

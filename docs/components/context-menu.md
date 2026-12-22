@@ -27,7 +27,7 @@ Right-click menu composed from the `ContextMenu*` parts below.
   </div>
 </div>
 <script type="module">
-  import { ContextMenu } from "ui-library";
+  import { ContextMenu } from "@nnavales/ui";
   ContextMenu.init(document);
 </script>
 ```
@@ -39,7 +39,7 @@ import {
   ContextMenu,
   ContextMenuItem,
   ContextMenuSeparator,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <ContextMenu trigger={<div>Right-click this area</div>}>
   <ContextMenuItem value="open">Open</ContextMenuItem>
@@ -57,7 +57,7 @@ import {
     ContextMenu,
     ContextMenuItem,
     ContextMenuSeparator,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <ContextMenu>
@@ -323,7 +323,7 @@ This subcomponent has no props.
   </div>
 </div>
 <script type="module">
-  import { ContextMenu } from "ui-library";
+  import { ContextMenu } from "@nnavales/ui";
   ContextMenu.init(document);
 </script>
 ```
@@ -339,7 +339,7 @@ This subcomponent has no props.
   </div>
 </div>
 <script type="module">
-  import { ContextMenu } from "ui-library";
+  import { ContextMenu } from "@nnavales/ui";
   ContextMenu.init(document);
 </script>
 ```
@@ -354,7 +354,7 @@ import {
   ContextMenuItem,
   ContextMenuLabel,
   ContextMenuShortcut,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <ContextMenu trigger={<div>Right-click this row</div>}>
   <ContextMenuLabel>Document</ContextMenuLabel>
@@ -368,7 +368,7 @@ import {
 #### Checkbox item
 
 ```tsx
-import { ContextMenu, ContextMenuCheckboxItem } from "ui-library/react";
+import { ContextMenu, ContextMenuCheckboxItem } from "@nnavales/ui/react";
 
 <ContextMenu trigger={<div>Right-click the canvas</div>}>
   <ContextMenuCheckboxItem value="grid" defaultChecked>Show grid</ContextMenuCheckboxItem>
@@ -387,7 +387,7 @@ import { ContextMenu, ContextMenuCheckboxItem } from "ui-library/react";
     ContextMenuItem,
     ContextMenuLabel,
     ContextMenuShortcut,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <ContextMenu>
@@ -404,7 +404,7 @@ import { ContextMenu, ContextMenuCheckboxItem } from "ui-library/react";
 
 ```svelte
 <script>
-  import { ContextMenu, ContextMenuCheckboxItem } from "ui-library/svelte";
+  import { ContextMenu, ContextMenuCheckboxItem } from "@nnavales/ui/svelte";
 </script>
 
 <ContextMenu>

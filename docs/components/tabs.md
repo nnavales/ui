@@ -26,7 +26,7 @@ Tabs with engine-owned roving tabindex and panel visibility.
   <div class="tabs-content" role="tabpanel" data-value="details"><p>Details content.</p></div>
 </div>
 <script type="module">
-  import { Tabs } from "ui-library";
+  import { Tabs } from "@nnavales/ui";
   Tabs.init(document);
 </script>
 ```
@@ -34,7 +34,7 @@ Tabs with engine-owned roving tabindex and panel visibility.
 ### React
 
 ```tsx
-import { Tabs } from "ui-library/react";
+import { Tabs } from "@nnavales/ui/react";
 
 <Tabs
   listLabel="Account sections"
@@ -49,7 +49,7 @@ import { Tabs } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Tabs } from "ui-library/svelte";
+  import { Tabs } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet overview()}<p>Overview content.</p>{/snippet}
@@ -152,7 +152,7 @@ import { Tabs } from "ui-library/react";
   <div class="tabs-content" role="tabpanel" data-value="done"><p>Closed conversations.</p></div>
 </div>
 <script type="module">
-  import { Tabs } from "ui-library";
+  import { Tabs } from "@nnavales/ui";
   Tabs.init(document);
 </script>
 ```
@@ -169,7 +169,7 @@ import { Tabs } from "ui-library/react";
   <div class="tabs-content" role="tabpanel" data-value="yearly"><p>Yearly billing.</p></div>
 </div>
 <script type="module">
-  import { Tabs } from "ui-library";
+  import { Tabs } from "@nnavales/ui";
   Tabs.init(document);
 </script>
 ```
@@ -179,7 +179,7 @@ import { Tabs } from "ui-library/react";
 #### Tabs with counts
 
 ```tsx
-import { Tabs } from "ui-library/react";
+import { Tabs } from "@nnavales/ui/react";
 
 <Tabs
   listLabel="Inbox"
@@ -195,7 +195,7 @@ import { Tabs } from "ui-library/react";
 
 ```tsx
 import { useState } from "react";
-import { Tabs } from "ui-library/react";
+import { Tabs } from "@nnavales/ui/react";
 
 export function PlanTabs() {
   const [value, setValue] = useState("monthly");
@@ -219,7 +219,7 @@ export function PlanTabs() {
 
 ```svelte
 <script>
-  import { Tabs } from "ui-library/svelte";
+  import { Tabs } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet open()}<p>Open conversations.</p>{/snippet}
@@ -238,7 +238,7 @@ export function PlanTabs() {
 
 ```svelte
 <script>
-  import { Tabs } from "ui-library/svelte";
+  import { Tabs } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet monthly()}<p>Monthly billing.</p>{/snippet}

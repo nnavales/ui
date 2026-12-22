@@ -36,7 +36,7 @@ This recipe shows a short profile form. Each field keeps its error next to the c
   </div>
 </form>
 <script type="module">
-  import { Textarea, Toast } from "ui-library";
+  import { Textarea, Toast } from "@nnavales/ui";
   Textarea.init(document);
 
   const form = document.getElementById("profile-form");
@@ -76,7 +76,7 @@ This recipe shows a short profile form. Each field keeps its error next to the c
 
 ```tsx
 import { useState } from "react";
-import { Button, Field, Input, Textarea, Toast } from "ui-library/react";
+import { Button, Field, Input, Textarea, Toast } from "@nnavales/ui/react";
 
 const rules = {
   email: (value: string) => (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value) ? "" : "Enter a valid email address."),
@@ -135,7 +135,7 @@ export function ProfileForm() {
 
 ```svelte
 <script lang="ts">
-  import { Button, Field, Input, Textarea, Toast } from "ui-library/svelte";
+  import { Button, Field, Input, Textarea, Toast } from "@nnavales/ui/svelte";
 
   let values = $state({ email: "", bio: "" });
   let errors = $state<Record<string, string>>({});

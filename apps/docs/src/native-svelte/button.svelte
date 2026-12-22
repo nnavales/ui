@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button } from "ui-library/svelte";
+  import { Button } from "@nnavales/ui/svelte";
 </script>
 
 <Button>Save changes</Button>

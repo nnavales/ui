@@ -22,10 +22,10 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Command } from "ui-library";
+  import { Command } from "@nnavales/ui";
   Command.init(document);
 </script>`,
-    react: `import { Command } from "ui-library/react";
+    react: `import { Command } from "@nnavales/ui/react";
 
 <Command
   placeholder="Type a command..."
@@ -35,7 +35,7 @@ export default {
   ]}
 />`,
     svelte: `<script>
-  import { Command } from "ui-library/svelte";
+  import { Command } from "@nnavales/ui/svelte";
 </script>
 
 <Command
@@ -65,7 +65,7 @@ export default {
   <div class="command-footer"><span class="command-footer-hint">Esc to close</span></div>
 </div>
 <script type="module">
-  import { Command } from "ui-library";
+  import { Command } from "@nnavales/ui";
   Command.init(document);
 </script>`],
       [`Empty state text`, `<div class="command">
@@ -77,12 +77,12 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Command } from "ui-library";
+  import { Command } from "@nnavales/ui";
   Command.init(document);
 </script>`],
     ],
     react: [
-      [`Action handler`, `import { Command } from "ui-library/react";
+      [`Action handler`, `import { Command } from "@nnavales/ui/react";
 
 <Command
   placeholder="Type a command..."
@@ -92,7 +92,7 @@ export default {
   ]}
   onAction={(detail) => console.log(detail.value)}
 />`],
-      [`Empty state text`, `import { Command } from "ui-library/react";
+      [`Empty state text`, `import { Command } from "@nnavales/ui/react";
 
 <Command
   placeholder="Search actions..."
@@ -102,7 +102,7 @@ export default {
     ],
     svelte: [
       [`Grouped commands`, `<script>
-  import { Command } from "ui-library/svelte";
+  import { Command } from "@nnavales/ui/svelte";
 </script>
 
 <Command
@@ -114,7 +114,7 @@ export default {
   onAction={(detail) => console.log(detail.value)}
 />`],
       [`Empty state text`, `<script>
-  import { Command } from "ui-library/svelte";
+  import { Command } from "@nnavales/ui/svelte";
 </script>
 
 <Command

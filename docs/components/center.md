@@ -25,7 +25,7 @@ Centers content on both axes.
 ### React
 
 ```tsx
-import { Center } from "ui-library/react";
+import { Center } from "@nnavales/ui/react";
 
 <Center>
   <p>Centered content</p>
@@ -36,7 +36,7 @@ import { Center } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Center } from "ui-library/svelte";
+  import { Center } from "@nnavales/ui/svelte";
 </script>
 
 <Center>
@@ -105,7 +105,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Full viewport
 
 ```tsx
-import { Center } from "ui-library/react";
+import { Center } from "@nnavales/ui/react";
 
 <Center screen>
   <p>Signed in. Redirecting...</p>
@@ -115,7 +115,7 @@ import { Center } from "ui-library/react";
 #### Error message
 
 ```tsx
-import { Center, Stack } from "ui-library/react";
+import { Center, Stack } from "@nnavales/ui/react";
 
 <Center>
   <Stack>
@@ -131,7 +131,7 @@ import { Center, Stack } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Center } from "ui-library/svelte";
+  import { Center } from "@nnavales/ui/svelte";
 </script>
 
 <Center screen>
@@ -143,7 +143,7 @@ import { Center, Stack } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Center, Stack } from "ui-library/svelte";
+  import { Center, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Center>

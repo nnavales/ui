@@ -28,7 +28,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { DataTable } from "ui-library";
+  import { DataTable } from "@nnavales/ui";
   DataTable.init(document);
 </script>`,
     react: `import {
@@ -41,7 +41,7 @@ export default {
   TableHead,
   TableHeader,
   TableRow,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <DataTable>
   <DataTableScroll aria-label="Projects">
@@ -72,7 +72,7 @@ export default {
     TableHead,
     TableHeader,
     TableRow,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <DataTable>
@@ -117,7 +117,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { DataTable } from "ui-library";
+  import { DataTable } from "@nnavales/ui";
   DataTable.init(document);
 </script>`],
       [`Row actions`, `<div class="data-table">
@@ -141,7 +141,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { DataTable } from "ui-library";
+  import { DataTable } from "@nnavales/ui";
   DataTable.init(document);
 </script>`],
     ],
@@ -156,7 +156,7 @@ export default {
   TableHead,
   TableHeader,
   TableRow,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <DataTable
   sortComparators={{ amount: (a, b) => Number(a.dataset.amount) - Number(b.dataset.amount) }}
@@ -179,7 +179,7 @@ export default {
     </Table>
   </DataTableScroll>
 </DataTable>`],
-      [`Row actions`, `import { Button, DataTable, DataTableScroll, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "ui-library/react";
+      [`Row actions`, `import { Button, DataTable, DataTableScroll, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@nnavales/ui/react";
 
 <DataTable onRowAction={(detail) => console.log(detail.action, detail.id)}>
   <DataTableScroll aria-label="Members">
@@ -214,7 +214,7 @@ export default {
     TableHead,
     TableHeader,
     TableRow,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <DataTable onSortChange={(detail) => console.log(detail)}>
@@ -236,7 +236,7 @@ export default {
   </DataTableScroll>
 </DataTable>`],
       [`Row actions`, `<script>
-  import { Button, DataTable, DataTableScroll, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "ui-library/svelte";
+  import { Button, DataTable, DataTableScroll, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@nnavales/ui/svelte";
 </script>
 
 <DataTable onRowAction={(detail) => console.log(detail.action, detail.id)}>

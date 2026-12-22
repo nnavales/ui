@@ -1,9 +1,9 @@
-declare module "ui-library/echarts.js" {
+declare module "@nnavales/ui/echarts.js" {
   const peer: unknown;
   export default peer;
 }
 
-declare module "ui-library/prism.js" {
+declare module "@nnavales/ui/prism.js" {
   const peer: unknown;
   export default peer;
 }

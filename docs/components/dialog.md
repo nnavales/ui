@@ -30,7 +30,7 @@ icon, scrollable content and footer actions.
   </div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>
 ```
@@ -39,7 +39,7 @@ icon, scrollable content and footer actions.
 
 ```tsx
 import { useState } from "react";
-import { Button, Dialog } from "ui-library/react";
+import { Button, Dialog } from "@nnavales/ui/react";
 
 export function RenameDialog() {
   const [open, setOpen] = useState(false);
@@ -64,7 +64,7 @@ export function RenameDialog() {
 
 ```svelte
 <script>
-  import { Button, Dialog } from "ui-library/svelte";
+  import { Button, Dialog } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -163,7 +163,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
   </div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>
 ```
@@ -181,7 +181,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
   </div>
 </div>
 <script type="module">
-  import { Modal } from "ui-library";
+  import { Modal } from "@nnavales/ui";
   Modal.init(document);
 </script>
 ```
@@ -192,7 +192,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 
 ```tsx
 import { useState } from "react";
-import { Button, Dialog } from "ui-library/react";
+import { Button, Dialog } from "@nnavales/ui/react";
 
 export function DeleteDialog() {
   const [open, setOpen] = useState(false);
@@ -219,7 +219,7 @@ export function DeleteDialog() {
 
 ```tsx
 import { useState } from "react";
-import { Button, Dialog } from "ui-library/react";
+import { Button, Dialog } from "@nnavales/ui/react";
 
 export function InviteDialog() {
   const [open, setOpen] = useState(false);
@@ -240,7 +240,7 @@ export function InviteDialog() {
 
 ```svelte
 <script>
-  import { Button, Dialog } from "ui-library/svelte";
+  import { Button, Dialog } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 
@@ -264,7 +264,7 @@ export function InviteDialog() {
 
 ```svelte
 <script>
-  import { Button, Dialog } from "ui-library/svelte";
+  import { Button, Dialog } from "@nnavales/ui/svelte";
   let open = $state(false);
 </script>
 

@@ -18,10 +18,10 @@ export default {
   <div class="tabs-content" role="tabpanel" data-value="details"><p>Details content.</p></div>
 </div>
 <script type="module">
-  import { Tabs } from "ui-library";
+  import { Tabs } from "@nnavales/ui";
   Tabs.init(document);
 </script>`,
-    react: `import { Tabs } from "ui-library/react";
+    react: `import { Tabs } from "@nnavales/ui/react";
 
 <Tabs
   listLabel="Account sections"
@@ -31,7 +31,7 @@ export default {
   ]}
 />`,
     svelte: `<script>
-  import { Tabs } from "ui-library/svelte";
+  import { Tabs } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet overview()}<p>Overview content.</p>{/snippet}
@@ -56,7 +56,7 @@ export default {
   <div class="tabs-content" role="tabpanel" data-value="done"><p>Closed conversations.</p></div>
 </div>
 <script type="module">
-  import { Tabs } from "ui-library";
+  import { Tabs } from "@nnavales/ui";
   Tabs.init(document);
 </script>`],
       [`Disabled tab`, `<div class="tabs tabs-sm">
@@ -68,12 +68,12 @@ export default {
   <div class="tabs-content" role="tabpanel" data-value="yearly"><p>Yearly billing.</p></div>
 </div>
 <script type="module">
-  import { Tabs } from "ui-library";
+  import { Tabs } from "@nnavales/ui";
   Tabs.init(document);
 </script>`],
     ],
     react: [
-      [`Tabs with counts`, `import { Tabs } from "ui-library/react";
+      [`Tabs with counts`, `import { Tabs } from "@nnavales/ui/react";
 
 <Tabs
   listLabel="Inbox"
@@ -84,7 +84,7 @@ export default {
   ]}
 />`],
       [`Controlled tabs`, `import { useState } from "react";
-import { Tabs } from "ui-library/react";
+import { Tabs } from "@nnavales/ui/react";
 
 export function PlanTabs() {
   const [value, setValue] = useState("monthly");
@@ -103,7 +103,7 @@ export function PlanTabs() {
     ],
     svelte: [
       [`Tabs with counts`, `<script>
-  import { Tabs } from "ui-library/svelte";
+  import { Tabs } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet open()}<p>Open conversations.</p>{/snippet}
@@ -117,7 +117,7 @@ export function PlanTabs() {
   ]}
 />`],
       [`Disabled tab`, `<script>
-  import { Tabs } from "ui-library/svelte";
+  import { Tabs } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet monthly()}<p>Monthly billing.</p>{/snippet}

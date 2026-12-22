@@ -21,7 +21,7 @@ Scrollable region. The engine fills in the localized accessible name on mount wh
   <p>Scrollable content</p>
 </div>
 <script type="module">
-  import { ScrollArea } from "ui-library";
+  import { ScrollArea } from "@nnavales/ui";
   ScrollArea.init(document);
 </script>
 ```
@@ -29,7 +29,7 @@ Scrollable region. The engine fills in the localized accessible name on mount wh
 ### React
 
 ```tsx
-import { ScrollArea } from "ui-library/react";
+import { ScrollArea } from "@nnavales/ui/react";
 
 <ScrollArea style={{ maxHeight: "calc(var(--u) * 40)" }}>
   <p>Scrollable content</p>
@@ -40,7 +40,7 @@ import { ScrollArea } from "ui-library/react";
 
 ```svelte
 <script>
-  import { ScrollArea } from "ui-library/svelte";
+  import { ScrollArea } from "@nnavales/ui/svelte";
 </script>
 
 <ScrollArea style="max-height: calc(var(--u) * 40)">
@@ -108,7 +108,7 @@ import { ScrollArea } from "ui-library/react";
   </ul>
 </div>
 <script type="module">
-  import { ScrollArea } from "ui-library";
+  import { ScrollArea } from "@nnavales/ui";
   ScrollArea.init(document);
 </script>
 ```
@@ -125,7 +125,7 @@ import { ScrollArea } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { ScrollArea } from "ui-library";
+  import { ScrollArea } from "@nnavales/ui";
   ScrollArea.init(document);
 </script>
 ```
@@ -135,7 +135,7 @@ import { ScrollArea } from "ui-library/react";
 #### Vertical list
 
 ```tsx
-import { ScrollArea } from "ui-library/react";
+import { ScrollArea } from "@nnavales/ui/react";
 
 <ScrollArea style={{ maxHeight: "calc(var(--u) * 32)" }}>
   <ul>
@@ -150,7 +150,7 @@ import { ScrollArea } from "ui-library/react";
 #### Horizontal row
 
 ```tsx
-import { Badge, Cluster, ScrollArea } from "ui-library/react";
+import { Badge, Cluster, ScrollArea } from "@nnavales/ui/react";
 
 <ScrollArea orientation="horizontal" style={{ maxWidth: "calc(var(--u) * 80)" }}>
   <Cluster>
@@ -168,7 +168,7 @@ import { Badge, Cluster, ScrollArea } from "ui-library/react";
 
 ```svelte
 <script>
-  import { ScrollArea } from "ui-library/svelte";
+  import { ScrollArea } from "@nnavales/ui/svelte";
 </script>
 
 <ScrollArea style="max-height: calc(var(--u) * 32)">
@@ -185,7 +185,7 @@ import { Badge, Cluster, ScrollArea } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Badge, Cluster, ScrollArea } from "ui-library/svelte";
+  import { Badge, Cluster, ScrollArea } from "@nnavales/ui/svelte";
 </script>
 
 <ScrollArea orientation="horizontal" style="max-width: calc(var(--u) * 80)">

@@ -23,15 +23,15 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Popover, DatePicker } from "ui-library";
+  import { Popover, DatePicker } from "@nnavales/ui";
   Popover.init(document);
   DatePicker.init(document);
 </script>`,
-    react: `import { DatePicker } from "ui-library/react";
+    react: `import { DatePicker } from "@nnavales/ui/react";
 
 <DatePicker label="Date" defaultValue="2026-03-12" />`,
     svelte: `<script>
-  import { DatePicker } from "ui-library/svelte";
+  import { DatePicker } from "@nnavales/ui/svelte";
 </script>
 
 <DatePicker label="Date" defaultValue="2026-03-12" />`,
@@ -53,7 +53,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Popover, DatePicker } from "ui-library";
+  import { Popover, DatePicker } from "@nnavales/ui";
   Popover.init(document);
   DatePicker.init(document);
 </script>`],
@@ -71,13 +71,13 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Popover, DatePicker } from "ui-library";
+  import { Popover, DatePicker } from "@nnavales/ui";
   Popover.init(document);
   DatePicker.init(document);
 </script>`],
     ],
     react: [
-      [`Date range with presets`, `import { DatePicker } from "ui-library/react";
+      [`Date range with presets`, `import { DatePicker } from "@nnavales/ui/react";
 
 <DatePicker
   label="Report period"
@@ -85,7 +85,7 @@ export default {
   presets
   defaultValue={{ start: "2026-03-01", end: "2026-03-15" }}
 />`],
-      [`With limits`, `import { DatePicker } from "ui-library/react";
+      [`With limits`, `import { DatePicker } from "@nnavales/ui/react";
 
 <DatePicker
   label="Start date"
@@ -97,7 +97,7 @@ export default {
     ],
     svelte: [
       [`Date range with presets`, `<script>
-  import { DatePicker } from "ui-library/svelte";
+  import { DatePicker } from "@nnavales/ui/svelte";
 </script>
 
 <DatePicker
@@ -107,7 +107,7 @@ export default {
   defaultValue={{ start: "2026-03-01", end: "2026-03-15" }}
 />`],
       [`With limits`, `<script>
-  import { DatePicker } from "ui-library/svelte";
+  import { DatePicker } from "@nnavales/ui/svelte";
 </script>
 
 <DatePicker

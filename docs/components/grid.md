@@ -27,7 +27,7 @@ Responsive grid utility with intrinsic columns.
 ### React
 
 ```tsx
-import { Grid } from "ui-library/react";
+import { Grid } from "@nnavales/ui/react";
 
 <Grid>
   <div>First tile</div>
@@ -40,7 +40,7 @@ import { Grid } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Grid } from "ui-library/svelte";
+  import { Grid } from "@nnavales/ui/svelte";
 </script>
 
 <Grid>
@@ -127,7 +127,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Three columns
 
 ```tsx
-import { Grid } from "ui-library/react";
+import { Grid } from "@nnavales/ui/react";
 
 <Grid gap={4} minColumnWidth="calc(var(--u) * 60)" maxColumns={3}>
   <div>First tile</div>
@@ -139,7 +139,7 @@ import { Grid } from "ui-library/react";
 #### Compact gap
 
 ```tsx
-import { Grid } from "ui-library/react";
+import { Grid } from "@nnavales/ui/react";
 
 <Grid gap={2}>
   <button className="btn">One</button>
@@ -154,7 +154,7 @@ import { Grid } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Grid } from "ui-library/svelte";
+  import { Grid } from "@nnavales/ui/svelte";
 </script>
 
 <Grid gap={4} minColumnWidth="calc(var(--u) * 60)" maxColumns={3}>
@@ -168,7 +168,7 @@ import { Grid } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Grid } from "ui-library/svelte";
+  import { Grid } from "@nnavales/ui/svelte";
 </script>
 
 <Grid gap={2}>

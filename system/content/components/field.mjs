@@ -16,13 +16,13 @@ export default {
   </div>
   <input class="input" id="email" type="email" placeholder="you@example.com">
 </div>`,
-    react: `import { Field, Input } from "ui-library/react";
+    react: `import { Field, Input } from "@nnavales/ui/react";
 
 <Field title="Email" htmlFor="email" description="We never share your address.">
   <Input id="email" type="email" placeholder="you@example.com" />
 </Field>`,
     svelte: `<script>
-  import { Field, Input } from "ui-library/svelte";
+  import { Field, Input } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Email" htmlFor="email" description="We never share your address.">
@@ -47,12 +47,12 @@ export default {
 </div>`],
     ],
     react: [
-      [`With error message`, `import { Field, Input } from "ui-library/react";
+      [`With error message`, `import { Field, Input } from "@nnavales/ui/react";
 
 <Field title="Work email" htmlFor="work-email" error="Enter a valid email address.">
   <Input id="work-email" type="email" aria-invalid="true" aria-describedby="work-email-error" defaultValue="not-an-email" />
 </Field>`],
-      [`Horizontal switch`, `import { Field, Switch } from "ui-library/react";
+      [`Horizontal switch`, `import { Field, Switch } from "@nnavales/ui/react";
 
 <Field title="Notifications" htmlFor="notifications" description="Receive product updates." horizontal>
   <Switch id="notifications" defaultChecked role="switch" />
@@ -60,14 +60,14 @@ export default {
     ],
     svelte: [
       [`With error message`, `<script>
-  import { Field, Input } from "ui-library/svelte";
+  import { Field, Input } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Work email" htmlFor="work-email" error="Enter a valid email address.">
   <Input id="work-email" type="email" aria-invalid="true" aria-describedby="work-email-error" defaultValue="not-an-email" />
 </Field>`],
       [`Horizontal switch`, `<script>
-  import { Field, Switch } from "ui-library/svelte";
+  import { Field, Switch } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Notifications" htmlFor="notifications" description="Receive product updates." horizontal>

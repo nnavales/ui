@@ -23,7 +23,7 @@ CSS-only loading placeholder. Size it through `style` width and height.
 ### React
 
 ```tsx
-import { Skeleton } from "ui-library/react";
+import { Skeleton } from "@nnavales/ui/react";
 
 <Skeleton style={{ width: "16rem", height: "1rem" }} />
 ```
@@ -32,7 +32,7 @@ import { Skeleton } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Skeleton } from "ui-library/svelte";
+  import { Skeleton } from "@nnavales/ui/svelte";
 </script>
 
 <Skeleton style="width: 16rem; height: 1rem" />
@@ -97,7 +97,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Card placeholder
 
 ```tsx
-import { Skeleton, Stack } from "ui-library/react";
+import { Skeleton, Stack } from "@nnavales/ui/react";
 
 <Stack>
   <Skeleton style={{ width: "60%", height: "1.25rem" }} />
@@ -109,7 +109,7 @@ import { Skeleton, Stack } from "ui-library/react";
 #### Avatar placeholder
 
 ```tsx
-import { Cluster, Skeleton, Stack } from "ui-library/react";
+import { Cluster, Skeleton, Stack } from "@nnavales/ui/react";
 
 <Cluster>
   <Skeleton style={{ width: "2.5rem", height: "2.5rem", borderRadius: "999px" }} />
@@ -126,7 +126,7 @@ import { Cluster, Skeleton, Stack } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Skeleton, Stack } from "ui-library/svelte";
+  import { Skeleton, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Stack>
@@ -140,7 +140,7 @@ import { Cluster, Skeleton, Stack } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Cluster, Skeleton, Stack } from "ui-library/svelte";
+  import { Cluster, Skeleton, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>

@@ -73,7 +73,7 @@ export const STORY_FILES: Record<string, StoryRef> = {
 
 export const INLINE_EXAMPLES: Record<string, string> = {
   callout: `<div class="callout" role="note"><div class="callout-body"><p class="callout-title">Heads up</p><p>This is a callout. It carries notes that stay visible next to the content they describe.</p></div></div>`,
-  "code-inline": `<p class="body">Run <code class="code-inline">npm install ui-library</code> to add the library to a project.</p>`,
+  "code-inline": `<p class="body">Run <code class="code-inline">npm install @nnavales/ui</code> to add the library to a project.</p>`,
   toc: `<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul class="toc-list"><li><a class="toc-link" href="#api" aria-current="true">API</a></li><li><a class="toc-link" href="#examples">Examples</a></li></ul></nav>`,
 };
 

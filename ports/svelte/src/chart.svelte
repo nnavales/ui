@@ -84,7 +84,7 @@
     let cancelled = false;
     let instance: ChartController | null = null;
 
-    void loadPeerModule("ui-library/echarts.js", "echarts").then(() => {
+    void loadPeerModule("@nnavales/ui/echarts.js", "echarts").then(() => {
       if (cancelled || !host?.isConnected) return;
       instance = ChartEngine.mount(host, {
         ...previousConfig,

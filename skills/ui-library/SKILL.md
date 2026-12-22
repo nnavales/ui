@@ -1,11 +1,11 @@
 ---
 name: ui-library
-description: Build web and desktop UI with the local ui-library design system (Vanilla, React, Svelte). Use when creating pages, screens, components, forms, dashboards, or app UI with ui-library, or when the user asks how to use a ui-library component.
+description: Build web and desktop UI with the local @nnavales/ui design system (Vanilla, React, Svelte). Use when creating pages, screens, components, forms, dashboards, or app UI with @nnavales/ui, or when the user asks how to use a @nnavales/ui component.
 ---
 
 # UI Library (Web/Desktop)
 
-Use this skill to build interfaces with `ui-library` without requiring prior knowledge of the component API.
+Use this skill to build interfaces with `@nnavales/ui` without requiring prior knowledge of the component API.
 
 ## Source of truth
 
@@ -17,8 +17,8 @@ Read these files before inventing props or markup:
 
 Resolve them in this order:
 - `context/` next to this skill (created by `ui skills install`, for portable installs).
-- Repository/package root: `llms.txt`, `docs/components/<slug>.md`, `docs/recipes/<slug>.md` (when using this repo or an installed `ui-library` package).
-- Installed package: `node_modules/ui-library/llms.txt` and `node_modules/ui-library/docs/...`.
+- Repository/package root: `llms.txt`, `docs/components/<slug>.md`, `docs/recipes/<slug>.md` (when using this repo or an installed `@nnavales/ui` package).
+- Installed package: `node_modules/@nnavales/ui/llms.txt` and `node_modules/@nnavales/ui/docs/...`.
 
 ## Catalog
 
@@ -36,7 +36,7 @@ Resolve them in this order:
 
 ## Rules
 
-- Import CSS once: `import "ui-library/styles.css";` (or `core.css` / `pdf.css` only when appropriate).
+- Import CSS once: `import "@nnavales/ui/styles.css";` (or `core.css` / `pdf.css` only when appropriate).
 - Vanilla components with behavior need init after markup exists: `Component.init(document)`.
 - Prefer documented recipes for composition (forms, dialogs, sidebar layout, table actions).
 - Use design tokens/`--u` scale; do not invent literal sizes or undocumented classes.

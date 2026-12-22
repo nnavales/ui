@@ -1,6 +1,6 @@
 ---
 name: ui-library-pdf
-description: Generate PDF documents with ui-library's PDF/Doc export pipeline. Use when the user asks to create a report, document, printable PDF, or export Doc/PdfCover content to PDF.
+description: Generate PDF documents with @nnavales/ui's PDF/Doc export pipeline. Use when the user asks to create a report, document, printable PDF, or export Doc/PdfCover content to PDF.
 ---
 
 # UI Library PDF Export
@@ -28,7 +28,7 @@ Use this skill to create PDF documents with the `ports/pdf` exporter.
 
 ## Commands
 
-CLI (preferred when `ui-library` is installed):
+CLI (preferred when `@nnavales/ui` is installed):
 
 ```bash
 ui pdf create --out <doc.json>

@@ -17,7 +17,7 @@ export default {
   <div class="card-content"><p>All checks passed.</p></div>
   <div class="card-footer"><button class="btn" type="button">View details</button></div>
 </div>`,
-    react: `import { Card, Button } from "ui-library/react";
+    react: `import { Card, Button } from "@nnavales/ui/react";
 
 <Card
   title="Project status"
@@ -27,7 +27,7 @@ export default {
   <p>All checks passed.</p>
 </Card>`,
     svelte: `<script>
-  import { Card, Button } from "ui-library/svelte";
+  import { Card, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Card title="Project status" description="Last updated today.">
@@ -56,7 +56,7 @@ export default {
 </div>`],
     ],
     react: [
-      [`Interactive card`, `import { Card } from "ui-library/react";
+      [`Interactive card`, `import { Card } from "@nnavales/ui/react";
 
 <a className="card card-interactive card-cover" href="/projects/alpha">
   <Card
@@ -69,7 +69,7 @@ export default {
     <p>2 environments, 4 services.</p>
   </Card>
 </a>`],
-      [`Compact card with action`, `import { Button, Card } from "ui-library/react";
+      [`Compact card with action`, `import { Button, Card } from "@nnavales/ui/react";
 
 <Card
   size="compact"
@@ -82,7 +82,7 @@ export default {
     ],
     svelte: [
       [`Interactive card`, `<script>
-  import { Card } from "ui-library/svelte";
+  import { Card } from "@nnavales/ui/svelte";
 </script>
 
 <a class="card card-interactive card-cover" href="/projects/alpha">
@@ -97,7 +97,7 @@ export default {
   </Card>
 </a>`],
       [`Compact card with action`, `<script>
-  import { Button, Card } from "ui-library/svelte";
+  import { Button, Card } from "@nnavales/ui/svelte";
 </script>
 
 <Card size="compact" title="Invoice 1042" footerSeparated>

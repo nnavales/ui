@@ -27,11 +27,11 @@ export default defineConfig(({ command }) => {
           ]
         : []),
         {
-          find: /^ui-library\/react$/,
+          find: /^@nnavales\/ui\/react$/,
           replacement: resolve(ROOT, serve ? "ports/react/src/index.ts" : "ports/react/dist/index.js"),
         },
         {
-          find: /^ui-library$/,
+          find: /^@nnavales\/ui$/,
           replacement: resolve(ROOT, serve ? "src/index.ts" : "system/dist/esm/index.js"),
         },
       ],

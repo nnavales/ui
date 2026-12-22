@@ -23,7 +23,7 @@ CSS-only keyboard key hint.
 ### React
 
 ```tsx
-import { Kbd } from "ui-library/react";
+import { Kbd } from "@nnavales/ui/react";
 
 <Kbd>Enter</Kbd>
 ```
@@ -32,7 +32,7 @@ import { Kbd } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Kbd } from "ui-library/svelte";
+  import { Kbd } from "@nnavales/ui/svelte";
 </script>
 
 <Kbd>Enter</Kbd>
@@ -89,7 +89,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Shortcut
 
 ```tsx
-import { Kbd } from "ui-library/react";
+import { Kbd } from "@nnavales/ui/react";
 
 <p>Save changes <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd></p>
 ```
@@ -97,7 +97,7 @@ import { Kbd } from "ui-library/react";
 #### Escape hint
 
 ```tsx
-import { Kbd } from "ui-library/react";
+import { Kbd } from "@nnavales/ui/react";
 
 <p>Press <Kbd>Esc</Kbd> to close the dialog.</p>
 ```
@@ -108,7 +108,7 @@ import { Kbd } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Kbd } from "ui-library/svelte";
+  import { Kbd } from "@nnavales/ui/svelte";
 </script>
 
 <p>Save changes <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd></p>
@@ -118,7 +118,7 @@ import { Kbd } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Kbd } from "ui-library/svelte";
+  import { Kbd } from "@nnavales/ui/svelte";
 </script>
 
 <p>Press <Kbd>Esc</Kbd> to close the dialog.</p>

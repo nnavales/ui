@@ -19,12 +19,12 @@ ${header("Guides", "Getting started", "Install the library, import the styleshee
 <section class="stack" id="install">
   <h2 class="heading-2">Install</h2>
   <p class="body">The library has no runtime dependencies. Node 20 or newer is only needed to build.</p>
-  ${codeBlockMarkup("npm install ui-library", "bash")}
+  ${codeBlockMarkup("npm install @nnavales/ui", "bash")}
 </section>
 <section class="stack" id="usage">
   <h2 class="heading-2">Usage</h2>
   <p class="body">Import the CSS once, then the components you need. Behavioral components expose init, of and destroy.</p>
-  ${codeBlockMarkup(`<link rel="stylesheet" href="node_modules/ui-library/styles.css">\n\nimport { Select, Modal, Toast } from "ui-library";\n\nSelect.init(document);\nModal.init(document);\nToast.show({ title: "Saved" });`, "html")}
+  ${codeBlockMarkup(`<link rel="stylesheet" href="node_modules/@nnavales/ui/styles.css">\n\nimport { Select, Modal, Toast } from "@nnavales/ui";\n\nSelect.init(document);\nModal.init(document);\nToast.show({ title: "Saved" });`, "html")}
 </section>
 `,
 });
@@ -43,7 +43,7 @@ ${header("Guides", "Tokens and the u scale", "Every size derives from the single
       </tbody>
     </table>
   </div>
-  <p class="body">Read a token as a concrete value with resolveToken(name, property) from ui-library. It applies the variable to a probe element and returns the computed value, so calc() tokens resolve to a usable length.</p>
+  <p class="body">Read a token as a concrete value with resolveToken(name, property) from @nnavales/ui. It applies the variable to a probe element and returns the computed value, so calc() tokens resolve to a usable length.</p>
 </section>
 `,
 });
@@ -80,7 +80,7 @@ ${header("Guides", "Changelog", "Releases of UI Library.")}
 <section class="stack" id="changelog">
   <h2 class="heading-2">v${API.version}</h2>
   <div class="stack">
-    <p class="body">React and Svelte ports published as ui-library/react and ui-library/svelte subpaths.</p>
+    <p class="body">React and Svelte ports published as @nnavales/ui/react and @nnavales/ui/svelte subpaths.</p>
     <p class="body">Documentation site built entirely with the library itself.</p>
     <p class="body">Toc scroll-spy, Callout and CodeInline added to the core.</p>
   </div>
@@ -112,10 +112,10 @@ ${header("Introduction", "Introduction", "UI Library is a vanilla CSS and JavaSc
   <h2 class="heading-2">The library</h2>
   <p class="body">Components are plain markup with library classes. Behavioral components add a small engine that you mount with init and drive through controllers and CustomEvents. There are no runtime dependencies.</p>
   <p class="body">Every size derives from the single --u scale, and themes are scopes on the root element through data-theme. Change --u once and controls, spacing and layout scale together.</p>
-  ${codeBlockMarkup(`<link rel="stylesheet" href="node_modules/ui-library/styles.css">
+  ${codeBlockMarkup(`<link rel="stylesheet" href="node_modules/@nnavales/ui/styles.css">
 
 <script type="module">
-  import { Select } from "ui-library";
+  import { Select } from "@nnavales/ui";
 
   Select.init(document);
 </script>`, "html")}

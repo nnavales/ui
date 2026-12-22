@@ -14,7 +14,7 @@ export default {
   <span class="spacer"></span>
   <button class="btn">Action</button>
 </div>`,
-    react: `import { Cluster, Spacer, Button } from "ui-library/react";
+    react: `import { Cluster, Spacer, Button } from "@nnavales/ui/react";
 
 <Cluster>
   <span>Title</span>
@@ -22,7 +22,7 @@ export default {
   <Button>Action</Button>
 </Cluster>`,
     svelte: `<script>
-  import { Cluster, Spacer, Button } from "ui-library/svelte";
+  import { Cluster, Spacer, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>
@@ -45,14 +45,14 @@ export default {
 </div>`],
     ],
     react: [
-      [`Header actions`, `import { Button, Cluster, Spacer } from "ui-library/react";
+      [`Header actions`, `import { Button, Cluster, Spacer } from "@nnavales/ui/react";
 
 <Cluster>
   <h2>Team members</h2>
   <Spacer />
   <Button variant="action">Invite</Button>
 </Cluster>`],
-      [`Row between values`, `import { Cluster, Spacer } from "ui-library/react";
+      [`Row between values`, `import { Cluster, Spacer } from "@nnavales/ui/react";
 
 <Cluster>
   <span>Total</span>
@@ -62,7 +62,7 @@ export default {
     ],
     svelte: [
       [`Header actions`, `<script>
-  import { Button, Cluster, Spacer } from "ui-library/svelte";
+  import { Button, Cluster, Spacer } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>
@@ -71,7 +71,7 @@ export default {
   <Button variant="action">Invite</Button>
 </Cluster>`],
       [`Row between values`, `<script>
-  import { Cluster, Spacer } from "ui-library/svelte";
+  import { Cluster, Spacer } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>

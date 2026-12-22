@@ -22,7 +22,7 @@ remounts the subtree, because the engine reads it once at mount.
 <label class="label" for="notes">Notes</label>
 <textarea class="textarea" id="notes" rows="3" placeholder="Write a note"></textarea>
 <script type="module">
-  import { Textarea } from "ui-library";
+  import { Textarea } from "@nnavales/ui";
   Textarea.init(document);
 </script>
 ```
@@ -30,7 +30,7 @@ remounts the subtree, because the engine reads it once at mount.
 ### React
 
 ```tsx
-import { Label, Textarea } from "ui-library/react";
+import { Label, Textarea } from "@nnavales/ui/react";
 
 <Label htmlFor="notes">Notes</Label>
 <Textarea id="notes" rows={3} placeholder="Write a note" />
@@ -40,7 +40,7 @@ import { Label, Textarea } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Label, Textarea } from "ui-library/svelte";
+  import { Label, Textarea } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="notes">Notes</Label>
@@ -95,7 +95,7 @@ import { Label, Textarea } from "ui-library/react";
 <label class="label" for="message">Message</label>
 <textarea class="textarea" id="message" aria-invalid="true" rows="3">Too short</textarea>
 <script type="module">
-  import { Textarea } from "ui-library";
+  import { Textarea } from "@nnavales/ui";
   Textarea.init(document);
 </script>
 ```
@@ -105,7 +105,7 @@ import { Label, Textarea } from "ui-library/react";
 ```html
 <textarea class="textarea textarea-sm" rows="2" aria-label="Reply" placeholder="Write a reply"></textarea>
 <script type="module">
-  import { Textarea } from "ui-library";
+  import { Textarea } from "@nnavales/ui";
   Textarea.init(document);
 </script>
 ```
@@ -115,7 +115,7 @@ import { Label, Textarea } from "ui-library/react";
 #### Invalid textarea
 
 ```tsx
-import { Label, Textarea } from "ui-library/react";
+import { Label, Textarea } from "@nnavales/ui/react";
 
 <Label htmlFor="message">Message</Label>
 <Textarea id="message" aria-invalid="true" rows={3} defaultValue="Too short" />
@@ -124,7 +124,7 @@ import { Label, Textarea } from "ui-library/react";
 #### Small textarea
 
 ```tsx
-import { Textarea } from "ui-library/react";
+import { Textarea } from "@nnavales/ui/react";
 
 <Textarea size="sm" rows={2} aria-label="Reply" placeholder="Write a reply" />
 ```
@@ -135,7 +135,7 @@ import { Textarea } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Label, Textarea } from "ui-library/svelte";
+  import { Label, Textarea } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="message">Message</Label>
@@ -146,7 +146,7 @@ import { Textarea } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Textarea } from "ui-library/svelte";
+  import { Textarea } from "@nnavales/ui/svelte";
 </script>
 
 <Textarea size="sm" rows={2} aria-label="Reply" placeholder="Write a reply" />

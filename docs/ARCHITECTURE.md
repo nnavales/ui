@@ -12,7 +12,7 @@
 ## Boundary rules
 
 - A component never imports from `ports/`, `system/` or `docs/`.
-- `examples/` imports only the public API (`ui-library`).
+- `examples/` imports only the public API (`@nnavales/ui`).
 - `ports/` reads `src/` or `system/dist/`; it never re-implements a component.
 - `system/dist/` is disposable and gitignored (`npm run dist` recreates it).
 - `vendor/` is never edited by hand. Prebuilt files are copied verbatim;
@@ -45,7 +45,7 @@ Token sources:
 | `src/styles/print.css` | `@page` rules and print overrides |
 
 There is no token generator file. The CSS bundle already contains the tokens
-(`@import "ui-library/styles.css"`); there is no separate token entry point.
+(`@import "@nnavales/ui/styles.css"`); there is no separate token entry point.
 
 ## Dependencies
 

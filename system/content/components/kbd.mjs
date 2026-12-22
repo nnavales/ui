@@ -10,11 +10,11 @@ export default {
   ],
   minimal: {
     vanilla: `<kbd class="kbd">Enter</kbd>`,
-    react: `import { Kbd } from "ui-library/react";
+    react: `import { Kbd } from "@nnavales/ui/react";
 
 <Kbd>Enter</Kbd>`,
     svelte: `<script>
-  import { Kbd } from "ui-library/svelte";
+  import { Kbd } from "@nnavales/ui/svelte";
 </script>
 
 <Kbd>Enter</Kbd>`,
@@ -25,21 +25,21 @@ export default {
       [`Escape hint`, `<p>Press <kbd class="kbd">Esc</kbd> to close the dialog.</p>`],
     ],
     react: [
-      [`Shortcut`, `import { Kbd } from "ui-library/react";
+      [`Shortcut`, `import { Kbd } from "@nnavales/ui/react";
 
 <p>Save changes <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd></p>`],
-      [`Escape hint`, `import { Kbd } from "ui-library/react";
+      [`Escape hint`, `import { Kbd } from "@nnavales/ui/react";
 
 <p>Press <Kbd>Esc</Kbd> to close the dialog.</p>`],
     ],
     svelte: [
       [`Shortcut`, `<script>
-  import { Kbd } from "ui-library/svelte";
+  import { Kbd } from "@nnavales/ui/svelte";
 </script>
 
 <p>Save changes <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd></p>`],
       [`Escape hint`, `<script>
-  import { Kbd } from "ui-library/svelte";
+  import { Kbd } from "@nnavales/ui/svelte";
 </script>
 
 <p>Press <Kbd>Esc</Kbd> to close the dialog.</p>`],

@@ -16,7 +16,7 @@ export default {
     <li class="breadcrumb-item"><span class="breadcrumb-current" aria-current="page">Settings</span></li>
   </ol>
 </nav>`,
-    react: `import { Breadcrumb } from "ui-library/react";
+    react: `import { Breadcrumb } from "@nnavales/ui/react";
 
 <Breadcrumb
   items={[
@@ -25,7 +25,7 @@ export default {
   ]}
 />`,
     svelte: `<script>
-  import { Breadcrumb } from "ui-library/svelte";
+  import { Breadcrumb } from "@nnavales/ui/svelte";
 </script>
 
 <Breadcrumb items={[
@@ -55,7 +55,7 @@ export default {
 </nav>`],
     ],
     react: [
-      [`Truncated trail`, `import { Breadcrumb } from "ui-library/react";
+      [`Truncated trail`, `import { Breadcrumb } from "@nnavales/ui/react";
 
 <Breadcrumb
   items={[
@@ -65,7 +65,7 @@ export default {
     { type: "page", label: "Billing", current: true },
   ]}
 />`],
-      [`Custom label`, `import { Breadcrumb } from "ui-library/react";
+      [`Custom label`, `import { Breadcrumb } from "@nnavales/ui/react";
 
 <Breadcrumb
   aria-label="Document path"
@@ -77,7 +77,7 @@ export default {
     ],
     svelte: [
       [`Truncated trail`, `<script>
-  import { Breadcrumb } from "ui-library/svelte";
+  import { Breadcrumb } from "@nnavales/ui/svelte";
 </script>
 
 <Breadcrumb items={[
@@ -87,7 +87,7 @@ export default {
   { type: "page", label: "Billing", current: true },
 ]} />`],
       [`Custom label`, `<script>
-  import { Breadcrumb } from "ui-library/svelte";
+  import { Breadcrumb } from "@nnavales/ui/svelte";
 </script>
 
 <Breadcrumb

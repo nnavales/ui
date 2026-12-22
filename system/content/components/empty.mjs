@@ -13,11 +13,11 @@ export default {
   <h3 class="empty-title">No results</h3>
   <p class="empty-description">Try a different search term.</p>
 </div>`,
-    react: `import { Empty } from "ui-library/react";
+    react: `import { Empty } from "@nnavales/ui/react";
 
 <Empty title="No results" description="Try a different search term." />`,
     svelte: `<script>
-  import { Empty } from "ui-library/svelte";
+  import { Empty } from "@nnavales/ui/svelte";
 </script>
 
 <Empty title="No results" description="Try a different search term." />`,
@@ -38,12 +38,12 @@ export default {
 </div>`],
     ],
     react: [
-      [`With action`, `import { Button, Empty } from "ui-library/react";
+      [`With action`, `import { Button, Empty } from "@nnavales/ui/react";
 
 <Empty title="No projects yet" description="Create a project to start tracking work.">
   <Button variant="action">New project</Button>
 </Empty>`],
-      [`With icon`, `import { Empty } from "ui-library/react";
+      [`With icon`, `import { Empty } from "@nnavales/ui/react";
 
 <Empty title="No matches" description="Clear the filters and try again." icon="?">
   <Empty> </Empty>
@@ -51,14 +51,14 @@ export default {
     ],
     svelte: [
       [`With action`, `<script>
-  import { Button, Empty } from "ui-library/svelte";
+  import { Button, Empty } from "@nnavales/ui/svelte";
 </script>
 
 <Empty title="No projects yet" description="Create a project to start tracking work.">
   <Button variant="action">New project</Button>
 </Empty>`],
       [`With icon`, `<script>
-  import { Empty } from "ui-library/svelte";
+  import { Empty } from "@nnavales/ui/svelte";
 </script>
 
 <Empty>

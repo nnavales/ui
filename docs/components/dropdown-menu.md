@@ -27,7 +27,7 @@ Dropdown menu composed from the `DropdownMenu*` parts below.
   </div>
 </div>
 <script type="module">
-  import { DropdownMenu } from "ui-library";
+  import { DropdownMenu } from "@nnavales/ui";
   DropdownMenu.init(document);
 </script>
 ```
@@ -35,7 +35,7 @@ Dropdown menu composed from the `DropdownMenu*` parts below.
 ### React
 
 ```tsx
-import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "ui-library/react";
+import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "@nnavales/ui/react";
 
 <DropdownMenu trigger={<Button>Actions</Button>}>
   <DropdownMenuItem value="edit">Edit</DropdownMenuItem>
@@ -49,7 +49,7 @@ import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "u
 
 ```svelte
 <script>
-  import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "ui-library/svelte";
+  import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "@nnavales/ui/svelte";
 </script>
 
 <DropdownMenu>
@@ -150,7 +150,7 @@ import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "u
   </div>
 </div>
 <script type="module">
-  import { DropdownMenu } from "ui-library";
+  import { DropdownMenu } from "@nnavales/ui";
   DropdownMenu.init(document);
 </script>
 ```
@@ -166,7 +166,7 @@ import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "u
   </div>
 </div>
 <script type="module">
-  import { DropdownMenu } from "ui-library";
+  import { DropdownMenu } from "@nnavales/ui";
   DropdownMenu.init(document);
 </script>
 ```
@@ -184,7 +184,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <DropdownMenu trigger={<Button>View</Button>}>
   <DropdownMenuLabel>Display</DropdownMenuLabel>
@@ -200,7 +200,7 @@ import {
 #### End aligned menu
 
 ```tsx
-import { Button, DropdownMenu, DropdownMenuItem } from "ui-library/react";
+import { Button, DropdownMenu, DropdownMenuItem } from "@nnavales/ui/react";
 
 <DropdownMenu align="end" trigger={<Button>Account</Button>}>
   <DropdownMenuItem value="profile">Profile</DropdownMenuItem>
@@ -222,7 +222,7 @@ import { Button, DropdownMenu, DropdownMenuItem } from "ui-library/react";
     DropdownMenuRadioGroup,
     DropdownMenuRadioItem,
     DropdownMenuSeparator,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <DropdownMenu>
@@ -241,7 +241,7 @@ import { Button, DropdownMenu, DropdownMenuItem } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, DropdownMenu, DropdownMenuItem } from "ui-library/svelte";
+  import { Button, DropdownMenu, DropdownMenuItem } from "@nnavales/ui/svelte";
 </script>
 
 <DropdownMenu align="end">

@@ -19,14 +19,14 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { ContextMenu } from "ui-library";
+  import { ContextMenu } from "@nnavales/ui";
   ContextMenu.init(document);
 </script>`,
     react: `import {
   ContextMenu,
   ContextMenuItem,
   ContextMenuSeparator,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <ContextMenu trigger={<div>Right-click this area</div>}>
   <ContextMenuItem value="open">Open</ContextMenuItem>
@@ -39,7 +39,7 @@ export default {
     ContextMenu,
     ContextMenuItem,
     ContextMenuSeparator,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <ContextMenu>
@@ -61,7 +61,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { ContextMenu } from "ui-library";
+  import { ContextMenu } from "@nnavales/ui";
   ContextMenu.init(document);
 </script>`],
       [`Checkbox item`, `<div class="context-menu">
@@ -72,7 +72,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { ContextMenu } from "ui-library";
+  import { ContextMenu } from "@nnavales/ui";
   ContextMenu.init(document);
 </script>`],
     ],
@@ -82,7 +82,7 @@ export default {
   ContextMenuItem,
   ContextMenuLabel,
   ContextMenuShortcut,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <ContextMenu trigger={<div>Right-click this row</div>}>
   <ContextMenuLabel>Document</ContextMenuLabel>
@@ -91,7 +91,7 @@ export default {
   </ContextMenuItem>
   <ContextMenuItem value="rename">Rename</ContextMenuItem>
 </ContextMenu>`],
-      [`Checkbox item`, `import { ContextMenu, ContextMenuCheckboxItem } from "ui-library/react";
+      [`Checkbox item`, `import { ContextMenu, ContextMenuCheckboxItem } from "@nnavales/ui/react";
 
 <ContextMenu trigger={<div>Right-click the canvas</div>}>
   <ContextMenuCheckboxItem value="grid" defaultChecked>Show grid</ContextMenuCheckboxItem>
@@ -105,7 +105,7 @@ export default {
     ContextMenuItem,
     ContextMenuLabel,
     ContextMenuShortcut,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <ContextMenu>
@@ -117,7 +117,7 @@ export default {
   <ContextMenuItem value="rename">Rename</ContextMenuItem>
 </ContextMenu>`],
       [`Checkbox item`, `<script>
-  import { ContextMenu, ContextMenuCheckboxItem } from "ui-library/svelte";
+  import { ContextMenu, ContextMenuCheckboxItem } from "@nnavales/ui/svelte";
 </script>
 
 <ContextMenu>

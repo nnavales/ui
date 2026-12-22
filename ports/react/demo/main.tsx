@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { resolveToken } from "ui-library";
+import { resolveToken } from "@nnavales/ui";
 import "../../../system/dist/ui-library.css";
 import {
   Badge,
@@ -12,7 +12,7 @@ import {
   NativeSelect,
   Sidebar,
   SidebarGroup,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 import { Glyph } from "../src/icon.js";
 import { buildSections } from "./sections.tsx";
 

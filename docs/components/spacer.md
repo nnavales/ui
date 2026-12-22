@@ -27,7 +27,7 @@ Flexible empty space for flex layouts. It pushes siblings apart inside a Cluster
 ### React
 
 ```tsx
-import { Cluster, Spacer, Button } from "ui-library/react";
+import { Cluster, Spacer, Button } from "@nnavales/ui/react";
 
 <Cluster>
   <span>Title</span>
@@ -40,7 +40,7 @@ import { Cluster, Spacer, Button } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Cluster, Spacer, Button } from "ui-library/svelte";
+  import { Cluster, Spacer, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>
@@ -99,7 +99,7 @@ No framework-specific props, slots, events, or subcomponents.
 #### Header actions
 
 ```tsx
-import { Button, Cluster, Spacer } from "ui-library/react";
+import { Button, Cluster, Spacer } from "@nnavales/ui/react";
 
 <Cluster>
   <h2>Team members</h2>
@@ -111,7 +111,7 @@ import { Button, Cluster, Spacer } from "ui-library/react";
 #### Row between values
 
 ```tsx
-import { Cluster, Spacer } from "ui-library/react";
+import { Cluster, Spacer } from "@nnavales/ui/react";
 
 <Cluster>
   <span>Total</span>
@@ -126,7 +126,7 @@ import { Cluster, Spacer } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Cluster, Spacer } from "ui-library/svelte";
+  import { Button, Cluster, Spacer } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>
@@ -140,7 +140,7 @@ import { Cluster, Spacer } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Cluster, Spacer } from "ui-library/svelte";
+  import { Cluster, Spacer } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>

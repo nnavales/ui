@@ -17,25 +17,25 @@ CSS-only inline code on a subtle surface.
 ### Vanilla
 
 ```html
-<p>Run <code class="code-inline">npm install ui-library</code> to add the package.</p>
+<p>Run <code class="code-inline">npm install @nnavales/ui</code> to add the package.</p>
 ```
 
 ### React
 
 ```tsx
-import { CodeInline } from "ui-library/react";
+import { CodeInline } from "@nnavales/ui/react";
 
-<p>Run <CodeInline>npm install ui-library</CodeInline> to add the package.</p>
+<p>Run <CodeInline>npm install @nnavales/ui</CodeInline> to add the package.</p>
 ```
 
 ### Svelte
 
 ```svelte
 <script>
-  import { CodeInline } from "ui-library/svelte";
+  import { CodeInline } from "@nnavales/ui/svelte";
 </script>
 
-<p>Run <CodeInline>npm install ui-library</CodeInline> to add the package.</p>
+<p>Run <CodeInline>npm install @nnavales/ui</CodeInline> to add the package.</p>
 ```
 
 ## API
@@ -95,7 +95,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Token name
 
 ```tsx
-import { CodeInline } from "ui-library/react";
+import { CodeInline } from "@nnavales/ui/react";
 
 <p>Set <CodeInline>--u</CodeInline> to change the base scale.</p>
 ```
@@ -103,7 +103,7 @@ import { CodeInline } from "ui-library/react";
 #### File path
 
 ```tsx
-import { CodeInline } from "ui-library/react";
+import { CodeInline } from "@nnavales/ui/react";
 
 <p>Open <CodeInline>docs/RULES.md</CodeInline> for the full contract.</p>
 ```
@@ -114,7 +114,7 @@ import { CodeInline } from "ui-library/react";
 
 ```svelte
 <script>
-  import { CodeInline } from "ui-library/svelte";
+  import { CodeInline } from "@nnavales/ui/svelte";
 </script>
 
 <p>Set <CodeInline>--u</CodeInline> to change the base scale.</p>
@@ -124,7 +124,7 @@ import { CodeInline } from "ui-library/react";
 
 ```svelte
 <script>
-  import { CodeInline } from "ui-library/svelte";
+  import { CodeInline } from "@nnavales/ui/svelte";
 </script>
 
 <p>Open <CodeInline>docs/RULES.md</CodeInline> for the full contract.</p>

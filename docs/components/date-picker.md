@@ -33,7 +33,7 @@ the picker from scratch.
   </div>
 </div>
 <script type="module">
-  import { Popover, DatePicker } from "ui-library";
+  import { Popover, DatePicker } from "@nnavales/ui";
   Popover.init(document);
   DatePicker.init(document);
 </script>
@@ -42,7 +42,7 @@ the picker from scratch.
 ### React
 
 ```tsx
-import { DatePicker } from "ui-library/react";
+import { DatePicker } from "@nnavales/ui/react";
 
 <DatePicker label="Date" defaultValue="2026-03-12" />
 ```
@@ -51,7 +51,7 @@ import { DatePicker } from "ui-library/react";
 
 ```svelte
 <script>
-  import { DatePicker } from "ui-library/svelte";
+  import { DatePicker } from "@nnavales/ui/svelte";
 </script>
 
 <DatePicker label="Date" defaultValue="2026-03-12" />
@@ -156,7 +156,7 @@ import { DatePicker } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Popover, DatePicker } from "ui-library";
+  import { Popover, DatePicker } from "@nnavales/ui";
   Popover.init(document);
   DatePicker.init(document);
 </script>
@@ -179,7 +179,7 @@ import { DatePicker } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Popover, DatePicker } from "ui-library";
+  import { Popover, DatePicker } from "@nnavales/ui";
   Popover.init(document);
   DatePicker.init(document);
 </script>
@@ -190,7 +190,7 @@ import { DatePicker } from "ui-library/react";
 #### Date range with presets
 
 ```tsx
-import { DatePicker } from "ui-library/react";
+import { DatePicker } from "@nnavales/ui/react";
 
 <DatePicker
   label="Report period"
@@ -203,7 +203,7 @@ import { DatePicker } from "ui-library/react";
 #### With limits
 
 ```tsx
-import { DatePicker } from "ui-library/react";
+import { DatePicker } from "@nnavales/ui/react";
 
 <DatePicker
   label="Start date"
@@ -220,7 +220,7 @@ import { DatePicker } from "ui-library/react";
 
 ```svelte
 <script>
-  import { DatePicker } from "ui-library/svelte";
+  import { DatePicker } from "@nnavales/ui/svelte";
 </script>
 
 <DatePicker
@@ -235,7 +235,7 @@ import { DatePicker } from "ui-library/react";
 
 ```svelte
 <script>
-  import { DatePicker } from "ui-library/svelte";
+  import { DatePicker } from "@nnavales/ui/svelte";
 </script>
 
 <DatePicker

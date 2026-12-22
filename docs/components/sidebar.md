@@ -31,7 +31,7 @@ under a mounted sidebar by remounting it with a new key.
   </nav>
 </aside>
 <script type="module">
-  import { Sidebar } from "ui-library";
+  import { Sidebar } from "@nnavales/ui";
   Sidebar.init(document);
 </script>
 ```
@@ -39,7 +39,7 @@ under a mounted sidebar by remounting it with a new key.
 ### React
 
 ```tsx
-import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
+import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 <Sidebar>
   <SidebarGroup label="General" defaultExpanded>
@@ -53,7 +53,7 @@ import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/svelte";
+  import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/svelte";
 </script>
 
 <Sidebar title="Workspace">
@@ -204,7 +204,7 @@ Navigation link.
   <div class="sidebar-footer"><span class="caption">Maintained by the UI team</span></div>
 </aside>
 <script type="module">
-  import { Sidebar } from "ui-library";
+  import { Sidebar } from "@nnavales/ui";
   Sidebar.init(document);
 </script>
 ```
@@ -227,7 +227,7 @@ Navigation link.
   </nav>
 </aside>
 <script type="module">
-  import { Sidebar } from "ui-library";
+  import { Sidebar } from "@nnavales/ui";
   Sidebar.init(document);
 </script>
 ```
@@ -237,7 +237,7 @@ Navigation link.
 #### Multiple groups
 
 ```tsx
-import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
+import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 <Sidebar>
   <SidebarGroup label="General" defaultExpanded>
@@ -254,7 +254,7 @@ import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
 #### Collapsed second group
 
 ```tsx
-import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
+import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 <Sidebar>
   <SidebarGroup label="Guides">
@@ -270,7 +270,7 @@ import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/svelte";
+  import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/svelte";
 </script>
 
 <Sidebar title="Workspace">
@@ -289,7 +289,7 @@ import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/svelte";
+  import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/svelte";
 </script>
 
 <Sidebar title="Docs">

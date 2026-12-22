@@ -11,12 +11,12 @@ export default {
   minimal: {
     vanilla: `<label class="label" for="name">Name</label>
 <input class="input" id="name" type="text" placeholder="Your name">`,
-    react: `import { Input, Label } from "ui-library/react";
+    react: `import { Input, Label } from "@nnavales/ui/react";
 
 <Label htmlFor="name">Name</Label>
 <Input id="name" placeholder="Your name" />`,
     svelte: `<script>
-  import { Input, Label } from "ui-library/svelte";
+  import { Input, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="name">Name</Label>
@@ -29,23 +29,23 @@ export default {
       [`Small search input`, `<input class="input input-sm" type="search" placeholder="Search projects" aria-label="Search projects">`],
     ],
     react: [
-      [`Invalid input`, `import { Input, Label } from "ui-library/react";
+      [`Invalid input`, `import { Input, Label } from "@nnavales/ui/react";
 
 <Label htmlFor="email">Email</Label>
 <Input id="email" type="email" aria-invalid="true" defaultValue="not-an-email" />`],
-      [`Small search input`, `import { Input } from "ui-library/react";
+      [`Small search input`, `import { Input } from "@nnavales/ui/react";
 
 <Input size="sm" type="search" placeholder="Search projects" aria-label="Search projects" />`],
     ],
     svelte: [
       [`Invalid input`, `<script>
-  import { Input, Label } from "ui-library/svelte";
+  import { Input, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="email">Email</Label>
 <Input id="email" type="email" aria-invalid="true" defaultValue="not-an-email" />`],
       [`Small search input`, `<script>
-  import { Input } from "ui-library/svelte";
+  import { Input } from "@nnavales/ui/svelte";
 </script>
 
 <Input size="sm" type="search" placeholder="Search projects" aria-label="Search projects" />`],

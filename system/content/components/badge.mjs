@@ -10,11 +10,11 @@ export default {
   ],
   minimal: {
     vanilla: `<span class="badge">Active</span>`,
-    react: `import { Badge } from "ui-library/react";
+    react: `import { Badge } from "@nnavales/ui/react";
 
 <Badge>Active</Badge>`,
     svelte: `<script>
-  import { Badge } from "ui-library/svelte";
+  import { Badge } from "@nnavales/ui/svelte";
 </script>
 
 <Badge>Active</Badge>`,
@@ -25,14 +25,14 @@ export default {
       [`Custom badge`, `<span class="badge badge-custom">Beta</span>`],
     ],
     react: [
-      [`Custom badge`, `import { Badge } from "ui-library/react";
+      [`Custom badge`, `import { Badge } from "@nnavales/ui/react";
 
 <Badge custom>Beta</Badge>`],
       [`Link badge`, `<a className="badge" href="/releases">New release</a>`],
     ],
     svelte: [
       [`Custom badge`, `<script>
-  import { Badge } from "ui-library/svelte";
+  import { Badge } from "@nnavales/ui/svelte";
 </script>
 
 <Badge custom>Beta</Badge>`],

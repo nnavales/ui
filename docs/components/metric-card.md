@@ -31,7 +31,7 @@ dynamically rendered action buttons keep working.
 ### React
 
 ```tsx
-import { MetricCard } from "ui-library/react";
+import { MetricCard } from "@nnavales/ui/react";
 
 <MetricCard
   title="Revenue"
@@ -47,7 +47,7 @@ import { MetricCard } from "ui-library/react";
 
 ```svelte
 <script>
-  import { MetricCard } from "ui-library/svelte";
+  import { MetricCard } from "@nnavales/ui/svelte";
 </script>
 
 <MetricCard
@@ -159,7 +159,7 @@ import { MetricCard } from "ui-library/react";
 #### Downward trend with action
 
 ```tsx
-import { Button, MetricCard } from "ui-library/react";
+import { Button, MetricCard } from "@nnavales/ui/react";
 
 <MetricCard
   title="Churn"
@@ -175,7 +175,7 @@ import { Button, MetricCard } from "ui-library/react";
 #### Small card
 
 ```tsx
-import { MetricCard } from "ui-library/react";
+import { MetricCard } from "@nnavales/ui/react";
 
 <MetricCard size="sm" title="Open tickets" value="38" footerSeparated footer="Assigned to you" />
 ```
@@ -186,7 +186,7 @@ import { MetricCard } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, MetricCard } from "ui-library/svelte";
+  import { Button, MetricCard } from "@nnavales/ui/svelte";
 </script>
 
 <MetricCard
@@ -207,7 +207,7 @@ import { MetricCard } from "ui-library/react";
 
 ```svelte
 <script>
-  import { MetricCard } from "ui-library/svelte";
+  import { MetricCard } from "@nnavales/ui/svelte";
 </script>
 
 <MetricCard size="sm" title="Open tickets" value="38" footerSeparated footer="Assigned to you" />

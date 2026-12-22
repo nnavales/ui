@@ -6,8 +6,8 @@ import {
   Preview,
   Sidebar,
   Toc,
-} from "ui-library";
-import * as uiLibrary from "ui-library";
+} from "@nnavales/ui";
+import * as uiLibrary from "@nnavales/ui";
 import { Icons } from "../../../system/dist/esm/components/icon/icons.js";
 import { INLINE_EXAMPLES, STORY_FILES, storyLabel } from "./stories.ts";
 import { REACT_EXAMPLES, renderAutoReactExample } from "./native-react.tsx";
@@ -846,7 +846,7 @@ const mountComponentMatrix = async (
     if (generation !== exampleGeneration) return;
 
     if (componentName === "Button") {
-      const { Button: Btn } = await import("ui-library/react");
+      const { Button: Btn } = await import("@nnavales/ui/react");
       const variants = [
         { label: "Default", props: {} },
         { label: "Action", props: { variant: "action" } },

@@ -17,7 +17,7 @@ export default {
     <button class="btn btn-icon btn-ghost" type="button" aria-label="More actions">...</button>
   </div>
 </div>`,
-    react: `import { Button, Item } from "ui-library/react";
+    react: `import { Button, Item } from "@nnavales/ui/react";
 
 <Item
   icon="A"
@@ -26,7 +26,7 @@ export default {
   actions={<Button variant="ghost" icon aria-label="More actions">...</Button>}
 />`,
     svelte: `<script>
-  import { Button, Item } from "ui-library/svelte";
+  import { Button, Item } from "@nnavales/ui/svelte";
 </script>
 
 <Item
@@ -53,7 +53,7 @@ export default {
 </div>`],
     ],
     react: [
-      [`Linked item`, `import { Item } from "ui-library/react";
+      [`Linked item`, `import { Item } from "@nnavales/ui/react";
 
 <Item
   href="/projects/alpha"
@@ -61,13 +61,13 @@ export default {
   title="Alpha"
   description="Deployment dashboard"
 />`],
-      [`Item with media icon`, `import { Item } from "ui-library/react";
+      [`Item with media icon`, `import { Item } from "@nnavales/ui/react";
 
 <Item icon="?" title="Help center" description="Guides and answers" />`],
     ],
     svelte: [
       [`Linked item`, `<script>
-  import { Item } from "ui-library/svelte";
+  import { Item } from "@nnavales/ui/svelte";
 </script>
 
 <Item
@@ -77,7 +77,7 @@ export default {
   description="Deployment dashboard"
 />`],
       [`Item with media icon`, `<script>
-  import { Item } from "ui-library/svelte";
+  import { Item } from "@nnavales/ui/svelte";
 </script>
 
 <Item icon="?" title="Help center" description="Guides and answers" />`],

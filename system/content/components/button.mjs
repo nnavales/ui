@@ -10,11 +10,11 @@ export default {
   ],
   minimal: {
     vanilla: `<button class="btn btn-action" type="button">Save changes</button>`,
-    react: `import { Button } from "ui-library/react";
+    react: `import { Button } from "@nnavales/ui/react";
 
 <Button variant="action">Save changes</Button>`,
     svelte: `<script>
-  import { Button } from "ui-library/svelte";
+  import { Button } from "@nnavales/ui/svelte";
 </script>
 
 <Button variant="action">Save changes</Button>`,
@@ -27,21 +27,21 @@ export default {
       [`Destructive action`, `<button class="btn btn-destructive" type="button">Delete project</button>`],
     ],
     react: [
-      [`Icon button`, `import { Button } from "ui-library/react";
+      [`Icon button`, `import { Button } from "@nnavales/ui/react";
 
 <Button variant="ghost" icon aria-label="Search">?</Button>`],
-      [`Destructive action`, `import { Button } from "ui-library/react";
+      [`Destructive action`, `import { Button } from "@nnavales/ui/react";
 
 <Button variant="destructive">Delete project</Button>`],
     ],
     svelte: [
       [`Icon button`, `<script>
-  import { Button } from "ui-library/svelte";
+  import { Button } from "@nnavales/ui/svelte";
 </script>
 
 <Button variant="ghost" icon aria-label="Search">?</Button>`],
       [`Destructive action`, `<script>
-  import { Button } from "ui-library/svelte";
+  import { Button } from "@nnavales/ui/svelte";
 </script>
 
 <Button variant="destructive">Delete project</Button>`],

@@ -1,5 +1,5 @@
 // Document-only browser build: the `window.UI` subset a Doc page
-// needs, paired with `ui-library/pdf.css`. Prism, ECharts and Pele
+// needs, paired with `@nnavales/ui/pdf.css`. Prism, ECharts and Pele
 // stay sibling peers, loaded on first use exactly as in the full
 // bundle.
 import { AmbientBackground } from "./components/ambient-background/ambient-background.js";

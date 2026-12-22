@@ -28,7 +28,7 @@ Accordion with engine-owned height animation and ARIA wiring. Initial open state
   </div>
 </div>
 <script type="module">
-  import { Accordion } from "ui-library";
+  import { Accordion } from "@nnavales/ui";
   Accordion.init(document);
 </script>
 ```
@@ -36,7 +36,7 @@ Accordion with engine-owned height animation and ARIA wiring. Initial open state
 ### React
 
 ```tsx
-import { Accordion } from "ui-library/react";
+import { Accordion } from "@nnavales/ui/react";
 
 <Accordion
   items={[
@@ -50,7 +50,7 @@ import { Accordion } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Accordion } from "ui-library/svelte";
+  import { Accordion } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet one()}<p>First content</p>{/snippet}
@@ -141,7 +141,7 @@ import { Accordion } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Accordion } from "ui-library";
+  import { Accordion } from "@nnavales/ui";
   Accordion.init(document);
 </script>
 ```
@@ -160,7 +160,7 @@ import { Accordion } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Accordion } from "ui-library";
+  import { Accordion } from "@nnavales/ui";
   Accordion.init(document);
 </script>
 ```
@@ -171,7 +171,7 @@ import { Accordion } from "ui-library/react";
 
 ```tsx
 import { useState } from "react";
-import { Accordion } from "ui-library/react";
+import { Accordion } from "@nnavales/ui/react";
 
 export function SettingsAccordion() {
   const [open, setOpen] = useState<string | null>("billing");
@@ -191,7 +191,7 @@ export function SettingsAccordion() {
 #### Multiple open sections
 
 ```tsx
-import { Accordion } from "ui-library/react";
+import { Accordion } from "@nnavales/ui/react";
 
 <Accordion
   multiple
@@ -209,7 +209,7 @@ import { Accordion } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Accordion } from "ui-library/svelte";
+  import { Accordion } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet billing()}<p>Manage invoices and payment methods.</p>{/snippet}
@@ -229,7 +229,7 @@ import { Accordion } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Accordion } from "ui-library/svelte";
+  import { Accordion } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet active()}<p>Pro plan, billed yearly.</p>{/snippet}

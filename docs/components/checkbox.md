@@ -24,7 +24,7 @@ for the wrapped-label pattern from the stories.
 ### React
 
 ```tsx
-import { Checkbox, Label } from "ui-library/react";
+import { Checkbox, Label } from "@nnavales/ui/react";
 
 <Label><Checkbox /> Accept terms</Label>
 ```
@@ -33,7 +33,7 @@ import { Checkbox, Label } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Checkbox, Label } from "ui-library/svelte";
+  import { Checkbox, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Checkbox /> Accept terms</Label>
@@ -93,7 +93,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Checked and disabled
 
 ```tsx
-import { Checkbox, Label } from "ui-library/react";
+import { Checkbox, Label } from "@nnavales/ui/react";
 
 <Label><Checkbox defaultChecked /> Weekly summary</Label>
 <Label><Checkbox disabled /> Managed by your team</Label>
@@ -102,7 +102,7 @@ import { Checkbox, Label } from "ui-library/react";
 #### Group of options
 
 ```tsx
-import { Checkbox, Field, Label } from "ui-library/react";
+import { Checkbox, Field, Label } from "@nnavales/ui/react";
 
 <Field title="Notifications">
   <Label><Checkbox defaultChecked /> Product updates</Label>
@@ -116,7 +116,7 @@ import { Checkbox, Field, Label } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Checkbox, Label } from "ui-library/svelte";
+  import { Checkbox, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Checkbox defaultChecked /> Weekly summary</Label>
@@ -127,7 +127,7 @@ import { Checkbox, Field, Label } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Checkbox, Field, Label } from "ui-library/svelte";
+  import { Checkbox, Field, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Notifications">

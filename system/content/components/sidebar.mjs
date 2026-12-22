@@ -22,10 +22,10 @@ export default {
   </nav>
 </aside>
 <script type="module">
-  import { Sidebar } from "ui-library";
+  import { Sidebar } from "@nnavales/ui";
   Sidebar.init(document);
 </script>`,
-    react: `import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
+    react: `import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 <Sidebar>
   <SidebarGroup label="General" defaultExpanded>
@@ -34,7 +34,7 @@ export default {
   </SidebarGroup>
 </Sidebar>`,
     svelte: `<script>
-  import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/svelte";
+  import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/svelte";
 </script>
 
 <Sidebar title="Workspace">
@@ -60,7 +60,7 @@ export default {
   <div class="sidebar-footer"><span class="caption">Maintained by the UI team</span></div>
 </aside>
 <script type="module">
-  import { Sidebar } from "ui-library";
+  import { Sidebar } from "@nnavales/ui";
   Sidebar.init(document);
 </script>`],
       [`Actions in header`, `<aside class="sidebar">
@@ -78,12 +78,12 @@ export default {
   </nav>
 </aside>
 <script type="module">
-  import { Sidebar } from "ui-library";
+  import { Sidebar } from "@nnavales/ui";
   Sidebar.init(document);
 </script>`],
     ],
     react: [
-      [`Multiple groups`, `import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
+      [`Multiple groups`, `import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 <Sidebar>
   <SidebarGroup label="General" defaultExpanded>
@@ -95,7 +95,7 @@ export default {
     <SidebarLink href="/settings/team">Team</SidebarLink>
   </SidebarGroup>
 </Sidebar>`],
-      [`Collapsed second group`, `import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/react";
+      [`Collapsed second group`, `import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 <Sidebar>
   <SidebarGroup label="Guides">
@@ -106,7 +106,7 @@ export default {
     ],
     svelte: [
       [`Multiple groups`, `<script>
-  import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/svelte";
+  import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/svelte";
 </script>
 
 <Sidebar title="Workspace">
@@ -120,7 +120,7 @@ export default {
   </SidebarGroup>
 </Sidebar>`],
       [`Collapsed second group`, `<script>
-  import { Sidebar, SidebarGroup, SidebarLink } from "ui-library/svelte";
+  import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/svelte";
 </script>
 
 <Sidebar title="Docs">

@@ -11,7 +11,7 @@ export default {
   minimal: {
     vanilla: `<div id="revenue"></div>
 <script type="module">
-  import { Chart } from "ui-library";
+  import { Chart } from "@nnavales/ui";
   Chart.mount(document.getElementById("revenue"), {
     preset: "bar",
     data: { labels: ["Q1", "Q2", "Q3", "Q4"], series: [{ name: "Revenue", data: [42, 58, 71, 64] }] },
@@ -19,7 +19,7 @@ export default {
     legend: true,
   });
 </script>`,
-    react: `import { Chart } from "ui-library/react";
+    react: `import { Chart } from "@nnavales/ui/react";
 
 <Chart
   config={{
@@ -30,7 +30,7 @@ export default {
   }}
 />`,
     svelte: `<script>
-  import { Chart } from "ui-library/svelte";
+  import { Chart } from "@nnavales/ui/svelte";
 
   const config = {
     preset: "bar",
@@ -46,7 +46,7 @@ export default {
     vanilla: [
       [`Line chart with expand`, `<div id="sessions"></div>
 <script type="module">
-  import { Chart } from "ui-library";
+  import { Chart } from "@nnavales/ui";
   Chart.mount(document.getElementById("sessions"), {
     preset: "line",
     data: { labels: ["Jan", "Feb", "Mar", "Apr"], series: [{ name: "Sessions", data: [18, 24, 21, 32] }] },
@@ -57,7 +57,7 @@ export default {
 </script>`],
       [`Pie chart with labels`, `<div id="traffic"></div>
 <script type="module">
-  import { Chart } from "ui-library";
+  import { Chart } from "@nnavales/ui";
   Chart.mount(document.getElementById("traffic"), {
     preset: "pie",
     data: {
@@ -74,7 +74,7 @@ export default {
 </script>`],
     ],
     react: [
-      [`Line chart with expand`, `import { Chart } from "ui-library/react";
+      [`Line chart with expand`, `import { Chart } from "@nnavales/ui/react";
 
 <Chart
   config={{
@@ -86,7 +86,7 @@ export default {
   }}
   canvasStyle={{ minHeight: "280px" }}
 />`],
-      [`Pie chart with labels`, `import { Chart } from "ui-library/react";
+      [`Pie chart with labels`, `import { Chart } from "@nnavales/ui/react";
 
 <Chart
   config={{
@@ -106,7 +106,7 @@ export default {
     ],
     svelte: [
       [`Line chart with expand`, `<script>
-  import { Chart } from "ui-library/svelte";
+  import { Chart } from "@nnavales/ui/svelte";
 </script>
 
 <Chart config={{
@@ -117,7 +117,7 @@ export default {
   legend: true,
 }} canvasStyle="min-height: 280px" />`],
       [`Pie chart with labels`, `<script>
-  import { Chart } from "ui-library/svelte";
+  import { Chart } from "@nnavales/ui/svelte";
 </script>
 
 <Chart config={{

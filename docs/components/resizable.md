@@ -23,7 +23,7 @@ Split panels separated by draggable handles. Drag a handle, or focus it and use 
   <div class="resizable-panel" data-default-size="60"><p>Right panel</p></div>
 </div>
 <script type="module">
-  import { Resizable } from "ui-library";
+  import { Resizable } from "@nnavales/ui";
   Resizable.init(document);
 </script>
 ```
@@ -31,7 +31,7 @@ Split panels separated by draggable handles. Drag a handle, or focus it and use 
 ### React
 
 ```tsx
-import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/react";
+import { ResizableGroup, ResizableHandle, ResizablePanel } from "@nnavales/ui/react";
 
 <ResizableGroup style={{ height: "12rem" }}>
   <ResizablePanel defaultSize={40}><p>Left panel</p></ResizablePanel>
@@ -44,7 +44,7 @@ import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/reac
 
 ```svelte
 <script>
-  import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/svelte";
+  import { ResizableGroup, ResizableHandle, ResizablePanel } from "@nnavales/ui/svelte";
 </script>
 
 <ResizableGroup style="height: 12rem">
@@ -175,7 +175,7 @@ Drag handle.
   <div class="resizable-panel" data-default-size="65"><p>Bottom panel</p></div>
 </div>
 <script type="module">
-  import { Resizable } from "ui-library";
+  import { Resizable } from "@nnavales/ui";
   Resizable.init(document);
 </script>
 ```
@@ -191,7 +191,7 @@ Drag handle.
   <div class="resizable-panel" data-default-size="25"><p>Preview</p></div>
 </div>
 <script type="module">
-  import { Resizable } from "ui-library";
+  import { Resizable } from "@nnavales/ui";
   Resizable.init(document);
 </script>
 ```
@@ -201,7 +201,7 @@ Drag handle.
 #### Vertical split
 
 ```tsx
-import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/react";
+import { ResizableGroup, ResizableHandle, ResizablePanel } from "@nnavales/ui/react";
 
 <ResizableGroup vertical style={{ height: "20rem" }}>
   <ResizablePanel defaultSize={35}><p>Top panel</p></ResizablePanel>
@@ -213,7 +213,7 @@ import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/reac
 #### Three panels
 
 ```tsx
-import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/react";
+import { ResizableGroup, ResizableHandle, ResizablePanel } from "@nnavales/ui/react";
 
 <ResizableGroup style={{ height: "12rem" }}>
   <ResizablePanel defaultSize={25}><p>Sidebar</p></ResizablePanel>
@@ -230,7 +230,7 @@ import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/reac
 
 ```svelte
 <script>
-  import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/svelte";
+  import { ResizableGroup, ResizableHandle, ResizablePanel } from "@nnavales/ui/svelte";
 </script>
 
 <ResizableGroup vertical style="height: 20rem">
@@ -244,7 +244,7 @@ import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/reac
 
 ```svelte
 <script>
-  import { ResizableGroup, ResizableHandle, ResizablePanel } from "ui-library/svelte";
+  import { ResizableGroup, ResizableHandle, ResizablePanel } from "@nnavales/ui/svelte";
 </script>
 
 <ResizableGroup style="height: 12rem">

@@ -30,7 +30,7 @@ Row item with media, title and actions. Use an anchor with .item-link for the in
 ### React
 
 ```tsx
-import { Button, Item } from "ui-library/react";
+import { Button, Item } from "@nnavales/ui/react";
 
 <Item
   icon="A"
@@ -44,7 +44,7 @@ import { Button, Item } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Item } from "ui-library/svelte";
+  import { Button, Item } from "@nnavales/ui/svelte";
 </script>
 
 <Item
@@ -136,7 +136,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Linked item
 
 ```tsx
-import { Item } from "ui-library/react";
+import { Item } from "@nnavales/ui/react";
 
 <Item
   href="/projects/alpha"
@@ -149,7 +149,7 @@ import { Item } from "ui-library/react";
 #### Item with media icon
 
 ```tsx
-import { Item } from "ui-library/react";
+import { Item } from "@nnavales/ui/react";
 
 <Item icon="?" title="Help center" description="Guides and answers" />
 ```
@@ -160,7 +160,7 @@ import { Item } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Item } from "ui-library/svelte";
+  import { Item } from "@nnavales/ui/svelte";
 </script>
 
 <Item
@@ -175,7 +175,7 @@ import { Item } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Item } from "ui-library/svelte";
+  import { Item } from "@nnavales/ui/svelte";
 </script>
 
 <Item icon="?" title="Help center" description="Guides and answers" />

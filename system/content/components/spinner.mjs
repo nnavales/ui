@@ -10,11 +10,11 @@ export default {
   ],
   minimal: {
     vanilla: `<span class="spinner" role="status" aria-label="Loading"></span>`,
-    react: `import { Spinner } from "ui-library/react";
+    react: `import { Spinner } from "@nnavales/ui/react";
 
 <Spinner aria-label="Loading" />`,
     svelte: `<script>
-  import { Spinner } from "ui-library/svelte";
+  import { Spinner } from "@nnavales/ui/svelte";
 </script>
 
 <Spinner aria-label="Loading" />`,
@@ -25,21 +25,21 @@ export default {
       [`Large spinner`, `<div class="center"><span class="spinner spinner-lg" role="status" aria-label="Loading results"></span></div>`],
     ],
     react: [
-      [`Small inline spinner`, `import { Cluster, Spinner } from "ui-library/react";
+      [`Small inline spinner`, `import { Cluster, Spinner } from "@nnavales/ui/react";
 
 <Cluster><Spinner size="sm" aria-label="Saving" /> Saving changes</Cluster>`],
-      [`Large spinner`, `import { Center, Spinner } from "ui-library/react";
+      [`Large spinner`, `import { Center, Spinner } from "@nnavales/ui/react";
 
 <Center><Spinner size="lg" aria-label="Loading results" /></Center>`],
     ],
     svelte: [
       [`Small inline spinner`, `<script>
-  import { Cluster, Spinner } from "ui-library/svelte";
+  import { Cluster, Spinner } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster><Spinner size="sm" aria-label="Saving" /> Saving changes</Cluster>`],
       [`Large spinner`, `<script>
-  import { Center, Spinner } from "ui-library/svelte";
+  import { Center, Spinner } from "@nnavales/ui/svelte";
 </script>
 
 <Center><Spinner size="lg" aria-label="Loading results" /></Center>`],

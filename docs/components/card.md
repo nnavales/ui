@@ -30,7 +30,7 @@ Presentational card with image, header, content and footer slots.
 ### React
 
 ```tsx
-import { Card, Button } from "ui-library/react";
+import { Card, Button } from "@nnavales/ui/react";
 
 <Card
   title="Project status"
@@ -45,7 +45,7 @@ import { Card, Button } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Card, Button } from "ui-library/svelte";
+  import { Card, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Card title="Project status" description="Last updated today.">
@@ -162,7 +162,7 @@ import { Card, Button } from "ui-library/react";
 #### Interactive card
 
 ```tsx
-import { Card } from "ui-library/react";
+import { Card } from "@nnavales/ui/react";
 
 <a className="card card-interactive card-cover" href="/projects/alpha">
   <Card
@@ -180,7 +180,7 @@ import { Card } from "ui-library/react";
 #### Compact card with action
 
 ```tsx
-import { Button, Card } from "ui-library/react";
+import { Button, Card } from "@nnavales/ui/react";
 
 <Card
   size="compact"
@@ -198,7 +198,7 @@ import { Button, Card } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Card } from "ui-library/svelte";
+  import { Card } from "@nnavales/ui/svelte";
 </script>
 
 <a class="card card-interactive card-cover" href="/projects/alpha">
@@ -218,7 +218,7 @@ import { Button, Card } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Card } from "ui-library/svelte";
+  import { Button, Card } from "@nnavales/ui/svelte";
 </script>
 
 <Card size="compact" title="Invoice 1042" footerSeparated>

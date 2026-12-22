@@ -24,7 +24,7 @@ CSS-only label. Associate it with a control through for/htmlFor or by wrapping t
 ### React
 
 ```tsx
-import { Input, Label } from "ui-library/react";
+import { Input, Label } from "@nnavales/ui/react";
 
 <Label htmlFor="email">Email</Label>
 <Input id="email" type="email" />
@@ -34,7 +34,7 @@ import { Input, Label } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Input, Label } from "ui-library/svelte";
+  import { Input, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="email">Email</Label>
@@ -96,7 +96,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Required label
 
 ```tsx
-import { Input, Label } from "ui-library/react";
+import { Input, Label } from "@nnavales/ui/react";
 
 <Label htmlFor="email" required>Email</Label>
 <Input id="email" type="email" required />
@@ -105,7 +105,7 @@ import { Input, Label } from "ui-library/react";
 #### Wrapped checkbox
 
 ```tsx
-import { Checkbox, Label } from "ui-library/react";
+import { Checkbox, Label } from "@nnavales/ui/react";
 
 <Label><Checkbox defaultChecked /> Accept terms</Label>
 ```
@@ -116,7 +116,7 @@ import { Checkbox, Label } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Input, Label } from "ui-library/svelte";
+  import { Input, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="email" required>Email</Label>
@@ -127,7 +127,7 @@ import { Checkbox, Label } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Checkbox, Label } from "ui-library/svelte";
+  import { Checkbox, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Checkbox defaultChecked /> Accept terms</Label>

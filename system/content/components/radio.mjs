@@ -11,12 +11,12 @@ export default {
   minimal: {
     vanilla: `<label class="label"><input class="radio" type="radio" name="plan" checked> Basic</label>
 <label class="label"><input class="radio" type="radio" name="plan"> Pro</label>`,
-    react: `import { Label, Radio } from "ui-library/react";
+    react: `import { Label, Radio } from "@nnavales/ui/react";
 
 <Label><Radio name="plan" defaultChecked /> Basic</Label>
 <Label><Radio name="plan" /> Pro</Label>`,
     svelte: `<script>
-  import { Label, Radio } from "ui-library/svelte";
+  import { Label, Radio } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Radio name="plan" defaultChecked /> Basic</Label>
@@ -34,20 +34,20 @@ export default {
 <label class="label"><input class="radio" type="radio" name="seat" disabled> Enterprise seat</label>`],
     ],
     react: [
-      [`Fieldset group`, `import { Field, Label, Radio } from "ui-library/react";
+      [`Fieldset group`, `import { Field, Label, Radio } from "@nnavales/ui/react";
 
 <Field title="Billing period" description="Choose how often you pay.">
   <Label><Radio name="period" defaultChecked /> Monthly</Label>
   <Label><Radio name="period" /> Yearly</Label>
 </Field>`],
-      [`Disabled option`, `import { Label, Radio } from "ui-library/react";
+      [`Disabled option`, `import { Label, Radio } from "@nnavales/ui/react";
 
 <Label><Radio name="seat" defaultChecked /> Standard seat</Label>
 <Label><Radio name="seat" disabled /> Enterprise seat</Label>`],
     ],
     svelte: [
       [`Fieldset group`, `<script>
-  import { Field, Label, Radio } from "ui-library/svelte";
+  import { Field, Label, Radio } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Billing period" description="Choose how often you pay.">
@@ -55,7 +55,7 @@ export default {
   <Label><Radio name="period" /> Yearly</Label>
 </Field>`],
       [`Disabled option`, `<script>
-  import { Label, Radio } from "ui-library/svelte";
+  import { Label, Radio } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Radio name="seat" defaultChecked /> Standard seat</Label>

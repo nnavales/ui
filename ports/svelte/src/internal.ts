@@ -31,7 +31,7 @@ export type UiActionParams<TController extends ComponentController> = {
   remountKey?: unknown;
 };
 
-export type PeerModuleSpecifier = "ui-library/echarts.js" | "ui-library/prism.js";
+export type PeerModuleSpecifier = "@nnavales/ui/echarts.js" | "@nnavales/ui/prism.js";
 
 const peerLoads = new Map<PeerModuleSpecifier, Promise<void>>();
 
@@ -54,9 +54,9 @@ export function loadPeerModule(
         // bundlers, which would leave a bare import the browser cannot
         // resolve. Each branch loads through the package subpath.
         const peerModule: unknown =
-          specifier === "ui-library/echarts.js"
-            ? await import("ui-library/echarts.js")
-            : await import("ui-library/prism.js");
+          specifier === "@nnavales/ui/echarts.js"
+            ? await import("@nnavales/ui/echarts.js")
+            : await import("@nnavales/ui/prism.js");
         const globals = window as unknown as Record<string, unknown>;
         if (globals[globalName] === undefined) {
           const candidate =

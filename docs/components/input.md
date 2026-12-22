@@ -24,7 +24,7 @@ CSS-only native input. Invalid styling follows `aria-invalid` or `:user-invalid`
 ### React
 
 ```tsx
-import { Input, Label } from "ui-library/react";
+import { Input, Label } from "@nnavales/ui/react";
 
 <Label htmlFor="name">Name</Label>
 <Input id="name" placeholder="Your name" />
@@ -34,7 +34,7 @@ import { Input, Label } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Input, Label } from "ui-library/svelte";
+  import { Input, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="name">Name</Label>
@@ -95,7 +95,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Invalid input
 
 ```tsx
-import { Input, Label } from "ui-library/react";
+import { Input, Label } from "@nnavales/ui/react";
 
 <Label htmlFor="email">Email</Label>
 <Input id="email" type="email" aria-invalid="true" defaultValue="not-an-email" />
@@ -104,7 +104,7 @@ import { Input, Label } from "ui-library/react";
 #### Small search input
 
 ```tsx
-import { Input } from "ui-library/react";
+import { Input } from "@nnavales/ui/react";
 
 <Input size="sm" type="search" placeholder="Search projects" aria-label="Search projects" />
 ```
@@ -115,7 +115,7 @@ import { Input } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Input, Label } from "ui-library/svelte";
+  import { Input, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="email">Email</Label>
@@ -126,7 +126,7 @@ import { Input } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Input } from "ui-library/svelte";
+  import { Input } from "@nnavales/ui/svelte";
 </script>
 
 <Input size="sm" type="search" placeholder="Search projects" aria-label="Search projects" />

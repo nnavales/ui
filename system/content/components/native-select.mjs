@@ -15,10 +15,10 @@ export default {
   <option value="gba">Buenos Aires</option>
 </select>
 <script type="module">
-  import { NativeSelect } from "ui-library";
+  import { NativeSelect } from "@nnavales/ui";
   NativeSelect.init(document);
 </script>`,
-    react: `import { Label, NativeSelect } from "ui-library/react";
+    react: `import { Label, NativeSelect } from "@nnavales/ui/react";
 
 <Label htmlFor="city">City</Label>
 <NativeSelect
@@ -29,7 +29,7 @@ export default {
   ]}
 />`,
     svelte: `<script>
-  import { Label, NativeSelect } from "ui-library/svelte";
+  import { Label, NativeSelect } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="city">City</Label>
@@ -49,7 +49,7 @@ export default {
   <option value="pro">Pro</option>
 </select>
 <script type="module">
-  import { NativeSelect } from "ui-library";
+  import { NativeSelect } from "@nnavales/ui";
   NativeSelect.init(document);
 </script>`],
       [`Small select with children`, `<select class="native-select native-select-sm" aria-label="Sort order">
@@ -57,12 +57,12 @@ export default {
   <option value="old">Oldest</option>
 </select>
 <script type="module">
-  import { NativeSelect } from "ui-library";
+  import { NativeSelect } from "@nnavales/ui";
   NativeSelect.init(document);
 </script>`],
     ],
     react: [
-      [`Invalid select`, `import { Label, NativeSelect } from "ui-library/react";
+      [`Invalid select`, `import { Label, NativeSelect } from "@nnavales/ui/react";
 
 <Label htmlFor="plan">Plan</Label>
 <NativeSelect
@@ -74,7 +74,7 @@ export default {
     { value: "team", label: "Team" },
   ]}
 />`],
-      [`Small select with children`, `import { NativeSelect } from "ui-library/react";
+      [`Small select with children`, `import { NativeSelect } from "@nnavales/ui/react";
 
 <NativeSelect size="sm" aria-label="Sort order" defaultValue="new">
   <option value="new">Newest</option>
@@ -83,7 +83,7 @@ export default {
     ],
     svelte: [
       [`Invalid select`, `<script>
-  import { Label, NativeSelect } from "ui-library/svelte";
+  import { Label, NativeSelect } from "@nnavales/ui/svelte";
 </script>
 
 <Label htmlFor="plan">Plan</Label>
@@ -97,7 +97,7 @@ export default {
   ]}
 />`],
       [`Small select with children`, `<script>
-  import { NativeSelect } from "ui-library/svelte";
+  import { NativeSelect } from "@nnavales/ui/svelte";
 </script>
 
 <NativeSelect size="sm" aria-label="Sort order" defaultValue="new">

@@ -25,7 +25,7 @@ anchor with class `btn btn-link` in markup instead.
 ### React
 
 ```tsx
-import { Button } from "ui-library/react";
+import { Button } from "@nnavales/ui/react";
 
 <Button variant="action">Save changes</Button>
 ```
@@ -34,7 +34,7 @@ import { Button } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button } from "ui-library/svelte";
+  import { Button } from "@nnavales/ui/svelte";
 </script>
 
 <Button variant="action">Save changes</Button>
@@ -116,7 +116,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Icon button
 
 ```tsx
-import { Button } from "ui-library/react";
+import { Button } from "@nnavales/ui/react";
 
 <Button variant="ghost" icon aria-label="Search">?</Button>
 ```
@@ -124,7 +124,7 @@ import { Button } from "ui-library/react";
 #### Destructive action
 
 ```tsx
-import { Button } from "ui-library/react";
+import { Button } from "@nnavales/ui/react";
 
 <Button variant="destructive">Delete project</Button>
 ```
@@ -135,7 +135,7 @@ import { Button } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button } from "ui-library/svelte";
+  import { Button } from "@nnavales/ui/svelte";
 </script>
 
 <Button variant="ghost" icon aria-label="Search">?</Button>
@@ -145,7 +145,7 @@ import { Button } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button } from "ui-library/svelte";
+  import { Button } from "@nnavales/ui/svelte";
 </script>
 
 <Button variant="destructive">Delete project</Button>

@@ -19,7 +19,7 @@ Transient stacked notifications. Show a message with Toast.show(options) and dis
 ```html
 <button class="btn" id="save-profile" type="button">Save profile</button>
 <script type="module">
-  import { Toast } from "ui-library";
+  import { Toast } from "@nnavales/ui";
   document.getElementById("save-profile").addEventListener("click", () => {
     Toast.show({ type: "success", title: "Saved", description: "Your profile has been updated." });
   });
@@ -29,7 +29,7 @@ Transient stacked notifications. Show a message with Toast.show(options) and dis
 ### React
 
 ```tsx
-import { Button, Toast } from "ui-library/react";
+import { Button, Toast } from "@nnavales/ui/react";
 
 <Button onClick={() => Toast.show({ type: "success", title: "Saved" })}>Save profile</Button>
 ```
@@ -38,7 +38,7 @@ import { Button, Toast } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Toast } from "ui-library/svelte";
+  import { Button, Toast } from "@nnavales/ui/svelte";
 </script>
 
 <Button onclick={() => Toast.show({ type: "success", title: "Saved" })}>Save profile</Button>
@@ -108,7 +108,7 @@ import { Button, Toast } from "ui-library/react";
 
 ```html
 <script type="module">
-  import { Toast } from "ui-library";
+  import { Toast } from "@nnavales/ui";
   Toast.show({
     type: "info",
     title: "Message archived",
@@ -122,7 +122,7 @@ import { Button, Toast } from "ui-library/react";
 
 ```html
 <script type="module">
-  import { Toast } from "ui-library";
+  import { Toast } from "@nnavales/ui";
   const id = Toast.show({ title: "Upload started", duration: null });
   Toast.update(id, { title: "Upload complete", type: "success", duration: 3000 });
 </script>
@@ -133,7 +133,7 @@ import { Button, Toast } from "ui-library/react";
 #### Error toast
 
 ```tsx
-import { Button, Toast } from "ui-library/react";
+import { Button, Toast } from "@nnavales/ui/react";
 
 <Button onClick={() => Toast.show({ type: "error", title: "Upload failed", description: "Check your connection and try again." })}>
   Upload
@@ -143,7 +143,7 @@ import { Button, Toast } from "ui-library/react";
 #### Toast with action
 
 ```tsx
-import { Toast } from "ui-library/react";
+import { Toast } from "@nnavales/ui/react";
 
 Toast.show({
   type: "info",
@@ -159,7 +159,7 @@ Toast.show({
 
 ```svelte
 <script>
-  import { Button, Toast } from "ui-library/svelte";
+  import { Button, Toast } from "@nnavales/ui/svelte";
 </script>
 
 <Button onclick={() => Toast.show({ type: "error", title: "Upload failed", description: "Check your connection and try again." })}>
@@ -171,7 +171,7 @@ Toast.show({
 
 ```svelte
 <script>
-  import { Toast } from "ui-library/svelte";
+  import { Toast } from "@nnavales/ui/svelte";
 
   Toast.show({
     type: "info",

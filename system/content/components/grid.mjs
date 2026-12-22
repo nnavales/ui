@@ -14,7 +14,7 @@ export default {
   <div>Second tile</div>
   <div>Third tile</div>
 </div>`,
-    react: `import { Grid } from "ui-library/react";
+    react: `import { Grid } from "@nnavales/ui/react";
 
 <Grid>
   <div>First tile</div>
@@ -22,7 +22,7 @@ export default {
   <div>Third tile</div>
 </Grid>`,
     svelte: `<script>
-  import { Grid } from "ui-library/svelte";
+  import { Grid } from "@nnavales/ui/svelte";
 </script>
 
 <Grid>
@@ -45,14 +45,14 @@ export default {
 </div>`],
     ],
     react: [
-      [`Three columns`, `import { Grid } from "ui-library/react";
+      [`Three columns`, `import { Grid } from "@nnavales/ui/react";
 
 <Grid gap={4} minColumnWidth="calc(var(--u) * 60)" maxColumns={3}>
   <div>First tile</div>
   <div>Second tile</div>
   <div>Third tile</div>
 </Grid>`],
-      [`Compact gap`, `import { Grid } from "ui-library/react";
+      [`Compact gap`, `import { Grid } from "@nnavales/ui/react";
 
 <Grid gap={2}>
   <button className="btn">One</button>
@@ -62,7 +62,7 @@ export default {
     ],
     svelte: [
       [`Three columns`, `<script>
-  import { Grid } from "ui-library/svelte";
+  import { Grid } from "@nnavales/ui/svelte";
 </script>
 
 <Grid gap={4} minColumnWidth="calc(var(--u) * 60)" maxColumns={3}>
@@ -71,7 +71,7 @@ export default {
   <div>Third tile</div>
 </Grid>`],
       [`Compact gap`, `<script>
-  import { Grid } from "ui-library/svelte";
+  import { Grid } from "@nnavales/ui/svelte";
 </script>
 
 <Grid gap={2}>

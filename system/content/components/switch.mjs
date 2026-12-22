@@ -10,11 +10,11 @@ export default {
   ],
   minimal: {
     vanilla: `<label class="label"><input class="switch" type="checkbox" role="switch"> Notifications</label>`,
-    react: `import { Label, Switch } from "ui-library/react";
+    react: `import { Label, Switch } from "@nnavales/ui/react";
 
 <Label><Switch role="switch" /> Notifications</Label>`,
     svelte: `<script>
-  import { Label, Switch } from "ui-library/svelte";
+  import { Label, Switch } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Switch role="switch" /> Notifications</Label>`,
@@ -32,11 +32,11 @@ export default {
 </div>`],
     ],
     react: [
-      [`Checked and disabled`, `import { Label, Switch } from "ui-library/react";
+      [`Checked and disabled`, `import { Label, Switch } from "@nnavales/ui/react";
 
 <Label><Switch role="switch" defaultChecked /> Dark mode</Label>
 <Label><Switch role="switch" disabled /> Managed by your team</Label>`],
-      [`Setting row`, `import { Field, Switch } from "ui-library/react";
+      [`Setting row`, `import { Field, Switch } from "@nnavales/ui/react";
 
 <Field title="Product updates" htmlFor="updates" description="Receive a weekly summary." horizontal>
   <Switch id="updates" role="switch" defaultChecked />
@@ -44,13 +44,13 @@ export default {
     ],
     svelte: [
       [`Checked and disabled`, `<script>
-  import { Label, Switch } from "ui-library/svelte";
+  import { Label, Switch } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Switch role="switch" defaultChecked /> Dark mode</Label>
 <Label><Switch role="switch" disabled /> Managed by your team</Label>`],
       [`Setting row`, `<script>
-  import { Field, Switch } from "ui-library/svelte";
+  import { Field, Switch } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Product updates" htmlFor="updates" description="Receive a weekly summary." horizontal>

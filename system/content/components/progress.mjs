@@ -17,14 +17,14 @@ export default {
   <progress class="progress" value="45" max="100"></progress>
 </div>
 <script type="module">
-  import { Progress } from "ui-library";
+  import { Progress } from "@nnavales/ui";
   Progress.init(document);
 </script>`,
-    react: `import { Progress } from "ui-library/react";
+    react: `import { Progress } from "@nnavales/ui/react";
 
 <Progress label="Upload progress" defaultValue={45} />`,
     svelte: `<script>
-  import { Progress } from "ui-library/svelte";
+  import { Progress } from "@nnavales/ui/svelte";
 </script>
 
 <Progress label="Upload progress" defaultValue={45} />`,
@@ -39,7 +39,7 @@ export default {
   <progress class="progress" value="20" max="100"></progress>
 </div>
 <script type="module">
-  import { Progress } from "ui-library";
+  import { Progress } from "@nnavales/ui";
   Progress.init(document);
   const controller = Progress.of(document.getElementById("upload-progress"));
   controller?.setValue(70);
@@ -51,26 +51,26 @@ export default {
   <progress class="progress" value="60" max="100"></progress>
 </div>
 <script type="module">
-  import { Progress } from "ui-library";
+  import { Progress } from "@nnavales/ui";
   Progress.init(document);
 </script>`],
     ],
     react: [
-      [`No value output`, `import { Progress } from "ui-library/react";
+      [`No value output`, `import { Progress } from "@nnavales/ui/react";
 
 <Progress label="Preparing workspace" defaultValue={60} showValue={false} />`],
-      [`Custom maximum`, `import { Progress } from "ui-library/react";
+      [`Custom maximum`, `import { Progress } from "@nnavales/ui/react";
 
 <Progress label="Steps" defaultValue={3} max={5} onValueChange={(detail) => console.log(detail.value)} />`],
     ],
     svelte: [
       [`No value output`, `<script>
-  import { Progress } from "ui-library/svelte";
+  import { Progress } from "@nnavales/ui/svelte";
 </script>
 
 <Progress label="Preparing workspace" defaultValue={60} showValue={false} />`],
       [`Custom maximum`, `<script>
-  import { Progress } from "ui-library/svelte";
+  import { Progress } from "@nnavales/ui/svelte";
 </script>
 
 <Progress label="Steps" defaultValue={3} max={5} onValueChange={(detail) => console.log(detail.value)} />`],

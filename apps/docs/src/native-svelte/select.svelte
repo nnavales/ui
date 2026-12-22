@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Select } from "ui-library/svelte";
+  import { Select } from "@nnavales/ui/svelte";
 </script>
 
 <Select

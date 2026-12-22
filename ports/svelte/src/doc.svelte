@@ -55,8 +55,8 @@
     // loaded before the engine mounts. Load failures still mount: the
     // engine renders its own degraded states for missing peers.
     void Promise.allSettled([
-      loadPeerModule("ui-library/echarts.js", "echarts"),
-      loadPeerModule("ui-library/prism.js", "Prism"),
+      loadPeerModule("@nnavales/ui/echarts.js", "echarts"),
+      loadPeerModule("@nnavales/ui/prism.js", "Prism"),
     ]).then(() => {
       if (cancelled || !host?.isConnected) return;
       page = DocEngine.mount(host, docDocument);

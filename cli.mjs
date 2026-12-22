@@ -17,7 +17,7 @@ const usage = `Usage: ui <command> [options]
 Commands:
   png     Render a PNG post template (see docs/PNG.md)
   pdf     Render a PDF document (see docs/PDF.md)
-  skills  Install ui-library agent skills`;
+  skills  Install @nnavales/ui agent skills`;
 
 const pngUsage = `Usage: ui png <command> [options]
 
@@ -190,7 +190,7 @@ function skillsInstall(installArgs) {
       continue;
     }
     cpSync(src, dest, { recursive: true, force: true });
-    if (name === "ui-library") {
+    if (name === "@nnavales/ui") {
       const contextRoot = resolve(dest, "context");
       mkdirSync(resolve(contextRoot, "components"), { recursive: true });
       mkdirSync(resolve(contextRoot, "recipes"), { recursive: true });
@@ -226,7 +226,7 @@ if (command === "png") {
   try {
     pngRequire.resolve("playwright-core");
   } catch {
-    fail("ui png: playwright-core is missing. Reinstall ui-library with its dependencies.");
+    fail("ui png: playwright-core is missing. Reinstall @nnavales/ui with its dependencies.");
   }
   const result = spawnSync(process.execPath, [resolve(PNG_DIR, "export.mjs"), ...args], { stdio: "inherit" });
   process.exit(result.status ?? 1);
@@ -245,7 +245,7 @@ if (command === "pdf") {
   try {
     require.resolve("playwright-core");
   } catch {
-    fail("ui pdf: playwright-core is missing. Reinstall ui-library with its dependencies.");
+    fail("ui pdf: playwright-core is missing. Reinstall @nnavales/ui with its dependencies.");
   }
   const forwarded = args[0].startsWith("-") ? args : ["--input", ...args];
   const result = spawnSync(process.execPath, [resolve(ROOT, "ports/pdf/export.mjs"), ...forwarded], { stdio: "inherit" });

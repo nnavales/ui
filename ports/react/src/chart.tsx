@@ -104,7 +104,7 @@ export const Chart = forwardRef<ChartController | null, ChartProps>(function Cha
     let cancelled = false;
     let controller: ChartController | null = null;
 
-    void loadPeerModule("ui-library/echarts.js", "echarts").then(() => {
+    void loadPeerModule("@nnavales/ui/echarts.js", "echarts").then(() => {
       if (cancelled || !host.isConnected) return;
       controller = ChartEngine.mount(host, {
         ...previousConfigRef.current,

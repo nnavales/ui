@@ -28,7 +28,7 @@ and caches them at mount.
   </div>
 </div>
 <script type="module">
-  import { Select } from "ui-library";
+  import { Select } from "@nnavales/ui";
   Select.init(document);
 </script>
 ```
@@ -36,7 +36,7 @@ and caches them at mount.
 ### React
 
 ```tsx
-import { Select } from "ui-library/react";
+import { Select } from "@nnavales/ui/react";
 
 <Select
   placeholder="Select a fruit"
@@ -51,7 +51,7 @@ import { Select } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Select } from "ui-library/svelte";
+  import { Select } from "@nnavales/ui/svelte";
 </script>
 
 <Select
@@ -165,7 +165,7 @@ import { Select } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Select } from "ui-library";
+  import { Select } from "@nnavales/ui";
   Select.init(document);
 </script>
 ```
@@ -182,7 +182,7 @@ import { Select } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Select } from "ui-library";
+  import { Select } from "@nnavales/ui";
   Select.init(document);
 </script>
 ```
@@ -192,7 +192,7 @@ import { Select } from "ui-library/react";
 #### Grouped searchable select
 
 ```tsx
-import { Select } from "ui-library/react";
+import { Select } from "@nnavales/ui/react";
 
 <Select
   label="Fruit"
@@ -208,7 +208,7 @@ import { Select } from "ui-library/react";
 #### Invalid select
 
 ```tsx
-import { Select } from "ui-library/react";
+import { Select } from "@nnavales/ui/react";
 
 <Select
   label="Role"
@@ -227,7 +227,7 @@ import { Select } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Select } from "ui-library/svelte";
+  import { Select } from "@nnavales/ui/svelte";
 </script>
 
 <Select
@@ -245,7 +245,7 @@ import { Select } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Select } from "ui-library/svelte";
+  import { Select } from "@nnavales/ui/svelte";
 </script>
 
 <Select

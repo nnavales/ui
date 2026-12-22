@@ -22,7 +22,7 @@ Hover and focus tooltip.
   <span class="tooltip-content" role="tooltip">Search projects</span>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>
 ```
@@ -30,7 +30,7 @@ Hover and focus tooltip.
 ### React
 
 ```tsx
-import { Button, Tooltip } from "ui-library/react";
+import { Button, Tooltip } from "@nnavales/ui/react";
 
 <Tooltip
   trigger={<Button variant="ghost" icon aria-label="Search">?</Button>}
@@ -42,7 +42,7 @@ import { Button, Tooltip } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Tooltip } from "ui-library/svelte";
+  import { Button, Tooltip } from "@nnavales/ui/svelte";
 </script>
 
 <Tooltip content="Search projects">
@@ -110,7 +110,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
   <span class="tooltip-content" role="tooltip">Copy the share link</span>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>
 ```
@@ -123,7 +123,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
   <span class="tooltip-content" role="tooltip">Billing starts on the first day</span>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>
 ```
@@ -133,7 +133,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Bottom tooltip
 
 ```tsx
-import { Button, Tooltip } from "ui-library/react";
+import { Button, Tooltip } from "@nnavales/ui/react";
 
 <Tooltip
   side="bottom"
@@ -145,7 +145,7 @@ import { Button, Tooltip } from "ui-library/react";
 #### Aligned start
 
 ```tsx
-import { Button, Tooltip } from "ui-library/react";
+import { Button, Tooltip } from "@nnavales/ui/react";
 
 <Tooltip
   align="start"
@@ -160,7 +160,7 @@ import { Button, Tooltip } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Tooltip } from "ui-library/svelte";
+  import { Button, Tooltip } from "@nnavales/ui/svelte";
 </script>
 
 <Tooltip side="bottom" content="Copy the share link">
@@ -172,7 +172,7 @@ import { Button, Tooltip } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Button, Tooltip } from "ui-library/svelte";
+  import { Button, Tooltip } from "@nnavales/ui/svelte";
 </script>
 
 <Tooltip align="start" content="Billing starts on the first day">

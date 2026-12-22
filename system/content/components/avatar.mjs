@@ -12,11 +12,11 @@ export default {
     vanilla: `<span class="avatar">
   <img src="/avatars/ada.png" alt="Ada Lovelace">
 </span>`,
-    react: `import { Avatar } from "ui-library/react";
+    react: `import { Avatar } from "@nnavales/ui/react";
 
 <Avatar imageSrc="/avatars/ada.png" imageAlt="Ada Lovelace" />`,
     svelte: `<script>
-  import { Avatar } from "ui-library/svelte";
+  import { Avatar } from "@nnavales/ui/svelte";
 </script>
 
 <Avatar imageSrc="/avatars/ada.png" imageAlt="Ada Lovelace" />`,
@@ -34,10 +34,10 @@ export default {
 </span>`],
     ],
     react: [
-      [`Initials and status`, `import { Avatar } from "ui-library/react";
+      [`Initials and status`, `import { Avatar } from "@nnavales/ui/react";
 
 <Avatar size="lg" status statusColor="#2fbf71">AL</Avatar>`],
-      [`Avatar group`, `import { Avatar, AvatarGroup, AvatarMore } from "ui-library/react";
+      [`Avatar group`, `import { Avatar, AvatarGroup, AvatarMore } from "@nnavales/ui/react";
 
 <AvatarGroup>
   <Avatar size="sm" imageSrc="/avatars/ada.png" imageAlt="Ada Lovelace" />
@@ -47,12 +47,12 @@ export default {
     ],
     svelte: [
       [`Initials and status`, `<script>
-  import { Avatar } from "ui-library/svelte";
+  import { Avatar } from "@nnavales/ui/svelte";
 </script>
 
 <Avatar size="lg" status statusColor="#2fbf71">AL</Avatar>`],
       [`Avatar group`, `<script>
-  import { Avatar, AvatarGroup, AvatarMore } from "ui-library/svelte";
+  import { Avatar, AvatarGroup, AvatarMore } from "@nnavales/ui/svelte";
 </script>
 
 <AvatarGroup>

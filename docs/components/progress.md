@@ -25,7 +25,7 @@ Progress bar with label and percentage output owned by the engine.
   <progress class="progress" value="45" max="100"></progress>
 </div>
 <script type="module">
-  import { Progress } from "ui-library";
+  import { Progress } from "@nnavales/ui";
   Progress.init(document);
 </script>
 ```
@@ -33,7 +33,7 @@ Progress bar with label and percentage output owned by the engine.
 ### React
 
 ```tsx
-import { Progress } from "ui-library/react";
+import { Progress } from "@nnavales/ui/react";
 
 <Progress label="Upload progress" defaultValue={45} />
 ```
@@ -42,7 +42,7 @@ import { Progress } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Progress } from "ui-library/svelte";
+  import { Progress } from "@nnavales/ui/svelte";
 </script>
 
 <Progress label="Upload progress" defaultValue={45} />
@@ -119,7 +119,7 @@ import { Progress } from "ui-library/react";
   <progress class="progress" value="20" max="100"></progress>
 </div>
 <script type="module">
-  import { Progress } from "ui-library";
+  import { Progress } from "@nnavales/ui";
   Progress.init(document);
   const controller = Progress.of(document.getElementById("upload-progress"));
   controller?.setValue(70);
@@ -136,7 +136,7 @@ import { Progress } from "ui-library/react";
   <progress class="progress" value="60" max="100"></progress>
 </div>
 <script type="module">
-  import { Progress } from "ui-library";
+  import { Progress } from "@nnavales/ui";
   Progress.init(document);
 </script>
 ```
@@ -146,7 +146,7 @@ import { Progress } from "ui-library/react";
 #### No value output
 
 ```tsx
-import { Progress } from "ui-library/react";
+import { Progress } from "@nnavales/ui/react";
 
 <Progress label="Preparing workspace" defaultValue={60} showValue={false} />
 ```
@@ -154,7 +154,7 @@ import { Progress } from "ui-library/react";
 #### Custom maximum
 
 ```tsx
-import { Progress } from "ui-library/react";
+import { Progress } from "@nnavales/ui/react";
 
 <Progress label="Steps" defaultValue={3} max={5} onValueChange={(detail) => console.log(detail.value)} />
 ```
@@ -165,7 +165,7 @@ import { Progress } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Progress } from "ui-library/svelte";
+  import { Progress } from "@nnavales/ui/svelte";
 </script>
 
 <Progress label="Preparing workspace" defaultValue={60} showValue={false} />
@@ -175,7 +175,7 @@ import { Progress } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Progress } from "ui-library/svelte";
+  import { Progress } from "@nnavales/ui/svelte";
 </script>
 
 <Progress label="Steps" defaultValue={3} max={5} onValueChange={(detail) => console.log(detail.value)} />

@@ -20,10 +20,10 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Accordion } from "ui-library";
+  import { Accordion } from "@nnavales/ui";
   Accordion.init(document);
 </script>`,
-    react: `import { Accordion } from "ui-library/react";
+    react: `import { Accordion } from "@nnavales/ui/react";
 
 <Accordion
   items={[
@@ -32,7 +32,7 @@ export default {
   ]}
 />`,
     svelte: `<script>
-  import { Accordion } from "ui-library/svelte";
+  import { Accordion } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet one()}<p>First content</p>{/snippet}
@@ -56,7 +56,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Accordion } from "ui-library";
+  import { Accordion } from "@nnavales/ui";
   Accordion.init(document);
 </script>`],
       [`Disabled item`, `<div class="accordion">
@@ -70,13 +70,13 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Accordion } from "ui-library";
+  import { Accordion } from "@nnavales/ui";
   Accordion.init(document);
 </script>`],
     ],
     react: [
       [`Controlled open item`, `import { useState } from "react";
-import { Accordion } from "ui-library/react";
+import { Accordion } from "@nnavales/ui/react";
 
 export function SettingsAccordion() {
   const [open, setOpen] = useState<string | null>("billing");
@@ -91,7 +91,7 @@ export function SettingsAccordion() {
     />
   );
 }`],
-      [`Multiple open sections`, `import { Accordion } from "ui-library/react";
+      [`Multiple open sections`, `import { Accordion } from "@nnavales/ui/react";
 
 <Accordion
   multiple
@@ -104,7 +104,7 @@ export function SettingsAccordion() {
     ],
     svelte: [
       [`Multiple open sections`, `<script>
-  import { Accordion } from "ui-library/svelte";
+  import { Accordion } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet billing()}<p>Manage invoices and payment methods.</p>{/snippet}
@@ -119,7 +119,7 @@ export function SettingsAccordion() {
   ]}
 />`],
       [`Disabled item`, `<script>
-  import { Accordion } from "ui-library/svelte";
+  import { Accordion } from "@nnavales/ui/svelte";
 </script>
 
 {#snippet active()}<p>Pro plan, billed yearly.</p>{/snippet}

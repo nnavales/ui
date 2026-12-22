@@ -10,11 +10,11 @@ export default {
   ],
   minimal: {
     vanilla: `<label class="label"><input class="checkbox" type="checkbox"> Accept terms</label>`,
-    react: `import { Checkbox, Label } from "ui-library/react";
+    react: `import { Checkbox, Label } from "@nnavales/ui/react";
 
 <Label><Checkbox /> Accept terms</Label>`,
     svelte: `<script>
-  import { Checkbox, Label } from "ui-library/svelte";
+  import { Checkbox, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Checkbox /> Accept terms</Label>`,
@@ -30,11 +30,11 @@ export default {
 </fieldset>`],
     ],
     react: [
-      [`Checked and disabled`, `import { Checkbox, Label } from "ui-library/react";
+      [`Checked and disabled`, `import { Checkbox, Label } from "@nnavales/ui/react";
 
 <Label><Checkbox defaultChecked /> Weekly summary</Label>
 <Label><Checkbox disabled /> Managed by your team</Label>`],
-      [`Group of options`, `import { Checkbox, Field, Label } from "ui-library/react";
+      [`Group of options`, `import { Checkbox, Field, Label } from "@nnavales/ui/react";
 
 <Field title="Notifications">
   <Label><Checkbox defaultChecked /> Product updates</Label>
@@ -43,13 +43,13 @@ export default {
     ],
     svelte: [
       [`Checked and disabled`, `<script>
-  import { Checkbox, Label } from "ui-library/svelte";
+  import { Checkbox, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Checkbox defaultChecked /> Weekly summary</Label>
 <Label><Checkbox disabled /> Managed by your team</Label>`],
       [`Group of options`, `<script>
-  import { Checkbox, Field, Label } from "ui-library/svelte";
+  import { Checkbox, Field, Label } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Notifications">

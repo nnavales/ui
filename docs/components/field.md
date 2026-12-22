@@ -29,7 +29,7 @@ CSS-only form field shell. Title, description and error stack around the control
 ### React
 
 ```tsx
-import { Field, Input } from "ui-library/react";
+import { Field, Input } from "@nnavales/ui/react";
 
 <Field title="Email" htmlFor="email" description="We never share your address.">
   <Input id="email" type="email" placeholder="you@example.com" />
@@ -40,7 +40,7 @@ import { Field, Input } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Field, Input } from "ui-library/svelte";
+  import { Field, Input } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Email" htmlFor="email" description="We never share your address.">
@@ -127,7 +127,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### With error message
 
 ```tsx
-import { Field, Input } from "ui-library/react";
+import { Field, Input } from "@nnavales/ui/react";
 
 <Field title="Work email" htmlFor="work-email" error="Enter a valid email address.">
   <Input id="work-email" type="email" aria-invalid="true" aria-describedby="work-email-error" defaultValue="not-an-email" />
@@ -137,7 +137,7 @@ import { Field, Input } from "ui-library/react";
 #### Horizontal switch
 
 ```tsx
-import { Field, Switch } from "ui-library/react";
+import { Field, Switch } from "@nnavales/ui/react";
 
 <Field title="Notifications" htmlFor="notifications" description="Receive product updates." horizontal>
   <Switch id="notifications" defaultChecked role="switch" />
@@ -150,7 +150,7 @@ import { Field, Switch } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Field, Input } from "ui-library/svelte";
+  import { Field, Input } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Work email" htmlFor="work-email" error="Enter a valid email address.">
@@ -162,7 +162,7 @@ import { Field, Switch } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Field, Switch } from "ui-library/svelte";
+  import { Field, Switch } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Notifications" htmlFor="notifications" description="Receive product updates." horizontal>

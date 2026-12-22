@@ -18,10 +18,10 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Select } from "ui-library";
+  import { Select } from "@nnavales/ui";
   Select.init(document);
 </script>`,
-    react: `import { Select } from "ui-library/react";
+    react: `import { Select } from "@nnavales/ui/react";
 
 <Select
   placeholder="Select a fruit"
@@ -31,7 +31,7 @@ export default {
   ]}
 />`,
     svelte: `<script>
-  import { Select } from "ui-library/svelte";
+  import { Select } from "@nnavales/ui/svelte";
 </script>
 
 <Select
@@ -61,7 +61,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Select } from "ui-library";
+  import { Select } from "@nnavales/ui";
   Select.init(document);
 </script>`],
       [`Invalid select`, `<label class="label" for="role">Role</label>
@@ -73,12 +73,12 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Select } from "ui-library";
+  import { Select } from "@nnavales/ui";
   Select.init(document);
 </script>`],
     ],
     react: [
-      [`Grouped searchable select`, `import { Select } from "ui-library/react";
+      [`Grouped searchable select`, `import { Select } from "@nnavales/ui/react";
 
 <Select
   label="Fruit"
@@ -89,7 +89,7 @@ export default {
     { label: "Berries", items: [{ value: "blueberry", label: "Blueberry" }] },
   ]}
 />`],
-      [`Invalid select`, `import { Select } from "ui-library/react";
+      [`Invalid select`, `import { Select } from "@nnavales/ui/react";
 
 <Select
   label="Role"
@@ -103,7 +103,7 @@ export default {
     ],
     svelte: [
       [`Grouped searchable select`, `<script>
-  import { Select } from "ui-library/svelte";
+  import { Select } from "@nnavales/ui/svelte";
 </script>
 
 <Select
@@ -116,7 +116,7 @@ export default {
   ]}
 />`],
       [`Invalid select`, `<script>
-  import { Select } from "ui-library/svelte";
+  import { Select } from "@nnavales/ui/svelte";
 </script>
 
 <Select

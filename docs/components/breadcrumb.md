@@ -29,7 +29,7 @@ Navigation trail for the current location. Mark the current page with .breadcrum
 ### React
 
 ```tsx
-import { Breadcrumb } from "ui-library/react";
+import { Breadcrumb } from "@nnavales/ui/react";
 
 <Breadcrumb
   items={[
@@ -43,7 +43,7 @@ import { Breadcrumb } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Breadcrumb } from "ui-library/svelte";
+  import { Breadcrumb } from "@nnavales/ui/svelte";
 </script>
 
 <Breadcrumb items={[
@@ -135,7 +135,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Truncated trail
 
 ```tsx
-import { Breadcrumb } from "ui-library/react";
+import { Breadcrumb } from "@nnavales/ui/react";
 
 <Breadcrumb
   items={[
@@ -150,7 +150,7 @@ import { Breadcrumb } from "ui-library/react";
 #### Custom label
 
 ```tsx
-import { Breadcrumb } from "ui-library/react";
+import { Breadcrumb } from "@nnavales/ui/react";
 
 <Breadcrumb
   aria-label="Document path"
@@ -167,7 +167,7 @@ import { Breadcrumb } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Breadcrumb } from "ui-library/svelte";
+  import { Breadcrumb } from "@nnavales/ui/svelte";
 </script>
 
 <Breadcrumb items={[
@@ -182,7 +182,7 @@ import { Breadcrumb } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Breadcrumb } from "ui-library/svelte";
+  import { Breadcrumb } from "@nnavales/ui/svelte";
 </script>
 
 <Breadcrumb

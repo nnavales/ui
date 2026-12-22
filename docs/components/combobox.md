@@ -29,7 +29,7 @@ key on this component.
   </div>
 </div>
 <script type="module">
-  import { Combobox } from "ui-library";
+  import { Combobox } from "@nnavales/ui";
   Combobox.init(document);
 </script>
 ```
@@ -37,7 +37,7 @@ key on this component.
 ### React
 
 ```tsx
-import { Combobox, ComboboxItem } from "ui-library/react";
+import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 
 <Combobox placeholder="Search frameworks...">
   <ComboboxItem value="react">React</ComboboxItem>
@@ -49,7 +49,7 @@ import { Combobox, ComboboxItem } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Combobox, ComboboxItem } from "ui-library/svelte";
+  import { Combobox, ComboboxItem } from "@nnavales/ui/svelte";
 </script>
 
 <Combobox placeholder="Search frameworks...">
@@ -146,7 +146,7 @@ import { Combobox, ComboboxItem } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Combobox } from "ui-library";
+  import { Combobox } from "@nnavales/ui";
   Combobox.init(document);
 </script>
 ```
@@ -166,7 +166,7 @@ import { Combobox, ComboboxItem } from "ui-library/react";
   </div>
 </div>
 <script type="module">
-  import { Combobox } from "ui-library";
+  import { Combobox } from "@nnavales/ui";
   Combobox.init(document);
 </script>
 ```
@@ -176,7 +176,7 @@ import { Combobox, ComboboxItem } from "ui-library/react";
 #### Multiple with chips
 
 ```tsx
-import { Combobox, ComboboxItem } from "ui-library/react";
+import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 
 <Combobox multiple placeholder="Add frameworks...">
   <ComboboxItem value="react">React</ComboboxItem>
@@ -188,7 +188,7 @@ import { Combobox, ComboboxItem } from "ui-library/react";
 #### Grouped items
 
 ```tsx
-import { Combobox, ComboboxGroup, ComboboxItem } from "ui-library/react";
+import { Combobox, ComboboxGroup, ComboboxItem } from "@nnavales/ui/react";
 
 <Combobox placeholder="Search tools...">
   <ComboboxGroup>
@@ -205,7 +205,7 @@ import { Combobox, ComboboxGroup, ComboboxItem } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Combobox, ComboboxItem } from "ui-library/svelte";
+  import { Combobox, ComboboxItem } from "@nnavales/ui/svelte";
 </script>
 
 <Combobox multiple placeholder="Add frameworks...">
@@ -219,7 +219,7 @@ import { Combobox, ComboboxGroup, ComboboxItem } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Combobox, ComboboxGroup, ComboboxItem } from "ui-library/svelte";
+  import { Combobox, ComboboxGroup, ComboboxItem } from "@nnavales/ui/svelte";
 </script>
 
 <Combobox placeholder="Search tools...">

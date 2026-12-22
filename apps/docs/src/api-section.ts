@@ -316,7 +316,7 @@ export const apiSection = (component: string): string => {
   const vanillaUsage =
     USAGE_OVERRIDES[component] ??
     (entry.jsApi.some((m) => m.name === "init")
-      ? `import { ${component} } from "ui-library";\n\n${component}.init(document);`
+      ? `import { ${component} } from "@nnavales/ui";\n\n${component}.init(document);`
       : rootElement === "input"
         ? `<input class="input" placeholder="Placeholder">`
         : rootElement === "hr"
@@ -328,18 +328,18 @@ export const apiSection = (component: string): string => {
   let usage =
     fwEntry !== null
       ? component === "Toast"
-        ? `import { Toast } from "ui-library/${framework}";\n\nToast.show({ title: "Saved" });`
+        ? `import { Toast } from "@nnavales/ui/${framework}";\n\nToast.show({ title: "Saved" });`
         : component === "Resizable"
-          ? `import { ResizableGroup, ResizablePanel, ResizableHandle } from "ui-library/${framework}";\n\n<ResizableGroup>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>`
+          ? `import { ResizableGroup, ResizablePanel, ResizableHandle } from "@nnavales/ui/${framework}";\n\n<ResizableGroup>\n  <ResizablePanel defaultSize={50}>Panel A</ResizablePanel>\n  <ResizableHandle />\n  <ResizablePanel defaultSize={50}>Panel B</ResizablePanel>\n</ResizableGroup>`
           : fwEntry.cssOnly
             ? framework === "react"
               ? `<div className="${primaryClass}" />`
               : component === "Toc"
-                ? `import { Toc } from "ui-library";\n\nToc.init(document);`
+                ? `import { Toc } from "@nnavales/ui";\n\nToc.init(document);`
                 : `<${rootElement ?? "div"} class="${primaryClass}">\n  <!-- ${component} markup -->\n</${rootElement ?? "div"}>`
             : framework === "svelte"
-              ? `<script>\n  import { ${component} } from "ui-library/svelte";\n</script>\n\n<${component}>\n  Content\n</${component}>`
-              : `import { ${component} } from "ui-library/${framework}";\n\n<${component}>\n  Content\n</${component}>`
+              ? `<script>\n  import { ${component} } from "@nnavales/ui/svelte";\n</script>\n\n<${component}>\n  Content\n</${component}>`
+              : `import { ${component} } from "@nnavales/ui/${framework}";\n\n<${component}>\n  Content\n</${component}>`
       : vanillaUsage;
   let usageLanguage = fwEntry
     ? component === "Toast" || (fwEntry.cssOnly && component === "Toc")
@@ -362,10 +362,10 @@ export const apiSection = (component: string): string => {
   barWidth: 24,
 }`;
     usage = framework === "react"
-      ? `import { Chart } from "ui-library/react";\n\n<Chart\n  config={${exampleConfig}}\n/>`
+      ? `import { Chart } from "@nnavales/ui/react";\n\n<Chart\n  config={${exampleConfig}}\n/>`
       : framework === "svelte"
-        ? `<script>\n  import { Chart } from "ui-library/svelte";\n</script>\n\n<Chart\n  config={${exampleConfig}}\n/>`
-        : `import { Chart } from "ui-library";\n\nChart.mount(document.querySelector("#chart"), ${exampleConfig});`;
+        ? `<script>\n  import { Chart } from "@nnavales/ui/svelte";\n</script>\n\n<Chart\n  config={${exampleConfig}}\n/>`
+        : `import { Chart } from "@nnavales/ui";\n\nChart.mount(document.querySelector("#chart"), ${exampleConfig});`;
     usageLanguage = framework === "react" ? "jsx" : framework === "svelte" ? "svelte" : "js";
   }
 

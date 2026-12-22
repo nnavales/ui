@@ -22,7 +22,7 @@ export default {
   </ul>
 </nav>
 <script type="module">
-  import { NavigationMenu } from "ui-library";
+  import { NavigationMenu } from "@nnavales/ui";
   NavigationMenu.init(document);
 </script>`,
     react: `import {
@@ -31,7 +31,7 @@ export default {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuTrigger,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <NavigationMenu aria-label="Main">
   <NavigationMenuItem><NavigationMenuLink href="/" current>Home</NavigationMenuLink></NavigationMenuItem>
@@ -50,7 +50,7 @@ export default {
     NavigationMenuItem,
     NavigationMenuLink,
     NavigationMenuTrigger,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <NavigationMenu aria-label="Main">
@@ -73,7 +73,7 @@ export default {
   </ul>
 </nav>
 <script type="module">
-  import { NavigationMenu } from "ui-library";
+  import { NavigationMenu } from "@nnavales/ui";
   NavigationMenu.init(document);
 </script>`],
       [`Single link and panel`, `<nav class="navigation-menu" aria-label="Docs">
@@ -88,7 +88,7 @@ export default {
   </ul>
 </nav>
 <script type="module">
-  import { NavigationMenu } from "ui-library";
+  import { NavigationMenu } from "@nnavales/ui";
   NavigationMenu.init(document);
 </script>`],
     ],
@@ -97,7 +97,7 @@ export default {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <NavigationMenu indicator aria-label="Main">
   <NavigationMenuItem><NavigationMenuLink href="/" current>Home</NavigationMenuLink></NavigationMenuItem>
@@ -109,7 +109,7 @@ export default {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuTrigger,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <NavigationMenu aria-label="Docs" onOpenChange={(detail) => console.log(detail.open)}>
   <NavigationMenuItem>
@@ -127,7 +127,7 @@ export default {
     NavigationMenu,
     NavigationMenuItem,
     NavigationMenuLink,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <NavigationMenu indicator aria-label="Main">
@@ -141,7 +141,7 @@ export default {
     NavigationMenuItem,
     NavigationMenuLink,
     NavigationMenuTrigger,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <NavigationMenu aria-label="Docs" onOpenChange={(detail) => console.log(detail.open)}>

@@ -1,5 +1,5 @@
 // React wrapper API reference for every catalog component, in
-// Prop / Type / Default form. This documents `ui-library/react`,
+// Prop / Type / Default form. This documents `@nnavales/ui/react`,
 // not the vanilla engine. Keep it in sync with ports/react/src
 // when a wrapper prop changes.
 export type ApiRow = { prop: string; type: string; defaultValue: string };
@@ -113,7 +113,7 @@ export const API_DATA: Record<string, ApiEntry> = {
   Button: {
     title: "Button",
     description: "The Button component is a wrapper around the button element that adds a variety of styles and functionality, such as btn-ghost and btn-destructive variants.",
-    code: `import { Button } from "ui-library/react"
+    code: `import { Button } from "@nnavales/ui/react"
 
 export function ButtonDemo() {
   return (
@@ -140,7 +140,7 @@ export function ButtonDemo() {
   Label: {
     title: "Label",
     description: "The Label component associates text with a form control, by htmlFor or by wrapping it.",
-    code: `import { Input, Label } from "ui-library/react"
+    code: `import { Input, Label } from "@nnavales/ui/react"
 
 export function LabelDemo() {
   return (
@@ -162,7 +162,7 @@ export function LabelDemo() {
   Item: {
     title: "Item",
     description: "The Item component is a list row with media, title, description and actions. It renders an anchor when href is provided.",
-    code: `import { Item } from "ui-library/react"
+    code: `import { Item } from "@nnavales/ui/react"
 
 export function ItemDemo() {
   return (
@@ -188,7 +188,7 @@ export function ItemDemo() {
   Separator: {
     title: "Separator",
     description: "The Separator component renders a horizontal rule alone, or a ruled line with centered content when children are provided.",
-    code: `import { Separator } from "ui-library/react"
+    code: `import { Separator } from "@nnavales/ui/react"
 
 export function SeparatorDemo() {
   return <Separator>or</Separator>
@@ -202,7 +202,7 @@ export function SeparatorDemo() {
   Field: {
     title: "Field",
     description: "The Field component is the form-field shell: title, description and error around a control.",
-    code: `import { Field, Input } from "ui-library/react"
+    code: `import { Field, Input } from "@nnavales/ui/react"
 
 export function FieldDemo() {
   return (
@@ -224,7 +224,7 @@ export function FieldDemo() {
   Kbd: {
     title: "Kbd",
     description: "The Kbd component renders a keyboard key hint.",
-    code: `import { Kbd } from "ui-library/react"
+    code: `import { Kbd } from "@nnavales/ui/react"
 
 export function KbdDemo() {
   return (
@@ -238,7 +238,7 @@ export function KbdDemo() {
   Empty: {
     title: "Empty",
     description: "The Empty component is the empty-state block with media, title, description and actions.",
-    code: `import { Button, Empty } from "ui-library/react"
+    code: `import { Button, Empty } from "@nnavales/ui/react"
 
 export function EmptyDemo() {
   return (
@@ -264,7 +264,7 @@ export function EmptyDemo() {
   Breadcrumb: {
     title: "Breadcrumb",
     description: "The Breadcrumb component renders a trail of pages with separators and a current-page marker.",
-    code: `import { Breadcrumb } from "ui-library/react"
+    code: `import { Breadcrumb } from "@nnavales/ui/react"
 
 export function BreadcrumbDemo() {
   return (
@@ -287,7 +287,7 @@ export function BreadcrumbDemo() {
   Select: {
     title: "Select",
     description: "The Select component is a listbox whose ref exposes the engine controller (open, close, getValue, setValue).",
-    code: `import { Select } from "ui-library/react"
+    code: `import { Select } from "@nnavales/ui/react"
 
 export function SelectDemo() {
   return (
@@ -322,9 +322,9 @@ export function SelectDemo() {
   Modal: {
     title: "Modal",
     description: "The Modal component is the unstyled dialog primitive: overlay, focus trap, Escape, stack and scroll lock. Its ref exposes a ModalHandle.",
-    code: `import { Modal } from "ui-library/react"
+    code: `import { Modal } from "@nnavales/ui/react"
 import { useRef } from "react"
-import type { ModalHandle } from "ui-library/react"
+import type { ModalHandle } from "@nnavales/ui/react"
 
 export function ModalDemo() {
   const ref = useRef<ModalHandle>(null)
@@ -352,7 +352,7 @@ export function ModalDemo() {
   Popover: {
     title: "Popover",
     description: "The Popover component shows a panel anchored to its trigger. Its ref exposes the engine controller.",
-    code: `import { Button, Popover } from "ui-library/react"
+    code: `import { Button, Popover } from "@nnavales/ui/react"
 
 export function PopoverDemo() {
   return (
@@ -377,7 +377,7 @@ export function PopoverDemo() {
   Calendar: {
     title: "Calendar",
     description: "The Calendar component renders its full month grid through the engine inside an empty host.",
-    code: `import { Calendar } from "ui-library/react"
+    code: `import { Calendar } from "@nnavales/ui/react"
 
 export function CalendarDemo() {
   return (
@@ -405,7 +405,7 @@ export function CalendarDemo() {
   Card: {
     title: "Card",
     description: "The Card component is a presentational surface with image, header, content and footer slots.",
-    code: `import { Button, Card } from "ui-library/react"
+    code: `import { Button, Card } from "@nnavales/ui/react"
 
 export function CardDemo() {
   return (
@@ -427,7 +427,7 @@ export function CardDemo() {
   ScrollArea: {
     title: "ScrollArea",
     description: "The ScrollArea component is a scrollable region. Overflow defaults render from the wrapper; the engine fills the localized accessible name.",
-    code: `import { ScrollArea } from "ui-library/react"
+    code: `import { ScrollArea } from "@nnavales/ui/react"
 
 export function ScrollAreaDemo() {
   return (
@@ -452,7 +452,7 @@ export function ScrollAreaDemo() {
   Input: {
     title: "Input",
     description: "The Input component is a wrapper around the input element with the library size scale.",
-    code: `import { Input } from "ui-library/react"
+    code: `import { Input } from "@nnavales/ui/react"
 
 export function InputDemo() {
   return <Input placeholder="Your name" aria-label="Name" />
@@ -469,7 +469,7 @@ export function InputDemo() {
   Checkbox: {
     title: "Checkbox",
     description: "The Checkbox component is a CSS-only native checkbox. Set indeterminate through a ref callback.",
-    code: `import { Checkbox, Label } from "ui-library/react"
+    code: `import { Checkbox, Label } from "@nnavales/ui/react"
 
 export function CheckboxDemo() {
   return (
@@ -490,7 +490,7 @@ export function CheckboxDemo() {
   Radio: {
     title: "Radio",
     description: "The Radio component is a CSS-only native radio. Group radios with a shared name.",
-    code: `import { Label, Radio } from "ui-library/react"
+    code: `import { Label, Radio } from "@nnavales/ui/react"
 
 export function RadioDemo() {
   return (
@@ -511,7 +511,7 @@ export function RadioDemo() {
   Switch: {
     title: "Switch",
     description: "The Switch component is a CSS-only switch. State comes from the native checked property.",
-    code: `import { Label, Switch } from "ui-library/react"
+    code: `import { Label, Switch } from "@nnavales/ui/react"
 
 export function SwitchDemo() {
   return (
@@ -532,7 +532,7 @@ export function SwitchDemo() {
   Slider: {
     title: "Slider",
     description: "The Slider component builds its track, fill and thumbs through the engine inside an empty host.",
-    code: `import { Slider } from "ui-library/react"
+    code: `import { Slider } from "@nnavales/ui/react"
 
 export function SliderDemo() {
   return (
@@ -560,7 +560,7 @@ export function SliderDemo() {
   Textarea: {
     title: "Textarea",
     description: "The Textarea component wraps the native textarea with the engine drag-to-resize grip.",
-    code: `import { Textarea } from "ui-library/react"
+    code: `import { Textarea } from "@nnavales/ui/react"
 
 export function TextareaDemo() {
   return <Textarea aria-label="Notes" defaultValue="Hello world" rows={3} />
@@ -577,7 +577,7 @@ export function TextareaDemo() {
   Progress: {
     title: "Progress",
     description: "The Progress component is a progress bar with label and percentage output owned by the engine.",
-    code: `import { Progress } from "ui-library/react"
+    code: `import { Progress } from "@nnavales/ui/react"
 
 export function ProgressDemo() {
   return <Progress label="Upload" defaultValue={60} />
@@ -596,7 +596,7 @@ export function ProgressDemo() {
   ToggleGroup: {
     title: "ToggleGroup",
     description: "The ToggleGroup component is a single-select group of toggle buttons owned by the engine.",
-    code: `import { ToggleGroup } from "ui-library/react"
+    code: `import { ToggleGroup } from "@nnavales/ui/react"
 
 export function ToggleGroupDemo() {
   return (
@@ -626,7 +626,7 @@ export function ToggleGroupDemo() {
   NativeSelect: {
     title: "NativeSelect",
     description: "The NativeSelect component is the native select in its layout wrapper, fully controlled through native props.",
-    code: `import { NativeSelect } from "ui-library/react"
+    code: `import { NativeSelect } from "@nnavales/ui/react"
 
 export function NativeSelectDemo() {
   return (
@@ -652,7 +652,7 @@ export function NativeSelectDemo() {
   Badge: {
     title: "Badge",
     description: "The Badge component is a CSS-only small label. The custom variant paints with currentColor.",
-    code: `import { Badge } from "ui-library/react"
+    code: `import { Badge } from "@nnavales/ui/react"
 
 export function BadgeDemo() {
   return <Badge>Default</Badge>
@@ -668,7 +668,7 @@ export function BadgeDemo() {
   Avatar: {
     title: "Avatar",
     description: "The Avatar component shows an image or initials fallback, with an optional status dot. AvatarGroup and AvatarMore compose the overlapping row.",
-    code: `import { Avatar, AvatarGroup, AvatarMore } from "ui-library/react"
+    code: `import { Avatar, AvatarGroup, AvatarMore } from "@nnavales/ui/react"
 
 export function AvatarDemo() {
   return (
@@ -692,7 +692,7 @@ export function AvatarDemo() {
   MetricCard: {
     title: "MetricCard",
     description: "The MetricCard component is a metric summary card with delegated action handling from the engine.",
-    code: `import { MetricCard } from "ui-library/react"
+    code: `import { MetricCard } from "@nnavales/ui/react"
 
 export function MetricCardDemo() {
   return (
@@ -724,7 +724,7 @@ export function MetricCardDemo() {
   Skeleton: {
     title: "Skeleton",
     description: "The Skeleton component is a CSS-only loading placeholder. Size it through style width and height.",
-    code: `import { Skeleton } from "ui-library/react"
+    code: `import { Skeleton } from "@nnavales/ui/react"
 
 export function SkeletonDemo() {
   return <Skeleton style={{ width: "16rem", height: "1rem" }} />
@@ -734,7 +734,7 @@ export function SkeletonDemo() {
   Spinner: {
     title: "Spinner",
     description: "The Spinner component is a CSS-only loading spinner with role status.",
-    code: `import { Spinner } from "ui-library/react"
+    code: `import { Spinner } from "@nnavales/ui/react"
 
 export function SpinnerDemo() {
   return <Spinner aria-label="Loading" />
@@ -750,7 +750,7 @@ export function SpinnerDemo() {
   Attachment: {
     title: "Attachment",
     description: "The Attachment component is a file row with media, title, description, actions and an optional full-card trigger.",
-    code: `import { Attachment, Button } from "ui-library/react"
+    code: `import { Attachment, Button } from "@nnavales/ui/react"
 
 export function AttachmentDemo() {
   return (
@@ -783,7 +783,7 @@ export function AttachmentDemo() {
   Toast: {
     title: "Toast",
     description: "Toasts are imperative by design. There is no Toaster component: call the Toast API from handlers and effects.",
-    code: `import { Button, Toast } from "ui-library/react"
+    code: `import { Button, Toast } from "@nnavales/ui/react"
 
 export function ToastDemo() {
   return (
@@ -815,7 +815,7 @@ export function ToastDemo() {
   TableHead,
   TableHeader,
   TableRow,
-} from "ui-library/react"
+} from "@nnavales/ui/react"
 
 export function TableDemo() {
   return (
@@ -859,7 +859,7 @@ export function TableDemo() {
   TableHead,
   TableHeader,
   TableRow,
-} from "ui-library/react"
+} from "@nnavales/ui/react"
 
 export function DataTableDemo() {
   return (
@@ -897,7 +897,7 @@ export function DataTableDemo() {
   CodeBlock: {
     title: "CodeBlock",
     description: "The CodeBlock component renders highlighted source. The text is plain on the server and Prism highlights it on the client.",
-    code: `import { CodeBlock } from "ui-library/react"
+    code: `import { CodeBlock } from "@nnavales/ui/react"
 
 export function CodeBlockDemo() {
   return (
@@ -925,7 +925,7 @@ export function CodeBlockDemo() {
   Accordion: {
     title: "Accordion",
     description: "The Accordion component is an expandable section list with engine-owned height animation and ARIA wiring.",
-    code: `import { Accordion } from "ui-library/react"
+    code: `import { Accordion } from "@nnavales/ui/react"
 
 export function AccordionDemo() {
   return (
@@ -951,7 +951,7 @@ export function AccordionDemo() {
   Tabs: {
     title: "Tabs",
     description: "The Tabs component is a tab list with engine-owned roving tabindex and panel visibility.",
-    code: `import { Tabs } from "ui-library/react"
+    code: `import { Tabs } from "@nnavales/ui/react"
 
 export function TabsDemo() {
   return (
@@ -984,7 +984,7 @@ export function TabsDemo() {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "ui-library/react"
+} from "@nnavales/ui/react"
 
 export function PaginationDemo() {
   return (
@@ -1019,9 +1019,9 @@ export function PaginationDemo() {
   Dialog: {
     title: "Dialog",
     description: "The Dialog component is the styled dialog built on the modal engine, with header, content and footer slots.",
-    code: `import { Button, Dialog } from "ui-library/react"
+    code: `import { Button, Dialog } from "@nnavales/ui/react"
 import { useRef } from "react"
-import type { ModalHandle } from "ui-library/react"
+import type { ModalHandle } from "@nnavales/ui/react"
 
 export function DialogDemo() {
   const ref = useRef<ModalHandle>(null)
@@ -1053,9 +1053,9 @@ export function DialogDemo() {
   Sheet: {
     title: "Sheet",
     description: "The Sheet component is an edge sheet built on the modal engine. Its close button is created by the engine.",
-    code: `import { Button, Sheet } from "ui-library/react"
+    code: `import { Button, Sheet } from "@nnavales/ui/react"
 import { useRef } from "react"
-import type { ModalHandle } from "ui-library/react"
+import type { ModalHandle } from "@nnavales/ui/react"
 
 export function SheetDemo() {
   const ref = useRef<ModalHandle>(null)
@@ -1087,7 +1087,7 @@ export function SheetDemo() {
   Tooltip: {
     title: "Tooltip",
     description: "The Tooltip component shows a hover and focus tooltip anchored to its trigger.",
-    code: `import { Button, Tooltip } from "ui-library/react"
+    code: `import { Button, Tooltip } from "@nnavales/ui/react"
 
 export function TooltipDemo() {
   return (
@@ -1110,7 +1110,7 @@ export function TooltipDemo() {
   HoverCard: {
     title: "HoverCard",
     description: "The HoverCard component shows a hover and focus preview card anchored to its trigger.",
-    code: `import { Button, HoverCard } from "ui-library/react"
+    code: `import { Button, HoverCard } from "@nnavales/ui/react"
 
 export function HoverCardDemo() {
   return (
@@ -1133,7 +1133,7 @@ export function HoverCardDemo() {
   Carousel: {
     title: "Carousel",
     description: "The Carousel component is a slide viewport with engine-owned transform, drag and measurement.",
-    code: `import { Carousel, CarouselItem } from "ui-library/react"
+    code: `import { Carousel, CarouselItem } from "@nnavales/ui/react"
 
 export function CarouselDemo() {
   return (
@@ -1165,7 +1165,7 @@ export function CarouselDemo() {
   ResizableGroup,
   ResizableHandle,
   ResizablePanel,
-} from "ui-library/react"
+} from "@nnavales/ui/react"
 
 export function ResizableDemo() {
   return (
@@ -1196,7 +1196,7 @@ export function ResizableDemo() {
   Sidebar,
   SidebarGroup,
   SidebarLink,
-} from "ui-library/react"
+} from "@nnavales/ui/react"
 
 export function SidebarDemo() {
   return (
@@ -1224,7 +1224,7 @@ export function SidebarDemo() {
   Combobox: {
     title: "Combobox",
     description: "The Combobox component is an input with an engine-filtered listbox, chips in multiple mode and a clear button.",
-    code: `import { Combobox, ComboboxItem } from "ui-library/react"
+    code: `import { Combobox, ComboboxItem } from "@nnavales/ui/react"
 
 export function ComboboxDemo() {
   return (
@@ -1251,7 +1251,7 @@ export function ComboboxDemo() {
   Command: {
     title: "Command",
     description: "The Command component is a command palette list with local filtering, meant to live inside a Modal or Dialog.",
-    code: `import { Command } from "ui-library/react"
+    code: `import { Command } from "@nnavales/ui/react"
 
 export function CommandDemo() {
   return (
@@ -1292,7 +1292,7 @@ export function CommandDemo() {
   DropdownMenuCheckboxItem,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "ui-library/react"
+} from "@nnavales/ui/react"
 
 export function DropdownMenuDemo() {
   return (
@@ -1323,7 +1323,7 @@ export function DropdownMenuDemo() {
     code: `import {
   ContextMenu,
   ContextMenuItem,
-} from "ui-library/react"
+} from "@nnavales/ui/react"
 
 export function ContextMenuDemo() {
   return (
@@ -1352,7 +1352,7 @@ export function ContextMenuDemo() {
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuTrigger,
-} from "ui-library/react"
+} from "@nnavales/ui/react"
 
 export function NavigationMenuDemo() {
   return (
@@ -1383,8 +1383,8 @@ export function NavigationMenuDemo() {
   Chart: {
     title: "Chart",
     description: "The Chart component mounts an ECharts chart from a typed config. The peer loads on mount, so no script tags are needed.",
-    code: `import { Chart } from "ui-library/react"
-import type { ChartConfig } from "ui-library/react"
+    code: `import { Chart } from "@nnavales/ui/react"
+import type { ChartConfig } from "@nnavales/ui/react"
 
 const config: ChartConfig = {
   preset: "bar",
@@ -1412,7 +1412,7 @@ export function ChartDemo() {
   DatePicker: {
     title: "DatePicker",
     description: "The DatePicker component builds its trigger, popover and calendar through the engine inside an empty container.",
-    code: `import { DatePicker } from "ui-library/react"
+    code: `import { DatePicker } from "@nnavales/ui/react"
 
 export function DatePickerDemo() {
   return (
@@ -1440,7 +1440,7 @@ export function DatePickerDemo() {
   AmbientBackground: {
     title: "AmbientBackground",
     description: "The AmbientBackground component prepends animated shader and grid layers to a section host.",
-    code: `import { AmbientBackground } from "ui-library/react"
+    code: `import { AmbientBackground } from "@nnavales/ui/react"
 
 export function AmbientBackgroundDemo() {
   return (
@@ -1461,7 +1461,7 @@ export function AmbientBackgroundDemo() {
   Mermaid: {
     title: "Mermaid",
     description: "The Mermaid component renders a diagram lazily. The source stays visible on the server and on failure.",
-    code: `import { Mermaid } from "ui-library/react"
+    code: `import { Mermaid } from "@nnavales/ui/react"
 
 export function MermaidDemo() {
   return <Mermaid source={"graph TD; A-->B"} />

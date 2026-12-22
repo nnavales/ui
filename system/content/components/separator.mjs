@@ -10,11 +10,11 @@ export default {
   ],
   minimal: {
     vanilla: `<hr class="separator">`,
-    react: `import { Separator } from "ui-library/react";
+    react: `import { Separator } from "@nnavales/ui/react";
 
 <Separator />`,
     svelte: `<script>
-  import { Separator } from "ui-library/svelte";
+  import { Separator } from "@nnavales/ui/svelte";
 </script>
 
 <Separator />`,
@@ -31,10 +31,10 @@ export default {
 </div>`],
     ],
     react: [
-      [`Labeled divider`, `import { Separator } from "ui-library/react";
+      [`Labeled divider`, `import { Separator } from "@nnavales/ui/react";
 
 <Separator>or</Separator>`],
-      [`Vertical in a row`, `import { Button, Cluster, Separator } from "ui-library/react";
+      [`Vertical in a row`, `import { Button, Cluster, Separator } from "@nnavales/ui/react";
 
 <Cluster>
   <Button variant="ghost">Edit</Button>
@@ -44,12 +44,12 @@ export default {
     ],
     svelte: [
       [`Labeled divider`, `<script>
-  import { Separator } from "ui-library/svelte";
+  import { Separator } from "@nnavales/ui/svelte";
 </script>
 
 <Separator>or</Separator>`],
       [`Vertical in a row`, `<script>
-  import { Button, Cluster, Separator } from "ui-library/svelte";
+  import { Button, Cluster, Separator } from "@nnavales/ui/svelte";
 </script>
 
 <Cluster>

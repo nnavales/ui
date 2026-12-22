@@ -24,7 +24,7 @@ export default {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <Pagination>
   <PaginationContent>
@@ -42,7 +42,7 @@ export default {
     PaginationLink,
     PaginationNext,
     PaginationPrevious,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <Pagination>
@@ -84,7 +84,7 @@ export default {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <Pagination aria-label="Results">
   <PaginationContent>
@@ -103,7 +103,7 @@ export default {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "ui-library/react";
+} from "@nnavales/ui/react";
 
 <Pagination>
   <PaginationContent>
@@ -123,7 +123,7 @@ export default {
     PaginationLink,
     PaginationNext,
     PaginationPrevious,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <Pagination aria-label="Results">
@@ -144,7 +144,7 @@ export default {
     PaginationLink,
     PaginationNext,
     PaginationPrevious,
-  } from "ui-library/svelte";
+  } from "@nnavales/ui/svelte";
 </script>
 
 <Pagination>

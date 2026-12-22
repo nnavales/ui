@@ -17,17 +17,17 @@ export default {
   </div>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>`,
-    react: `import { Button, HoverCard } from "ui-library/react";
+    react: `import { Button, HoverCard } from "@nnavales/ui/react";
 
 <HoverCard
   trigger={<Button variant="ghost">Ada Lovelace</Button>}
   content={<div><strong>Ada Lovelace</strong><p>Engineer and writer.</p></div>}
 />`,
     svelte: `<script>
-  import { Button, HoverCard } from "ui-library/svelte";
+  import { Button, HoverCard } from "@nnavales/ui/svelte";
 </script>
 
 <HoverCard content="Engineer and writer.">
@@ -47,7 +47,7 @@ export default {
   </div>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>`],
       [`Project preview`, `<span class="hover-card" data-align="start">
@@ -58,12 +58,12 @@ export default {
   </div>
 </span>
 <script type="module">
-  import { Popover } from "ui-library";
+  import { Popover } from "@nnavales/ui";
   Popover.init(document);
 </script>`],
     ],
     react: [
-      [`Rich preview`, `import { HoverCard } from "ui-library/react";
+      [`Rich preview`, `import { HoverCard } from "@nnavales/ui/react";
 
 <HoverCard
   side="right"
@@ -76,7 +76,7 @@ export default {
     </div>
   }
 />`],
-      [`Project preview`, `import { HoverCard } from "ui-library/react";
+      [`Project preview`, `import { HoverCard } from "@nnavales/ui/react";
 
 <HoverCard
   align="start"
@@ -86,14 +86,14 @@ export default {
     ],
     svelte: [
       [`Rich preview`, `<script>
-  import { HoverCard } from "ui-library/svelte";
+  import { HoverCard } from "@nnavales/ui/svelte";
 </script>
 
 <HoverCard side="right" content="Product designer. Worked on the design system.">
   {#snippet trigger()}<a class="btn btn-link" href="/people/ada">Ada Lovelace</a>{/snippet}
 </HoverCard>`],
       [`Project preview`, `<script>
-  import { HoverCard } from "ui-library/svelte";
+  import { HoverCard } from "@nnavales/ui/svelte";
 </script>
 
 <HoverCard align="start" content="Deployment dashboard for two environments.">

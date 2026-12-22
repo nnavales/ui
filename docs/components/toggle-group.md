@@ -24,7 +24,7 @@ mount.
   <button class="toggle-group-item" type="button" data-value="right" aria-pressed="false">Right</button>
 </div>
 <script type="module">
-  import { ToggleGroup } from "ui-library";
+  import { ToggleGroup } from "@nnavales/ui";
   ToggleGroup.init(document);
 </script>
 ```
@@ -32,7 +32,7 @@ mount.
 ### React
 
 ```tsx
-import { ToggleGroup } from "ui-library/react";
+import { ToggleGroup } from "@nnavales/ui/react";
 
 <ToggleGroup
   aria-label="Alignment"
@@ -49,7 +49,7 @@ import { ToggleGroup } from "ui-library/react";
 
 ```svelte
 <script>
-  import { ToggleGroup } from "ui-library/svelte";
+  import { ToggleGroup } from "@nnavales/ui/svelte";
 </script>
 
 <ToggleGroup
@@ -132,7 +132,7 @@ import { ToggleGroup } from "ui-library/react";
   <button class="toggle-group-item" type="button" data-value="comfortable" aria-pressed="false">Comfortable</button>
 </div>
 <script type="module">
-  import { ToggleGroup } from "ui-library";
+  import { ToggleGroup } from "@nnavales/ui";
   ToggleGroup.init(document);
 </script>
 ```
@@ -145,7 +145,7 @@ import { ToggleGroup } from "ui-library/react";
   <button class="toggle-group-item" type="button" data-value="grid" aria-pressed="false">Grid</button>
 </div>
 <script type="module">
-  import { ToggleGroup } from "ui-library";
+  import { ToggleGroup } from "@nnavales/ui";
   ToggleGroup.init(document);
 </script>
 ```
@@ -155,7 +155,7 @@ import { ToggleGroup } from "ui-library/react";
 #### Vertical group
 
 ```tsx
-import { ToggleGroup } from "ui-library/react";
+import { ToggleGroup } from "@nnavales/ui/react";
 
 <ToggleGroup
   aria-label="Density"
@@ -173,7 +173,7 @@ import { ToggleGroup } from "ui-library/react";
 
 ```tsx
 import { useState } from "react";
-import { ToggleGroup } from "ui-library/react";
+import { ToggleGroup } from "@nnavales/ui/react";
 
 export function ViewToggle() {
   const [view, setView] = useState<string | null>(null);
@@ -197,7 +197,7 @@ export function ViewToggle() {
 
 ```svelte
 <script>
-  import { ToggleGroup } from "ui-library/svelte";
+  import { ToggleGroup } from "@nnavales/ui/svelte";
 </script>
 
 <ToggleGroup
@@ -216,7 +216,7 @@ export function ViewToggle() {
 
 ```svelte
 <script>
-  import { ToggleGroup } from "ui-library/svelte";
+  import { ToggleGroup } from "@nnavales/ui/svelte";
 </script>
 
 <ToggleGroup

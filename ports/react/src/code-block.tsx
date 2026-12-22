@@ -64,7 +64,7 @@ export const CodeBlock = forwardRef<
     let cancelled = false;
     let controller: ElementController<CodeBlockController, HTMLElement> | null = null;
 
-    void loadPeerModule("ui-library/prism.js", "Prism").then(() => {
+    void loadPeerModule("@nnavales/ui/prism.js", "Prism").then(() => {
       if (cancelled || !host.isConnected) return;
       const [mounted] = CodeBlockEngine.init(host);
       controller = mounted ?? null;

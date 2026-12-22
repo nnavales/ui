@@ -20,17 +20,17 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Combobox } from "ui-library";
+  import { Combobox } from "@nnavales/ui";
   Combobox.init(document);
 </script>`,
-    react: `import { Combobox, ComboboxItem } from "ui-library/react";
+    react: `import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 
 <Combobox placeholder="Search frameworks...">
   <ComboboxItem value="react">React</ComboboxItem>
   <ComboboxItem value="svelte">Svelte</ComboboxItem>
 </Combobox>`,
     svelte: `<script>
-  import { Combobox, ComboboxItem } from "ui-library/svelte";
+  import { Combobox, ComboboxItem } from "@nnavales/ui/svelte";
 </script>
 
 <Combobox placeholder="Search frameworks...">
@@ -52,7 +52,7 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Combobox } from "ui-library";
+  import { Combobox } from "@nnavales/ui";
   Combobox.init(document);
 </script>`],
       [`Grouped items`, `<label class="label" for="tool">Tool</label>
@@ -67,19 +67,19 @@ export default {
   </div>
 </div>
 <script type="module">
-  import { Combobox } from "ui-library";
+  import { Combobox } from "@nnavales/ui";
   Combobox.init(document);
 </script>`],
     ],
     react: [
-      [`Multiple with chips`, `import { Combobox, ComboboxItem } from "ui-library/react";
+      [`Multiple with chips`, `import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 
 <Combobox multiple placeholder="Add frameworks...">
   <ComboboxItem value="react">React</ComboboxItem>
   <ComboboxItem value="vue">Vue</ComboboxItem>
   <ComboboxItem value="svelte">Svelte</ComboboxItem>
 </Combobox>`],
-      [`Grouped items`, `import { Combobox, ComboboxGroup, ComboboxItem } from "ui-library/react";
+      [`Grouped items`, `import { Combobox, ComboboxGroup, ComboboxItem } from "@nnavales/ui/react";
 
 <Combobox placeholder="Search tools...">
   <ComboboxGroup>
@@ -91,7 +91,7 @@ export default {
     ],
     svelte: [
       [`Multiple with chips`, `<script>
-  import { Combobox, ComboboxItem } from "ui-library/svelte";
+  import { Combobox, ComboboxItem } from "@nnavales/ui/svelte";
 </script>
 
 <Combobox multiple placeholder="Add frameworks...">
@@ -100,7 +100,7 @@ export default {
   <ComboboxItem value="svelte">Svelte</ComboboxItem>
 </Combobox>`],
       [`Grouped items`, `<script>
-  import { Combobox, ComboboxGroup, ComboboxItem } from "ui-library/svelte";
+  import { Combobox, ComboboxGroup, ComboboxItem } from "@nnavales/ui/svelte";
 </script>
 
 <Combobox placeholder="Search tools...">

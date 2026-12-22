@@ -25,7 +25,7 @@ Caps width and centers horizontally.
 ### React
 
 ```tsx
-import { Container } from "ui-library/react";
+import { Container } from "@nnavales/ui/react";
 
 <Container>
   <p>Page content</p>
@@ -36,7 +36,7 @@ import { Container } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Container } from "ui-library/svelte";
+  import { Container } from "@nnavales/ui/svelte";
 </script>
 
 <Container>
@@ -116,7 +116,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Narrow form
 
 ```tsx
-import { Container, Stack } from "ui-library/react";
+import { Container, Stack } from "@nnavales/ui/react";
 
 <Container maxWidth="calc(var(--u) * 120)">
   <form>
@@ -131,7 +131,7 @@ import { Container, Stack } from "ui-library/react";
 #### Scrollable panel
 
 ```tsx
-import { Container } from "ui-library/react";
+import { Container } from "@nnavales/ui/react";
 
 <Container maxHeight="calc(var(--u) * 80)" style={{ overflow: "auto" }}>
   <p>Long panel content</p>
@@ -144,7 +144,7 @@ import { Container } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Container, Stack } from "ui-library/svelte";
+  import { Container, Stack } from "@nnavales/ui/svelte";
 </script>
 
 <Container maxWidth="calc(var(--u) * 120)">
@@ -161,7 +161,7 @@ import { Container } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Container } from "ui-library/svelte";
+  import { Container } from "@nnavales/ui/svelte";
 </script>
 
 <Container maxHeight="calc(var(--u) * 80)" style="overflow: auto">

@@ -24,7 +24,7 @@ CSS-only native radio. Renders the bare input; group radios with a shared `name`
 ### React
 
 ```tsx
-import { Label, Radio } from "ui-library/react";
+import { Label, Radio } from "@nnavales/ui/react";
 
 <Label><Radio name="plan" defaultChecked /> Basic</Label>
 <Label><Radio name="plan" /> Pro</Label>
@@ -34,7 +34,7 @@ import { Label, Radio } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Label, Radio } from "ui-library/svelte";
+  import { Label, Radio } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Radio name="plan" defaultChecked /> Basic</Label>
@@ -96,7 +96,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Fieldset group
 
 ```tsx
-import { Field, Label, Radio } from "ui-library/react";
+import { Field, Label, Radio } from "@nnavales/ui/react";
 
 <Field title="Billing period" description="Choose how often you pay.">
   <Label><Radio name="period" defaultChecked /> Monthly</Label>
@@ -107,7 +107,7 @@ import { Field, Label, Radio } from "ui-library/react";
 #### Disabled option
 
 ```tsx
-import { Label, Radio } from "ui-library/react";
+import { Label, Radio } from "@nnavales/ui/react";
 
 <Label><Radio name="seat" defaultChecked /> Standard seat</Label>
 <Label><Radio name="seat" disabled /> Enterprise seat</Label>
@@ -119,7 +119,7 @@ import { Label, Radio } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Field, Label, Radio } from "ui-library/svelte";
+  import { Field, Label, Radio } from "@nnavales/ui/svelte";
 </script>
 
 <Field title="Billing period" description="Choose how often you pay.">
@@ -132,7 +132,7 @@ import { Label, Radio } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Label, Radio } from "ui-library/svelte";
+  import { Label, Radio } from "@nnavales/ui/svelte";
 </script>
 
 <Label><Radio name="seat" defaultChecked /> Standard seat</Label>

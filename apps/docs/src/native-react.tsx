@@ -10,8 +10,8 @@ import {
   Switch,
   Tabs,
   Toast,
-} from "ui-library/react";
-import * as UiReact from "ui-library/react";
+} from "@nnavales/ui/react";
+import * as UiReact from "@nnavales/ui/react";
 
 export interface NativeExample {
   title: string;

@@ -29,7 +29,7 @@ CSS-only file attachment row. State styling follows the `state` prop. The option
 ### React
 
 ```tsx
-import { Attachment } from "ui-library/react";
+import { Attachment } from "@nnavales/ui/react";
 
 <Attachment title="report.pdf" description="2.4 MB" icon="PDF" />
 ```
@@ -38,7 +38,7 @@ import { Attachment } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Attachment } from "ui-library/svelte";
+  import { Attachment } from "@nnavales/ui/svelte";
 </script>
 
 <Attachment title="report.pdf" description="2.4 MB" icon="PDF" />
@@ -136,7 +136,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 #### Uploading file
 
 ```tsx
-import { Attachment, Button } from "ui-library/react";
+import { Attachment, Button } from "@nnavales/ui/react";
 
 <Attachment
   state="uploading"
@@ -150,7 +150,7 @@ import { Attachment, Button } from "ui-library/react";
 #### Failed upload
 
 ```tsx
-import { Attachment, Button } from "ui-library/react";
+import { Attachment, Button } from "@nnavales/ui/react";
 
 <Attachment
   state="error"
@@ -167,7 +167,7 @@ import { Attachment, Button } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Attachment, Button } from "ui-library/svelte";
+  import { Attachment, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Attachment
@@ -186,7 +186,7 @@ import { Attachment, Button } from "ui-library/react";
 
 ```svelte
 <script>
-  import { Attachment, Button } from "ui-library/svelte";
+  import { Attachment, Button } from "@nnavales/ui/svelte";
 </script>
 
 <Attachment

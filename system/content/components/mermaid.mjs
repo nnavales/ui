@@ -14,14 +14,14 @@ export default {
   <div class="mermaid-render"></div>
 </div>
 <script type="module">
-  import { Mermaid } from "ui-library";
+  import { Mermaid } from "@nnavales/ui";
   Mermaid.init(document);
 </script>`,
-    react: `import { Mermaid } from "ui-library/react";
+    react: `import { Mermaid } from "@nnavales/ui/react";
 
 <Mermaid source="graph TD; A-->B; B-->C;" />`,
     svelte: `<script>
-  import { Mermaid } from "ui-library/svelte";
+  import { Mermaid } from "@nnavales/ui/svelte";
 </script>
 
 <Mermaid source="graph TD; A-->B; B-->C;" />`,
@@ -37,7 +37,7 @@ export default {
   <div class="mermaid-render"></div>
 </div>
 <script type="module">
-  import { Mermaid } from "ui-library";
+  import { Mermaid } from "@nnavales/ui";
   Mermaid.init(document);
 </script>`],
       [`Explicit theme`, `<div class="mermaid" data-theme="dark" aria-label="Data flow">
@@ -45,24 +45,24 @@ export default {
   <div class="mermaid-render"></div>
 </div>
 <script type="module">
-  import { Mermaid } from "ui-library";
+  import { Mermaid } from "@nnavales/ui";
   Mermaid.init(document);
 </script>`],
     ],
     react: [
-      [`Sequence diagram`, `import { Mermaid } from "ui-library/react";
+      [`Sequence diagram`, `import { Mermaid } from "@nnavales/ui/react";
 
 <Mermaid source={"sequenceDiagram
 User->>App: Submit email
 App->>API: Verify user
 API-->>App: Token"} />`],
-      [`Explicit theme`, `import { Mermaid } from "ui-library/react";
+      [`Explicit theme`, `import { Mermaid } from "@nnavales/ui/react";
 
 <Mermaid data-theme="dark" source="graph LR; A-->B; B-->C;" />`],
     ],
     svelte: [
       [`Sequence diagram`, `<script>
-  import { Mermaid } from "ui-library/svelte";
+  import { Mermaid } from "@nnavales/ui/svelte";
 </script>
 
 <Mermaid source={"sequenceDiagram
@@ -70,7 +70,7 @@ User->>App: Submit email
 App->>API: Verify user
 API-->>App: Token"} />`],
       [`Explicit theme`, `<script>
-  import { Mermaid } from "ui-library/svelte";
+  import { Mermaid } from "@nnavales/ui/svelte";
 </script>
 
 <Mermaid data-theme="dark" source="graph LR; A-->B; B-->C;" />`],
