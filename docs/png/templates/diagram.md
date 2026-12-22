@@ -20,15 +20,15 @@ ui png --data diagram.json --out diagram.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | diagram |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título del diagrama |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | diagram | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título del diagrama | Main title. |
 | `code` | string | flowchart LR
   A[Inicio] --> B{¿Condición?}
-  B -->\|Sí\| C... |
-| `footer` | array | [2 items] |
+  B -->\|Sí\| C... | Code/diagram source string. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

@@ -21,13 +21,13 @@ ui png --data quadrant.json --out quadrant.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | quadrant |
-| `title` | string | EDIT: título del post |
-| `footer` | array | [2 items] |
-| `labels` | boolean | true |
-| `data` | object | {items, xAxis, yAxis} |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | quadrant | Template id (must match template name). |
+| `title` | string | EDIT: título del post | Main title. |
+| `footer` | array | [2 items] | Footer/source text. |
+| `labels` | boolean | true | Chart labels toggle or labels data depending on template. |
+| `data` | object | {items, xAxis, yAxis} | Chart/template data payload; shape depends on preset/template. |
 
 ## Example JSON
 

@@ -20,14 +20,14 @@ ui png --data hemicycle.json --out hemicycle.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | hemicycle |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título del hemiciclo |
-| `subtitle` | string | EDIT: composición de la cámara, en una línea. |
-| `parties` | array | [5 items] |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | hemicycle | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título del hemiciclo | Main title. |
+| `subtitle` | string | EDIT: composición de la cámara, en una línea. | Supporting title/description. |
+| `parties` | array | [5 items] | Hemicycle parties/items. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

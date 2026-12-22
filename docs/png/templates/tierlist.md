@@ -20,12 +20,12 @@ ui png --data tierlist.json --out tierlist.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | tierlist |
-| `title` | string | EDIT: título de la tierlist |
-| `rows` | array | [4 items] |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | tierlist | Template id (must match template name). |
+| `title` | string | EDIT: título de la tierlist | Main title. |
+| `rows` | array | [4 items] | Rows/items (template-specific objects). |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

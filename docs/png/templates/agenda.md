@@ -20,14 +20,14 @@ ui png --data agenda.json --out agenda.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | agenda |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título de la semana |
-| `subtitle` | string | EDIT: lunes a domingo · semana del 12 al 18 |
-| `days` | array | [7 items] |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | agenda | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título de la semana | Main title. |
+| `subtitle` | string | EDIT: lunes a domingo · semana del 12 al 18 | Supporting title/description. |
+| `days` | array | [7 items] | Agenda days/items. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

@@ -20,14 +20,14 @@ ui png --data hemicycle-argentina.json --out hemicycle-argentina.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | hemicycle |
-| `kicker` | string | Argentina |
-| `title` | string | Diputados |
-| `subtitle` | string | 257 bancas |
-| `footer` | array | [2 items] |
-| `parties` | array | [8 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | hemicycle | Template id (must match template name). |
+| `kicker` | string | Argentina | Small label above title. |
+| `title` | string | Diputados | Main title. |
+| `subtitle` | string | 257 bancas | Supporting title/description. |
+| `footer` | array | [2 items] | Footer/source text. |
+| `parties` | array | [8 items] | Hemicycle parties/items. |
 
 ## Example JSON
 

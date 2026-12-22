@@ -49,6 +49,54 @@ const TEMPLATE_NOTES = {
   "market-quote": "Price + stats + sparkline/chart, with ambient background.",
 };
 
+const FIELD_NOTES = {
+  template: "Template id (must match template name).",
+  kicker: "Small label above title.",
+  title: "Main title.",
+  subtitle: "Supporting title/description.",
+  footer: "Footer/source text.",
+  ambient: "Ambient background config object (e.g. accent color).",
+  deltaTone: "Delta tone/style (semantic up/down or equivalent supported tone).",
+  preset: "Chart preset id (for chart template).",
+  data: "Chart/template data payload; shape depends on preset/template.",
+  labels: "Chart labels toggle or labels data depending on template.",
+  barWidth: "Bar width (px number or category percentage string).",
+  code: "Code/diagram source string.",
+  language: "Code language.",
+  options: "Option/list items (template-specific objects).",
+  rows: "Rows/items (template-specific objects).",
+  headers: "Table header labels.",
+  values: "Numeric values.",
+  note: "Small note/caption.",
+  source: "Source/attribution text.",
+  handle: "Handle/account text.",
+  site: "Site/domain text.",
+  cta: "Call to action text.",
+  verdict: "Verdict label.",
+  verdictColor: "Verdict color (hex or supported color value).",
+  claim: "Claim text being evaluated.",
+  evidence: "Evidence/supporting text.",
+  pill: "Pill/badge text.",
+  time: "Time label.",
+  support: "Supporting text.",
+  description: "Description/body text.",
+  items: "List of items.",
+  days: "Agenda days/items.",
+  parties: "Hemicycle parties/items.",
+  regions: "Map regions values.",
+  palette: "Color palette config.",
+  stats: "Metric/stat items.",
+  chart: "Embedded chart config.",
+  filled: "Filled count/value.",
+  total: "Total count/value.",
+  cols: "Column count.",
+  fraction: "Fraction label/value.",
+  name: "Name/label.",
+  role: "Role/subtitle.",
+  initials: "Initials/avatar fallback.",
+  quote: "Quote text.",
+};
+
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const codeBlock = (lang, code) => `\`\`\`${lang}\n${String(code).trim()}\n\`\`\``;
 
@@ -65,7 +113,7 @@ const outputs = new Map();
 const png = [];
 png.push("# PNG export catalog");
 png.push("");
-png.push("Template catalog for `@nnavales/ui` PNG export. PNG is template/data-driven: pick a template, fill its JSON, export.");
+png.push("Template catalog for `@nnavales/ui` PNG export. PNG is template/data-driven: pick a template, fill its JSON data, export.");
 png.push("");
 png.push("## Pipeline");
 png.push("");
@@ -137,17 +185,20 @@ for (const t of templates) {
       if (!items.length) continue;
       lines.push(`### ${g.title}`);
       lines.push("");
-      for (const p of items) lines.push(`- \`${p.id}\` — ${p.title}: ${p.description}`);
+      for (const p of items) {
+        const dataFields = (p.data || []).map((d) => `\`${d.name}${d.optional ? "?" : ""}\``).join(", ");
+        lines.push(`- \`${p.id}\` — ${p.title}. ${p.description}${dataFields ? ` Data: ${dataFields}.` : ""}`);
+      }
       lines.push("");
     }
-    lines.push("Use the `preset` field and provide the data shape expected by that preset (see Chart component API/docs for full data contracts).");
+    lines.push("Use `preset` and provide the matching data shape. For full option/data contracts, use the Chart component API (`docs/components/chart.md`) and the chart preset catalog in `apps/docs/src/api.json`.");
     lines.push("");
   }
 
   lines.push("## Data fields");
   lines.push("");
-  lines.push("| Field | Type | Example |");
-  lines.push("| --- | --- | --- |");
+  lines.push("| Field | Type | Example | Notes |");
+  lines.push("| --- | --- | --- | --- |");
   for (const [k, v] of Object.entries(example)) {
     const type = Array.isArray(v) ? "array" : (v === null ? "null" : typeof v);
     let sample = "";
@@ -155,7 +206,8 @@ for (const t of templates) {
     else if (typeof v === "number" || typeof v === "boolean") sample = String(v);
     else if (Array.isArray(v)) sample = `[${v.length} items]`;
     else if (v && typeof v === "object") sample = `{${Object.keys(v).slice(0,4).join(", ")}${Object.keys(v).length>4?", ...":""}}`;
-    lines.push(`| \`${k}\` | ${type} | ${String(sample).replace(/\|/g, "\\|")} |`);
+    const note = FIELD_NOTES[k] || "";
+    lines.push(`| \`${k}\` | ${type} | ${String(sample).replace(/\|/g, "\\|")} | ${note} |`);
   }
   lines.push("");
   lines.push("## Example JSON");
@@ -200,26 +252,36 @@ pdf.push("");
 pdf.push("## Document model");
 pdf.push("");
 pdf.push("### Top-level");
-pdf.push("- `metadata` (optional): title/subtitle/brand/authors/publishedAt/accent/extra.");
-pdf.push("- `header` (required): `title` required; optional kicker/intro/badges.");
-pdf.push("- `sections[]` (required): each section has `title?`, `id?`, `children[]`.");
+pdf.push("- `lang?` (string, BCP 47, default `en`).");
+pdf.push("- `metadata?` (object): `subtitle?`, `brand?`, `logo?`, `cover?`, `authors?[]` (`name`, `role?`), `publishedAt?`, `extra?` (record string:string), `accent?` (hex or `var(--accent-*)`).");
+pdf.push("- `header` (required): `title` required; optional `kicker?`, `intro?`, `badges?[]`.");
+pdf.push("- `sections[]` (required): section has `id?`, `title?`, `children[]` (blocks or nested sections).");
 pdf.push("");
-pdf.push("### Block types");
-pdf.push("- `heading` — `level`, `text`");
+pdf.push("### Block types (all support `pageBreakBefore?: boolean`)");
+pdf.push("- `heading` — `level: 2|3`, `text`");
 pdf.push("- `paragraph` — `text`");
-pdf.push("- `list` — `ordered?`, `items[]`");
+pdf.push("- `list` — `items[]`, `ordered?`");
 pdf.push("- `image` — `src`, `alt`, `caption?`");
 pdf.push("- `chart` — `config` (Chart config), `caption?`");
 pdf.push("- `code` — `language`, `code`, `filename?`, `caption?`");
-pdf.push("- `table` — `headers[]`, `rows[][]`, `align?`, `caption?`");
+pdf.push("- `table` — `headers[]`, `rows[][]`, `align?` (`left|right` per column), `caption?`");
 pdf.push("- `divider`");
-pdf.push("- `html` — raw `html`");
+pdf.push("- `html` — `html` (raw markup)");
 pdf.push("- `mermaid` — `code`, `title?`, `caption?`");
 pdf.push("");
-pdf.push("### Notes");
+pdf.push("### Inline links");
+pdf.push("- Text fields support `[label](target)`.");
+pdf.push("- Allowed targets: `http(s)://...`, `mailto:...`, `#anchor`. Anything else stays literal text.");
+pdf.push("");
+pdf.push("### Chart config in PDF");
+pdf.push("- Preset form: `{ preset, data, ... }` plus common options (`title`, `description`, `legend`, `expand`, `labels`, `barWidth`, `palette/colors`, `card`, `className`, `controls`).");
+pdf.push("- Raw form: `{ option: { ... } }` (full ECharts option).");
+pdf.push("");
+pdf.push("## Notes");
 pdf.push("- PDF renders light mode. Web copy can toggle themes on screen.");
 pdf.push("- Uses system Chromium/Chrome (`CHROMIUM_PATH` to override).");
-pdf.push("- Prefer starting from `ports/pdf/template.json`; see `docs/PDF.md` for full details.");
+pdf.push("- Export fails on unknown/missing required fields (including nested blocks) with field names.");
+pdf.push("- Prefer starting from `ports/pdf/template.json`; see `docs/PDF.md` for full manual.");
 pdf.push("");
 outputs.set("docs/pdf/README.md", pdf.join("\n") + "\n");
 

@@ -20,14 +20,14 @@ ui png --data quote.json --out quote.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | quote |
-| `quote` | string | EDIT: la cita textual más importante va acá, en una o dos... |
-| `name` | string | EDIT: Nombre Apellido |
-| `role` | string | EDIT: cargo o rol · organización |
-| `initials` | string | AB |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | quote | Template id (must match template name). |
+| `quote` | string | EDIT: la cita textual más importante va acá, en una o dos... | Quote text. |
+| `name` | string | EDIT: Nombre Apellido | Name/label. |
+| `role` | string | EDIT: cargo o rol · organización | Role/subtitle. |
+| `initials` | string | AB | Initials/avatar fallback. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

@@ -20,14 +20,14 @@ ui png --data poll.json --out poll.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | poll |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: la pregunta de la encuesta |
-| `options` | array | [4 items] |
-| `note` | string | EDIT: encuesta propia · n=1.200 · fecha |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | poll | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: la pregunta de la encuesta | Main title. |
+| `options` | array | [4 items] | Option/list items (template-specific objects). |
+| `note` | string | EDIT: encuesta propia · n=1.200 · fecha | Small note/caption. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

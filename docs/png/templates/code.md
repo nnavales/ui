@@ -20,15 +20,15 @@ ui png --data code.json --out code.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | code |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título del post |
-| `subtitle` | string | EDIT: una línea de contexto, opcional. |
-| `footer` | array | [2 items] |
-| `language` | string | javascript |
-| `code` | string | // EDIT: tu código, líneas cortas (ideal: 6 a 9 líneas, h... |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | code | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título del post | Main title. |
+| `subtitle` | string | EDIT: una línea de contexto, opcional. | Supporting title/description. |
+| `footer` | array | [2 items] | Footer/source text. |
+| `language` | string | javascript | Code language. |
+| `code` | string | // EDIT: tu código, líneas cortas (ideal: 6 a 9 líneas, h... | Code/diagram source string. |
 
 ## Example JSON
 

@@ -34,24 +34,34 @@ node ports/pdf/export.mjs --input <doc.json> --out <file.pdf>
 ## Document model
 
 ### Top-level
-- `metadata` (optional): title/subtitle/brand/authors/publishedAt/accent/extra.
-- `header` (required): `title` required; optional kicker/intro/badges.
-- `sections[]` (required): each section has `title?`, `id?`, `children[]`.
+- `lang?` (string, BCP 47, default `en`).
+- `metadata?` (object): `subtitle?`, `brand?`, `logo?`, `cover?`, `authors?[]` (`name`, `role?`), `publishedAt?`, `extra?` (record string:string), `accent?` (hex or `var(--accent-*)`).
+- `header` (required): `title` required; optional `kicker?`, `intro?`, `badges?[]`.
+- `sections[]` (required): section has `id?`, `title?`, `children[]` (blocks or nested sections).
 
-### Block types
-- `heading` — `level`, `text`
+### Block types (all support `pageBreakBefore?: boolean`)
+- `heading` — `level: 2|3`, `text`
 - `paragraph` — `text`
-- `list` — `ordered?`, `items[]`
+- `list` — `items[]`, `ordered?`
 - `image` — `src`, `alt`, `caption?`
 - `chart` — `config` (Chart config), `caption?`
 - `code` — `language`, `code`, `filename?`, `caption?`
-- `table` — `headers[]`, `rows[][]`, `align?`, `caption?`
+- `table` — `headers[]`, `rows[][]`, `align?` (`left|right` per column), `caption?`
 - `divider`
-- `html` — raw `html`
+- `html` — `html` (raw markup)
 - `mermaid` — `code`, `title?`, `caption?`
 
-### Notes
+### Inline links
+- Text fields support `[label](target)`.
+- Allowed targets: `http(s)://...`, `mailto:...`, `#anchor`. Anything else stays literal text.
+
+### Chart config in PDF
+- Preset form: `{ preset, data, ... }` plus common options (`title`, `description`, `legend`, `expand`, `labels`, `barWidth`, `palette/colors`, `card`, `className`, `controls`).
+- Raw form: `{ option: { ... } }` (full ECharts option).
+
+## Notes
 - PDF renders light mode. Web copy can toggle themes on screen.
 - Uses system Chromium/Chrome (`CHROMIUM_PATH` to override).
-- Prefer starting from `ports/pdf/template.json`; see `docs/PDF.md` for full details.
+- Export fails on unknown/missing required fields (including nested blocks) with field names.
+- Prefer starting from `ports/pdf/template.json`; see `docs/PDF.md` for full manual.
 

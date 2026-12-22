@@ -20,17 +20,17 @@ ui png --data fact-check.json --out fact-check.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | fact-check |
-| `kicker` | string | EDIT: FACT-CHECK |
-| `verdict` | string | FALSO |
-| `verdictColor` | string | var(--accent-red) |
-| `verdictSub` | string | EDIT: exagerado, pero con un fondo real. |
-| `claim` | string | “EDIT: la afirmación textual que se está verificando, tal... |
-| `evidence` | array | [3 items] |
-| `source` | string | EDIT: fuentes consultadas · fecha de verificación |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | fact-check | Template id (must match template name). |
+| `kicker` | string | EDIT: FACT-CHECK | Small label above title. |
+| `verdict` | string | FALSO | Verdict label. |
+| `verdictColor` | string | var(--accent-red) | Verdict color (hex or supported color value). |
+| `verdictSub` | string | EDIT: exagerado, pero con un fondo real. |  |
+| `claim` | string | “EDIT: la afirmación textual que se está verificando, tal... | Claim text being evaluated. |
+| `evidence` | array | [3 items] | Evidence/supporting text. |
+| `source` | string | EDIT: fuentes consultadas · fecha de verificación | Source/attribution text. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

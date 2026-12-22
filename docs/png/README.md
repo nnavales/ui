@@ -1,6 +1,6 @@
 # PNG export catalog
 
-Template catalog for `@nnavales/ui` PNG export. PNG is template/data-driven: pick a template, fill its JSON, export.
+Template catalog for `@nnavales/ui` PNG export. PNG is template/data-driven: pick a template, fill its JSON data, export.
 
 ## Pipeline
 

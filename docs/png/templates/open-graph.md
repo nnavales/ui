@@ -21,16 +21,16 @@ ui png --data open-graph.json --out open-graph.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | open-graph |
-| `pill` | string | EDIT: sitio.com |
-| `title` | string | EDIT: el título que se comparte, corto y claro |
-| `description` | string | EDIT: una o dos líneas que expliquen de qué va la página,... |
-| `media` | string | EDIT: imagen |
-| `handle` | string | EDIT: @tu-handle |
-| `site` | string | EDIT: sitio.com |
-| `ambient` | boolean | true |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | open-graph | Template id (must match template name). |
+| `pill` | string | EDIT: sitio.com | Pill/badge text. |
+| `title` | string | EDIT: el título que se comparte, corto y claro | Main title. |
+| `description` | string | EDIT: una o dos líneas que expliquen de qué va la página,... | Description/body text. |
+| `media` | string | EDIT: imagen |  |
+| `handle` | string | EDIT: @tu-handle | Handle/account text. |
+| `site` | string | EDIT: sitio.com | Site/domain text. |
+| `ambient` | boolean | true | Ambient background config object (e.g. accent color). |
 
 ## Example JSON
 

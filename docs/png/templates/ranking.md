@@ -20,14 +20,14 @@ ui png --data ranking.json --out ranking.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | ranking |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título del ranking |
-| `subtitle` | string | EDIT: la unidad de medida, en una línea. |
-| `rows` | array | [5 items] |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | ranking | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título del ranking | Main title. |
+| `subtitle` | string | EDIT: la unidad de medida, en una línea. | Supporting title/description. |
+| `rows` | array | [5 items] | Rows/items (template-specific objects). |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

@@ -21,17 +21,17 @@ ui png --data market-quote.json --out market-quote.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | market-quote |
-| `kicker` | string | EDIT: COTIZACIÓN · TICKER |
-| `price` | string | $1.234,56 |
-| `delta` | string | ▲ 2,4% hoy |
-| `deltaTone` | string | up |
-| `stats` | string | EDIT: Apertura $1.180 · Máx $1.240 · Mín $1.175 |
-| `chart` | object | {labels, series} |
-| `footer` | array | [2 items] |
-| `ambient` | boolean | true |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | market-quote | Template id (must match template name). |
+| `kicker` | string | EDIT: COTIZACIÓN · TICKER | Small label above title. |
+| `price` | string | $1.234,56 |  |
+| `delta` | string | ▲ 2,4% hoy |  |
+| `deltaTone` | string | up | Delta tone/style (semantic up/down or equivalent supported tone). |
+| `stats` | string | EDIT: Apertura $1.180 · Máx $1.240 · Mín $1.175 | Metric/stat items. |
+| `chart` | object | {labels, series} | Embedded chart config. |
+| `footer` | array | [2 items] | Footer/source text. |
+| `ambient` | boolean | true | Ambient background config object (e.g. accent color). |
 
 ## Example JSON
 

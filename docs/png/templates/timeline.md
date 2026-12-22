@@ -20,13 +20,13 @@ ui png --data timeline.json --out timeline.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | timeline |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título de la línea de tiempo |
-| `items` | array | [4 items] |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | timeline | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título de la línea de tiempo | Main title. |
+| `items` | array | [4 items] | List of items. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

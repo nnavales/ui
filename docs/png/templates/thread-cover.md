@@ -21,15 +21,15 @@ ui png --data thread-cover.json --out thread-cover.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | thread-cover |
-| `pill` | string | EDIT: HILO |
-| `title` | string | EDIT: el título enorme de la portada va acá, en dos o tre... |
-| `support` | string | EDIT: la promesa del hilo en una línea: qué vas a ver al ... |
-| `handle` | string | EDIT: @tu-handle |
-| `cta` | string | Deslizá → |
-| `ambient` | boolean | true |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | thread-cover | Template id (must match template name). |
+| `pill` | string | EDIT: HILO | Pill/badge text. |
+| `title` | string | EDIT: el título enorme de la portada va acá, en dos o tre... | Main title. |
+| `support` | string | EDIT: la promesa del hilo en una línea: qué vas a ver al ... | Supporting text. |
+| `handle` | string | EDIT: @tu-handle | Handle/account text. |
+| `cta` | string | Deslizá → | Call to action text. |
+| `ambient` | boolean | true | Ambient background config object (e.g. accent color). |
 
 ## Example JSON
 

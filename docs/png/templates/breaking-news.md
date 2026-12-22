@@ -21,16 +21,16 @@ ui png --data breaking-news.json --out breaking-news.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | breaking-news |
-| `pill` | string | ÚLTIMA HORA |
-| `time` | string | EDIT: 12:34 · hora local |
-| `title` | string | EDIT: el titular de último momento, directo y sin vueltas |
-| `support` | string | EDIT: una línea de apoyo con el dato clave que cambia todo. |
-| `source` | string | EDIT: fuente · se actualiza |
-| `footer` | array | [2 items] |
-| `ambient` | boolean | true |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | breaking-news | Template id (must match template name). |
+| `pill` | string | ÚLTIMA HORA | Pill/badge text. |
+| `time` | string | EDIT: 12:34 · hora local | Time label. |
+| `title` | string | EDIT: el titular de último momento, directo y sin vueltas | Main title. |
+| `support` | string | EDIT: una línea de apoyo con el dato clave que cambia todo. | Supporting text. |
+| `source` | string | EDIT: fuente · se actualiza | Source/attribution text. |
+| `footer` | array | [2 items] | Footer/source text. |
+| `ambient` | boolean | true | Ambient background config object (e.g. accent color). |
 
 ## Example JSON
 

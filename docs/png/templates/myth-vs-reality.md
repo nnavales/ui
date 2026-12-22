@@ -20,14 +20,14 @@ ui png --data myth-vs-reality.json --out myth-vs-reality.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | myth-vs-reality |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título del mito |
-| `mito` | object | {statement, support} |
-| `realidad` | object | {statement, support} |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | myth-vs-reality | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título del mito | Main title. |
+| `mito` | object | {statement, support} |  |
+| `realidad` | object | {statement, support} |  |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

@@ -21,15 +21,15 @@ ui png --data map.json --out map.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | map |
-| `title` | string | EDIT: título del post |
-| `heading` | string | TOP 10 NACIONAL |
-| `footer` | array | [2 items] |
-| `palette` | array | [10 items] |
-| `regions` | array | [23 items] |
-| `list` | array | [10 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | map | Template id (must match template name). |
+| `title` | string | EDIT: título del post | Main title. |
+| `heading` | string | TOP 10 NACIONAL |  |
+| `footer` | array | [2 items] | Footer/source text. |
+| `palette` | array | [10 items] | Color palette config. |
+| `regions` | array | [23 items] | Map regions values. |
+| `list` | array | [10 items] |  |
 
 ## Example JSON
 

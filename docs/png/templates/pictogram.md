@@ -20,17 +20,17 @@ ui png --data pictogram.json --out pictogram.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | pictogram |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título del pictograma |
-| `fraction` | string | EDIT: 1 de cada 4 |
-| `note` | string | EDIT: cada figura representa una de cada 48 personas rele... |
-| `filled` | number | 12 |
-| `total` | number | 48 |
-| `cols` | number | 12 |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | pictogram | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título del pictograma | Main title. |
+| `fraction` | string | EDIT: 1 de cada 4 | Fraction label/value. |
+| `note` | string | EDIT: cada figura representa una de cada 48 personas rele... | Small note/caption. |
+| `filled` | number | 12 | Filled count/value. |
+| `total` | number | 48 | Total count/value. |
+| `cols` | number | 12 | Column count. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

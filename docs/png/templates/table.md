@@ -20,16 +20,16 @@ ui png --data table.json --out table.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | table |
-| `kicker` | string | EDIT: sección |
-| `title` | string | EDIT: título de la comparativa |
-| `subtitle` | string | EDIT: la conclusión en una línea, opcional. |
-| `headers` | array | [3 items] |
-| `rows` | array | [4 items] |
-| `note` | string | EDIT: nota al pie de la tabla, si hace falta. |
-| `footer` | array | [2 items] |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | table | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `title` | string | EDIT: título de la comparativa | Main title. |
+| `subtitle` | string | EDIT: la conclusión en una línea, opcional. | Supporting title/description. |
+| `headers` | array | [3 items] | Table header labels. |
+| `rows` | array | [4 items] | Rows/items (template-specific objects). |
+| `note` | string | EDIT: nota al pie de la tabla, si hace falta. | Small note/caption. |
+| `footer` | array | [2 items] | Footer/source text. |
 
 ## Example JSON
 

@@ -21,17 +21,17 @@ ui png --data kpi.json --out kpi.png
 
 ## Data fields
 
-| Field | Type | Example |
-| --- | --- | --- |
-| `template` | string | kpi |
-| `kicker` | string | EDIT: sección |
-| `label` | string | EDIT: nombre de la métrica |
-| `value` | string | 1.000.000 |
-| `support` | string | EDIT: el hito en una línea, sin vueltas. |
-| `delta` | string | ▲ 24% vs. año anterior |
-| `deltaTone` | string | up |
-| `footer` | array | [2 items] |
-| `ambient` | boolean | true |
+| Field | Type | Example | Notes |
+| --- | --- | --- | --- |
+| `template` | string | kpi | Template id (must match template name). |
+| `kicker` | string | EDIT: sección | Small label above title. |
+| `label` | string | EDIT: nombre de la métrica |  |
+| `value` | string | 1.000.000 |  |
+| `support` | string | EDIT: el hito en una línea, sin vueltas. | Supporting text. |
+| `delta` | string | ▲ 24% vs. año anterior |  |
+| `deltaTone` | string | up | Delta tone/style (semantic up/down or equivalent supported tone). |
+| `footer` | array | [2 items] | Footer/source text. |
+| `ambient` | boolean | true | Ambient background config object (e.g. accent color). |
 
 ## Example JSON
 
