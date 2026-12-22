@@ -83,7 +83,7 @@ const SCHEMAS = {
   code: [["code"], ["template", "lang", "language", "kicker", "title", "subtitle", "footer"]],
   diagram: [["code"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
   "fact-check": [["verdict", "claim"], ["template", "lang", "kicker", "verdictColor", "verdictSub", "evidence", "source", "footer"]],
-  hemicycle: [["parties"], ["template", "lang", "kicker", "title", "subtitle", "footer"]],
+  hemicycle: [[], ["template", "lang", "kicker", "title", "subtitle", "footer", "parties", "rows", "legend", "president"]],
   kpi: [["label", "value"], ["template", "lang", "kicker", "support", "delta", "deltaTone", "footer", "ambient"]],
   map: [["regions", "list"], ["template", "lang", "title", "heading", "footer", "palette"]],
   "market-quote": [["price", "chart"], ["template", "lang", "kicker", "delta", "deltaTone", "stats", "footer", "ambient"]],
@@ -175,15 +175,57 @@ function validateData(slug, d) {
     if (d.colors !== undefined) checkArrayOf(d.colors, "colors").forEach((c, i) => checkType(c, ["string"], `colors[${i}]`));
   }
   if (slug === "hemicycle") {
-    const parties = checkNonEmpty(d.parties, "parties");
-    parties.forEach((party, i) => {
-      const where = `parties[${i}]`;
-      checkRow(party, ["name", "seats", "color"], where);
-      checkType(party.name, ["string"], `${where}.name`);
-      checkType(party.color, ["string"], `${where}.color`);
-      if (!Number.isInteger(party.seats) || party.seats < 0) failData(`"${where}.seats" must be a non-negative integer`);
-    });
-    if (!parties.some((party) => party.seats > 0)) failData(`"parties" seats must add up to more than 0`);
+    const hasRows = Array.isArray(d.rows);
+    if (hasRows) {
+      checkNonEmpty(d.rows, "rows").forEach((row, i) => {
+        const where = `rows[${i}]`;
+        if (!Array.isArray(row)) failData(`"${where}" must be an array`);
+        row.forEach((seat, j) => {
+          const at = `${where}[${j}]`;
+          if (typeof seat === "string") return;
+          if (!seat || typeof seat !== "object" || Array.isArray(seat)) failData(`"${at}" must be a color string or object`);
+          checkRow(seat, ["color"], at);
+          checkType(seat.color, ["string"], `${at}.color`);
+        });
+      });
+      if (d.legend !== undefined) checkArrayOf(d.legend, "legend").forEach((item, i) => {
+        const where = `legend[${i}]`;
+        checkRow(item, ["name", "color", "seats"], where);
+        checkType(item.name, ["string"], `${where}.name`);
+        checkType(item.color, ["string"], `${where}.color`);
+        if (item.seats !== undefined && (!Number.isInteger(item.seats) || item.seats < 0)) failData(`"${where}.seats" must be a non-negative integer`);
+      });
+      if (d.president !== undefined) {
+        if (typeof d.president === "string") {
+          // ok
+        } else if (!d.president || typeof d.president !== "object" || Array.isArray(d.president)) {
+          failData(`"president" must be a color string or object`);
+        } else {
+          checkRow(d.president, ["color"], "president");
+          checkType(d.president.color, ["string"], "president.color");
+        }
+      }
+    } else {
+      const parties = checkNonEmpty(d.parties, "parties");
+      parties.forEach((party, i) => {
+        const where = `parties[${i}]`;
+        checkRow(party, ["name", "seats", "color"], where);
+        checkType(party.name, ["string"], `${where}.name`);
+        checkType(party.color, ["string"], `${where}.color`);
+        if (!Number.isInteger(party.seats) || party.seats < 0) failData(`"${where}.seats" must be a non-negative integer`);
+      });
+      if (!parties.some((party) => party.seats > 0)) failData(`"parties" seats must add up to more than 0`);
+      if (d.president !== undefined) {
+        if (typeof d.president === "string") {
+          // ok
+        } else if (!d.president || typeof d.president !== "object" || Array.isArray(d.president)) {
+          failData(`"president" must be a color string or object`);
+        } else {
+          checkRow(d.president, ["color"], "president");
+          checkType(d.president.color, ["string"], "president.color");
+        }
+      }
+    }
   }
   if (slug === "map") {
     const regions = checkNonEmpty(d.regions, "regions");

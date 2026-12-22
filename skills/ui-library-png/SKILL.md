@@ -64,6 +64,7 @@ node ports/png/export.mjs --data <file.json> --out <file.png>
 - Use the template's example JSON as the base; do not invent fields.
 - Keep layout order fixed; only change content/data fields.
 - Templates have default canvas sizes (see `docs/PNG.md`); only pass size flags when overriding on purpose.
+- `hemicycle`: supports manual `rows` (color per seat, or `{ "color": "..." }`), optional `legend`, and optional `president`. Rows are sorted by size and each row spans a full semicircle; spacing is automatic.
 
 ## Output
 

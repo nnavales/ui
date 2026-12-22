@@ -46,7 +46,7 @@ node ports/png/export.mjs --data <file.json> --out <file.png>
 | `diagram` | Box-and-arrow diagram | 1024x576 (16:9), export 2048x1152 (scale 2) | [templates/diagram.md](templates/diagram.md) |
 | `fact-check` | Fact-check verdict | 1024x576 (16:9), export 2048x1152 (scale 2) | [templates/fact-check.md](templates/fact-check.md) |
 | `hemicycle-argentina` |  | 1024x576 (16:9), export 2048x1152 (scale 2) | [templates/hemicycle-argentina.md](templates/hemicycle-argentina.md) |
-| `hemicycle` | Parliament seat semicircle | 1024x576 (16:9), export 2048x1152 (scale 2) | [templates/hemicycle.md](templates/hemicycle.md) |
+| `hemicycle` | Parliament seat semicircle. Supports manual seat distribution via `rows` (rows sorted by size; each row spans full semicircle, spacing adjusts per row). | 1024x576 (16:9), export 2048x1152 (scale 2) | [templates/hemicycle.md](templates/hemicycle.md) |
 | `kpi` | Big number / milestone | 1024x576 (16:9), export 2048x1152 (scale 2) | [templates/kpi.md](templates/kpi.md) |
 | `map` | Argentina choropleth by province | 768x1152 (vertical), export 1536x2304 | [templates/map.md](templates/map.md) |
 | `market-quote` | Price, variation and line chart | 1024x576 (16:9), export 2048x1152 (scale 2) | [templates/market-quote.md](templates/market-quote.md) |

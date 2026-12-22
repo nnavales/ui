@@ -14,7 +14,7 @@ const DESCRIPTIONS = {
   code: "Code snippet",
   diagram: "Box-and-arrow diagram",
   "fact-check": "Fact-check verdict",
-  hemicycle: "Parliament seat semicircle",
+  hemicycle: "Parliament seat semicircle. Supports manual seat distribution via `rows` (rows sorted by size; each row spans full semicircle, spacing adjusts per row).",
   kpi: "Big number / milestone",
   map: "Argentina choropleth by province",
   "market-quote": "Price, variation and line chart",

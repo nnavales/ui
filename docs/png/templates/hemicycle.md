@@ -1,6 +1,6 @@
 # hemicycle
 
-Parliament seat semicircle
+Parliament seat semicircle. Supports manual seat distribution via `rows` (rows sorted by size; each row spans full semicircle, spacing adjusts per row).
 
 - **Template id:** `hemicycle`
 - **Canvas:** 1024x576 (16:9), export 2048x1152 (scale 2)
