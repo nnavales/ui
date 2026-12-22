@@ -7,7 +7,8 @@
   "main": "./system/dist/esm/index.js",
   "module": "./system/dist/esm/index.js",
   "bin": {
-    "ui": "./cli.mjs"
+    "ui": "./cli.mjs",
+    "ui-library": "./cli.mjs"
   },
   "types": "./system/dist/esm/index.d.ts",
   "style": "./system/dist/ui-library.css",
@@ -43,6 +44,7 @@
     "ports/react/dist/",
     "ports/svelte/dist/",
     "cli.mjs",
+    "skills/",
     "ports/png/*.html",
     "ports/png/post.css",
     "ports/png/export.mjs",

@@ -1,0 +1,67 @@
+---
+name: ui-library-pdf
+description: Generate PDF documents with ui-library's PDF/Doc export pipeline. Use when the user asks to create a report, document, printable PDF, or export Doc/PdfCover content to PDF.
+---
+
+# UI Library PDF Export
+
+Use this skill to create PDF documents with the `ports/pdf` exporter.
+
+## Source of truth
+
+- `ports/pdf/template.json` — starter document structure.
+- `ports/pdf/export.mjs` — exporter behavior/flags.
+- `docs/PNG.md` is for PNG only; do not use it for PDF.
+
+## Catalog / starting points
+
+- Base template: `ports/pdf/template.json` (`ui pdf create --out <doc.json>`).
+- Exporter: `ports/pdf/export.mjs`.
+- Document model: Doc/PdfCover JSON structure (metadata, header, sections/blocks).
+
+## Workflow
+
+1. **Start**: scaffold with `ui pdf create --out <doc.json>` or copy `ports/pdf/template.json`.
+2. **Edit**: fill metadata/header/sections using supported Doc blocks (heading, paragraph, list, image, chart, code, table, divider, html, mermaid). Keep structure valid.
+3. **Export**: run `ui pdf --data <doc.json> --out <file.pdf>` (add `--html` if a web copy is also needed).
+4. **Report**: input path, command, output PDF path, assumptions/defaults.
+
+## Commands
+
+CLI (preferred when `ui-library` is installed):
+
+```bash
+ui pdf create --out <doc.json>
+ui pdf --data <doc.json> --out <file.pdf>
+ui pdf --data <doc.json> --out <file.pdf> --html
+```
+
+From a repo clone:
+
+```bash
+npm run pdf -- --data <file.json|file.html> --out <file.pdf>
+```
+
+Direct exporter:
+
+```bash
+node ports/pdf/export.mjs --input <file.json|file.html> --out <file.pdf>
+```
+
+Use `ui pdf --help` or read `ports/pdf/export.mjs` for supported flags.
+
+## Rules
+
+- Run from repository root.
+- The exporter uses Playwright + a system Chromium/Chrome binary (`CHROMIUM_PATH` can override).
+- Keep content in the Doc/PdfCover structure; do not invent unsupported fields.
+- Prefer `ports/pdf/template.json` as the starting point for new documents.
+- For charts/diagrams in documents, use documented component/config shapes.
+
+## Output
+
+Return:
+- input file path,
+- command run,
+- output PDF path,
+- assumptions/defaults used.

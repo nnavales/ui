@@ -27,4 +27,12 @@ import { Button, Dialog, Select } from "ui-library/react";`,
     "`Chart` and `CodeBlock` load optional peers. In vanilla pages, load `ui-library/echarts.js` or `ui-library/prism.js` before module code. `Mermaid` loads its renderer on demand.",
     "The API in each component page is generated from the frozen JSON contract. Treat it as the source of truth.",
   ],
+  foundations: [
+    "Color roles (semantic): `--bg` (page/background), `--foreground` (primary text), `--surface` (raised/card surface), `--muted-foreground` (secondary text), `--border` (borders/dividers), `--hover`/`--press` (interaction states), `--overlay`/`--shadow` (depth).",
+    "Status/accent colors: `--info`, `--success`, `--warning`, `--destructive`, and accents `--accent-blue|green|red|yellow|orange|rose|sky|cyan|lilac`.",
+    "Spacing/size scale: `--u` is the base unit; use spacing tokens (`--spacing-*`) and control tokens (`--control-height-*`, `--icon-size`). Avoid raw px/rem literals.",
+    "Typography: `--font-sans`, `--font-mono`, text sizes `--text-xs|table|sm|md|lg|xl`, weights and leading tokens.",
+    "Layout primitives: use `.stack` (vertical flow), `.cluster` (horizontal wrap), `.grid`, `.center` / `.page` patterns and documented `--page-width-*`/layout vars instead of ad-hoc layout CSS.",
+    "Page building: start with semantic structure + layout primitives, place components with their documented classes/props, style with tokens/vars, and keep theme via `data-theme` on `<html>`.",
+  ],
 };

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,11 +10,14 @@ const PNG_DIR = resolve(ROOT, "ports/png");
 const EXAMPLES_DIR = resolve(PNG_DIR, "examples");
 const [command, ...args] = process.argv.slice(2);
 
+const SKILLS_DIR = existsSync(resolve(ROOT, "skills")) ? resolve(ROOT, "skills") : resolve(ROOT, ".opencode/skills");
+
 const usage = `Usage: ui <command> [options]
 
 Commands:
-  png   Render a PNG post template (see docs/PNG.md)
-  pdf   Render a PDF document (see docs/PDF.md)`;
+  png     Render a PNG post template (see docs/PNG.md)
+  pdf     Render a PDF document (see docs/PDF.md)
+  skills  Install ui-library agent skills`;
 
 const pngUsage = `Usage: ui png <command> [options]
 
@@ -35,6 +38,13 @@ const pdfUsage = `Usage: ui pdf <command> [options]
 The PDF always renders in light mode; the web copy starts light and
 toggles themes on screen. A Chromium binary is auto-detected in
 common locations; set CHROMIUM_PATH to override.`;
+
+const skillsUsage = `Usage: ui skills <command> [options]
+
+Commands:
+  list                        List available skills
+  install [--dir <path>] [--force]
+                              Install skills into a project (default: .opencode/skills)`;
 
 function fail(message) {
   console.error(message);
@@ -132,6 +142,66 @@ function pdfCreate(createArgs) {
   console.log(`created ${dest}`);
 }
 
+function listSkills() {
+  if (!existsSync(SKILLS_DIR)) return [];
+  return readdirSync(SKILLS_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .filter((name) => existsSync(resolve(SKILLS_DIR, name, "SKILL.md")))
+    .sort();
+}
+
+function skillDescription(name) {
+  const file = resolve(SKILLS_DIR, name, "SKILL.md");
+  if (!existsSync(file)) return "";
+  const text = readFileSync(file, "utf8");
+  const match = text.match(/^description:\s*(.+)$/m);
+  return match ? match[1].trim() : "";
+}
+
+function skillsList() {
+  for (const name of listSkills()) {
+    const desc = skillDescription(name);
+    console.log(desc ? `${name}  ${desc}` : name);
+  }
+}
+
+function skillsInstall(installArgs) {
+  let dir = ".opencode/skills";
+  let force = false;
+  const rest = [];
+  for (let i = 0; i < installArgs.length; i += 1) {
+    if (installArgs[i] === "--dir") dir = installArgs[++i];
+    else if (installArgs[i].startsWith("--dir=")) dir = installArgs[i].slice("--dir=".length);
+    else if (installArgs[i] === "--force") force = true;
+    else rest.push(installArgs[i]);
+  }
+  if (!dir) fail("ui skills install: --dir needs a path");
+  if (rest.length) fail(`ui skills install: unexpected argument "${rest[0]}"`);
+  const targetRoot = resolve(process.cwd(), dir);
+  mkdirSync(targetRoot, { recursive: true });
+  const names = listSkills();
+  if (!names.length) fail("ui skills install: no bundled skills found");
+  for (const name of names) {
+    const src = resolve(SKILLS_DIR, name);
+    const dest = resolve(targetRoot, name);
+    if (existsSync(dest) && !force) {
+      console.error(`skip ${dest} (exists, use --force to overwrite)`);
+      continue;
+    }
+    cpSync(src, dest, { recursive: true, force: true });
+    if (name === "ui-library") {
+      const contextRoot = resolve(dest, "context");
+      mkdirSync(resolve(contextRoot, "components"), { recursive: true });
+      mkdirSync(resolve(contextRoot, "recipes"), { recursive: true });
+      cpSync(resolve(ROOT, "llms.txt"), resolve(contextRoot, "llms.txt"));
+      cpSync(resolve(ROOT, "docs/components"), resolve(contextRoot, "components"), { recursive: true, force: true });
+      cpSync(resolve(ROOT, "docs/recipes"), resolve(contextRoot, "recipes"), { recursive: true, force: true });
+    }
+    console.log(`installed ${name} -> ${dest}`);
+  }
+}
+
 if (!command || command === "--help" || command === "-h") {
   console.log(usage);
   process.exit(command ? 0 : 1);
@@ -180,6 +250,23 @@ if (command === "pdf") {
   const forwarded = args[0].startsWith("-") ? args : ["--input", ...args];
   const result = spawnSync(process.execPath, [resolve(ROOT, "ports/pdf/export.mjs"), ...forwarded], { stdio: "inherit" });
   process.exit(result.status ?? 1);
+}
+if (command === "skills") {
+  const [sub, ...subArgs] = args;
+  if (!sub || sub === "list") {
+    if (sub === "list" && subArgs.length) fail(`ui skills list: unexpected argument "${subArgs[0]}"`);
+    skillsList();
+    process.exit(0);
+  }
+  if (sub === "install") {
+    skillsInstall(subArgs);
+    process.exit(0);
+  }
+  if (sub === "--help" || sub === "-h") {
+    console.log(skillsUsage);
+    process.exit(0);
+  }
+  fail(`ui skills: unknown command "${sub}"\n\n${skillsUsage}`);
 }
 console.error(`ui: unknown command "${command}"\n\n${usage}`);
 process.exit(1);

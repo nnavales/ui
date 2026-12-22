@@ -389,6 +389,9 @@ const renderLlms = () => {
   lines.push("### React", "", codeBlock("tsx", library.imports.react), "");
   lines.push("### Svelte", "", codeBlock("svelte", library.imports.svelte), "");
   lines.push("## Key rules", "", ...library.rules.map((rule) => `- ${rule}`), "");
+  if (library.foundations?.length) {
+    lines.push("## Foundations (tokens and page building)", "", ...library.foundations.map((item) => `- ${item}`), "");
+  }
   lines.push("## Components", "");
   for (const group of GROUPS) {
     lines.push(`### ${group.label}`, "");
@@ -409,12 +412,16 @@ const renderLlms = () => {
 };
 
 const outputs = new Map();
-outputs.set("llms.txt", renderLlms());
+const llms = renderLlms();
+outputs.set("llms.txt", llms);
 for (const component of componentNames) {
-  outputs.set(`docs/components/${slugify(component)}.md`, renderComponent(component, api.components[component]));
+  const md = renderComponent(component, api.components[component]);
+  const slug = slugify(component);
+  outputs.set(`docs/components/${slug}.md`, md);
 }
 for (const recipe of Object.values(recipeContent)) {
-  outputs.set(`docs/recipes/${recipe.slug}.md`, renderRecipe(recipe));
+  const md = renderRecipe(recipe);
+  outputs.set(`docs/recipes/${recipe.slug}.md`, md);
 }
 
 const generatedDirs = ["docs/components", "docs/recipes"];
