@@ -164,7 +164,6 @@ const LEGEND_TOKEN_VARS: Record<string, string> = {
 };
 
 function chartLegend(config: ChartConfig): HTMLElement | null {
-  if (config.legend !== undefined) return null;
   const preset = (config as { preset?: unknown }).preset;
   if (typeof preset !== "string" || !SERIES_LEGEND_PRESETS.has(preset)) return null;
   const data = (config as { data?: unknown }).data;
@@ -258,12 +257,11 @@ function renderBlockContent(block: DocBlock): HTMLElement {
       return wrap;
     }
     case "chart": {
-      // The legend strip sits between the chart and its caption: below
-      // the axis labels, right-aligned, clear of the plot and the data.
-      // Without an explicit `legend` option the preset's own legend is
-      // always suppressed, in print and on screen alike.
-      const legendEl = chartLegend(block.config);
-      const chartEl = Chart.create(block.config.legend === undefined ? { ...block.config, legend: false } : block.config);
+      // Fixed layout for print/web-copy consistency: chart + optional
+      // legend strip + caption. Preset legend/controls are normalized.
+      const config = { ...block.config, legend: false, controls: [], expand: false } as ChartConfig;
+      const legendEl = chartLegend(config);
+      const chartEl = Chart.create(config);
       if (!legendEl) return withCaption(chartEl, block.caption);
       const figure = h("figure", "doc-figure");
       figure.append(chartEl, legendEl);
