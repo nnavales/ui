@@ -148,7 +148,7 @@ General-purpose charts for trends, comparison, composition and distributions.
 
 | Preset | Data | Geometry | Description |
 | --- | --- | --- | --- |
-| `line` (Line; Basic Line Chart) | `labels: string[]` Category labels for the x-axis. `series: { name?: string; color?: string; data: number[] }[]` Line series. Each entry draws one line. `yAxis?: { min?: number; max?: number }` Optional value-axis bounds. | `lineWidth` | Trend over ordered categories with one or more lines. |
+| `line` (Line; Basic Line Chart) | `labels: string[]` Category labels for the x-axis. `series: { name?: string; color?: string; data: number[] }[]` Line series. Each entry draws one line. `yAxis?: { min?: number; max?: number }` Optional value-axis bounds. `endLabels?: boolean` Show value/name labels at line ends (multi-series). | `lineWidth` | Trend over ordered categories with one or more lines. |
 | `area` (Area; Basic Area Chart) | `labels: string[]` Category labels for the x-axis. `series: { name?: string; color?: string; data: number[] }[]` Area series; the first entry is drawn. | `lineWidth` | Trend over categories with a filled area under the first series. |
 | `area-stacked` (Stacked Area; Stacked Area Chart) | `labels: string[]` Category labels for the x-axis. `series: { name?: string; color?: string; data: number[] }[]` Stacked area series; all entries share the total. | `lineWidth` | Composition over time with stacked filled areas. |
 | `bar` (Bar; Basic Bar) | `labels: string[]` Category labels for the x-axis. `series: { name?: string; color?: string; data: number[] }[]` Bar series. Each entry draws a bar per label. | `barWidth` | Compare values across a single category axis. |

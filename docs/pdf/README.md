@@ -48,7 +48,7 @@ node ports/pdf/export.mjs --input <doc.json> --out <file.pdf>
 - `code` — `language`, `code`, `filename?`, `caption?`
 - `table` — `headers[]`, `rows[][]`, `align?` (`left|right` per column), `caption?`
 - `divider`
-- `html` — `html` (raw markup)
+- `html` — `html` (raw markup), `title?`, `caption?`
 - `mermaid` — `code`, `title?`, `caption?`
 
 ### Inline links

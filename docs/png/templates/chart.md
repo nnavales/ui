@@ -23,7 +23,7 @@ ui png --data chart.json --out chart.png
 
 ### Core
 
-- `line` — Line. Trend over ordered categories with one or more lines. Data: `labels`, `series`, `yAxis?`.
+- `line` — Line. Trend over ordered categories with one or more lines. Data: `labels`, `series`, `yAxis?`, `endLabels?`.
 - `area` — Area. Trend over categories with a filled area under the first series. Data: `labels`, `series`.
 - `area-stacked` — Stacked Area. Composition over time with stacked filled areas. Data: `labels`, `series`.
 - `bar` — Bar. Compare values across a single category axis. Data: `labels`, `series`.

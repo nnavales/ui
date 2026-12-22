@@ -112,7 +112,7 @@ function validateDocDocument(doc, source) {
     code: ["type", "language", "code", "filename", "caption", "pageBreakBefore"],
     table: ["type", "headers", "rows", "align", "caption", "pageBreakBefore"],
     divider: ["type", "pageBreakBefore"],
-    html: ["type", "html", "pageBreakBefore"],
+    html: ["type", "html", "caption", "title", "pageBreakBefore"],
     mermaid: ["type", "code", "title", "caption", "pageBreakBefore"],
   };
   const validateBlock = (block, where) => {
@@ -178,6 +178,8 @@ function validateDocDocument(doc, source) {
         break;
       case "html":
         reqString(block.html, `${where}.html`);
+        optString(block.title, `${where}.title`);
+        optString(block.caption, `${where}.caption`);
         break;
       case "mermaid":
         reqString(block.code, `${where}.code`);

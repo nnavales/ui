@@ -32,6 +32,7 @@ interface SeriesInput {
 interface SeriesData {
  labels: string[];
  series: SeriesInput[];
+ endLabels?: boolean;
  [key: string]: unknown;
 }
 

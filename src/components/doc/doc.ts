@@ -46,7 +46,7 @@ export type DocTableBlock = PageBreakable & {
 };
 export type DocDividerBlock = PageBreakable & { type: "divider" };
 /** Free-form HTML authored by the consumer, rendered exactly as given. */
-export type DocHtmlBlock = PageBreakable & { type: "html"; html: string };
+export type DocHtmlBlock = PageBreakable & { type: "html"; html: string; caption?: string; title?: string };
 export type DocMermaidBlock = PageBreakable & { type: "mermaid"; code: string; title?: string; caption?: string };
 
 export type DocBlock =
@@ -289,7 +289,16 @@ function renderBlockContent(block: DocBlock): HTMLElement {
     case "html": {
       const wrap = h("div", "doc-html");
       wrap.innerHTML = block.html;
-      return wrap;
+      if (!block.title && !block.caption) return wrap;
+      const figure = h("figure", "doc-figure");
+      if (block.title) figure.append(h("h3", "doc-mermaid-title", block.title));
+      figure.append(wrap);
+      if (block.caption) {
+        const cap = h("figcaption", "caption");
+        richText(cap, block.caption);
+        figure.append(cap);
+      }
+      return figure;
     }
   }
 }
