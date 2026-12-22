@@ -11,16 +11,20 @@ PDF is **document-model driven**: you build a Doc JSON (metadata/header/sections
 
 ## Source of truth
 
-- `docs/pdf/README.md` — pipeline, commands, options, model summary (generated).
-- `docs/PDF.md` — full manual.
-- `ports/pdf/template.json` — starter document structure.
-- `ports/pdf/export.mjs` — exporter behavior/flags.
+Read local bundled files first (no network):
+
+1. `context/pdf/README.md` — pipeline, options, document model.
+2. `context/PDF.md` — full manual.
+3. `context/template.json` — starter document.
+
+If `context/` is missing (running inside this repo/package), use:
+- `docs/pdf/README.md`, `docs/PDF.md`, `ports/pdf/template.json`.
 
 ## Catalog / starting points
 
-- Read `docs/pdf/README.md` for pipeline/options.
-- Base template: `ports/pdf/template.json` (`ui pdf create --out <doc.json>`).
-- Supported block types and document model: see `docs/pdf/README.md` and `docs/PDF.md`.
+- Read `context/pdf/README.md` for pipeline/options.
+- Base template: `context/template.json` (`ui pdf create --out <doc.json>`).
+- Supported block types and document model: see `context/pdf/README.md` and `context/PDF.md`.
 
 ## Workflow
 

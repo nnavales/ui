@@ -190,13 +190,28 @@ function skillsInstall(installArgs) {
       continue;
     }
     cpSync(src, dest, { recursive: true, force: true });
-    if (name === "@nnavales/ui") {
+    if (name === "ui-library") {
       const contextRoot = resolve(dest, "context");
       mkdirSync(resolve(contextRoot, "components"), { recursive: true });
       mkdirSync(resolve(contextRoot, "recipes"), { recursive: true });
       cpSync(resolve(ROOT, "llms.txt"), resolve(contextRoot, "llms.txt"));
       cpSync(resolve(ROOT, "docs/components"), resolve(contextRoot, "components"), { recursive: true, force: true });
       cpSync(resolve(ROOT, "docs/recipes"), resolve(contextRoot, "recipes"), { recursive: true, force: true });
+    }
+    if (name === "ui-library-png") {
+      const contextRoot = resolve(dest, "context");
+      mkdirSync(resolve(contextRoot, "png/templates"), { recursive: true });
+      mkdirSync(resolve(contextRoot, "examples"), { recursive: true });
+      cpSync(resolve(ROOT, "docs/png"), resolve(contextRoot, "png"), { recursive: true, force: true });
+      cpSync(resolve(ROOT, "docs/PNG.md"), resolve(contextRoot, "PNG.md"));
+      cpSync(resolve(ROOT, "ports/png/examples"), resolve(contextRoot, "examples"), { recursive: true, force: true });
+    }
+    if (name === "ui-library-pdf") {
+      const contextRoot = resolve(dest, "context");
+      mkdirSync(resolve(contextRoot, "pdf"), { recursive: true });
+      cpSync(resolve(ROOT, "docs/pdf"), resolve(contextRoot, "pdf"), { recursive: true, force: true });
+      cpSync(resolve(ROOT, "docs/PDF.md"), resolve(contextRoot, "PDF.md"));
+      cpSync(resolve(ROOT, "ports/pdf/template.json"), resolve(contextRoot, "template.json"));
     }
     console.log(`installed ${name} -> ${dest}`);
   }

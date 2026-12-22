@@ -11,17 +11,21 @@ PNG is **template-driven**: you pick a template and fill its JSON data (not a fr
 
 ## Source of truth
 
-- `docs/png/README.md` — catalog, pipeline, options (generated).
-- `docs/png/templates/<template>.md` — per-template fields and example JSON (generated).
-- `docs/PNG.md` — full manual.
-- `ports/png/examples/<template>.json` — source example JSON.
-- `ports/png/export.mjs` — exporter behavior/flags.
+Read local bundled files first (no network):
+
+1. `context/png/README.md` — catalog, pipeline, options.
+2. `context/png/templates/<template>.md` — per-template contract/fields/example.
+3. `context/examples/<template>.json` — example JSON data.
+4. `context/PNG.md` — full manual.
+
+If `context/` is missing (running inside this repo/package), use:
+- `docs/png/README.md`, `docs/png/templates/<template>.md`, `docs/PNG.md`, `ports/png/examples/<template>.json`.
 
 ## Catalog
 
-- List templates: `ui png list` or read `docs/png/README.md`.
-- Per-template reference: `docs/png/templates/<template>.md`.
-- Example data: `ports/png/examples/<template>.json`.
+- List templates: `ui png list` or read `context/png/README.md`.
+- Per-template reference: `context/png/templates/<template>.md`.
+- Example data: `context/examples/<template>.json`.
 
 ## Workflow
 
