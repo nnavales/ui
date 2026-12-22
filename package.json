@@ -1,6 +1,6 @@
 {
   "name": "@nnavales/ui",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Accessible, responsive vanilla JavaScript and CSS component library with a centralized design system.",
   "author": "Nahuel Navales",
   "type": "module",
