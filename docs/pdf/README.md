@@ -64,6 +64,6 @@ node ports/pdf/export.mjs --input <doc.json> --out <file.pdf>
 - Uses system Chromium/Chrome (`CHROMIUM_PATH` to override).
 - Export fails on unknown/missing required fields (including nested blocks) with field names.
 - Charts support all Chart presets via `config.preset` (+ data/options) or raw `config.option`; Mermaid is supported via `mermaid` blocks.
-- Prefer adding `title`/`caption` (or chart `config.title`) to images, charts, and mermaid blocks for context and readability.
+- Prefer adding `title`/`caption` (or chart `config.title`) to images, charts, and mermaid blocks for context and readability. Tables should also include `caption` (title).
 - Prefer starting from `ports/pdf/template.json`; see `docs/PDF.md` for full manual.
 

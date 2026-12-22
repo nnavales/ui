@@ -282,7 +282,7 @@ pdf.push("- PDF renders light mode. Web copy can toggle themes on screen.");
 pdf.push("- Uses system Chromium/Chrome (`CHROMIUM_PATH` to override).");
 pdf.push("- Export fails on unknown/missing required fields (including nested blocks) with field names.");
 pdf.push("- Charts support all Chart presets via `config.preset` (+ data/options) or raw `config.option`; Mermaid is supported via `mermaid` blocks.");
-pdf.push("- Prefer adding `title`/`caption` (or chart `config.title`) to images, charts, and mermaid blocks for context and readability.");
+pdf.push("- Prefer adding `title`/`caption` (or chart `config.title`) to images, charts, and mermaid blocks for context and readability. Tables should also include `caption` (title).");
 pdf.push("- Prefer starting from `ports/pdf/template.json`; see `docs/PDF.md` for full manual.");
 pdf.push("");
 outputs.set("docs/pdf/README.md", pdf.join("\n") + "\n");

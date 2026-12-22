@@ -64,7 +64,7 @@ Use `ui pdf --help` or read `ports/pdf/export.mjs` for supported flags.
 - Keep content in the Doc/PdfCover structure; do not invent unsupported fields.
 - Prefer `ports/pdf/template.json` as the starting point for new documents.
 - Charts support all Chart presets via `config.preset` (+ data/options) or raw `config.option`; Mermaid is supported via `mermaid` blocks.
-- Prefer adding `title`/`caption` (or chart `config.title`) to images, charts, and mermaid blocks for context/readability.
+- Prefer adding `title`/`caption` (or chart `config.title`) to images, charts, mermaid, and tables for context/readability.
 
 ## Output
 
