@@ -9,126 +9,37 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "create",
           "type": "(options?: AccordionOptions) => HTMLElement",
           "optional": false,
-          "description": ""
+          "description": "Creates a detached element from options."
         },
         {
           "name": "mount",
           "type": "(container: HTMLElement | null, options?: AccordionOptions) => ElementController<AccordionController> | null",
           "optional": false,
-          "description": ""
+          "description": "Mounts a component into a container."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "open",
-          "type": "(value: string) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "(value: string) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "(value: string) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "(value: string) => boolean",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValue",
-          "type": "() => string[]",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "(value: string | string[] | null) => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "AccordionChangeDetail": [
-          {
-            "name": "item",
-            "type": "Element",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "open",
-            "type": "boolean",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "accordionchange"
       ],
-      "detailTypes": [
-        "AccordionChangeDetail"
-      ],
-      "tokensUsed": [
-        "--border",
-        "--duration-fast",
-        "--duration-normal",
-        "--ease-out",
-        "--font-medium",
-        "--foreground",
-        "--leading-normal",
-        "--muted-foreground",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--text-sm",
-        "--u"
-      ],
-      "cssClasses": [
-        "accordion",
-        "accordion-content",
-        "accordion-item",
-        "accordion-trigger"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "accordion",
@@ -169,77 +80,43 @@
       "jsApi": [
         {
           "name": "create",
-          "type": "AmbientHost"
+          "type": "AmbientHost",
+          "optional": false,
+          "description": "Creates a detached element from options."
         },
         {
           "name": "mount",
-          "type": "AmbientComponent | null"
+          "type": "AmbientComponent | null",
+          "optional": false,
+          "description": "Mounts a component into a container."
         },
         {
           "name": "init",
-          "type": "AmbientComponent[]"
+          "type": "AmbientComponent[]",
+          "optional": false,
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "AmbientComponent | undefined"
+          "type": "AmbientComponent | undefined",
+          "optional": false,
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
-          "type": "void"
+          "type": "void",
+          "optional": false,
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "setAccent",
-          "type": "boolean"
+          "type": "boolean",
+          "optional": false,
+          "description": "Updates the accent color at runtime."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "element",
-          "type": "AmbientHost",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "ready",
-          "type": "Promise<boolean>",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "canvas",
-          "type": "HTMLCanvasElement | null",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setAccent",
-          "type": "(hex: string | null) => boolean",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--accent-blue",
-        "--bg",
-        "--z-base",
-        "--z-floating",
-        "--z-sticky"
-      ],
-      "cssClasses": [
-        "ambient-background-content",
-        "hero"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "hero",
@@ -265,65 +142,13 @@
       "name": "Attachment",
       "description": "CSS-only file attachment row. State styling follows the `state` prop. The optional trigger makes the whole card clickable on hover.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--destructive",
-        "--edge",
-        "--font-medium",
-        "--foreground",
-        "--hover",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--success",
-        "--surface",
-        "--text-sm",
-        "--text-xs",
-        "--u",
-        "--z-base",
-        "--z-sticky"
-      ],
-      "cssClasses": [
-        "attachment",
-        "attachment-actions",
-        "attachment-content",
-        "attachment-description",
-        "attachment-done",
-        "attachment-error",
-        "attachment-media",
-        "attachment-title",
-        "attachment-trigger",
-        "attachment-uploading"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "attachment",
           "kind": "Base",
           "description": "CSS-only file attachment row."
-        },
-        {
-          "name": "attachment-done",
-          "kind": "State",
-          "description": "Done state."
-        },
-        {
-          "name": "attachment-error",
-          "kind": "State",
-          "description": "Error state."
-        },
-        {
-          "name": "attachment-uploading",
-          "kind": "State",
-          "description": "Uploading state."
         },
         {
           "name": "attachment-actions",
@@ -354,6 +179,21 @@
           "name": "attachment-trigger",
           "kind": "Part",
           "description": "Trigger part of Attachment."
+        },
+        {
+          "name": "attachment-done",
+          "kind": "State",
+          "description": "Done state."
+        },
+        {
+          "name": "attachment-error",
+          "kind": "State",
+          "description": "Error state."
+        },
+        {
+          "name": "attachment-uploading",
+          "kind": "State",
+          "description": "Uploading state."
         }
       ],
       "dataAttributes": [],
@@ -363,31 +203,8 @@
       "name": "Avatar",
       "description": "CSS-only avatar with image or initials content and an optional status dot.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--edge",
-        "--font-medium",
-        "--muted-foreground",
-        "--radius-full",
-        "--size",
-        "--spacing-2",
-        "--surface",
-        "--u"
-      ],
-      "cssClasses": [
-        "avatar",
-        "avatar-group",
-        "avatar-lg",
-        "avatar-more",
-        "avatar-sm",
-        "avatar-status"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "avatar",
@@ -395,14 +212,14 @@
           "description": "CSS-only avatar with image or initials content and an optional status dot."
         },
         {
-          "name": "avatar-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "avatar-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "avatar-lg",
+          "kind": "Size",
+          "description": "Large size."
         },
         {
           "name": "avatar-group",
@@ -427,27 +244,8 @@
       "name": "Badge",
       "description": "CSS-only badge. For a link badge, use a real anchor with class `badge` in markup.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--edge",
-        "--font-medium",
-        "--foreground",
-        "--hover",
-        "--radius",
-        "--spacing-1",
-        "--surface",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "badge",
-        "badge-custom"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "badge",
@@ -467,39 +265,13 @@
       "name": "Breadcrumb",
       "description": "Navigation trail for the current location. Mark the current page with .breadcrumb-current and aria-current=\"page\".",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--font-medium",
-        "--foreground",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-2",
-        "--text-sm"
-      ],
-      "cssClasses": [
-        "breadcrumb",
-        "breadcrumb-current",
-        "breadcrumb-ellipsis",
-        "breadcrumb-item",
-        "breadcrumb-link",
-        "breadcrumb-list",
-        "breadcrumb-separator"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "breadcrumb",
           "kind": "Base",
           "description": "Navigation trail for the current location."
-        },
-        {
-          "name": "breadcrumb-current",
-          "kind": "State",
-          "description": "Current state."
         },
         {
           "name": "breadcrumb-ellipsis",
@@ -525,6 +297,11 @@
           "name": "breadcrumb-separator",
           "kind": "Part",
           "description": "Separator part of Breadcrumb."
+        },
+        {
+          "name": "breadcrumb-current",
+          "kind": "State",
+          "description": "Current state."
         }
       ],
       "dataAttributes": [
@@ -556,50 +333,8 @@
       "name": "Button",
       "description": "CSS-only button. Renders a native `<button>` with the library classes;\nthere is no engine to mount. Link-styled buttons should use a real\nanchor with class `btn btn-link` in markup instead.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--control-height-lg",
-        "--control-height-md",
-        "--control-height-sm",
-        "--destructive",
-        "--duration-fast",
-        "--duration-normal",
-        "--ease-out",
-        "--edge",
-        "--edge-destructive",
-        "--font-medium",
-        "--foreground",
-        "--hover",
-        "--muted-foreground",
-        "--press",
-        "--radius",
-        "--spacing-2",
-        "--spacing-3",
-        "--surface",
-        "--text-md",
-        "--text-sm",
-        "--u"
-      ],
-      "cssClasses": [
-        "btn",
-        "btn-action",
-        "btn-between",
-        "btn-block",
-        "btn-default",
-        "btn-destructive",
-        "btn-ghost",
-        "btn-icon",
-        "btn-lg",
-        "btn-link",
-        "btn-sm",
-        "btn-start"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "btn",
@@ -607,14 +342,14 @@
           "description": "Required base class on a native button element. Default size is medium."
         },
         {
-          "name": "btn-lg",
-          "kind": "Size",
-          "description": "Large control height from the --control-height-lg token."
-        },
-        {
           "name": "btn-sm",
           "kind": "Size",
           "description": "Small control height from the --control-height-sm token."
+        },
+        {
+          "name": "btn-lg",
+          "kind": "Size",
+          "description": "Large control height from the --control-height-lg token."
         },
         {
           "name": "btn-action",
@@ -673,169 +408,52 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "date",
           "type": "typeof date",
           "optional": false,
-          "description": ""
+          "description": "Date helpers exposed by Calendar."
         },
         {
           "name": "mount",
           "type": "typeof mount",
           "optional": false,
-          "description": ""
+          "description": "Mounts a component into a container."
         },
         {
           "name": "months",
           "type": "typeof MONTHS",
           "optional": false,
-          "description": ""
+          "description": "Month names used by Calendar."
         },
         {
           "name": "weekdays",
           "type": "typeof WEEKDAYS",
           "optional": false,
-          "description": ""
+          "description": "Weekday names used by Calendar."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "getValue",
-          "type": "string | null",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "element",
-          "type": "HTMLDivElement",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "render",
-          "type": "(props?: Partial<CalendarState>) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "preview",
-          "type": "(props: Partial<CalendarState>) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "moveFocus",
-          "type": "(value: Date) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "CalendarChangeDetail": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ],
-        "CalendarNavigateDetail": [
-          {
-            "name": "view",
-            "type": "Date",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ],
-        "CalendarHoverDetail": [
-          {
-            "name": "value",
-            "type": "Date | null",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ],
-        "CalendarFocusMoveDetail": [
-          {
-            "name": "value",
-            "type": "Date",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "calendarchange",
         "calendarfocusmove",
         "calendarhover",
         "calendarnavigate"
       ],
-      "detailTypes": [
-        "CalendarChangeDetail",
-        "CalendarNavigateDetail",
-        "CalendarHoverDetail",
-        "CalendarFocusMoveDetail"
-      ],
-      "tokensUsed": [
-        "--bg",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--font-normal",
-        "--font-semibold",
-        "--foreground",
-        "--hover",
-        "--muted-foreground",
-        "--radius",
-        "--radius-full",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--surface",
-        "--text-sm",
-        "--text-xs",
-        "--u",
-        "--z-sticky"
-      ],
-      "cssClasses": [
-        "calendar-basic"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "calendar-basic",
@@ -883,90 +501,41 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "create",
           "type": "(options?: CardOptions) => HTMLElement",
           "optional": false,
-          "description": ""
+          "description": "Creates a detached element from options."
         },
         {
           "name": "render",
           "type": "(el: HTMLElement | null, options?: CardOptions) => HTMLElement | null",
           "optional": false,
-          "description": ""
+          "description": "Renders the component into an element."
         },
         {
           "name": "mount",
           "type": "(container: HTMLElement | null, options?: CardOptions) => ElementController<CardController> | null",
           "optional": false,
-          "description": ""
+          "description": "Mounts a component into a container."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--border",
-        "--card-padding",
-        "--card-radius",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--font-semibold",
-        "--foreground",
-        "--leading-normal",
-        "--leading-tight",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-1",
-        "--spacing-3",
-        "--spacing-4",
-        "--surface",
-        "--text-md",
-        "--text-sm",
-        "--u"
-      ],
-      "cssClasses": [
-        "card",
-        "card-action",
-        "card-compact",
-        "card-content",
-        "card-cover",
-        "card-description",
-        "card-footer",
-        "card-footer-separated",
-        "card-header",
-        "card-image",
-        "card-inset",
-        "card-interactive",
-        "card-spacious",
-        "card-title"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "card",
@@ -974,9 +543,9 @@
           "description": "Presentational card with image, header, content and footer slots."
         },
         {
-          "name": "card-action",
-          "kind": "Part",
-          "description": "Action area at the top-right of the header."
+          "name": "card-compact",
+          "kind": "Variant",
+          "description": "Compact padding."
         },
         {
           "name": "card-cover",
@@ -984,9 +553,19 @@
           "description": "Cover layout: image fills the card behind content."
         },
         {
-          "name": "card-compact",
+          "name": "card-footer-separated",
           "kind": "Variant",
-          "description": "Compact padding."
+          "description": "Shows a separator line above the footer."
+        },
+        {
+          "name": "card-spacious",
+          "kind": "Variant",
+          "description": "Spacious padding."
+        },
+        {
+          "name": "card-action",
+          "kind": "Part",
+          "description": "Action area at the top-right of the header."
         },
         {
           "name": "card-content",
@@ -1004,11 +583,6 @@
           "description": "Footer container."
         },
         {
-          "name": "card-footer-separated",
-          "kind": "Variant",
-          "description": "Shows a separator line above the footer."
-        },
-        {
           "name": "card-header",
           "kind": "Part",
           "description": "Header container."
@@ -1024,19 +598,14 @@
           "description": "Nested block using the opposite surface tone."
         },
         {
-          "name": "card-interactive",
-          "kind": "State",
-          "description": "Adds hover/press feedback for clickable cards."
-        },
-        {
-          "name": "card-spacious",
-          "kind": "Variant",
-          "description": "Spacious padding."
-        },
-        {
           "name": "card-title",
           "kind": "Part",
           "description": "Title inside the header."
+        },
+        {
+          "name": "card-interactive",
+          "kind": "State",
+          "description": "Adds hover/press feedback for clickable cards."
         }
       ],
       "dataAttributes": [],
@@ -1050,137 +619,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValue",
-          "type": "number",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "element",
-          "type": "HTMLElement",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "next",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "prev",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "goTo",
-          "type": "(index: number) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getIndex",
-          "type": "() => number",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getCount",
-          "type": "() => number",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "CarouselChangeDetail": [
-          {
-            "name": "value",
-            "type": "number",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "index",
-            "type": "number",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "count",
-            "type": "number",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "carouselchange"
       ],
-      "detailTypes": [
-        "CarouselChangeDetail"
-      ],
-      "tokensUsed": [
-        "--carousel-spacing",
-        "--duration-fast",
-        "--duration-normal",
-        "--ease-out",
-        "--foreground",
-        "--height",
-        "--muted-foreground",
-        "--radius-full",
-        "--spacing-2",
-        "--spacing-3",
-        "--u",
-        "--width"
-      ],
-      "cssClasses": [
-        "carousel",
-        "carousel-content",
-        "carousel-controls",
-        "carousel-controls-end",
-        "carousel-dot",
-        "carousel-dots",
-        "carousel-item",
-        "carousel-viewport"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "carousel",
@@ -1307,58 +764,24 @@
           "name": "collapse",
           "type": "() => void",
           "optional": false,
-          "description": ""
+          "description": "Closes the expanded chart modal."
         },
         {
           "name": "presets",
           "type": "RegistryCatalog",
           "optional": false,
-          "description": ""
+          "description": "Registry of available chart presets."
         },
         {
           "name": "theme",
           "type": "Tokens",
           "optional": false,
-          "description": ""
+          "description": "Current chart theme tokens."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "element",
-          "type": "HTMLElement",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "canvas",
-          "type": "HTMLElement",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "chart",
-          "type": "EChartsInstance | null",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "update",
-          "type": "(patch: ChartConfigPatch) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "resize",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
+      "coreEvents": [
+        "chartchange",
+        "chartrender"
       ],
       "options": [
         {
@@ -1514,14 +937,6 @@
           "values": []
         },
         {
-          "name": "className",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Extra classes for the card root.",
-          "values": []
-        },
-        {
           "name": "controls",
           "type": "ChartControl[]",
           "optional": true,
@@ -1536,102 +951,26 @@
           "defaultValue": "-",
           "description": "Callback fired when a control changes; return a patch to update the chart.",
           "values": []
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Extra classes for the card root.",
+          "values": []
         }
-      ],
-      "nestedOptions": {},
-      "detailFields": {
-        "ControlChangeDetail": [
-          {
-            "name": "control",
-            "type": "string | undefined",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "value",
-            "type": "string | number | undefined",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "source",
-            "type": "HTMLElement",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "options",
-            "type": "ChartCardOptions",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
-      "coreEvents": [
-        "chartchange",
-        "chartrender"
-      ],
-      "detailTypes": [
-        "ControlChangeDetail"
-      ],
-      "tokensUsed": [
-        "--destructive",
-        "--edge",
-        "--font-mono",
-        "--font-semibold",
-        "--foreground",
-        "--height",
-        "--leading-normal",
-        "--leading-tight",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--surface",
-        "--text-lg",
-        "--text-sm",
-        "--text-xs",
-        "--token",
-        "--u",
-        "--width",
-        "--z-dialog"
-      ],
-      "cssClasses": [
-        "chart-canvas",
-        "chart-card",
-        "chart-card-canvas",
-        "chart-chrome"
       ],
       "classes": [
         {
           "name": "chart-card",
           "kind": "Base",
-          "description": "ECharts chart mounted by the engine into an empty container."
+          "description": "Card container used when a chart is configured with header options."
         },
         {
           "name": "chart-canvas",
           "kind": "Part",
-          "description": "Chart canvas part of Chart."
-        },
-        {
-          "name": "chart-card-canvas",
-          "kind": "Part",
-          "description": "Canvas part of Chart."
-        },
-        {
-          "name": "chart-chrome",
-          "kind": "Part",
-          "description": "Chart chrome part of Chart."
+          "description": "Canvas container filled by the chart engine."
         }
       ],
       "dataAttributes": [
@@ -1650,10 +989,6 @@
         {
           "name": "--height",
           "value": "calc(var(--u) * 115)"
-        },
-        {
-          "name": "--icon-size",
-          "value": "calc(var(--u) * 5)"
         },
         {
           "name": "--width",
@@ -1828,14 +1163,6 @@
             "values": []
           },
           {
-            "name": "className",
-            "type": "string",
-            "optional": true,
-            "defaultValue": "-",
-            "description": "Extra classes for the card root.",
-            "values": []
-          },
-          {
             "name": "controls",
             "type": "ChartControl[]",
             "optional": true,
@@ -1849,6 +1176,14 @@
             "optional": true,
             "defaultValue": "-",
             "description": "Callback fired when a control changes; return a patch to update the chart.",
+            "values": []
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Extra classes for the card root.",
             "values": []
           }
         ],
@@ -2952,26 +2287,8 @@
       "name": "Checkbox",
       "description": "CSS-only native checkbox. Renders the bare input; pair it with `Label`\nfor the wrapped-label pattern from the stories.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--control-box",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--foreground",
-        "--hover",
-        "--spacing-6",
-        "--surface",
-        "--u"
-      ],
-      "cssClasses": [
-        "checkbox"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "checkbox",
@@ -2990,74 +2307,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--accent-blue",
-        "--accent-cyan",
-        "--accent-green",
-        "--accent-lilac",
-        "--accent-red",
-        "--accent-rose",
-        "--border",
-        "--code-block-padding",
-        "--destructive",
-        "--edge",
-        "--font-mono",
-        "--font-semibold",
-        "--foreground",
-        "--info",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius",
-        "--selection",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--success",
-        "--surface",
-        "--text-sm",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "code-block",
-        "code-block-content",
-        "code-block-copy",
-        "code-block-filename",
-        "code-block-header",
-        "code-block-show-more",
-        "language-diff",
-        "line-highlight",
-        "line-numbers",
-        "line-numbers-rows"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "code-block",
@@ -3141,137 +2407,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "open",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValue",
-          "type": "() => string | null",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValues",
-          "type": "() => string[]",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "(value: string | string[] | null) => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "ComboboxChangeDetail": [
-          {
-            "name": "value",
-            "type": "string | null",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "values",
-            "type": "string[]",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "comboboxchange"
       ],
-      "detailTypes": [
-        "ComboboxChangeDetail"
-      ],
-      "tokensUsed": [
-        "--bg",
-        "--border",
-        "--control-height-lg",
-        "--control-height-md",
-        "--control-height-sm",
-        "--edge",
-        "--edge-destructive",
-        "--font-medium",
-        "--font-semibold",
-        "--foreground",
-        "--hover",
-        "--icon-size",
-        "--muted-foreground",
-        "--radius",
-        "--shadow",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--spacing-6",
-        "--spacing-8",
-        "--surface",
-        "--text-md",
-        "--text-sm",
-        "--text-xs",
-        "--u",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "combobox",
-        "combobox-empty",
-        "combobox-group",
-        "combobox-group-label",
-        "combobox-item",
-        "combobox-lg",
-        "combobox-sm"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "combobox",
@@ -3279,14 +2433,14 @@
           "description": "Combobox with engine-owned filtering, chips and clear button."
         },
         {
-          "name": "combobox-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "combobox-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "combobox-lg",
+          "kind": "Size",
+          "description": "Large size."
         },
         {
           "name": "combobox-empty",
@@ -3334,108 +2488,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "open",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "CommandActionDetail": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "commandaction"
       ],
-      "detailTypes": [
-        "CommandActionDetail"
-      ],
-      "tokensUsed": [
-        "--border",
-        "--control-height",
-        "--font-semibold",
-        "--foreground",
-        "--hover",
-        "--icon-size",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--spacing-6",
-        "--spacing-8",
-        "--surface",
-        "--text-sm",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "command",
-        "command-dialog",
-        "command-empty",
-        "command-footer",
-        "command-footer-hint",
-        "command-group",
-        "command-item",
-        "command-item-icon",
-        "command-label",
-        "command-list",
-        "command-search",
-        "command-search-icon",
-        "command-shortcut"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "command",
@@ -3533,119 +2604,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "open",
-          "type": "(x?: number, y?: number) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "(x?: number, y?: number) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "ContextMenuActionDetail": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "checked",
-            "type": "boolean",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "contextmenuaction"
       ],
-      "detailTypes": [
-        "ContextMenuActionDetail"
-      ],
-      "tokensUsed": [
-        "--border",
-        "--control-height",
-        "--destructive",
-        "--edge",
-        "--font-semibold",
-        "--foreground",
-        "--hover",
-        "--icon-size",
-        "--muted-foreground",
-        "--radius",
-        "--shadow",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-4",
-        "--spacing-8",
-        "--surface",
-        "--text-sm",
-        "--text-xs",
-        "--u",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "context-menu",
-        "context-menu-checkbox-item",
-        "context-menu-content",
-        "context-menu-group",
-        "context-menu-item",
-        "context-menu-item-destructive",
-        "context-menu-label",
-        "context-menu-radio-group",
-        "context-menu-radio-item",
-        "context-menu-separator",
-        "context-menu-shortcut",
-        "context-menu-sub",
-        "context-menu-sub-content",
-        "context-menu-sub-trigger"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "context-menu",
@@ -3743,179 +2720,28 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setSortComparators",
-          "type": "(comparators: Partial<Record<string, DataTableSortComparator>>) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setSort",
-          "type": "(key: string | null, direction: DataTableSortDirection) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getSort",
-          "type": "() => { key: string | null; direction: DataTableSortDirection }",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getSelectedIds",
-          "type": "() => string[]",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setSelectedIds",
-          "type": "(ids: string[]) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "clearSelection",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "highlight",
-          "type": "(ids: string[]) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "scrollToTop",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "DataTableSortChangeDetail": [
-          {
-            "name": "key",
-            "type": "string | null",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "direction",
-            "type": "DataTableSortDirection",
-            "values": [
-              "ascending",
-              "descending"
-            ],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ],
-        "DataTableSelectionChangeDetail": [
-          {
-            "name": "selectedIds",
-            "type": "string[]",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ],
-        "DataTableRowActionDetail": [
-          {
-            "name": "action",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "id",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ],
-        "DataTableLoadMoreDetail": []
-      },
       "coreEvents": [
         "datatableaction",
         "datatableloadmore",
         "datatableselectionchange",
         "datatablesortchange"
       ],
-      "detailTypes": [
-        "DataTableSortChangeDetail",
-        "DataTableSelectionChangeDetail",
-        "DataTableRowActionDetail",
-        "DataTableLoadMoreDetail"
-      ],
-      "tokensUsed": [
-        "--bg",
-        "--border",
-        "--border-width",
-        "--control-h",
-        "--control-height-md",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--font-medium",
-        "--foreground",
-        "--height",
-        "--hover",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-8",
-        "--surface",
-        "--text-table",
-        "--u",
-        "--width",
-        "--z-floating",
-        "--z-sticky"
-      ],
-      "cssClasses": [
-        "data-table",
-        "data-table-actions",
-        "data-table-empty",
-        "data-table-primary",
-        "data-table-scroll",
-        "data-table-sort",
-        "data-table-sort-icon",
-        "data-table-truncate"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "data-table",
@@ -3980,13 +2806,6 @@
           "defaultValue": "-"
         },
         {
-          "name": "data-icon",
-          "values": [
-            "sort"
-          ],
-          "defaultValue": "-"
-        },
-        {
           "name": "data-id",
           "values": [
             "any string"
@@ -4002,14 +2821,6 @@
           "name": "data-options",
           "values": [],
           "defaultValue": "-"
-        },
-        {
-          "name": "data-selected",
-          "values": [
-            "false",
-            "true"
-          ],
-          "defaultValue": "false"
         },
         {
           "name": "data-sort-key",
@@ -4038,154 +2849,43 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "format",
           "type": "(value: Date | null | undefined, pattern: string, locale: Language) => string",
           "optional": false,
-          "description": ""
+          "description": "Formats a date with the given pattern and locale."
         },
         {
           "name": "create",
           "type": "(options?: DatePickerOptions) => HTMLElement",
           "optional": false,
-          "description": ""
+          "description": "Creates a detached element from options."
         },
         {
           "name": "mount",
           "type": "(container: HTMLElement | null, options?: DatePickerOptions) => ElementController<DatePickerController> | null",
           "optional": false,
-          "description": ""
+          "description": "Mounts a component into a container."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "open",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValue",
-          "type": "() => PickerValue",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getText",
-          "type": "() => string",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "(input: ValueInput) => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "DatePickerChangeDetail": [
-          {
-            "name": "start",
-            "type": "string | null",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "end",
-            "type": "string | null",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "datepickerchange"
       ],
-      "detailTypes": [
-        "DatePickerChangeDetail"
-      ],
-      "tokensUsed": [
-        "--border",
-        "--control-height-md",
-        "--duration-fast",
-        "--ease-out",
-        "--font-semibold",
-        "--foreground",
-        "--hover",
-        "--icon-size",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--surface",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "date-picker",
-        "date-picker-chevron",
-        "date-picker-content",
-        "date-picker-layout",
-        "date-picker-main",
-        "date-picker-preset",
-        "date-picker-presets",
-        "date-picker-trigger",
-        "date-picker-value"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "date-picker",
@@ -4269,49 +2969,8 @@
       "name": "Dialog",
       "description": "Structured dialog built on the modal engine: header with optional\nicon, scrollable content and footer actions.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--border",
-        "--destructive",
-        "--edge",
-        "--font-semibold",
-        "--foreground",
-        "--height",
-        "--leading-normal",
-        "--leading-tight",
-        "--muted-foreground",
-        "--radius",
-        "--shadow",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--spacing-6",
-        "--spacing-8",
-        "--surface",
-        "--text-md",
-        "--text-sm",
-        "--u",
-        "--width",
-        "--z-dialog"
-      ],
-      "cssClasses": [
-        "dialog",
-        "dialog-centered",
-        "dialog-content",
-        "dialog-description",
-        "dialog-destructive",
-        "dialog-footer",
-        "dialog-header",
-        "dialog-icon",
-        "dialog-title"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "dialog",
@@ -4379,107 +3038,49 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "open",
           "type": "(host: HTMLElement | null | undefined, trigger?: HTMLElement | null) => void",
           "optional": false,
-          "description": ""
+          "description": "Opens the component."
         },
         {
           "name": "close",
           "type": "(host: HTMLElement | null | undefined) => void",
           "optional": false,
-          "description": ""
+          "description": "Closes the component."
         },
         {
           "name": "create",
           "type": "(options?: ModalOptions) => HTMLElement",
           "optional": false,
-          "description": ""
+          "description": "Creates a detached element from options."
         },
         {
           "name": "mount",
           "type": "(container: HTMLElement | null, options?: ModalOptions) => ElementController<ModalController> | null",
           "optional": false,
-          "description": ""
+          "description": "Mounts a component into a container."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "open",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "ModalChangeDetail": [
-          {
-            "name": "open",
-            "type": "boolean",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "modalchange"
       ],
-      "detailTypes": [
-        "ModalChangeDetail"
-      ],
-      "tokensUsed": [
-        "--overlay",
-        "--spacing-3",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "modal",
-        "modal-open",
-        "modal-close"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "modal",
@@ -4487,14 +3088,14 @@
           "description": "Modal dialog primitive."
         },
         {
-          "name": "modal-open",
-          "kind": "State",
-          "description": "Open state."
-        },
-        {
           "name": "modal-close",
           "kind": "Part",
           "description": "Close part of Modal."
+        },
+        {
+          "name": "modal-open",
+          "kind": "State",
+          "description": "Open state."
         }
       ],
       "dataAttributes": [],
@@ -4508,119 +3109,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "open",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "DropdownMenuActionDetail": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "checked",
-            "type": "boolean",
-            "values": [],
-            "optional": true,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "dropdownmenuaction"
       ],
-      "detailTypes": [
-        "DropdownMenuActionDetail"
-      ],
-      "tokensUsed": [
-        "--border",
-        "--control-height",
-        "--destructive",
-        "--edge",
-        "--font-semibold",
-        "--foreground",
-        "--hover",
-        "--icon-size",
-        "--muted-foreground",
-        "--radius",
-        "--shadow",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-4",
-        "--spacing-8",
-        "--surface",
-        "--text-sm",
-        "--text-xs",
-        "--u",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "dropdown-menu",
-        "dropdown-menu-checkbox-item",
-        "dropdown-menu-content",
-        "dropdown-menu-group",
-        "dropdown-menu-item",
-        "dropdown-menu-item-destructive",
-        "dropdown-menu-label",
-        "dropdown-menu-radio-group",
-        "dropdown-menu-radio-item",
-        "dropdown-menu-separator",
-        "dropdown-menu-shortcut",
-        "dropdown-menu-sub",
-        "dropdown-menu-sub-content",
-        "dropdown-menu-sub-trigger"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "dropdown-menu",
@@ -4723,34 +3230,8 @@
       "name": "Empty",
       "description": "CSS-only empty state block.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--font-semibold",
-        "--foreground",
-        "--leading-normal",
-        "--leading-tight",
-        "--muted-foreground",
-        "--radius",
-        "--radius-full",
-        "--spacing-2",
-        "--spacing-8",
-        "--text-md",
-        "--text-sm",
-        "--u"
-      ],
-      "cssClasses": [
-        "empty",
-        "empty-actions",
-        "empty-description",
-        "empty-icon",
-        "empty-title"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "empty",
@@ -4785,38 +3266,18 @@
       "name": "Field",
       "description": "CSS-only form field shell. Title, description and error stack around the control in visual order. Wire the title label to the control with for and id, and the error with aria-describedby.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--destructive",
-        "--font-medium",
-        "--foreground",
-        "--leading-normal",
-        "--muted-foreground",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-6",
-        "--text-sm",
-        "--text-xs"
-      ],
-      "cssClasses": [
-        "field",
-        "field-content",
-        "field-description",
-        "field-error",
-        "field-group",
-        "field-horizontal",
-        "field-title"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "field",
           "kind": "Base",
           "description": "CSS-only form field shell."
+        },
+        {
+          "name": "field-group",
+          "kind": "Layout",
+          "description": "Stack for grouping related fields."
         },
         {
           "name": "field-horizontal",
@@ -4839,11 +3300,6 @@
           "description": "Error text below the control. Wire it with aria-describedby."
         },
         {
-          "name": "field-group",
-          "kind": "Layout",
-          "description": "Stack for grouping related fields."
-        },
-        {
           "name": "field-title",
           "kind": "Part",
           "description": "Title part of Field."
@@ -4856,30 +3312,8 @@
       "name": "HoverCard",
       "description": "Hover and focus preview card.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--edge",
-        "--foreground",
-        "--leading-normal",
-        "--radius",
-        "--shadow",
-        "--spacing-3",
-        "--spacing-4",
-        "--surface",
-        "--text-sm",
-        "--u",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "hover-card",
-        "hover-card-content"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "hover-card",
@@ -4896,19 +3330,19 @@
         {
           "name": "data-align",
           "values": [
-            "start",
             "center",
-            "end"
+            "end",
+            "start"
           ],
           "defaultValue": "center"
         },
         {
           "name": "data-side",
           "values": [
-            "top",
             "bottom",
             "left",
-            "right"
+            "right",
+            "top"
           ],
           "defaultValue": "bottom"
         }
@@ -4923,100 +3357,37 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "create",
           "type": "(options: PopoverOptions) => HTMLElement",
           "optional": false,
-          "description": ""
+          "description": "Creates a detached element from options."
         },
         {
           "name": "mount",
           "type": "(container: HTMLElement | null, options: PopoverOptions) => ElementController<PopoverController> | null",
           "optional": false,
-          "description": ""
+          "description": "Mounts a component into a container."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "open",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "PopoverChangeDetail": [
-          {
-            "name": "open",
-            "type": "boolean",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "popoverchange"
       ],
-      "detailTypes": [
-        "PopoverChangeDetail"
-      ],
-      "tokensUsed": [
-        "--edge",
-        "--height",
-        "--radius",
-        "--shadow",
-        "--spacing-4",
-        "--surface",
-        "--u",
-        "--width",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "popover",
-        "popover-content"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "popover",
@@ -5065,29 +3436,8 @@
       "name": "Tooltip",
       "description": "Hover and focus tooltip.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--font-normal",
-        "--foreground",
-        "--leading-normal",
-        "--radius",
-        "--shadow",
-        "--spacing-2",
-        "--spacing-4",
-        "--text-xs",
-        "--u",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "tooltip",
-        "tooltip-content"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "tooltip",
@@ -5104,19 +3454,19 @@
         {
           "name": "data-align",
           "values": [
-            "start",
             "center",
-            "end"
+            "end",
+            "start"
           ],
           "defaultValue": "center"
         },
         {
           "name": "data-side",
           "values": [
-            "top",
             "bottom",
             "left",
-            "right"
+            "right",
+            "top"
           ],
           "defaultValue": "top"
         }
@@ -5127,36 +3477,8 @@
       "name": "Input",
       "description": "CSS-only native input. Invalid styling follows `aria-invalid` or `:user-invalid`, as in markup.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--control-height-lg",
-        "--control-height-md",
-        "--control-height-sm",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--edge-destructive",
-        "--font-normal",
-        "--foreground",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-2",
-        "--spacing-3",
-        "--surface",
-        "--text-md",
-        "--text-sm",
-        "--u"
-      ],
-      "cssClasses": [
-        "input",
-        "input-lg",
-        "input-sm"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "input",
@@ -5164,14 +3486,14 @@
           "description": "CSS-only native input."
         },
         {
-          "name": "input-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "input-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "input-lg",
+          "kind": "Size",
+          "description": "Large size."
         }
       ],
       "dataAttributes": [],
@@ -5181,36 +3503,8 @@
       "name": "Item",
       "description": "Row item with media, title and actions. Use an anchor with .item-link for the interactive form, a div otherwise.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--font-medium",
-        "--foreground",
-        "--hover",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--text-sm",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "item",
-        "item-actions",
-        "item-description",
-        "item-link",
-        "item-media",
-        "item-media-icon",
-        "item-media-image",
-        "item-title"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "item",
@@ -5260,25 +3554,8 @@
       "name": "Kbd",
       "description": "CSS-only keyboard key hint.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--edge",
-        "--font-medium",
-        "--foreground",
-        "--radius",
-        "--spacing-1",
-        "--surface",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "kbd"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "kbd",
@@ -5293,24 +3570,8 @@
       "name": "Label",
       "description": "CSS-only label. Associate it with a control through for/htmlFor or by wrapping the control.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--destructive",
-        "--font-medium",
-        "--foreground",
-        "--leading-normal",
-        "--spacing-1",
-        "--text-sm"
-      ],
-      "cssClasses": [
-        "label",
-        "label-required"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "label",
@@ -5334,77 +3595,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "render",
-          "type": "() => Promise<void>",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "source",
-          "type": "() => string",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--accent-blue",
-        "--accent-cyan",
-        "--accent-green",
-        "--accent-lilac",
-        "--accent-orange",
-        "--accent-red",
-        "--accent-rose",
-        "--accent-yellow",
-        "--bg",
-        "--destructive",
-        "--edge",
-        "--font-mono",
-        "--font-sans",
-        "--foreground",
-        "--hover",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--surface",
-        "--text-sm",
-        "--u"
-      ],
-      "cssClasses": [
-        "mermaid",
-        "mermaid-render",
-        "mermaid-source"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "mermaid",
@@ -5439,67 +3646,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--control-height-sm",
-        "--edge",
-        "--font-semibold",
-        "--foreground",
-        "--height",
-        "--leading-normal",
-        "--leading-tight",
-        "--muted-foreground",
-        "--radius",
-        "--radius-full",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--surface",
-        "--text-xs",
-        "--u",
-        "--width"
-      ],
-      "cssClasses": [
-        "metric-card",
-        "metric-card-actions",
-        "metric-card-change",
-        "metric-card-change-label",
-        "metric-card-dot",
-        "metric-card-footer",
-        "metric-card-header",
-        "metric-card-icon",
-        "metric-card-sm",
-        "metric-card-title",
-        "metric-card-value"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "metric-card",
@@ -5568,57 +3731,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--control-height-lg",
-        "--control-height-md",
-        "--control-height-sm",
-        "--edge",
-        "--edge-destructive",
-        "--font-normal",
-        "--foreground",
-        "--icon-size",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--surface",
-        "--text-md",
-        "--text-sm"
-      ],
-      "cssClasses": [
-        "native-select",
-        "native-select-lg",
-        "native-select-sm"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "native-select",
@@ -5626,14 +3755,14 @@
           "description": "Native select in its layout wrapper."
         },
         {
-          "name": "native-select-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "native-select-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "native-select-lg",
+          "kind": "Size",
+          "description": "Large size."
         }
       ],
       "dataAttributes": [],
@@ -5647,81 +3776,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "NavigationMenuChangeDetail": [
-          {
-            "name": "open",
-            "type": "boolean",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "navigationmenuchange"
       ],
-      "detailTypes": [
-        "NavigationMenuChangeDetail"
-      ],
-      "tokensUsed": [
-        "--control-height",
-        "--duration-fast",
-        "--duration-normal",
-        "--ease-out",
-        "--edge",
-        "--font-medium",
-        "--font-normal",
-        "--foreground",
-        "--hover",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius",
-        "--radius-full",
-        "--shadow",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-8",
-        "--surface",
-        "--text-sm",
-        "--text-xs",
-        "--u",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "navigation-menu",
-        "navigation-menu-content",
-        "navigation-menu-item",
-        "navigation-menu-link",
-        "navigation-menu-list",
-        "navigation-menu-trigger"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "navigation-menu",
@@ -5769,37 +3842,8 @@
       "name": "Pagination",
       "description": "CSS-only pagination nav. Compose it with the parts below.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--control-height",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--font-medium",
-        "--foreground",
-        "--hover",
-        "--icon-size",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-1",
-        "--spacing-2",
-        "--surface",
-        "--text-sm"
-      ],
-      "cssClasses": [
-        "pagination",
-        "pagination-content",
-        "pagination-ellipsis",
-        "pagination-item",
-        "pagination-link",
-        "pagination-next",
-        "pagination-previous"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "pagination",
@@ -5864,82 +3908,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValue",
-          "type": "number",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "ProgressChangeDetail": [
-          {
-            "name": "value",
-            "type": "number",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "progresschange"
       ],
-      "detailTypes": [
-        "ProgressChangeDetail"
-      ],
-      "tokensUsed": [
-        "--edge",
-        "--font-medium",
-        "--foreground",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius-full",
-        "--spacing-2",
-        "--spacing-3",
-        "--surface",
-        "--text-sm",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "progress",
-        "progress-header",
-        "progress-label",
-        "progress-value",
-        "progress-wrapper"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "progress",
@@ -5974,27 +3961,8 @@
       "name": "Radio",
       "description": "CSS-only native radio. Renders the bare input; group radios with a shared `name`.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--control-box",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--foreground",
-        "--hover",
-        "--radius-full",
-        "--spacing-6",
-        "--surface",
-        "--u"
-      ],
-      "cssClasses": [
-        "radio"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "radio",
@@ -6013,42 +3981,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--muted-foreground",
-        "--radius-full",
-        "--u"
-      ],
-      "cssClasses": [
-        "scroll-area"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "scroll-area",
@@ -6075,135 +4024,37 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "create",
           "type": "(options?: SelectOptions) => HTMLElement",
           "optional": false,
-          "description": ""
+          "description": "Creates a detached element from options."
         },
         {
           "name": "mount",
           "type": "(container: HTMLElement | null, options?: SelectOptions) => ElementController<SelectController> | null",
           "optional": false,
-          "description": ""
+          "description": "Mounts a component into a container."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "open",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValue",
-          "type": "string | null",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "SelectChangeDetail": [
-          {
-            "name": "value",
-            "type": "string | null",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "selectchange"
       ],
-      "detailTypes": [
-        "SelectChangeDetail"
-      ],
-      "tokensUsed": [
-        "--control-height-lg",
-        "--control-height-md",
-        "--control-height-sm",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--edge-destructive",
-        "--font-normal",
-        "--font-semibold",
-        "--foreground",
-        "--hover",
-        "--icon-size",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius",
-        "--shadow",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--spacing-8",
-        "--surface",
-        "--text-md",
-        "--text-sm",
-        "--text-xs",
-        "--u",
-        "--z-floating"
-      ],
-      "cssClasses": [
-        "select",
-        "select-group",
-        "select-group-label",
-        "select-item",
-        "select-lg",
-        "select-search",
-        "select-sm"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "select",
@@ -6211,14 +4062,14 @@
           "description": "Select listbox rendered in the engine's canonical structure."
         },
         {
-          "name": "select-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "select-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "select-lg",
+          "kind": "Size",
+          "description": "Large size."
         },
         {
           "name": "select-group",
@@ -6256,22 +4107,8 @@
       "name": "Separator",
       "description": "Separates content horizontally or vertically.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--border",
-        "--muted-foreground",
-        "--spacing-4",
-        "--text-xs"
-      ],
-      "cssClasses": [
-        "separator",
-        "separator-vertical"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "separator",
@@ -6304,92 +4141,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "open",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "close",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "toggle",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "isOpen",
-          "type": "() => boolean",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--border",
-        "--edge",
-        "--font-semibold",
-        "--foreground",
-        "--leading-normal",
-        "--leading-tight",
-        "--muted-foreground",
-        "--radius",
-        "--shadow",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-4",
-        "--spacing-6",
-        "--spacing-8",
-        "--surface",
-        "--text-md",
-        "--text-sm",
-        "--u",
-        "--z-dialog"
-      ],
-      "cssClasses": [
-        "sheet",
-        "sheet-bottom",
-        "sheet-content",
-        "sheet-description",
-        "sheet-floating",
-        "sheet-footer",
-        "sheet-header",
-        "sheet-left",
-        "sheet-right",
-        "sheet-title",
-        "sheet-top"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "sheet",
@@ -6458,76 +4226,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--border",
-        "--border-width",
-        "--duration-fast",
-        "--duration-normal",
-        "--ease-out",
-        "--font-medium",
-        "--font-semibold",
-        "--foreground",
-        "--hover",
-        "--leading-normal",
-        "--leading-tight",
-        "--muted-foreground",
-        "--overlay",
-        "--radius",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--spacing-6",
-        "--text-md",
-        "--text-sm",
-        "--text-xs",
-        "--u",
-        "--width",
-        "--z-dialog",
-        "--z-floating",
-        "--z-sticky"
-      ],
-      "cssClasses": [
-        "sidebar",
-        "sidebar-actions",
-        "sidebar-footer",
-        "sidebar-group",
-        "sidebar-group-content",
-        "sidebar-group-label",
-        "sidebar-header",
-        "sidebar-link",
-        "sidebar-nav",
-        "sidebar-title"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "sidebar",
@@ -6600,20 +4315,8 @@
       "name": "Skeleton",
       "description": "CSS-only loading placeholder. Size it through `style` width and height.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--foreground",
-        "--radius",
-        "--u"
-      ],
-      "cssClasses": [
-        "skeleton"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "skeleton",
@@ -6632,84 +4335,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "getValue",
-          "type": "() => number[]",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "(next: number[] | number) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValues",
-          "type": "() => number[]",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValues",
-          "type": "(next: unknown) => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "SliderChangeDetail": [
-          {
-            "name": "values",
-            "type": "number[]",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "sliderchange"
       ],
-      "detailTypes": [
-        "SliderChangeDetail"
-      ],
-      "tokensUsed": [
-        "--edge",
-        "--foreground",
-        "--icon-size",
-        "--radius-full",
-        "--u",
-        "--z-sticky"
-      ],
-      "cssClasses": [
-        "slider"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "slider",
@@ -6767,25 +4411,8 @@
       "name": "Spinner",
       "description": "CSS-only loading spinner with `role=\"status\"`. Add `aria-label` when it needs a name.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--border",
-        "--foreground",
-        "--radius-full",
-        "--surface",
-        "--u"
-      ],
-      "cssClasses": [
-        "spinner",
-        "spinner-custom",
-        "spinner-lg",
-        "spinner-sm"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "spinner",
@@ -6793,14 +4420,14 @@
           "description": "CSS-only loading spinner with `role=\"status\"`."
         },
         {
-          "name": "spinner-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "spinner-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "spinner-lg",
+          "kind": "Size",
+          "description": "Large size."
         },
         {
           "name": "spinner-custom",
@@ -6815,27 +4442,8 @@
       "name": "Switch",
       "description": "CSS-only switch. State comes from the native `checked` property, so\nno `aria-checked` is rendered. Renders the bare input.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--bg",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--foreground",
-        "--hover",
-        "--muted-foreground",
-        "--radius-full",
-        "--surface",
-        "--u"
-      ],
-      "cssClasses": [
-        "switch"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "switch",
@@ -6850,30 +4458,8 @@
       "name": "Table",
       "description": "CSS-only table composed from the `Table*` parts in this file.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--border",
-        "--font-medium",
-        "--foreground",
-        "--muted-foreground",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--text-sm"
-      ],
-      "cssClasses": [
-        "table",
-        "table-cell",
-        "table-footer",
-        "table-head",
-        "table-header",
-        "table-row"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "table",
@@ -6917,104 +4503,37 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "create",
           "type": "(options?: TabsOptions) => HTMLElement",
           "optional": false,
-          "description": ""
+          "description": "Creates a detached element from options."
         },
         {
           "name": "mount",
           "type": "(container: HTMLElement | null, options?: TabsOptions) => ElementController<TabsController> | null",
           "optional": false,
-          "description": ""
+          "description": "Mounts a component into a container."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValue",
-          "type": "string",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "TabsChangeDetail": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "tabschange"
       ],
-      "detailTypes": [
-        "TabsChangeDetail"
-      ],
-      "tokensUsed": [
-        "--bg",
-        "--border",
-        "--control-height-sm",
-        "--duration-fast",
-        "--ease-out",
-        "--font-medium",
-        "--foreground",
-        "--icon-size",
-        "--leading-normal",
-        "--muted-foreground",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--text-md",
-        "--text-sm",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "tabs",
-        "tabs-content",
-        "tabs-count",
-        "tabs-indicator",
-        "tabs-lg",
-        "tabs-line",
-        "tabs-list",
-        "tabs-sm",
-        "tabs-trigger"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "tabs",
@@ -7022,14 +4541,14 @@
           "description": "Tabs with engine-owned roving tabindex and panel visibility."
         },
         {
-          "name": "tabs-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "tabs-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "tabs-lg",
+          "kind": "Size",
+          "description": "Large size."
         },
         {
           "name": "tabs-content",
@@ -7084,56 +4603,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--edge",
-        "--edge-destructive",
-        "--font-normal",
-        "--foreground",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--spacing-8",
-        "--surface",
-        "--text-md",
-        "--text-sm",
-        "--u"
-      ],
-      "cssClasses": [
-        "textarea",
-        "textarea-lg",
-        "textarea-sm"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "textarea",
@@ -7141,14 +4627,14 @@
           "description": "Textarea with the engine's drag-to-resize grip."
         },
         {
-          "name": "textarea-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "textarea-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "textarea-lg",
+          "kind": "Size",
+          "description": "Large size."
         }
       ],
       "dataAttributes": [],
@@ -7162,54 +4648,63 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         },
         {
           "name": "show",
           "type": "(options?: ToastOptions) => string",
           "optional": false,
-          "description": ""
+          "description": "Shows a toast and returns its id."
         },
         {
           "name": "dismiss",
           "type": "(id: ToastTarget) => void",
           "optional": false,
-          "description": ""
+          "description": "Dismisses a toast by id."
         },
         {
           "name": "promise",
           "type": "<T>(\n promise: PromiseLike<T> | null | undefined,\n options?: PromiseToastOptions,\n ) => PromiseLike<T>",
           "optional": false,
-          "description": ""
+          "description": "Shows a toast that follows a promise."
         },
         {
           "name": "update",
           "type": "(id: ToastTarget, options: ToastOptions) => void",
           "optional": false,
-          "description": ""
+          "description": "Updates an active toast."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
+      "coreEvents": [],
       "options": [
+        {
+          "name": "title",
+          "type": "string",
+          "values": [],
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Main toast text."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "values": [],
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Secondary text shown below the title."
+        },
         {
           "name": "type",
           "type": "ToastType",
@@ -7234,22 +4729,6 @@
           "description": "Auto-dismiss time in ms. Use null to keep it visible until dismissed."
         },
         {
-          "name": "title",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Main toast text."
-        },
-        {
-          "name": "description",
-          "type": "string",
-          "values": [],
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Secondary text shown below the title."
-        },
-        {
           "name": "actionProps",
           "type": "{ children?: string; onClick?: () => void }",
           "values": [],
@@ -7257,41 +4736,6 @@
           "defaultValue": "-",
           "description": "Optional action button shown in the toast."
         }
-      ],
-      "nestedOptions": {},
-      "detailFields": {},
-      "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--destructive",
-        "--duration-normal",
-        "--ease-out",
-        "--edge",
-        "--font-medium",
-        "--foreground",
-        "--height",
-        "--info",
-        "--leading-normal",
-        "--muted-foreground",
-        "--radius",
-        "--shadow",
-        "--spacing-1",
-        "--spacing-2",
-        "--spacing-3",
-        "--spacing-4",
-        "--spacing-8",
-        "--success",
-        "--surface",
-        "--text-sm",
-        "--u",
-        "--warning",
-        "--width",
-        "--z-base",
-        "--z-floating",
-        "--z-toast"
-      ],
-      "cssClasses": [
-        "toast"
       ],
       "classes": [
         {
@@ -7311,95 +4755,25 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "getValue",
-          "type": "string | null",
-          "optional": false,
-          "description": ""
-        },
-        {
-          "name": "setValue",
-          "type": "void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {
-        "ToggleGroupChangeDetail": [
-          {
-            "name": "value",
-            "type": "string",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          },
-          {
-            "name": "button",
-            "type": "HTMLElement",
-            "values": [],
-            "optional": false,
-            "defaultValue": "-",
-            "description": ""
-          }
-        ]
-      },
       "coreEvents": [
         "togglegroupchange"
       ],
-      "detailTypes": [
-        "ToggleGroupChangeDetail"
-      ],
-      "tokensUsed": [
-        "--control-height-lg",
-        "--control-height-md",
-        "--control-height-sm",
-        "--duration-fast",
-        "--ease-out",
-        "--edge",
-        "--font-medium",
-        "--foreground",
-        "--muted-foreground",
-        "--press",
-        "--radius",
-        "--spacing-2",
-        "--spacing-3",
-        "--surface",
-        "--text-md",
-        "--text-sm"
-      ],
-      "cssClasses": [
-        "toggle-group",
-        "toggle-group-indicator",
-        "toggle-group-item",
-        "toggle-group-lg",
-        "toggle-group-sm",
-        "toggle-group-vertical"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "toggle-group",
@@ -7407,14 +4781,14 @@
           "description": "Single-select toggle group."
         },
         {
-          "name": "toggle-group-lg",
-          "kind": "Size",
-          "description": "Large size."
-        },
-        {
           "name": "toggle-group-sm",
           "kind": "Size",
           "description": "Small size."
+        },
+        {
+          "name": "toggle-group-lg",
+          "kind": "Size",
+          "description": "Large size."
         },
         {
           "name": "toggle-group-vertical",
@@ -7439,31 +4813,8 @@
       "name": "Callout",
       "description": "Highlighted note box. Default is info; use a tone class/prop for other states.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--destructive",
-        "--font-semibold",
-        "--foreground",
-        "--info",
-        "--radius",
-        "--spacing-1",
-        "--spacing-4",
-        "--success",
-        "--text-sm",
-        "--warning"
-      ],
-      "cssClasses": [
-        "callout",
-        "callout-danger",
-        "callout-success",
-        "callout-title",
-        "callout-warning"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "callout",
@@ -7486,6 +4837,11 @@
           "description": "Warning tone."
         },
         {
+          "name": "callout-body",
+          "kind": "Part",
+          "description": "Body part of Callout."
+        },
+        {
           "name": "callout-title",
           "kind": "Part",
           "description": "Title part of Callout."
@@ -7498,17 +4854,8 @@
       "name": "Center",
       "description": "Centers content on both axes.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [],
-      "cssClasses": [
-        "center",
-        "center-screen"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "center",
@@ -7528,19 +4875,8 @@
       "name": "Cluster",
       "description": "Wrapping horizontal row for related items.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--spacing-2",
-        "--cluster-gap"
-      ],
-      "cssClasses": [
-        "cluster"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "cluster",
@@ -7560,24 +4896,8 @@
       "name": "CodeInline",
       "description": "CSS-only inline code on a subtle surface.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--accent-blue",
-        "--font-mono",
-        "--foreground",
-        "--radius",
-        "--surface",
-        "--text-xs",
-        "--u"
-      ],
-      "cssClasses": [
-        "code-inline"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "code-inline",
@@ -7600,18 +4920,8 @@
       "name": "Container",
       "description": "Caps width and centers horizontally.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--u"
-      ],
-      "cssClasses": [
-        "container"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "container",
@@ -7635,22 +4945,8 @@
       "name": "Grid",
       "description": "Responsive grid utility with intrinsic columns.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--spacing-4",
-        "--u",
-        "--grid-min-column-width",
-        "--grid-gap",
-        "--grid-max-columns"
-      ],
-      "cssClasses": [
-        "grid"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "grid",
@@ -7678,19 +4974,8 @@
       "name": "Stack",
       "description": "Vertical flex layout utility. The container owns the spacing.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--spacing-2",
-        "--stack-gap"
-      ],
-      "cssClasses": [
-        "stack"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "stack",
@@ -7714,51 +4999,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--border",
-        "--font-medium",
-        "--font-semibold",
-        "--foreground",
-        "--muted-foreground",
-        "--spacing-1",
-        "--spacing-3",
-        "--spacing-6",
-        "--text-sm"
-      ],
-      "cssClasses": [
-        "toc",
-        "toc-link",
-        "toc-list",
-        "toc-title"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "toc",
@@ -7800,49 +5057,23 @@
           "name": "init",
           "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
           "optional": false,
-          "description": ""
+          "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
           "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
           "optional": false,
-          "description": ""
+          "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
           "type": "(root?: ParentNode) => void",
           "optional": false,
-          "description": ""
+          "description": "Destroys component instances inside a root."
         }
       ],
-      "controllerApi": [
-        {
-          "name": "destroy",
-          "type": "() => void",
-          "optional": false,
-          "description": ""
-        }
-      ],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [
-        "--border",
-        "--foreground",
-        "--muted-foreground",
-        "--radius-full",
-        "--resizable-handles-total",
-        "--u"
-      ],
-      "cssClasses": [
-        "resizable-group",
-        "resizable-handle",
-        "resizable-handle-visible",
-        "resizable-panel",
-        "resizable-vertical"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "resizable-group",
@@ -7855,11 +5086,6 @@
           "description": "Vertical orientation."
         },
         {
-          "name": "resizable-handle-visible",
-          "kind": "State",
-          "description": "Visible state."
-        },
-        {
           "name": "resizable-handle",
           "kind": "Part",
           "description": "Resizable handle part of Resizable."
@@ -7868,6 +5094,11 @@
           "name": "resizable-panel",
           "kind": "Part",
           "description": "Resizable panel part of Resizable."
+        },
+        {
+          "name": "resizable-handle-visible",
+          "kind": "State",
+          "description": "Visible state."
         }
       ],
       "dataAttributes": [
@@ -7883,16 +5114,8 @@
       "name": "Spacer",
       "description": "Flexible empty space for flex layouts. It pushes siblings apart inside a Cluster.",
       "jsApi": [],
-      "controllerApi": [],
-      "options": [],
-      "nestedOptions": {},
-      "detailFields": {},
       "coreEvents": [],
-      "detailTypes": [],
-      "tokensUsed": [],
-      "cssClasses": [
-        "spacer"
-      ],
+      "options": [],
       "classes": [
         {
           "name": "spacer",

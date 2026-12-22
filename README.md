@@ -124,7 +124,9 @@ for pages that do not use modules.
 ```bash
 npm run dev:react # React demo with hot reload
 npm run check    # token contract, locale and types
-npm test         # rebuild, then the browser suite
+npm run build:api # regenerate the frozen API JSON from sources
+npm run api:freeze # check the API fingerprint (pass -- update after reviewing the diff)
+npm test         # rebuild, check the API freeze, then the browser suite
 npm run build    # every artifact plus browser assertions
 npm run export   # PDF and PNG exports
 npm run png -- --template code   # social post PNGs (2048x1152, both themes)

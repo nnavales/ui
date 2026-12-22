@@ -279,9 +279,9 @@ const CONFIG_OPTIONS = [
   { name: "colors", type: "TokenOverrides | null", optional: true, defaultValue: "-", description: "Override theme color tokens by name, for example { chart1: \"#f00\" }." },
   { name: "palette", type: "string[] | null", optional: true, defaultValue: "-", description: "Replace the categorical palette." },
   { name: "card", type: "boolean", optional: true, defaultValue: "-", description: "Force or suppress the card surface." },
-  { name: "className", type: "string", optional: true, defaultValue: "-", description: "Extra classes for the card root." },
   { name: "controls", type: "ChartControl[]", optional: true, defaultValue: "-", description: "Interactive controls shown in the card or expanded modal." },
   { name: "onControlChange", type: "(change: ChartControlChange) => ChartConfigPatch | void", optional: true, defaultValue: "-", description: "Callback fired when a control changes; return a patch to update the chart." },
+  { name: "className", type: "string", optional: true, defaultValue: "-", description: "Extra classes for the card root." },
 ];
 
 const GEOMETRY = [

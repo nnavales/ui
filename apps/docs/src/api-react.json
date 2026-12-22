@@ -7,26 +7,30 @@
           "name": "gap",
           "type": "number",
           "optional": true,
+          "defaultValue": "-",
           "description": "Optional gap. Use any spacing token.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Additional CSS classes.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Center": {
       "props": [
@@ -34,25 +38,30 @@
           "name": "screen",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Centers in the viewport (min-height 100dvh).",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Grid": {
       "props": [
@@ -60,41 +69,46 @@
           "name": "gap",
           "type": "number",
           "optional": true,
+          "defaultValue": "-",
           "description": "Optional gap. Use any spacing token.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "minColumnWidth",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Minimum column width, for example \"calc(var(--u) * 80)\".",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "maxColumns",
           "type": "number",
           "optional": true,
+          "defaultValue": "-",
           "description": "Maximum number of columns.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Container": {
       "props": [
@@ -102,33 +116,38 @@
           "name": "maxWidth",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Maximum width, for example \"calc(var(--u) * 80)\".",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "maxHeight",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Maximum height, for example \"calc(var(--u) * 120)\".",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Cluster": {
       "props": [
@@ -136,30 +155,36 @@
           "name": "gap",
           "type": "number",
           "optional": true,
+          "defaultValue": "-",
           "description": "Optional gap. Use any spacing token.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Spacer": {
       "props": [],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "cssOnly": true
     },
     "Separator": {
@@ -168,22 +193,33 @@
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
           "optional": true,
+          "defaultValue": "\"horizontal\"",
+          "description": "Layout orientation.",
           "values": [
             "horizontal",
             "vertical"
-          ],
-          "defaultValue": "\"horizontal\""
+          ]
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": []
     },
     "ScrollArea": {
       "props": [
@@ -191,27 +227,33 @@
           "name": "orientation",
           "type": "\"vertical\" | \"horizontal\"",
           "optional": true,
+          "defaultValue": "\"vertical\"",
+          "description": "Layout orientation.",
           "values": [
             "vertical",
             "horizontal"
-          ],
-          "defaultValue": "\"vertical\""
+          ]
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Kbd": {
       "props": [
@@ -219,17 +261,22 @@
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "CodeInline": {
       "props": [
@@ -237,17 +284,22 @@
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Callout": {
       "props": [
@@ -255,34 +307,42 @@
           "name": "tone",
           "type": "CalloutTone",
           "optional": true,
+          "defaultValue": "\"info\"",
           "description": "Visual tone.",
           "values": [
             "info",
             "success",
             "warning",
             "danger"
-          ],
-          "defaultValue": "\"info\""
+          ]
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "title",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Callout title."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Empty": {
       "props": [
@@ -290,103 +350,124 @@
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
-          "name": "icon",
-          "type": "ReactNode"
-        },
-        {
           "name": "title",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Empty state title."
         },
         {
           "name": "description",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Supporting text below the title."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Icon shown above the title."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Actions rendered below the description."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Button": {
       "props": [
         {
+          "name": "icon",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Square padding for an icon-only button. Requires an accessible name such as `aria-label`.",
+          "values": []
+        },
+        {
           "name": "variant",
           "type": "ButtonVariant",
           "optional": true,
+          "defaultValue": "-",
+          "description": "Visual variant.",
           "values": [
             "default",
             "ghost",
             "destructive",
             "action",
             "link"
-          ],
-          "defaultValue": "-"
+          ]
         },
         {
           "name": "size",
           "type": "ButtonSize",
           "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
-        },
-        {
-          "name": "icon",
-          "type": "boolean",
-          "optional": true,
-          "description": "Square padding for an icon-only button. Requires an accessible name such as `aria-label`.",
-          "values": [],
-          "defaultValue": "false"
+          ]
         },
         {
           "name": "block",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Full width.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "between",
           "type": "boolean",
           "optional": true,
-          "description": "Pushes the first and last children to opposite edges.",
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Pushes the first and last to opposite edges.",
+          "values": []
         },
         {
           "name": "start",
           "type": "boolean",
           "optional": true,
-          "description": "Aligns children to the start edge.",
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Aligns to the start edge.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Label": {
       "props": [
@@ -394,25 +475,30 @@
           "name": "required",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Decorative asterisk. The control itself must carry `required` or `aria-required`.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Field": {
       "props": [
@@ -420,70 +506,86 @@
           "name": "htmlFor",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Associates the title label with a control id.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "horizontal",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Places title/content and control on the same row.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
-          "name": "title",
-          "type": "ReactNode"
-        },
-        {
           "name": "description",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Help text shown below the field."
         },
         {
           "name": "error",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Validation error content."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Field label content."
         },
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fields rendered inside the group."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Input": {
       "props": [
         {
           "name": "size",
-          "type": "InputSize",
+          "type": "\"sm\" | \"md\" | \"lg\"",
           "optional": true,
+          "defaultValue": "\"md\"",
           "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
+          ]
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Textarea": {
       "props": [
@@ -491,24 +593,26 @@
           "name": "size",
           "type": "TextareaSize",
           "optional": true,
+          "defaultValue": "\"md\"",
           "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
+          ]
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Checkbox": {
       "props": [
@@ -516,12 +620,14 @@
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Radio": {
       "props": [
@@ -529,12 +635,14 @@
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Switch": {
       "props": [
@@ -542,12 +650,14 @@
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Slider": {
       "props": [
@@ -555,73 +665,81 @@
           "name": "value",
           "type": "number | readonly number[]",
           "optional": true,
+          "defaultValue": "-",
           "description": "Controlled value. One number per thumb; use an array for a range. Values can be decimals.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "number | readonly number[]",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "min",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "0"
+          "defaultValue": "0",
+          "description": "Minimum allowed value.",
+          "values": []
         },
         {
           "name": "max",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "100"
+          "defaultValue": "100",
+          "description": "Maximum allowed value.",
+          "values": []
         },
         {
           "name": "step",
           "type": "number",
           "optional": true,
+          "defaultValue": "-",
           "description": "Step increment. When set, values snap to this interval.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
           "optional": true,
+          "defaultValue": "\"horizontal\"",
+          "description": "Layout orientation.",
           "values": [
             "horizontal",
             "vertical"
-          ],
-          "defaultValue": "\"horizontal\""
+          ]
         },
         {
           "name": "disabled",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: SliderChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Event handler."
+          "defaultValue": "false",
+          "description": "Disables interaction.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: SliderChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected value changes."
+        }
+      ],
+      "slots": [],
+      "subcomponents": []
     },
     "Select": {
       "props": [
@@ -629,99 +747,113 @@
           "name": "items",
           "type": "readonly SelectItemData[]",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "groups",
-          "type": "readonly SelectGroupData[]",
-          "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Items to render.",
+          "values": []
         },
         {
           "name": "value",
           "type": "string | null",
           "optional": true,
-          "description": "Controlled value. Synced through the engine controller when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled value.",
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "placeholder",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"\""
+          "defaultValue": "\"\"",
+          "description": "Placeholder text.",
+          "values": []
         },
         {
           "name": "label",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Accessible name for the trigger.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
+        },
+        {
+          "name": "groups",
+          "type": "readonly SelectGroupData[]",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Groups of items.",
+          "values": []
         },
         {
           "name": "searchable",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Enables filtering by text.",
+          "values": []
         },
         {
           "name": "size",
           "type": "\"sm\" | \"lg\"",
           "optional": true,
+          "defaultValue": "-",
+          "description": "Visual size.",
           "values": [
             "sm",
             "lg"
-          ],
-          "defaultValue": "-"
+          ]
         },
         {
           "name": "disabled",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Disables interaction.",
+          "values": []
         },
         {
           "name": "invalid",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: SelectChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Event handler."
+          "defaultValue": "false",
+          "description": "Marks the control as invalid.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: SelectChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected value changes."
+        }
+      ],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Custom content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "NativeSelect": {
       "props": [
@@ -729,36 +861,42 @@
           "name": "size",
           "type": "NativeSelectSize",
           "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
+          ]
         },
         {
           "name": "options",
           "type": "readonly NativeSelectOption[]",
           "optional": true,
-          "description": "Convenience options. When omitted, render `<option>` elements as children.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Convenience options. When omitted, render `<option>` elements as.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Calendar": {
       "props": [
@@ -766,140 +904,155 @@
           "name": "value",
           "type": "string | null",
           "optional": true,
+          "defaultValue": "-",
           "description": "Controlled selected date key (`YYYY-MM-DD`). Synced through the engine when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "min",
-          "type": "CalendarDateValue",
-          "optional": true,
-          "description": "Minimum selectable date.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "max",
-          "type": "CalendarDateValue",
-          "optional": true,
-          "description": "Maximum selectable date.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "locale",
-          "type": "CalendarLocale",
-          "optional": true,
-          "description": "Locale for month/day labels. Defaults to document/browser locale.",
-          "values": [
-            "en",
-            "es"
-          ],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "label",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Accessible name for the calendar.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
+        {
+          "name": "min",
+          "type": "CalendarDateValue",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Minimum selectable date.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "type": "CalendarDateValue",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Maximum selectable date.",
+          "values": []
+        },
+        {
+          "name": "locale",
+          "type": "CalendarLocale",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Locale for month/day labels. Defaults to document/browser locale.",
+          "values": [
+            "en",
+            "es"
+          ]
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
         {
           "name": "onChange",
           "type": "(detail: { value: Date | null }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when the selected date changes."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "-"
         }
       ],
-      "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Combobox": {
       "props": [
         {
-          "name": "multiple",
-          "type": "boolean",
-          "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "size",
-          "type": "\"sm\" | \"lg\"",
-          "optional": true,
-          "values": [
-            "sm",
-            "lg"
-          ],
-          "defaultValue": "-"
-        },
-        {
           "name": "placeholder",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Placeholder text.",
+          "values": []
         },
         {
           "name": "value",
           "type": "string | string[] | null",
           "optional": true,
+          "defaultValue": "-",
           "description": "Controlled value. String for single, string[] for multiple.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string | string[] | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
-          "name": "onValueChange",
-          "type": "(detail: ComboboxChangeDetail) => void",
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Allows multiple values or open items.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Disables interaction.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"lg\"",
           "optional": true,
           "defaultValue": "-",
-          "description": "Event handler."
+          "description": "Visual size.",
+          "values": [
+            "sm",
+            "lg"
+          ]
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ComboboxChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected value changes."
+        }
+      ],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Custom content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "ToggleGroup": {
       "props": [
@@ -907,62 +1060,69 @@
           "name": "items",
           "type": "readonly ToggleGroupItem[]",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Items to render.",
+          "values": []
         },
         {
           "name": "value",
           "type": "string | null",
           "optional": true,
+          "defaultValue": "-",
           "description": "Controlled value. Synced through the engine when it changes.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
           "optional": true,
+          "defaultValue": "\"horizontal\"",
+          "description": "Layout orientation.",
           "values": [
             "horizontal",
             "vertical"
-          ],
-          "defaultValue": "\"horizontal\""
+          ]
         },
         {
           "name": "size",
           "type": "ToggleGroupSize",
           "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: ToggleGroupChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Event handler."
+          ]
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ToggleGroupChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected value changes."
+        }
+      ],
+      "slots": [],
+      "subcomponents": []
     },
     "Badge": {
       "props": [
@@ -970,84 +1130,97 @@
           "name": "custom",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Renders with `currentColor`, so set the color through `style`.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Avatar": {
       "props": [
         {
-          "name": "size",
-          "type": "AvatarSize",
-          "optional": true,
-          "values": [
-            "sm",
-            "md",
-            "lg"
-          ],
-          "defaultValue": "\"md\""
-        },
-        {
           "name": "imageSrc",
           "type": "string",
           "optional": true,
-          "description": "When set, renders a bare `<img>` instead of `children`.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "When set, renders a bare `<img>` instead of fallback content.",
+          "values": []
         },
         {
           "name": "imageAlt",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"\""
+          "defaultValue": "\"\"",
+          "description": "Alt text for the image.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "type": "AvatarSize",
+          "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
         },
         {
           "name": "status",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Presence dot. Its color is set through `statusColor`.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "statusColor",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Color of the status indicator.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "children",
-          "type": "ReactNode"
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Initials or other fallback content when `imageSrc` is not set."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Progress": {
       "props": [
@@ -1055,56 +1228,62 @@
           "name": "value",
           "type": "number",
           "optional": true,
-          "description": "Controlled value. When set, changes are synced through the engine controller.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled value. When set, changes are synced through the engine.",
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "0"
+          "defaultValue": "0",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "max",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "100"
+          "defaultValue": "100",
+          "description": "Maximum allowed value.",
+          "values": []
         },
         {
           "name": "showValue",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "true"
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: ProgressChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Called when the value changes through the controller."
+          "defaultValue": "true",
+          "description": "Shows the numeric value.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ProgressChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the value changes."
+        }
+      ],
       "slots": [
         {
           "name": "label",
           "type": "ReactNode",
-          "required": false,
+          "optional": true,
           "defaultValue": "-",
           "description": "Optional label shown above the bar."
         }
-      ]
+      ],
+      "subcomponents": []
     },
     "Skeleton": {
       "props": [
@@ -1112,51 +1291,66 @@
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Spinner": {
       "props": [
         {
           "name": "size",
-          "type": "SpinnerSize",
+          "type": "\"sm\" | \"md\" | \"lg\"",
           "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
+          ]
         },
         {
           "name": "custom",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Paints the ring with `currentColor`, so set the color through `style`.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Toast": {
       "props": [
         {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Main toast text.",
+          "values": []
+        },
+        {
           "name": "type",
           "type": "\"default\" | \"success\" | \"info\" | \"warning\" | \"error\" | \"loading\"",
           "optional": true,
+          "defaultValue": "\"default\"",
+          "description": "Visual and semantic type of the toast.",
           "values": [
             "default",
             "success",
@@ -1164,44 +1358,87 @@
             "warning",
             "error",
             "loading"
-          ],
-          "defaultValue": "\"default\"",
-          "description": "Visual and semantic type of the toast."
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Main toast text."
+          ]
         },
         {
           "name": "description",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Secondary text shown below the title."
+          "description": "Secondary text shown below the title.",
+          "values": []
         },
         {
           "name": "duration",
           "type": "number | null",
           "optional": true,
           "defaultValue": "5000",
-          "description": "Auto-dismiss time in ms. Use null to keep it visible until dismissed."
+          "description": "Auto-dismiss time in ms. Use null to keep it visible until dismissed.",
+          "values": []
         },
         {
           "name": "actionProps",
           "type": "{ children?: string; onClick?: () => void }",
           "optional": true,
           "defaultValue": "-",
-          "description": "Optional action button shown in the toast."
+          "description": "Optional action button shown in the toast.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "MetricCard": {
       "props": [
+        {
+          "name": "trend",
+          "type": "\"up\" | \"down\"",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Visual trend for the change.",
+          "values": [
+            "up",
+            "down"
+          ]
+        },
+        {
+          "name": "footerSeparated",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Shows a separator line above the footer.",
+          "values": []
+        },
+        {
+          "name": "inverse",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Inverts trend colors.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\"",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Compact size.",
+          "values": [
+            "sm"
+          ]
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
         {
           "name": "title",
           "type": "ReactNode",
@@ -1217,43 +1454,25 @@
           "description": "Main metric value."
         },
         {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Header action controls."
+        },
+        {
           "name": "change",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Delta value shown in the trend badge (e.g. 12%)."
+          "description": "Delta value shown in the trend badge."
         },
         {
           "name": "changeLabel",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Context text next to the change badge (e.g. vs last month)."
-        },
-        {
-          "name": "trend",
-          "type": "\"up\" | \"down\"",
-          "optional": true,
-          "values": [
-            "up",
-            "down"
-          ],
-          "defaultValue": "-",
-          "description": "Visual trend for the change."
-        },
-        {
-          "name": "icon",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Optional icon shown in the header."
-        },
-        {
-          "name": "actions",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Optional header actions."
+          "description": "Context text next to the change badge."
         },
         {
           "name": "footer",
@@ -1263,62 +1482,69 @@
           "description": "Footer content."
         },
         {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Optional icon shown in the header."
+        }
+      ],
+      "subcomponents": []
+    },
+    "Card": {
+      "props": [
+        {
+          "name": "cover",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Makes the image fill the card as a cover background.",
+          "values": []
+        },
+        {
           "name": "footerSeparated",
           "type": "boolean",
           "optional": true,
           "defaultValue": "false",
-          "description": "Shows a separator line above the footer."
-        },
-        {
-          "name": "inverse",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Inverts trend colors."
+          "description": "Shows a separator line above the footer.",
+          "values": []
         },
         {
           "name": "size",
-          "type": "\"sm\"",
+          "type": "\"compact\" | \"spacious\"",
           "optional": true,
-          "values": [
-            "sm"
-          ],
           "defaultValue": "-",
-          "description": "Compact size."
+          "description": "Padding size.",
+          "values": [
+            "compact",
+            "spacious"
+          ]
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Adds hover/press feedback for clickable cards.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
-    },
-    "Card": {
-      "props": [
+      "slots": [
         {
-          "name": "image",
+          "name": "action",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Media shown at the top of the card (or as cover background)."
-        },
-        {
-          "name": "cover",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Makes the image fill the card as a cover background."
-        },
-        {
-          "name": "title",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Structured header title."
+          "description": "Action shown at the top-right of the header."
         },
         {
           "name": "description",
@@ -1328,27 +1554,6 @@
           "description": "Structured header description."
         },
         {
-          "name": "action",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Action shown at the top-right of the header."
-        },
-        {
-          "name": "header",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Free-form header content. Takes precedence over title/description/action."
-        },
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Main card content."
-        },
-        {
           "name": "footer",
           "type": "ReactNode",
           "optional": true,
@@ -1356,49 +1561,86 @@
           "description": "Footer content."
         },
         {
-          "name": "footerSeparated",
-          "type": "boolean",
+          "name": "header",
+          "type": "ReactNode",
           "optional": true,
-          "defaultValue": "false",
-          "description": "Shows a separator line above the footer."
-        },
-        {
-          "name": "size",
-          "type": "\"compact\" | \"spacious\"",
-          "optional": true,
-          "values": [
-            "compact",
-            "spacious"
-          ],
           "defaultValue": "-",
-          "description": "Padding size."
+          "description": "Free-form header content. Takes precedence over title, description and action."
         },
         {
-          "name": "interactive",
-          "type": "boolean",
+          "name": "image",
+          "type": "ReactNode",
           "optional": true,
-          "defaultValue": "false",
-          "description": "Adds hover/press feedback for clickable cards."
+          "defaultValue": "-",
+          "description": "Image shown at the top of the card (or as cover background)."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Structured header title."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Main card content."
+        }
+      ],
+      "subcomponents": []
+    },
+    "Item": {
+      "props": [
+        {
+          "name": "imageSrc",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Image URL for the leading media.",
+          "values": []
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "\"\"",
+          "description": "Alt text for imageSrc.",
+          "values": []
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "When set, renders the item as a link.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
-    },
-    "Item": {
-      "props": [
+      "slots": [
         {
           "name": "title",
           "type": "ReactNode",
           "optional": false,
           "defaultValue": "-",
           "description": "Item title."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Trailing actions."
         },
         {
           "name": "description",
@@ -1412,194 +1654,330 @@
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Leading icon. Ignored when imageSrc is set."
+          "description": "Leading icon. Ignored when `imageSrc` is set."
+        }
+      ],
+      "subcomponents": []
+    },
+    "Table": {
+      "props": [],
+      "events": [],
+      "slots": [],
+      "subcomponents": [
+        {
+          "name": "Table",
+          "type": "Component",
+          "description": "Root table element (`table`).",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
         },
         {
-          "name": "imageSrc",
-          "type": "string",
+          "name": "TableHeader",
+          "type": "Component",
+          "description": "Header section (`thead`).",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableBody",
+          "type": "Component",
+          "description": "Body section (`tbody`).",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableFooter",
+          "type": "Component",
+          "description": "Footer section (`tfoot`).",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableRow",
+          "type": "Component",
+          "description": "Row (`tr`).",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableHead",
+          "type": "Component",
+          "description": "Header cell (`th`).",
+          "props": [
+            {
+              "name": "scope",
+              "type": "\"col\" | \"row\" | \"colgroup\" | \"rowgroup\"",
+              "optional": true,
+              "defaultValue": "\"col\"",
+              "description": "Header cell scope.",
+              "values": []
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableCell",
+          "type": "Component",
+          "description": "Data cell (`td`).",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableCaption",
+          "type": "Component",
+          "description": "Caption (`caption`).",
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableScroll",
+          "type": "Component",
+          "description": "Scrollable region wrapper.",
+          "props": [
+            {
+              "name": "tabIndex",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "0",
+              "description": "Focusable scroll region index.",
+              "values": []
+            },
+            {
+              "name": "role",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"region\"",
+              "description": "Accessible role of the scroll region.",
+              "values": []
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        }
+      ]
+    },
+    "DataTable": {
+      "props": [
+        {
+          "name": "sortComparators",
+          "type": "Partial<Record<string, DataTableSortComparator>>",
           "optional": true,
           "defaultValue": "-",
-          "description": "Image URL for the leading media."
-        },
-        {
-          "name": "imageAlt",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "\"\"",
-          "description": "Alt text for imageSrc."
-        },
-        {
-          "name": "actions",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Trailing actions."
-        },
-        {
-          "name": "href",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "When set, renders the item as a link."
+          "description": "DataTable: per-column comparators for client-side sorting.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
-    },
-    "Table": {
-      "props": [
+      "events": [
         {
-          "name": "Table",
-          "type": "ReactNode",
+          "name": "onLoadMore",
+          "type": "(detail: DataTableLoadMoreDetail) => void",
           "optional": true,
           "defaultValue": "-",
-          "description": "Root table."
-        },
-        {
-          "name": "TableHeader",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Header section (`thead`)."
-        },
-        {
-          "name": "TableBody",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Body section (`tbody`)."
-        },
-        {
-          "name": "TableFooter",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Footer section (`tfoot`)."
-        },
-        {
-          "name": "TableRow",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Row (`tr`)."
-        },
-        {
-          "name": "TableHead",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Header cell (`th`). Prop: `scope` = \"col\" | \"row\" | \"colgroup\" | \"rowgroup\" (default \"col\")."
-        },
-        {
-          "name": "TableCell",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Data cell (`td`)."
-        },
-        {
-          "name": "TableCaption",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Caption (`caption`)."
-        },
-        {
-          "name": "TableScroll",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Scrollable region wrapper. Props: `tabIndex` (0), `role` (\"region\")."
-        }
-      ],
-      "events": [],
-      "slots": []
-    },
-    "DataTable": {
-      "props": [
-        {
-          "name": "DataTable",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Root. Props: `sortComparators`, `onSortChange`, `onSelectionChange`, `onRowAction`, `onLoadMore`, `children`, `className`."
-        },
-        {
-          "name": "DataTableScroll",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Scrollable region. Props: `tabIndex` (0), `role` (`\"region\"`), `children`, `className`."
-        },
-        {
-          "name": "DataTableSortButton",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sort trigger inside `th[data-sort-key]`. Props: `children`, `className`."
-        },
-        {
-          "name": "sortComparators",
-          "type": "Partial<Record<string, DataTableSortComparator>>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: per-column comparators for client-side sorting."
-        },
-        {
-          "name": "onSortChange",
-          "type": "(detail: DataTableSortChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: fires when sort changes."
-        },
-        {
-          "name": "onSelectionChange",
-          "type": "(detail: DataTableSelectionChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: fires when row selection changes."
+          "description": "Fires when the scroll sentinel is reached."
         },
         {
           "name": "onRowAction",
           "type": "(detail: DataTableActionDetail) => void",
           "optional": true,
           "defaultValue": "-",
-          "description": "DataTable: fires when a row action button is clicked."
+          "description": "Fires when a row action button is clicked."
         },
         {
-          "name": "onLoadMore",
-          "type": "(detail: DataTableLoadMoreDetail) => void",
+          "name": "onSelectionChange",
+          "type": "(detail: DataTableSelectionChangeDetail) => void",
           "optional": true,
           "defaultValue": "-",
-          "description": "DataTable: fires when the scroll sentinel is reached."
+          "description": "Fires when row selection changes."
         },
+        {
+          "name": "onSortChange",
+          "type": "(detail: DataTableSortChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when sort changes."
+        }
+      ],
+      "slots": [
         {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
+          "description": "Full table markup: scroll region, table, head and body."
+        }
+      ],
+      "subcomponents": [
+        {
+          "name": "DataTable",
+          "type": "Component",
+          "description": "Root data table. Supports sorting, selection, row actions and load-more handlers.",
+          "props": []
+        },
+        {
+          "name": "DataTableScroll",
+          "type": "Component",
+          "description": "Scrollable region wrapper.",
+          "props": [
+            {
+              "name": "tabIndex",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "0",
+              "description": "Focusable scroll region index.",
+              "values": []
+            },
+            {
+              "name": "role",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"region\"",
+              "description": "Accessible role of the scroll region.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "DataTableSortButton",
+          "type": "Component",
+          "description": "Sort trigger for a column header marked with `data-sort-key`.",
+          "props": [
+            {
+              "name": "icon",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "true",
+              "description": "Renders the sort glyph after the label.",
+              "values": []
+            }
+          ]
+        }
+      ]
+    },
+    "Attachment": {
+      "props": [
+        {
+          "name": "state",
+          "type": "\"done\" | \"uploading\" | \"error\"",
+          "optional": true,
+          "defaultValue": "\"done\"",
+          "description": "Visual state.",
+          "values": [
+            "done",
+            "uploading",
+            "error"
+          ]
+        },
+        {
+          "name": "triggerLabel",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Makes the whole row clickable; used as aria-label.",
+          "values": []
+        },
+        {
+          "name": "triggerHref",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "When set with triggerLabel, renders the trigger as a link.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
-    },
-    "Attachment": {
-      "props": [
+      "slots": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Leading icon."
+        },
         {
           "name": "title",
           "type": "ReactNode",
@@ -1608,11 +1986,11 @@
           "description": "File name or title."
         },
         {
-          "name": "icon",
+          "name": "actions",
           "type": "ReactNode",
-          "optional": false,
+          "optional": true,
           "defaultValue": "-",
-          "description": "Leading icon."
+          "description": "Trailing actions."
         },
         {
           "name": "description",
@@ -1622,55 +2000,14 @@
           "description": "Secondary text (size, status)."
         },
         {
-          "name": "state",
-          "type": "\"done\" | \"uploading\" | \"error\"",
-          "optional": true,
-          "values": [
-            "done",
-            "uploading",
-            "error"
-          ],
-          "defaultValue": "\"done\"",
-          "description": "Visual state."
-        },
-        {
-          "name": "actions",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Trailing actions."
-        },
-        {
-          "name": "triggerLabel",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Makes the whole row clickable; used as aria-label."
-        },
-        {
-          "name": "triggerHref",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "When set with triggerLabel, renders the trigger as a link."
-        },
-        {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
           "description": "Extra content between body and actions."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": []
+      "subcomponents": []
     },
     "Accordion": {
       "props": [
@@ -1679,46 +2016,53 @@
           "type": "readonly AccordionItem[]",
           "optional": false,
           "defaultValue": "-",
-          "description": "Items to render. Each item: { value?, trigger, content, open?, disabled? }."
-        },
-        {
-          "name": "multiple",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Allows multiple items open at once."
+          "description": "Items to render. Each item: { value?, trigger, content, open?, disabled? }.",
+          "values": []
         },
         {
           "name": "openValue",
           "type": "readonly string[] | string | null",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled open value(s)."
+          "description": "Controlled open value(s).",
+          "values": []
         },
         {
           "name": "defaultOpenValue",
           "type": "readonly string[] | string | null",
           "optional": true,
           "defaultValue": "-",
-          "description": "Initial open value(s) when uncontrolled."
+          "description": "Initial open value(s) when uncontrolled.",
+          "values": []
         },
         {
-          "name": "onChange",
-          "type": "(detail: AccordionChangeDetail) => void",
+          "name": "multiple",
+          "type": "boolean",
           "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when an item opens or closes."
+          "defaultValue": "false",
+          "description": "Allows multiple items open at once.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
+      "events": [
+        {
+          "name": "onChange",
+          "type": "(detail: AccordionChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when an item opens or closes."
+        }
+      ],
+      "slots": [],
+      "subcomponents": []
     },
     "Tabs": {
       "props": [
@@ -1727,46 +2071,53 @@
           "type": "readonly TabsItem[]",
           "optional": false,
           "defaultValue": "-",
-          "description": "Tabs to render. Each item: { value, label, content?, count?, disabled? }."
+          "description": "Tabs to render. Each item: { value, label, content?, count?, disabled? }.",
+          "values": []
         },
         {
           "name": "value",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled active tab value."
+          "description": "Controlled active tab value.",
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Initial active tab when uncontrolled."
+          "description": "Initial active tab when uncontrolled.",
+          "values": []
         },
         {
           "name": "listLabel",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Accessible label for the tab list."
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: TabsChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when the active tab changes."
+          "description": "Accessible label for the tab list.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: TabsChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the active tab changes."
+        }
+      ],
+      "slots": [],
+      "subcomponents": []
     },
     "Breadcrumb": {
       "props": [
@@ -1775,248 +2126,420 @@
           "type": "readonly BreadcrumbEntry[]",
           "optional": false,
           "defaultValue": "-",
-          "description": "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }."
+          "description": "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }.",
+          "values": []
         },
         {
           "name": "aria-label",
           "type": "string",
           "optional": true,
           "defaultValue": "\"Breadcrumb\"",
-          "description": "Accessible label for the nav."
+          "description": "Accessible label for the nav.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Pagination": {
       "props": [
         {
-          "name": "Pagination",
-          "type": "ReactNode",
+          "name": "className",
+          "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Root nav. Props: `aria-label` (Pagination), `children`, `className`."
-        },
-        {
-          "name": "PaginationContent",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "List container (`ol`). Props: `children`, `className`."
-        },
-        {
-          "name": "PaginationItem",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "List item (`li`). Props: `children`, `className`."
-        },
-        {
-          "name": "PaginationLink",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Page link/button. Props: `href`, `current`, `disabled`, `children`, `className`."
-        },
-        {
-          "name": "PaginationPrevious",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Previous button. Props: `aria-label` (Previous), `children`, `className`."
-        },
-        {
-          "name": "PaginationNext",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Next button. Props: `aria-label` (Next), `children`, `className`."
-        },
-        {
-          "name": "PaginationEllipsis",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Ellipsis item. Props: `children` (…), `className`."
-        },
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
         {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Content rendered inside the component."
         }
       ],
-      "events": [],
-      "slots": []
+      "subcomponents": [
+        {
+          "name": "Pagination",
+          "type": "Component",
+          "description": "Root navigation element.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"Pagination\"",
+              "description": "Accessible label for the navigation.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "PaginationContent",
+          "type": "Component",
+          "description": "List container (`ol`).",
+          "props": []
+        },
+        {
+          "name": "PaginationItem",
+          "type": "Component",
+          "description": "List item (`li`).",
+          "props": []
+        },
+        {
+          "name": "PaginationLink",
+          "type": "Component",
+          "description": "Page link or button.",
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Link target; renders the control as a link.",
+              "values": []
+            },
+            {
+              "name": "current",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Marks the current page.",
+              "values": []
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Disables the control.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "PaginationPrevious",
+          "type": "Component",
+          "description": "Previous page control.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"Previous\"",
+              "description": "Accessible label for the button.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "PaginationNext",
+          "type": "Component",
+          "description": "Next page control.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"Next\"",
+              "description": "Accessible label for the button.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "PaginationEllipsis",
+          "type": "Component",
+          "description": "Ellipsis placeholder between pages.",
+          "props": []
+        }
+      ]
     },
     "Sidebar": {
       "props": [
         {
-          "name": "Sidebar",
-          "type": "ReactNode",
+          "name": "className",
+          "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Root aside. Props: `children`, `className`."
-        },
-        {
-          "name": "SidebarGroup",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`."
-        },
-        {
-          "name": "SidebarLink",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Navigation link. Props: `href`, `current`, `children`."
-        },
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
         {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Navigation content."
         }
       ],
-      "events": [],
-      "slots": []
+      "subcomponents": [
+        {
+          "name": "Sidebar",
+          "type": "Component",
+          "description": "Root aside.",
+          "props": []
+        },
+        {
+          "name": "SidebarGroup",
+          "type": "Component",
+          "description": "Collapsible navigation group.",
+          "props": [
+            {
+              "name": "label",
+              "type": "ReactNode | Snippet",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Group label content.",
+              "values": []
+            },
+            {
+              "name": "defaultExpanded",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Initial expanded state.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "SidebarLink",
+          "type": "Component",
+          "description": "Navigation link.",
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Link target.",
+              "values": []
+            },
+            {
+              "name": "current",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Marks the current page.",
+              "values": []
+            }
+          ]
+        }
+      ]
     },
     "NavigationMenu": {
       "props": [
-        {
-          "name": "NavigationMenu",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`."
-        },
-        {
-          "name": "NavigationMenuItem",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Item wrapper. Props: `children`, `className`."
-        },
-        {
-          "name": "NavigationMenuTrigger",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Trigger button for a panel. Props: `children`, `className`."
-        },
-        {
-          "name": "NavigationMenuContent",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Dropdown panel content. Props: `children`, `className`."
-        },
-        {
-          "name": "NavigationMenuLink",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Link inside menu/content. Props: `href`, `current`, `children`, `className`."
-        },
         {
           "name": "indicator",
           "type": "boolean",
           "optional": true,
           "defaultValue": "false",
-          "description": "NavigationMenu: renders the active indicator."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: NavigationMenuChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "NavigationMenu: fires when open state changes."
-        },
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
+          "description": "NavigationMenu: renders the active indicator.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: NavigationMenuChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when open state changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [
+        {
+          "name": "NavigationMenu",
+          "type": "Component",
+          "description": "Root navigation menu.",
+          "props": [
+            {
+              "name": "indicator",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Renders the active-item indicator.",
+              "values": []
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(detail: NavigationMenuChangeDetail) => void",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Fires when open state changes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuItem",
+          "type": "Component",
+          "description": "Menu item wrapper.",
+          "props": []
+        },
+        {
+          "name": "NavigationMenuTrigger",
+          "type": "Component",
+          "description": "Trigger button that opens a menu panel.",
+          "props": []
+        },
+        {
+          "name": "NavigationMenuContent",
+          "type": "Component",
+          "description": "Dropdown panel content.",
+          "props": []
+        },
+        {
+          "name": "NavigationMenuLink",
+          "type": "Component",
+          "description": "Link inside a menu item or panel.",
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Link target.",
+              "values": []
+            },
+            {
+              "name": "current",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Marks the current page.",
+              "values": []
+            }
+          ]
+        }
+      ]
     },
     "Modal": {
       "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Accessible name when no visible title is rendered inside.",
+          "values": []
+        },
         {
           "name": "open",
           "type": "boolean",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled visibility."
+          "description": "Controlled visibility.",
+          "values": []
         },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
         {
           "name": "onOpenChange",
           "type": "(detail: { open: boolean }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when visibility changes."
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Accessible name when no visible title is rendered inside."
-        },
+        }
+      ],
+      "slots": [
         {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
           "description": "Modal content."
+        }
+      ],
+      "subcomponents": []
+    },
+    "Dialog": {
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Controlled visibility.",
+          "values": []
+        },
+        {
+          "name": "centered",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Centers header and content.",
+          "values": []
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Applies destructive styling.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
-    },
-    "Dialog": {
-      "props": [
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
         {
           "name": "title",
           "type": "ReactNode",
@@ -2032,13 +2555,6 @@
           "description": "Supporting text below the title."
         },
         {
-          "name": "icon",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Icon shown in the header."
-        },
-        {
           "name": "footer",
           "type": "ReactNode",
           "optional": true,
@@ -2046,32 +2562,11 @@
           "description": "Footer actions."
         },
         {
-          "name": "open",
-          "type": "boolean",
+          "name": "icon",
+          "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: { open: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when visibility changes."
-        },
-        {
-          "name": "centered",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Centers header and content."
-        },
-        {
-          "name": "destructive",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Applies destructive styling."
+          "description": "Icon shown in the header."
         },
         {
           "name": "children",
@@ -2079,27 +2574,63 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Dialog body content."
+        }
+      ],
+      "subcomponents": []
+    },
+    "Sheet": {
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Controlled visibility.",
+          "values": []
+        },
+        {
+          "name": "side",
+          "type": "\"right\" | \"left\" | \"top\" | \"bottom\"",
+          "optional": true,
+          "defaultValue": "\"right\"",
+          "description": "Edge the sheet slides from.",
+          "values": []
+        },
+        {
+          "name": "floating",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Uses floating sheet styling.",
+          "values": []
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "true",
+          "description": "When false, no overlay or scroll lock.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
-    },
-    "Sheet": {
-      "props": [
+      "events": [
         {
-          "name": "title",
-          "type": "ReactNode",
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
           "optional": true,
           "defaultValue": "-",
-          "description": "Sheet title."
-        },
+          "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
         {
           "name": "description",
           "type": "ReactNode",
@@ -2108,41 +2639,6 @@
           "description": "Supporting text below the title."
         },
         {
-          "name": "open",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: { open: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when visibility changes."
-        },
-        {
-          "name": "side",
-          "type": "\"right\" | \"left\" | \"top\" | \"bottom\"",
-          "optional": true,
-          "defaultValue": "\"right\"",
-          "description": "Edge the sheet slides from."
-        },
-        {
-          "name": "floating",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Uses floating sheet styling."
-        },
-        {
-          "name": "modal",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "true",
-          "description": "When false, no overlay or scroll lock."
-        },
-        {
           "name": "footer",
           "type": "ReactNode",
           "optional": true,
@@ -2150,32 +2646,67 @@
           "description": "Footer actions."
         },
         {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sheet title."
+        },
+        {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
           "description": "Sheet body content."
+        }
+      ],
+      "subcomponents": []
+    },
+    "Popover": {
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Controlled visibility.",
+          "values": []
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "optional": true,
+          "defaultValue": "\"bottom\"",
+          "description": "Preferred side.",
+          "values": []
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "defaultValue": "\"center\"",
+          "description": "Alignment on the side axis.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
-    },
-    "Popover": {
-      "props": [
+      "events": [
         {
-          "name": "trigger",
-          "type": "ReactNode",
-          "optional": false,
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
           "defaultValue": "-",
-          "description": "Trigger element."
-        },
+          "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
         {
           "name": "content",
           "type": "ReactNode",
@@ -2184,53 +2715,60 @@
           "description": "Popover content."
         },
         {
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Element that toggles the popover."
+        }
+      ],
+      "subcomponents": []
+    },
+    "Tooltip": {
+      "props": [
+        {
           "name": "open",
           "type": "boolean",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: { open: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when visibility changes."
+          "description": "Controlled visibility.",
+          "values": []
         },
         {
           "name": "side",
           "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
           "optional": true,
-          "defaultValue": "\"bottom\"",
-          "description": "Preferred side."
+          "defaultValue": "\"top\"",
+          "description": "Preferred side.",
+          "values": []
         },
         {
           "name": "align",
           "type": "\"start\" | \"center\" | \"end\"",
           "optional": true,
           "defaultValue": "\"center\"",
-          "description": "Alignment on the side axis."
+          "description": "Alignment on the side axis.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
-    },
-    "Tooltip": {
-      "props": [
+      "events": [
         {
-          "name": "trigger",
-          "type": "ReactNode",
-          "optional": false,
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
           "defaultValue": "-",
-          "description": "Trigger element."
-        },
+          "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
         {
           "name": "content",
           "type": "ReactNode",
@@ -2239,53 +2777,60 @@
           "description": "Tooltip content."
         },
         {
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Element that shows the tooltip."
+        }
+      ],
+      "subcomponents": []
+    },
+    "HoverCard": {
+      "props": [
+        {
           "name": "open",
           "type": "boolean",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: { open: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when visibility changes."
+          "description": "Controlled visibility.",
+          "values": []
         },
         {
           "name": "side",
           "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
           "optional": true,
-          "defaultValue": "\"top\"",
-          "description": "Preferred side."
+          "defaultValue": "\"bottom\"",
+          "description": "Preferred side.",
+          "values": []
         },
         {
           "name": "align",
           "type": "\"start\" | \"center\" | \"end\"",
           "optional": true,
           "defaultValue": "\"center\"",
-          "description": "Alignment on the side axis."
+          "description": "Alignment on the side axis.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
-    },
-    "HoverCard": {
-      "props": [
+      "events": [
         {
-          "name": "trigger",
-          "type": "ReactNode",
-          "optional": false,
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
           "defaultValue": "-",
-          "description": "Trigger element."
-        },
+          "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
         {
           "name": "content",
           "type": "ReactNode",
@@ -2294,177 +2839,50 @@
           "description": "Hover card content."
         },
         {
-          "name": "open",
-          "type": "boolean",
-          "optional": true,
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": false,
           "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: { open: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when visibility changes."
-        },
-        {
-          "name": "side",
-          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
-          "optional": true,
-          "defaultValue": "\"bottom\"",
-          "description": "Preferred side."
-        },
+          "description": "Element that reveals the card on hover."
+        }
+      ],
+      "subcomponents": []
+    },
+    "DropdownMenu": {
+      "props": [
         {
           "name": "align",
           "type": "\"start\" | \"center\" | \"end\"",
           "optional": true,
-          "defaultValue": "\"center\"",
-          "description": "Alignment on the side axis."
+          "defaultValue": "\"start\"",
+          "description": "Content alignment.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
-    },
-    "DropdownMenu": {
-      "props": [
-        {
-          "name": "trigger",
-          "type": "ReactNode",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Trigger element."
-        },
+      "events": [
         {
           "name": "onAction",
           "type": "(detail: { value: string; checked?: boolean }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when an item is selected."
-        },
-        {
-          "name": "align",
-          "type": "\"start\" | \"center\" | \"end\"",
-          "optional": true,
-          "defaultValue": "\"start\"",
-          "description": "Content alignment."
-        },
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Menu content (`DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup/Item`, `DropdownMenuSub*`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": []
-    },
-    "ContextMenu": {
-      "props": [
-        {
-          "name": "ContextMenu",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Root menu. Props: `trigger`, `onAction`, `children`, `className`."
-        },
-        {
-          "name": "ContextMenuItem",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Menu item. Props: `value`, `destructive`, `children`."
-        },
-        {
-          "name": "ContextMenuCheckboxItem",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Checkbox item. Props: `value`, `defaultChecked`, `children`."
-        },
-        {
-          "name": "ContextMenuRadioGroup",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Radio group wrapper. Props: `children`."
-        },
-        {
-          "name": "ContextMenuRadioItem",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Radio item. Props: `value`, `defaultChecked`, `children`."
-        },
-        {
-          "name": "ContextMenuSub",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Submenu wrapper. Props: `children`."
-        },
-        {
-          "name": "ContextMenuSubTrigger",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Submenu trigger. Props: `children`."
-        },
-        {
-          "name": "ContextMenuSubContent",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Submenu content. Props: `children`."
-        },
-        {
-          "name": "ContextMenuLabel",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Section label. Props: `children`."
-        },
-        {
-          "name": "ContextMenuSeparator",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Visual separator."
-        },
-        {
-          "name": "ContextMenuShortcut",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Keyboard shortcut hint. Props: `children`."
-        },
+      "slots": [
         {
           "name": "trigger",
           "type": "ReactNode",
           "optional": false,
           "defaultValue": "-",
-          "description": "ContextMenu: right-click area."
-        },
-        {
-          "name": "onAction",
-          "type": "(detail: { value: string; checked?: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "ContextMenu: fires when an item is selected."
+          "description": "Element that opens the menu."
         },
         {
           "name": "children",
@@ -2472,17 +2890,183 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Menu content."
-        },
+        }
+      ],
+      "subcomponents": []
+    },
+    "ContextMenu": {
+      "props": [
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
+      "events": [
+        {
+          "name": "onAction",
+          "type": "(detail: { value: string; checked?: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when an item is selected."
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Area that opens the menu on right click."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Menu content."
+        }
+      ],
+      "subcomponents": [
+        {
+          "name": "ContextMenu",
+          "type": "Component",
+          "description": "Root context menu.",
+          "props": [
+            {
+              "name": "trigger",
+              "type": "ReactNode | Snippet",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Area that opens the menu on right click.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuItem",
+          "type": "Component",
+          "description": "Menu item.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Action value reported on selection.",
+              "values": []
+            },
+            {
+              "name": "destructive",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Applies destructive styling.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuCheckboxItem",
+          "type": "Component",
+          "description": "Checkbox menu item.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Action value reported on selection.",
+              "values": []
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Initial checked state.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuRadioGroup",
+          "type": "Component",
+          "description": "Group wrapper for radio menu items.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuRadioItem",
+          "type": "Component",
+          "description": "Radio menu item.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Action value reported on selection.",
+              "values": []
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Initial checked state.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuSub",
+          "type": "Component",
+          "description": "Submenu wrapper.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuSubTrigger",
+          "type": "Component",
+          "description": "Trigger that opens a submenu.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Action value reported on selection.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuSubContent",
+          "type": "Component",
+          "description": "Submenu content.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuLabel",
+          "type": "Component",
+          "description": "Section label.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuSeparator",
+          "type": "Component",
+          "description": "Separator between groups.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuShortcut",
+          "type": "Component",
+          "description": "Keyboard shortcut hint.",
+          "props": []
+        }
+      ]
     },
     "Command": {
       "props": [
@@ -2491,36 +3075,52 @@
           "type": "Array<{ value: string; label: ReactNode; disabled?: boolean }>",
           "optional": true,
           "defaultValue": "-",
-          "description": "Flat list items."
-        },
-        {
-          "name": "groups",
-          "type": "Array<{ label?: ReactNode; items: CommandItemData[] }>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Grouped list items."
+          "description": "Flat list items.",
+          "values": []
         },
         {
           "name": "placeholder",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Search input placeholder."
+          "description": "Search input placeholder.",
+          "values": []
+        },
+        {
+          "name": "groups",
+          "type": "Array<{ label?: ReactNode; items: CommandItemData[] }>",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Grouped list items.",
+          "values": []
         },
         {
           "name": "emptyText",
           "type": "string",
           "optional": true,
           "defaultValue": "\"No results found.\"",
-          "description": "Text shown when no items match."
+          "description": "Text shown when no items match.",
+          "values": []
         },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
         {
           "name": "onAction",
           "type": "(detail: { value: string }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when an item is selected."
-        },
+        }
+      ],
+      "slots": [
         {
           "name": "footer",
           "type": "ReactNode",
@@ -2533,18 +3133,10 @@
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
-          "description": "Custom list content (takes precedence over items/groups)."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Custom list content (takes precedence over items and groups)."
         }
       ],
-      "events": [],
-      "slots": []
+      "subcomponents": []
     },
     "DatePicker": {
       "props": [
@@ -2553,67 +3145,77 @@
           "type": "string | Date | { start?: string | Date | null; end?: string | Date | null } | null",
           "optional": true,
           "defaultValue": "-",
-          "description": "Selected value."
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: { start: string | null; end: string | null; value: string }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when the value changes."
-        },
-        {
-          "name": "mode",
-          "type": "\"single\" | \"range\"",
-          "optional": true,
-          "defaultValue": "\"single\"",
-          "description": "Selection mode."
-        },
-        {
-          "name": "format",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "\"PPP\"",
-          "description": "Display format."
-        },
-        {
-          "name": "min",
-          "type": "string | Date | null",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Minimum selectable date."
-        },
-        {
-          "name": "max",
-          "type": "string | Date | null",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Maximum selectable date."
-        },
-        {
-          "name": "presets",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "true",
-          "description": "Shows preset ranges."
+          "description": "Selected value.",
+          "values": []
         },
         {
           "name": "label",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Accessible label."
+          "description": "Accessible label.",
+          "values": []
+        },
+        {
+          "name": "mode",
+          "type": "\"single\" | \"range\"",
+          "optional": true,
+          "defaultValue": "\"single\"",
+          "description": "Selection mode.",
+          "values": []
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "\"PPP\"",
+          "description": "Display format.",
+          "values": []
+        },
+        {
+          "name": "min",
+          "type": "string | Date | null",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Minimum selectable date.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "type": "string | Date | null",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Maximum selectable date.",
+          "values": []
+        },
+        {
+          "name": "presets",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "true",
+          "description": "Shows preset ranges.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": []
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: { start: string | null; end: string | null; value: string }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the value changes."
+        }
+      ],
+      "slots": [],
+      "subcomponents": []
     },
     "Chart": {
       "props": [
@@ -2622,25 +3224,29 @@
           "type": "ChartConfig",
           "optional": false,
           "defaultValue": "-",
-          "description": "Chart configuration."
+          "description": "Chart configuration.",
+          "values": []
         },
         {
           "name": "canvasStyle",
           "type": "CSSProperties",
           "optional": true,
           "defaultValue": "-",
-          "description": "Inline styles applied to the chart canvas (for example minHeight)."
+          "description": "Inline styles applied to the chart canvas (for example minHeight).",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "chart": {
         "summary": "Charts render ECharts presets or raw ECharts options with shared chrome, theming and geometry options.",
         "groups": [
@@ -2809,14 +3415,6 @@
             "values": []
           },
           {
-            "name": "className",
-            "type": "string",
-            "optional": true,
-            "defaultValue": "-",
-            "description": "Extra classes for the card root.",
-            "values": []
-          },
-          {
             "name": "controls",
             "type": "ChartControl[]",
             "optional": true,
@@ -2830,6 +3428,14 @@
             "optional": true,
             "defaultValue": "-",
             "description": "Callback fired when a control changes; return a patch to update the chart.",
+            "values": []
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Extra classes for the card root.",
             "values": []
           }
         ],
@@ -3932,105 +4538,172 @@
     "Carousel": {
       "props": [
         {
-          "name": "Carousel",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `className`."
-        },
-        {
-          "name": "CarouselItem",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Slide wrapper. Props: `children`, `className`."
-        },
-        {
           "name": "value",
           "type": "number",
           "optional": true,
           "defaultValue": "-",
-          "description": "Carousel: controlled active index."
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: { index: number }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Carousel: fires when the active slide changes."
+          "description": "Carousel: controlled active index.",
+          "values": []
         },
         {
           "name": "perView",
           "type": "number",
           "optional": true,
           "defaultValue": "1",
-          "description": "Carousel: slides visible at once."
+          "description": "Carousel: slides visible at once.",
+          "values": []
         },
         {
           "name": "spacing",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Carousel: gap between slides (CSS length)."
+          "description": "Carousel: gap between slides (CSS length).",
+          "values": []
         },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: { index: number }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the active slide changes."
+        }
+      ],
+      "slots": [
         {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
           "description": "Slides."
+        }
+      ],
+      "subcomponents": [
+        {
+          "name": "Carousel",
+          "type": "Component",
+          "description": "Root carousel.",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Controlled active index.",
+              "values": []
+            },
+            {
+              "name": "defaultValue",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Initial active index.",
+              "values": []
+            },
+            {
+              "name": "perView",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "1",
+              "description": "Slides visible at once.",
+              "values": []
+            },
+            {
+              "name": "spacing",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Gap between slides.",
+              "values": []
+            }
+          ]
         },
+        {
+          "name": "CarouselItem",
+          "type": "Component",
+          "description": "Slide wrapper.",
+          "props": []
+        }
+      ]
+    },
+    "Resizable": {
+      "props": [
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
-    },
-    "Resizable": {
-      "props": [
-        {
-          "name": "ResizableGroup",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Group container. Props: `vertical`, `children`, `className`."
-        },
-        {
-          "name": "ResizablePanel",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Panel. Props: `defaultSize` (number), `children`, `className`."
-        },
-        {
-          "name": "ResizableHandle",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Drag handle. Props: `visible` (true), `className`."
-        },
+      "slots": [
         {
           "name": "children",
           "type": "ReactNode",
           "optional": true,
           "defaultValue": "-",
           "description": "Panels and handles."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": []
+      "subcomponents": [
+        {
+          "name": "ResizableGroup",
+          "type": "Component",
+          "description": "Group container.",
+          "props": [
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Stacks panels vertically.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ResizablePanel",
+          "type": "Component",
+          "description": "Panel.",
+          "props": [
+            {
+              "name": "defaultSize",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Initial percentage size.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ResizableHandle",
+          "type": "Component",
+          "description": "Drag handle.",
+          "props": [
+            {
+              "name": "visible",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "true",
+              "description": "Shows the grip affordance.",
+              "values": []
+            }
+          ]
+        }
+      ]
     },
     "AmbientBackground": {
       "props": [
@@ -4039,25 +4712,29 @@
           "type": "string | null",
           "optional": true,
           "defaultValue": "-",
-          "description": "Accent color used by the background layers."
-        },
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content rendered above the background."
+          "description": "Accent color used by the background layers.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered above the background."
+        }
+      ],
+      "subcomponents": []
     },
     "Mermaid": {
       "props": [
@@ -4066,18 +4743,21 @@
           "type": "string",
           "optional": false,
           "defaultValue": "-",
-          "description": "Mermaid diagram source."
+          "description": "Mermaid diagram source.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "CodeBlock": {
       "props": [
@@ -4085,83 +4765,94 @@
           "name": "code",
           "type": "string",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Source code to render.",
+          "values": []
         },
         {
           "name": "language",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Language for syntax highlighting.",
+          "values": []
         },
         {
           "name": "filename",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "File name shown in the header.",
+          "values": []
         },
         {
           "name": "lineNumbers",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "highlight",
-          "type": "string",
-          "optional": true,
-          "description": "Line range specifier such as `\"2-3\"`, read by the engine.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "false",
+          "description": "Shows line numbers.",
+          "values": []
         },
         {
           "name": "collapsedHeight",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Collapsed content height in pixels.",
+          "values": []
         },
         {
           "name": "header",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "true"
+          "defaultValue": "true",
+          "description": "Shows the header bar.",
+          "values": []
         },
         {
           "name": "copy",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "true"
+          "defaultValue": "true",
+          "description": "Shows the copy button.",
+          "values": []
         },
         {
           "name": "copyLabel",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"Copy\""
+          "defaultValue": "\"Copy\"",
+          "description": "Accessible label for the copy button.",
+          "values": []
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Line range specifier such as `\"2-3\"`, read by the engine.",
+          "values": []
         },
         {
           "name": "style",
           "type": "CSSProperties",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional inline styles.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     },
     "Toc": {
       "props": [
@@ -4170,25 +4861,29 @@
           "type": "Array<{ id: string; label: string; level?: number }>",
           "optional": false,
           "defaultValue": "-",
-          "description": "Table of contents items."
+          "description": "Table of contents items.",
+          "values": []
         },
         {
           "name": "title",
           "type": "string",
           "optional": true,
           "defaultValue": "\"On this page\"",
-          "description": "Title text."
+          "description": "Title text.",
+          "values": []
         },
         {
           "name": "className",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": []
+      "slots": [],
+      "subcomponents": []
     }
   }
 }

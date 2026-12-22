@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "sha256",
+  "frozenAt": "2026-12-21",
+  "files": {
+    "apps/docs/src/api.json": "205c3fba8b2226bd68357462d65f538f644a1873896760ae210c82c74efbcaba",
+    "apps/docs/src/api-react.json": "7297710cba4f23a192702e24a4982883b968bab65321a465e06f3df2141672aa",
+    "apps/docs/src/api-svelte.json": "410cdc817b5133e9f38db61828764e68f639b1e0fb77643db2a846555a1509ce"
+  }
+}

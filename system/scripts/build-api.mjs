@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript5";
 import { buildCanonicalMatrix, generateSvelteAutoFixtures } from "./lib/native-matrix.mjs";
 import { buildChartDocs } from "./lib/chart-api.mjs";
+import { normalizeFrameworkComponents, normalizeVanillaComponents } from "./lib/api-normalize.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const REACT_SRC = resolve(ROOT, "ports/react/src");
@@ -979,7 +980,13 @@ const classifyFrameworkProps = (props) => {
   return {
     props: unique.filter((pr) => !isEvent(pr) && !isSlot(pr)),
     events: unique.filter(isEvent).map((pr) => ({ name: pr.name, type: pr.type, description: pr.description ?? "" })),
-    slots: unique.filter(isSlot).map((pr) => ({ name: pr.name, type: pr.type })),
+    slots: unique.filter(isSlot).map((pr) => ({
+      name: pr.name,
+      type: pr.type,
+      optional: pr.optional !== false,
+      defaultValue: pr.defaultValue ?? "-",
+      description: pr.description ?? "",
+    })),
   };
 };
 
@@ -1486,10 +1493,6 @@ for (const [name, c] of Object.entries(reactComponents)) {
 }
 
 if (reactComponents.Chart) reactComponents.Chart.chart = chartDocs;
-writeFileSync(
-  resolve(ROOT, "apps/docs/src/api-react.json"),
-  JSON.stringify({ version: pkgVersion(), components: reactComponents }, null, 2),
-);
 
 const svelteComponents = {};
 for (const name of documented) {
@@ -1557,7 +1560,6 @@ const toastOptions = [
   { name: "duration", type: "number | null", optional: true, defaultValue: "5000", description: "Auto-dismiss time in ms. Use null to keep it visible until dismissed." },
   { name: "actionProps", type: "{ children?: string; onClick?: () => void }", optional: true, defaultValue: "-", description: "Optional action button shown in the toast." },
 ];
-if (reactComponents.Toast) reactComponents.Toast.props = toastOptions;
 if (svelteComponents.Toast) svelteComponents.Toast.props = toastOptions;
 if (svelteComponents.Accordion) {
   svelteComponents.Accordion.props = [
@@ -1571,17 +1573,6 @@ if (svelteComponents.Accordion) {
   ];
   svelteComponents.Accordion.events = [];
 }
-if (reactComponents.Tabs) {
-  reactComponents.Tabs.props = [
-    { name: "items", type: "readonly TabsItem[]", optional: false, defaultValue: "-", description: "Tabs to render. Each item: { value, label, content?, count?, disabled? }." },
-    { name: "value", type: "string", optional: true, defaultValue: "-", description: "Controlled active tab value." },
-    { name: "defaultValue", type: "string", optional: true, defaultValue: "-", description: "Initial active tab when uncontrolled." },
-    { name: "listLabel", type: "string", optional: true, defaultValue: "-", description: "Accessible label for the tab list." },
-    { name: "onValueChange", type: "(detail: TabsChangeDetail) => void", optional: true, defaultValue: "-", description: "Fires when the active tab changes." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Tabs.events = [];
-}
 if (svelteComponents.Tabs) {
   svelteComponents.Tabs.props = [
     { name: "items", type: "readonly TabsItem[]", optional: false, defaultValue: "-", description: "Tabs to render. Each item: { value, label, content?, count?, disabled? }." },
@@ -1594,14 +1585,6 @@ if (svelteComponents.Tabs) {
   ];
   svelteComponents.Tabs.events = [];
 }
-if (reactComponents.Breadcrumb) {
-  reactComponents.Breadcrumb.props = [
-    { name: "items", type: "readonly BreadcrumbEntry[]", optional: false, defaultValue: "-", description: "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }." },
-    { name: "aria-label", type: "string", optional: true, defaultValue: '"Breadcrumb"', description: "Accessible label for the nav." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Breadcrumb.events = [];
-}
 if (svelteComponents.Breadcrumb) {
   svelteComponents.Breadcrumb.props = [
     { name: "items", type: "readonly BreadcrumbEntry[]", optional: false, defaultValue: "-", description: "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }." },
@@ -1609,20 +1592,6 @@ if (svelteComponents.Breadcrumb) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Breadcrumb.events = [];
-}
-if (reactComponents.Pagination) {
-  reactComponents.Pagination.props = [
-    { name: "Pagination", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `aria-label` (Pagination), `children`, `className`." },
-    { name: "PaginationContent", type: "ReactNode", optional: true, defaultValue: "-", description: "List container (`ol`). Props: `children`, `className`." },
-    { name: "PaginationItem", type: "ReactNode", optional: true, defaultValue: "-", description: "List item (`li`). Props: `children`, `className`." },
-    { name: "PaginationLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Page link/button. Props: `href`, `current`, `disabled`, `children`, `className`." },
-    { name: "PaginationPrevious", type: "ReactNode", optional: true, defaultValue: "-", description: "Previous button. Props: `aria-label` (Previous), `children`, `className`." },
-    { name: "PaginationNext", type: "ReactNode", optional: true, defaultValue: "-", description: "Next button. Props: `aria-label` (Next), `children`, `className`." },
-    { name: "PaginationEllipsis", type: "ReactNode", optional: true, defaultValue: "-", description: "Ellipsis item. Props: `children` (…), `className`." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Pagination.slots = [];
 }
 if (svelteComponents.Pagination) {
   svelteComponents.Pagination.props = [
@@ -1637,16 +1606,6 @@ if (svelteComponents.Pagination) {
     { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
   ];
   svelteComponents.Pagination.slots = [];
-}
-if (reactComponents.Sidebar) {
-  reactComponents.Sidebar.props = [
-    { name: "Sidebar", type: "ReactNode", optional: true, defaultValue: "-", description: "Root aside. Props: `children`, `className`." },
-    { name: "SidebarGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
-    { name: "SidebarLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Sidebar.slots = [];
 }
 if (svelteComponents.Sidebar) {
   svelteComponents.Sidebar.props = [
@@ -1700,181 +1659,6 @@ if (svelteComponents.Modal) {
   ];
   svelteComponents.Modal.events = [];
   svelteComponents.Modal.slots = [];
-}
-if (reactComponents.Toc) {
-  reactComponents.Toc.props = [
-    { name: "items", type: "Array<{ id: string; label: string; level?: number }>", optional: false, defaultValue: "-", description: "Table of contents items." },
-    { name: "title", type: "string", optional: true, defaultValue: '"On this page"', description: "Title text." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Toc.events = [];
-  reactComponents.Toc.slots = [];
-}
-if (reactComponents.Mermaid) {
-  reactComponents.Mermaid.props = [
-    { name: "source", type: "string", optional: false, defaultValue: "-", description: "Mermaid diagram source." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Mermaid.events = [];
-  reactComponents.Mermaid.slots = [];
-}
-if (reactComponents.AmbientBackground) {
-  reactComponents.AmbientBackground.props = [
-    { name: "accent", type: "string | null", optional: true, defaultValue: "-", description: "Accent color used by the background layers." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content rendered above the background." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.AmbientBackground.events = [];
-  reactComponents.AmbientBackground.slots = [];
-}
-if (reactComponents.Resizable) {
-  reactComponents.Resizable.props = [
-    { name: "ResizableGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Group container. Props: `vertical`, `children`, `className`." },
-    { name: "ResizablePanel", type: "ReactNode", optional: true, defaultValue: "-", description: "Panel. Props: `defaultSize` (number), `children`, `className`." },
-    { name: "ResizableHandle", type: "ReactNode", optional: true, defaultValue: "-", description: "Drag handle. Props: `visible` (true), `className`." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Panels and handles." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Resizable.events = [];
-  reactComponents.Resizable.slots = [];
-}
-if (reactComponents.Carousel) {
-  reactComponents.Carousel.props = [
-    { name: "Carousel", type: "ReactNode", optional: true, defaultValue: "-", description: "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `className`." },
-    { name: "CarouselItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Slide wrapper. Props: `children`, `className`." },
-    { name: "value", type: "number", optional: true, defaultValue: "-", description: "Carousel: controlled active index." },
-    { name: "onValueChange", type: "(detail: { index: number }) => void", optional: true, defaultValue: "-", description: "Carousel: fires when the active slide changes." },
-    { name: "perView", type: "number", optional: true, defaultValue: "1", description: "Carousel: slides visible at once." },
-    { name: "spacing", type: "string", optional: true, defaultValue: "-", description: "Carousel: gap between slides (CSS length)." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Slides." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Carousel.events = [];
-  reactComponents.Carousel.slots = [];
-}
-if (reactComponents.Chart) {
-  reactComponents.Chart.props = [
-    { name: "config", type: "ChartConfig", optional: false, defaultValue: "-", description: "Chart configuration." },
-    { name: "canvasStyle", type: "CSSProperties", optional: true, defaultValue: "-", description: "Inline styles applied to the chart canvas (for example minHeight)." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Chart.events = [];
-  reactComponents.Chart.slots = [];
-}
-if (reactComponents.DatePicker) {
-  reactComponents.DatePicker.props = [
-    { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
-    { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
-    { name: "mode", type: '"single" | "range"', optional: true, defaultValue: '"single"', description: "Selection mode." },
-    { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
-    { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
-    { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
-    { name: "presets", type: "boolean", optional: true, defaultValue: "true", description: "Shows preset ranges." },
-    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible label." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.DatePicker.events = [];
-  reactComponents.DatePicker.slots = [];
-}
-if (reactComponents.Command) {
-  reactComponents.Command.props = [
-    { name: "items", type: "Array<{ value: string; label: ReactNode; disabled?: boolean }>", optional: true, defaultValue: "-", description: "Flat list items." },
-    { name: "groups", type: "Array<{ label?: ReactNode; items: CommandItemData[] }>", optional: true, defaultValue: "-", description: "Grouped list items." },
-    { name: "placeholder", type: "string", optional: true, defaultValue: "-", description: "Search input placeholder." },
-    { name: "emptyText", type: "string", optional: true, defaultValue: '"No results found."', description: "Text shown when no items match." },
-    { name: "onAction", type: "(detail: { value: string }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
-    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer content." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Custom list content (takes precedence over items/groups)." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Command.events = [];
-  reactComponents.Command.slots = [];
-}
-if (reactComponents.ContextMenu) {
-  reactComponents.ContextMenu.props = [
-    { name: "ContextMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `onAction`, `children`, `className`." },
-    { name: "ContextMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
-    { name: "ContextMenuCheckboxItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "ContextMenuRadioGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
-    { name: "ContextMenuRadioItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "ContextMenuSub", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
-    { name: "ContextMenuSubTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
-    { name: "ContextMenuSubContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
-    { name: "ContextMenuLabel", type: "ReactNode", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
-    { name: "ContextMenuSeparator", type: "ReactNode", optional: true, defaultValue: "-", description: "Visual separator." },
-    { name: "ContextMenuShortcut", type: "ReactNode", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "ContextMenu: right-click area." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "ContextMenu: fires when an item is selected." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.ContextMenu.events = [];
-  reactComponents.ContextMenu.slots = [];
-}
-if (reactComponents.DropdownMenu) {
-  reactComponents.DropdownMenu.props = [
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "Content alignment." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content (`DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup/Item`, `DropdownMenuSub*`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.DropdownMenu.events = [];
-  reactComponents.DropdownMenu.slots = [];
-}
-if (reactComponents.HoverCard) {
-  reactComponents.HoverCard.props = [
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Hover card content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.HoverCard.events = [];
-  reactComponents.HoverCard.slots = [];
-}
-if (reactComponents.Tooltip) {
-  reactComponents.Tooltip.props = [
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Tooltip content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"top"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Tooltip.events = [];
-  reactComponents.Tooltip.slots = [];
-}
-if (reactComponents.Popover) {
-  reactComponents.Popover.props = [
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Popover content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Popover.events = [];
-  reactComponents.Popover.slots = [];
-}
-if (reactComponents.NavigationMenu) {
-  reactComponents.NavigationMenu.props = [
-    { name: "NavigationMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`." },
-    { name: "NavigationMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Item wrapper. Props: `children`, `className`." },
-    { name: "NavigationMenuTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Trigger button for a panel. Props: `children`, `className`." },
-    { name: "NavigationMenuContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Dropdown panel content. Props: `children`, `className`." },
-    { name: "NavigationMenuLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Link inside menu/content. Props: `href`, `current`, `children`, `className`." },
-    { name: "indicator", type: "boolean", optional: true, defaultValue: "false", description: "NavigationMenu: renders the active indicator." },
-    { name: "onOpenChange", type: "(detail: NavigationMenuChangeDetail) => void", optional: true, defaultValue: "-", description: "NavigationMenu: fires when open state changes." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.NavigationMenu.events = [];
-  reactComponents.NavigationMenu.slots = [];
 }
 if (svelteComponents.Toc) {
   svelteComponents.Toc.props = [
@@ -2195,9 +1979,21 @@ for (const [name, c] of Object.entries(svelteComponents)) {
   c.props = propsArr;
 }
 if (svelteComponents.Chart) svelteComponents.Chart.chart = chartDocs;
+
+// Snapshot the pre-normalization framework data used by the demo matrix so
+// the frozen API contract does not silently alter the matrix fixtures.
+const matrixReactComponents = JSON.parse(JSON.stringify(reactComponents));
+const matrixSvelteComponents = JSON.parse(JSON.stringify(svelteComponents));
+const normalizedFrameworks = normalizeFrameworkComponents(reactComponents, svelteComponents);
+if (normalizedFrameworks.react.Chart) normalizedFrameworks.react.Chart.chart = chartDocs;
+if (normalizedFrameworks.svelte.Chart) normalizedFrameworks.svelte.Chart.chart = chartDocs;
+writeFileSync(
+  resolve(ROOT, "apps/docs/src/api-react.json"),
+  JSON.stringify({ version: pkgVersion(), components: normalizedFrameworks.react }, null, 2),
+);
 writeFileSync(
   resolve(ROOT, "apps/docs/src/api-svelte.json"),
-  JSON.stringify({ version: pkgVersion(), components: svelteComponents }, null, 2),
+  JSON.stringify({ version: pkgVersion(), components: normalizedFrameworks.svelte }, null, 2),
 );
 
 function pkgVersion() {
@@ -2206,8 +2002,8 @@ function pkgVersion() {
 
 const matrix = buildCanonicalMatrix({
   components,
-  reactComponents,
-  svelteComponents,
+  reactComponents: matrixReactComponents,
+  svelteComponents: matrixSvelteComponents,
   primaryClasses: PRIMARY_CLASS,
 });
 
@@ -2218,610 +2014,12 @@ writeFileSync(
 
 generateSvelteAutoFixtures({ matrix, rootDir: ROOT });
 
-for (const c of Object.values(components)) {
-  if (c.name === "Button") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled", "aria-expanded", "data-state"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Field") {
-    c.dataAttributes = [];
-    c.classes = (c.classes || []).map((cl) => cl.name === "field-group" ? { ...cl, kind: "Layout", description: "Stack for grouping related fields." } : cl);
-  }
-  if (c.name === "Input") {
-    c.dataAttributes = [];
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Textarea") {
-    c.dataAttributes = [];
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-    c.classes = (c.classes || []).filter((cl) => !["textarea-wrapper", "textarea-grip"].includes(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((name) => !["textarea-wrapper", "textarea-grip"].includes(name));
-  }
-  if (c.name === "Slider") {
-    c.classes = (c.classes || []).filter((cl) => !["slider-fill", "slider-thumb", "slider-track"].includes(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((name) => !["slider-fill", "slider-thumb", "slider-track"].includes(name));
-  }
-  if (c.name === "Select") {
-    const internalClasses = new Set(["select-check", "select-chevron", "select-content", "select-empty", "select-hint", "select-scroll", "select-search-icon", "select-trigger", "select-value"]);
-    c.classes = (c.classes || []).filter((cl) => !internalClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internalClasses.has(name));
-    const internalAttrs = new Set(["aria-disabled", "aria-invalid", "data-highlighted", "data-icon", "data-open", "data-placeholder", "data-placement", "aria-selected"]);
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !internalAttrs.has(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "NativeSelect") {
-    c.classes = (c.classes || []).filter((cl) => cl.name !== "native-select-wrapper");
-    c.cssClasses = (c.cssClasses || []).filter((name) => name !== "native-select-wrapper");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-invalid"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Calendar") {
-    const internal = new Set(["calendar","calendar-caption","calendar-caption-month","calendar-caption-year","calendar-day","calendar-day-number","calendar-day-outside","calendar-day-range-end","calendar-grid","calendar-header","calendar-nav","calendar-nav-next","calendar-nav-previous","calendar-weekday","calendar-weekdays"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name));
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-current","aria-pressed","data-mode"].includes(a.name));
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Toast") {
-    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
-    c.dataAttributes = [];
-    c.cssVars = [];
-    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
-    for (const o of c.options) {
-      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
-      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
-      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
-      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
-      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
-    }
-  }
-  if (c.name === "Card") {
-    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
-    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
-    for (const cl of c.classes || []) {
-      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
-      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
-      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
-      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
-      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
-      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
-      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
-      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
-      if (cl.name === "card-header") { cl.description = "Header container."; }
-      if (cl.name === "card-content") { cl.description = "Main content area."; }
-      if (cl.name === "card-footer") { cl.description = "Footer container."; }
-      if (cl.name === "card-image") { cl.description = "Image/media area."; }
-      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
-    }
-    c.cssVars = [];
-    c.options = [];
-  }
-  if (c.name === "DataTable") {
-    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
-  }
-  if (c.name === "Accordion") {
-    c.options = [];
-    c.nestedOptions = {};
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
-  }
-  if (c.name === "Tabs") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-selected"].includes(a.name));
-  }
-  if (c.name === "Sidebar") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-sidebar-collapsed", "data-sidebar-open", "data-sidebar-toggle"].includes(a.name));
-    const hidden = new Set(["sidebar-group-label-text", "sidebar-backdrop"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "Modal") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open"].includes(a.name));
-    const hidden = new Set(["modal-overlay"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "Sheet") {
-    c.options = [];
-    const hidden = new Set(["sheet-close"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "Popover") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open", "data-placement"].includes(a.name));
-  }
-  if (c.name === "Tooltip") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open", "data-placement"].includes(a.name));
-  }
-  if (c.name === "HoverCard") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open", "data-placement"].includes(a.name));
-    const hidden = new Set(["alert"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "DropdownMenu") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted", "data-open", "aria-checked"].includes(a.name));
-    const hidden = new Set(["dropdown-menu-indicator"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "ContextMenu") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted", "data-open", "aria-checked"].includes(a.name));
-    const hidden = new Set(["context-menu-indicator"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "Command") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted"].includes(a.name));
-  }
-  if (c.name === "DatePicker") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "aria-pressed", "data-open"].includes(a.name));
-  }
-  if (c.name === "Calendar") {
-    c.options = [];
-  }
-  if (c.name === "Select") {
-    c.options = [];
-  }
-  if (c.name === "DataTable") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-highlighted"].includes(a.name));
-  }
-  if (c.name === "Chart") {
-    c.options = chartDocs.config;
-    c.chart = chartDocs;
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed", "data-value"].includes(a.name));
-    const hidden = new Set(["chart-card-error", "chart-card-control", "chart-card-control-label", "chart-card-controls", "chart-card-desc", "chart-card-expand", "chart-card-header", "chart-card-legend", "chart-card-legend-item", "chart-card-legend-strip", "chart-card-modal", "chart-card-modal-panel", "chart-card-title"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "Carousel") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-dragging", "data-goto"].includes(a.name));
-    const hidden = new Set(["carousel-controls-between"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "Resizable") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-dragging"].includes(a.name));
-  }
-  if (c.name === "AmbientBackground") {
-    c.options = [];
-    const hidden = new Set(["layer", "layer-grid", "layer-shader"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-  }
-  if (c.name === "Mermaid") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-rendered"].includes(a.name));
-    const hidden = new Set(["pele-error", "mermaid-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !String(v.name || "").startsWith("--pele-"));
-  }
-  if (c.name === "CodeBlock") {
-    c.options = [];
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded"].includes(a.name));
-    const keepPrefix = ["code-block", "line-numbers", "line-highlight", "diff-", "language-"];
-    const keep = (n) => keepPrefix.some(p => n.startsWith(p)) || n === "line-numbers-rows";
-    c.classes = (c.classes || []).filter((cl) => keep(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => keep(n));
-  }
-  if (c.name === "NavigationMenu") {
-    const hidden = new Set(["navigation-menu-content-grid", "navigation-menu-group", "navigation-menu-indicator", "navigation-menu-link-description", "navigation-menu-link-title"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-open"].includes(a.name));
-  }
-  if (["Select", "Tabs", "Toast"].includes(c.name)) {
-    c.nestedOptions = {};
-  }
-  if (c.name === "MetricCard") {
-    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
-    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
-    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Toast") {
-    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
-    c.dataAttributes = [];
-    c.cssVars = [];
-    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
-    for (const o of c.options) {
-      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
-      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
-      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
-      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
-      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
-    }
-  }
-  if (c.name === "Card") {
-    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
-    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
-    for (const cl of c.classes || []) {
-      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
-      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
-      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
-      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
-      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
-      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
-      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
-      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
-      if (cl.name === "card-header") { cl.description = "Header container."; }
-      if (cl.name === "card-content") { cl.description = "Main content area."; }
-      if (cl.name === "card-footer") { cl.description = "Footer container."; }
-      if (cl.name === "card-image") { cl.description = "Image/media area."; }
-      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
-    }
-    c.cssVars = [];
-    c.options = [];
-  }
-  if (c.name === "DataTable") {
-    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
-  }
-  if (c.name === "Accordion") {
-    c.options = [];
-    c.nestedOptions = {};
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
-  }
-
-  if (c.name === "MetricCard") {
-    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
-    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
-    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Toast") {
-    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
-    c.dataAttributes = [];
-    c.cssVars = [];
-    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
-    for (const o of c.options) {
-      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
-      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
-      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
-      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
-      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
-    }
-  }
-  if (c.name === "Card") {
-    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
-    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
-    for (const cl of c.classes || []) {
-      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
-      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
-      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
-      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
-      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
-      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
-      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
-      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
-      if (cl.name === "card-header") { cl.description = "Header container."; }
-      if (cl.name === "card-content") { cl.description = "Main content area."; }
-      if (cl.name === "card-footer") { cl.description = "Footer container."; }
-      if (cl.name === "card-image") { cl.description = "Image/media area."; }
-      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
-    }
-    c.cssVars = [];
-    c.options = [];
-  }
-  if (c.name === "DataTable") {
-    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
-  }
-  if (c.name === "Accordion") {
-    c.options = [];
-    c.nestedOptions = {};
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
-  }
-
-  if (c.name === "MetricCard") {
-    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
-    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
-    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Toast") {
-    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
-    c.dataAttributes = [];
-    c.cssVars = [];
-    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
-    for (const o of c.options) {
-      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
-      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
-      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
-      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
-      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
-    }
-  }
-  if (c.name === "Card") {
-    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
-    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
-    for (const cl of c.classes || []) {
-      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
-      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
-      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
-      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
-      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
-      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
-      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
-      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
-      if (cl.name === "card-header") { cl.description = "Header container."; }
-      if (cl.name === "card-content") { cl.description = "Main content area."; }
-      if (cl.name === "card-footer") { cl.description = "Footer container."; }
-      if (cl.name === "card-image") { cl.description = "Image/media area."; }
-      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
-    }
-    c.cssVars = [];
-    c.options = [];
-  }
-  if (c.name === "DataTable") {
-    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
-  }
-  if (c.name === "Accordion") {
-    c.options = [];
-    c.nestedOptions = {};
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
-  }
-
-  if (c.name === "MetricCard") {
-    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
-    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
-    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Toast") {
-    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
-    c.dataAttributes = [];
-    c.cssVars = [];
-    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
-    for (const o of c.options) {
-      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
-      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
-      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
-      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
-      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
-    }
-  }
-  if (c.name === "Card") {
-    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
-    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
-    for (const cl of c.classes || []) {
-      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
-      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
-      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
-      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
-      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
-      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
-      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
-      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
-      if (cl.name === "card-header") { cl.description = "Header container."; }
-      if (cl.name === "card-content") { cl.description = "Main content area."; }
-      if (cl.name === "card-footer") { cl.description = "Footer container."; }
-      if (cl.name === "card-image") { cl.description = "Image/media area."; }
-      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
-    }
-    c.cssVars = [];
-    c.options = [];
-  }
-  if (c.name === "DataTable") {
-    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
-  }
-  if (c.name === "Accordion") {
-    c.options = [];
-    c.nestedOptions = {};
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
-  }
-
-  if (c.name === "MetricCard") {
-    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
-    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
-    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
-  }
-  if (c.name === "Combobox") {
-    const internal = new Set(["combobox-check","combobox-chip","combobox-chip-label","combobox-chip-remove","combobox-chips","combobox-chips-input","combobox-clear","combobox-content","combobox-hint","combobox-input","combobox-selected-icon","combobox-list"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name) && cl.name !== "combobox-chips-secondary");
-    c.cssClasses = (c.cssClasses || []).filter((name) => !internal.has(name) && name !== "combobox-chips-secondary");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-disabled","aria-invalid","aria-selected","data-clearable","data-highlighted","data-icon","data-open","data-placement"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "ToggleGroup") {
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-pressed"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--control-h");
-  }
-  if (c.name === "Avatar") {
-    c.cssVars = (c.cssVars || []).filter((v) => v.name !== "--size");
-  }
-  if (c.name === "Toast") {
-    const internal = new Set(["toast-viewport","toast-content","toast-title","toast-description","toast-icon","toast-actions"]);
-    c.classes = (c.classes || []).filter((cl) => !internal.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !internal.has(n));
-    c.dataAttributes = [];
-    c.cssVars = [];
-    c.options = (c.options || []).filter((o) => ["type","title","description","duration","actionProps"].includes(o.name));
-    for (const o of c.options) {
-      if (o.name === "type") { o.description = "Visual and semantic type of the toast."; o.defaultValue = '"default"'; }
-      if (o.name === "title") { o.description = "Main toast text."; o.defaultValue = "-"; }
-      if (o.name === "description") { o.description = "Secondary text shown below the title."; o.defaultValue = "-"; }
-      if (o.name === "duration") { o.description = "Auto-dismiss time in ms. Use null to keep it visible until dismissed."; o.defaultValue = "5000"; }
-      if (o.name === "actionProps") { o.description = "Optional action button shown in the toast."; o.defaultValue = "-"; o.type = "{ children?: string; onClick?: () => void }"; }
-    }
-  }
-  if (c.name === "Card") {
-    const hiddenClasses = new Set(["card-header-row", "card-header-text"]);
-    c.classes = (c.classes || []).filter((cl) => !hiddenClasses.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hiddenClasses.has(n));
-    for (const cl of c.classes || []) {
-      if (cl.name === "card-compact") { cl.kind = "Variant"; cl.description = "Compact padding."; }
-      if (cl.name === "card-spacious") { cl.kind = "Variant"; cl.description = "Spacious padding."; }
-      if (cl.name === "card-interactive") { cl.kind = "State"; cl.description = "Adds hover/press feedback for clickable cards."; }
-      if (cl.name === "card-footer-separated") { cl.kind = "Variant"; cl.description = "Shows a separator line above the footer."; }
-      if (cl.name === "card-inset") { cl.kind = "Part"; cl.description = "Nested block using the opposite surface tone."; }
-      if (cl.name === "card-title") { cl.kind = "Part"; cl.description = "Title inside the header."; }
-      if (cl.name === "card-description") { cl.kind = "Part"; cl.description = "Description inside the header."; }
-      if (cl.name === "card-action") { cl.kind = "Part"; cl.description = "Action area at the top-right of the header."; }
-      if (cl.name === "card-header") { cl.description = "Header container."; }
-      if (cl.name === "card-content") { cl.description = "Main content area."; }
-      if (cl.name === "card-footer") { cl.description = "Footer container."; }
-      if (cl.name === "card-image") { cl.description = "Image/media area."; }
-      if (cl.name === "card-cover") { cl.description = "Cover layout: image fills the card behind content."; }
-    }
-    c.cssVars = [];
-    c.options = [];
-  }
-  if (c.name === "DataTable") {
-    const hidden = new Set(["data-table-sentinel", "data-table-to-top"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--control-h"].includes(v.name));
-  }
-  if (c.name === "Accordion") {
-    c.options = [];
-    c.nestedOptions = {};
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["aria-expanded", "data-open", "data-value"].includes(a.name));
-  }
-
-  if (c.name === "MetricCard") {
-    const hidden = new Set(["metric-card-accent", "metric-card-accent-bar", "metric-card-error"]);
-    c.classes = (c.classes || []).filter((cl) => !hidden.has(cl.name));
-    c.cssClasses = (c.cssClasses || []).filter((n) => !hidden.has(n));
-    const hasSm = (c.classes || []).some((cl) => cl.name === "metric-card-sm");
-    if (!hasSm) c.classes.push({ name: "metric-card-sm", description: "Compact size." });
-    if (!(c.cssClasses || []).includes("metric-card-sm")) c.cssClasses.push("metric-card-sm");
-    c.dataAttributes = (c.dataAttributes || []).filter((a) => !["data-icon", "data-action"].includes(a.name));
-    c.cssVars = (c.cssVars || []).filter((v) => !["--change-color","--height","--width","--control-h"].includes(v.name));
-  }
-}
+if (components.Chart) components.Chart.chart = chartDocs;
+const normalizedComponents = normalizeVanillaComponents(components);
 
 const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
 mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(OUT, JSON.stringify({ version: pkg.version, components, tokens }, null, 2));
+writeFileSync(OUT, JSON.stringify({ version: pkg.version, components: normalizedComponents, tokens }, null, 2));
 console.log(
-  `build-api: wrote ${Object.keys(components).length} components, ${tokens.length} tokens -> apps/docs/src/api.json`,
+  `build-api: wrote ${Object.keys(normalizedComponents).length} components, ${tokens.length} tokens -> apps/docs/src/api.json`,
 );

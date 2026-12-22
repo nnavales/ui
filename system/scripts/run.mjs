@@ -107,7 +107,9 @@ if (command === "check") {
   docsDemo();
 } else if (command === "api") {
   node("system/scripts/build-api.mjs");
+} else if (command === "api:freeze") {
+  node("system/scripts/api-freeze.mjs", process.argv.slice(3));
 } else {
-  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png|pdf|react|svelte|docs|api>");
+  console.error("usage: node system/scripts/run.mjs <check|dist|build|export|png|pdf|react|svelte|docs|api|api:freeze>");
   process.exit(1);
 }

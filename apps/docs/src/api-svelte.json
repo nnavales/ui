@@ -7,28 +7,30 @@
           "name": "gap",
           "type": "number",
           "optional": true,
-          "description": "Optional gap. Use any spacing token.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
           "defaultValue": "-",
-          "description": "Content."
+          "description": "Optional gap. Use any spacing token.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Additional CSS classes.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "Center": {
@@ -37,27 +39,30 @@
           "name": "screen",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Centers in the viewport (min-height 100dvh).",
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "Grid": {
@@ -66,43 +71,46 @@
           "name": "gap",
           "type": "number",
           "optional": true,
+          "defaultValue": "-",
           "description": "Optional gap. Use any spacing token.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "minColumnWidth",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Minimum column width, for example \"calc(var(--u) * 80)\".",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "maxColumns",
           "type": "number",
           "optional": true,
-          "description": "Maximum number of columns.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
           "defaultValue": "-",
-          "description": "Content."
+          "description": "Maximum number of columns.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "Container": {
@@ -111,35 +119,38 @@
           "name": "maxWidth",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Maximum width, for example \"calc(var(--u) * 80)\".",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "maxHeight",
           "type": "string",
           "optional": true,
-          "description": "Maximum height, for example \"calc(var(--u) * 120)\".",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
           "defaultValue": "-",
-          "description": "Content."
+          "description": "Maximum height, for example \"calc(var(--u) * 120)\".",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "Cluster": {
@@ -148,43 +159,39 @@
           "name": "gap",
           "type": "number",
           "optional": true,
-          "description": "Optional gap. Use any spacing token.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
           "defaultValue": "-",
-          "description": "Content."
+          "description": "Optional gap. Use any spacing token.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
-      "controller": false
-    },
-    "Spacer": {
-      "props": [
+      "slots": [
         {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
+          "description": "Content rendered inside the component."
         }
       ],
+      "subcomponents": [],
+      "controller": false
+    },
+    "Spacer": {
+      "props": [],
       "events": [],
       "slots": [],
-      "controller": false,
-      "cssOnly": true
+      "subcomponents": [],
+      "cssOnly": true,
+      "controller": false
     },
     "Separator": {
       "props": [
@@ -192,102 +199,116 @@
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
           "optional": true,
+          "defaultValue": "\"horizontal\"",
+          "description": "Layout orientation.",
           "values": [
             "horizontal",
             "vertical"
-          ],
-          "defaultValue": "\"horizontal\""
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
+          ]
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "ScrollArea": {
       "props": [
         {
           "name": "orientation",
-          "type": "\"horizontal\" | \"vertical\"",
+          "type": "\"vertical\" | \"horizontal\"",
           "optional": true,
+          "defaultValue": "\"vertical\"",
+          "description": "Layout orientation.",
           "values": [
-            "horizontal",
-            "vertical"
-          ],
-          "defaultValue": "\"vertical\""
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
+            "vertical",
+            "horizontal"
+          ]
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": true
     },
     "Kbd": {
       "props": [
         {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "description": "Content rendered inside the component."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "CodeInline": {
       "props": [
         {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "description": "Content rendered inside the component."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Callout": {
@@ -296,148 +317,169 @@
           "name": "tone",
           "type": "CalloutTone",
           "optional": true,
+          "defaultValue": "\"info\"",
           "description": "Visual tone.",
           "values": [
             "info",
             "success",
             "warning",
             "danger"
-          ],
-          "defaultValue": "\"info\""
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
+          ]
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
           "name": "title",
-          "type": "Snippet | string"
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Callout title."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
         }
       ],
+      "subcomponents": [],
       "controller": false
     },
     "Empty": {
       "props": [
         {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
-        },
-        {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [
         {
-          "name": "icon",
-          "type": "Snippet | string"
-        },
-        {
           "name": "title",
-          "type": "Snippet | string"
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Empty state title."
         },
         {
           "name": "description",
-          "type": "Snippet | string"
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Supporting text below the title."
+        },
+        {
+          "name": "icon",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Icon shown above the title."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Actions rendered below the description."
         }
       ],
+      "subcomponents": [],
       "controller": false
     },
     "Button": {
       "props": [
         {
+          "name": "icon",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Square padding for an icon-only button. Requires an accessible name such as `aria-label`.",
+          "values": []
+        },
+        {
           "name": "variant",
           "type": "ButtonVariant",
           "optional": true,
+          "defaultValue": "-",
+          "description": "Visual variant.",
           "values": [
             "default",
             "ghost",
             "destructive",
             "action",
             "link"
-          ],
-          "defaultValue": "-"
+          ]
         },
         {
           "name": "size",
           "type": "ButtonSize",
           "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
-        },
-        {
-          "name": "icon",
-          "type": "boolean",
-          "optional": true,
-          "description": "Square padding for an icon-only button. Requires an accessible name such as aria-label.",
-          "values": [],
-          "defaultValue": "false"
+          ]
         },
         {
           "name": "block",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Full width.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "between",
           "type": "boolean",
           "optional": true,
-          "description": "Pushes the first and last children to opposite edges.",
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Pushes the first and last to opposite edges.",
+          "values": []
         },
         {
           "name": "start",
           "type": "boolean",
           "optional": true,
-          "description": "Aligns children to the start edge.",
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
+          "defaultValue": "false",
+          "description": "Aligns to the start edge.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "Label": {
@@ -446,27 +488,30 @@
           "name": "required",
           "type": "boolean",
           "optional": true,
-          "description": "Decorative asterisk. The control itself must carry required or aria-required.",
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
+          "defaultValue": "false",
+          "description": "Decorative asterisk. The control itself must carry `required` or `aria-required`.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "Field": {
@@ -475,48 +520,59 @@
           "name": "htmlFor",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Associates the title label with a control id.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "horizontal",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Places title/content and control on the same row.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "description",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Help text shown below the field."
+        },
+        {
+          "name": "error",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Validation error content."
+        },
+        {
+          "name": "title",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Field label content."
         },
         {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "description": "Fields rendered inside the group."
         }
       ],
-      "events": [],
-      "slots": [
-        {
-          "name": "title",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "description",
-          "type": "Snippet | string"
-        },
-        {
-          "name": "error",
-          "type": "Snippet | string"
-        }
-      ],
+      "subcomponents": [],
       "controller": false
     },
     "Input": {
@@ -525,24 +581,26 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "optional": true,
+          "defaultValue": "\"md\"",
           "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
+          ]
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Textarea": {
@@ -551,24 +609,26 @@
           "name": "size",
           "type": "TextareaSize",
           "optional": true,
+          "defaultValue": "\"md\"",
           "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
+          ]
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Checkbox": {
@@ -577,12 +637,14 @@
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Radio": {
@@ -591,12 +653,14 @@
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Switch": {
@@ -605,12 +669,14 @@
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Slider": {
@@ -619,73 +685,81 @@
           "name": "value",
           "type": "number | readonly number[]",
           "optional": true,
+          "defaultValue": "-",
           "description": "Controlled value. One number per thumb; use an array for a range. Values can be decimals.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "number | readonly number[]",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "min",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "0"
+          "defaultValue": "0",
+          "description": "Minimum allowed value.",
+          "values": []
         },
         {
           "name": "max",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "100"
+          "defaultValue": "100",
+          "description": "Maximum allowed value.",
+          "values": []
         },
         {
           "name": "step",
           "type": "number",
           "optional": true,
+          "defaultValue": "-",
           "description": "Step increment. When set, values snap to this interval.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
           "optional": true,
+          "defaultValue": "\"horizontal\"",
+          "description": "Layout orientation.",
           "values": [
             "horizontal",
             "vertical"
-          ],
-          "defaultValue": "\"horizontal\""
+          ]
         },
         {
           "name": "disabled",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: SliderChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Event handler."
+          "defaultValue": "false",
+          "description": "Disables interaction.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: SliderChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected value changes."
+        }
+      ],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Select": {
@@ -694,94 +768,113 @@
           "name": "items",
           "type": "readonly SelectItemData[]",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "groups",
-          "type": "readonly SelectGroupData[]",
-          "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Items to render.",
+          "values": []
         },
         {
           "name": "value",
           "type": "string | null",
           "optional": true,
-          "description": "Controlled value. Synced through the engine controller when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled value.",
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "placeholder",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"\""
+          "defaultValue": "\"\"",
+          "description": "Placeholder text.",
+          "values": []
         },
         {
           "name": "label",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Accessible name for the trigger.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
+        },
+        {
+          "name": "groups",
+          "type": "readonly SelectGroupData[]",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Groups of items.",
+          "values": []
         },
         {
           "name": "searchable",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Enables filtering by text.",
+          "values": []
         },
         {
           "name": "size",
           "type": "\"sm\" | \"lg\"",
           "optional": true,
+          "defaultValue": "-",
+          "description": "Visual size.",
           "values": [
             "sm",
             "lg"
-          ],
-          "defaultValue": "-"
+          ]
         },
         {
           "name": "disabled",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
+          "defaultValue": "false",
+          "description": "Disables interaction.",
+          "values": []
         },
         {
           "name": "invalid",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: SelectChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Event handler."
+          "defaultValue": "false",
+          "description": "Marks the control as invalid.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: SelectChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected value changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Custom content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": true
     },
     "NativeSelect": {
@@ -790,31 +883,42 @@
           "name": "size",
           "type": "NativeSelectSize",
           "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
+          ]
         },
         {
           "name": "options",
           "type": "readonly NativeSelectOption[]",
           "optional": true,
-          "description": "Convenience options. When omitted, render option elements as children.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Convenience options. When omitted, render `<option>` elements as.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": true
     },
     "Calendar": {
@@ -823,136 +927,156 @@
           "name": "value",
           "type": "string | null",
           "optional": true,
+          "defaultValue": "-",
           "description": "Controlled selected date key (`YYYY-MM-DD`). Synced through the engine when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "min",
-          "type": "CalendarDateValue",
-          "optional": true,
-          "description": "Minimum selectable date.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "max",
-          "type": "CalendarDateValue",
-          "optional": true,
-          "description": "Maximum selectable date.",
-          "values": [],
-          "defaultValue": "-"
-        },
-        {
-          "name": "locale",
-          "type": "CalendarLocale",
-          "optional": true,
-          "description": "Locale for month/day labels. Defaults to document/browser locale.",
-          "values": [
-            "en",
-            "es"
-          ],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "label",
           "type": "string",
           "optional": true,
+          "defaultValue": "-",
           "description": "Accessible name for the calendar.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
+        {
+          "name": "min",
+          "type": "CalendarDateValue",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Minimum selectable date.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "type": "CalendarDateValue",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Maximum selectable date.",
+          "values": []
+        },
+        {
+          "name": "locale",
+          "type": "CalendarLocale",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Locale for month/day labels. Defaults to document/browser locale.",
+          "values": [
+            "en",
+            "es"
+          ]
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
         {
           "name": "onChange",
           "type": "(detail: { value: Date | null }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when the selected date changes."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "values": [],
-          "defaultValue": "-"
         }
       ],
-      "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Combobox": {
       "props": [
         {
-          "name": "multiple",
-          "type": "boolean",
-          "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "size",
-          "type": "\"sm\" | \"lg\"",
-          "optional": true,
-          "values": [
-            "sm",
-            "lg"
-          ],
-          "defaultValue": "-"
-        },
-        {
           "name": "placeholder",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Placeholder text.",
+          "values": []
         },
         {
           "name": "value",
           "type": "string | string[] | null",
           "optional": true,
+          "defaultValue": "-",
           "description": "Controlled value. String for single, string[] for multiple.",
-          "values": [],
-          "defaultValue": "-"
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string | string[] | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
-          "name": "onValueChange",
-          "type": "(detail: ComboboxChangeDetail) => void",
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Allows multiple values or open items.",
+          "values": []
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Disables interaction.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"lg\"",
           "optional": true,
           "defaultValue": "-",
-          "description": "Item markup, composed with `ComboboxItem` and `ComboboxGroup`."
+          "description": "Visual size.",
+          "values": [
+            "sm",
+            "lg"
+          ]
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ComboboxChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected value changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Custom content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": true
     },
     "ToggleGroup": {
@@ -961,62 +1085,69 @@
           "name": "items",
           "type": "readonly ToggleGroupItem[]",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Items to render.",
+          "values": []
         },
         {
           "name": "value",
           "type": "string | null",
           "optional": true,
-          "description": "Controlled value. Synced through the engine when changed.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled value. Synced through the engine when it changes.",
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string | null",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
           "optional": true,
+          "defaultValue": "\"horizontal\"",
+          "description": "Layout orientation.",
           "values": [
             "horizontal",
             "vertical"
-          ],
-          "defaultValue": "\"horizontal\""
+          ]
         },
         {
           "name": "size",
           "type": "ToggleGroupSize",
           "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: ToggleGroupChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Event handler."
+          ]
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ToggleGroupChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the selected value changes."
+        }
+      ],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Badge": {
@@ -1025,75 +1156,98 @@
           "name": "custom",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Renders with `currentColor`, so set the color through `style`.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "Avatar": {
       "props": [
         {
-          "name": "size",
-          "type": "AvatarSize",
-          "optional": true,
-          "values": [
-            "sm",
-            "md",
-            "lg"
-          ],
-          "defaultValue": "\"md\""
-        },
-        {
           "name": "imageSrc",
           "type": "string",
           "optional": true,
-          "description": "When set, renders a bare `<img>` instead of children.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "When set, renders a bare `<img>` instead of fallback content.",
+          "values": []
         },
         {
           "name": "imageAlt",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"\""
+          "defaultValue": "\"\"",
+          "description": "Alt text for the image.",
+          "values": []
+        },
+        {
+          "name": "size",
+          "type": "AvatarSize",
+          "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ]
         },
         {
           "name": "status",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Presence dot. Its color is set through `statusColor`.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "statusColor",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Color of the status indicator.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Initials or other fallback content when `imageSrc` is not set."
+        }
+      ],
+      "subcomponents": [],
       "controller": false
     },
     "Progress": {
@@ -1102,56 +1256,62 @@
           "name": "value",
           "type": "number",
           "optional": true,
-          "description": "Controlled value. When set, changes are synced through the engine controller.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Controlled value. When set, changes are synced through the engine.",
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "0"
+          "defaultValue": "0",
+          "description": "Initial value when uncontrolled.",
+          "values": []
         },
         {
           "name": "max",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "100"
+          "defaultValue": "100",
+          "description": "Maximum allowed value.",
+          "values": []
         },
         {
           "name": "showValue",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "true"
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: ProgressChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Called when the value changes through the controller."
+          "defaultValue": "true",
+          "description": "Shows the numeric value.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: ProgressChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the value changes."
+        }
+      ],
       "slots": [
         {
           "name": "label",
-          "type": "Snippet | string",
-          "required": false,
+          "type": "Snippet",
+          "optional": true,
           "defaultValue": "-",
           "description": "Optional label shown above the bar."
         }
       ],
+      "subcomponents": [],
       "controller": true
     },
     "Skeleton": {
@@ -1160,12 +1320,14 @@
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Spinner": {
@@ -1174,39 +1336,52 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "optional": true,
+          "defaultValue": "\"md\"",
+          "description": "Visual size.",
           "values": [
             "sm",
             "md",
             "lg"
-          ],
-          "defaultValue": "\"md\""
+          ]
         },
         {
           "name": "custom",
           "type": "boolean",
           "optional": true,
+          "defaultValue": "false",
           "description": "Paints the ring with `currentColor`, so set the color through `style`.",
-          "values": [],
-          "defaultValue": "false"
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Toast": {
       "props": [
         {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Main toast text.",
+          "values": []
+        },
+        {
           "name": "type",
           "type": "\"default\" | \"success\" | \"info\" | \"warning\" | \"error\" | \"loading\"",
           "optional": true,
+          "defaultValue": "\"default\"",
+          "description": "Visual and semantic type of the toast.",
           "values": [
             "default",
             "success",
@@ -1214,165 +1389,182 @@
             "warning",
             "error",
             "loading"
-          ],
-          "defaultValue": "\"default\"",
-          "description": "Visual and semantic type of the toast."
-        },
-        {
-          "name": "title",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Main toast text."
+          ]
         },
         {
           "name": "description",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Secondary text shown below the title."
+          "description": "Secondary text shown below the title.",
+          "values": []
         },
         {
           "name": "duration",
           "type": "number | null",
           "optional": true,
           "defaultValue": "5000",
-          "description": "Auto-dismiss time in ms. Use null to keep it visible until dismissed."
+          "description": "Auto-dismiss time in ms. Use null to keep it visible until dismissed.",
+          "values": []
         },
         {
           "name": "actionProps",
           "type": "{ children?: string; onClick?: () => void }",
           "optional": true,
           "defaultValue": "-",
-          "description": "Optional action button shown in the toast."
+          "description": "Optional action button shown in the toast.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
-      "controller": false,
-      "cssOnly": false
+      "subcomponents": [],
+      "cssOnly": false,
+      "controller": false
     },
     "MetricCard": {
       "props": [
         {
-          "name": "title",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Card title."
-        },
-        {
-          "name": "value",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Main metric value."
-        },
-        {
-          "name": "change",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Delta value shown in the trend badge (e.g. 12%)."
-        },
-        {
-          "name": "changeLabel",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Context text next to the change badge (e.g. vs last month)."
-        },
-        {
           "name": "trend",
           "type": "\"up\" | \"down\"",
           "optional": true,
+          "defaultValue": "-",
+          "description": "Visual trend for the change.",
           "values": [
             "up",
             "down"
-          ],
-          "defaultValue": "-",
-          "description": "Visual trend for the change."
-        },
-        {
-          "name": "icon",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Optional icon shown in the header."
-        },
-        {
-          "name": "actions",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Optional header actions."
-        },
-        {
-          "name": "footer",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Footer content."
+          ]
         },
         {
           "name": "inverse",
           "type": "boolean",
           "optional": true,
           "defaultValue": "false",
-          "description": "Inverts trend colors."
+          "description": "Inverts trend colors.",
+          "values": []
         },
         {
           "name": "size",
           "type": "\"sm\"",
           "optional": true,
+          "defaultValue": "-",
+          "description": "Compact size.",
           "values": [
             "sm"
-          ],
-          "defaultValue": "-",
-          "description": "Compact size."
+          ]
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "title",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Card title."
+        },
+        {
+          "name": "value",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Main metric value."
+        },
+        {
+          "name": "actions",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Header action controls."
+        },
+        {
+          "name": "change",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Delta value shown in the trend badge."
+        },
+        {
+          "name": "changeLabel",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Context text next to the change badge."
+        },
+        {
+          "name": "footer",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer content."
+        },
+        {
+          "name": "icon",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Optional icon shown in the header."
+        }
+      ],
+      "subcomponents": [],
       "controller": true
     },
     "Card": {
       "props": [
         {
-          "name": "image",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Media shown at the top of the card (or as cover background)."
-        },
-        {
           "name": "cover",
           "type": "boolean",
           "optional": true,
           "defaultValue": "false",
-          "description": "Makes the image fill the card as a cover background."
+          "description": "Makes the image fill the card as a cover background.",
+          "values": []
         },
         {
-          "name": "title",
-          "type": "Snippet | string",
+          "name": "footerSeparated",
+          "type": "boolean",
           "optional": true,
-          "defaultValue": "-",
-          "description": "Structured header title."
+          "defaultValue": "false",
+          "description": "Shows a separator line above the footer.",
+          "values": []
         },
         {
-          "name": "description",
-          "type": "Snippet | string",
+          "name": "size",
+          "type": "\"compact\" | \"spacious\"",
           "optional": true,
           "defaultValue": "-",
-          "description": "Structured header description."
+          "description": "Padding size.",
+          "values": [
+            "compact",
+            "spacious"
+          ]
         },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Adds hover/press feedback for clickable cards.",
+          "values": []
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
         {
           "name": "action",
           "type": "Snippet",
@@ -1381,18 +1573,11 @@
           "description": "Action shown at the top-right of the header."
         },
         {
-          "name": "header",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Free-form header content. Takes precedence over title/description/action."
-        },
-        {
-          "name": "children",
+          "name": "description",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Main card content."
+          "description": "Structured header description."
         },
         {
           "name": "footer",
@@ -1402,307 +1587,447 @@
           "description": "Footer content."
         },
         {
-          "name": "footerSeparated",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Shows a separator line above the footer."
-        },
-        {
-          "name": "size",
-          "type": "\"compact\" | \"spacious\"",
-          "optional": true,
-          "values": [
-            "compact",
-            "spacious"
-          ],
-          "defaultValue": "-",
-          "description": "Padding size."
-        },
-        {
-          "name": "interactive",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Adds hover/press feedback for clickable cards."
-        },
-        {
-          "name": "class",
-          "type": "string",
+          "name": "header",
+          "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
-        }
-      ],
-      "events": [],
-      "slots": [],
-      "controller": false
-    },
-    "Item": {
-      "props": [
+          "description": "Free-form header content. Takes precedence over title, description and action."
+        },
+        {
+          "name": "image",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Image shown at the top of the card (or as cover background)."
+        },
         {
           "name": "title",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Item title."
-        },
-        {
-          "name": "description",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Secondary text below the title."
-        },
-        {
-          "name": "icon",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Leading icon. Ignored when imageSrc is set."
-        },
-        {
-          "name": "imageSrc",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Image URL for the leading media."
-        },
-        {
-          "name": "imageAlt",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "\"\"",
-          "description": "Alt text for imageSrc."
-        },
-        {
-          "name": "actions",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Trailing actions."
-        },
-        {
-          "name": "href",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "When set, renders the item as a link."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
-        }
-      ],
-      "events": [],
-      "slots": [],
-      "controller": false
-    },
-    "Table": {
-      "props": [
-        {
-          "name": "Table",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Root table."
-        },
-        {
-          "name": "TableHeader",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Header section (`thead`)."
-        },
-        {
-          "name": "TableBody",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Body section (`tbody`)."
-        },
-        {
-          "name": "TableFooter",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Footer section (`tfoot`)."
-        },
-        {
-          "name": "TableRow",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Row (`tr`)."
-        },
-        {
-          "name": "TableHead",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Header cell (`th`). Prop: `scope` = \"col\" | \"row\" | \"colgroup\" | \"rowgroup\" (default \"col\")."
-        },
-        {
-          "name": "TableCell",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Data cell (`td`)."
-        },
-        {
-          "name": "TableCaption",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Caption (`caption`)."
-        },
-        {
-          "name": "TableScroll",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Scrollable region wrapper. Props: `tabIndex` (0), `role` (\"region\")."
-        }
-      ],
-      "events": [],
-      "slots": [],
-      "controller": false
-    },
-    "DataTable": {
-      "props": [
-        {
-          "name": "DataTable",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Root. Props: `sortComparators`, `onSortChange`, `onSelectionChange`, `onRowAction`, `onLoadMore`, `children`, `controller`, `class`."
-        },
-        {
-          "name": "DataTableScroll",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Scrollable region. Props: `tabIndex` (0), `role` (`\"region\"`), `children`, `class`."
-        },
-        {
-          "name": "DataTableSortButton",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sort trigger inside `th[data-sort-key]`. Props: `children`, `class`."
-        },
-        {
-          "name": "sortComparators",
-          "type": "Partial<Record<string, DataTableSortComparator>>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: per-column comparators for client-side sorting."
-        },
-        {
-          "name": "onSortChange",
-          "type": "(detail: DataTableSortChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: fires when sort changes."
-        },
-        {
-          "name": "onSelectionChange",
-          "type": "(detail: DataTableSelectionChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: fires when row selection changes."
-        },
-        {
-          "name": "onRowAction",
-          "type": "(detail: DataTableActionDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: fires when a row action button is clicked."
-        },
-        {
-          "name": "onLoadMore",
-          "type": "(detail: DataTableLoadMoreDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "DataTable: fires when the scroll sentinel is reached."
+          "description": "Structured header title."
         },
         {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
+          "description": "Main card content."
+        }
+      ],
+      "subcomponents": [],
+      "controller": false
+    },
+    "Item": {
+      "props": [
+        {
+          "name": "imageSrc",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Image URL for the leading media.",
+          "values": []
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "\"\"",
+          "description": "Alt text for imageSrc.",
+          "values": []
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "When set, renders the item as a link.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
+      "slots": [
+        {
+          "name": "title",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Item title."
+        },
+        {
+          "name": "actions",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Trailing actions."
+        },
+        {
+          "name": "description",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Secondary text below the title."
+        },
+        {
+          "name": "icon",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Leading icon. Ignored when `imageSrc` is set."
+        }
+      ],
+      "subcomponents": [],
+      "controller": false
+    },
+    "Table": {
+      "props": [],
+      "events": [],
       "slots": [],
+      "subcomponents": [
+        {
+          "name": "Table",
+          "type": "Component",
+          "description": "Root table element (`table`).",
+          "props": [
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableHeader",
+          "type": "Component",
+          "description": "Header section (`thead`).",
+          "props": [
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableBody",
+          "type": "Component",
+          "description": "Body section (`tbody`).",
+          "props": [
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableFooter",
+          "type": "Component",
+          "description": "Footer section (`tfoot`).",
+          "props": [
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableRow",
+          "type": "Component",
+          "description": "Row (`tr`).",
+          "props": [
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableHead",
+          "type": "Component",
+          "description": "Header cell (`th`).",
+          "props": [
+            {
+              "name": "scope",
+              "type": "\"col\" | \"row\" | \"colgroup\" | \"rowgroup\"",
+              "optional": true,
+              "defaultValue": "\"col\"",
+              "description": "Header cell scope.",
+              "values": []
+            },
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableCell",
+          "type": "Component",
+          "description": "Data cell (`td`).",
+          "props": [
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableCaption",
+          "type": "Component",
+          "description": "Caption (`caption`).",
+          "props": [
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TableScroll",
+          "type": "Component",
+          "description": "Scrollable region wrapper.",
+          "props": [
+            {
+              "name": "tabIndex",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "0",
+              "description": "Focusable scroll region index.",
+              "values": []
+            },
+            {
+              "name": "role",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"region\"",
+              "description": "Accessible role of the scroll region.",
+              "values": []
+            },
+            {
+              "name": "class",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Additional CSS classes.",
+              "values": []
+            }
+          ]
+        }
+      ],
+      "controller": false
+    },
+    "DataTable": {
+      "props": [
+        {
+          "name": "sortComparators",
+          "type": "Partial<Record<string, DataTableSortComparator>>",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "DataTable: per-column comparators for client-side sorting.",
+          "values": []
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
+        {
+          "name": "onLoadMore",
+          "type": "(detail: DataTableLoadMoreDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the scroll sentinel is reached."
+        },
+        {
+          "name": "onRowAction",
+          "type": "(detail: DataTableActionDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when a row action button is clicked."
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(detail: DataTableSelectionChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when row selection changes."
+        },
+        {
+          "name": "onSortChange",
+          "type": "(detail: DataTableSortChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when sort changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Full table markup: scroll region, table, head and body."
+        }
+      ],
+      "subcomponents": [
+        {
+          "name": "DataTable",
+          "type": "Component",
+          "description": "Root data table. Supports sorting, selection, row actions and load-more handlers.",
+          "props": []
+        },
+        {
+          "name": "DataTableScroll",
+          "type": "Component",
+          "description": "Scrollable region wrapper.",
+          "props": [
+            {
+              "name": "tabIndex",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "0",
+              "description": "Focusable scroll region index.",
+              "values": []
+            },
+            {
+              "name": "role",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"region\"",
+              "description": "Accessible role of the scroll region.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "DataTableSortButton",
+          "type": "Component",
+          "description": "Sort trigger for a column header marked with `data-sort-key`.",
+          "props": [
+            {
+              "name": "icon",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "true",
+              "description": "Renders the sort glyph after the label.",
+              "values": []
+            }
+          ]
+        }
+      ],
       "controller": true
     },
     "Attachment": {
       "props": [
         {
-          "name": "title",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "File name or title."
-        },
-        {
-          "name": "icon",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Leading icon."
-        },
-        {
-          "name": "description",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Secondary text (size, status)."
-        },
-        {
           "name": "state",
           "type": "\"done\" | \"uploading\" | \"error\"",
           "optional": true,
+          "defaultValue": "\"done\"",
+          "description": "Visual state.",
           "values": [
             "done",
             "uploading",
             "error"
-          ],
-          "defaultValue": "\"done\"",
-          "description": "Visual state."
-        },
-        {
-          "name": "actions",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Trailing actions."
+          ]
         },
         {
           "name": "triggerLabel",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Makes the whole row clickable; used as aria-label."
+          "description": "Makes the whole row clickable; used as aria-label.",
+          "values": []
         },
         {
           "name": "triggerHref",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "When set with triggerLabel, renders the trigger as a link."
+          "description": "When set with triggerLabel, renders the trigger as a link.",
+          "values": []
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "icon",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Leading icon."
+        },
+        {
+          "name": "title",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "File name or title."
+        },
+        {
+          "name": "actions",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Trailing actions."
+        },
+        {
+          "name": "description",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Secondary text (size, status)."
         },
         {
           "name": "children",
@@ -1710,17 +2035,9 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Extra content between body and actions."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Accordion": {
@@ -1730,46 +2047,53 @@
           "type": "readonly AccordionItem[]",
           "optional": false,
           "defaultValue": "-",
-          "description": "Items to render. Each item: { value?, trigger, content, open?, disabled? }."
-        },
-        {
-          "name": "multiple",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Allows multiple items open at once."
+          "description": "Items to render. Each item: { value?, trigger, content, open?, disabled? }.",
+          "values": []
         },
         {
           "name": "openValue",
           "type": "readonly string[] | string | null",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled open value(s)."
+          "description": "Controlled open value(s).",
+          "values": []
         },
         {
           "name": "defaultOpenValue",
           "type": "readonly string[] | string | null",
           "optional": true,
           "defaultValue": "-",
-          "description": "Initial open value(s) when uncontrolled."
+          "description": "Initial open value(s) when uncontrolled.",
+          "values": []
         },
         {
-          "name": "onChange",
-          "type": "(detail: AccordionChangeDetail) => void",
+          "name": "multiple",
+          "type": "boolean",
           "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when an item opens or closes."
+          "defaultValue": "false",
+          "description": "Allows multiple items open at once.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onChange",
+          "type": "(detail: AccordionChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when an item opens or closes."
+        }
+      ],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Tabs": {
@@ -1779,46 +2103,53 @@
           "type": "readonly TabsItem[]",
           "optional": false,
           "defaultValue": "-",
-          "description": "Tabs to render. Each item: { value, label, content?, count?, disabled? }."
+          "description": "Tabs to render. Each item: { value, label, content?, count?, disabled? }.",
+          "values": []
         },
         {
           "name": "value",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled active tab value."
+          "description": "Controlled active tab value.",
+          "values": []
         },
         {
           "name": "defaultValue",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Initial active tab when uncontrolled."
+          "description": "Initial active tab when uncontrolled.",
+          "values": []
         },
         {
           "name": "listLabel",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Accessible label for the tab list."
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: TabsChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when the active tab changes."
+          "description": "Accessible label for the tab list.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: TabsChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the active tab changes."
+        }
+      ],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Breadcrumb": {
@@ -1828,266 +2159,445 @@
           "type": "readonly BreadcrumbEntry[]",
           "optional": false,
           "defaultValue": "-",
-          "description": "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }."
+          "description": "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }.",
+          "values": []
         },
         {
           "name": "aria-label",
           "type": "string",
           "optional": true,
           "defaultValue": "\"Breadcrumb\"",
-          "description": "Accessible label for the nav."
+          "description": "Accessible label for the nav.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": false
     },
     "Pagination": {
       "props": [
         {
-          "name": "Pagination",
-          "type": "Snippet",
+          "name": "class",
+          "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Root nav. Props: `aria-label` (Pagination), `children`, `class`."
-        },
-        {
-          "name": "PaginationContent",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "List container (`ol`). Props: `children`, `class`."
-        },
-        {
-          "name": "PaginationItem",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "List item (`li`). Props: `children`, `class`."
-        },
-        {
-          "name": "PaginationLink",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Page link/button. Props: `href`, `current`, `disabled`, `children`, `class`."
-        },
-        {
-          "name": "PaginationPrevious",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Previous button. Props: `aria-label` (Previous), `children`, `class`."
-        },
-        {
-          "name": "PaginationNext",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Next button. Props: `aria-label` (Next), `children`, `class`."
-        },
-        {
-          "name": "PaginationEllipsis",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Ellipsis item. Props: `children` (…), `class`."
-        },
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
         {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Content rendered inside the component."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [
+        {
+          "name": "Pagination",
+          "type": "Component",
+          "description": "Root navigation element.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"Pagination\"",
+              "description": "Accessible label for the navigation.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "PaginationContent",
+          "type": "Component",
+          "description": "List container (`ol`).",
+          "props": []
+        },
+        {
+          "name": "PaginationItem",
+          "type": "Component",
+          "description": "List item (`li`).",
+          "props": []
+        },
+        {
+          "name": "PaginationLink",
+          "type": "Component",
+          "description": "Page link or button.",
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Link target; renders the control as a link.",
+              "values": []
+            },
+            {
+              "name": "current",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Marks the current page.",
+              "values": []
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Disables the control.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "PaginationPrevious",
+          "type": "Component",
+          "description": "Previous page control.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"Previous\"",
+              "description": "Accessible label for the button.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "PaginationNext",
+          "type": "Component",
+          "description": "Next page control.",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "\"Next\"",
+              "description": "Accessible label for the button.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "PaginationEllipsis",
+          "type": "Component",
+          "description": "Ellipsis placeholder between pages.",
+          "props": []
+        }
+      ],
       "controller": false
     },
     "Sidebar": {
       "props": [
         {
-          "name": "Sidebar",
-          "type": "Snippet",
+          "name": "class",
+          "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Root aside. Props: `children`, `class`."
-        },
-        {
-          "name": "SidebarGroup",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`."
-        },
-        {
-          "name": "SidebarLink",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Navigation link. Props: `href`, `current`, `children`."
-        },
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
         {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Content."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Navigation content."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [
+        {
+          "name": "Sidebar",
+          "type": "Component",
+          "description": "Root aside.",
+          "props": []
+        },
+        {
+          "name": "SidebarGroup",
+          "type": "Component",
+          "description": "Collapsible navigation group.",
+          "props": [
+            {
+              "name": "label",
+              "type": "ReactNode | Snippet",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Group label content.",
+              "values": []
+            },
+            {
+              "name": "defaultExpanded",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Initial expanded state.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "SidebarLink",
+          "type": "Component",
+          "description": "Navigation link.",
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Link target.",
+              "values": []
+            },
+            {
+              "name": "current",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Marks the current page.",
+              "values": []
+            }
+          ]
+        }
+      ],
       "controller": true
     },
     "NavigationMenu": {
       "props": [
         {
-          "name": "NavigationMenu",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Root nav. Props: `indicator`, `onOpenChange`, `controller`, `children`, `class`."
-        },
-        {
-          "name": "NavigationMenuItem",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Item wrapper. Props: `children`, `class`."
-        },
-        {
-          "name": "NavigationMenuTrigger",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Trigger button for a panel. Props: `children`, `class`."
-        },
-        {
-          "name": "NavigationMenuContent",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Dropdown panel content. Props: `children`, `class`."
-        },
-        {
-          "name": "NavigationMenuLink",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Link inside menu/content. Props: `href`, `current`, `children`, `class`."
-        },
-        {
           "name": "indicator",
           "type": "boolean",
           "optional": true,
           "defaultValue": "false",
-          "description": "NavigationMenu: renders the active indicator."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: NavigationMenuChangeDetail) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "NavigationMenu: fires when open state changes."
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content."
+          "description": "NavigationMenu: renders the active indicator.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": [],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: NavigationMenuChangeDetail) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when open state changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered inside the component."
+        }
+      ],
+      "subcomponents": [
+        {
+          "name": "NavigationMenu",
+          "type": "Component",
+          "description": "Root navigation menu.",
+          "props": [
+            {
+              "name": "indicator",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Renders the active-item indicator.",
+              "values": []
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(detail: NavigationMenuChangeDetail) => void",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Fires when open state changes.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "NavigationMenuItem",
+          "type": "Component",
+          "description": "Menu item wrapper.",
+          "props": []
+        },
+        {
+          "name": "NavigationMenuTrigger",
+          "type": "Component",
+          "description": "Trigger button that opens a menu panel.",
+          "props": []
+        },
+        {
+          "name": "NavigationMenuContent",
+          "type": "Component",
+          "description": "Dropdown panel content.",
+          "props": []
+        },
+        {
+          "name": "NavigationMenuLink",
+          "type": "Component",
+          "description": "Link inside a menu item or panel.",
+          "props": [
+            {
+              "name": "href",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Link target.",
+              "values": []
+            },
+            {
+              "name": "current",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Marks the current page.",
+              "values": []
+            }
+          ]
+        }
+      ],
       "controller": true
     },
     "Modal": {
       "props": [
         {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Accessible name when no visible title is rendered inside.",
+          "values": []
+        },
+        {
           "name": "open",
           "type": "boolean",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled visibility."
+          "description": "Controlled visibility.",
+          "values": []
         },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
         {
           "name": "onOpenChange",
           "type": "(detail: { open: boolean }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when visibility changes."
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Accessible name when no visible title is rendered inside."
-        },
+        }
+      ],
+      "slots": [
         {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
           "description": "Modal content."
+        }
+      ],
+      "subcomponents": [],
+      "controller": true
+    },
+    "Dialog": {
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Controlled visibility.",
+          "values": []
+        },
+        {
+          "name": "centered",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Centers header and content.",
+          "values": []
+        },
+        {
+          "name": "destructive",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "false",
+          "description": "Applies destructive styling.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": [],
-      "controller": true
-    },
-    "Dialog": {
-      "props": [
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
         {
           "name": "title",
-          "type": "Snippet | string",
+          "type": "Snippet",
           "optional": false,
           "defaultValue": "-",
           "description": "Dialog title."
         },
         {
           "name": "description",
-          "type": "Snippet | string",
+          "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
           "description": "Supporting text below the title."
+        },
+        {
+          "name": "footer",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Footer actions."
         },
         {
           "name": "icon",
@@ -2097,109 +2607,75 @@
           "description": "Icon shown in the header."
         },
         {
-          "name": "footer",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Footer actions."
-        },
-        {
-          "name": "open",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: { open: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when visibility changes."
-        },
-        {
-          "name": "centered",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Centers header and content."
-        },
-        {
-          "name": "destructive",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "false",
-          "description": "Applies destructive styling."
-        },
-        {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
           "description": "Dialog body content."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Sheet": {
       "props": [
         {
-          "name": "title",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Sheet title."
-        },
-        {
-          "name": "description",
-          "type": "Snippet | string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Supporting text below the title."
-        },
-        {
           "name": "open",
           "type": "boolean",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: { open: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when visibility changes."
+          "description": "Controlled visibility.",
+          "values": []
         },
         {
           "name": "side",
           "type": "\"right\" | \"left\" | \"top\" | \"bottom\"",
           "optional": true,
           "defaultValue": "\"right\"",
-          "description": "Edge the sheet slides from."
+          "description": "Edge the sheet slides from.",
+          "values": []
         },
         {
           "name": "floating",
           "type": "boolean",
           "optional": true,
           "defaultValue": "false",
-          "description": "Uses floating sheet styling."
+          "description": "Uses floating sheet styling.",
+          "values": []
         },
         {
           "name": "modal",
           "type": "boolean",
           "optional": true,
           "defaultValue": "true",
-          "description": "When false, no overlay or scroll lock."
+          "description": "When false, no overlay or scroll lock.",
+          "values": []
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "description",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Supporting text below the title."
         },
         {
           "name": "footer",
@@ -2207,6 +2683,13 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Footer actions."
+        },
+        {
+          "name": "title",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Sheet title."
         },
         {
           "name": "children",
@@ -2214,321 +2697,235 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Sheet body content."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Popover": {
       "props": [
         {
-          "name": "trigger",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Trigger element."
-        },
-        {
-          "name": "content",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Popover content."
-        },
-        {
           "name": "open",
           "type": "boolean",
           "optional": true,
           "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(detail: { open: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when visibility changes."
+          "description": "Controlled visibility.",
+          "values": []
         },
         {
           "name": "side",
           "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
           "optional": true,
           "defaultValue": "\"bottom\"",
-          "description": "Preferred side."
+          "description": "Preferred side.",
+          "values": []
         },
         {
           "name": "align",
           "type": "\"start\" | \"center\" | \"end\"",
           "optional": true,
           "defaultValue": "\"center\"",
-          "description": "Alignment on the side axis."
+          "description": "Alignment on the side axis.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": [],
-      "controller": true
-    },
-    "Tooltip": {
-      "props": [
-        {
-          "name": "trigger",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Trigger element."
-        },
-        {
-          "name": "content",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Tooltip content."
-        },
-        {
-          "name": "open",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
+      "events": [
         {
           "name": "onOpenChange",
           "type": "(detail: { open: boolean }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "content",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Popover content."
+        },
+        {
+          "name": "trigger",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Element that toggles the popover."
+        }
+      ],
+      "subcomponents": [],
+      "controller": true
+    },
+    "Tooltip": {
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Controlled visibility.",
+          "values": []
         },
         {
           "name": "side",
           "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
           "optional": true,
           "defaultValue": "\"top\"",
-          "description": "Preferred side."
+          "description": "Preferred side.",
+          "values": []
         },
         {
           "name": "align",
           "type": "\"start\" | \"center\" | \"end\"",
           "optional": true,
           "defaultValue": "\"center\"",
-          "description": "Alignment on the side axis."
+          "description": "Alignment on the side axis.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": [],
-      "controller": true
-    },
-    "HoverCard": {
-      "props": [
-        {
-          "name": "trigger",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Trigger element."
-        },
-        {
-          "name": "content",
-          "type": "Snippet | string",
-          "optional": false,
-          "defaultValue": "-",
-          "description": "Hover card content."
-        },
-        {
-          "name": "open",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Controlled visibility."
-        },
+      "events": [
         {
           "name": "onOpenChange",
           "type": "(detail: { open: boolean }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "content",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Tooltip content."
+        },
+        {
+          "name": "trigger",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Element that shows the tooltip."
+        }
+      ],
+      "subcomponents": [],
+      "controller": true
+    },
+    "HoverCard": {
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Controlled visibility.",
+          "values": []
         },
         {
           "name": "side",
           "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
           "optional": true,
           "defaultValue": "\"bottom\"",
-          "description": "Preferred side."
+          "description": "Preferred side.",
+          "values": []
         },
         {
           "name": "align",
           "type": "\"start\" | \"center\" | \"end\"",
           "optional": true,
           "defaultValue": "\"center\"",
-          "description": "Alignment on the side axis."
+          "description": "Alignment on the side axis.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": [],
-      "controller": true
-    },
-    "DropdownMenu": {
-      "props": [
+      "events": [
+        {
+          "name": "onOpenChange",
+          "type": "(detail: { open: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when visibility changes."
+        }
+      ],
+      "slots": [
+        {
+          "name": "content",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Hover card content."
+        },
         {
           "name": "trigger",
           "type": "Snippet",
           "optional": false,
           "defaultValue": "-",
-          "description": "Trigger element."
+          "description": "Element that reveals the card on hover."
+        }
+      ],
+      "subcomponents": [],
+      "controller": true
+    },
+    "DropdownMenu": {
+      "props": [
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "defaultValue": "\"start\"",
+          "description": "Content alignment.",
+          "values": []
         },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
         {
           "name": "onAction",
           "type": "(detail: { value: string; checked?: boolean }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when an item is selected."
-        },
-        {
-          "name": "align",
-          "type": "\"start\" | \"center\" | \"end\"",
-          "optional": true,
-          "defaultValue": "\"start\"",
-          "description": "Content alignment."
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Menu content (`DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup/Item`, `DropdownMenuSub*`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": [],
-      "controller": true
-    },
-    "ContextMenu": {
-      "props": [
-        {
-          "name": "ContextMenu",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Root menu. Props: `trigger`, `onAction`, `children`, `class`."
-        },
-        {
-          "name": "ContextMenuItem",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Menu item. Props: `value`, `destructive`, `children`."
-        },
-        {
-          "name": "ContextMenuCheckboxItem",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Checkbox item. Props: `value`, `defaultChecked`, `children`."
-        },
-        {
-          "name": "ContextMenuRadioGroup",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Radio group wrapper. Props: `children`."
-        },
-        {
-          "name": "ContextMenuRadioItem",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Radio item. Props: `value`, `defaultChecked`, `children`."
-        },
-        {
-          "name": "ContextMenuSub",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Submenu wrapper. Props: `children`."
-        },
-        {
-          "name": "ContextMenuSubTrigger",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Submenu trigger. Props: `children`."
-        },
-        {
-          "name": "ContextMenuSubContent",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Submenu content. Props: `children`."
-        },
-        {
-          "name": "ContextMenuLabel",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Section label. Props: `children`."
-        },
-        {
-          "name": "ContextMenuSeparator",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Visual separator."
-        },
-        {
-          "name": "ContextMenuShortcut",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Keyboard shortcut hint. Props: `children`."
-        },
+      "slots": [
         {
           "name": "trigger",
           "type": "Snippet",
           "optional": false,
           "defaultValue": "-",
-          "description": "ContextMenu: right-click area."
-        },
-        {
-          "name": "onAction",
-          "type": "(detail: { value: string; checked?: boolean }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "ContextMenu: fires when an item is selected."
+          "description": "Element that opens the menu."
         },
         {
           "name": "children",
@@ -2536,17 +2933,184 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Menu content."
-        },
+        }
+      ],
+      "subcomponents": [],
+      "controller": true
+    },
+    "ContextMenu": {
+      "props": [
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
-      "slots": [],
+      "events": [
+        {
+          "name": "onAction",
+          "type": "(detail: { value: string; checked?: boolean }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when an item is selected."
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger",
+          "type": "Snippet",
+          "optional": false,
+          "defaultValue": "-",
+          "description": "Area that opens the menu on right click."
+        },
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Menu content."
+        }
+      ],
+      "subcomponents": [
+        {
+          "name": "ContextMenu",
+          "type": "Component",
+          "description": "Root context menu.",
+          "props": [
+            {
+              "name": "trigger",
+              "type": "ReactNode | Snippet",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Area that opens the menu on right click.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuItem",
+          "type": "Component",
+          "description": "Menu item.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Action value reported on selection.",
+              "values": []
+            },
+            {
+              "name": "destructive",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Applies destructive styling.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuCheckboxItem",
+          "type": "Component",
+          "description": "Checkbox menu item.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Action value reported on selection.",
+              "values": []
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Initial checked state.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuRadioGroup",
+          "type": "Component",
+          "description": "Group wrapper for radio menu items.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuRadioItem",
+          "type": "Component",
+          "description": "Radio menu item.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Action value reported on selection.",
+              "values": []
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Initial checked state.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuSub",
+          "type": "Component",
+          "description": "Submenu wrapper.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuSubTrigger",
+          "type": "Component",
+          "description": "Trigger that opens a submenu.",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Action value reported on selection.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ContextMenuSubContent",
+          "type": "Component",
+          "description": "Submenu content.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuLabel",
+          "type": "Component",
+          "description": "Section label.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuSeparator",
+          "type": "Component",
+          "description": "Separator between groups.",
+          "props": []
+        },
+        {
+          "name": "ContextMenuShortcut",
+          "type": "Component",
+          "description": "Keyboard shortcut hint.",
+          "props": []
+        }
+      ],
       "controller": true
     },
     "Command": {
@@ -2556,36 +3120,52 @@
           "type": "Array<{ value: string; label: Snippet | string; disabled?: boolean }>",
           "optional": true,
           "defaultValue": "-",
-          "description": "Flat list items."
-        },
-        {
-          "name": "groups",
-          "type": "Array<{ label?: Snippet | string; items: CommandItemData[] }>",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Grouped list items."
+          "description": "Flat list items.",
+          "values": []
         },
         {
           "name": "placeholder",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Search input placeholder."
+          "description": "Search input placeholder.",
+          "values": []
+        },
+        {
+          "name": "groups",
+          "type": "Array<{ label?: Snippet | string; items: CommandItemData[] }>",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Grouped list items.",
+          "values": []
         },
         {
           "name": "emptyText",
           "type": "string",
           "optional": true,
           "defaultValue": "\"No results found.\"",
-          "description": "Text shown when no items match."
+          "description": "Text shown when no items match.",
+          "values": []
         },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
         {
           "name": "onAction",
           "type": "(detail: { value: string }) => void",
           "optional": true,
           "defaultValue": "-",
           "description": "Fires when an item is selected."
-        },
+        }
+      ],
+      "slots": [
         {
           "name": "footer",
           "type": "Snippet",
@@ -2598,18 +3178,10 @@
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
-          "description": "Custom list content (takes precedence over items/groups)."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Custom list content (takes precedence over items and groups)."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "DatePicker": {
@@ -2619,67 +3191,77 @@
           "type": "string | Date | { start?: string | Date | null; end?: string | Date | null } | null",
           "optional": true,
           "defaultValue": "-",
-          "description": "Selected value."
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: { start: string | null; end: string | null; value: string }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Fires when the value changes."
-        },
-        {
-          "name": "mode",
-          "type": "\"single\" | \"range\"",
-          "optional": true,
-          "defaultValue": "\"single\"",
-          "description": "Selection mode."
-        },
-        {
-          "name": "format",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "\"PPP\"",
-          "description": "Display format."
-        },
-        {
-          "name": "min",
-          "type": "string | Date | null",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Minimum selectable date."
-        },
-        {
-          "name": "max",
-          "type": "string | Date | null",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Maximum selectable date."
-        },
-        {
-          "name": "presets",
-          "type": "boolean",
-          "optional": true,
-          "defaultValue": "true",
-          "description": "Shows preset ranges."
+          "description": "Selected value.",
+          "values": []
         },
         {
           "name": "label",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Accessible label."
+          "description": "Accessible label.",
+          "values": []
+        },
+        {
+          "name": "mode",
+          "type": "\"single\" | \"range\"",
+          "optional": true,
+          "defaultValue": "\"single\"",
+          "description": "Selection mode.",
+          "values": []
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "\"PPP\"",
+          "description": "Display format.",
+          "values": []
+        },
+        {
+          "name": "min",
+          "type": "string | Date | null",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Minimum selectable date.",
+          "values": []
+        },
+        {
+          "name": "max",
+          "type": "string | Date | null",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Maximum selectable date.",
+          "values": []
+        },
+        {
+          "name": "presets",
+          "type": "boolean",
+          "optional": true,
+          "defaultValue": "true",
+          "description": "Shows preset ranges.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: { start: string | null; end: string | null; value: string }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the value changes."
+        }
+      ],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Chart": {
@@ -2689,25 +3271,29 @@
           "type": "ChartConfig",
           "optional": false,
           "defaultValue": "-",
-          "description": "Chart configuration."
+          "description": "Chart configuration.",
+          "values": []
         },
         {
           "name": "canvasStyle",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Inline style applied to the chart canvas (for example minHeight)."
+          "description": "Inline styles applied to the chart canvas (for example minHeight).",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": true,
       "chart": {
         "summary": "Charts render ECharts presets or raw ECharts options with shared chrome, theming and geometry options.",
@@ -2877,14 +3463,6 @@
             "values": []
           },
           {
-            "name": "className",
-            "type": "string",
-            "optional": true,
-            "defaultValue": "-",
-            "description": "Extra classes for the card root.",
-            "values": []
-          },
-          {
             "name": "controls",
             "type": "ChartControl[]",
             "optional": true,
@@ -2898,6 +3476,14 @@
             "optional": true,
             "defaultValue": "-",
             "description": "Callback fired when a control changes; return a patch to update the chart.",
+            "values": []
+          },
+          {
+            "name": "className",
+            "type": "string",
+            "optional": true,
+            "defaultValue": "-",
+            "description": "Extra classes for the card root.",
             "values": []
           }
         ],
@@ -4000,106 +4586,173 @@
     "Carousel": {
       "props": [
         {
-          "name": "Carousel",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `class`."
-        },
-        {
-          "name": "CarouselItem",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Slide wrapper. Props: `children`, `class`."
-        },
-        {
           "name": "value",
           "type": "number",
           "optional": true,
           "defaultValue": "-",
-          "description": "Carousel: controlled active index."
-        },
-        {
-          "name": "onValueChange",
-          "type": "(detail: { index: number }) => void",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Carousel: fires when the active slide changes."
+          "description": "Carousel: controlled active index.",
+          "values": []
         },
         {
           "name": "perView",
           "type": "number",
           "optional": true,
           "defaultValue": "1",
-          "description": "Carousel: slides visible at once."
+          "description": "Carousel: slides visible at once.",
+          "values": []
         },
         {
           "name": "spacing",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Carousel: gap between slides (CSS length)."
+          "description": "Carousel: gap between slides (CSS length).",
+          "values": []
         },
+        {
+          "name": "class",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [
+        {
+          "name": "onValueChange",
+          "type": "(detail: { index: number }) => void",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Fires when the active slide changes."
+        }
+      ],
+      "slots": [
         {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
           "description": "Slides."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [
+        {
+          "name": "Carousel",
+          "type": "Component",
+          "description": "Root carousel.",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Controlled active index.",
+              "values": []
+            },
+            {
+              "name": "defaultValue",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Initial active index.",
+              "values": []
+            },
+            {
+              "name": "perView",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "1",
+              "description": "Slides visible at once.",
+              "values": []
+            },
+            {
+              "name": "spacing",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Gap between slides.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "CarouselItem",
+          "type": "Component",
+          "description": "Slide wrapper.",
+          "props": []
+        }
+      ],
       "controller": true
     },
     "Resizable": {
       "props": [
         {
-          "name": "ResizableGroup",
-          "type": "Snippet",
+          "name": "class",
+          "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Group container. Props: `vertical`, `children`, `class`."
-        },
-        {
-          "name": "ResizablePanel",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Panel. Props: `defaultSize` (number), `children`, `class`."
-        },
-        {
-          "name": "ResizableHandle",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Drag handle. Props: `visible` (true), `class`."
-        },
+          "description": "Additional CSS classes.",
+          "values": []
+        }
+      ],
+      "events": [],
+      "slots": [
         {
           "name": "children",
           "type": "Snippet",
           "optional": true,
           "defaultValue": "-",
           "description": "Panels and handles."
-        },
-        {
-          "name": "class",
-          "type": "string",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Additional CSS classes."
         }
       ],
-      "events": [],
-      "slots": [],
+      "subcomponents": [
+        {
+          "name": "ResizableGroup",
+          "type": "Component",
+          "description": "Group container.",
+          "props": [
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false",
+              "description": "Stacks panels vertically.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ResizablePanel",
+          "type": "Component",
+          "description": "Panel.",
+          "props": [
+            {
+              "name": "defaultSize",
+              "type": "number",
+              "optional": true,
+              "defaultValue": "-",
+              "description": "Initial percentage size.",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "ResizableHandle",
+          "type": "Component",
+          "description": "Drag handle.",
+          "props": [
+            {
+              "name": "visible",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "true",
+              "description": "Shows the grip affordance.",
+              "values": []
+            }
+          ]
+        }
+      ],
       "controller": true
     },
     "AmbientBackground": {
@@ -4109,25 +4762,29 @@
           "type": "string | null",
           "optional": true,
           "defaultValue": "-",
-          "description": "Accent color used by the background layers."
-        },
-        {
-          "name": "children",
-          "type": "Snippet",
-          "optional": true,
-          "defaultValue": "-",
-          "description": "Content rendered above the background."
+          "description": "Accent color used by the background layers.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
-      "slots": [],
+      "slots": [
+        {
+          "name": "children",
+          "type": "Snippet",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Content rendered above the background."
+        }
+      ],
+      "subcomponents": [],
       "controller": true
     },
     "Mermaid": {
@@ -4137,18 +4794,21 @@
           "type": "string",
           "optional": false,
           "defaultValue": "-",
-          "description": "Mermaid diagram source."
+          "description": "Mermaid diagram source.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "CodeBlock": {
@@ -4157,76 +4817,94 @@
           "name": "code",
           "type": "string",
           "optional": false,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Source code to render.",
+          "values": []
         },
         {
           "name": "language",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Language for syntax highlighting.",
+          "values": []
         },
         {
           "name": "filename",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "File name shown in the header.",
+          "values": []
         },
         {
           "name": "lineNumbers",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "false"
-        },
-        {
-          "name": "highlight",
-          "type": "string",
-          "optional": true,
-          "description": "Line range specifier such as \"2-3\", read by the engine.",
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "false",
+          "description": "Shows line numbers.",
+          "values": []
         },
         {
           "name": "collapsedHeight",
           "type": "number",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Collapsed content height in pixels.",
+          "values": []
         },
         {
           "name": "header",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "true"
+          "defaultValue": "true",
+          "description": "Shows the header bar.",
+          "values": []
         },
         {
           "name": "copy",
           "type": "boolean",
           "optional": true,
-          "values": [],
-          "defaultValue": "true"
+          "defaultValue": "true",
+          "description": "Shows the copy button.",
+          "values": []
         },
         {
           "name": "copyLabel",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "\"Copy\""
+          "defaultValue": "\"Copy\"",
+          "description": "Accessible label for the copy button.",
+          "values": []
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Line range specifier such as `\"2-3\"`, read by the engine.",
+          "values": []
+        },
+        {
+          "name": "style",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Additional inline styles.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
-          "values": [],
-          "defaultValue": "-"
+          "defaultValue": "-",
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     },
     "Toc": {
@@ -4236,25 +4914,29 @@
           "type": "Array<{ id: string; label: string; level?: number }>",
           "optional": false,
           "defaultValue": "-",
-          "description": "Table of contents items."
+          "description": "Table of contents items.",
+          "values": []
         },
         {
           "name": "title",
           "type": "string",
           "optional": true,
           "defaultValue": "\"On this page\"",
-          "description": "Title text."
+          "description": "Title text.",
+          "values": []
         },
         {
           "name": "class",
           "type": "string",
           "optional": true,
           "defaultValue": "-",
-          "description": "Additional CSS classes."
+          "description": "Additional CSS classes.",
+          "values": []
         }
       ],
       "events": [],
       "slots": [],
+      "subcomponents": [],
       "controller": true
     }
   }

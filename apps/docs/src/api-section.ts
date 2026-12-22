@@ -2,6 +2,12 @@ import apiData from "./api.json";
 import reactData from "./api-react.json";
 import svelteData from "./api-svelte.json";
 import { codeBlockMarkup, escapeHtml } from "./preview.ts";
+import {
+  CORE_TABLE_EXCLUSIONS,
+  PROP_TIERS,
+  compareFields,
+  tierOfProp,
+} from "../../../system/scripts/lib/api-normalize.mjs";
 
 export interface ApiOptionField {
   name: string;
@@ -15,15 +21,9 @@ export interface ApiOptionField {
 export interface ApiComponent {
   name: string;
   description: string;
-  jsApi: { name: string; type: string }[];
-  controllerApi: { name: string; type: string }[];
+  jsApi: { name: string; type: string; optional?: boolean; description?: string }[];
   options: ApiOptionField[];
-  nestedOptions: Record<string, ApiOptionField[]>;
-  detailFields: Record<string, ApiOptionField[]>;
   coreEvents: string[];
-  detailTypes: string[];
-  tokensUsed: string[];
-  cssClasses: string[];
   classes: { name: string; kind: string; description: string }[];
   dataAttributes: { name: string; values: string[]; defaultValue: string }[];
   cssVars: { name: string; value: string }[];
@@ -82,20 +82,45 @@ interface FrameworkProp {
   optional: boolean;
   defaultValue: string;
   description: string;
+  values?: string[];
+}
+
+interface FrameworkEvent {
+  name: string;
+  type: string;
+  optional?: boolean;
+  defaultValue?: string;
+  description: string;
+}
+
+interface FrameworkSlot {
+  name: string;
+  type: string;
+  optional?: boolean;
+  defaultValue?: string;
+  description?: string;
+}
+
+interface FrameworkSubcomponent {
+  name: string;
+  type: string;
+  description: string;
+  props: FrameworkProp[];
 }
 
 interface FrameworkEntry {
   props: FrameworkProp[];
-  events: { name: string; type: string; description: string }[];
-  slots: { name: string; type: string }[];
+  events: FrameworkEvent[];
+  slots: FrameworkSlot[];
+  subcomponents?: FrameworkSubcomponent[];
   controller?: boolean;
   cssOnly?: boolean;
   chart?: ChartDocs;
 }
 
 const FRAMEWORK_DATA: Record<"react" | "svelte", { components: Record<string, FrameworkEntry> }> = {
-  react: reactData as { components: Record<string, FrameworkEntry> },
-  svelte: svelteData as { components: Record<string, FrameworkEntry> },
+  react: reactData as unknown as { components: Record<string, FrameworkEntry> },
+  svelte: svelteData as unknown as { components: Record<string, FrameworkEntry> },
 };
 
 const splitType = (type: string): string[] => {
@@ -122,15 +147,6 @@ const typeCode = (type: string): string =>
 const defaultCell = (value: string): string =>
   !value || value === "-" ? "" : `<code class="code-inline">${escapeHtml(value)}</code>`;
 
-const KIND_BADGES: Record<string, string> = {
-  Base: "badge",
-  Size: "badge",
-  Variant: "badge",
-  Layout: "badge badge-custom",
-  State: "badge",
-  Part: "badge",
-};
-
 const ELEMENT_FOR_CLASS: Record<string, string> = {
   btn: "button",
   input: "input",
@@ -154,11 +170,6 @@ const USAGE_OVERRIDES: Record<string, string> = {
   Item: `<a class="item item-link" href="#">\n  <!-- Item markup -->\n</a>`,
 };
 
-const detailForEvent = (eventName: string, detailTypes: string[]): string | undefined =>
-  detailTypes.find(
-    (type) => type.replace(/Detail$/, "").toLowerCase() === eventName.replace(/[^a-z]/gi, "").toLowerCase(),
-  );
-
 const table = (head: string[], rows: string[][]): string => `
 <div class="table-scroll" tabindex="0" role="region" aria-label="API table">
   <table class="table">
@@ -169,10 +180,136 @@ const table = (head: string[], rows: string[][]): string => `
   </table>
 </div>`;
 
+const group = (title: string, body: string): string =>
+  `<div class="stack">\n<h3 class="heading-3">${title}</h3>\n${body}\n</div>`;
+
+const optionTable = (fields: ApiOptionField[]): string =>
+  table(
+    ["Option", "Type", "Default", "Description"],
+    fields.map((field) => [
+      `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
+      typeCode(field.type),
+      defaultCell(field.defaultValue),
+      [
+        escapeHtml(field.description),
+        field.values?.length
+          ? `${field.description ? " " : ""}Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.`
+          : "",
+      ].join(""),
+    ]),
+  );
+
+const fieldNameCell = (name: string, optional: unknown): string =>
+  `<code class="code-inline">${escapeHtml(name)}</code>${optional === false ? ' <span class="badge">required</span>' : ""}`;
+
+const descriptionCell = (description: string, values?: string[]): string =>
+  [
+    escapeHtml(description ?? ""),
+    values?.length ? `Values: ${values.map((v) => escapeHtml(v)).join(" | ")}.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+interface OrderedRow {
+  kind: "prop" | "slot" | "event" | "subcomponent";
+  field: FrameworkProp | FrameworkSlot | FrameworkEvent | FrameworkSubcomponent;
+  tier: number;
+  index: number;
+}
+
+const orderRows = (
+  component: string,
+  framework: "react" | "svelte",
+  props: FrameworkProp[],
+  slots: FrameworkSlot[],
+  events: FrameworkEvent[],
+  subcomponents: FrameworkSubcomponent[],
+): OrderedRow[] => {
+  const rows: OrderedRow[] = [];
+  let index = 0;
+  for (const field of props) {
+    rows.push({
+      kind: "prop",
+      field,
+      tier: tierOfProp(component, framework, { ...field, kind: "prop" }),
+      index: index++,
+    });
+  }
+  for (const field of slots) {
+    rows.push({
+      kind: "slot",
+      field,
+      tier: tierOfProp(component, framework, { ...field, kind: "slot" }),
+      index: index++,
+    });
+  }
+  for (const field of events) {
+    rows.push({
+      kind: "event",
+      field,
+      tier: tierOfProp(component, framework, { ...field, kind: "event" }),
+      index: index++,
+    });
+  }
+  for (const field of subcomponents) {
+    rows.push({
+      kind: "subcomponent",
+      field,
+      tier: tierOfProp(component, framework, { ...field, kind: "subcomponent" }),
+      index: index++,
+    });
+  }
+  return rows.sort((a, b) => compareFields(a, b) || a.index - b.index);
+};
+
+const renderOrderedRow = (row: OrderedRow): string[] => {
+  if (row.kind === "prop") {
+    const field = row.field as FrameworkProp;
+    return [
+      fieldNameCell(field.name, field.optional),
+      typeCode(field.type ?? ""),
+      defaultCell(field.defaultValue),
+      descriptionCell(field.description, field.values),
+    ];
+  }
+  if (row.kind === "slot") {
+    const field = row.field as FrameworkSlot;
+    return [
+      fieldNameCell(field.name, field.optional),
+      typeCode(field.type ?? ""),
+      defaultCell(field.defaultValue ?? "-"),
+      escapeHtml(field.description ?? ""),
+    ];
+  }
+  if (row.kind === "event") {
+    const field = row.field as FrameworkEvent;
+    return [
+      fieldNameCell(field.name, field.optional),
+      typeCode(field.type ?? ""),
+      defaultCell(field.defaultValue ?? "-"),
+      escapeHtml(field.description ?? ""),
+    ];
+  }
+  const sub = row.field as FrameworkSubcomponent;
+  return [
+    fieldNameCell(sub.name, false),
+    typeCode(sub.type ?? "Component"),
+    defaultCell("-"),
+    escapeHtml(sub.description ?? ""),
+  ];
+};
+
+const propRows = (
+  component: string,
+  framework: "react" | "svelte",
+  props: FrameworkProp[],
+): string[][] =>
+  orderRows(component, framework, props, [], [], []).map((row) => renderOrderedRow(row));
+
 export const apiSection = (component: string): string => {
   const entry = API.components[component];
   if (!entry) return "";
-  const primaryClass = entry.classes.find((c) => c.kind === "Base")?.name ?? entry.cssClasses[0] ?? "";
+  const primaryClass = entry.classes.find((c) => c.kind === "Base")?.name ?? entry.classes[0]?.name ?? "";
   const rootElement = ELEMENT_FOR_CLASS[primaryClass];
   const framework = resolveDocsFramework();
   const fwEntry = framework === "vanilla" ? null : FRAMEWORK_DATA[framework].components[component] ?? null;
@@ -247,189 +384,52 @@ export const apiSection = (component: string): string => {
     codeBlockMarkup(usage, usageLanguage),
   ];
 
-  const group = (title: string, body: string): string =>
-    `<div class="stack">\n<h3 class="heading-3">${title}</h3>\n${body}\n</div>`;
-
-  const optionTable = (fields: ApiOptionField[]): string =>
-    table(
-      ["Option", "Type", "Default", "Description"],
-      fields.map((field) => [
-        `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
-        typeCode(field.type),
-        defaultCell(field.defaultValue),
-        [
-          escapeHtml(field.description),
-          field.values.length
-            ? `${field.description ? " " : ""}Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.`
-            : "",
-        ].join(""),
-      ]),
-    );
-
   const groups: string[] = [];
+  const tableHead = ["Name", "Type", "Default", "Description"];
 
-  const vanillaProps: Record<string, { name: string; type: string; defaultValue: string; description: string }[]> = {
-    Stack: [],
-    Center: [],
-    Grid: [],
-    Cluster: [],
-    Container: [],
-  };
+  if (framework !== "vanilla" && fwEntry) {
+    const subcomponents = fwEntry.subcomponents ?? [];
+    const rows = orderRows(
+      component,
+      framework,
+      fwEntry.props ?? [],
+      fwEntry.slots ?? [],
+      fwEntry.events ?? [],
+      subcomponents,
+    );
+    const subRows = rows.filter((row) => row.kind === "subcomponent");
+    const normalRows = rows.filter((row) => row.kind !== "subcomponent");
 
-
-  const mainRows: string[][] = [];
-
-  if (fwEntry) {
-    const visibleProps = fwEntry.props.filter((field) => !["controller", "className", "class"].includes(field.name));
-    let simpleSlots = fwEntry.slots.filter((slot) => slot.name === "children");
-    const namedSlots = fwEntry.slots.filter((slot) => slot.name !== "children");
-    if (framework === "svelte" && simpleSlots.length === 0) {
-      const reactChildren = FRAMEWORK_DATA.react.components[component]?.slots?.find((slot) => slot.name === "children");
-      if (reactChildren) simpleSlots = [{ name: "children", type: "Snippet" }];
-    }
-    for (const field of visibleProps) {
-      const desc = [
-        escapeHtml(field.description ?? ""),
-        field.values?.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : "",
-      ].filter(Boolean).join(" ");
-      mainRows.push([
-        `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
-        typeCode(field.type ?? ""),
-        defaultCell(field.defaultValue),
-        desc,
-      ]);
-    }
-    for (const slot of namedSlots as any[]) {
-      const desc = slot.description || (slot.name === "title" ? "Title content."
-        : slot.name === "icon" ? "Icon content."
-        : slot.name === "description" ? "Description content."
-        : slot.name === "media" ? "Media/icon content."
-        : "Named slot.");
-      mainRows.push([
-        `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
-        typeCode(slot.type),
-        defaultCell("-"),
-        desc,
-      ]);
-    }
-    for (const slot of simpleSlots) {
-      const childDesc = component === "Empty" ? "Actions rendered below the description."
-        : "Content rendered inside the component.";
-      mainRows.push([
-        `<code class="code-inline">${escapeHtml(slot.name)}</code>`,
-        typeCode(slot.type),
-        defaultCell("-"),
-        childDesc,
-      ]);
-    }
-    for (const event of fwEntry.events) {
-      mainRows.push([
-        `<code class="code-inline">${escapeHtml(event.name)}</code>`,
-        typeCode(event.type ?? "event"),
-        defaultCell("-"),
-        escapeHtml(event.description ?? ""),
-      ]);
-    }
-  }
-
-  if (framework === "vanilla") {
-    const kindOrder = ["Base", "Variant", "Size", "Layout", "Part", "State"];
-    const sizeOrder = ["sm", "md", "lg"];
-    const classRows = entry.classes
-      .filter((entryClass) => ["Base", "Size", "Variant", "Layout", "Part"].includes(entryClass.kind))
-      .slice()
-      .sort((a, b) => {
-        const ka = kindOrder.indexOf(a.kind);
-        const kb = kindOrder.indexOf(b.kind);
-        if (ka !== kb) return (ka === -1 ? 99 : ka) - (kb === -1 ? 99 : kb);
-        if (a.kind === "Size") {
-          const sa = sizeOrder.findIndex((s) => a.name.endsWith(`-${s}`));
-          const sb = sizeOrder.findIndex((s) => b.name.endsWith(`-${s}`));
-          return (sa === -1 ? 99 : sa) - (sb === -1 ? 99 : sb);
-        }
-        return 0;
-      })
-      .map((entryClass) => [
-        `<code class="code-inline">.${escapeHtml(entryClass.name)}</code>`,
-        typeCode("class"),
-        defaultCell("-"),
-        escapeHtml(entryClass.description),
-      ]);
-    const propRows = (vanillaProps[component] ?? []).map((r) => [
-      `<code class="code-inline">${escapeHtml(r.name)}</code>`,
-      typeCode(r.type),
-      defaultCell(r.defaultValue),
-      escapeHtml(r.description),
-    ]);
-    mainRows.push(...classRows, ...propRows);
-  }
-
-  if (framework === "vanilla") {
-    for (const attr of entry.dataAttributes) {
-      mainRows.push([
-        `<code class="code-inline">${escapeHtml(attr.name)}</code>`,
-        typeCode("attribute"),
-        defaultCell(attr.defaultValue),
-        attr.values.length ? `Values: ${attr.values.join(" | ")}` : "",
-      ]);
-    }
-  }
-
-  if (framework === "vanilla") {
-    for (const cssVar of entry.cssVars) {
-      mainRows.push([
-        `<code class="code-inline">${escapeHtml(cssVar.name)}</code>`,
-        typeCode("CSS var"),
-        defaultCell(cssVar.value),
-        "",
-      ]);
-    }
-  }
-
-  if (framework === "vanilla") {
-    const skipOptions = new Set(["Select", "Calendar", "Combobox"]);
-    const skipNested = new Set(["Select", "Calendar", "Combobox"]);
-    if (!skipOptions.has(component)) {
-    for (const field of entry.options) {
-      if (mainRows.some((r) => r[0]?.includes(`>${escapeHtml(field.name)}<`))) continue;
-      mainRows.push([
-        `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
-        typeCode(field.type),
-        defaultCell(field.defaultValue),
-        [escapeHtml(field.description), field.values.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : ""].filter(Boolean).join(" "),
-      ]);
-    }
-    }
-    if (!skipNested.has(component)) {
-    for (const [typeName, fields] of Object.entries(entry.nestedOptions)) {
-      for (const field of fields) {
-        if (mainRows.some((r) => r[0]?.includes(`>${escapeHtml(field.name)}<`))) continue;
-        mainRows.push([
-          `<code class="code-inline">${escapeHtml(field.name)}</code>`,
-          typeCode(field.type),
-          defaultCell(field.defaultValue),
-          [escapeHtml(field.description), field.values.length ? `Values: ${field.values.map((v) => escapeHtml(v)).join(" | ")}.` : ""].filter(Boolean).join(" "),
-        ]);
+    if (subRows.length) {
+      const earlyRows = normalRows.filter((row) => row.tier <= PROP_TIERS.children);
+      const lateRows = normalRows.filter((row) => row.tier > PROP_TIERS.children);
+      if (earlyRows.length) {
+        groups.push(group("Props", table(tableHead, earlyRows.map(renderOrderedRow))));
       }
-    }
+      const blocks = subRows.map((row) => {
+        const sub = row.field as FrameworkSubcomponent;
+        const subPropRows = propRows(component, framework, sub.props ?? []);
+        return `<div class="stack">\n<p class="body"><strong>${escapeHtml(sub.name)}</strong> <span class="badge">Component</span> <span class="caption">${escapeHtml(sub.description)}</span></p>\n${subPropRows.length ? table(tableHead, subPropRows) : ""}\n</div>`;
+      });
+      groups.push(group("Children and subcomponents", blocks.join("\n")));
+      if (lateRows.length) {
+        groups.push(group("Advanced props and events", table(tableHead, lateRows.map(renderOrderedRow))));
+      }
+    } else if (normalRows.length) {
+      groups.push(group("Props", table(tableHead, normalRows.map(renderOrderedRow))));
     }
   }
 
-  if (mainRows.length) groups.push(group("Props", table(["Name", "Type", "Default", "Description"], mainRows)));
+  if (framework === "vanilla") {
+    if (component !== "Chart" && entry.options.length) {
+      groups.push(group("Options", optionTable(entry.options)));
+    }
+  }
 
   if (component === "Chart" && chartDocs) {
-    const knownNames = new Set(mainRows.map((row) => /<code class="code-inline">([^<]+)<\/code>/.exec(row[0] ?? "")?.[1]).filter(Boolean));
-    const optionRows = chartDocs.config
-      .filter((field) => !knownNames.has(field.name))
-      .map((field) => [
-        `<code class="code-inline">${escapeHtml(field.name)}</code>${field.optional ? "" : ' <span class="badge">required</span>'}`,
-        typeCode(field.type),
-        defaultCell(field.defaultValue),
-        escapeHtml(field.description),
-      ]);
-    if (optionRows.length) {
-      groups.push(group("Chart options", table(["Option", "Type", "Default", "Description"], optionRows)));
-    }
+    const geometryNames = new Set(chartDocs.geometry.map((field) => field.name));
+    const optionRows = optionTable(chartDocs.config.filter((field) => !geometryNames.has(field.name)));
+    groups.push(group("Chart options", optionRows));
 
     const geometryRows = chartDocs.geometry.map((field) => [
       `<code class="code-inline">${escapeHtml(field.name)}</code>`,
@@ -462,14 +462,54 @@ export const apiSection = (component: string): string => {
     }
   }
 
-  if (component === "Field" && framework !== "vanilla") {
-    const fgRows = [[
-      `<code class="code-inline">children</code>`,
-      typeCode(framework === "react" ? "ReactNode" : "Snippet"),
+  if (framework === "vanilla") {
+    if (entry.jsApi.length) {
+      const methodRows = entry.jsApi.map((method) => [
+        `<code class="code-inline">${escapeHtml(method.name)}</code>`,
+        typeCode(method.type ?? ""),
+        escapeHtml(method.description ?? ""),
+      ]);
+      groups.push(group("Methods", table(["Method", "Signature", "Description"], methodRows)));
+    }
+    if (entry.coreEvents.length) {
+      const eventRows = entry.coreEvents.map((name) => [
+        `<code class="code-inline">${escapeHtml(name)}</code>`,
+        `<span class="caption">Custom event dispatched from the component element.</span>`,
+      ]);
+      groups.push(group("Events", table(["Event", "Description"], eventRows)));
+    }
+  }
+
+  if (entry.classes.length) {
+    const classRows = entry.classes.map((entryClass) => [
+      `<code class="code-inline">.${escapeHtml(entryClass.name)}</code>`,
+      typeCode("class"),
       defaultCell("-"),
-      "Fields rendered inside the group.",
-    ]];
-    groups.push(group("FieldGroup", table(["Name", "Type", "Default", "Description"], fgRows)));
+      escapeHtml(entryClass.description),
+    ]);
+    groups.push(group("CSS classes", table(tableHead, classRows)));
+  }
+
+  if (entry.dataAttributes.length) {
+    const attrRows = entry.dataAttributes.map((attr) => [
+      `<code class="code-inline">${escapeHtml(attr.name)}</code>`,
+      typeCode("attribute"),
+      defaultCell(attr.defaultValue),
+      attr.values.length ? `Values: ${attr.values.map((v) => escapeHtml(v)).join(" | ")}` : "",
+    ]);
+    groups.push(group("Data attributes", table(tableHead, attrRows)));
+  }
+
+  const excludedVars = framework === "vanilla" ? {} : CORE_TABLE_EXCLUSIONS[component] ?? {};
+  const vars = entry.cssVars.filter((cssVar) => !(cssVar.name in excludedVars));
+  if (vars.length) {
+    const varRows = vars.map((cssVar) => [
+      `<code class="code-inline">${escapeHtml(cssVar.name)}</code>`,
+      typeCode("CSS var"),
+      defaultCell(cssVar.value),
+      "",
+    ]);
+    groups.push(group("CSS variables", table(tableHead, varRows)));
   }
 
   return `<div class="stack stack-gap-8">\n<div class="stack stack-gap-4">\n${header.join("\n")}\n</div>${groups.length ? `\n<div class="stack stack-gap-8">\n${groups.join("\n")}\n</div>` : ""}\n</div>`;

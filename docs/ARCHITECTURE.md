@@ -95,7 +95,9 @@ not copied to `dist`.
 |---|---|
 | `npm run dev` | Serves the catalog with hot reload |
 | `npm run check` | Validates tokens, locale and types |
-| `npm test` | Rebuilds, runs `check-web`, then the browser suite in `tests/` |
+| `npm test` | Rebuilds, checks the API freeze fingerprint, then runs the browser suite in `tests/` |
+| `npm run build:api` | Regenerates `apps/docs/src/api*.json` from sources |
+| `npm run api:freeze` | Checks the frozen API hashes; `npm run api:freeze -- update` refreshes them after review |
 | `npm run build` | Regenerates every artifact and asserts computed sizes in a browser |
 | `npm run export` | Produces PDF and PNG from the built catalog |
 | `npm run png` | Produces social post PNGs (2048x1152, both themes) from `ports/png/` templates |
