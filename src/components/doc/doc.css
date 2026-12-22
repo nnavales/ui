@@ -23,6 +23,14 @@
     page-break-inside: avoid;
 }
 
+.doc-figure > .chart-card,
+.doc-figure > .chart,
+.doc-figure > .mermaid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    max-inline-size: 100%;
+}
+
 .doc-chart-legend {
     display: flex;
     flex-wrap: wrap;

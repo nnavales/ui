@@ -128,7 +128,15 @@ const CATALOG = {
  lineStyle: { color, width: 2.5 },
  itemStyle: { color, borderWidth: 0 },
  emphasis: { focus: "series" },
- 
+ ...((data as { endLabels?: boolean }).endLabels && (data.series || []).length > 1
+  ? {
+   endLabel: {
+    show: true,
+    distance: 8,
+    formatter: (params: { value?: unknown }) => `${s.name ?? ""} ${params.value ?? ""}`.trim(),
+   },
+  }
+  : {}),
  };
  }),
  });
