@@ -2,14 +2,13 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: ./bump.sh <patch|minor|major|x.y.z> <npm-otp>"
+  echo "Usage: ./bump.sh <patch|minor|major|x.y.z>"
   echo "Bumps version, builds, pushes git+tags, and publishes to npm."
 }
 
 BUMP="${1:-}"
-OTP="${2:-}"
 
-if [[ -z "$BUMP" || -z "$OTP" ]]; then
+if [[ -z "$BUMP" ]]; then
   usage
   exit 1
 fi
@@ -22,4 +21,4 @@ fi
 npm run build
 npm version "$BUMP"
 git push origin master --follow-tags
-npm publish --otp="$OTP"
+npm publish --access public
