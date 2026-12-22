@@ -69,6 +69,12 @@
     font-size: var(--text-sm);
     font-weight: var(--font-semibold);
     line-height: var(--leading-tight);
+    text-align: center;
+}
+
+.doc-section .caption,
+.doc-header .caption {
+    text-align: center;
 }
 
 .doc-image {
