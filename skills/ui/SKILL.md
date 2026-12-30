@@ -1,5 +1,5 @@
 ---
-name: ui-library
+name: ui
 description: Build web and desktop UI with the local @nnavales/ui design system (Vanilla, React, Svelte). Use when creating pages, screens, components, forms, dashboards, or app UI with @nnavales/ui, or when the user asks how to use a @nnavales/ui component.
 ---
 

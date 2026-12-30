@@ -1,5 +1,5 @@
 ---
-name: ui-library-png
+name: ui-png
 description: Generate PNG images with @nnavales/ui's PNG export pipeline. Use when the user asks to create a social post image, chart image, OG image, poster, or export a @nnavales/ui PNG template to PNG.
 ---
 

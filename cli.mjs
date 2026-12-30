@@ -174,7 +174,7 @@ function installSkillTo(name, targetRoot, force) {
     return;
   }
   cpSync(src, dest, { recursive: true, force: true });
-  if (name === "ui-library") {
+  if (name === "ui") {
     const contextRoot = resolve(dest, "context");
     mkdirSync(resolve(contextRoot, "components"), { recursive: true });
     mkdirSync(resolve(contextRoot, "recipes"), { recursive: true });
@@ -182,7 +182,7 @@ function installSkillTo(name, targetRoot, force) {
     cpSync(resolve(ROOT, "docs/components"), resolve(contextRoot, "components"), { recursive: true, force: true });
     cpSync(resolve(ROOT, "docs/recipes"), resolve(contextRoot, "recipes"), { recursive: true, force: true });
   }
-  if (name === "ui-library-png") {
+  if (name === "ui-png") {
     const contextRoot = resolve(dest, "context");
     mkdirSync(resolve(contextRoot, "png/templates"), { recursive: true });
     mkdirSync(resolve(contextRoot, "examples"), { recursive: true });
@@ -190,7 +190,7 @@ function installSkillTo(name, targetRoot, force) {
     cpSync(resolve(ROOT, "docs/PNG.md"), resolve(contextRoot, "PNG.md"));
     cpSync(resolve(ROOT, "ports/png/examples"), resolve(contextRoot, "examples"), { recursive: true, force: true });
   }
-  if (name === "ui-library-pdf") {
+  if (name === "ui-pdf") {
     const contextRoot = resolve(dest, "context");
     mkdirSync(resolve(contextRoot, "pdf"), { recursive: true });
     cpSync(resolve(ROOT, "docs/pdf"), resolve(contextRoot, "pdf"), { recursive: true, force: true });
