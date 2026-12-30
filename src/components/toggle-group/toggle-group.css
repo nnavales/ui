@@ -22,9 +22,9 @@
     background: var(--press);
     box-shadow: var(--edge);
     transition:
-        transform 220ms var(--ease-out),
-        width 220ms var(--ease-out),
-        height 220ms var(--ease-out),
+        transform var(--duration-normal) var(--ease-out),
+        width var(--duration-normal) var(--ease-out),
+        height var(--duration-normal) var(--ease-out),
         opacity var(--duration-fast) var(--ease-out);
     pointer-events: none;
 }

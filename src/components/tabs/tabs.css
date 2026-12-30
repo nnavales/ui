@@ -50,7 +50,7 @@
     justify-content: center;
     min-width: calc(var(--u) * 4);
     padding: 0 var(--spacing-1);
-    border-radius: var(--radius-pill, 999px);
+    border-radius: var(--radius-full);
     font-size: var(--text-xs);
     line-height: 1.4;
     color: var(--muted-foreground);
@@ -117,7 +117,7 @@
     display: none;
     height: calc(var(--u) * 0.5);
     background: var(--foreground);
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     transition: transform var(--duration-fast) var(--ease-out), width var(--duration-fast) var(--ease-out);
     pointer-events: none;
 }
