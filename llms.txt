@@ -109,6 +109,7 @@ import { Button, Dialog, Select } from "@nnavales/ui/react";
 - [Pagination](docs/components/pagination.md): Use Pagination to move through a long list of pages or results.
 - [Sidebar](docs/components/sidebar.md): Use Sidebar to give an application a persistent navigation shell.
 - [NavigationMenu](docs/components/navigation-menu.md): Use NavigationMenu for the primary navigation of a site or application shell.
+- [Header](docs/components/header.md): Use Header for the top bar of a site or app, with branding, navigation, and actions.
 
 ### 5 · Overlays
 

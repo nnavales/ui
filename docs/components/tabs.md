@@ -72,11 +72,11 @@ import { Tabs } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 | `create` | `(options?: TabsOptions) => HTMLElement` | Creates a detached element from options. |
-| `mount` | `(container: HTMLElement \| null, options?: TabsOptions) => ElementController<TabsController> \| null` | Mounts a component into a container. |
+| `mount` | `(container: HTMLElement \| null, options?: TabsOptions) => TabsController \| null` | Mounts a component into a container. |
 
 #### Events
 
@@ -90,11 +90,11 @@ import { Tabs } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` (required) | Prop | `readonly TabsItem[]` | - | Tabs to render. Each item: { value, label, content?, count?, disabled? }. |
-| `value` | Prop | `string` | - | Controlled active tab value. |
-| `defaultValue` | Prop | `string` | - | Initial active tab when uncontrolled. |
-| `onValueChange` | Event | `(detail: TabsChangeDetail) => void` | - | Fires when the active tab changes. |
-| `listLabel` | Prop | `string` | - | Accessible label for the tab list. |
+| `items` (required) | Prop | `readonly TabsItem[]` | - | Items to render. |
+| `value` | Prop | `string` | - | Controlled active value. |
+| `defaultValue` | Prop | `string` | - | Initial value when uncontrolled. |
+| `onValueChange` | Event | `(detail: TabsChangeDetail) => void` | - | Fires when the value changes. |
+| `listLabel` | Prop | `string` | - | Accessible name for the tab list. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -103,11 +103,11 @@ import { Tabs } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` (required) | Prop | `readonly TabsItem[]` | - | Tabs to render. Each item: { value, label, content?, count?, disabled? }. |
-| `value` | Prop | `string` | - | Controlled active tab value. |
-| `defaultValue` | Prop | `string` | - | Initial active tab when uncontrolled. |
-| `onValueChange` | Event | `(detail: TabsChangeDetail) => void` | - | Fires when the active tab changes. |
-| `listLabel` | Prop | `string` | - | Accessible label for the tab list. |
+| `items` (required) | Prop | `readonly TabsItem[]` | - | Items to render. |
+| `value` | Prop | `string` | - | Controlled active value. |
+| `defaultValue` | Prop | `string` | - | Initial value when uncontrolled. |
+| `onValueChange` | Event | `(detail: TabsChangeDetail) => void` | - | Fires when the value changes. |
+| `listLabel` | Prop | `string` | - | Accessible name for the tab list. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

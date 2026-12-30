@@ -33,7 +33,7 @@
     line-height: 1;
     color: var(--muted-foreground);
     background: transparent;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: var(--radius);
     box-shadow: var(--edge);
     outline: none;

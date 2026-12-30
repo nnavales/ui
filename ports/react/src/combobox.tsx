@@ -15,6 +15,7 @@ export type ComboboxProps = Omit<HTMLAttributes<HTMLDivElement>, "className"> & 
   disabled?: boolean;
   size?: "sm" | "lg";
   placeholder?: string;
+  emptyText?: string;
   /** Controlled value. String for single, string[] for multiple. */
   value?: string | string[] | null;
   defaultValue?: string | string[] | null;
@@ -44,6 +45,7 @@ export const Combobox = forwardRef<
     disabled = false,
     size,
     placeholder,
+    emptyText,
     value,
     defaultValue,
     inputProps,
@@ -94,6 +96,7 @@ export const Combobox = forwardRef<
       ref={hostRef}
       className={cx("combobox", size === "sm" ? "combobox-sm" : size === "lg" ? "combobox-lg" : undefined, className)}
       data-multiple={multiple || undefined}
+      data-empty-text={emptyText}
       aria-disabled={disabled || undefined}
       {...rest}
     >

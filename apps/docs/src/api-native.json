@@ -8640,8 +8640,8 @@
         "svelte": {
           "component": "Separator",
           "props": {},
-          "children": null,
-          "code": "<script>\n  import { Separator } from \"@nnavales/ui/svelte\";\n</script>\n\n<Separator />"
+          "children": "Content",
+          "code": "<script>\n  import { Separator } from \"@nnavales/ui/svelte\";\n</script>\n\n<Separator>Content</Separator>"
         }
       },
       {
@@ -8669,8 +8669,8 @@
             "orientation": "vertical",
             "style": "min-block-size: calc(var(--u) * 6);"
           },
-          "children": null,
-          "code": "<script>\n  import { Separator } from \"@nnavales/ui/svelte\";\n</script>\n\n<Separator orientation=\"vertical\" />"
+          "children": "Content",
+          "code": "<script>\n  import { Separator } from \"@nnavales/ui/svelte\";\n</script>\n\n<Separator orientation=\"vertical\">Content</Separator>"
         }
       }
     ],
@@ -10379,6 +10379,29 @@
           },
           "children": "Grid items",
           "code": "<script>\n  import { Grid, Badge } from \"@nnavales/ui/svelte\";\n</script>\n\n<Grid maxColumns={4}>\n  <Badge>One</Badge>\n  <Badge>Two</Badge>\n</Grid>"
+        }
+      }
+    ],
+    "Header": [
+      {
+        "id": "base",
+        "title": "Header",
+        "kind": "base",
+        "vanilla": {
+          "html": "<header class=\"header\">\n  <div class=\"header-inner\">\n    <div class=\"header-start\">\n      <a class=\"header-logo\" href=\"#\" aria-label=\"Home\"><span class=\"header-logo-mark\"></span></a>\n    </div>\n    <div class=\"header-center\">\n      <nav class=\"header-nav\" aria-label=\"Primary\">\n        <a class=\"header-link\" href=\"#\">Products</a>\n        <a class=\"header-link\" href=\"#\">Solutions</a>\n        <a class=\"header-link\" href=\"#\">Pricing</a>\n      </nav>\n      <span class=\"header-separator\" aria-hidden=\"true\"></span>\n      <nav class=\"header-nav\" aria-label=\"Secondary\">\n        <a class=\"header-link header-link-external\" href=\"#\">GitHub\n          <svg class=\"header-link-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg>\n        </a>\n        <a class=\"header-link header-link-external\" href=\"#\">Contact\n          <svg class=\"header-link-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg>\n        </a>\n      </nav>\n    </div>\n    <div class=\"header-end\">\n      <button class=\"header-icon-btn\" type=\"button\" aria-label=\"Open menu\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>\n      </button>\n    </div>\n  </div>\n</header>",
+          "code": "<header class=\"header\">\n  <div class=\"header-inner\">\n    <div class=\"header-start\">\n      <a class=\"header-logo\" href=\"#\" aria-label=\"Home\"><span class=\"header-logo-mark\"></span></a>\n    </div>\n    <div class=\"header-center\">\n      <nav class=\"header-nav\" aria-label=\"Primary\">\n        <a class=\"header-link\" href=\"#\">Products</a>\n        <a class=\"header-link\" href=\"#\">Solutions</a>\n        <a class=\"header-link\" href=\"#\">Pricing</a>\n      </nav>\n      <span class=\"header-separator\" aria-hidden=\"true\"></span>\n      <nav class=\"header-nav\" aria-label=\"Secondary\">\n        <a class=\"header-link header-link-external\" href=\"#\">GitHub\n          <svg class=\"header-link-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg>\n        </a>\n        <a class=\"header-link header-link-external\" href=\"#\">Contact\n          <svg class=\"header-link-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg>\n        </a>\n      </nav>\n    </div>\n    <div class=\"header-end\">\n      <button class=\"header-icon-btn\" type=\"button\" aria-label=\"Open menu\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>\n      </button>\n    </div>\n  </div>\n</header>"
+        },
+        "react": {
+          "component": "Header",
+          "props": {},
+          "children": null,
+          "code": "import { Header, HeaderIconButton, HeaderLink, HeaderLogo, HeaderNav, HeaderSeparator } from \"@nnavales/ui/react\";\n\n<Header\n  start={<HeaderLogo href=\"/\" aria-label=\"Home\" />}\n  end={\n    <HeaderIconButton aria-label=\"Open menu\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\">\n        <path d=\"M4 6h16M4 12h16M4 18h16\" />\n      </svg>\n    </HeaderIconButton>\n  }\n>\n  <HeaderNav aria-label=\"Primary\">\n    <HeaderLink href=\"#\">Products</HeaderLink>\n    <HeaderLink href=\"#\">Solutions</HeaderLink>\n    <HeaderLink href=\"#\">Pricing</HeaderLink>\n  </HeaderNav>\n  <HeaderSeparator />\n  <HeaderNav aria-label=\"Secondary\">\n    <HeaderLink href=\"#\" external>GitHub</HeaderLink>\n  </HeaderNav>\n</Header>"
+        },
+        "svelte": {
+          "component": "Header",
+          "props": {},
+          "children": null,
+          "code": "<script>\n  import { Header, HeaderIconButton, HeaderLink, HeaderLogo, HeaderNav, HeaderSeparator } from \"@nnavales/ui/svelte\";\n</script>\n\n<Header>\n  {#snippet start()}\n    <HeaderLogo href=\"/\" aria-label=\"Home\" />\n  {/snippet}\n\n  <HeaderNav aria-label=\"Primary\">\n    <HeaderLink href=\"#\">Products</HeaderLink>\n    <HeaderLink href=\"#\">Solutions</HeaderLink>\n    <HeaderLink href=\"#\">Pricing</HeaderLink>\n  </HeaderNav>\n  <HeaderSeparator />\n  <HeaderNav aria-label=\"Secondary\">\n    <HeaderLink href=\"#\" external>GitHub</HeaderLink>\n  </HeaderNav>\n\n  {#snippet end()}\n    <HeaderIconButton aria-label=\"Open menu\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16M4 12h16M4 18h16\"/></svg>\n    </HeaderIconButton>\n  {/snippet}\n</Header>"
         }
       }
     ],

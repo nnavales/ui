@@ -33,6 +33,7 @@ export type ControlChangeDetail = {
 };
 export type ChartCardOptions = ChartGeometry & {
  title?: string;
+ titleAlign?: "left" | "center";
  description?: string;
  legend?: boolean;
  expand?: boolean;
@@ -98,7 +99,8 @@ function controlField(control: HTMLElement): HTMLElement {
 
 function headerMarkup(options: ChartCardOptions | undefined, buttonClass = "", lang: "en" | "es" = "en"): string {
  const h = options || {};
- const title = h.title ? `<h3 class="chart-card-title">${escapeHtml(h.title)}</h3>` : "";
+ const titleStyle = h.titleAlign === "center" ? ' style="text-align:center"' : "";
+ const title = h.title ? `<h3 class="chart-card-title"${titleStyle}>${escapeHtml(h.title)}</h3>` : "";
  const description = h.description ? `<p class="chart-card-desc">${escapeHtml(h.description)}</p>` : "";
  const legend = h.legend ? '<div class="chart-card-legend"></div>' : "";
  const expand = h.expand
@@ -509,7 +511,10 @@ export function open(options?: ChartCardOptions): void {
  close();
  modalOptions.set(modal, o);
  const title = query<HTMLElement>(modal, ".chart-card-title");
- if (title) title.textContent = o.title || "";
+ if (title) {
+  title.textContent = o.title || "";
+  title.style.textAlign = o.titleAlign === "center" ? "center" : "";
+ }
  const desc = query<HTMLElement>(modal, ".chart-card-desc");
  if (desc) desc.textContent = o.description || "";
  Modal.open(modal, o.trigger);
@@ -526,7 +531,10 @@ export function update(patch: Partial<ChartCardOptions> | undefined): void {
  const next: ChartCardOptions = Object.assign({}, modalOptions.get(modal) || {}, patch);
  modalOptions.set(modal, next);
  const title = query<HTMLElement>(modal, ".chart-card-title");
- if (title) title.textContent = next.title || "";
+ if (title) {
+  title.textContent = next.title || "";
+  title.style.textAlign = next.titleAlign === "center" ? "center" : "";
+ }
  const desc = query<HTMLElement>(modal, ".chart-card-desc");
  if (desc) desc.textContent = next.description || "";
 

@@ -81,6 +81,8 @@ export type ChartControl = {
 export type ChartCommonOptions = {
  /** Card title. Passing it (or any other chrome option) adds the card header. */
  title?: string;
+ /** Title alignment. Default: left. */
+ titleAlign?: "left" | "center";
  description?: string;
  /** Render the interactive legend strip. */
  legend?: boolean;
@@ -811,6 +813,7 @@ function toCardOptions(config: ChartConfig, state: { config: ChartConfig }): Cha
  const common: ChartCardOptions = {
  ...geometryOf(config),
  title: config.title,
+ titleAlign: config.titleAlign,
  description: config.description,
  legend: config.legend,
  expand: config.expand,

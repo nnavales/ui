@@ -131,7 +131,7 @@ const orderedNames = (component, framework, entry) => {
 
 describe("llms docs: generated artifacts", () => {
   it("contains one page per component and the four recipes", () => {
-    assert.equal(COMPONENTS.length, 61);
+    assert.equal(COMPONENTS.length, 62);
     const componentFiles = listMd("docs/components");
     const recipeFiles = listMd("docs/recipes");
     assert.deepEqual(componentFiles, COMPONENTS.map((name) => `${slugify(name)}.md`).sort());
@@ -216,7 +216,7 @@ describe("llms docs: generated artifacts", () => {
           }
         }
         if (block.lang === "tsx" || block.lang === "svelte" || block.lang === "js") {
-          for (const m of block.code.matchAll(/import\s*\{([^}]+)\}\s*from\s*"@nnavales/ui[^"]*"/g)) {
+          for (const m of block.code.matchAll(/import\s*\{([^}]+)\}\s*from\s*"@nnavales\/ui[^"]*"/g)) {
             for (const part of m[1].split(",")) {
               const token = part.trim().split(/\s+as\s+/)[0].trim();
               if (!token || token === "type") continue;

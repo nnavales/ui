@@ -1,7 +1,6 @@
 # ToggleGroup
 
-Single-select toggle group. The engine owns `aria-pressed` after
-mount.
+Single-select toggle group. The engine owns `aria-pressed` after mount.
 
 ## When to use
 
@@ -71,8 +70,8 @@ import { ToggleGroup } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events

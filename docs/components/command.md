@@ -1,8 +1,6 @@
 # Command
 
-Command palette list with local filtering. Rendered in its canonical
-search and list structure so the engine moves no nodes. Intended to
-live inside `Modal` or `Dialog`, which the engine closes on action.
+Command palette list with local filtering. Rendered in its canonical search and list structure so the engine moves no nodes. Intended to live inside `Modal` or `Dialog`, which the engine closes on action.
 
 ## When to use
 
@@ -75,8 +73,8 @@ import { Command } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events
@@ -87,32 +85,84 @@ import { Command } from "@nnavales/ui/react";
 
 ### React
 
-#### Props and events
+#### Props
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` | Prop | `Array<{ value: string; label: ReactNode; disabled?: boolean }>` | - | Flat list items. |
-| `placeholder` | Prop | `string` | - | Search input placeholder. |
-| `onAction` | Event | `(detail: { value: string }) => void` | - | Fires when an item is selected. |
-| `groups` | Prop | `Array<{ label?: ReactNode; items: CommandItemData[] }>` | - | Grouped list items. |
-| `emptyText` | Prop | `string` | `"No results found."` | Text shown when no items match. |
+| `items` | Prop | `readonly CommandItemData[]` | - | Flat entries rendered into the list. Ignored when are provided. |
+| `placeholder` | Prop | `string` | - | Placeholder text. |
+| `onAction` | Event | `(detail: CommandActionDetail) => void` | - | Fires when an action is selected. |
+| `groups` | Prop | `readonly CommandGroupData[]` | - | Grouped entries rendered into the list. Ignored when are provided. |
+| `emptyText` | Prop | `string` | - | Text shown when there are no results. |
 | `footer` | Slot | `ReactNode` | - | Footer content. |
 | `children` | Slot | `ReactNode` | - | Custom list content (takes precedence over items and groups). |
+
+#### Children and subcomponents
+
+#### CommandEntry
+
+Single command entry for compositional use.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` (required) | Prop | `string` | - | Action value reported on selection. |
+| `disabled` | Prop | `boolean` | `false` | Disables selection. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### CommandGroup
+
+Group wrapper for command entries.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | Prop | `ReactNode` | - | Group heading label. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
 
-#### Props and events
+#### Props
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` | Prop | `Array<{ value: string; label: Snippet \| string; disabled?: boolean }>` | - | Flat list items. |
-| `placeholder` | Prop | `string` | - | Search input placeholder. |
-| `onAction` | Event | `(detail: { value: string }) => void` | - | Fires when an item is selected. |
-| `groups` | Prop | `Array<{ label?: Snippet \| string; items: CommandItemData[] }>` | - | Grouped list items. |
-| `emptyText` | Prop | `string` | `"No results found."` | Text shown when no items match. |
+| `items` | Prop | `readonly CommandItemData[]` | - | Flat entries rendered into the list. Ignored when are provided. |
+| `placeholder` | Prop | `string` | - | Placeholder text. |
+| `onAction` | Event | `(detail: CommandActionDetail) => void` | - | Fires when an action is selected. |
+| `groups` | Prop | `readonly CommandGroupData[]` | - | Grouped entries rendered into the list. Ignored when are provided. |
+| `emptyText` | Prop | `string` | - | Text shown when there are no results. |
 | `footer` | Slot | `Snippet` | - | Footer content. |
 | `children` | Slot | `Snippet` | - | Custom list content (takes precedence over items and groups). |
+
+#### Children and subcomponents
+
+#### CommandEntry
+
+Single command entry for compositional use.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` (required) | Prop | `string` | - | Action value reported on selection. |
+| `disabled` | Prop | `boolean` | `false` | Disables selection. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### CommandGroup
+
+Group wrapper for command entries.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | Prop | `Snippet` | - | Group heading label. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

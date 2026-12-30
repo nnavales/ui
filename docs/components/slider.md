@@ -1,7 +1,6 @@
 # Slider
 
-Slider whose track, fill and thumbs are built by the engine inside
-an empty host. Pass one value for a single thumb, or an array for a range (multiple thumbs).
+Slider whose track, fill and thumbs are built by the engine inside an empty host. Pass one value for a single thumb, or an array for a range (multiple thumbs).
 
 ## When to use
 
@@ -54,8 +53,8 @@ import { Label, Slider } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events

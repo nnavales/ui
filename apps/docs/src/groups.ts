@@ -31,7 +31,7 @@ export const GROUPS: DocsGroup[] = [
     label: "4 · Structure and navigation",
     components: [
       "Card", "Item", "Table", "DataTable", "Attachment", "Accordion", "Tabs",
-      "Breadcrumb", "Pagination", "Sidebar", "NavigationMenu",
+      "Breadcrumb", "Pagination", "Sidebar", "NavigationMenu", "Header",
     ],
   },
   {

@@ -1,8 +1,6 @@
 # DatePicker
 
-Date picker whose trigger, popover and calendar are built by the
-engine inside an empty container. Structural prop changes rebuild
-the picker from scratch.
+Date picker whose trigger, popover and calendar are built by the engine inside an empty container. Structural prop changes rebuild the picker from scratch.
 
 ## When to use
 
@@ -65,12 +63,12 @@ import { DatePicker } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 | `format` | `(value: Date \| null \| undefined, pattern: string, locale: Language) => string` | Formats a date with the given pattern and locale. |
 | `create` | `(options?: DatePickerOptions) => HTMLElement` | Creates a detached element from options. |
-| `mount` | `(container: HTMLElement \| null, options?: DatePickerOptions) => ElementController<DatePickerController> \| null` | Mounts a component into a container. |
+| `mount` | `(container: HTMLElement \| null, options?: DatePickerOptions) => DatePickerController \| null` | Mounts a component into a container. |
 
 #### Events
 
@@ -84,14 +82,16 @@ import { DatePicker } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `value` | Prop | `string \| Date \| { start?: string \| Date \| null; end?: string \| Date \| null } \| null` | - | Selected value. |
-| `label` | Prop | `string` | - | Accessible label. |
-| `onValueChange` | Event | `(detail: { start: string \| null; end: string \| null; value: string }) => void` | - | Fires when the value changes. |
-| `mode` | Prop | `"single" \| "range"` | `"single"` | Selection mode. |
-| `format` | Prop | `string` | `"PPP"` | Display format. |
-| `min` | Prop | `string \| Date \| null` | - | Minimum selectable date. |
-| `max` | Prop | `string \| Date \| null` | - | Maximum selectable date. |
-| `presets` | Prop | `boolean` | `true` | Shows preset ranges. |
+| `value` | Prop | `ValueInput` | - | Controlled value. |
+| `defaultValue` | Prop | `ValueInput` | - | Initial value when uncontrolled. |
+| `label` | Prop | `string` | - | Accessible label or visible label text. |
+| `onValueChange` | Event | `(detail: PickerValue) => void` | - | Fires when the value changes. |
+| `mode` | Prop | `"single" \| "range"` | - | Selection mode. Values: single, range. |
+| `format` | Prop | `string` | - | Display format for the selected value. |
+| `min` | Prop | `string \| Date \| null` | - | Minimum allowed value. |
+| `max` | Prop | `string \| Date \| null` | - | Maximum allowed value. |
+| `locale` | Prop | `"en" \| "es"` | - | Locale used for labels and dates. Values: en, es. |
+| `presets` | Prop | `boolean` | `true` | Preset choices shown in the picker. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -100,14 +100,16 @@ import { DatePicker } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `value` | Prop | `string \| Date \| { start?: string \| Date \| null; end?: string \| Date \| null } \| null` | - | Selected value. |
-| `label` | Prop | `string` | - | Accessible label. |
-| `onValueChange` | Event | `(detail: { start: string \| null; end: string \| null; value: string }) => void` | - | Fires when the value changes. |
-| `mode` | Prop | `"single" \| "range"` | `"single"` | Selection mode. |
-| `format` | Prop | `string` | `"PPP"` | Display format. |
-| `min` | Prop | `string \| Date \| null` | - | Minimum selectable date. |
-| `max` | Prop | `string \| Date \| null` | - | Maximum selectable date. |
-| `presets` | Prop | `boolean` | `true` | Shows preset ranges. |
+| `value` | Prop | `ValueInput` | - | Controlled value. |
+| `defaultValue` | Prop | `ValueInput` | - | Initial value when uncontrolled. |
+| `label` | Prop | `string` | - | Accessible label or visible label text. |
+| `onValueChange` | Event | `(detail: PickerValue) => void` | - | Fires when the value changes. |
+| `mode` | Prop | `"single" \| "range"` | - | Selection mode. Values: single, range. |
+| `format` | Prop | `string` | - | Display format for the selected value. |
+| `min` | Prop | `string \| Date \| null` | - | Minimum allowed value. |
+| `max` | Prop | `string \| Date \| null` | - | Maximum allowed value. |
+| `locale` | Prop | `"en" \| "es"` | - | Locale used for labels and dates. Values: en, es. |
+| `presets` | Prop | `boolean` | `true` | Preset choices shown in the picker. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

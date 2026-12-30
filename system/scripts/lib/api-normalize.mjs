@@ -221,22 +221,66 @@ function defaultDescription(name) {
 function cleanDescription(description) {
   if (!description) return "";
   return String(description)
-    .replace(/\s*Synced through the engine controller when changed\./g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*Synced through the engine(?:\s+controller)? when changed\.?/gi, "")
     .replace(/Called when the value changes through the controller\./g, "Called when the value changes.")
     .replace(/\s*Bindable engine controller\./g, "")
     .replace(/\s*Bindable controller\./g, "")
+    .replace(/\s*The ref exposes (?:the engine controller|the same handle as `[^`]+`)\.?/gi, "")
+    .replace(/\s*That keeps StrictMode remounts from stacking duplicate grids\.?/gi, "")
+    .replace(/,\s*as the vanilla stories do,?\s*/gi, " ")
+    .replace(/\s*composed from the `[^`]+` parts in this file\.?/gi, ".")
+    .replace(/\s*Imperative helpers from the engine, for non-JSX construction\. Prefer the components in JSX\.?/gi, "")
     .replace(/\s*Props:\s*`[^`]*`(?:,\s*`[^`]*`)*\.?/gi, "")
     .replace(new RegExp("[`\\s]*\\b(?:className|class|children|controller)\\b[`\\s,]*", "g"), " ")
     .replace(/\s+\./g, ".")
+    .replace(/\.{2,}/g, ".")
     .replace(/\s{2,}/g, " ")
     .trim();
 }
 
+function extractLiteralValues(type) {
+  if (!type || typeof type !== "string") return [];
+  const trimmed = type.trim();
+  const parts = trimmed.split("|").map((p) => p.trim()).filter(Boolean);
+  if (parts.length < 2) return [];
+  if (!parts.every((p) => /^"[^"]+"$/.test(p) || /^'[^']+'$/.test(p))) return [];
+  return [...new Set(parts.map((p) => p.slice(1, -1)))];
+}
+
 // --- subcomponents ----------------------------------------------------------
 
+const NO_CLASS_SUBCOMPONENTS = new Set(["SidebarGroup"]);
+
 const SUBCOMPONENT_SPECS = {
+  Avatar: [
+    ["AvatarGroup", "Overlapping row of avatars.", []],
+    ["AvatarMore", "Trailing \"+N\" tile inside an `AvatarGroup`.", []],
+  ],
+  Combobox: [
+    ["ComboboxItem", "Selectable option item.", [
+      { name: "value", type: "string", optional: false, description: "Option value." },
+      { name: "selected", type: "boolean", defaultValue: "false", description: "Marks the item as selected." },
+      { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables selection." },
+    ]],
+    ["ComboboxGroup", "Group wrapper for related items.", [
+      { name: "label", type: "ReactNode | Snippet", description: "Group heading label." },
+    ]],
+    ["ComboboxEmpty", "Empty state shown when no items match.", []],
+  ],
+  Command: [
+    ["CommandEntry", "Single command entry for compositional use.", [
+      { name: "value", type: "string", optional: false, description: "Action value reported on selection." },
+      { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables selection." },
+    ]],
+    ["CommandGroup", "Group wrapper for command entries.", [
+      { name: "label", type: "ReactNode | Snippet", description: "Group heading label." },
+    ]],
+  ],
+  Field: [
+    ["FieldGroup", "Stack for grouping related fields.", []],
+  ],
   Table: [
-    ["Table", "Root table element (`table`).", []],
     ["TableHeader", "Header section (`thead`).", []],
     ["TableBody", "Body section (`tbody`).", []],
     ["TableFooter", "Footer section (`tfoot`).", []],
@@ -250,7 +294,6 @@ const SUBCOMPONENT_SPECS = {
     ]],
   ],
   DataTable: [
-    ["DataTable", "Root data table. Supports sorting, selection, row actions and load-more handlers.", []],
     ["DataTableScroll", "Scrollable region wrapper.", [
       { name: "tabIndex", type: "number", defaultValue: "0", description: "Focusable scroll region index." },
       { name: "role", type: "string", defaultValue: '"region"', description: "Accessible role of the scroll region." },
@@ -259,8 +302,24 @@ const SUBCOMPONENT_SPECS = {
       { name: "icon", type: "boolean", defaultValue: "true", description: "Renders the sort glyph after the label." },
     ]],
   ],
+  Header: [
+    ["HeaderLogo", "Brand or logo link. Renders the default logo mark when no content is provided.", [
+      { name: "href", type: "string", description: "Link target." },
+    ]],
+    ["HeaderNav", "Navigation group wrapper.", [
+      { name: "aria-label", type: "string", defaultValue: '"Primary"', description: "Accessible label for the navigation group." },
+    ]],
+    ["HeaderLink", "Navigation link. `current` marks the active page; `external` adds the arrow.", [
+      { name: "href", type: "string", description: "Link target." },
+      { name: "current", type: "boolean", defaultValue: "false", description: "Marks the current page." },
+      { name: "external", type: "boolean", defaultValue: "false", description: "Marks the link as external and renders an arrow." },
+    ]],
+    ["HeaderSeparator", "Visual separator between navigation groups.", []],
+    ["HeaderIconButton", "Icon-only action button. Defaults to `type=\"button\"`.", [
+      { name: "aria-label", type: "string", description: "Accessible label for the button." },
+    ]],
+  ],
   Pagination: [
-    ["Pagination", "Root navigation element.", [{ name: "aria-label", type: "string", defaultValue: '"Pagination"', description: "Accessible label for the navigation." }]],
     ["PaginationContent", "List container (`ol`).", []],
     ["PaginationItem", "List item (`li`).", []],
     ["PaginationLink", "Page link or button.", [
@@ -273,9 +332,8 @@ const SUBCOMPONENT_SPECS = {
     ["PaginationEllipsis", "Ellipsis placeholder between pages.", []],
   ],
   Sidebar: [
-    ["Sidebar", "Root aside.", []],
     ["SidebarGroup", "Collapsible navigation group.", [
-      { name: "label", type: "ReactNode | Snippet", description: "Group label content." },
+      { name: "label", type: "ReactNode | Snippet", optional: false, description: "Group label content." },
       { name: "defaultExpanded", type: "boolean", defaultValue: "false", description: "Initial expanded state." },
     ]],
     ["SidebarLink", "Navigation link.", [
@@ -284,10 +342,6 @@ const SUBCOMPONENT_SPECS = {
     ]],
   ],
   NavigationMenu: [
-    ["NavigationMenu", "Root navigation menu.", [
-      { name: "indicator", type: "boolean", defaultValue: "false", description: "Renders the active-item indicator." },
-      { name: "onOpenChange", type: "(detail: NavigationMenuChangeDetail) => void", description: "Fires when open state changes." },
-    ]],
     ["NavigationMenuItem", "Menu item wrapper.", []],
     ["NavigationMenuTrigger", "Trigger button that opens a menu panel.", []],
     ["NavigationMenuContent", "Dropdown panel content.", []],
@@ -296,8 +350,29 @@ const SUBCOMPONENT_SPECS = {
       { name: "current", type: "boolean", defaultValue: "false", description: "Marks the current page." },
     ]],
   ],
+  DropdownMenu: [
+    ["DropdownMenuTrigger", "Default trigger button.", []],
+    ["DropdownMenuItem", "Menu item.", [
+      { name: "value", type: "string", description: "Action value reported on selection." },
+      { name: "destructive", type: "boolean", defaultValue: "false", description: "Applies destructive styling." },
+    ]],
+    ["DropdownMenuCheckboxItem", "Checkbox menu item.", [
+      { name: "value", type: "string", description: "Action value reported on selection." },
+      { name: "defaultChecked", type: "boolean", defaultValue: "false", description: "Initial checked state." },
+    ]],
+    ["DropdownMenuRadioGroup", "Group wrapper for radio menu items.", []],
+    ["DropdownMenuRadioItem", "Radio menu item.", [
+      { name: "value", type: "string", description: "Action value reported on selection." },
+      { name: "defaultChecked", type: "boolean", defaultValue: "false", description: "Initial checked state." },
+    ]],
+    ["DropdownMenuSub", "Submenu wrapper.", []],
+    ["DropdownMenuSubTrigger", "Trigger that opens a submenu.", [{ name: "value", type: "string", description: "Action value reported on selection." }]],
+    ["DropdownMenuSubContent", "Submenu content.", []],
+    ["DropdownMenuLabel", "Section label.", []],
+    ["DropdownMenuSeparator", "Separator between groups.", []],
+    ["DropdownMenuShortcut", "Keyboard shortcut hint.", []],
+  ],
   ContextMenu: [
-    ["ContextMenu", "Root context menu.", [{ name: "trigger", type: "ReactNode | Snippet", description: "Area that opens the menu on right click." }]],
     ["ContextMenuItem", "Menu item.", [
       { name: "value", type: "string", description: "Action value reported on selection." },
       { name: "destructive", type: "boolean", defaultValue: "false", description: "Applies destructive styling." },
@@ -319,16 +394,9 @@ const SUBCOMPONENT_SPECS = {
     ["ContextMenuShortcut", "Keyboard shortcut hint.", []],
   ],
   Carousel: [
-    ["Carousel", "Root carousel.", [
-      { name: "value", type: "number", description: "Controlled active index." },
-      { name: "defaultValue", type: "number", description: "Initial active index." },
-      { name: "perView", type: "number", defaultValue: "1", description: "Slides visible at once." },
-      { name: "spacing", type: "string", description: "Gap between slides." },
-    ]],
     ["CarouselItem", "Slide wrapper.", []],
   ],
   Resizable: [
-    ["ResizableGroup", "Group container.", [{ name: "vertical", type: "boolean", defaultValue: "false", description: "Stacks panels vertically." }]],
     ["ResizablePanel", "Panel.", [{ name: "defaultSize", type: "number", description: "Initial percentage size." }]],
     ["ResizableHandle", "Drag handle.", [{ name: "visible", type: "boolean", defaultValue: "true", description: "Shows the grip affordance." }]],
   ],
@@ -355,6 +423,11 @@ function isEventProp(prop) {
 function slotDescription(name, component) {
   if (component === "Avatar" && name === "children") {
     return "Initials or other fallback content when `imageSrc` is not set.";
+  }
+  if (component === "Header") {
+    if (name === "start") return "Brand or logo content.";
+    if (name === "end") return "Action controls.";
+    if (name === "children") return "Center navigation content.";
   }
   if (component === "Item") {
     if (name === "title") return "Item title.";
@@ -459,16 +532,18 @@ function normalizeProp(prop, component, framework, peerProp) {
   const source = candidates.map((text) => cleanDescription(text)).find(Boolean);
   const description = override ?? source ?? defaultDescription(prop.name);
   const type = PROP_TYPE_OVERRIDES[component]?.[prop.name] ?? prop.type ?? "";
+  const rawValues = PROP_VALUES_OVERRIDES[component]?.[prop.name] ??
+    (Array.isArray(prop.values) && prop.values.length ? prop.values : extractLiteralValues(type));
+  const defaultValue = (prop.defaultValue && prop.defaultValue !== "-")
+    ? prop.defaultValue
+    : (peerProp?.defaultValue && peerProp.defaultValue !== "-" ? peerProp.defaultValue : "-");
   return {
     name: prop.name,
     type,
     optional: prop.optional !== false,
-    defaultValue: prop.defaultValue ?? "-",
+    defaultValue,
     description,
-    values: [
-      ...(PROP_VALUES_OVERRIDES[component]?.[prop.name] ??
-        (Array.isArray(prop.values) ? prop.values : [])),
-    ],
+    values: [...rawValues],
   };
 }
 
@@ -514,22 +589,28 @@ function subcomponentsFor(component, framework) {
     type: "Component",
     description,
     props: [
-      ...props.map((prop) => ({
-        name: prop.name,
-        type: prop.type,
-        optional: prop.optional !== false,
-        defaultValue: prop.defaultValue ?? "-",
-        description: prop.description,
-        values: prop.values ?? [],
-      })),
-      ...(component === "Table"
+      ...props.map((prop) => {
+        const type = isSlotType(prop.type) ? slotTypeFor(framework) : prop.type;
+        const values = Array.isArray(prop.values) && prop.values.length
+          ? prop.values
+          : extractLiteralValues(type);
+        return {
+          name: prop.name,
+          type,
+          optional: prop.optional !== false,
+          defaultValue: prop.defaultValue ?? "-",
+          description: prop.description,
+          values,
+        };
+      }),
+      ...(!NO_CLASS_SUBCOMPONENTS.has(name)
         ? [{ name: classProp, type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes.", values: [] }]
         : []),
     ],
   }));
 }
 
-const SYNC_CHILDREN_EXCEPTIONS = new Set(["Spacer", "Toast", "Table"]);
+const SYNC_CHILDREN_EXCEPTIONS = new Set(["Spacer", "Toast"]);
 
 function normalizeFrameworkComponentInternal(component, framework, entry, peer) {
   const rawProps = [...(entry.props || [])];
@@ -678,8 +759,7 @@ export function normalizeFrameworkComponent(component, framework, entry, peer = 
     slots: normalized.slots,
     subcomponents: normalized.subcomponents,
   };
-  if (entry.cssOnly !== undefined) out.cssOnly = entry.cssOnly;
-  if (entry.controller !== undefined) out.controller = entry.controller;
+  if (entry.cssOnly === true) out.cssOnly = true;
   if (entry.chart) out.chart = entry.chart;
   return out;
 }
@@ -708,11 +788,12 @@ export const PUBLIC_ATTRIBUTE_RULES = {
   Accordion: ["data-multiple"],
   AmbientBackground: ["data-accent"],
   Breadcrumb: ["aria-current", "aria-hidden", "aria-label"],
+  Header: ["aria-current", "aria-hidden", "aria-label"],
   Calendar: ["data-calendar", "data-max", "data-min", "data-value"],
   Carousel: ["aria-current"],
   Chart: ["data-chart", "data-chart-config"],
   CodeBlock: ["data-line", "data-line-end"],
-  Combobox: ["data-multiple", "data-value"],
+  Combobox: ["data-empty-text", "data-multiple", "data-value"],
   Command: ["aria-disabled", "data-empty-text", "data-value"],
   ContextMenu: ["aria-disabled", "data-value"],
   DataTable: ["aria-sort", "data-action", "data-check", "data-id", "data-numeric", "data-options", "data-sort-key"],
@@ -738,6 +819,21 @@ export const PUBLIC_ATTRIBUTE_RULES = {
 export const PUBLIC_CLASS_RULES = {
   Accordion: ["accordion", "accordion-content", "accordion-item", "accordion-trigger"],
   AmbientBackground: ["hero", "ambient-background-content"],
+  Header: [
+    "header",
+    "header-center",
+    "header-end",
+    "header-icon-btn",
+    "header-inner",
+    "header-link",
+    "header-link-arrow",
+    "header-link-external",
+    "header-logo",
+    "header-logo-mark",
+    "header-nav",
+    "header-separator",
+    "header-start",
+  ],
   Attachment: ["attachment", "attachment-done", "attachment-error", "attachment-uploading", "attachment-actions", "attachment-content", "attachment-description", "attachment-media", "attachment-title", "attachment-trigger"],
   Avatar: ["avatar", "avatar-lg", "avatar-sm", "avatar-group", "avatar-more", "avatar-status"],
   Badge: ["badge", "badge-custom"],
@@ -802,6 +898,7 @@ export const PUBLIC_CLASS_RULES = {
 const PUBLIC_CSS_VAR_RULES = {
   Carousel: ["--carousel-per-view", "--carousel-spacing", "--height", "--width"],
   Chart: ["--height", "--width"],
+  Header: [],
   CodeBlock: ["--code-block-collapsed-height", "--code-block-padding"],
   DataTable: ["--height", "--width"],
   Dialog: ["--height", "--width"],
@@ -837,6 +934,10 @@ export const CORE_TABLE_EXCLUSIONS = {
   },
 };
 
+// Components whose parts are exposed as subcomponents, so the raw CSS
+// class table is omitted in favor of the component API.
+export const CLASS_TABLE_EXEMPTIONS = new Set(["Header"]);
+
 const INTERNAL_FIELDS = [
   "controllerApi",
   "tokensUsed",
@@ -859,6 +960,21 @@ const CLASS_DESCRIPTION_OVERRIDES = {
   Chart: {
     "chart-card": { kind: "Base", description: "Card container used when a chart is configured with header options." },
     "chart-canvas": { kind: "Part", description: "Canvas container filled by the chart engine." },
+  },
+  Header: {
+    "header": { kind: "Base", description: "Site header root." },
+    "header-inner": { kind: "Part", description: "Width-constrained inner layout." },
+    "header-start": { kind: "Layout", description: "Start slot for brand/logo." },
+    "header-center": { kind: "Layout", description: "Center slot for navigation." },
+    "header-end": { kind: "Layout", description: "End slot for actions." },
+    "header-logo": { kind: "Part", description: "Brand/logo link." },
+    "header-logo-mark": { kind: "Part", description: "Visual mark inside the logo." },
+    "header-nav": { kind: "Part", description: "Navigation group." },
+    "header-link": { kind: "Part", description: "Navigation link." },
+    "header-separator": { kind: "Part", description: "Visual separator between nav groups." },
+    "header-link-external": { kind: "Variant", description: "Marks a link as external." },
+    "header-link-arrow": { kind: "Part", description: "Arrow icon for an external link." },
+    "header-icon-btn": { kind: "Part", description: "Icon button action." },
   },
   Field: { "field-group": { kind: "Layout", description: "Stack for grouping related fields." } },
   Card: {
@@ -909,8 +1025,26 @@ function sortClassEntries(classes) {
   });
 }
 
+function simplifyJsApiType(type, component) {
+  return String(type ?? "")
+    .replace(/\s+/g, " ")
+    .replace(/ElementController<TController,\s*TElement>/g, "ComponentController")
+    .replace(/ElementController<(\w+Controller)(?:,\s*HTMLElement)?>/g, "$1")
+    .replace(/\bAmbientHost\b/g, "HTMLElement")
+    .replace(/\bAmbientComponent\b/g, "AmbientBackgroundController")
+    .replace(/\bRegistryCatalog\b/g, "Record<string, ChartPreset>")
+    .replace(/\bTokens\b/g, "Record<string, string>")
+    .replace(/\bToastTarget\b/g, "string")
+    .replace(/^typeof date$/, "CalendarDateHelpers")
+    .replace(/^typeof MONTHS$/, "Record<Language, string[]>")
+    .replace(/^typeof WEEKDAYS$/, "Record<Language, string[]>")
+    .replace(/^typeof mount$/, `(container: HTMLElement | null, options?: ${component}Settings) => ${component}Controller | null`)
+    .trim();
+}
+
 export function normalizeVanillaComponent(component, source) {
   const entry = stripInternalFields(structuredClone(source));
+  entry.description = cleanDescription(entry.description) || `${component} component.`;
 
   const allowedClasses = new Set(PUBLIC_CLASS_RULES[component] ?? []);
   const override = CLASS_DESCRIPTION_OVERRIDES[component] ?? {};
@@ -971,10 +1105,10 @@ export function normalizeVanillaComponent(component, source) {
 
   entry.jsApi = (entry.jsApi || []).map((method) => ({
     name: method.name,
-    type: method.type ?? "",
+    type: simplifyJsApiType(method.type ?? "", component),
     optional: method.optional === true,
     description:
-      String(method.description ?? "").replace(/\s+/g, " ").trim() ||
+      cleanDescription(method.description) ||
       JS_API_DESCRIPTIONS[method.name] ||
       `${humanize(method.name)} helper.`,
   }));

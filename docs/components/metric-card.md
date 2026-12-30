@@ -1,7 +1,6 @@
 # MetricCard
 
-Metric summary card. Click handling is delegated by the engine, so
-dynamically rendered action buttons keep working.
+Metric summary card. Click handling is delegated by the engine, so dynamically rendered action buttons keep working.
 
 ## When to use
 
@@ -68,8 +67,8 @@ import { MetricCard } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 ### React
@@ -80,10 +79,9 @@ import { MetricCard } from "@nnavales/ui/react";
 | --- | --- | --- | --- | --- |
 | `title` (required) | Slot | `ReactNode` | - | Card title. |
 | `value` (required) | Slot | `ReactNode` | - | Main metric value. |
-| `trend` | Prop | `"up" \| "down"` | - | Visual trend for the change. Values: up, down. |
-| `footerSeparated` | Prop | `boolean` | `false` | Shows a separator line above the footer. |
-| `inverse` | Prop | `boolean` | `false` | Inverts trend colors. |
-| `size` | Prop | `"sm"` | - | Compact size. Values: sm. |
+| `trend` | Prop | `"up" \| "down"` | - | The trend value. Values: up, down. |
+| `inverse` | Prop | `boolean` | `false` | The inverse value. |
+| `size` | Prop | `"sm"` | - | Visual size. |
 | `actions` | Slot | `ReactNode` | - | Header action controls. |
 | `change` | Slot | `ReactNode` | - | Delta value shown in the trend badge. |
 | `changeLabel` | Slot | `ReactNode` | - | Context text next to the change badge. |
@@ -99,9 +97,9 @@ import { MetricCard } from "@nnavales/ui/react";
 | --- | --- | --- | --- | --- |
 | `title` (required) | Slot | `Snippet` | - | Card title. |
 | `value` (required) | Slot | `Snippet` | - | Main metric value. |
-| `trend` | Prop | `"up" \| "down"` | - | Visual trend for the change. Values: up, down. |
-| `inverse` | Prop | `boolean` | `false` | Inverts trend colors. |
-| `size` | Prop | `"sm"` | - | Compact size. Values: sm. |
+| `trend` | Prop | `"up" \| "down"` | - | The trend value. Values: up, down. |
+| `inverse` | Prop | `boolean` | `false` | The inverse value. |
+| `size` | Prop | `"sm"` | - | Visual size. |
 | `actions` | Slot | `Snippet` | - | Header action controls. |
 | `change` | Slot | `Snippet` | - | Delta value shown in the trend badge. |
 | `changeLabel` | Slot | `Snippet` | - | Context text next to the change badge. |

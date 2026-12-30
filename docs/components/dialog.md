@@ -1,7 +1,6 @@
 # Dialog
 
-Structured dialog built on the modal engine: header with optional
-icon, scrollable content and footer actions.
+Structured dialog built on the modal engine: header with optional icon, scrollable content and footer actions.
 
 ## When to use
 
@@ -95,10 +94,11 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `title` (required) | Slot | `ReactNode` | - | Dialog title. |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
-| `centered` | Prop | `boolean` | `false` | Centers header and content. |
-| `destructive` | Prop | `boolean` | `false` | Applies destructive styling. |
+| `open` | Prop | `boolean` | - | Controlled visibility. The engine toggles hidden; keep the host mounted. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: ModalChangeDetail) => void` | - | Fires when visibility changes. |
+| `centered` | Prop | `boolean` | `false` | The centered value. |
+| `destructive` | Prop | `boolean` | `false` | The destructive value. |
 | `description` | Slot | `ReactNode` | - | Supporting text below the title. |
 | `footer` | Slot | `ReactNode` | - | Footer actions. |
 | `icon` | Slot | `ReactNode` | - | Icon shown in the header. |
@@ -112,10 +112,11 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `title` (required) | Slot | `Snippet` | - | Dialog title. |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
-| `centered` | Prop | `boolean` | `false` | Centers header and content. |
-| `destructive` | Prop | `boolean` | `false` | Applies destructive styling. |
+| `open` | Prop | `boolean` | - | Controlled visibility. The engine toggles hidden; keep the host mounted. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: ModalChangeDetail) => void` | - | Fires when visibility changes. |
+| `centered` | Prop | `boolean` | `false` | The centered value. |
+| `destructive` | Prop | `boolean` | `false` | The destructive value. |
 | `description` | Slot | `Snippet` | - | Supporting text below the title. |
 | `footer` | Slot | `Snippet` | - | Footer actions. |
 | `icon` | Slot | `Snippet` | - | Icon shown in the header. |

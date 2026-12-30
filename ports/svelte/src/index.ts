@@ -406,6 +406,19 @@ export type { ContainerProps } from "./container.svelte";
 export { default as Grid } from "./grid.svelte";
 export type { GridProps } from "./grid.svelte";
 
+export { default as Header } from "./header.svelte";
+export { default as HeaderIconButton } from "./header-icon-button.svelte";
+export { default as HeaderLink } from "./header-link.svelte";
+export { default as HeaderLogo } from "./header-logo.svelte";
+export { default as HeaderNav } from "./header-nav.svelte";
+export { default as HeaderSeparator } from "./header-separator.svelte";
+export type { HeaderProps } from "./header.svelte";
+export type { HeaderIconButtonProps } from "./header-icon-button.svelte";
+export type { HeaderLinkProps } from "./header-link.svelte";
+export type { HeaderLogoProps } from "./header-logo.svelte";
+export type { HeaderNavProps } from "./header-nav.svelte";
+export type { HeaderSeparatorProps } from "./header-separator.svelte";
+
 export { default as Stack } from "./stack.svelte";
 export type { StackProps } from "./stack.svelte";
 

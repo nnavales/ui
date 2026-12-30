@@ -1,5 +1,7 @@
 import { createComponent, type ComponentController, type OpenableController } from "../../internal/component.js";
 import { emit, isDisabled } from "../../internal/dom.js";
+import { resolveLocale } from "../../internal/locale.js";
+import { t } from "../../internal/i18n.js";
 import { Modal, type ModalChangeDetail } from "../modal/modal.js";
 
 export type CommandController = ComponentController & OpenableController;
@@ -61,7 +63,7 @@ function mount(command: HTMLElement): CommandController {
   empty.className = "command-empty";
   empty.hidden = true;
   const moreText = (command as HTMLElement).dataset.emptyText;
-  empty.textContent = moreText && moreText.trim() ? moreText : "No results found.";
+  empty.textContent = moreText && moreText.trim() ? moreText : t("select.noResults", resolveLocale(command).language);
   list.append(empty);
  }
  const listeners: Array<() => void> = [];

@@ -58,8 +58,8 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | --- | --- | --- | --- | --- |
 | `icon` (required) | Slot | `ReactNode` | - | Leading icon. |
 | `title` (required) | Slot | `ReactNode` | - | File name or title. |
-| `state` | Prop | `"done" \| "uploading" \| "error"` | `"done"` | Visual state. Values: done, uploading, error. |
-| `triggerLabel` | Prop | `string` | - | Makes the whole row clickable; used as aria-label. |
+| `state` | Prop | `AttachmentState` | `"done"` | The state value. Values: done, uploading, error. |
+| `triggerLabel` | Prop | `string` | - | When set, renders the full-card overlay link or button. Provide `triggerHref` for a link, otherwise a button is rendered. |
 | `triggerHref` | Prop | `string` | - | When set with triggerLabel, renders the trigger as a link. |
 | `actions` | Slot | `ReactNode` | - | Trailing actions. |
 | `description` | Slot | `ReactNode` | - | Secondary text (size, status). |
@@ -74,8 +74,8 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | --- | --- | --- | --- | --- |
 | `icon` (required) | Slot | `Snippet` | - | Leading icon. |
 | `title` (required) | Slot | `Snippet` | - | File name or title. |
-| `state` | Prop | `"done" \| "uploading" \| "error"` | `"done"` | Visual state. Values: done, uploading, error. |
-| `triggerLabel` | Prop | `string` | - | Makes the whole row clickable; used as aria-label. |
+| `state` | Prop | `AttachmentState` | `"done"` | The state value. Values: done, uploading, error. |
+| `triggerLabel` | Prop | `string` | - | When set, renders the full-card overlay link or button. Provide `triggerHref` for a link, otherwise a button is rendered. |
 | `triggerHref` | Prop | `string` | - | When set with triggerLabel, renders the trigger as a link. |
 | `actions` | Slot | `Snippet` | - | Trailing actions. |
 | `description` | Slot | `Snippet` | - | Secondary text (size, status). |

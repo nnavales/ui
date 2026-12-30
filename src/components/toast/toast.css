@@ -13,6 +13,10 @@
     pointer-events: auto;
 }
 
+.toast:last-child {
+    margin-block-end: 0;
+}
+
 .toast {
     max-block-size: var(--height);
     position: relative;

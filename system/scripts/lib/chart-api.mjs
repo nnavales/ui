@@ -265,6 +265,7 @@ const CONFIG_OPTIONS = [
   { name: "data", type: "ChartData", optional: true, defaultValue: "-", description: "Preset data. Required when preset is set; its fields depend on the preset." },
   { name: "option", type: "ChartOption", optional: true, defaultValue: "-", description: "Raw ECharts option for a custom chart. Required for option configurations; do not combine with preset or data." },
   { name: "title", type: "string", optional: true, defaultValue: "-", description: "Card title. Passing a header option mounts the chart inside the card chrome." },
+  { name: "titleAlign", type: "\"left\" | \"center\"", optional: true, defaultValue: "left", description: "Chart title alignment." },
   { name: "description", type: "string", optional: true, defaultValue: "-", description: "Card description shown under the title." },
   { name: "legend", type: "boolean", optional: true, defaultValue: "-", description: "Render the interactive legend strip." },
   { name: "expand", type: "boolean", optional: true, defaultValue: "-", description: "Add the fullscreen button and open this chart in a modal." },

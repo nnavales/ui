@@ -60,11 +60,11 @@ import { Button, Popover } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 | `create` | `(options: PopoverOptions) => HTMLElement` | Creates a detached element from options. |
-| `mount` | `(container: HTMLElement \| null, options: PopoverOptions) => ElementController<PopoverController> \| null` | Mounts a component into a container. |
+| `mount` | `(container: HTMLElement \| null, options: PopoverOptions) => PopoverController \| null` | Mounts a component into a container. |
 
 #### Events
 
@@ -80,10 +80,11 @@ import { Button, Popover } from "@nnavales/ui/react";
 | --- | --- | --- | --- | --- |
 | `content` (required) | Slot | `ReactNode` | - | Popover content. |
 | `trigger` (required) | Slot | `ReactNode` | - | Element that toggles the popover. |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
-| `side` | Prop | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Preferred side. |
-| `align` | Prop | `"start" \| "center" \| "end"` | `"center"` | Alignment on the side axis. |
+| `open` | Prop | `boolean` | - | Controlled open state. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: PopoverChangeDetail) => void` | - | Fires when visibility changes. |
+| `side` | Prop | `PopoverSide` | - | The side value. Values: top, bottom, left, right. |
+| `align` | Prop | `PopoverAlign` | - | The align value. Values: start, center, end. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -94,10 +95,11 @@ import { Button, Popover } from "@nnavales/ui/react";
 | --- | --- | --- | --- | --- |
 | `content` (required) | Slot | `Snippet` | - | Popover content. |
 | `trigger` (required) | Slot | `Snippet` | - | Element that toggles the popover. |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
-| `side` | Prop | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Preferred side. |
-| `align` | Prop | `"start" \| "center" \| "end"` | `"center"` | Alignment on the side axis. |
+| `open` | Prop | `boolean` | - | Controlled open state. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: PopoverChangeDetail) => void` | - | Fires when visibility changes. |
+| `side` | Prop | `PopoverSide` | - | The side value. Values: top, bottom, left, right. |
+| `align` | Prop | `PopoverAlign` | - | The align value. Values: start, center, end. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

@@ -15,7 +15,7 @@ const api = JSON.parse(readFileSync(resolve(ROOT, "apps/docs/src/api.json"), "ut
 const nativeSpecs = JSON.parse(readFileSync(resolve(ROOT, "apps/docs/src/api-native.json"), "utf8"));
 const COMPONENTS = Object.keys(api.components);
 
-describe("docs: 61x3 framework parity audit", () => {
+describe("docs: 62x3 framework parity audit", () => {
   let browser;
   before(async () => {
     browser = await launchBrowser();
@@ -24,8 +24,8 @@ describe("docs: 61x3 framework parity audit", () => {
     await browser.close();
   });
 
-  it("renders all 61 component pages across Vanilla, React, and Svelte with full matrix parity", async () => {
-    assert.equal(COMPONENTS.length, 61, `expected 61 components, got ${COMPONENTS.length}`);
+  it("renders all 62 component pages across Vanilla, React, and Svelte with full matrix parity", async () => {
+    assert.equal(COMPONENTS.length, 62, `expected 62 components, got ${COMPONENTS.length}`);
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     const errors = [];

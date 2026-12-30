@@ -1,7 +1,6 @@
 # Toc
 
-Scroll-spy table of contents. The engine marks the link whose
-section is in view with aria-current.
+Scroll-spy table of contents. The engine marks the link whose section is in view with aria-current.
 
 ## When to use
 
@@ -72,8 +71,8 @@ import { Toc } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 ### React
@@ -82,8 +81,8 @@ import { Toc } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` (required) | Prop | `Array<{ id: string; label: string; level?: number }>` | - | Table of contents items. |
-| `title` | Prop | `string` | `"On this page"` | Title text. |
+| `items` (required) | Prop | `readonly TocItem[]` | - | Items to render. |
+| `title` | Prop | `string` | `"On this page"` | The title value. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -92,8 +91,8 @@ import { Toc } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` (required) | Prop | `Array<{ id: string; label: string; level?: number }>` | - | Table of contents items. |
-| `title` | Prop | `string` | `"On this page"` | Title text. |
+| `items` (required) | Prop | `readonly TocItem[]` | - | Items to render. |
+| `title` | Prop | `string` | `"On this page"` | The title value. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

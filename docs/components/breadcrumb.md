@@ -1,6 +1,6 @@
 # Breadcrumb
 
-Navigation trail for the current location. Mark the current page with .breadcrumb-current and aria-current="page".
+Navigation trail for the current location. Mark the current page with.breadcrumb-current and aria-current="page".
 
 ## When to use
 
@@ -64,8 +64,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` (required) | Prop | `readonly BreadcrumbEntry[]` | - | Trail items. Page: { type?: "page", label, href?, current?, icon? }. Ellipsis: { type: "ellipsis" }. |
-| `aria-label` | Prop | `string` | `"Breadcrumb"` | Accessible label for the nav. |
+| `items` (required) | Prop | `readonly BreadcrumbEntry[]` | - | Items to render. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -74,8 +73,7 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` (required) | Prop | `readonly BreadcrumbEntry[]` | - | Trail items. Page: { type?: "page", label, href?, current?, icon? }. Ellipsis: { type: "ellipsis" }. |
-| `aria-label` | Prop | `string` | `"Breadcrumb"` | Accessible label for the nav. |
+| `items` (required) | Prop | `readonly BreadcrumbEntry[]` | - | Items to render. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

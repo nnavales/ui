@@ -1,7 +1,6 @@
 # Checkbox
 
-CSS-only native checkbox. Renders the bare input; pair it with `Label`
-for the wrapped-label pattern from the stories.
+CSS-only native checkbox. Renders the bare input; pair it with `Label` for the wrapped-label pattern from the stories.
 
 ## When to use
 

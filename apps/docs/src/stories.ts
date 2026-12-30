@@ -65,6 +65,7 @@ export const STORY_FILES: Record<string, StoryRef> = {
   "dropdown-menu": { component: "DropdownMenu", path: "../../../examples/menus/dropdown-menu.stories.js" },
   "context-menu": { component: "ContextMenu", path: "../../../examples/menus/context-menu.stories.js" },
   "navigation-menu": { component: "NavigationMenu", path: "../../../examples/menus/navigation-menu.stories.js" },
+  "header": { component: "Header", path: "../../../examples/components/header.stories.js" },
   "chart": { component: "Chart", path: "../../../examples/data/chart.stories.js" },
   "date-picker": { component: "DatePicker", path: "../../../examples/forms/date-picker.stories.js" },
   "ambient-background": { component: "AmbientBackground", path: "../../../examples/data/ambient-background.stories.js" },

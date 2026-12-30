@@ -1,9 +1,6 @@
 # CodeBlock
 
-Syntax-highlighted code block. The source renders as plain text on
-the server, then Prism rewrites it on the client. Source changes
-remount the subtree, because highlighting replaces the code node's
-children.
+Syntax-highlighted code block. The source renders as plain text on the server, then Prism rewrites it on the client. Source changes remount the subtree, because highlighting replaces the code node's.
 
 ## When to use
 
@@ -59,8 +56,8 @@ import { CodeBlock } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 ### React

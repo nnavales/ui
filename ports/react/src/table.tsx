@@ -13,8 +13,10 @@ type ElementProps<Tag extends keyof HTMLElementTagNameMap> = Omit<
   children?: ReactNode;
 };
 
+export type TableProps = ElementProps<"table">;
+
 /** CSS-only table composed from the `Table*` parts in this file. */
-export const Table = forwardRef<HTMLTableElement, ElementProps<"table">>(function Table(
+export const Table = forwardRef<HTMLTableElement, TableProps>(function Table(
   { className, children, ...rest },
   ref,
 ) {

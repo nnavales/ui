@@ -13,6 +13,7 @@
     disabled?: boolean;
     size?: "sm" | "lg";
     placeholder?: string;
+    emptyText?: string;
     /** Controlled value. String for single, string[] for multiple. */
     value?: string | string[] | null;
     defaultValue?: string | string[] | null;
@@ -33,6 +34,7 @@
     disabled = false,
     size,
     placeholder,
+    emptyText,
     value,
     defaultValue,
     inputProps,
@@ -62,6 +64,7 @@
 <div
   class={cx("combobox", size === "sm" ? "combobox-sm" : size === "lg" ? "combobox-lg" : undefined, className)}
   data-multiple={multiple || undefined}
+  data-empty-text={emptyText}
   aria-disabled={disabled || undefined}
   use:mount={{
     events: { comboboxchange: onValueChange },

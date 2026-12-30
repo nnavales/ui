@@ -62,13 +62,13 @@ import { Button, Toast } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 | `show` | `(options?: ToastOptions) => string` | Shows a toast and returns its id. |
-| `dismiss` | `(id: ToastTarget) => void` | Dismisses a toast by id. |
-| `promise` | `<T>(  promise: PromiseLike<T> \| null \| undefined,  options?: PromiseToastOptions,  ) => PromiseLike<T>` | Shows a toast that follows a promise. |
-| `update` | `(id: ToastTarget, options: ToastOptions) => void` | Updates an active toast. |
+| `dismiss` | `(id: string) => void` | Dismisses a toast by id. |
+| `promise` | `<T>( promise: PromiseLike<T> \| null \| undefined, options?: PromiseToastOptions, ) => PromiseLike<T>` | Shows a toast that follows a promise. |
+| `update` | `(id: string, options: ToastOptions) => void` | Updates an active toast. |
 
 ### React
 

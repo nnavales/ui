@@ -30,11 +30,19 @@
     text-align: start;
     background: var(--surface);
     background-clip: padding-box;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: var(--radius);
     box-shadow: var(--edge);
     outline: none;
     cursor: pointer;
+    transition:
+        background-color var(--duration-fast) var(--ease-out),
+        box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.native-select:focus,
+.native-select:focus-visible {
+    background: var(--hover);
 }
 
 .native-select:disabled {

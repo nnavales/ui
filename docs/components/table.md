@@ -1,6 +1,6 @@
 # Table
 
-CSS-only table composed from the `Table*` parts in this file.
+CSS-only table.
 
 ## When to use
 
@@ -79,15 +79,13 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 
 ### React
 
-#### Children and subcomponents
-
-#### Table
-
-Root table element (`table`).
+#### Props
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `className` | Prop | `string` | - | Additional CSS classes. |
+| `children` | Slot | `ReactNode` | - | Content rendered inside the component. |
+
+#### Children and subcomponents
 
 #### TableHeader
 
@@ -127,7 +125,7 @@ Header cell (`th`).
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `scope` | Prop | `"col" \| "row" \| "colgroup" \| "rowgroup"` | `"col"` | Header cell scope. |
+| `scope` | Prop | `"col" \| "row" \| "colgroup" \| "rowgroup"` | `"col"` | Header cell scope. Values: col, row, colgroup, rowgroup. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### TableCell
@@ -154,19 +152,23 @@ Scrollable region wrapper.
 | --- | --- | --- | --- | --- |
 | `tabIndex` | Prop | `number` | `0` | Focusable scroll region index. |
 | `role` | Prop | `string` | `"region"` | Accessible role of the scroll region. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
 
-#### Children and subcomponents
-
-#### Table
-
-Root table element (`table`).
+#### Props
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `class` | Prop | `string` | - | Additional CSS classes. |
+| `children` | Slot | `Snippet` | - | Content rendered inside the component. |
+
+#### Children and subcomponents
 
 #### TableHeader
 
@@ -206,7 +208,7 @@ Header cell (`th`).
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `scope` | Prop | `"col" \| "row" \| "colgroup" \| "rowgroup"` | `"col"` | Header cell scope. |
+| `scope` | Prop | `"col" \| "row" \| "colgroup" \| "rowgroup"` | `"col"` | Header cell scope. Values: col, row, colgroup, rowgroup. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### TableCell
@@ -233,6 +235,12 @@ Scrollable region wrapper.
 | --- | --- | --- | --- | --- |
 | `tabIndex` | Prop | `number` | `0` | Focusable scroll region index. |
 | `role` | Prop | `string` | `"region"` | Accessible role of the scroll region. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

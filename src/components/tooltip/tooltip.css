@@ -17,10 +17,9 @@
     font-size: var(--text-xs);
     font-weight: var(--font-normal);
     line-height: var(--leading-normal);
-    color: var(--bg);
-    background: var(--foreground);
+    background: var(--surface);
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    box-shadow: var(--edge), var(--shadow);
     white-space: normal;
     text-wrap: balance;
     pointer-events: none;

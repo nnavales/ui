@@ -1,8 +1,6 @@
 # Chart
 
-ECharts chart mounted by the engine into an empty container. Config changes are pushed through `controller.update`, except when
-the card chrome appears or disappears, which needs a fresh mount. Updates with content equal to the previous config are skipped, so
-inline config objects do not repaint on unrelated re-renders.
+ECharts chart mounted by the engine into an empty container. Config changes are pushed through.update`, except when the card chrome appears or disappears, which needs a fresh mount. Updates with content equal to the previous config are skipped, so inline config objects do not repaint on unrelated re-renders.
 
 ## When to use
 
@@ -74,14 +72,14 @@ import { Chart } from "@nnavales/ui/react";
 | `create` | `(config: ChartConfig) => HTMLElement` | Create a detached chart (canvas or card) without mounting it. |
 | `mount` | `(container: HTMLElement \| null, config: ChartConfig) => ChartController \| null` | Create and append a chart to a container. |
 | `init` | `(root?: ParentNode) => ChartController[]` | Initialize declarative [data-chart] hosts from JSON config. |
-| `of` | `(element: Element \| null \| undefined) => ChartController \| undefined` | Find the controller for a chart root, canvas or any ancestor element. |
+| `of` | `(element: Element \| null \| undefined) => ChartController \| undefined` | Find the for a chart root, canvas or any ancestor element. |
 | `destroy` | `(root?: ParentNode \| null) => void` | Destroy one chart or every chart inside a root. |
 | `validate` | `(preset: string, data: unknown) => string \| null` | Check that a preset has all the data keys it requires. |
-| `refresh` | `() => Tokens` | Re-read CSS tokens and repaint mounted charts. |
+| `refresh` | `() => Record<string, string>` | Re-read CSS tokens and repaint mounted charts. |
 | `expand` | `(config: ChartConfig) => void` | Open a chart in the fullscreen modal. |
 | `collapse` | `() => void` | Closes the expanded chart modal. |
-| `presets` | `RegistryCatalog` | Registry of available chart presets. |
-| `theme` | `Tokens` | Current chart theme tokens. |
+| `presets` | `Record<string, ChartPreset>` | Registry of available chart presets. |
+| `theme` | `Record<string, string>` | Current chart theme tokens. |
 
 #### Events
 
@@ -96,8 +94,8 @@ import { Chart } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `config` (required) | Prop | `ChartConfig` | - | Chart configuration. |
-| `canvasStyle` | Prop | `CSSProperties` | - | Inline styles applied to the chart canvas (for example minHeight). |
+| `config` (required) | Prop | `ChartConfig` | - | The config value. |
+| `canvasStyle` | Prop | `CSSProperties` | - | Inline styles applied to the chart canvas element after mount, for example a minHeight. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -106,8 +104,8 @@ import { Chart } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `config` (required) | Prop | `ChartConfig` | - | Chart configuration. |
-| `canvasStyle` | Prop | `string` | - | Inline styles applied to the chart canvas (for example minHeight). |
+| `config` (required) | Prop | `ChartConfig` | - | The config value. |
+| `canvasStyle` | Prop | `string` | - | Inline styles applied to the chart canvas element after mount, for example a minHeight. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### Chart options
@@ -118,6 +116,7 @@ import { Chart } from "@nnavales/ui/react";
 | `data` | `ChartData` | No | - | Preset data. Required when preset is set; its fields depend on the preset. |
 | `option` | `ChartOption` | No | - | Raw ECharts option for a custom chart. Required for option configurations; do not combine with preset or data. |
 | `title` | `string` | No | - | Card title. Passing a header option mounts the chart inside the card chrome. |
+| `titleAlign` | `"left" \| "center"` | No | `left` | Chart title alignment. |
 | `description` | `string` | No | - | Card description shown under the title. |
 | `legend` | `boolean` | No | - | Render the interactive legend strip. |
 | `expand` | `boolean` | No | - | Add the fullscreen button and open this chart in a modal. |

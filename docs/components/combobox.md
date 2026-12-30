@@ -1,7 +1,6 @@
 # Combobox
 
-Combobox with engine-owned filtering, chips and clear button. Changing the item set requires a new
-key on this component.
+Combobox with engine-owned filtering, chips and clear button. Changing the item set requires a new key on this component.
 
 ## When to use
 
@@ -66,8 +65,8 @@ import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events
@@ -78,7 +77,7 @@ import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 
 ### React
 
-#### Props and events
+#### Props
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -90,11 +89,46 @@ import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 | `disabled` | Prop | `boolean` | `false` | Disables interaction. |
 | `size` | Prop | `"sm" \| "lg"` | - | Visual size. Values: sm, lg. |
 | `children` | Slot | `ReactNode` | - | Custom content rendered inside the component. |
+
+#### Children and subcomponents
+
+#### ComboboxItem
+
+Selectable option item.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` (required) | Prop | `string` | - | Option value. |
+| `selected` | Prop | `boolean` | `false` | Marks the item as selected. |
+| `disabled` | Prop | `boolean` | `false` | Disables selection. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### ComboboxGroup
+
+Group wrapper for related items.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | Prop | `ReactNode` | - | Group heading label. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### ComboboxEmpty
+
+Empty state shown when no items match.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
 
-#### Props and events
+#### Props
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -106,6 +140,41 @@ import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 | `disabled` | Prop | `boolean` | `false` | Disables interaction. |
 | `size` | Prop | `"sm" \| "lg"` | - | Visual size. Values: sm, lg. |
 | `children` | Slot | `Snippet` | - | Custom content rendered inside the component. |
+
+#### Children and subcomponents
+
+#### ComboboxItem
+
+Selectable option item.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` (required) | Prop | `string` | - | Option value. |
+| `selected` | Prop | `boolean` | `false` | Marks the item as selected. |
+| `disabled` | Prop | `boolean` | `false` | Disables selection. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### ComboboxGroup
+
+Group wrapper for related items.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | Prop | `Snippet` | - | Group heading label. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### ComboboxEmpty
+
+Empty state shown when no items match.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

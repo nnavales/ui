@@ -69,8 +69,8 @@ import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "@
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events
@@ -81,26 +81,232 @@ import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from "@
 
 ### React
 
-#### Props and events
+#### Props
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `trigger` (required) | Slot | `ReactNode` | - | Element that opens the menu. |
-| `onAction` | Event | `(detail: { value: string; checked?: boolean }) => void` | - | Fires when an item is selected. |
-| `align` | Prop | `"start" \| "center" \| "end"` | `"start"` | Content alignment. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onAction` | Event | `(detail: DropdownMenuActionDetail) => void` | - | Fires when an action is selected. |
+| `align` | Prop | `DropdownMenuAlign` | - | The align value. Values: start, center, end. |
 | `children` | Slot | `ReactNode` | - | Menu content. |
+
+#### Children and subcomponents
+
+#### DropdownMenuTrigger
+
+Default trigger button.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuItem
+
+Menu item.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | Prop | `string` | - | Action value reported on selection. |
+| `destructive` | Prop | `boolean` | `false` | Applies destructive styling. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuCheckboxItem
+
+Checkbox menu item.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | Prop | `string` | - | Action value reported on selection. |
+| `defaultChecked` | Prop | `boolean` | `false` | Initial checked state. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuRadioGroup
+
+Group wrapper for radio menu items.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuRadioItem
+
+Radio menu item.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | Prop | `string` | - | Action value reported on selection. |
+| `defaultChecked` | Prop | `boolean` | `false` | Initial checked state. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuSub
+
+Submenu wrapper.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuSubTrigger
+
+Trigger that opens a submenu.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | Prop | `string` | - | Action value reported on selection. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuSubContent
+
+Submenu content.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuLabel
+
+Section label.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuSeparator
+
+Separator between groups.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuShortcut
+
+Keyboard shortcut hint.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
 
-#### Props and events
+#### Props
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `trigger` (required) | Slot | `Snippet` | - | Element that opens the menu. |
-| `onAction` | Event | `(detail: { value: string; checked?: boolean }) => void` | - | Fires when an item is selected. |
-| `align` | Prop | `"start" \| "center" \| "end"` | `"start"` | Content alignment. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onAction` | Event | `(detail: DropdownMenuActionDetail) => void` | - | Fires when an action is selected. |
+| `align` | Prop | `DropdownMenuAlign` | - | The align value. Values: start, center, end. |
 | `children` | Slot | `Snippet` | - | Menu content. |
+
+#### Children and subcomponents
+
+#### DropdownMenuTrigger
+
+Default trigger button.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuItem
+
+Menu item.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | Prop | `string` | - | Action value reported on selection. |
+| `destructive` | Prop | `boolean` | `false` | Applies destructive styling. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuCheckboxItem
+
+Checkbox menu item.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | Prop | `string` | - | Action value reported on selection. |
+| `defaultChecked` | Prop | `boolean` | `false` | Initial checked state. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuRadioGroup
+
+Group wrapper for radio menu items.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuRadioItem
+
+Radio menu item.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | Prop | `string` | - | Action value reported on selection. |
+| `defaultChecked` | Prop | `boolean` | `false` | Initial checked state. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuSub
+
+Submenu wrapper.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuSubTrigger
+
+Trigger that opens a submenu.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | Prop | `string` | - | Action value reported on selection. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuSubContent
+
+Submenu content.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuLabel
+
+Section label.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuSeparator
+
+Separator between groups.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### DropdownMenuShortcut
+
+Keyboard shortcut hint.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

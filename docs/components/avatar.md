@@ -58,6 +58,29 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | `status` | Prop | `boolean` | `false` | Presence dot. Its color is set through `statusColor`. |
 | `statusColor` | Prop | `string` | - | Color of the status indicator. |
 | `children` | Slot | `ReactNode` | - | Initials or other fallback content when `imageSrc` is not set. |
+
+#### Children and subcomponents
+
+#### AvatarGroup
+
+Overlapping row of avatars.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### AvatarMore
+
+Trailing "+N" tile inside an `AvatarGroup`.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -72,6 +95,29 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | `status` | Prop | `boolean` | `false` | Presence dot. Its color is set through `statusColor`. |
 | `statusColor` | Prop | `string` | - | Color of the status indicator. |
 | `children` | Slot | `Snippet` | - | Initials or other fallback content when `imageSrc` is not set. |
+
+#### Children and subcomponents
+
+#### AvatarGroup
+
+Overlapping row of avatars.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### AvatarMore
+
+Trailing "+N" tile inside an `AvatarGroup`.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

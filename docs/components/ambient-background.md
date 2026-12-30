@@ -1,8 +1,6 @@
 # AmbientBackground
 
-Animated shader and grid backdrop layers prepended by the engine
-to this section host. Children render above the layers. Accent
-changes are pushed through the controller without remounting.
+Animated shader and grid backdrop layers prepended by the engine to this section host. Children render above the layers. Accent changes are pushed through the without remounting.
 
 ## When to use
 
@@ -63,12 +61,12 @@ import { AmbientBackground } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `create` | `AmbientHost` | Creates a detached element from options. |
-| `mount` | `AmbientComponent \| null` | Mounts a component into a container. |
-| `init` | `AmbientComponent[]` | Initializes component instances inside a root. |
-| `of` | `AmbientComponent \| undefined` | Returns the controller attached to an element. |
-| `destroy` | `void` | Destroys component instances inside a root. |
-| `setAccent` | `boolean` | Updates the accent color at runtime. |
+| `create` | `(options: AmbientBackgroundOptions = {}) => HTMLElement` | Creates a detached element from options. |
+| `mount` | `(container: HTMLElement \| null, options: AmbientBackgroundOptions = {}) => AmbientBackgroundController \| null` | Mounts a component into a container. |
+| `init` | `(root: Root = document) => AmbientBackgroundController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => AmbientBackgroundController \| undefined` | Returns the controller attached to an element. |
+| `destroy` | `(root: ParentNode = document) => void` | Destroys component instances inside a root. |
+| `setAccent` | `(element: Element \| null \| undefined, hex: string \| null) => boolean` | Updates the accent color at runtime. |
 
 ### React
 
@@ -76,7 +74,7 @@ import { AmbientBackground } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `accent` | Prop | `string \| null` | - | Accent color used by the background layers. |
+| `accent` | Prop | `string \| null` | - | The accent value. |
 | `children` | Slot | `ReactNode` | - | Content rendered above the background. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
@@ -86,7 +84,7 @@ import { AmbientBackground } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `accent` | Prop | `string \| null` | - | Accent color used by the background layers. |
+| `accent` | Prop | `string \| null` | - | The accent value. |
 | `children` | Slot | `Snippet` | - | Content rendered above the background. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 

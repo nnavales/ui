@@ -1,11 +1,6 @@
 # Modal
 
-Modal dialog primitive. The host stays mounted and the engine
-toggles its visibility, so never gate it with conditional
-rendering. Buttons inside with class `modal-close` close it
-without an `onClick`. The host carries no panel styling of its
-own: give the inner content the fixed panel treatment, as the
-vanilla stories do, or use `Dialog` for the styled variant.
+Modal dialog primitive. The host stays mounted and the engine toggles its visibility, so never gate it with conditional rendering. Buttons inside with modal-close` close it without an `onClick`. The host carries no panel styling of its own: give the inner content the fixed panel treatment or use `Dialog` for the styled variant.
 
 ## When to use
 
@@ -83,13 +78,13 @@ export function ExampleModal() {
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 | `open` | `(host: HTMLElement \| null \| undefined, trigger?: HTMLElement \| null) => void` | Opens the component. |
 | `close` | `(host: HTMLElement \| null \| undefined) => void` | Closes the component. |
 | `create` | `(options?: ModalOptions) => HTMLElement` | Creates a detached element from options. |
-| `mount` | `(container: HTMLElement \| null, options?: ModalOptions) => ElementController<ModalController> \| null` | Mounts a component into a container. |
+| `mount` | `(container: HTMLElement \| null, options?: ModalOptions) => ModalController \| null` | Mounts a component into a container. |
 
 #### Events
 
@@ -104,8 +99,9 @@ export function ExampleModal() {
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `label` | Prop | `string` | - | Accessible name when no visible title is rendered inside. |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
+| `open` | Prop | `boolean` | - | Controlled visibility. The engine toggles hidden; keep the host mounted. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: ModalChangeDetail) => void` | - | Fires when visibility changes. |
 | `children` | Slot | `ReactNode` | - | Modal content. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
@@ -116,8 +112,9 @@ export function ExampleModal() {
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `label` | Prop | `string` | - | Accessible name when no visible title is rendered inside. |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
+| `open` | Prop | `boolean` | - | Controlled visibility. The engine toggles hidden; keep the host mounted. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: ModalChangeDetail) => void` | - | Fires when visibility changes. |
 | `children` | Slot | `Snippet` | - | Modal content. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 

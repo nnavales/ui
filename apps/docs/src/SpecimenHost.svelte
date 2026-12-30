@@ -98,6 +98,29 @@
   <div>
     {@html html ?? ""}
   </div>
+{:else if componentName === "Header"}
+  <UiSvelte.Header>
+    {#snippet start()}
+      <UiSvelte.HeaderLogo href="/" aria-label="Home" />
+    {/snippet}
+
+    <UiSvelte.HeaderNav aria-label="Primary">
+      <UiSvelte.HeaderLink href="#">Products</UiSvelte.HeaderLink>
+      <UiSvelte.HeaderLink href="#">Solutions</UiSvelte.HeaderLink>
+      <UiSvelte.HeaderLink href="#">Pricing</UiSvelte.HeaderLink>
+    </UiSvelte.HeaderNav>
+    <UiSvelte.HeaderSeparator />
+    <UiSvelte.HeaderNav aria-label="Secondary">
+      <UiSvelte.HeaderLink href="#" external>GitHub</UiSvelte.HeaderLink>
+      <UiSvelte.HeaderLink href="#" external>Contact</UiSvelte.HeaderLink>
+    </UiSvelte.HeaderNav>
+
+    {#snippet end()}
+      <UiSvelte.HeaderIconButton aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </UiSvelte.HeaderIconButton>
+    {/snippet}
+  </UiSvelte.Header>
 {:else if componentName === "Stack" || componentName === "Center" || componentName === "Grid" || componentName === "Cluster" || componentName === "Container"}
   {@const LayoutComp = Resolved as any}
   <LayoutComp {...props}>

@@ -1,7 +1,6 @@
 # Sidebar
 
-Application sidebar shell with collapsible groups. Change the group structure
-under a mounted sidebar by remounting it with a new key.
+Application sidebar shell with collapsible groups. Change the group structure under a mounted sidebar by remounting it with a new key.
 
 ## When to use
 
@@ -72,8 +71,8 @@ import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 ### React
@@ -82,15 +81,14 @@ import { Sidebar, SidebarGroup, SidebarLink } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `navId` | Prop | `string` | - | Id applied to the inner `<nav>` element. |
+| `footer` | Slot | `ReactNode` | - | Footer content. |
+| `header` | Slot | `ReactNode` | - | Free-form header content. Takes precedence over title, description and action. |
+| `nav` | Slot | `ReactNode` | - | Navigation content. |
+| `title` | Slot | `ReactNode` | - | Title content. |
 | `children` | Slot | `ReactNode` | - | Navigation content. |
 
 #### Children and subcomponents
-
-#### Sidebar
-
-Root aside.
-
-This subcomponent has no props.
 
 #### SidebarGroup
 
@@ -98,7 +96,7 @@ Collapsible navigation group.
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `label` | Prop | `ReactNode \| Snippet` | - | Group label content. |
+| `label` (required) | Prop | `ReactNode` | - | Group label content. |
 | `defaultExpanded` | Prop | `boolean` | `false` | Initial expanded state. |
 
 #### SidebarLink
@@ -109,6 +107,7 @@ Navigation link.
 | --- | --- | --- | --- | --- |
 | `href` | Prop | `string` | - | Link target. |
 | `current` | Prop | `boolean` | `false` | Marks the current page. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 
@@ -122,15 +121,14 @@ Navigation link.
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `navId` | Prop | `string` | - | Id applied to the inner `<nav>` element. |
+| `footer` | Slot | `Snippet` | - | Footer content. |
+| `header` | Slot | `Snippet` | - | Free-form header content. Takes precedence over title, description and action. |
+| `nav` | Slot | `Snippet` | - | Navigation content. |
+| `title` | Slot | `Snippet` | - | Title content. |
 | `children` | Slot | `Snippet` | - | Navigation content. |
 
 #### Children and subcomponents
-
-#### Sidebar
-
-Root aside.
-
-This subcomponent has no props.
 
 #### SidebarGroup
 
@@ -138,7 +136,7 @@ Collapsible navigation group.
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `label` | Prop | `ReactNode \| Snippet` | - | Group label content. |
+| `label` (required) | Prop | `Snippet` | - | Group label content. |
 | `defaultExpanded` | Prop | `boolean` | `false` | Initial expanded state. |
 
 #### SidebarLink
@@ -149,6 +147,7 @@ Navigation link.
 | --- | --- | --- | --- | --- |
 | `href` | Prop | `string` | - | Link target. |
 | `current` | Prop | `boolean` | `false` | Marks the current page. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 

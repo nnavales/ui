@@ -1,8 +1,6 @@
 # Button
 
-CSS-only button. Renders a native `<button>` with the library classes;
-there is no engine to mount. Link-styled buttons should use a real
-anchor with class `btn btn-link` in markup instead.
+CSS-only button. Renders a native `<button>` with the library classes; there is no engine to mount. Link-styled buttons should use a real anchor with btn btn-link` in markup instead.
 
 ## When to use
 

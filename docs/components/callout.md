@@ -1,6 +1,6 @@
 # Callout
 
-Highlighted note box. Default is info; use a tone class/prop for other states.
+Highlighted note box. Default is info; use a tone /prop for other states.
 
 ## When to use
 

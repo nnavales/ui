@@ -64,12 +64,12 @@ import { Card, Button } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 | `create` | `(options?: CardOptions) => HTMLElement` | Creates a detached element from options. |
 | `render` | `(el: HTMLElement \| null, options?: CardOptions) => HTMLElement \| null` | Renders the component into an element. |
-| `mount` | `(container: HTMLElement \| null, options?: CardOptions) => ElementController<CardController> \| null` | Mounts a component into a container. |
+| `mount` | `(container: HTMLElement \| null, options?: CardOptions) => CardController \| null` | Mounts a component into a container. |
 
 ### React
 
@@ -77,9 +77,9 @@ import { Card, Button } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `cover` | Prop | `boolean` | `false` | Makes the image fill the card as a cover background. |
+| `cover` | Prop | `boolean` | `false` | The cover value. |
 | `footerSeparated` | Prop | `boolean` | `false` | Shows a separator line above the footer. |
-| `size` | Prop | `"compact" \| "spacious"` | - | Padding size. Values: compact, spacious. |
+| `size` | Prop | `"compact" \| "spacious"` | - | Visual size. Values: compact, spacious. |
 | `interactive` | Prop | `boolean` | `false` | Adds hover/press feedback for clickable cards. |
 | `action` | Slot | `ReactNode` | - | Action shown at the top-right of the header. |
 | `description` | Slot | `ReactNode` | - | Structured header description. |
@@ -96,9 +96,9 @@ import { Card, Button } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `cover` | Prop | `boolean` | `false` | Makes the image fill the card as a cover background. |
+| `cover` | Prop | `boolean` | `false` | The cover value. |
 | `footerSeparated` | Prop | `boolean` | `false` | Shows a separator line above the footer. |
-| `size` | Prop | `"compact" \| "spacious"` | - | Padding size. Values: compact, spacious. |
+| `size` | Prop | `"compact" \| "spacious"` | - | Visual size. Values: compact, spacious. |
 | `interactive` | Prop | `boolean` | `false` | Adds hover/press feedback for clickable cards. |
 | `action` | Slot | `Snippet` | - | Action shown at the top-right of the header. |
 | `description` | Slot | `Snippet` | - | Structured header description. |

@@ -27,6 +27,7 @@ import { ScrollArea } from "../components/scroll-area/scroll-area.js";
 import { Select } from "../components/select/select.js";
 import { Sheet } from "../components/sheet/sheet.js";
 import { Sidebar } from "../components/sidebar/sidebar.js";
+import { Header } from "../components/header/header.js";
 import { Slider } from "../components/slider/slider.js";
 import { Tabs } from "../components/tabs/tabs.js";
 import { Textarea } from "../components/textarea/textarea.js";
@@ -35,7 +36,7 @@ import { Toc } from "../components/toc/toc.js";
 import { Preview } from "../components/preview/preview.js";
 
 
-export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DataTable, DatePicker, DropdownMenu, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Doc, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup, Toc, Preview };
+export { resolveToken, Accordion, AmbientBackground, Calendar, Card, Carousel, Chart, ChartCatalog, CodeBlock, Combobox, Command, ContextMenu, DataTable, DatePicker, DropdownMenu, Mermaid, MetricCard, Modal, NativeSelect, NavigationMenu, Doc, Popover, Progress, Resizable, ScrollArea, Select, Sheet, Sidebar, Slider, Tabs, Textarea, Toast, ToggleGroup, Toc, Preview, Header };
 export type { AccordionApi, AccordionChangeDetail, AccordionController, AccordionItemOptions, AccordionOptions } from "../components/accordion/accordion.js";
 export type { AmbientBackgroundOptions, AmbientComponent, AmbientHost } from "../components/ambient-background/ambient-background.js";
 export type { CalendarApi, CalendarChangeDetail, CalendarController, CalendarFocusMoveDetail, CalendarHoverDetail, CalendarMode, CalendarNavigateDetail, CalendarSettings, CalendarState, DateInput, DateRange } from "../components/calendar/calendar.js";
@@ -62,6 +63,7 @@ export type { ScrollAreaApi, ScrollAreaHandle } from "../components/scroll-area/
 export type { SelectApi, SelectChangeDetail, SelectController, SelectItemOptions, SelectOptions } from "../components/select/select.js";
 export type { SheetController } from "../components/sheet/sheet.js";
 export type { SidebarController } from "../components/sidebar/sidebar.js";
+export type { HeaderController } from "../components/header/header.js";
 export type { SliderApi, SliderChangeDetail, SliderController } from "../components/slider/slider.js";
 export type { TabsApi, TabsChangeDetail, TabsController, TabsItemOptions, TabsOptions } from "../components/tabs/tabs.js";
 export type { TextareaController } from "../components/textarea/textarea.js";

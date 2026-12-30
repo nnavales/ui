@@ -1,8 +1,6 @@
 # Textarea
 
-Textarea with the engine's drag-to-resize grip. The wrapper and grip
-are pre-rendered so the engine moves nothing. Changing `disabled`
-remounts the subtree, because the engine reads it once at mount.
+Textarea with the engine's drag-to-resize grip. The wrapper and grip are pre-rendered so the engine moves nothing. Changing `disabled` remounts the subtree, because the engine reads it once at mount.
 
 ## When to use
 
@@ -55,8 +53,8 @@ import { Label, Textarea } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 ### React

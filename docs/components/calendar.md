@@ -1,8 +1,6 @@
 # Calendar
 
-Calendar fully rendered by the engine inside an empty host. Mount and teardown are owned here rather than through the generic
-hook: the engine appends its grid element to the host and its
-destroy does not remove it, so cleanup removes it explicitly. That keeps StrictMode remounts from stacking duplicate grids.
+Calendar fully rendered by the engine inside an empty host. Mount and teardown are owned here rather than through the generic hook: the engine appends its grid element to the host and its destroy does not remove it, so cleanup removes it explicitly.
 
 ## When to use
 
@@ -52,13 +50,13 @@ import { Calendar } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
-| `date` | `typeof date` | Date helpers exposed by Calendar. |
-| `mount` | `typeof mount` | Mounts a component into a container. |
-| `months` | `typeof MONTHS` | Month names used by Calendar. |
-| `weekdays` | `typeof WEEKDAYS` | Weekday names used by Calendar. |
+| `date` | `CalendarDateHelpers` | Date helpers exposed by Calendar. |
+| `mount` | `(container: HTMLElement \| null, options?: CalendarSettings) => CalendarController \| null` | Mounts a component into a container. |
+| `months` | `Record<Language, string[]>` | Month names used by Calendar. |
+| `weekdays` | `Record<Language, string[]>` | Weekday names used by Calendar. |
 
 #### Events
 
@@ -75,13 +73,13 @@ import { Calendar } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `value` | Prop | `string \| null` | - | Controlled selected date key (`YYYY-MM-DD`). Synced through the engine when changed. |
+| `value` | Prop | `string \| null` | - | Controlled selected date key (`YYYY-MM-DD`). |
 | `defaultValue` | Prop | `string \| null` | - | Initial value when uncontrolled. |
-| `label` | Prop | `string` | - | Accessible name for the calendar. |
-| `onChange` | Event | `(detail: { value: Date \| null }) => void` | - | Fires when the selected date changes. |
-| `min` | Prop | `CalendarDateValue` | - | Minimum selectable date. |
-| `max` | Prop | `CalendarDateValue` | - | Maximum selectable date. |
-| `locale` | Prop | `CalendarLocale` | - | Locale for month/day labels. Defaults to document/browser locale. Values: en, es. |
+| `label` | Prop | `string` | - | Accessible label or visible label text. |
+| `onChange` | Event | `(detail: CalendarChangeDetail) => void` | - | Fires when the value changes. |
+| `min` | Prop | `CalendarDateValue` | - | Minimum allowed value. |
+| `max` | Prop | `CalendarDateValue` | - | Maximum allowed value. |
+| `locale` | Prop | `CalendarLocale` | - | Locale used for labels and dates. Values: en, es. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -90,13 +88,13 @@ import { Calendar } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `value` | Prop | `string \| null` | - | Controlled selected date key (`YYYY-MM-DD`). Synced through the engine when changed. |
+| `value` | Prop | `string \| null` | - | Controlled selected date key (`YYYY-MM-DD`). |
 | `defaultValue` | Prop | `string \| null` | - | Initial value when uncontrolled. |
-| `label` | Prop | `string` | - | Accessible name for the calendar. |
-| `onChange` | Event | `(detail: { value: Date \| null }) => void` | - | Fires when the selected date changes. |
-| `min` | Prop | `CalendarDateValue` | - | Minimum selectable date. |
-| `max` | Prop | `CalendarDateValue` | - | Maximum selectable date. |
-| `locale` | Prop | `CalendarLocale` | - | Locale for month/day labels. Defaults to document/browser locale. Values: en, es. |
+| `label` | Prop | `string` | - | Accessible label or visible label text. |
+| `onChange` | Event | `(detail: CalendarChangeDetail) => void` | - | Fires when the value changes. |
+| `min` | Prop | `CalendarDateValue` | - | Minimum allowed value. |
+| `max` | Prop | `CalendarDateValue` | - | Maximum allowed value. |
+| `locale` | Prop | `CalendarLocale` | - | Locale used for labels and dates. Values: en, es. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

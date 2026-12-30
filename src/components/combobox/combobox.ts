@@ -31,8 +31,8 @@ const targetNode = (event: Event): Node | null => (event.target instanceof Node 
 
 export const Combobox = createComponent<HTMLElement, ComboboxController>(".combobox", (combobox) => {
  const input = combobox.querySelector<HTMLInputElement>(".combobox-input, .combobox-chips-input") ?? combobox.querySelector<HTMLInputElement>(":scope > input, :scope > .combobox-chips > input, input");
- const content = combobox.querySelector<HTMLElement>(".combobox-content");
- if (!input || !content) return {
+ let content = combobox.querySelector<HTMLElement>(".combobox-content");
+ if (!input) return {
  destroy() {},
  open() {},
  close() {},
@@ -42,6 +42,16 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  getValues: () => [],
  setValue() {},
  };
+ if (!content) {
+  content = document.createElement("div");
+  content.className = "combobox-content";
+  Array.from(combobox.children).forEach((child) => {
+   if (child instanceof HTMLElement && (child.classList.contains("combobox-item") || child.classList.contains("combobox-group") || child.classList.contains("combobox-empty"))) {
+    content!.appendChild(child);
+   }
+  });
+  combobox.appendChild(content);
+ }
 
  const controller = new AbortController();
  const { signal } = controller;
@@ -55,8 +65,16 @@ export const Combobox = createComponent<HTMLElement, ComboboxController>(".combo
  item.appendChild(Icons.create("check", "combobox-check"));
  }
  });
- const empty = combobox.querySelector<HTMLElement>(".combobox-empty");
  const lang = resolveLocale(combobox).language;
+ let empty = combobox.querySelector<HTMLElement>(".combobox-empty");
+ if (!empty) {
+  empty = document.createElement("div");
+  empty.className = "combobox-empty";
+  empty.hidden = true;
+  const emptyText = combobox.dataset.emptyText?.trim();
+  empty.textContent = emptyText || t("select.noResults", lang);
+  content.appendChild(empty);
+ }
  let chips = combobox.querySelector<HTMLElement>(".combobox-chips");
  let clearButton = combobox.querySelector<HTMLButtonElement>(".combobox-clear");
  if (multiple && !chips) {

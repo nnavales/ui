@@ -1,8 +1,6 @@
 # Sheet
 
-Edge sheet built on the modal engine. The close button is created
-by the engine, so it is never rendered here. The host stays mounted
-and visibility is engine-owned.
+Edge sheet built on the modal engine. The close button is created by the engine, so it is never rendered here. The host stays mounted and visibility is engine-owned.
 
 ## When to use
 
@@ -92,8 +90,8 @@ export function FiltersSheet() {
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 ### React
@@ -102,11 +100,12 @@ export function FiltersSheet() {
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
-| `side` | Prop | `"right" \| "left" \| "top" \| "bottom"` | `"right"` | Edge the sheet slides from. |
-| `floating` | Prop | `boolean` | `false` | Uses floating sheet styling. |
-| `modal` | Prop | `boolean` | `true` | When false, no overlay or scroll lock. |
+| `open` | Prop | `boolean` | - | Controlled open state. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: ModalChangeDetail) => void` | - | Fires when visibility changes. |
+| `side` | Prop | `SheetSide` | `"right"` | The side value. Values: right, left, top, bottom. |
+| `floating` | Prop | `boolean` | `false` | The floating value. |
+| `modal` | Prop | `boolean` | `true` | When false, no overlay or scroll lock. Defaults to true. |
 | `description` | Slot | `ReactNode` | - | Supporting text below the title. |
 | `footer` | Slot | `ReactNode` | - | Footer actions. |
 | `title` | Slot | `ReactNode` | - | Sheet title. |
@@ -119,11 +118,12 @@ export function FiltersSheet() {
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
-| `side` | Prop | `"right" \| "left" \| "top" \| "bottom"` | `"right"` | Edge the sheet slides from. |
-| `floating` | Prop | `boolean` | `false` | Uses floating sheet styling. |
-| `modal` | Prop | `boolean` | `true` | When false, no overlay or scroll lock. |
+| `open` | Prop | `boolean` | - | Controlled open state. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: ModalChangeDetail) => void` | - | Fires when visibility changes. |
+| `side` | Prop | `SheetSide` | `"right"` | The side value. Values: right, left, top, bottom. |
+| `floating` | Prop | `boolean` | `false` | The floating value. |
+| `modal` | Prop | `boolean` | `true` | When false, no overlay or scroll lock. Defaults to true. |
 | `description` | Slot | `Snippet` | - | Supporting text below the title. |
 | `footer` | Slot | `Snippet` | - | Footer actions. |
 | `title` | Slot | `Snippet` | - | Sheet title. |

@@ -91,8 +91,8 @@ import {
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events
@@ -107,38 +107,35 @@ import {
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `indicator` | Prop | `boolean` | `false` | NavigationMenu: renders the active indicator. |
-| `onOpenChange` | Event | `(detail: NavigationMenuChangeDetail) => void` | - | Fires when open state changes. |
+| `indicator` | Prop | `boolean` | `false` | Renders the animated active-item indicator as the first child. |
+| `onOpenChange` | Event | `(detail: NavigationMenuChangeDetail) => void` | - | Fires when visibility changes. |
 | `children` | Slot | `ReactNode` | - | Content rendered inside the component. |
 
 #### Children and subcomponents
-
-#### NavigationMenu
-
-Root navigation menu.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `indicator` | Prop | `boolean` | `false` | Renders the active-item indicator. |
-| `onOpenChange` | Prop | `(detail: NavigationMenuChangeDetail) => void` | - | Fires when open state changes. |
 
 #### NavigationMenuItem
 
 Menu item wrapper.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### NavigationMenuTrigger
 
 Trigger button that opens a menu panel.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### NavigationMenuContent
 
 Dropdown panel content.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### NavigationMenuLink
 
@@ -148,6 +145,7 @@ Link inside a menu item or panel.
 | --- | --- | --- | --- | --- |
 | `href` | Prop | `string` | - | Link target. |
 | `current` | Prop | `boolean` | `false` | Marks the current page. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 
@@ -161,38 +159,35 @@ Link inside a menu item or panel.
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `indicator` | Prop | `boolean` | `false` | NavigationMenu: renders the active indicator. |
-| `onOpenChange` | Event | `(detail: NavigationMenuChangeDetail) => void` | - | Fires when open state changes. |
+| `indicator` | Prop | `boolean` | `false` | Renders the animated active-item indicator as the first child. |
+| `onOpenChange` | Event | `(detail: NavigationMenuChangeDetail) => void` | - | Fires when visibility changes. |
 | `children` | Slot | `Snippet` | - | Content rendered inside the component. |
 
 #### Children and subcomponents
-
-#### NavigationMenu
-
-Root navigation menu.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `indicator` | Prop | `boolean` | `false` | Renders the active-item indicator. |
-| `onOpenChange` | Prop | `(detail: NavigationMenuChangeDetail) => void` | - | Fires when open state changes. |
 
 #### NavigationMenuItem
 
 Menu item wrapper.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### NavigationMenuTrigger
 
 Trigger button that opens a menu panel.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### NavigationMenuContent
 
 Dropdown panel content.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### NavigationMenuLink
 
@@ -202,6 +197,7 @@ Link inside a menu item or panel.
 | --- | --- | --- | --- | --- |
 | `href` | Prop | `string` | - | Link target. |
 | `current` | Prop | `boolean` | `false` | Marks the current page. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 

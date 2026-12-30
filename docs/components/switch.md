@@ -1,7 +1,6 @@
 # Switch
 
-CSS-only switch. State comes from the native `checked` property, so
-no `aria-checked` is rendered. Renders the bare input.
+CSS-only switch. State comes from the native `checked` property, so no `aria-checked` is rendered. Renders the bare input.
 
 ## When to use
 

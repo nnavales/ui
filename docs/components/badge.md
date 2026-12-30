@@ -1,6 +1,6 @@
 # Badge
 
-CSS-only badge. For a link badge, use a real anchor with class `badge` in markup.
+CSS-only badge. For a link badge, use a real anchor with badge` in markup.
 
 ## When to use
 

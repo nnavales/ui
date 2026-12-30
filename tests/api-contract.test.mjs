@@ -254,7 +254,7 @@ describe("API contract: ordering and naming", () => {
         const classPositions = entry.props
           .map((prop, index) => (prop.name === classProp ? index : -1))
           .filter((index) => index >= 0);
-        if (name !== "Table" && !["Spacer", "Toast"].includes(name)) {
+        if (!["Spacer", "Toast"].includes(name)) {
           assert.equal(classPositions.length, 1, `${framework}.${name}: expected one ${classProp} prop`);
           assert.equal(classPositions[0], entry.props.length - 1, `${framework}.${name}: ${classProp} must be last`);
         } else {
@@ -299,7 +299,7 @@ describe("API contract: ordering and naming", () => {
       }
 
       const table = data.components.Table;
-      assert.equal(table.subcomponents.length, 9);
+      assert.equal(table.subcomponents.length, 8);
       assert.ok(table.subcomponents.every((sub) => sub.props.some((prop) => prop.name === classPropOf(framework))));
       for (const sub of table.subcomponents) {
         const props = sub.props;
@@ -427,7 +427,11 @@ describe("API contract: framework parity", () => {
         const sSub = s.subcomponents[i];
         assert.equal(rSub.type, sSub.type, `${component}.${rSub.name}: subcomponent type differs`);
         assert.equal(rSub.description, sSub.description, `${component}.${rSub.name}: subcomponent description differs`);
-        const rProps = rSub.props.map((prop) => ({ ...prop, name: prop.name === "className" ? "class" : prop.name }));
+        const rProps = rSub.props.map((prop) => ({
+          ...prop,
+          name: prop.name === "className" ? "class" : prop.name,
+          type: prop.type === "ReactNode" ? "Snippet" : prop.type,
+        }));
         assert.deepEqual(rProps, sSub.props, `${component}.${rSub.name}: subcomponent props differ`);
       }
     }
@@ -435,7 +439,7 @@ describe("API contract: framework parity", () => {
 });
 
 describe("API contract: Chart", () => {
-  it("keeps one identical chart block with 22 options, 8 geometry fields and 25 presets", () => {
+  it("keeps one identical chart block with 23 options, 8 geometry fields and 25 presets", () => {
     const chart = vanilla.components.Chart.chart;
     assert.ok(chart);
     assert.deepEqual(react.components.Chart.chart, chart);
@@ -443,7 +447,7 @@ describe("API contract: Chart", () => {
     assert.deepEqual(chart, buildChartDocs(ROOT));
     assert.deepEqual(vanilla.components.Chart.options, chart.config);
 
-    assert.equal(chart.config.length, 22);
+    assert.equal(chart.config.length, 23);
     assert.equal(chart.geometry.length, 8);
     assert.equal(chart.presets.length, 25);
     assert.equal(chart.groups.length, 2);
@@ -458,7 +462,7 @@ describe("API contract: Chart", () => {
     for (const name of geometryNames) {
       assert.ok(configNames.includes(name), `geometry field ${name} missing from config`);
     }
-    assert.equal(configNames.filter((name) => !geometryNames.includes(name)).length, 14);
+    assert.equal(configNames.filter((name) => !geometryNames.includes(name)).length, 15);
 
     for (const field of chart.geometry) {
       assert.ok(Array.isArray(field.appliesTo));

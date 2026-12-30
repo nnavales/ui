@@ -3,6 +3,7 @@ import reactData from "./api-react.json";
 import svelteData from "./api-svelte.json";
 import { codeBlockMarkup, escapeHtml } from "./preview.ts";
 import {
+  CLASS_TABLE_EXEMPTIONS,
   CORE_TABLE_EXCLUSIONS,
   PROP_TIERS,
   compareFields,
@@ -163,6 +164,7 @@ const ELEMENT_FOR_CLASS: Record<string, string> = {
 };
 
 const USAGE_OVERRIDES: Record<string, string> = {
+  Toast: `import { Toast } from "@nnavales/ui";\n\nToast.show({ title: "Saved" });`,
   Label: `<label class="label" for="email">Email</label>\n<input class="input" id="email" type="email">`,
   Field: `<div class="field">\n  <div class="field-content">\n    <label class="field-title" for="email">Email</label>\n    <input class="input" id="email" type="email">\n    <p class="field-error">Error message</p>\n  </div>\n</div>`,
   Textarea: `<textarea class="textarea" placeholder="Write a message..." aria-label="Message"></textarea>`,
@@ -347,7 +349,7 @@ export const apiSection = (component: string): string => {
       : framework === "react"
         ? "jsx"
         : "svelte"
-    : entry.jsApi.some((m) => m.name === "init") && !USAGE_OVERRIDES[component]
+    : component === "Toast" || (entry.jsApi.some((m) => m.name === "init") && !USAGE_OVERRIDES[component])
       ? "js"
       : "html";
 
@@ -480,7 +482,7 @@ export const apiSection = (component: string): string => {
     }
   }
 
-  if (entry.classes.length) {
+  if (entry.classes.length && (framework === "vanilla" || !CLASS_TABLE_EXEMPTIONS.has(component))) {
     const classRows = entry.classes.map((entryClass) => [
       `<code class="code-inline">.${escapeHtml(entryClass.name)}</code>`,
       typeCode("class"),

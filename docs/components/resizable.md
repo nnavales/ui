@@ -62,8 +62,8 @@ import { ResizableGroup, ResizableHandle, ResizablePanel } from "@nnavales/ui/re
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 ### React
@@ -72,17 +72,10 @@ import { ResizableGroup, ResizableHandle, ResizablePanel } from "@nnavales/ui/re
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `vertical` | Prop | `boolean` | `false` | The vertical value. |
 | `children` | Slot | `ReactNode` | - | Panels and handles. |
 
 #### Children and subcomponents
-
-#### ResizableGroup
-
-Group container.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `vertical` | Prop | `boolean` | `false` | Stacks panels vertically. |
 
 #### ResizablePanel
 
@@ -91,6 +84,7 @@ Panel.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `defaultSize` | Prop | `number` | - | Initial percentage size. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ResizableHandle
 
@@ -99,6 +93,7 @@ Drag handle.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `visible` | Prop | `boolean` | `true` | Shows the grip affordance. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 
@@ -112,17 +107,10 @@ Drag handle.
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `vertical` | Prop | `boolean` | `false` | The vertical value. |
 | `children` | Slot | `Snippet` | - | Panels and handles. |
 
 #### Children and subcomponents
-
-#### ResizableGroup
-
-Group container.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `vertical` | Prop | `boolean` | `false` | Stacks panels vertically. |
 
 #### ResizablePanel
 
@@ -131,6 +119,7 @@ Panel.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `defaultSize` | Prop | `number` | - | Initial percentage size. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ResizableHandle
 
@@ -139,6 +128,7 @@ Drag handle.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `visible` | Prop | `boolean` | `true` | Shows the grip affordance. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 

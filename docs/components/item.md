@@ -1,6 +1,6 @@
 # Item
 
-Row item with media, title and actions. Use an anchor with .item-link for the interactive form, a div otherwise.
+Row item with media, title and actions. Use an anchor with.item-link for the interactive form, a div otherwise.
 
 ## When to use
 
@@ -71,9 +71,9 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `title` (required) | Slot | `ReactNode` | - | Item title. |
-| `imageSrc` | Prop | `string` | - | Image URL for the leading media. |
-| `imageAlt` | Prop | `string` | `""` | Alt text for imageSrc. |
-| `href` | Prop | `string` | - | When set, renders the item as a link. |
+| `imageSrc` | Prop | `string` | - | The imageSrc value. |
+| `imageAlt` | Prop | `string` | `""` | Alt text for the image. |
+| `href` | Prop | `string` | - | When set, the whole item is a link. |
 | `actions` | Slot | `ReactNode` | - | Trailing actions. |
 | `description` | Slot | `ReactNode` | - | Secondary text below the title. |
 | `icon` | Slot | `ReactNode` | - | Leading icon. Ignored when `imageSrc` is set. |
@@ -86,9 +86,9 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `title` (required) | Slot | `Snippet` | - | Item title. |
-| `imageSrc` | Prop | `string` | - | Image URL for the leading media. |
-| `imageAlt` | Prop | `string` | `""` | Alt text for imageSrc. |
-| `href` | Prop | `string` | - | When set, renders the item as a link. |
+| `imageSrc` | Prop | `string` | - | The imageSrc value. |
+| `imageAlt` | Prop | `string` | `""` | Alt text for the image. |
+| `href` | Prop | `string` | - | When set, the whole item is a link. |
 | `actions` | Slot | `Snippet` | - | Trailing actions. |
 | `description` | Slot | `Snippet` | - | Secondary text below the title. |
 | `icon` | Slot | `Snippet` | - | Leading icon. Ignored when `imageSrc` is set. |

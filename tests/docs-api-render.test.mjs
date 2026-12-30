@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ROOT, launchBrowser } from "./helpers/docs-demo.mjs";
-import { CORE_TABLE_EXCLUSIONS } from "../system/scripts/lib/api-normalize.mjs";
+import { CLASS_TABLE_EXEMPTIONS, CORE_TABLE_EXCLUSIONS } from "../system/scripts/lib/api-normalize.mjs";
 
 const api = JSON.parse(readFileSync(resolve(ROOT, "apps/docs/src/api.json"), "utf8"));
 const chartDocs = api.components.Chart.chart;
 const GEOMETRY_NAMES = chartDocs.geometry.map((field) => field.name);
-const SAMPLE = ["Button", "Card", "Stack", "Grid", "Carousel", "CodeBlock", "ContextMenu", "Table", "Chart"];
-const WITH_CHILDREN = new Set(["Button", "Card", "Stack", "Grid", "Carousel", "ContextMenu"]);
+const SAMPLE = ["Button", "Card", "Stack", "Grid", "Carousel", "CodeBlock", "ContextMenu", "Table", "Header", "Chart"];
+const WITH_CHILDREN = new Set(["Button", "Card", "Stack", "Grid", "Carousel", "ContextMenu", "Header", "Table"]);
 const INTERNAL_TEXT = [
   "controllerApi",
   "tokensUsed",
@@ -110,11 +110,18 @@ describe("docs API render: normalized contract in the browser", () => {
           }
 
           const classProp = fw === "react" ? "className" : "class";
-          if (name === "Table") {
+          if (name === "Header" && fw !== "vanilla") {
+            const subGroup = data.groups.find((group) => group.title === "Children and subcomponents");
+            assert.ok(subGroup, `${fw}: Header subcomponents group missing`);
+            assert.equal(subGroup.tables.length, 5, `${fw}: Header should render 5 subcomponents`);
+            for (const table of subGroup.tables) {
+              assert.equal(table.rows.at(-1)[0], classProp, `${fw}: Header subcomponent ${classProp} must be last`);
+            }
+          } else if (name === "Table") {
             if (fw !== "vanilla") {
               const subGroup = data.groups.find((group) => group.title === "Children and subcomponents");
               assert.ok(subGroup, `${fw}: Table subcomponents group missing`);
-              assert.equal(subGroup.tables.length, 9, `${fw}: Table should render 9 subcomponents`);
+              assert.equal(subGroup.tables.length, 8, `${fw}: Table should render 8 subcomponents`);
               for (const table of subGroup.tables) {
                 assert.equal(table.rows.at(-1)[0], classProp, `${fw}: Table subcomponent ${classProp} must be last`);
               }
@@ -192,12 +199,16 @@ describe("docs API render: normalized contract in the browser", () => {
           const vanilla = api.components[name];
           const expectedClasses = vanilla.classes.map((item) => `.${item.name}`);
           const classesGroup = data.groups.find((group) => group.title === "CSS classes");
-          assert.ok(classesGroup, `${name} (${fw}): CSS classes table missing`);
-          assert.deepEqual(
-            classesGroup.tables[0].rows.map((cells) => cells[0]),
-            expectedClasses,
-            `${name} (${fw}): CSS classes rows`,
-          );
+          if (CLASS_TABLE_EXEMPTIONS.has(name) && fw !== "vanilla") {
+            assert.ok(!classesGroup, `${name} (${fw}): unexpected CSS classes table`);
+          } else {
+            assert.ok(classesGroup, `${name} (${fw}): CSS classes table missing`);
+            assert.deepEqual(
+              classesGroup.tables[0].rows.map((cells) => cells[0]),
+              expectedClasses,
+              `${name} (${fw}): CSS classes rows`,
+            );
+          }
 
           const expectedAttrs = vanilla.dataAttributes.map((attr) => attr.name);
           const attrsGroup = data.groups.find((group) => group.title === "Data attributes");

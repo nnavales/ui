@@ -50,10 +50,48 @@ function mount(host: HTMLElement): CarouselController {
  destroy(): void {},
  };
 
- const viewport = host.querySelector<HTMLElement>(".carousel-viewport");
- const content = host.querySelector<HTMLElement>(".carousel-content");
  const items = Array.from(host.querySelectorAll<HTMLElement>(".carousel-item"));
- if (!viewport || !content || !items.length) return noop;
+ if (!items.length) return noop;
+
+ let viewport = host.querySelector<HTMLElement>(".carousel-viewport");
+ let content = host.querySelector<HTMLElement>(".carousel-content");
+ if (!viewport || !content) {
+  if (!viewport) {
+   viewport = document.createElement("div");
+   viewport.className = "carousel-viewport";
+   host.prepend(viewport);
+  }
+  if (!content) {
+   content = document.createElement("div");
+   content.className = "carousel-content";
+   viewport.appendChild(content);
+  }
+  items.forEach((item) => content!.appendChild(item));
+ }
+
+ if (
+  host.dataset.controls !== "false" &&
+  !host.querySelector(".carousel-controls") &&
+  !host.querySelector(".carousel-prev") &&
+  !host.querySelector(".carousel-next")
+ ) {
+  const controls = document.createElement("div");
+  controls.className = "carousel-controls";
+  const prevBtn = document.createElement("button");
+  prevBtn.type = "button";
+  prevBtn.className = "btn btn-icon carousel-prev";
+  const nextBtn = document.createElement("button");
+  nextBtn.type = "button";
+  nextBtn.className = "btn btn-icon carousel-next";
+  controls.append(prevBtn);
+  if (host.dataset.dots !== "false" && !host.querySelector(".carousel-dots")) {
+   const dots = document.createElement("div");
+   dots.className = "carousel-dots";
+   controls.append(dots);
+  }
+  controls.append(nextBtn);
+  host.append(controls);
+ }
 
  const previous = host.querySelector<HTMLButtonElement>(".carousel-prev");
  const next = host.querySelector<HTMLButtonElement>(".carousel-next");

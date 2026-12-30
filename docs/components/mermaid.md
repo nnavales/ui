@@ -1,8 +1,6 @@
 # Mermaid
 
-Diagram rendered lazily by the engine's bundled renderer. The source text stays visible until the diagram replaces it,
-and also on the server and on failure. Changing `source`
-re-renders through the engine controller.
+Diagram rendered lazily by the engine's bundled renderer. The source text stays visible until the diagram replaces it, and also on the server and on failure. Changing `source` re-renders through the engine.
 
 ## When to use
 
@@ -55,8 +53,8 @@ import { Mermaid } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 ### React
@@ -65,7 +63,7 @@ import { Mermaid } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `source` (required) | Prop | `string` | - | Mermaid diagram source. |
+| `source` (required) | Prop | `string` | - | The source value. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -74,7 +72,7 @@ import { Mermaid } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `source` (required) | Prop | `string` | - | Mermaid diagram source. |
+| `source` (required) | Prop | `string` | - | The source value. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

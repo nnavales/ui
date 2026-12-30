@@ -85,29 +85,26 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `aria-label` | Prop | `string` | `"Pagination"` | Accessible label for the navigation. |
 | `children` | Slot | `ReactNode` | - | Content rendered inside the component. |
 
 #### Children and subcomponents
-
-#### Pagination
-
-Root navigation element.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `aria-label` | Prop | `string` | `"Pagination"` | Accessible label for the navigation. |
 
 #### PaginationContent
 
 List container (`ol`).
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationItem
 
 List item (`li`).
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationLink
 
@@ -118,6 +115,7 @@ Page link or button.
 | `href` | Prop | `string` | - | Link target; renders the control as a link. |
 | `current` | Prop | `boolean` | `false` | Marks the current page. |
 | `disabled` | Prop | `boolean` | `false` | Disables the control. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationPrevious
 
@@ -126,6 +124,7 @@ Previous page control.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `aria-label` | Prop | `string` | `"Previous"` | Accessible label for the button. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationNext
 
@@ -134,12 +133,15 @@ Next page control.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `aria-label` | Prop | `string` | `"Next"` | Accessible label for the button. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationEllipsis
 
 Ellipsis placeholder between pages.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 
@@ -153,29 +155,26 @@ This subcomponent has no props.
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
+| `aria-label` | Prop | `string` | `"Pagination"` | Accessible label for the navigation. |
 | `children` | Slot | `Snippet` | - | Content rendered inside the component. |
 
 #### Children and subcomponents
-
-#### Pagination
-
-Root navigation element.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `aria-label` | Prop | `string` | `"Pagination"` | Accessible label for the navigation. |
 
 #### PaginationContent
 
 List container (`ol`).
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationItem
 
 List item (`li`).
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationLink
 
@@ -186,6 +185,7 @@ Page link or button.
 | `href` | Prop | `string` | - | Link target; renders the control as a link. |
 | `current` | Prop | `boolean` | `false` | Marks the current page. |
 | `disabled` | Prop | `boolean` | `false` | Disables the control. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationPrevious
 
@@ -194,6 +194,7 @@ Previous page control.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `aria-label` | Prop | `string` | `"Previous"` | Accessible label for the button. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationNext
 
@@ -202,12 +203,15 @@ Next page control.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `aria-label` | Prop | `string` | `"Next"` | Accessible label for the button. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### PaginationEllipsis
 
 Ellipsis placeholder between pages.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 

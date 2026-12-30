@@ -1,8 +1,6 @@
 # Select
 
-Select listbox rendered in the engine's canonical structure. Item and group changes remount the subtree on a fresh DOM node,
-because the engine moves list items into its own scroll wrapper
-and caches them at mount.
+Select listbox rendered in the engine's canonical structure. Item and group changes remount the subtree on a fresh DOM node, because the engine moves list items into its own scroll wrapper and caches them at mount.
 
 ## When to use
 
@@ -71,11 +69,11 @@ import { Select } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 | `create` | `(options?: SelectOptions) => HTMLElement` | Creates a detached element from options. |
-| `mount` | `(container: HTMLElement \| null, options?: SelectOptions) => ElementController<SelectController> \| null` | Mounts a component into a container. |
+| `mount` | `(container: HTMLElement \| null, options?: SelectOptions) => SelectController \| null` | Mounts a component into a container. |
 
 #### Events
 

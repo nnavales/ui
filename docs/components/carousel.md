@@ -1,8 +1,6 @@
 # Carousel
 
-Carousel with engine-owned transform, drag and measurement. Controls and dots are pre-rendered empty so the engine only fills
-them. Changing slides requires a new key on this component, because
-the engine snapshots the slide list at mount.
+Carousel with engine-owned transform, drag and measurement. Controls and dots are pre-rendered empty so the engine only fills them. Changing slides requires a new key on this component, because the engine snapshots the slide list at mount.
 
 ## When to use
 
@@ -70,8 +68,8 @@ import { Carousel, CarouselItem } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events
@@ -86,30 +84,27 @@ import { Carousel, CarouselItem } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `value` | Prop | `number` | - | Carousel: controlled active index. |
-| `onValueChange` | Event | `(detail: { index: number }) => void` | - | Fires when the active slide changes. |
-| `perView` | Prop | `number` | `1` | Carousel: slides visible at once. |
-| `spacing` | Prop | `string` | - | Carousel: gap between slides (CSS length). |
+| `value` | Prop | `number` | - | Controlled index. |
+| `defaultValue` | Prop | `number` | - | Initial value when uncontrolled. |
+| `onValueChange` | Event | `(detail: CarouselChangeDetail) => void` | - | Fires when the value changes. |
+| `perView` | Prop | `number` | - | Number of slides visible at once. |
+| `spacing` | Prop | `string` | - | Gap between slides. |
+| `previousLabel` | Prop | `string` | `"Previous slide"` | The previousLabel value. |
+| `nextLabel` | Prop | `string` | `"Next slide"` | The nextLabel value. |
+| `showControls` | Prop | `boolean` | `true` | The showControls value. |
+| `controlsEnd` | Prop | `boolean` | `false` | Aligns the controls row to the end instead of centered. |
+| `showDots` | Prop | `boolean` | `true` | The showDots value. |
 | `children` | Slot | `ReactNode` | - | Slides. |
 
 #### Children and subcomponents
-
-#### Carousel
-
-Root carousel.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `value` | Prop | `number` | - | Controlled active index. |
-| `defaultValue` | Prop | `number` | - | Initial active index. |
-| `perView` | Prop | `number` | `1` | Slides visible at once. |
-| `spacing` | Prop | `string` | - | Gap between slides. |
 
 #### CarouselItem
 
 Slide wrapper.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 
@@ -123,30 +118,27 @@ This subcomponent has no props.
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `value` | Prop | `number` | - | Carousel: controlled active index. |
-| `onValueChange` | Event | `(detail: { index: number }) => void` | - | Fires when the active slide changes. |
-| `perView` | Prop | `number` | `1` | Carousel: slides visible at once. |
-| `spacing` | Prop | `string` | - | Carousel: gap between slides (CSS length). |
+| `value` | Prop | `number` | - | Controlled index. |
+| `defaultValue` | Prop | `number` | - | Initial value when uncontrolled. |
+| `onValueChange` | Event | `(detail: CarouselChangeDetail) => void` | - | Fires when the value changes. |
+| `perView` | Prop | `number` | - | Number of slides visible at once. |
+| `spacing` | Prop | `string` | - | Gap between slides. |
+| `previousLabel` | Prop | `string` | `"Previous slide"` | The previousLabel value. |
+| `nextLabel` | Prop | `string` | `"Next slide"` | The nextLabel value. |
+| `showControls` | Prop | `boolean` | `true` | The showControls value. |
+| `controlsEnd` | Prop | `boolean` | `false` | Aligns the controls row to the end instead of centered. |
+| `showDots` | Prop | `boolean` | `true` | The showDots value. |
 | `children` | Slot | `Snippet` | - | Slides. |
 
 #### Children and subcomponents
-
-#### Carousel
-
-Root carousel.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `value` | Prop | `number` | - | Controlled active index. |
-| `defaultValue` | Prop | `number` | - | Initial active index. |
-| `perView` | Prop | `number` | `1` | Slides visible at once. |
-| `spacing` | Prop | `string` | - | Gap between slides. |
 
 #### CarouselItem
 
 Slide wrapper.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 

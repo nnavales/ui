@@ -5,21 +5,25 @@
     color-scheme: dark;
 
     /* Surfaces and text */
-    --bg: #212527;
-    --foreground: #d3d9da;
-    --surface: #2a2f32;
-    --muted-foreground: #98a4a6;
+    --bg: #162123;
+    --surface: #182426;
+    --foreground: #c8d4d5;
+    --muted-foreground: #94a5a7;
 
     /* Accent palette */
-    --accent-rose: #f7abd1;
-    --accent-blue: #79bcf6;
-    --accent-sky: #aceafe;
+    --accent-rose: #e9acc9;
+    --accent-blue: #2aa5b5;
+    --accent-sky: #b9f2ff;
     --accent-cyan: #34daca;
-    --accent-green: #89e28d;
+    --accent-green: #87d4a4;
     --accent-lilac: #bfbafa;
-    --accent-yellow: #e3b341;
-    --accent-orange: #eca25c;
-    --accent-red: #ff7a7a;
+    --accent-yellow: #e0cb7e;
+    --accent-orange: #dca474;
+    --accent-red: #f27e7e;
+
+    /* silver = "#93B4BD", */
+
+    --primary: #2aa5b5;
 
     /* Semantic accents */
     --info: var(--accent-blue);
@@ -28,16 +32,18 @@
     --warning: var(--accent-yellow);
 
     /* Interaction: borders, hover, press, selection and elevation */
-    --border: #363b3e;
-    --hover: #32383b;
-    --press: #3a4043;
-    --chart-grid: #4a5558;
+    --hover: #1c2d31;
+    --press: #294046;
+    --chart-grid: #25373c;
     --overlay: rgb(0 0 0 / 0.35);
-    --selection: #394b5b;
+    --selection: #22454a;
     --selection-foreground: var(--foreground);
 
+    --border: color-mix(in srgb, var(--foreground) 13%, var(--bg));
     /* Single hairline for surfaces. Keep a transparent border for geometry. */
-    --edge: inset 0 0 0 1px rgba(211, 217, 218, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    --edge:
+        inset 0 0 0 1px var(--border),
+        inset 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent);
     --edge-destructive:
         inset 0 0 0 1px color-mix(in srgb, var(--destructive) 28%, transparent),
         inset 0 1px 0 color-mix(in srgb, var(--destructive) 6%, transparent);
@@ -54,53 +60,44 @@
 
 /* Opt-in theme: set data-theme="light" on <html> or any container. */
 
+/* Opt-in theme: set data-theme="light" on <html> or any container. */
 [data-theme="light"] {
     color-scheme: light;
 
-    /* Surfaces and text */
-    --bg: #eef1f2;
-    --foreground: #1c1f21;
-    --surface: #ffffff;
-    --muted-foreground: #5b6669;
+    --bg: #f3f9f9;
+    --surface: #f3f9f9;
+    --foreground: #10282d;
+    --muted-foreground: #3f6067;
 
-    /* Accent palette */
-    --accent-rose: #a83269;
-    --accent-blue: #236da3;
-    --accent-sky: #176b85;
-    --accent-cyan: #08736c;
-    --accent-green: #287a38;
-    --accent-lilac: #7045a5;
-    --accent-yellow: #8a5c00;
-    --accent-orange: #a65a10;
-    --accent-red: #b3272e;
+    --primary: #005f6e;
 
-    /* Semantic accents */
+    --accent-rose: #a0567c;
+    --accent-blue: #007a87;
+    --accent-sky: #257989;
+    --accent-cyan: #007c72;
+    --accent-green: #007f49;
+    --accent-lilac: #6f64b4;
+    --accent-yellow: #836c01;
+    --accent-orange: #a35d09;
+    --accent-red: #c43e46;
+
     --info: var(--accent-blue);
     --destructive: var(--accent-red);
     --success: var(--accent-green);
     --warning: var(--accent-yellow);
 
-    /* Interaction: borders, hover, press, selection and elevation */
-    --border: #d3d9db;
-    --hover: #d8dddd;
-    --press: #cdd3d4;
-    --chart-grid: #9aa3a6;
-    --overlay: rgb(20 24 26 / 0.25);
-    --selection: #d2dadd;
+    --chart-grid: #dceaec;
+    --overlay: rgb(0 45 54 / 0.28);
     --selection-foreground: var(--foreground);
 
-    /* Single hairline for surfaces. Keep a transparent border for geometry. */
-    --edge: inset 0 0 0 1px #cbd1d3, 0 1px 2px rgb(28 31 33 / 0.06);
-    --edge-destructive:
-        inset 0 0 0 1px color-mix(in srgb, var(--destructive) 44%, transparent),
-        0 1px 2px color-mix(in srgb, var(--destructive) 6%, transparent);
-    --edge-success:
-        inset 0 0 0 1px color-mix(in srgb, var(--success) 44%, transparent),
-        0 1px 2px color-mix(in srgb, var(--success) 6%, transparent);
-    --edge-info:
-        inset 0 0 0 1px color-mix(in srgb, var(--info) 44%, transparent),
-        0 1px 2px color-mix(in srgb, var(--info) 6%, transparent);
+    --hover: #e2edef;
+    --press: #d3e3e7;
+    --selection: #c5e3ea;
+    --border: #b7c8cd;
+    --edge: inset 0 0 0 1px var(--border);
+    --edge-destructive: inset 0 0 0 1px color-mix(in srgb, var(--destructive) 28%, transparent);
+    --edge-success: inset 0 0 0 1px color-mix(in srgb, var(--success) 28%, transparent);
+    --edge-info: inset 0 0 0 1px color-mix(in srgb, var(--info) 28%, transparent);
 
-    /* One elevation for overlays, tuned for a light backdrop. */
-    --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) calc(var(--u) * -0.5) rgb(28 31 33 / 0.12);
+    --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 45 54 / 0.16);
 }

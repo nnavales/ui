@@ -70,11 +70,11 @@ import { Accordion } from "@nnavales/ui/react";
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 | `create` | `(options?: AccordionOptions) => HTMLElement` | Creates a detached element from options. |
-| `mount` | `(container: HTMLElement \| null, options?: AccordionOptions) => ElementController<AccordionController> \| null` | Mounts a component into a container. |
+| `mount` | `(container: HTMLElement \| null, options?: AccordionOptions) => AccordionController \| null` | Mounts a component into a container. |
 
 #### Events
 
@@ -88,11 +88,11 @@ import { Accordion } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` (required) | Prop | `readonly AccordionItem[]` | - | Items to render. Each item: { value?, trigger, content, open?, disabled? }. |
-| `openValue` | Prop | `readonly string[] \| string \| null` | - | Controlled open value(s). |
-| `defaultOpenValue` | Prop | `readonly string[] \| string \| null` | - | Initial open value(s) when uncontrolled. |
-| `onChange` | Event | `(detail: AccordionChangeDetail) => void` | - | Fires when an item opens or closes. |
-| `multiple` | Prop | `boolean` | `false` | Allows multiple items open at once. |
+| `items` (required) | Prop | `readonly AccordionItem[]` | - | Items to render. |
+| `openValue` | Prop | `readonly string[] \| string \| null` | - | Controlled open values. |
+| `defaultOpenValue` | Prop | `readonly string[] \| string \| null` | - | The defaultOpenValue value. |
+| `onChange` | Event | `(detail: AccordionChangeDetail) => void` | - | Fires when the value changes. |
+| `multiple` | Prop | `boolean` | `false` | Allows multiple values or open items. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -101,11 +101,11 @@ import { Accordion } from "@nnavales/ui/react";
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `items` (required) | Prop | `readonly AccordionItem[]` | - | Items to render. Each item: { value?, trigger, content, open?, disabled? }. |
-| `openValue` | Prop | `readonly string[] \| string \| null` | - | Controlled open value(s). |
-| `defaultOpenValue` | Prop | `readonly string[] \| string \| null` | - | Initial open value(s) when uncontrolled. |
-| `onChange` | Event | `(detail: AccordionChangeDetail) => void` | - | Fires when an item opens or closes. |
-| `multiple` | Prop | `boolean` | `false` | Allows multiple items open at once. |
+| `items` (required) | Prop | `readonly AccordionItem[]` | - | Items to render. |
+| `openValue` | Prop | `readonly string[] \| string \| null` | - | Controlled open values. |
+| `defaultOpenValue` | Prop | `readonly string[] \| string \| null` | - | The defaultOpenValue value. |
+| `onChange` | Event | `(detail: AccordionChangeDetail) => void` | - | Fires when the value changes. |
+| `multiple` | Prop | `boolean` | `false` | Allows multiple values or open items. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

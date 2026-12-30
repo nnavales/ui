@@ -7,13 +7,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -31,7 +31,7 @@
         },
         {
           "name": "mount",
-          "type": "(container: HTMLElement | null, options?: AccordionOptions) => ElementController<AccordionController> | null",
+          "type": "(container: HTMLElement | null, options?: AccordionOptions) => AccordionController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         }
@@ -76,41 +76,41 @@
     },
     "AmbientBackground": {
       "name": "AmbientBackground",
-      "description": "Animated shader and grid backdrop layers prepended by the engine\nto this section host. Children render above the layers. Accent\nchanges are pushed through the controller without remounting.",
+      "description": "Animated shader and grid backdrop layers prepended by the engine to this section host. Children render above the layers. Accent changes are pushed through the without remounting.",
       "jsApi": [
         {
           "name": "create",
-          "type": "AmbientHost",
+          "type": "(options: AmbientBackgroundOptions = {}) => HTMLElement",
           "optional": false,
           "description": "Creates a detached element from options."
         },
         {
           "name": "mount",
-          "type": "AmbientComponent | null",
+          "type": "(container: HTMLElement | null, options: AmbientBackgroundOptions = {}) => AmbientBackgroundController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         },
         {
           "name": "init",
-          "type": "AmbientComponent[]",
+          "type": "(root: Root = document) => AmbientBackgroundController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "AmbientComponent | undefined",
+          "type": "(element: Element | null | undefined) => AmbientBackgroundController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
         {
           "name": "destroy",
-          "type": "void",
+          "type": "(root: ParentNode = document) => void",
           "optional": false,
           "description": "Destroys component instances inside a root."
         },
         {
           "name": "setAccent",
-          "type": "boolean",
+          "type": "(element: Element | null | undefined, hex: string | null) => boolean",
           "optional": false,
           "description": "Updates the accent color at runtime."
         }
@@ -242,7 +242,7 @@
     },
     "Badge": {
       "name": "Badge",
-      "description": "CSS-only badge. For a link badge, use a real anchor with class `badge` in markup.",
+      "description": "CSS-only badge. For a link badge, use a real anchor with badge` in markup.",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -263,7 +263,7 @@
     },
     "Breadcrumb": {
       "name": "Breadcrumb",
-      "description": "Navigation trail for the current location. Mark the current page with .breadcrumb-current and aria-current=\"page\".",
+      "description": "Navigation trail for the current location. Mark the current page with.breadcrumb-current and aria-current=\"page\".",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -331,7 +331,7 @@
     },
     "Button": {
       "name": "Button",
-      "description": "CSS-only button. Renders a native `<button>` with the library classes;\nthere is no engine to mount. Link-styled buttons should use a real\nanchor with class `btn btn-link` in markup instead.",
+      "description": "CSS-only button. Renders a native `<button>` with the library classes; there is no engine to mount. Link-styled buttons should use a real anchor with btn btn-link` in markup instead.",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -402,17 +402,17 @@
     },
     "Calendar": {
       "name": "Calendar",
-      "description": "Calendar fully rendered by the engine inside an empty host. Mount and teardown are owned here rather than through the generic\nhook: the engine appends its grid element to the host and its\ndestroy does not remove it, so cleanup removes it explicitly. That keeps StrictMode remounts from stacking duplicate grids.",
+      "description": "Calendar fully rendered by the engine inside an empty host. Mount and teardown are owned here rather than through the generic hook: the engine appends its grid element to the host and its destroy does not remove it, so cleanup removes it explicitly.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -424,25 +424,25 @@
         },
         {
           "name": "date",
-          "type": "typeof date",
+          "type": "CalendarDateHelpers",
           "optional": false,
           "description": "Date helpers exposed by Calendar."
         },
         {
           "name": "mount",
-          "type": "typeof mount",
+          "type": "(container: HTMLElement | null, options?: CalendarSettings) => CalendarController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         },
         {
           "name": "months",
-          "type": "typeof MONTHS",
+          "type": "Record<Language, string[]>",
           "optional": false,
           "description": "Month names used by Calendar."
         },
         {
           "name": "weekdays",
-          "type": "typeof WEEKDAYS",
+          "type": "Record<Language, string[]>",
           "optional": false,
           "description": "Weekday names used by Calendar."
         }
@@ -499,13 +499,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -529,7 +529,7 @@
         },
         {
           "name": "mount",
-          "type": "(container: HTMLElement | null, options?: CardOptions) => ElementController<CardController> | null",
+          "type": "(container: HTMLElement | null, options?: CardOptions) => CardController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         }
@@ -613,17 +613,17 @@
     },
     "Carousel": {
       "name": "Carousel",
-      "description": "Carousel with engine-owned transform, drag and measurement. Controls and dots are pre-rendered empty so the engine only fills\nthem. Changing slides requires a new key on this component, because\nthe engine snapshots the slide list at mount.",
+      "description": "Carousel with engine-owned transform, drag and measurement. Controls and dots are pre-rendered empty so the engine only fills them. Changing slides requires a new key on this component, because the engine snapshots the slide list at mount.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -710,7 +710,7 @@
     },
     "Chart": {
       "name": "Chart",
-      "description": "ECharts chart mounted by the engine into an empty container. Config changes are pushed through `controller.update`, except when\nthe card chrome appears or disappears, which needs a fresh mount. Updates with content equal to the previous config are skipped, so\ninline config objects do not repaint on unrelated re-renders.",
+      "description": "ECharts chart mounted by the engine into an empty container. Config changes are pushed through.update`, except when the card chrome appears or disappears, which needs a fresh mount. Updates with content equal to the previous config are skipped, so inline config objects do not repaint on unrelated re-renders.",
       "jsApi": [
         {
           "name": "create",
@@ -734,7 +734,7 @@
           "name": "of",
           "type": "(element: Element | null | undefined) => ChartController | undefined",
           "optional": false,
-          "description": "Find the controller for a chart root, canvas or any ancestor element."
+          "description": "Find the for a chart root, canvas or any ancestor element."
         },
         {
           "name": "destroy",
@@ -750,7 +750,7 @@
         },
         {
           "name": "refresh",
-          "type": "() => Tokens",
+          "type": "() => Record<string, string>",
           "optional": false,
           "description": "Re-read CSS tokens and repaint mounted charts."
         },
@@ -768,13 +768,13 @@
         },
         {
           "name": "presets",
-          "type": "RegistryCatalog",
+          "type": "Record<string, ChartPreset>",
           "optional": false,
           "description": "Registry of available chart presets."
         },
         {
           "name": "theme",
-          "type": "Tokens",
+          "type": "Record<string, string>",
           "optional": false,
           "description": "Current chart theme tokens."
         }
@@ -814,6 +814,14 @@
           "optional": true,
           "defaultValue": "-",
           "description": "Card title. Passing a header option mounts the chart inside the card chrome.",
+          "values": []
+        },
+        {
+          "name": "titleAlign",
+          "type": "\"left\" | \"center\"",
+          "optional": true,
+          "defaultValue": "left",
+          "description": "Chart title alignment.",
           "values": []
         },
         {
@@ -1040,6 +1048,14 @@
             "optional": true,
             "defaultValue": "-",
             "description": "Card title. Passing a header option mounts the chart inside the card chrome.",
+            "values": []
+          },
+          {
+            "name": "titleAlign",
+            "type": "\"left\" | \"center\"",
+            "optional": true,
+            "defaultValue": "left",
+            "description": "Chart title alignment.",
             "values": []
           },
           {
@@ -2291,7 +2307,7 @@
     },
     "Checkbox": {
       "name": "Checkbox",
-      "description": "CSS-only native checkbox. Renders the bare input; pair it with `Label`\nfor the wrapped-label pattern from the stories.",
+      "description": "CSS-only native checkbox. Renders the bare input; pair it with `Label` for the wrapped-label pattern from the stories.",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -2307,17 +2323,17 @@
     },
     "CodeBlock": {
       "name": "CodeBlock",
-      "description": "Syntax-highlighted code block. The source renders as plain text on\nthe server, then Prism rewrites it on the client. Source changes\nremount the subtree, because highlighting replaces the code node's\nchildren.",
+      "description": "Syntax-highlighted code block. The source renders as plain text on the server, then Prism rewrites it on the client. Source changes remount the subtree, because highlighting replaces the code node's.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -2407,17 +2423,17 @@
     },
     "Combobox": {
       "name": "Combobox",
-      "description": "Combobox with engine-owned filtering, chips and clear button. Changing the item set requires a new\nkey on this component.",
+      "description": "Combobox with engine-owned filtering, chips and clear button. Changing the item set requires a new key on this component.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -2488,17 +2504,17 @@
     },
     "Command": {
       "name": "Command",
-      "description": "Command palette list with local filtering. Rendered in its canonical\nsearch and list structure so the engine moves no nodes. Intended to\nlive inside `Modal` or `Dialog`, which the engine closes on action.",
+      "description": "Command palette list with local filtering. Rendered in its canonical search and list structure so the engine moves no nodes. Intended to live inside `Modal` or `Dialog`, which the engine closes on action.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -2608,13 +2624,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -2720,17 +2736,17 @@
     },
     "DataTable": {
       "name": "DataTable",
-      "description": "Data table enhancement over consumer-rendered table markup. Selection, sorting state and infinite-scroll sentinel are owned by\nthe engine.",
+      "description": "Data table enhancement over consumer-rendered table markup. Selection, sorting state and infinite-scroll sentinel are owned by the engine.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -2849,17 +2865,17 @@
     },
     "DatePicker": {
       "name": "DatePicker",
-      "description": "Date picker whose trigger, popover and calendar are built by the\nengine inside an empty container. Structural prop changes rebuild\nthe picker from scratch.",
+      "description": "Date picker whose trigger, popover and calendar are built by the engine inside an empty container. Structural prop changes rebuild the picker from scratch.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -2883,7 +2899,7 @@
         },
         {
           "name": "mount",
-          "type": "(container: HTMLElement | null, options?: DatePickerOptions) => ElementController<DatePickerController> | null",
+          "type": "(container: HTMLElement | null, options?: DatePickerOptions) => DatePickerController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         }
@@ -2973,7 +2989,7 @@
     },
     "Dialog": {
       "name": "Dialog",
-      "description": "Structured dialog built on the modal engine: header with optional\nicon, scrollable content and footer actions.",
+      "description": "Structured dialog built on the modal engine: header with optional icon, scrollable content and footer actions.",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -3038,17 +3054,17 @@
     },
     "Modal": {
       "name": "Modal",
-      "description": "Modal dialog primitive. The host stays mounted and the engine\ntoggles its visibility, so never gate it with conditional\nrendering. Buttons inside with class `modal-close` close it\nwithout an `onClick`. The host carries no panel styling of its\nown: give the inner content the fixed panel treatment, as the\nvanilla stories do, or use `Dialog` for the styled variant.",
+      "description": "Modal dialog primitive. The host stays mounted and the engine toggles its visibility, so never gate it with conditional rendering. Buttons inside with modal-close` close it without an `onClick`. The host carries no panel styling of its own: give the inner content the fixed panel treatment or use `Dialog` for the styled variant.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -3078,7 +3094,7 @@
         },
         {
           "name": "mount",
-          "type": "(container: HTMLElement | null, options?: ModalOptions) => ElementController<ModalController> | null",
+          "type": "(container: HTMLElement | null, options?: ModalOptions) => ModalController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         }
@@ -3113,13 +3129,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -3361,13 +3377,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -3385,7 +3401,7 @@
         },
         {
           "name": "mount",
-          "type": "(container: HTMLElement | null, options: PopoverOptions) => ElementController<PopoverController> | null",
+          "type": "(container: HTMLElement | null, options: PopoverOptions) => PopoverController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         }
@@ -3507,7 +3523,7 @@
     },
     "Item": {
       "name": "Item",
-      "description": "Row item with media, title and actions. Use an anchor with .item-link for the interactive form, a div otherwise.",
+      "description": "Row item with media, title and actions. Use an anchor with.item-link for the interactive form, a div otherwise.",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -3595,17 +3611,17 @@
     },
     "Mermaid": {
       "name": "Mermaid",
-      "description": "Diagram rendered lazily by the engine's bundled renderer. The source text stays visible until the diagram replaces it,\nand also on the server and on failure. Changing `source`\nre-renders through the engine controller.",
+      "description": "Diagram rendered lazily by the engine's bundled renderer. The source text stays visible until the diagram replaces it, and also on the server and on failure. Changing `source` re-renders through the engine.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -3646,17 +3662,17 @@
     },
     "MetricCard": {
       "name": "MetricCard",
-      "description": "Metric summary card. Click handling is delegated by the engine, so\ndynamically rendered action buttons keep working.",
+      "description": "Metric summary card. Click handling is delegated by the engine, so dynamically rendered action buttons keep working.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -3735,13 +3751,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -3780,13 +3796,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -3912,13 +3928,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -3985,13 +4001,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4024,17 +4040,17 @@
     },
     "Select": {
       "name": "Select",
-      "description": "Select listbox rendered in the engine's canonical structure. Item and group changes remount the subtree on a fresh DOM node,\nbecause the engine moves list items into its own scroll wrapper\nand caches them at mount.",
+      "description": "Select listbox rendered in the engine's canonical structure. Item and group changes remount the subtree on a fresh DOM node, because the engine moves list items into its own scroll wrapper and caches them at mount.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4052,7 +4068,7 @@
         },
         {
           "name": "mount",
-          "type": "(container: HTMLElement | null, options?: SelectOptions) => ElementController<SelectController> | null",
+          "type": "(container: HTMLElement | null, options?: SelectOptions) => SelectController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         }
@@ -4141,17 +4157,17 @@
     },
     "Sheet": {
       "name": "Sheet",
-      "description": "Edge sheet built on the modal engine. The close button is created\nby the engine, so it is never rendered here. The host stays mounted\nand visibility is engine-owned.",
+      "description": "Edge sheet built on the modal engine. The close button is created by the engine, so it is never rendered here. The host stays mounted and visibility is engine-owned.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4226,17 +4242,17 @@
     },
     "Sidebar": {
       "name": "Sidebar",
-      "description": "Application sidebar shell with collapsible groups. Change the group structure\nunder a mounted sidebar by remounting it with a new key.",
+      "description": "Application sidebar shell with collapsible groups. Change the group structure under a mounted sidebar by remounting it with a new key.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4335,17 +4351,17 @@
     },
     "Slider": {
       "name": "Slider",
-      "description": "Slider whose track, fill and thumbs are built by the engine inside\nan empty host. Pass one value for a single thumb, or an array for a range (multiple thumbs).",
+      "description": "Slider whose track, fill and thumbs are built by the engine inside an empty host. Pass one value for a single thumb, or an array for a range (multiple thumbs).",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4446,7 +4462,7 @@
     },
     "Switch": {
       "name": "Switch",
-      "description": "CSS-only switch. State comes from the native `checked` property, so\nno `aria-checked` is rendered. Renders the bare input.",
+      "description": "CSS-only switch. State comes from the native `checked` property, so no `aria-checked` is rendered. Renders the bare input.",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -4462,7 +4478,7 @@
     },
     "Table": {
       "name": "Table",
-      "description": "CSS-only table composed from the `Table*` parts in this file.",
+      "description": "CSS-only table.",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -4507,13 +4523,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4531,7 +4547,7 @@
         },
         {
           "name": "mount",
-          "type": "(container: HTMLElement | null, options?: TabsOptions) => ElementController<TabsController> | null",
+          "type": "(container: HTMLElement | null, options?: TabsOptions) => TabsController | null",
           "optional": false,
           "description": "Mounts a component into a container."
         }
@@ -4603,17 +4619,17 @@
     },
     "Textarea": {
       "name": "Textarea",
-      "description": "Textarea with the engine's drag-to-resize grip. The wrapper and grip\nare pre-rendered so the engine moves nothing. Changing `disabled`\nremounts the subtree, because the engine reads it once at mount.",
+      "description": "Textarea with the engine's drag-to-resize grip. The wrapper and grip are pre-rendered so the engine moves nothing. Changing `disabled` remounts the subtree, because the engine reads it once at mount.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4652,13 +4668,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4676,19 +4692,19 @@
         },
         {
           "name": "dismiss",
-          "type": "(id: ToastTarget) => void",
+          "type": "(id: string) => void",
           "optional": false,
           "description": "Dismisses a toast by id."
         },
         {
           "name": "promise",
-          "type": "<T>(\n promise: PromiseLike<T> | null | undefined,\n options?: PromiseToastOptions,\n ) => PromiseLike<T>",
+          "type": "<T>( promise: PromiseLike<T> | null | undefined, options?: PromiseToastOptions, ) => PromiseLike<T>",
           "optional": false,
           "description": "Shows a toast that follows a promise."
         },
         {
           "name": "update",
-          "type": "(id: ToastTarget, options: ToastOptions) => void",
+          "type": "(id: string, options: ToastOptions) => void",
           "optional": false,
           "description": "Updates an active toast."
         }
@@ -4755,17 +4771,17 @@
     },
     "ToggleGroup": {
       "name": "ToggleGroup",
-      "description": "Single-select toggle group. The engine owns `aria-pressed` after\nmount.",
+      "description": "Single-select toggle group. The engine owns `aria-pressed` after mount.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -4817,7 +4833,7 @@
     },
     "Callout": {
       "name": "Callout",
-      "description": "Highlighted note box. Default is info; use a tone class/prop for other states.",
+      "description": "Highlighted note box. Default is info; use a tone /prop for other states.",
       "jsApi": [],
       "coreEvents": [],
       "options": [],
@@ -4976,6 +4992,129 @@
         }
       ]
     },
+    "Header": {
+      "name": "Header",
+      "description": "Site header with logo, navigation, and action areas. Compose it with the header-* classes in vanilla or the HeaderLogo, HeaderNav, HeaderLink, HeaderSeparator, and HeaderIconButton subcomponents in React and Svelte.",
+      "jsApi": [
+        {
+          "name": "init",
+          "type": "(root?: ParentNode) => ComponentController[]",
+          "optional": false,
+          "description": "Initializes component instances inside a root."
+        },
+        {
+          "name": "of",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
+          "optional": false,
+          "description": "Returns the controller attached to an element."
+        },
+        {
+          "name": "destroy",
+          "type": "(root?: ParentNode) => void",
+          "optional": false,
+          "description": "Destroys component instances inside a root."
+        },
+        {
+          "name": "create",
+          "type": "() => HTMLElement",
+          "optional": false,
+          "description": "Creates a detached element from options."
+        }
+      ],
+      "coreEvents": [],
+      "options": [],
+      "classes": [
+        {
+          "name": "header",
+          "kind": "Base",
+          "description": "Site header root."
+        },
+        {
+          "name": "header-link-external",
+          "kind": "Variant",
+          "description": "Marks a link as external."
+        },
+        {
+          "name": "header-center",
+          "kind": "Layout",
+          "description": "Center slot for navigation."
+        },
+        {
+          "name": "header-end",
+          "kind": "Layout",
+          "description": "End slot for actions."
+        },
+        {
+          "name": "header-start",
+          "kind": "Layout",
+          "description": "Start slot for brand/logo."
+        },
+        {
+          "name": "header-icon-btn",
+          "kind": "Part",
+          "description": "Icon button action."
+        },
+        {
+          "name": "header-inner",
+          "kind": "Part",
+          "description": "Width-constrained inner layout."
+        },
+        {
+          "name": "header-link",
+          "kind": "Part",
+          "description": "Navigation link."
+        },
+        {
+          "name": "header-link-arrow",
+          "kind": "Part",
+          "description": "Arrow icon for an external link."
+        },
+        {
+          "name": "header-logo",
+          "kind": "Part",
+          "description": "Brand/logo link."
+        },
+        {
+          "name": "header-logo-mark",
+          "kind": "Part",
+          "description": "Visual mark inside the logo."
+        },
+        {
+          "name": "header-nav",
+          "kind": "Part",
+          "description": "Navigation group."
+        },
+        {
+          "name": "header-separator",
+          "kind": "Part",
+          "description": "Visual separator between nav groups."
+        }
+      ],
+      "dataAttributes": [
+        {
+          "name": "aria-current",
+          "values": [
+            "page"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "aria-hidden",
+          "values": [
+            "true"
+          ],
+          "defaultValue": "-"
+        },
+        {
+          "name": "aria-label",
+          "values": [
+            "string"
+          ],
+          "defaultValue": "-"
+        }
+      ],
+      "cssVars": []
+    },
     "Stack": {
       "name": "Stack",
       "description": "Vertical flex layout utility. The container owns the spacing.",
@@ -4999,17 +5138,17 @@
     },
     "Toc": {
       "name": "Toc",
-      "description": "Scroll-spy table of contents. The engine marks the link whose\nsection is in view with aria-current.",
+      "description": "Scroll-spy table of contents. The engine marks the link whose section is in view with aria-current.",
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -5061,13 +5200,13 @@
       "jsApi": [
         {
           "name": "init",
-          "type": "(root?: ParentNode) => ElementController<TController, TElement>[]",
+          "type": "(root?: ParentNode) => ComponentController[]",
           "optional": false,
           "description": "Initializes component instances inside a root."
         },
         {
           "name": "of",
-          "type": "(element: Element | null | undefined) => ElementController<TController, TElement> | undefined",
+          "type": "(element: Element | null | undefined) => ComponentController | undefined",
           "optional": false,
           "description": "Returns the controller attached to an element."
         },
@@ -5316,31 +5455,31 @@
     },
     {
       "name": "--bg",
-      "value": "#212527"
-    },
-    {
-      "name": "--foreground",
-      "value": "#d3d9da"
+      "value": "#162123"
     },
     {
       "name": "--surface",
-      "value": "#2a2f32"
+      "value": "#182426"
+    },
+    {
+      "name": "--foreground",
+      "value": "#c8d4d5"
     },
     {
       "name": "--muted-foreground",
-      "value": "#98a4a6"
+      "value": "#94a5a7"
     },
     {
       "name": "--accent-rose",
-      "value": "#f7abd1"
+      "value": "#e9acc9"
     },
     {
       "name": "--accent-blue",
-      "value": "#79bcf6"
+      "value": "#2aa5b5"
     },
     {
       "name": "--accent-sky",
-      "value": "#aceafe"
+      "value": "#b9f2ff"
     },
     {
       "name": "--accent-cyan",
@@ -5348,7 +5487,7 @@
     },
     {
       "name": "--accent-green",
-      "value": "#89e28d"
+      "value": "#87d4a4"
     },
     {
       "name": "--accent-lilac",
@@ -5356,15 +5495,15 @@
     },
     {
       "name": "--accent-yellow",
-      "value": "#e3b341"
+      "value": "#e0cb7e"
     },
     {
       "name": "--accent-orange",
-      "value": "#eca25c"
+      "value": "#dca474"
     },
     {
       "name": "--accent-red",
-      "value": "#ff7a7a"
+      "value": "#f27e7e"
     },
     {
       "name": "--info",
@@ -5383,20 +5522,16 @@
       "value": "var(--accent-yellow)"
     },
     {
-      "name": "--border",
-      "value": "#363b3e"
-    },
-    {
       "name": "--hover",
-      "value": "#32383b"
+      "value": "#1c2d31"
     },
     {
       "name": "--press",
-      "value": "#3a4043"
+      "value": "#294046"
     },
     {
       "name": "--chart-grid",
-      "value": "#4a5558"
+      "value": "#25373c"
     },
     {
       "name": "--overlay",
@@ -5404,15 +5539,19 @@
     },
     {
       "name": "--selection",
-      "value": "#394b5b"
+      "value": "#22454a"
     },
     {
       "name": "--selection-foreground",
       "value": "var(--foreground)"
     },
     {
+      "name": "--border",
+      "value": "color-mix(in srgb, var(--foreground) 13%, var(--bg))"
+    },
+    {
       "name": "--edge",
-      "value": "inset 0 0 0 1px rgba(211, 217, 218, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.04)"
+      "value": "inset 0 0 0 1px var(--border),\n        inset 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent)"
     },
     {
       "name": "--edge-destructive",
@@ -5429,6 +5568,14 @@
     {
       "name": "--shadow",
       "value": "0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 0 0 / 0.45)"
+    },
+    {
+      "name": "--primary",
+      "value": "#005f6e"
+    },
+    {
+      "name": "--primary-foreground",
+      "value": "#f3f9f9"
     }
   ]
 }

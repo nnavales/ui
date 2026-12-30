@@ -72,22 +72,46 @@ const coreDirFor = (componentName) => {
 };
 
 // --- defaults from component destructuring ---------------------------------
-const defaultsOf = (sourceFile) => {
+const defaultsOf = (sourceFile, componentName) => {
   const defaults = new Map();
-  const visit = (node) => {
-    if (ts.isFunctionLike(node) && node.parameters.length > 0) {
-      const [first] = node.parameters;
-      if (first.name && ts.isObjectBindingPattern(first.name)) {
-        for (const element of first.name.elements) {
-          if (element.initializer) {
-            defaults.set(element.name.getText(), printNode(element.initializer));
-          }
+  const targetNames = new Set([componentName]);
+  if (componentName === "Resizable") targetNames.add("ResizableGroup");
+  if (["Popover", "Tooltip", "HoverCard"].includes(componentName)) targetNames.add("PopoverRoot");
+
+  const collectFromFn = (fnNode) => {
+    if (!fnNode.parameters.length) return;
+    const [first] = fnNode.parameters;
+    if (first.name && ts.isObjectBindingPattern(first.name)) {
+      for (const element of first.name.elements) {
+        if (element.initializer) {
+          const propName = element.propertyName
+            ? element.propertyName.getText().replace(/^["']|["']$/g, "")
+            : element.name.getText();
+          if (!defaults.has(propName)) defaults.set(propName, printNode(element.initializer));
         }
       }
+    }
+  };
+
+  let matched = false;
+  const visit = (node) => {
+    if (ts.isFunctionLike(node) && node.name && targetNames.has(node.name.getText())) {
+      collectFromFn(node);
+      matched = true;
     }
     ts.forEachChild(node, visit);
   };
   visit(sourceFile);
+
+  if (!matched) {
+    const visitAny = (node) => {
+      if (ts.isFunctionLike(node) && node.parameters.length > 0 && defaults.size === 0) {
+        collectFromFn(node);
+      }
+      ts.forEachChild(node, visitAny);
+    };
+    visitAny(sourceFile);
+  }
   return defaults;
 };
 
@@ -271,14 +295,23 @@ const apiMembersOf = (dir, componentName) => {
     const text = readFileSync(file, "utf8");
     const objectMatch = text.match(new RegExp(`export const ${componentName}\\s*=\\s*\\{([^}]*)\\}`));
     if (objectMatch) {
+      const sf = parseFile(file);
+      const fnMap = new Map();
+      for (const stmt of sf.statements) {
+        if (ts.isFunctionDeclaration(stmt) && stmt.name) {
+          const params = stmt.parameters.map((p) => printNode(p)).join(", ");
+          const ret = stmt.type ? printNode(stmt.type) : "void";
+          fnMap.set(stmt.name.getText(), `(${params}) => ${ret}`);
+        }
+      }
       const names = objectMatch[1]
         .split(",")
         .map((s) => s.trim())
         .filter((s) => /^[A-Za-z]+$/.test(s));
-      return names.map((memberName) => {
-        const fn = text.match(new RegExp(`function ${memberName}\\([^)]*\\)\\s*:\\s*([^{]+)\\{`));
-        return { name: memberName, type: fn ? fn[1].trim() : "void" };
-      });
+      return names.map((memberName) => ({
+        name: memberName,
+        type: fnMap.get(memberName) ?? "() => void",
+      }));
     }
     const bareCreate =
       new RegExp(`const ${componentName}\\b[^;]*createComponent`).test(text) ||
@@ -317,9 +350,12 @@ const shortenDescription = (text, max = 110) => {
 };
 
 const literalValuesOfType = (typeText, tsFiles) => {
-  const inline = [...typeText.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  if (inline.length) return [...new Set(inline)];
-  const name = typeText.trim();
+  const trimmed = String(typeText || "").trim();
+  const parts = trimmed.split("|").map((p) => p.trim()).filter(Boolean);
+  if (parts.length >= 2 && parts.every((p) => /^"[^"]+"$/.test(p) || /^'[^']+'$/.test(p))) {
+    return [...new Set(parts.map((p) => p.slice(1, -1)))];
+  }
+  const name = trimmed;
   if (!/^[A-Za-z][\w]*$/.test(name)) return [];
   const toSf = (entry) => (typeof entry === "string" ? parseFile(entry) : entry);
   const collect = (typeNode, seen) => {
@@ -538,6 +574,8 @@ const TOKENS_OVERRIDES = {
 };
 
 const DESCRIPTION_OVERRIDES = {
+  Header:
+    "Site header with logo, navigation, and action areas. Compose it with the header-* classes in vanilla or the HeaderLogo, HeaderNav, HeaderLink, HeaderSeparator, and HeaderIconButton subcomponents in React and Svelte.",
   Label:
     "CSS-only label. Associate it with a control through for/htmlFor or by wrapping the control.",
   Field:
@@ -627,6 +665,11 @@ const MANUAL_ATTRIBUTES = {
   Breadcrumb: [
     { name: "aria-current", values: ["page"], defaultValue: "-" },
     { name: "aria-label", values: ["Breadcrumb"], defaultValue: "Breadcrumb" },
+    { name: "aria-hidden", values: ["true"], defaultValue: "-" },
+  ],
+  Header: [
+    { name: "aria-current", values: ["page"], defaultValue: "-" },
+    { name: "aria-label", values: ["string"], defaultValue: "-" },
     { name: "aria-hidden", values: ["true"], defaultValue: "-" },
   ],
 
@@ -883,6 +926,21 @@ const exportMatch = exportsText.match(/export \{([^}]*Accordion[^}]*)\};/);
 for (const exported of (exportMatch?.[1] ?? "").split(",").map((s) => s.trim()).filter(Boolean)) {
   if (!/^[A-Z]/.test(exported) || components[exported] || !coreDirFor(exported)) continue;
   const core = scanCoreDir(coreDirFor(exported));
+  if (CLASS_OVERRIDES[exported]) core.cssClasses = CLASS_OVERRIDES[exported].filter((c) => core.cssClasses.includes(c));
+  if (TOKENS_OVERRIDES[exported]) core.tokensUsed = TOKENS_OVERRIDES[exported];
+  for (const manual of MANUAL_CLASSES[exported] ?? []) {
+    if (!core.cssClasses.includes(manual)) core.cssClasses.push(manual);
+  }
+  for (const attr of MANUAL_ATTRIBUTES[exported] ?? []) {
+    const existing = core.dataAttributes.find((a) => a.name === attr.name);
+    if (existing) {
+      existing.values = [...new Set([...existing.values, ...attr.values])].sort();
+      if (attr.defaultValue && attr.defaultValue !== "-") existing.defaultValue = attr.defaultValue;
+    } else {
+      core.dataAttributes.push({ name: attr.name, values: [...attr.values], defaultValue: attr.defaultValue ?? "-" });
+    }
+  }
+  core.dataAttributes.sort((a, b) => a.name.localeCompare(b.name));
   const descriptionText =
     DESCRIPTION_OVERRIDES[exported] ?? fallbackDescription(exported);
   const jsApi = apiMembersOf(coreDirFor(exported), exported);
@@ -999,9 +1057,83 @@ const coreTsFilesFor = (componentName) => {
   return readdirSync(dir).filter((f) => f.endsWith(".ts")).map((f) => resolve(dir, f));
 };
 
+const BUILTIN_TYPE_REFS = new Set([
+  "Omit", "Pick", "Partial", "Required", "Readonly", "Record",
+  "HTMLAttributes", "AnchorHTMLAttributes", "ButtonHTMLAttributes",
+  "InputHTMLAttributes", "TextareaHTMLAttributes", "SelectHTMLAttributes",
+  "OlHTMLAttributes", "LiHTMLAttributes", "ComponentPropsWithoutRef",
+  "SVGAttributes", "TableHTMLAttributes",
+]);
+
 const extractPropsFromSourceFile = (sf, componentName, defaults, typeSources) => {
   const targetNames = new Set([`${componentName}Props`]);
   if (componentName === "Resizable") targetNames.add("ResizableGroupProps");
+
+  const localTypes = new Map();
+  for (const source of typeSources) {
+    if (typeof source === "string") continue;
+    for (const stmt of source.statements) {
+      if (ts.isInterfaceDeclaration(stmt) || ts.isTypeAliasDeclaration(stmt)) {
+        localTypes.set(stmt.name.getText(), { stmt, sf: source });
+      }
+    }
+  }
+
+  const collectFromMembers = (members, memberSf, out) => {
+    for (const member of membersOf(members, memberSf)) {
+      out.push({
+        ...member,
+        values: literalValuesOfType(member.type, typeSources),
+        defaultValue: defaults.get(member.name) ?? "-",
+      });
+    }
+  };
+
+  const collectFromTypeNode = (node, nodeSf, out, seen = new Set()) => {
+    if (!node) return;
+    if (ts.isTypeLiteralNode(node)) {
+      collectFromMembers(node.members, nodeSf, out);
+    } else if (ts.isIntersectionTypeNode(node)) {
+      for (const part of node.types) collectFromTypeNode(part, nodeSf, out, seen);
+    } else if (ts.isTypeReferenceNode(node)) {
+      const refName = node.typeName.getText();
+      if (refName === "ElementProps") {
+        // React Table.tsx local helper: ElementProps<Tag> = Omit<..., "className"> & { className?: string; children?: ReactNode }
+        const entry = localTypes.get(refName);
+        if (entry && !seen.has(refName)) {
+          seen.add(refName);
+          if (ts.isTypeAliasDeclaration(entry.stmt)) collectFromTypeNode(entry.stmt.type, entry.sf, out, seen);
+        }
+        return;
+      }
+      if (BUILTIN_TYPE_REFS.has(refName)) return;
+      const entry = localTypes.get(refName);
+      if (entry && !seen.has(refName)) {
+        seen.add(refName);
+        collectFromDecl(entry.stmt, entry.sf, out, seen);
+      }
+    }
+  };
+
+  const collectFromDecl = (stmt, declSf, out, seen = new Set()) => {
+    if (ts.isInterfaceDeclaration(stmt)) {
+      collectFromMembers(stmt.members, declSf, out);
+      for (const clause of stmt.heritageClauses ?? []) {
+        for (const type of clause.types) {
+          const refName = type.expression.getText();
+          if (BUILTIN_TYPE_REFS.has(refName)) continue;
+          const entry = localTypes.get(refName);
+          if (entry && !seen.has(refName)) {
+            seen.add(refName);
+            collectFromDecl(entry.stmt, entry.sf, out, seen);
+          }
+        }
+      }
+    } else if (ts.isTypeAliasDeclaration(stmt) && stmt.type) {
+      collectFromTypeNode(stmt.type, declSf, out, seen);
+    }
+  };
+
   const allExported = [];
   const primary = [];
   for (const stmt of sf.statements) {
@@ -1011,32 +1143,22 @@ const extractPropsFromSourceFile = (sf, componentName, defaults, typeSources) =>
     if (!isIface && !isAlias) continue;
     const stmtName = stmt.name.getText();
     const collected = [];
-    if (isIface) {
-      for (const member of membersOf(stmt.members, sf)) {
-        collected.push({
-          ...member,
-          values: literalValuesOfType(member.type, typeSources),
-          defaultValue: defaults.get(member.name) ?? "-",
-        });
-      }
-    } else if (isAlias) {
-      const parts = ts.isIntersectionTypeNode(stmt.type) ? stmt.type.types : [stmt.type];
-      for (const part of parts) {
-        if (ts.isTypeLiteralNode(part)) {
-          for (const member of membersOf(part.members, sf)) {
-            collected.push({
-              ...member,
-              values: literalValuesOfType(member.type, typeSources),
-              defaultValue: defaults.get(member.name) ?? "-",
-            });
-          }
-        }
-      }
-    }
+    collectFromDecl(stmt, sf, collected, new Set([stmtName]));
     if (targetNames.has(stmtName)) primary.push(...collected);
     else allExported.push(...collected);
   }
-  return primary.length ? primary : allExported;
+  const result = primary.length ? primary : allExported;
+  if (componentName === "Pagination" && !result.some((p) => p.name === "aria-label")) {
+    result.unshift({
+      name: "aria-label",
+      type: "string",
+      optional: true,
+      values: [],
+      defaultValue: defaults.get("aria-label") ?? '"Pagination"',
+      description: "Accessible label for the navigation.",
+    });
+  }
+  return result;
 };
 
 const reactComponents = {};
@@ -1049,450 +1171,71 @@ for (const name of documented) {
     continue;
   }
   const sf = parseFile(file);
-  const defaults = defaultsOf(sf);
+  const defaults = defaultsOf(sf, name);
   const typeSources = [sf, ...coreTsFilesFor(name)];
   const props = extractPropsFromSourceFile(sf, name, defaults, typeSources);
   reactComponents[name] = classifyFrameworkProps(props);
 }
-if (reactComponents.Avatar) {
-  reactComponents.Avatar.props = (reactComponents.Avatar.props || []).filter((p) => p.name !== "style");
-  for (const p of reactComponents.Avatar.props) {
-    if (p.name === "src") { p.name = "imageSrc"; p.description = "Image URL. When omitted, children are used as fallback."; }
-    if (p.name === "alt") { p.name = "imageAlt"; p.description = "Alt text for the image."; p.defaultValue = '""'; }
-  }
-}
-if (reactComponents.AvatarGroup) {
-  reactComponents.AvatarGroup.props = (reactComponents.AvatarGroup.props || []).filter((p) => p.name !== "size");
-}
-if (reactComponents.Progress) {
-  reactComponents.Progress.props = (reactComponents.Progress.props || []).filter((p) => !["label", "onValueChange"].includes(p.name));
-  for (const s of reactComponents.Progress.slots || []) {
-    if (s.name === "label") { s.required = false; s.defaultValue = "-"; s.description = s.description || "Optional label shown above the bar."; }
-  }
-  for (const e of reactComponents.Progress.events || []) {
-    if (e.name === "onValueChange") { e.defaultValue = "-"; e.description = e.description || "Called when the value changes through the controller."; }
-  }
-}
-// Post-process Calendar: range mode is DatePicker-only.
-if (reactComponents.Combobox) {
-  reactComponents.Combobox.props = (reactComponents.Combobox.props || []).filter((p) => !["inputProps"].includes(p.name));
-}
-if (reactComponents.Calendar) {
-  reactComponents.Calendar.props = (reactComponents.Calendar.props || []).filter((p) => p.name !== "mode");
-  for (const prop of reactComponents.Calendar.props || []) {
-    if (prop.name === "locale") { prop.defaultValue = "-"; prop.description = prop.description || "Locale for month/day labels. Defaults to document/browser locale."; }
-    if (prop.name === "label") { prop.defaultValue = "-"; prop.description = prop.description || "Accessible name for the calendar."; }
-    if (prop.name === "min" || prop.name === "max") { prop.description = prop.description || (prop.name === "min" ? "Minimum selectable date." : "Maximum selectable date."); }
-  }
-}
-const toastOptionsReact = [
-  { name: "type", type: '"default" | "success" | "info" | "warning" | "error" | "loading"', optional: true, values: ["default","success","info","warning","error","loading"], defaultValue: '"default"', description: "Visual and semantic type of the toast." },
+
+const toastOptions = [
+  { name: "type", type: '"default" | "success" | "info" | "warning" | "error" | "loading"', optional: true, values: ["default", "success", "info", "warning", "error", "loading"], defaultValue: '"default"', description: "Visual and semantic type of the toast." },
   { name: "title", type: "string", optional: true, defaultValue: "-", description: "Main toast text." },
   { name: "description", type: "string", optional: true, defaultValue: "-", description: "Secondary text shown below the title." },
   { name: "duration", type: "number | null", optional: true, defaultValue: "5000", description: "Auto-dismiss time in ms. Use null to keep it visible until dismissed." },
   { name: "actionProps", type: "{ children?: string; onClick?: () => void }", optional: true, defaultValue: "-", description: "Optional action button shown in the toast." },
 ];
-if (reactComponents.Toast) reactComponents.Toast.props = toastOptionsReact;
-if (reactComponents.Accordion) {
-  reactComponents.Accordion.props = [
-    { name: "items", type: "readonly AccordionItem[]", optional: false, defaultValue: "-", description: "Items to render. Each item: { value?, trigger, content, open?, disabled? }." },
-    { name: "multiple", type: "boolean", optional: true, defaultValue: "false", description: "Allows multiple items open at once." },
-    { name: "openValue", type: "readonly string[] | string | null", optional: true, defaultValue: "-", description: "Controlled open value(s)." },
-    { name: "defaultOpenValue", type: "readonly string[] | string | null", optional: true, defaultValue: "-", description: "Initial open value(s) when uncontrolled." },
-    { name: "onChange", type: "(detail: AccordionChangeDetail) => void", optional: true, defaultValue: "-", description: "Fires when an item opens or closes." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Accordion.events = [];
-}
-if (reactComponents.Attachment) {
-  reactComponents.Attachment.props = [
-    { name: "title", type: "ReactNode", optional: false, defaultValue: "-", description: "File name or title." },
-    { name: "icon", type: "ReactNode", optional: false, defaultValue: "-", description: "Leading icon." },
-    { name: "description", type: "ReactNode", optional: true, defaultValue: "-", description: "Secondary text (size, status)." },
-    { name: "state", type: '"done" | "uploading" | "error"', optional: true, values: ["done","uploading","error"], defaultValue: '"done"', description: "Visual state." },
-    { name: "actions", type: "ReactNode", optional: true, defaultValue: "-", description: "Trailing actions." },
-    { name: "triggerLabel", type: "string", optional: true, defaultValue: "-", description: "Makes the whole row clickable; used as aria-label." },
-    { name: "triggerHref", type: "string", optional: true, defaultValue: "-", description: "When set with triggerLabel, renders the trigger as a link." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Extra content between body and actions." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Attachment.slots = [];
-}
-if (reactComponents.DataTable) {
-  reactComponents.DataTable.props = [
-    { name: "DataTable", type: "ReactNode", optional: true, defaultValue: "-", description: "Root. Props: `sortComparators`, `onSortChange`, `onSelectionChange`, `onRowAction`, `onLoadMore`, `children`, `className`." },
-    { name: "DataTableScroll", type: "ReactNode", optional: true, defaultValue: "-", description: "Scrollable region. Props: `tabIndex` (0), `role` (`\"region\"`), `children`, `className`." },
-    { name: "DataTableSortButton", type: "ReactNode", optional: true, defaultValue: "-", description: "Sort trigger inside `th[data-sort-key]`. Props: `children`, `className`." },
-    { name: "sortComparators", type: "Partial<Record<string, DataTableSortComparator>>", optional: true, defaultValue: "-", description: "DataTable: per-column comparators for client-side sorting." },
-    { name: "onSortChange", type: "(detail: DataTableSortChangeDetail) => void", optional: true, defaultValue: "-", description: "DataTable: fires when sort changes." },
-    { name: "onSelectionChange", type: "(detail: DataTableSelectionChangeDetail) => void", optional: true, defaultValue: "-", description: "DataTable: fires when row selection changes." },
-    { name: "onRowAction", type: "(detail: DataTableActionDetail) => void", optional: true, defaultValue: "-", description: "DataTable: fires when a row action button is clicked." },
-    { name: "onLoadMore", type: "(detail: DataTableLoadMoreDetail) => void", optional: true, defaultValue: "-", description: "DataTable: fires when the scroll sentinel is reached." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.DataTable.slots = [];
-}
-if (reactComponents.Table) {
-  reactComponents.Table.props = [
-    { name: "Table", type: "ReactNode", optional: true, defaultValue: "-", description: "Root table." },
-    { name: "TableHeader", type: "ReactNode", optional: true, defaultValue: "-", description: "Header section (`thead`)." },
-    { name: "TableBody", type: "ReactNode", optional: true, defaultValue: "-", description: "Body section (`tbody`)." },
-    { name: "TableFooter", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer section (`tfoot`)." },
-    { name: "TableRow", type: "ReactNode", optional: true, defaultValue: "-", description: "Row (`tr`)." },
-    { name: "TableHead", type: "ReactNode", optional: true, defaultValue: "-", description: "Header cell (`th`). Prop: `scope` = \"col\" | \"row\" | \"colgroup\" | \"rowgroup\" (default \"col\")." },
-    { name: "TableCell", type: "ReactNode", optional: true, defaultValue: "-", description: "Data cell (`td`)." },
-    { name: "TableCaption", type: "ReactNode", optional: true, defaultValue: "-", description: "Caption (`caption`)." },
-    { name: "TableScroll", type: "ReactNode", optional: true, defaultValue: "-", description: "Scrollable region wrapper. Props: `tabIndex` (0), `role` (\"region\")." },
-  ];
-  reactComponents.Table.slots = [];
-}
-if (reactComponents.Item) {
-  reactComponents.Item.props = [
-    { name: "title", type: "ReactNode", optional: false, defaultValue: "-", description: "Item title." },
-    { name: "description", type: "ReactNode", optional: true, defaultValue: "-", description: "Secondary text below the title." },
-    { name: "icon", type: "ReactNode", optional: true, defaultValue: "-", description: "Leading icon. Ignored when imageSrc is set." },
-    { name: "imageSrc", type: "string", optional: true, defaultValue: "-", description: "Image URL for the leading media." },
-    { name: "imageAlt", type: "string", optional: true, defaultValue: '""', description: "Alt text for imageSrc." },
-    { name: "actions", type: "ReactNode", optional: true, defaultValue: "-", description: "Trailing actions." },
-    { name: "href", type: "string", optional: true, defaultValue: "-", description: "When set, renders the item as a link." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Item.slots = [];
-}
-if (reactComponents.Card) {
-  const want = [
-    { name: "image", type: "ReactNode", optional: true, defaultValue: "-", description: "Media shown at the top of the card (or as cover background)." },
-    { name: "cover", type: "boolean", optional: true, defaultValue: "false", description: "Makes the image fill the card as a cover background." },
-    { name: "title", type: "ReactNode", optional: true, defaultValue: "-", description: "Structured header title." },
-    { name: "description", type: "ReactNode", optional: true, defaultValue: "-", description: "Structured header description." },
-    { name: "action", type: "ReactNode", optional: true, defaultValue: "-", description: "Action shown at the top-right of the header." },
-    { name: "header", type: "ReactNode", optional: true, defaultValue: "-", description: "Free-form header content. Takes precedence over title/description/action." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Main card content." },
-    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer content." },
-    { name: "footerSeparated", type: "boolean", optional: true, defaultValue: "false", description: "Shows a separator line above the footer." },
-    { name: "size", type: '"compact" | "spacious"', optional: true, values: ["compact","spacious"], defaultValue: "-", description: "Padding size." },
-    { name: "interactive", type: "boolean", optional: true, defaultValue: "false", description: "Adds hover/press feedback for clickable cards." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Card.props = want;
-  reactComponents.Card.slots = [];
-}
-if (reactComponents.MetricCard) {
-  const want = [
-    { name: "title", type: "ReactNode", optional: false, defaultValue: "-", description: "Card title." },
-    { name: "value", type: "ReactNode", optional: false, defaultValue: "-", description: "Main metric value." },
-    { name: "change", type: "ReactNode", optional: true, defaultValue: "-", description: "Delta value shown in the trend badge (e.g. 12%)." },
-    { name: "changeLabel", type: "ReactNode", optional: true, defaultValue: "-", description: "Context text next to the change badge (e.g. vs last month)." },
-    { name: "trend", type: '"up" | "down"', optional: true, values: ["up","down"], defaultValue: "-", description: "Visual trend for the change." },
-    { name: "icon", type: "ReactNode", optional: true, defaultValue: "-", description: "Optional icon shown in the header." },
-    { name: "actions", type: "ReactNode", optional: true, defaultValue: "-", description: "Optional header actions." },
-    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer content." },
-    { name: "footerSeparated", type: "boolean", optional: true, defaultValue: "false", description: "Shows a separator line above the footer." },
-    { name: "inverse", type: "boolean", optional: true, defaultValue: "false", description: "Inverts trend colors." },
-    { name: "size", type: '"sm"', optional: true, values: ["sm"], defaultValue: "-", description: "Compact size." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.MetricCard.props = want;
-  reactComponents.MetricCard.slots = [];
-}
 
-if (reactComponents.Tabs) {
-  reactComponents.Tabs.props = [
-    { name: "items", type: "readonly TabsItem[]", optional: false, defaultValue: "-", description: "Tabs to render. Each item: { value, label, content?, count?, disabled? }." },
-    { name: "value", type: "string", optional: true, defaultValue: "-", description: "Controlled active tab value." },
-    { name: "defaultValue", type: "string", optional: true, defaultValue: "-", description: "Initial active tab when uncontrolled." },
-    { name: "listLabel", type: "string", optional: true, defaultValue: "-", description: "Accessible label for the tab list." },
-    { name: "onValueChange", type: "(detail: TabsChangeDetail) => void", optional: true, defaultValue: "-", description: "Fires when the active tab changes." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Tabs.events = [];
-}
-if (reactComponents.Breadcrumb) {
-  reactComponents.Breadcrumb.props = [
-    { name: "items", type: "readonly BreadcrumbEntry[]", optional: false, defaultValue: "-", description: "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }." },
-    { name: "aria-label", type: "string", optional: true, defaultValue: '"Breadcrumb"', description: "Accessible label for the nav." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Breadcrumb.events = [];
-}
-if (reactComponents.Pagination) {
-  reactComponents.Pagination.props = [
-    { name: "Pagination", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `aria-label` (Pagination), `children`, `className`." },
-    { name: "PaginationContent", type: "ReactNode", optional: true, defaultValue: "-", description: "List container (`ol`). Props: `children`, `className`." },
-    { name: "PaginationItem", type: "ReactNode", optional: true, defaultValue: "-", description: "List item (`li`). Props: `children`, `className`." },
-    { name: "PaginationLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Page link/button. Props: `href`, `current`, `disabled`, `children`, `className`." },
-    { name: "PaginationPrevious", type: "ReactNode", optional: true, defaultValue: "-", description: "Previous button. Props: `aria-label` (Previous), `children`, `className`." },
-    { name: "PaginationNext", type: "ReactNode", optional: true, defaultValue: "-", description: "Next button. Props: `aria-label` (Next), `children`, `className`." },
-    { name: "PaginationEllipsis", type: "ReactNode", optional: true, defaultValue: "-", description: "Ellipsis item. Props: `children` (…), `className`." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Pagination.slots = [];
-}
-if (reactComponents.Sidebar) {
-  reactComponents.Sidebar.props = [
-    { name: "Sidebar", type: "ReactNode", optional: true, defaultValue: "-", description: "Root aside. Props: `children`, `className`." },
-    { name: "SidebarGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
-    { name: "SidebarLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Sidebar.slots = [];
-}
-if (reactComponents.Sheet) {
-  reactComponents.Sheet.props = [
-    { name: "title", type: "ReactNode", optional: true, defaultValue: "-", description: "Sheet title." },
-    { name: "description", type: "ReactNode", optional: true, defaultValue: "-", description: "Supporting text below the title." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"right" | "left" | "top" | "bottom"', optional: true, defaultValue: '"right"', description: "Edge the sheet slides from." },
-    { name: "floating", type: "boolean", optional: true, defaultValue: "false", description: "Uses floating sheet styling." },
-    { name: "modal", type: "boolean", optional: true, defaultValue: "true", description: "When false, no overlay or scroll lock." },
-    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer actions." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Sheet body content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Sheet.events = [];
-  reactComponents.Sheet.slots = [];
-}
-if (reactComponents.Dialog) {
-  reactComponents.Dialog.props = [
-    { name: "title", type: "ReactNode", optional: false, defaultValue: "-", description: "Dialog title." },
-    { name: "description", type: "ReactNode", optional: true, defaultValue: "-", description: "Supporting text below the title." },
-    { name: "icon", type: "ReactNode", optional: true, defaultValue: "-", description: "Icon shown in the header." },
-    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer actions." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "centered", type: "boolean", optional: true, defaultValue: "false", description: "Centers header and content." },
-    { name: "destructive", type: "boolean", optional: true, defaultValue: "false", description: "Applies destructive styling." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Dialog body content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Dialog.events = [];
-  reactComponents.Dialog.slots = [];
-}
-if (reactComponents.Modal) {
-  reactComponents.Modal.props = [
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible name when no visible title is rendered inside." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Modal content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Modal.events = [];
-  reactComponents.Modal.slots = [];
-}
-if (reactComponents.Toc) {
-  reactComponents.Toc.props = [
-    { name: "items", type: "Array<{ id: string; label: string; level?: number }>", optional: false, defaultValue: "-", description: "Table of contents items." },
-    { name: "title", type: "string", optional: true, defaultValue: '"On this page"', description: "Title text." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Toc.events = [];
-  reactComponents.Toc.slots = [];
-}
-if (reactComponents.Mermaid) {
-  reactComponents.Mermaid.props = [
-    { name: "source", type: "string", optional: false, defaultValue: "-", description: "Mermaid diagram source." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Mermaid.events = [];
-  reactComponents.Mermaid.slots = [];
-}
-if (reactComponents.AmbientBackground) {
-  reactComponents.AmbientBackground.props = [
-    { name: "accent", type: "string | null", optional: true, defaultValue: "-", description: "Accent color used by the background layers." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content rendered above the background." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.AmbientBackground.events = [];
-  reactComponents.AmbientBackground.slots = [];
-}
-if (reactComponents.Resizable) {
-  reactComponents.Resizable.props = [
-    { name: "ResizableGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Group container. Props: `vertical`, `children`, `className`." },
-    { name: "ResizablePanel", type: "ReactNode", optional: true, defaultValue: "-", description: "Panel. Props: `defaultSize` (number), `children`, `className`." },
-    { name: "ResizableHandle", type: "ReactNode", optional: true, defaultValue: "-", description: "Drag handle. Props: `visible` (true), `className`." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Panels and handles." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Resizable.events = [];
-  reactComponents.Resizable.slots = [];
-}
-if (reactComponents.Carousel) {
-  reactComponents.Carousel.props = [
-    { name: "Carousel", type: "ReactNode", optional: true, defaultValue: "-", description: "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `className`." },
-    { name: "CarouselItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Slide wrapper. Props: `children`, `className`." },
-    { name: "value", type: "number", optional: true, defaultValue: "-", description: "Carousel: controlled active index." },
-    { name: "onValueChange", type: "(detail: { index: number }) => void", optional: true, defaultValue: "-", description: "Carousel: fires when the active slide changes." },
-    { name: "perView", type: "number", optional: true, defaultValue: "1", description: "Carousel: slides visible at once." },
-    { name: "spacing", type: "string", optional: true, defaultValue: "-", description: "Carousel: gap between slides (CSS length)." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Slides." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Carousel.events = [];
-  reactComponents.Carousel.slots = [];
-}
-if (reactComponents.Chart) {
-  reactComponents.Chart.props = [
-    { name: "config", type: "ChartConfig", optional: false, defaultValue: "-", description: "Chart configuration." },
-    { name: "canvasStyle", type: "CSSProperties", optional: true, defaultValue: "-", description: "Inline styles applied to the chart canvas (for example minHeight)." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Chart.events = [];
-  reactComponents.Chart.slots = [];
-}
-if (reactComponents.DatePicker) {
-  reactComponents.DatePicker.props = [
-    { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
-    { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
-    { name: "mode", type: '"single" | "range"', optional: true, defaultValue: '"single"', description: "Selection mode." },
-    { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
-    { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
-    { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
-    { name: "presets", type: "boolean", optional: true, defaultValue: "true", description: "Shows preset ranges." },
-    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible label." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.DatePicker.events = [];
-  reactComponents.DatePicker.slots = [];
-}
-if (reactComponents.Command) {
-  reactComponents.Command.props = [
-    { name: "items", type: "Array<{ value: string; label: ReactNode; disabled?: boolean }>", optional: true, defaultValue: "-", description: "Flat list items." },
-    { name: "groups", type: "Array<{ label?: ReactNode; items: CommandItemData[] }>", optional: true, defaultValue: "-", description: "Grouped list items." },
-    { name: "placeholder", type: "string", optional: true, defaultValue: "-", description: "Search input placeholder." },
-    { name: "emptyText", type: "string", optional: true, defaultValue: '"No results found."', description: "Text shown when no items match." },
-    { name: "onAction", type: "(detail: { value: string }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
-    { name: "footer", type: "ReactNode", optional: true, defaultValue: "-", description: "Footer content." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Custom list content (takes precedence over items/groups)." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Command.events = [];
-  reactComponents.Command.slots = [];
-}
-if (reactComponents.ContextMenu) {
-  reactComponents.ContextMenu.props = [
-    { name: "ContextMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `onAction`, `children`, `className`." },
-    { name: "ContextMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
-    { name: "ContextMenuCheckboxItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "ContextMenuRadioGroup", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
-    { name: "ContextMenuRadioItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "ContextMenuSub", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
-    { name: "ContextMenuSubTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
-    { name: "ContextMenuSubContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
-    { name: "ContextMenuLabel", type: "ReactNode", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
-    { name: "ContextMenuSeparator", type: "ReactNode", optional: true, defaultValue: "-", description: "Visual separator." },
-    { name: "ContextMenuShortcut", type: "ReactNode", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "ContextMenu: right-click area." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "ContextMenu: fires when an item is selected." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.ContextMenu.events = [];
-  reactComponents.ContextMenu.slots = [];
-}
-if (reactComponents.DropdownMenu) {
-  reactComponents.DropdownMenu.props = [
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "Content alignment." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Menu content (`DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup/Item`, `DropdownMenuSub*`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.DropdownMenu.events = [];
-  reactComponents.DropdownMenu.slots = [];
-}
-if (reactComponents.HoverCard) {
-  reactComponents.HoverCard.props = [
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Hover card content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.HoverCard.events = [];
-  reactComponents.HoverCard.slots = [];
-}
-if (reactComponents.Tooltip) {
-  reactComponents.Tooltip.props = [
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Tooltip content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"top"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Tooltip.events = [];
-  reactComponents.Tooltip.slots = [];
-}
-if (reactComponents.Popover) {
-  reactComponents.Popover.props = [
-    { name: "trigger", type: "ReactNode", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "ReactNode", optional: false, defaultValue: "-", description: "Popover content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.Popover.events = [];
-  reactComponents.Popover.slots = [];
-}
-if (reactComponents.NavigationMenu) {
-  reactComponents.NavigationMenu.props = [
-    { name: "NavigationMenu", type: "ReactNode", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `children`, `className`." },
-    { name: "NavigationMenuItem", type: "ReactNode", optional: true, defaultValue: "-", description: "Item wrapper. Props: `children`, `className`." },
-    { name: "NavigationMenuTrigger", type: "ReactNode", optional: true, defaultValue: "-", description: "Trigger button for a panel. Props: `children`, `className`." },
-    { name: "NavigationMenuContent", type: "ReactNode", optional: true, defaultValue: "-", description: "Dropdown panel content. Props: `children`, `className`." },
-    { name: "NavigationMenuLink", type: "ReactNode", optional: true, defaultValue: "-", description: "Link inside menu/content. Props: `href`, `current`, `children`, `className`." },
-    { name: "indicator", type: "boolean", optional: true, defaultValue: "false", description: "NavigationMenu: renders the active indicator." },
-    { name: "onOpenChange", type: "(detail: NavigationMenuChangeDetail) => void", optional: true, defaultValue: "-", description: "NavigationMenu: fires when open state changes." },
-    { name: "children", type: "ReactNode", optional: true, defaultValue: "-", description: "Content." },
-    { name: "className", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  reactComponents.NavigationMenu.events = [];
-  reactComponents.NavigationMenu.slots = [];
-}
-
-for (const [name, c] of Object.entries(reactComponents)) {
-  c.props = (c.props || []).filter((p) => !["controller"].includes(p.name));
-  if (name === "Calendar") {
-    c.events = [];
-    c.props = (c.props || []).filter((p) => !["onNavigate","onHover","onFocusMove"].includes(p.name));
-    if (!c.props.some((p) => p.name === "onChange")) c.props.push({ name: "onChange", type: "(detail: { value: Date | null }) => void", optional: true, defaultValue: "-", description: "Fires when the selected date changes." });
+const postProcessFramework = (components, framework) => {
+  if (components.Avatar) {
+    components.Avatar.props = (components.Avatar.props || []).filter((p) => p.name !== "style");
   }
-  if (name === "DataTable") { c.events = []; }
-  if (["Combobox","Select","Slider","ToggleGroup","Progress"].includes(name)) {
-    const props = c.props || [];
-    const pnames = new Set(props.map((p) => p.name));
-    for (const ev of (c.events || [])) {
-      if (!pnames.has(ev.name)) {
-        const row = { name: ev.name, type: ev.type || "-", optional: true, defaultValue: "-", description: ev.description || "Event handler." };
-        const classIdx = props.findIndex((p) => p.name === "className" || p.name === "class");
-        if (classIdx >= 0) props.splice(classIdx, 0, row); else props.push(row);
-        pnames.add(ev.name);
-      }
+  if (components.Carousel) {
+    components.Carousel.props = (components.Carousel.props || []).filter((p) => p.name !== "style");
+  }
+  if (components.AvatarGroup) {
+    components.AvatarGroup.props = (components.AvatarGroup.props || []).filter((p) => p.name !== "size");
+  }
+  if (components.Combobox) {
+    components.Combobox.props = (components.Combobox.props || []).filter((p) => p.name !== "inputProps");
+  }
+  if (components.Command) {
+    components.Command.props = (components.Command.props || []).filter((p) => p.name !== "inputProps");
+  }
+  if (components.Calendar) {
+    components.Calendar.props = (components.Calendar.props || []).filter((p) => p.name !== "mode");
+    components.Calendar.events = (components.Calendar.events || []).filter(
+      (e) => !["onNavigate", "onHover", "onFocusMove"].includes(e.name),
+    );
+    if (!components.Calendar.events.some((e) => e.name === "onChange") && !components.Calendar.props.some((p) => p.name === "onChange")) {
+      components.Calendar.events.push({ name: "onChange", type: "(detail: { value: Date | null }) => void", description: "Fires when the selected date changes." });
     }
-    c.props = props;
-    c.events = [];
   }
-  const pnames = new Set((c.props || []).map((p) => p.name));
-  c.slots = (c.slots || []).filter((s) => !pnames.has(s.name));
-  const propsArr = c.props || [];
-  const classIdx = propsArr.findIndex((p) => p.name === "className" || p.name === "class");
-  if (classIdx !== -1 && classIdx !== propsArr.length - 1) {
-    const [cls] = propsArr.splice(classIdx, 1);
-    propsArr.push(cls);
+  if (components.Toast) {
+    components.Toast.props = toastOptions.map((o) => ({ ...o }));
+    components.Toast.events = [];
+    components.Toast.slots = [];
   }
-  c.props = propsArr;
-}
+  if (components.Chart) components.Chart.chart = chartDocs;
 
-if (reactComponents.Chart) reactComponents.Chart.chart = chartDocs;
+  for (const [name, c] of Object.entries(components)) {
+    c.props = (c.props || []).filter((p) => p.name !== "controller");
+    c.events = c.events || [];
+    c.slots = c.slots || [];
+    if (name === "Chart" && framework === "svelte") {
+      const styleProp = c.props.find((p) => p.name === "canvasStyle");
+      if (styleProp) styleProp.type = "string";
+    }
+    const pnames = new Set(c.props.map((p) => p.name));
+    c.slots = c.slots.filter((s) => !pnames.has(s.name));
+    const classIdx = c.props.findIndex((p) => p.name === "className" || p.name === "class");
+    if (classIdx !== -1 && classIdx !== c.props.length - 1) {
+      const [cls] = c.props.splice(classIdx, 1);
+      c.props.push(cls);
+    }
+  }
+};
+
+postProcessFramework(reactComponents, "react");
 
 const svelteComponents = {};
 for (const name of documented) {
@@ -1505,8 +1248,7 @@ for (const name of documented) {
       props: [],
       events: [],
       slots: [],
-      controller: false,
-      cssOnly: name !== "Toast",
+      ...(name !== "Toast" ? { cssOnly: true } : {}),
     };
     continue;
   }
@@ -1515,10 +1257,16 @@ for (const name of documented) {
     ts.createSourceFile(svelteFile, match[1], ts.ScriptTarget.Latest, true),
   );
   const defaults = new Map();
+  let hasChildrenProp = false;
   for (const match of text.matchAll(/let\s*\{([^}]*)\}[^=]*=\s*\$props\(\)/g)) {
     for (const part of match[1].split(",")) {
-      const m = part.match(/^\s*([A-Za-z_][\w]*)(?:\s*:\s*([A-Za-z_][\w]*))?\s*=\s*(.+)$/);
-      if (m) defaults.set(m[2] ?? m[1], m[3].trim());
+      const trimmed = part.trim();
+      if (/^children\b/.test(trimmed)) hasChildrenProp = true;
+      const m = part.match(/^\s*(?:"([^"]+)"|'([^']+)'|([A-Za-z_][\w]*))(?:\s*:\s*([A-Za-z_][\w]*))?\s*=\s*(.+)$/);
+      if (m) {
+        const propName = m[1] ?? m[2] ?? m[3];
+        defaults.set(propName, m[5].trim());
+      }
     }
   }
   const typeSources = [...scriptSfs, ...coreTsFilesFor(name)];
@@ -1526,459 +1274,13 @@ for (const name of documented) {
   for (const sf of scriptSfs) {
     props.push(...extractPropsFromSourceFile(sf, name, defaults, typeSources));
   }
-  svelteComponents[name] = {
-    ...classifyFrameworkProps(props),
-    controller: /\$bindable/.test(text) && /\bcontroller\b/.test(text),
-  };
-}
-if (svelteComponents.Combobox) {
-  svelteComponents.Combobox.props = (svelteComponents.Combobox.props || []).filter((p) => !["inputProps"].includes(p.name));
-}
-if (svelteComponents.Avatar) {
-  for (const p of (svelteComponents.Avatar.props || [])) {
-    if (p.name === "src") { p.name = "imageSrc"; p.description = "Image URL. When omitted, children are used as fallback."; }
-    if (p.name === "alt") { p.name = "imageAlt"; p.description = "Alt text for the image."; p.defaultValue = '""'; }
+  if (hasChildrenProp && !props.some((p) => p.name === "children")) {
+    props.push({ name: "children", type: "Snippet", optional: true, values: [], defaultValue: "-", description: "" });
   }
-}
-if (svelteComponents.AvatarGroup) {
-  svelteComponents.AvatarGroup.props = (svelteComponents.AvatarGroup.props || []).filter((p) => p.name !== "size");
-}
-if (svelteComponents.Progress) {
-  svelteComponents.Progress.props = (svelteComponents.Progress.props || []).filter((p) => !["label", "onValueChange"].includes(p.name));
-  for (const s of svelteComponents.Progress.slots || []) {
-    if (s.name === "label") { s.required = false; s.defaultValue = "-"; s.description = s.description || "Optional label shown above the bar."; }
-  }
-  for (const e of svelteComponents.Progress.events || []) {
-    if (e.name === "onValueChange") { e.defaultValue = "-"; e.description = e.description || "Called when the value changes through the controller."; }
-  }
+  svelteComponents[name] = classifyFrameworkProps(props);
 }
 
-const toastOptions = [
-  { name: "type", type: '"default" | "success" | "info" | "warning" | "error" | "loading"', optional: true, values: ["default","success","info","warning","error","loading"], defaultValue: '"default"', description: "Visual and semantic type of the toast." },
-  { name: "title", type: "string", optional: true, defaultValue: "-", description: "Main toast text." },
-  { name: "description", type: "string", optional: true, defaultValue: "-", description: "Secondary text shown below the title." },
-  { name: "duration", type: "number | null", optional: true, defaultValue: "5000", description: "Auto-dismiss time in ms. Use null to keep it visible until dismissed." },
-  { name: "actionProps", type: "{ children?: string; onClick?: () => void }", optional: true, defaultValue: "-", description: "Optional action button shown in the toast." },
-];
-if (svelteComponents.Toast) svelteComponents.Toast.props = toastOptions;
-if (svelteComponents.Accordion) {
-  svelteComponents.Accordion.props = [
-    { name: "items", type: "readonly AccordionItem[]", optional: false, defaultValue: "-", description: "Items to render. Each item: { value?, trigger, content, open?, disabled? }." },
-    { name: "multiple", type: "boolean", optional: true, defaultValue: "false", description: "Allows multiple items open at once." },
-    { name: "openValue", type: "readonly string[] | string | null", optional: true, defaultValue: "-", description: "Controlled open value(s)." },
-    { name: "defaultOpenValue", type: "readonly string[] | string | null", optional: true, defaultValue: "-", description: "Initial open value(s) when uncontrolled." },
-    { name: "onChange", type: "(detail: AccordionChangeDetail) => void", optional: true, defaultValue: "-", description: "Fires when an item opens or closes." },
-    { name: "controller", type: "ElementController<AccordionController, HTMLElement>", optional: true, defaultValue: "-", description: "Bindable engine controller." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Accordion.events = [];
-}
-if (svelteComponents.Tabs) {
-  svelteComponents.Tabs.props = [
-    { name: "items", type: "readonly TabsItem[]", optional: false, defaultValue: "-", description: "Tabs to render. Each item: { value, label, content?, count?, disabled? }." },
-    { name: "value", type: "string", optional: true, defaultValue: "-", description: "Controlled active tab value." },
-    { name: "defaultValue", type: "string", optional: true, defaultValue: "-", description: "Initial active tab when uncontrolled." },
-    { name: "listLabel", type: "string", optional: true, defaultValue: "-", description: "Accessible label for the tab list." },
-    { name: "onValueChange", type: "(detail: TabsChangeDetail) => void", optional: true, defaultValue: "-", description: "Fires when the active tab changes." },
-    { name: "controller", type: "ElementController<TabsController, HTMLElement>", optional: true, defaultValue: "-", description: "Bindable engine controller." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Tabs.events = [];
-}
-if (svelteComponents.Breadcrumb) {
-  svelteComponents.Breadcrumb.props = [
-    { name: "items", type: "readonly BreadcrumbEntry[]", optional: false, defaultValue: "-", description: "Trail items. Page: { type?: \"page\", label, href?, current?, icon? }. Ellipsis: { type: \"ellipsis\" }." },
-    { name: "aria-label", type: "string", optional: true, defaultValue: '"Breadcrumb"', description: "Accessible label for the nav." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Breadcrumb.events = [];
-}
-if (svelteComponents.Pagination) {
-  svelteComponents.Pagination.props = [
-    { name: "Pagination", type: "Snippet", optional: true, defaultValue: "-", description: "Root nav. Props: `aria-label` (Pagination), `children`, `class`." },
-    { name: "PaginationContent", type: "Snippet", optional: true, defaultValue: "-", description: "List container (`ol`). Props: `children`, `class`." },
-    { name: "PaginationItem", type: "Snippet", optional: true, defaultValue: "-", description: "List item (`li`). Props: `children`, `class`." },
-    { name: "PaginationLink", type: "Snippet", optional: true, defaultValue: "-", description: "Page link/button. Props: `href`, `current`, `disabled`, `children`, `class`." },
-    { name: "PaginationPrevious", type: "Snippet", optional: true, defaultValue: "-", description: "Previous button. Props: `aria-label` (Previous), `children`, `class`." },
-    { name: "PaginationNext", type: "Snippet", optional: true, defaultValue: "-", description: "Next button. Props: `aria-label` (Next), `children`, `class`." },
-    { name: "PaginationEllipsis", type: "Snippet", optional: true, defaultValue: "-", description: "Ellipsis item. Props: `children` (…), `class`." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Pagination.slots = [];
-}
-if (svelteComponents.Sidebar) {
-  svelteComponents.Sidebar.props = [
-    { name: "Sidebar", type: "Snippet", optional: true, defaultValue: "-", description: "Root aside. Props: `children`, `class`." },
-    { name: "SidebarGroup", type: "Snippet", optional: true, defaultValue: "-", description: "Collapsible group. Props: `label`, `defaultExpanded` (false), `children`." },
-    { name: "SidebarLink", type: "Snippet", optional: true, defaultValue: "-", description: "Navigation link. Props: `href`, `current`, `children`." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Sidebar.slots = [];
-}
-if (svelteComponents.Sheet) {
-  svelteComponents.Sheet.props = [
-    { name: "title", type: "Snippet | string", optional: true, defaultValue: "-", description: "Sheet title." },
-    { name: "description", type: "Snippet | string", optional: true, defaultValue: "-", description: "Supporting text below the title." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"right" | "left" | "top" | "bottom"', optional: true, defaultValue: '"right"', description: "Edge the sheet slides from." },
-    { name: "floating", type: "boolean", optional: true, defaultValue: "false", description: "Uses floating sheet styling." },
-    { name: "modal", type: "boolean", optional: true, defaultValue: "true", description: "When false, no overlay or scroll lock." },
-    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Footer actions." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Sheet body content." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Sheet.events = [];
-  svelteComponents.Sheet.slots = [];
-}
-if (svelteComponents.Dialog) {
-  svelteComponents.Dialog.props = [
-    { name: "title", type: "Snippet | string", optional: false, defaultValue: "-", description: "Dialog title." },
-    { name: "description", type: "Snippet | string", optional: true, defaultValue: "-", description: "Supporting text below the title." },
-    { name: "icon", type: "Snippet", optional: true, defaultValue: "-", description: "Icon shown in the header." },
-    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Footer actions." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "centered", type: "boolean", optional: true, defaultValue: "false", description: "Centers header and content." },
-    { name: "destructive", type: "boolean", optional: true, defaultValue: "false", description: "Applies destructive styling." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Dialog body content." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Dialog.events = [];
-  svelteComponents.Dialog.slots = [];
-}
-if (svelteComponents.Modal) {
-  svelteComponents.Modal.props = [
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible name when no visible title is rendered inside." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Modal content." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Modal.events = [];
-  svelteComponents.Modal.slots = [];
-}
-if (svelteComponents.Toc) {
-  svelteComponents.Toc.props = [
-    { name: "items", type: "Array<{ id: string; label: string; level?: number }>", optional: false, defaultValue: "-", description: "Table of contents items." },
-    { name: "title", type: "string", optional: true, defaultValue: '"On this page"', description: "Title text." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Toc.events = [];
-  svelteComponents.Toc.slots = [];
-}
-if (svelteComponents.Mermaid) {
-  svelteComponents.Mermaid.props = [
-    { name: "source", type: "string", optional: false, defaultValue: "-", description: "Mermaid diagram source." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Mermaid.events = [];
-  svelteComponents.Mermaid.slots = [];
-}
-if (svelteComponents.AmbientBackground) {
-  svelteComponents.AmbientBackground.props = [
-    { name: "accent", type: "string | null", optional: true, defaultValue: "-", description: "Accent color used by the background layers." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content rendered above the background." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.AmbientBackground.events = [];
-  svelteComponents.AmbientBackground.slots = [];
-}
-if (svelteComponents.Resizable) {
-  svelteComponents.Resizable.props = [
-    { name: "ResizableGroup", type: "Snippet", optional: true, defaultValue: "-", description: "Group container. Props: `vertical`, `children`, `class`." },
-    { name: "ResizablePanel", type: "Snippet", optional: true, defaultValue: "-", description: "Panel. Props: `defaultSize` (number), `children`, `class`." },
-    { name: "ResizableHandle", type: "Snippet", optional: true, defaultValue: "-", description: "Drag handle. Props: `visible` (true), `class`." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Panels and handles." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Resizable.events = [];
-  svelteComponents.Resizable.slots = [];
-}
-if (svelteComponents.Carousel) {
-  svelteComponents.Carousel.props = [
-    { name: "Carousel", type: "Snippet", optional: true, defaultValue: "-", description: "Root carousel. Props: `value`, `onValueChange`, `perView`, `spacing`, `children`, `class`." },
-    { name: "CarouselItem", type: "Snippet", optional: true, defaultValue: "-", description: "Slide wrapper. Props: `children`, `class`." },
-    { name: "value", type: "number", optional: true, defaultValue: "-", description: "Carousel: controlled active index." },
-    { name: "onValueChange", type: "(detail: { index: number }) => void", optional: true, defaultValue: "-", description: "Carousel: fires when the active slide changes." },
-    { name: "perView", type: "number", optional: true, defaultValue: "1", description: "Carousel: slides visible at once." },
-    { name: "spacing", type: "string", optional: true, defaultValue: "-", description: "Carousel: gap between slides (CSS length)." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Slides." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Carousel.events = [];
-  svelteComponents.Carousel.slots = [];
-}
-if (svelteComponents.Chart) {
-  svelteComponents.Chart.props = [
-    { name: "config", type: "ChartConfig", optional: false, defaultValue: "-", description: "Chart configuration." },
-    { name: "canvasStyle", type: "string", optional: true, defaultValue: "-", description: "Inline style applied to the chart canvas (for example minHeight)." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Chart.events = [];
-  svelteComponents.Chart.slots = [];
-}
-if (svelteComponents.DatePicker) {
-  svelteComponents.DatePicker.props = [
-    { name: "value", type: "string | Date | { start?: string | Date | null; end?: string | Date | null } | null", optional: true, defaultValue: "-", description: "Selected value." },
-    { name: "onValueChange", type: "(detail: { start: string | null; end: string | null; value: string }) => void", optional: true, defaultValue: "-", description: "Fires when the value changes." },
-    { name: "mode", type: '"single" | "range"', optional: true, defaultValue: '"single"', description: "Selection mode." },
-    { name: "format", type: "string", optional: true, defaultValue: '"PPP"', description: "Display format." },
-    { name: "min", type: "string | Date | null", optional: true, defaultValue: "-", description: "Minimum selectable date." },
-    { name: "max", type: "string | Date | null", optional: true, defaultValue: "-", description: "Maximum selectable date." },
-    { name: "presets", type: "boolean", optional: true, defaultValue: "true", description: "Shows preset ranges." },
-    { name: "label", type: "string", optional: true, defaultValue: "-", description: "Accessible label." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.DatePicker.events = [];
-  svelteComponents.DatePicker.slots = [];
-}
-if (svelteComponents.Command) {
-  svelteComponents.Command.props = [
-    { name: "items", type: "Array<{ value: string; label: Snippet | string; disabled?: boolean }>", optional: true, defaultValue: "-", description: "Flat list items." },
-    { name: "groups", type: "Array<{ label?: Snippet | string; items: CommandItemData[] }>", optional: true, defaultValue: "-", description: "Grouped list items." },
-    { name: "placeholder", type: "string", optional: true, defaultValue: "-", description: "Search input placeholder." },
-    { name: "emptyText", type: "string", optional: true, defaultValue: '"No results found."', description: "Text shown when no items match." },
-    { name: "onAction", type: "(detail: { value: string }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
-    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Footer content." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Custom list content (takes precedence over items/groups)." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Command.events = [];
-  svelteComponents.Command.slots = [];
-}
-if (svelteComponents.ContextMenu) {
-  svelteComponents.ContextMenu.props = [
-    { name: "ContextMenu", type: "Snippet", optional: true, defaultValue: "-", description: "Root menu. Props: `trigger`, `onAction`, `children`, `class`." },
-    { name: "ContextMenuItem", type: "Snippet", optional: true, defaultValue: "-", description: "Menu item. Props: `value`, `destructive`, `children`." },
-    { name: "ContextMenuCheckboxItem", type: "Snippet", optional: true, defaultValue: "-", description: "Checkbox item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "ContextMenuRadioGroup", type: "Snippet", optional: true, defaultValue: "-", description: "Radio group wrapper. Props: `children`." },
-    { name: "ContextMenuRadioItem", type: "Snippet", optional: true, defaultValue: "-", description: "Radio item. Props: `value`, `defaultChecked`, `children`." },
-    { name: "ContextMenuSub", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu wrapper. Props: `children`." },
-    { name: "ContextMenuSubTrigger", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu trigger. Props: `children`." },
-    { name: "ContextMenuSubContent", type: "Snippet", optional: true, defaultValue: "-", description: "Submenu content. Props: `children`." },
-    { name: "ContextMenuLabel", type: "Snippet", optional: true, defaultValue: "-", description: "Section label. Props: `children`." },
-    { name: "ContextMenuSeparator", type: "Snippet", optional: true, defaultValue: "-", description: "Visual separator." },
-    { name: "ContextMenuShortcut", type: "Snippet", optional: true, defaultValue: "-", description: "Keyboard shortcut hint. Props: `children`." },
-    { name: "trigger", type: "Snippet", optional: false, defaultValue: "-", description: "ContextMenu: right-click area." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "ContextMenu: fires when an item is selected." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Menu content." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.ContextMenu.events = [];
-  svelteComponents.ContextMenu.slots = [];
-}
-if (svelteComponents.DropdownMenu) {
-  svelteComponents.DropdownMenu.props = [
-    { name: "trigger", type: "Snippet", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "onAction", type: "(detail: { value: string; checked?: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when an item is selected." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"start"', description: "Content alignment." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Menu content (`DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup/Item`, `DropdownMenuSub*`, `DropdownMenuLabel`, `DropdownMenuSeparator`, `DropdownMenuShortcut`)." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.DropdownMenu.events = [];
-  svelteComponents.DropdownMenu.slots = [];
-}
-if (svelteComponents.HoverCard) {
-  svelteComponents.HoverCard.props = [
-    { name: "trigger", type: "Snippet | string", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "Snippet | string", optional: false, defaultValue: "-", description: "Hover card content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.HoverCard.events = [];
-  svelteComponents.HoverCard.slots = [];
-}
-if (svelteComponents.Tooltip) {
-  svelteComponents.Tooltip.props = [
-    { name: "trigger", type: "Snippet | string", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "Snippet | string", optional: false, defaultValue: "-", description: "Tooltip content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"top"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Tooltip.events = [];
-  svelteComponents.Tooltip.slots = [];
-}
-if (svelteComponents.Popover) {
-  svelteComponents.Popover.props = [
-    { name: "trigger", type: "Snippet | string", optional: false, defaultValue: "-", description: "Trigger element." },
-    { name: "content", type: "Snippet | string", optional: false, defaultValue: "-", description: "Popover content." },
-    { name: "open", type: "boolean", optional: true, defaultValue: "-", description: "Controlled visibility." },
-    { name: "onOpenChange", type: "(detail: { open: boolean }) => void", optional: true, defaultValue: "-", description: "Fires when visibility changes." },
-    { name: "side", type: '"top" | "bottom" | "left" | "right"', optional: true, defaultValue: '"bottom"', description: "Preferred side." },
-    { name: "align", type: '"start" | "center" | "end"', optional: true, defaultValue: '"center"', description: "Alignment on the side axis." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Popover.events = [];
-  svelteComponents.Popover.slots = [];
-}
-if (svelteComponents.NavigationMenu) {
-  svelteComponents.NavigationMenu.props = [
-    { name: "NavigationMenu", type: "Snippet", optional: true, defaultValue: "-", description: "Root nav. Props: `indicator`, `onOpenChange`, `controller`, `children`, `class`." },
-    { name: "NavigationMenuItem", type: "Snippet", optional: true, defaultValue: "-", description: "Item wrapper. Props: `children`, `class`." },
-    { name: "NavigationMenuTrigger", type: "Snippet", optional: true, defaultValue: "-", description: "Trigger button for a panel. Props: `children`, `class`." },
-    { name: "NavigationMenuContent", type: "Snippet", optional: true, defaultValue: "-", description: "Dropdown panel content. Props: `children`, `class`." },
-    { name: "NavigationMenuLink", type: "Snippet", optional: true, defaultValue: "-", description: "Link inside menu/content. Props: `href`, `current`, `children`, `class`." },
-    { name: "indicator", type: "boolean", optional: true, defaultValue: "false", description: "NavigationMenu: renders the active indicator." },
-    { name: "onOpenChange", type: "(detail: NavigationMenuChangeDetail) => void", optional: true, defaultValue: "-", description: "NavigationMenu: fires when open state changes." },
-    { name: "controller", type: "ElementController<NavigationMenuController, HTMLElement>", optional: true, defaultValue: "-", description: "NavigationMenu: bindable engine controller." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.NavigationMenu.events = [];
-  svelteComponents.NavigationMenu.slots = [];
-}
-if (svelteComponents.Attachment) {
-  svelteComponents.Attachment.props = [
-    { name: "title", type: "Snippet | string", optional: false, defaultValue: "-", description: "File name or title." },
-    { name: "icon", type: "Snippet | string", optional: false, defaultValue: "-", description: "Leading icon." },
-    { name: "description", type: "Snippet | string", optional: true, defaultValue: "-", description: "Secondary text (size, status)." },
-    { name: "state", type: '"done" | "uploading" | "error"', optional: true, values: ["done","uploading","error"], defaultValue: '"done"', description: "Visual state." },
-    { name: "actions", type: "Snippet | string", optional: true, defaultValue: "-", description: "Trailing actions." },
-    { name: "triggerLabel", type: "string", optional: true, defaultValue: "-", description: "Makes the whole row clickable; used as aria-label." },
-    { name: "triggerHref", type: "string", optional: true, defaultValue: "-", description: "When set with triggerLabel, renders the trigger as a link." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Extra content between body and actions." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Attachment.slots = [];
-}
-if (svelteComponents.DataTable) {
-  svelteComponents.DataTable.props = [
-    { name: "DataTable", type: "Snippet", optional: true, defaultValue: "-", description: "Root. Props: `sortComparators`, `onSortChange`, `onSelectionChange`, `onRowAction`, `onLoadMore`, `children`, `controller`, `class`." },
-    { name: "DataTableScroll", type: "Snippet", optional: true, defaultValue: "-", description: "Scrollable region. Props: `tabIndex` (0), `role` (`\"region\"`), `children`, `class`." },
-    { name: "DataTableSortButton", type: "Snippet", optional: true, defaultValue: "-", description: "Sort trigger inside `th[data-sort-key]`. Props: `children`, `class`." },
-    { name: "sortComparators", type: "Partial<Record<string, DataTableSortComparator>>", optional: true, defaultValue: "-", description: "DataTable: per-column comparators for client-side sorting." },
-    { name: "onSortChange", type: "(detail: DataTableSortChangeDetail) => void", optional: true, defaultValue: "-", description: "DataTable: fires when sort changes." },
-    { name: "onSelectionChange", type: "(detail: DataTableSelectionChangeDetail) => void", optional: true, defaultValue: "-", description: "DataTable: fires when row selection changes." },
-    { name: "onRowAction", type: "(detail: DataTableActionDetail) => void", optional: true, defaultValue: "-", description: "DataTable: fires when a row action button is clicked." },
-    { name: "onLoadMore", type: "(detail: DataTableLoadMoreDetail) => void", optional: true, defaultValue: "-", description: "DataTable: fires when the scroll sentinel is reached." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." },
-    { name: "controller", type: "ElementController<DataTableController, HTMLElement>", optional: true, defaultValue: "-", description: "DataTable: bindable engine controller." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.DataTable.slots = [];
-}
-if (svelteComponents.Table) {
-  svelteComponents.Table.props = [
-    { name: "Table", type: "Snippet", optional: true, defaultValue: "-", description: "Root table." },
-    { name: "TableHeader", type: "Snippet", optional: true, defaultValue: "-", description: "Header section (`thead`)." },
-    { name: "TableBody", type: "Snippet", optional: true, defaultValue: "-", description: "Body section (`tbody`)." },
-    { name: "TableFooter", type: "Snippet", optional: true, defaultValue: "-", description: "Footer section (`tfoot`)." },
-    { name: "TableRow", type: "Snippet", optional: true, defaultValue: "-", description: "Row (`tr`)." },
-    { name: "TableHead", type: "Snippet", optional: true, defaultValue: "-", description: "Header cell (`th`). Prop: `scope` = \"col\" | \"row\" | \"colgroup\" | \"rowgroup\" (default \"col\")." },
-    { name: "TableCell", type: "Snippet", optional: true, defaultValue: "-", description: "Data cell (`td`)." },
-    { name: "TableCaption", type: "Snippet", optional: true, defaultValue: "-", description: "Caption (`caption`)." },
-    { name: "TableScroll", type: "Snippet", optional: true, defaultValue: "-", description: "Scrollable region wrapper. Props: `tabIndex` (0), `role` (\"region\")." },
-  ];
-  svelteComponents.Table.slots = [];
-}
-if (svelteComponents.Item) {
-  svelteComponents.Item.props = [
-    { name: "title", type: "Snippet | string", optional: false, defaultValue: "-", description: "Item title." },
-    { name: "description", type: "Snippet | string", optional: true, defaultValue: "-", description: "Secondary text below the title." },
-    { name: "icon", type: "Snippet | string", optional: true, defaultValue: "-", description: "Leading icon. Ignored when imageSrc is set." },
-    { name: "imageSrc", type: "string", optional: true, defaultValue: "-", description: "Image URL for the leading media." },
-    { name: "imageAlt", type: "string", optional: true, defaultValue: '""', description: "Alt text for imageSrc." },
-    { name: "actions", type: "Snippet | string", optional: true, defaultValue: "-", description: "Trailing actions." },
-    { name: "href", type: "string", optional: true, defaultValue: "-", description: "When set, renders the item as a link." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Item.slots = [];
-}
-if (svelteComponents.Card) {
-  svelteComponents.Card.props = [
-    { name: "image", type: "Snippet", optional: true, defaultValue: "-", description: "Media shown at the top of the card (or as cover background)." },
-    { name: "cover", type: "boolean", optional: true, defaultValue: "false", description: "Makes the image fill the card as a cover background." },
-    { name: "title", type: "Snippet | string", optional: true, defaultValue: "-", description: "Structured header title." },
-    { name: "description", type: "Snippet | string", optional: true, defaultValue: "-", description: "Structured header description." },
-    { name: "action", type: "Snippet", optional: true, defaultValue: "-", description: "Action shown at the top-right of the header." },
-    { name: "header", type: "Snippet | string", optional: true, defaultValue: "-", description: "Free-form header content. Takes precedence over title/description/action." },
-    { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Main card content." },
-    { name: "footer", type: "Snippet", optional: true, defaultValue: "-", description: "Footer content." },
-    { name: "footerSeparated", type: "boolean", optional: true, defaultValue: "false", description: "Shows a separator line above the footer." },
-    { name: "size", type: '"compact" | "spacious"', optional: true, values: ["compact","spacious"], defaultValue: "-", description: "Padding size." },
-    { name: "interactive", type: "boolean", optional: true, defaultValue: "false", description: "Adds hover/press feedback for clickable cards." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.Card.slots = [];
-}
-if (svelteComponents.MetricCard) {
-  svelteComponents.MetricCard.props = [
-    { name: "title", type: "Snippet | string", optional: false, defaultValue: "-", description: "Card title." },
-    { name: "value", type: "Snippet | string", optional: false, defaultValue: "-", description: "Main metric value." },
-    { name: "change", type: "Snippet | string", optional: true, defaultValue: "-", description: "Delta value shown in the trend badge (e.g. 12%)." },
-    { name: "changeLabel", type: "Snippet | string", optional: true, defaultValue: "-", description: "Context text next to the change badge (e.g. vs last month)." },
-    { name: "trend", type: '"up" | "down"', optional: true, values: ["up","down"], defaultValue: "-", description: "Visual trend for the change." },
-    { name: "icon", type: "Snippet | string", optional: true, defaultValue: "-", description: "Optional icon shown in the header." },
-    { name: "actions", type: "Snippet | string", optional: true, defaultValue: "-", description: "Optional header actions." },
-    { name: "footer", type: "Snippet | string", optional: true, defaultValue: "-", description: "Footer content." },
-    { name: "inverse", type: "boolean", optional: true, defaultValue: "false", description: "Inverts trend colors." },
-    { name: "size", type: '"sm"', optional: true, values: ["sm"], defaultValue: "-", description: "Compact size." },
-    { name: "controller", type: "ElementController<MetricCardController, HTMLElement>", optional: true, defaultValue: "-", description: "Bindable engine controller." },
-    { name: "class", type: "string", optional: true, defaultValue: "-", description: "Additional CSS classes." },
-  ];
-  svelteComponents.MetricCard.slots = [];
-}
-
-
-if (svelteComponents.Calendar) {
-  svelteComponents.Calendar.props = (svelteComponents.Calendar.props || []).filter((p) => p.name !== "mode");
-  for (const prop of svelteComponents.Calendar.props || []) {
-    if (prop.name === "locale") { prop.defaultValue = "-"; prop.description = prop.description || "Locale for month/day labels. Defaults to document/browser locale."; }
-    if (prop.name === "label") { prop.defaultValue = "-"; prop.description = prop.description || "Accessible name for the calendar."; }
-    if (prop.name === "min" || prop.name === "max") { prop.description = prop.description || (prop.name === "min" ? "Minimum selectable date." : "Maximum selectable date."); }
-  }
-}
-for (const [name, c] of Object.entries(svelteComponents)) {
-  c.props = (c.props || []).filter((p) => !["controller", "defaultOpen"].includes(p.name));
-  c.events = c.events || [];
-  c.slots = c.slots || [];
-
-  if (name === "Calendar") {
-    c.events = [];
-    c.props = (c.props || []).filter((p) => !["onNavigate","onHover","onFocusMove"].includes(p.name));
-    if (!c.props.some((p) => p.name === "onChange")) c.props.push({ name: "onChange", type: "(detail: { value: Date | null }) => void", optional: true, defaultValue: "-", description: "Fires when the selected date changes." });
-  }
-  if (name === "DataTable") { c.events = []; }
-  if (["Combobox","Select","Slider","ToggleGroup","Progress"].includes(name)) {
-    const props = c.props || [];
-    const pnames = new Set(props.map((p) => p.name));
-    for (const ev of (c.events || [])) {
-      if (!pnames.has(ev.name)) {
-        const row = { name: ev.name, type: ev.type || "-", optional: true, defaultValue: "-", description: ev.description || "Event handler." };
-        const classIdx = props.findIndex((p) => p.name === "className" || p.name === "class");
-        if (classIdx >= 0) props.splice(classIdx, 0, row); else props.push(row);
-        pnames.add(ev.name);
-      }
-    }
-    c.props = props;
-    c.events = [];
-  }
-  const pnames = new Set((c.props || []).map((p) => p.name));
-  c.slots = (c.slots || []).filter((s) => !pnames.has(s.name));
-  const propsArr = c.props || [];
-  const needsChildren = new Set(["Stack","Center","Grid","Container","Cluster","ScrollArea","Kbd","CodeInline","Callout","Empty","Button","Label","Field","Separator","Spacer"]);
-  if (needsChildren.has(name) && !propsArr.some((p)=>p.name==="children")) {
-    const classIdx2 = propsArr.findIndex((p) => p.name === "className" || p.name === "class");
-    const row = { name: "children", type: "Snippet", optional: true, defaultValue: "-", description: "Content." };
-    if (classIdx2 >= 0) propsArr.splice(classIdx2, 0, row); else propsArr.push(row);
-  }
-  const classIdx = propsArr.findIndex((p) => p.name === "className" || p.name === "class");
-  if (classIdx !== -1 && classIdx !== propsArr.length - 1) {
-    const [cls] = propsArr.splice(classIdx, 1);
-    propsArr.push(cls);
-  }
-  c.props = propsArr;
-}
-if (svelteComponents.Chart) svelteComponents.Chart.chart = chartDocs;
+postProcessFramework(svelteComponents, "svelte");
 
 // Snapshot the pre-normalization framework data used by the demo matrix so
 // the frozen API contract does not silently alter the matrix fixtures.

@@ -77,8 +77,8 @@ import {
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events
@@ -94,18 +94,10 @@ import {
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `trigger` (required) | Slot | `ReactNode` | - | Area that opens the menu on right click. |
-| `onAction` | Event | `(detail: { value: string; checked?: boolean }) => void` | - | Fires when an item is selected. |
+| `onAction` | Event | `(detail: ContextMenuActionDetail) => void` | - | Fires when an action is selected. |
 | `children` | Slot | `ReactNode` | - | Menu content. |
 
 #### Children and subcomponents
-
-#### ContextMenu
-
-Root context menu.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `trigger` | Prop | `ReactNode \| Snippet` | - | Area that opens the menu on right click. |
 
 #### ContextMenuItem
 
@@ -115,6 +107,7 @@ Menu item.
 | --- | --- | --- | --- | --- |
 | `value` | Prop | `string` | - | Action value reported on selection. |
 | `destructive` | Prop | `boolean` | `false` | Applies destructive styling. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuCheckboxItem
 
@@ -124,12 +117,15 @@ Checkbox menu item.
 | --- | --- | --- | --- | --- |
 | `value` | Prop | `string` | - | Action value reported on selection. |
 | `defaultChecked` | Prop | `boolean` | `false` | Initial checked state. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuRadioGroup
 
 Group wrapper for radio menu items.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuRadioItem
 
@@ -139,12 +135,15 @@ Radio menu item.
 | --- | --- | --- | --- | --- |
 | `value` | Prop | `string` | - | Action value reported on selection. |
 | `defaultChecked` | Prop | `boolean` | `false` | Initial checked state. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuSub
 
 Submenu wrapper.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuSubTrigger
 
@@ -153,30 +152,39 @@ Trigger that opens a submenu.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `value` | Prop | `string` | - | Action value reported on selection. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuSubContent
 
 Submenu content.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuLabel
 
 Section label.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuSeparator
 
 Separator between groups.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuShortcut
 
 Keyboard shortcut hint.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 
@@ -191,18 +199,10 @@ This subcomponent has no props.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `trigger` (required) | Slot | `Snippet` | - | Area that opens the menu on right click. |
-| `onAction` | Event | `(detail: { value: string; checked?: boolean }) => void` | - | Fires when an item is selected. |
+| `onAction` | Event | `(detail: ContextMenuActionDetail) => void` | - | Fires when an action is selected. |
 | `children` | Slot | `Snippet` | - | Menu content. |
 
 #### Children and subcomponents
-
-#### ContextMenu
-
-Root context menu.
-
-| Name | Kind | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `trigger` | Prop | `ReactNode \| Snippet` | - | Area that opens the menu on right click. |
 
 #### ContextMenuItem
 
@@ -212,6 +212,7 @@ Menu item.
 | --- | --- | --- | --- | --- |
 | `value` | Prop | `string` | - | Action value reported on selection. |
 | `destructive` | Prop | `boolean` | `false` | Applies destructive styling. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuCheckboxItem
 
@@ -221,12 +222,15 @@ Checkbox menu item.
 | --- | --- | --- | --- | --- |
 | `value` | Prop | `string` | - | Action value reported on selection. |
 | `defaultChecked` | Prop | `boolean` | `false` | Initial checked state. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuRadioGroup
 
 Group wrapper for radio menu items.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuRadioItem
 
@@ -236,12 +240,15 @@ Radio menu item.
 | --- | --- | --- | --- | --- |
 | `value` | Prop | `string` | - | Action value reported on selection. |
 | `defaultChecked` | Prop | `boolean` | `false` | Initial checked state. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuSub
 
 Submenu wrapper.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuSubTrigger
 
@@ -250,30 +257,39 @@ Trigger that opens a submenu.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `value` | Prop | `string` | - | Action value reported on selection. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuSubContent
 
 Submenu content.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuLabel
 
 Section label.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuSeparator
 
 Separator between groups.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### ContextMenuShortcut
 
 Keyboard shortcut hint.
 
-This subcomponent has no props.
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 

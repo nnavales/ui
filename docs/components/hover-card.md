@@ -67,10 +67,11 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | --- | --- | --- | --- | --- |
 | `content` (required) | Slot | `ReactNode` | - | Hover card content. |
 | `trigger` (required) | Slot | `ReactNode` | - | Element that reveals the card on hover. |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
-| `side` | Prop | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Preferred side. |
-| `align` | Prop | `"start" \| "center" \| "end"` | `"center"` | Alignment on the side axis. |
+| `open` | Prop | `boolean` | - | Controlled open state. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: PopoverChangeDetail) => void` | - | Fires when visibility changes. |
+| `side` | Prop | `PopoverSide` | - | The side value. Values: top, bottom, left, right. |
+| `align` | Prop | `PopoverAlign` | - | The align value. Values: start, center, end. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -81,10 +82,11 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | --- | --- | --- | --- | --- |
 | `content` (required) | Slot | `Snippet` | - | Hover card content. |
 | `trigger` (required) | Slot | `Snippet` | - | Element that reveals the card on hover. |
-| `open` | Prop | `boolean` | - | Controlled visibility. |
-| `onOpenChange` | Event | `(detail: { open: boolean }) => void` | - | Fires when visibility changes. |
-| `side` | Prop | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Preferred side. |
-| `align` | Prop | `"start" \| "center" \| "end"` | `"center"` | Alignment on the side axis. |
+| `open` | Prop | `boolean` | - | Controlled open state. |
+| `defaultOpen` | Prop | `boolean` | `false` | The defaultOpen value. |
+| `onOpenChange` | Event | `(detail: PopoverChangeDetail) => void` | - | Fires when visibility changes. |
+| `side` | Prop | `PopoverSide` | - | The side value. Values: top, bottom, left, right. |
+| `align` | Prop | `PopoverAlign` | - | The align value. Values: start, center, end. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

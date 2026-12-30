@@ -8,6 +8,7 @@
     gap: 0;
     padding: 2px;
     background: var(--surface);
+    border: 0;
     border-radius: var(--radius);
     box-shadow: var(--edge);
     overflow: hidden;

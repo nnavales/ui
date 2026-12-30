@@ -238,6 +238,39 @@ export function renderAutoReactExample(component: string, spec: AutoNativeSpec):
       </div>
     );
   }
+  if (component === "Header") {
+    const {
+      Header: HeaderComp,
+      HeaderIconButton,
+      HeaderLink,
+      HeaderLogo,
+      HeaderNav,
+      HeaderSeparator,
+    } = UiReact;
+    return (
+      <HeaderComp
+        start={<HeaderLogo href="/" aria-label="Home" />}
+        end={
+          <HeaderIconButton aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </HeaderIconButton>
+        }
+      >
+        <HeaderNav aria-label="Primary">
+          <HeaderLink href="#">Products</HeaderLink>
+          <HeaderLink href="#">Solutions</HeaderLink>
+          <HeaderLink href="#">Pricing</HeaderLink>
+        </HeaderNav>
+        <HeaderSeparator />
+        <HeaderNav aria-label="Secondary">
+          <HeaderLink href="#" external>GitHub</HeaderLink>
+          <HeaderLink href="#" external>Contact</HeaderLink>
+        </HeaderNav>
+      </HeaderComp>
+    );
+  }
   if (component === "Toast") {
     const toastType = spec.props.type as UiReact.ToastType | undefined;
     return (

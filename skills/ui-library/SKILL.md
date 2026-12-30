@@ -37,11 +37,15 @@ Resolve them in this order:
 ## Rules
 
 - Import CSS once: `import "@nnavales/ui/styles.css";` (or `core.css` / `pdf.css` only when appropriate).
-- Vanilla components with behavior need init after markup exists: `Component.init(document)`.
+- Write minimal markup:
+  - In Vanilla, prefer `mount` / `create` / `show` (`Toast.show`, `Chart.mount`, `Select.mount`, `Calendar.mount`, `DatePicker.mount`, `Accordion.mount`, `Tabs.mount`) when constructing from JS data, or `Component.init(document)` after HTML markup exists.
+  - Do not write boilerplate for parts that engines create automatically by default (such as `.combobox-empty` / `ComboboxEmpty`, `.combobox-clear`, `.command-empty`, `.select-chevron`, `.tabs-indicator`, `.toggle-group-indicator`, `.sheet-close`, or `.carousel-controls` / `.carousel-dots`) unless you need custom content/overrides.
+- In React and Svelte, use the exported compound subcomponents (`HeaderLogo`, `HeaderNav`, `HeaderLink`, `DropdownMenuItem`, `TableHead`, `SidebarGroup`, etc.) documented in `components/<slug>.md` instead of raw elements with class names.
+- Respect framework conventions: React uses `ReactNode` slot props and `className`; Svelte 5 uses `{#snippet ...}` (or `Snippet | string` where documented) and `class`.
 - Prefer documented recipes for composition (forms, dialogs, sidebar layout, table actions).
 - Use design tokens/`--u` scale; do not invent literal sizes or undocumented classes.
-- Do not expose or use internal icon APIs; use documented icon/image props.
-- React/Svelte wrappers are thin wrappers over the vanilla core; keep the same component concept.
+- Do not expose or use internal icon APIs; use documented icon/image props (`icon`, `image`, `imageSrc`, `imageAlt`).
+- Use only documented public API (props, slots, events, subcomponents, classes, data attributes, CSS vars).
 
 ## Output
 

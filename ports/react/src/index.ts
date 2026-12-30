@@ -350,7 +350,7 @@ export {
   TableRow,
   TableScroll,
 } from "./table.js";
-export type { TableHeadProps, TableScrollProps } from "./table.js";
+export type { TableHeadProps, TableProps, TableScrollProps } from "./table.js";
 
 export { Tabs } from "./tabs.js";
 export type { TabsChangeDetail, TabsController, TabsItem, TabsProps } from "./tabs.js";
@@ -395,6 +395,23 @@ export type { ContainerProps } from "./container.js";
 
 export { Grid } from "./grid.js";
 export type { GridProps } from "./grid.js";
+
+export {
+  Header,
+  HeaderIconButton,
+  HeaderLink,
+  HeaderLogo,
+  HeaderNav,
+  HeaderSeparator,
+} from "./header.js";
+export type {
+  HeaderIconButtonProps,
+  HeaderLinkProps,
+  HeaderLogoProps,
+  HeaderNavProps,
+  HeaderProps,
+  HeaderSeparatorProps,
+} from "./header.js";
 
 export { Heading } from "./heading.js";
 export type { HeadingLevel, HeadingProps } from "./heading.js";

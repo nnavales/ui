@@ -11,7 +11,13 @@ let uid = 0;
 
 function mount(nav: HTMLElement): NavigationMenuController {
  const items = Array.from(nav.querySelectorAll<HTMLElement>(":scope .navigation-menu-item"));
- const indicator = nav.querySelector<HTMLElement>(":scope > .navigation-menu-indicator");
+ let indicator = nav.querySelector<HTMLElement>(":scope > .navigation-menu-indicator");
+ if (!indicator && nav.hasAttribute("data-indicator")) {
+  indicator = document.createElement("span");
+  indicator.className = "navigation-menu-indicator";
+  indicator.setAttribute("aria-hidden", "true");
+  nav.appendChild(indicator);
+ }
  let current: HTMLElement | null = null;
  let closeTimer: number | undefined;
  const listeners: Array<() => void> = [];

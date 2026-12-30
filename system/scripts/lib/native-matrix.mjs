@@ -335,6 +335,31 @@ const buildVanillaCase = (name, primaryClass, classModifier, propOverrides) => {
       return wrap(`<div class="${fullCls}"><pre class="code-block-content"><code class="language-js">const x = 1;</code></pre></div>`, true);
     case "Toc":
       return wrap(`<nav class="${fullCls}" aria-label="On this page"><p class="toc-title">On this page</p><ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#overview">Overview</a></li><li class="toc-item"><a class="toc-link" href="#examples">Examples</a></li></ul></nav>`, true);
+    case "Header":
+      return wrap(`<header class="${fullCls}">
+  <div class="header-inner">
+    <div class="header-start">
+      <a class="header-logo" href="#" aria-label="Home"><span class="header-logo-mark"></span></a>
+    </div>
+    <div class="header-center">
+      <nav class="header-nav" aria-label="Primary">
+        <a class="header-link" href="#">Products</a>
+        <a class="header-link" href="#">Solutions</a>
+        <a class="header-link" href="#">Pricing</a>
+      </nav>
+      <span class="header-separator" aria-hidden="true"></span>
+      <nav class="header-nav" aria-label="Secondary">
+        <a class="header-link header-link-external" href="#">GitHub <svg class="header-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+        <a class="header-link header-link-external" href="#">Contact <svg class="header-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a>
+      </nav>
+    </div>
+    <div class="header-end">
+      <button class="header-icon-btn" type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>`, true);
     default:
       return wrap(`<div class="${fullCls}">${escapeHtml(name)}</div>`);
   }
@@ -366,6 +391,30 @@ const buildReactCode = (name, props, children, classModifier) => {
   if (name === "Toast") {
     const typeArg = props.type ? `, type: ${JSON.stringify(props.type)}` : "";
     return `import { Button, Toast } from "@nnavales/ui/react";\n\n<Button onClick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
+  }
+  if (name === "Header") {
+    return `import { Header, HeaderIconButton, HeaderLink, HeaderLogo, HeaderNav, HeaderSeparator } from "@nnavales/ui/react";
+
+<Header
+  start={<HeaderLogo href="/" aria-label="Home" />}
+  end={
+    <HeaderIconButton aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </HeaderIconButton>
+  }
+>
+  <HeaderNav aria-label="Primary">
+    <HeaderLink href="#">Products</HeaderLink>
+    <HeaderLink href="#">Solutions</HeaderLink>
+    <HeaderLink href="#">Pricing</HeaderLink>
+  </HeaderNav>
+  <HeaderSeparator />
+  <HeaderNav aria-label="Secondary">
+    <HeaderLink href="#" external>GitHub</HeaderLink>
+  </HeaderNav>
+</Header>`;
   }
   const codeProps = name === "Separator" ? Object.fromEntries(Object.entries(props).filter(([k]) => k !== "style")) : props;
   const attrs = Object.entries(codeProps)
@@ -402,6 +451,33 @@ const buildSvelteCode = (name, props, children, vanillaHtml, classModifier) => {
   if (name === "Toast") {
     const typeArg = props.type ? `, type: ${JSON.stringify(props.type)}` : "";
     return `<script>\n  import { Button, Toast } from "@nnavales/ui/svelte";\n</script>\n\n<Button onclick={() => Toast.show({ title: "Saved"${typeArg} })}>Show toast</Button>`;
+  }
+  if (name === "Header") {
+    return `<script>
+  import { Header, HeaderIconButton, HeaderLink, HeaderLogo, HeaderNav, HeaderSeparator } from "@nnavales/ui/svelte";
+</script>
+
+<Header>
+  {#snippet start()}
+    <HeaderLogo href="/" aria-label="Home" />
+  {/snippet}
+
+  <HeaderNav aria-label="Primary">
+    <HeaderLink href="#">Products</HeaderLink>
+    <HeaderLink href="#">Solutions</HeaderLink>
+    <HeaderLink href="#">Pricing</HeaderLink>
+  </HeaderNav>
+  <HeaderSeparator />
+  <HeaderNav aria-label="Secondary">
+    <HeaderLink href="#" external>GitHub</HeaderLink>
+  </HeaderNav>
+
+  {#snippet end()}
+    <HeaderIconButton aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </HeaderIconButton>
+  {/snippet}
+</Header>`;
   }
   const codeProps = name === "Separator" ? Object.fromEntries(Object.entries(props).filter(([k]) => k !== "style")) : props;
   const attrs = Object.entries(codeProps)
@@ -2195,6 +2271,91 @@ const [open, setOpen] = useState(false);
         c.svelte.props = side !== "bottom" ? { side } : {};
         c.react.code = react;
         c.svelte.code = svelte;
+      }
+    }
+    if (name === "Header") {
+      cases.length = 0;
+      seen.clear();
+      addCase("Header", null, {}, "base", { frameworkClass: null });
+      for (const c of cases) {
+        const html = `<header class="header">
+  <div class="header-inner">
+    <div class="header-start">
+      <a class="header-logo" href="#" aria-label="Home"><span class="header-logo-mark"></span></a>
+    </div>
+    <div class="header-center">
+      <nav class="header-nav" aria-label="Primary">
+        <a class="header-link" href="#">Products</a>
+        <a class="header-link" href="#">Solutions</a>
+        <a class="header-link" href="#">Pricing</a>
+      </nav>
+      <span class="header-separator" aria-hidden="true"></span>
+      <nav class="header-nav" aria-label="Secondary">
+        <a class="header-link header-link-external" href="#">GitHub
+          <svg class="header-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a class="header-link header-link-external" href="#">Contact
+          <svg class="header-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </nav>
+    </div>
+    <div class="header-end">
+      <button class="header-icon-btn" type="button" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>`;
+        const react = `import { Header, HeaderIconButton, HeaderLink, HeaderLogo, HeaderNav, HeaderSeparator } from "@nnavales/ui/react";
+
+<Header
+  start={<HeaderLogo href="/" aria-label="Home" />}
+  end={
+    <HeaderIconButton aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </HeaderIconButton>
+  }
+>
+  <HeaderNav aria-label="Primary">
+    <HeaderLink href="#">Products</HeaderLink>
+    <HeaderLink href="#">Solutions</HeaderLink>
+    <HeaderLink href="#">Pricing</HeaderLink>
+  </HeaderNav>
+  <HeaderSeparator />
+  <HeaderNav aria-label="Secondary">
+    <HeaderLink href="#" external>GitHub</HeaderLink>
+  </HeaderNav>
+</Header>`;
+        const svelte = `<script>
+  import { Header, HeaderIconButton, HeaderLink, HeaderLogo, HeaderNav, HeaderSeparator } from "@nnavales/ui/svelte";
+</script>
+
+<Header>
+  {#snippet start()}
+    <HeaderLogo href="/" aria-label="Home" />
+  {/snippet}
+
+  <HeaderNav aria-label="Primary">
+    <HeaderLink href="#">Products</HeaderLink>
+    <HeaderLink href="#">Solutions</HeaderLink>
+    <HeaderLink href="#">Pricing</HeaderLink>
+  </HeaderNav>
+  <HeaderSeparator />
+  <HeaderNav aria-label="Secondary">
+    <HeaderLink href="#" external>GitHub</HeaderLink>
+  </HeaderNav>
+
+  {#snippet end()}
+    <HeaderIconButton aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </HeaderIconButton>
+  {/snippet}
+</Header>`;
+        c.vanilla = { html, code: html };
+        c.react = { component: "Header", props: {}, children: null, code: react };
+        c.svelte = { component: "Header", props: {}, children: null, code: svelte };
       }
     }
     if (name === "NavigationMenu") {

@@ -66,6 +66,21 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | `error` | Slot | `ReactNode` | - | Validation error content. |
 | `title` | Slot | `ReactNode` | - | Field label content. |
 | `children` | Slot | `ReactNode` | - | Fields rendered inside the group. |
+
+#### Children and subcomponents
+
+#### FieldGroup
+
+Stack for grouping related fields.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `className` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -80,6 +95,21 @@ This component has no vanilla methods or options. Use the CSS classes, attribute
 | `error` | Slot | `Snippet` | - | Validation error content. |
 | `title` | Slot | `Snippet` | - | Field label content. |
 | `children` | Slot | `Snippet` | - | Fields rendered inside the group. |
+
+#### Children and subcomponents
+
+#### FieldGroup
+
+Stack for grouping related fields.
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `class` | Prop | `string` | - | Additional CSS classes. |
+
+#### Advanced props and events
+
+| Name | Kind | Type | Default | Description |
+| --- | --- | --- | --- | --- |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

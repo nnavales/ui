@@ -169,6 +169,7 @@
     min-height: var(--control-h, var(--control-height-md));
     padding: calc(var(--spacing-1) / 2) var(--spacing-2);
     background: var(--surface);
+    border: 1px solid transparent;
     border-radius: var(--radius);
     box-shadow: var(--edge);
 }

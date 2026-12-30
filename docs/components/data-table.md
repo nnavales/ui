@@ -1,7 +1,6 @@
 # DataTable
 
-Data table enhancement over consumer-rendered table markup. Selection, sorting state and infinite-scroll sentinel are owned by
-the engine.
+Data table enhancement over consumer-rendered table markup. Selection, sorting state and infinite-scroll sentinel are owned by the engine.
 
 ## When to use
 
@@ -122,8 +121,8 @@ import {
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `init` | `(root?: ParentNode) => ElementController<TController, TElement>[]` | Initializes component instances inside a root. |
-| `of` | `(element: Element \| null \| undefined) => ElementController<TController, TElement> \| undefined` | Returns the controller attached to an element. |
+| `init` | `(root?: ParentNode) => ComponentController[]` | Initializes component instances inside a root. |
+| `of` | `(element: Element \| null \| undefined) => ComponentController \| undefined` | Returns the controller attached to an element. |
 | `destroy` | `(root?: ParentNode) => void` | Destroys component instances inside a root. |
 
 #### Events
@@ -145,12 +144,6 @@ import {
 
 #### Children and subcomponents
 
-#### DataTable
-
-Root data table. Supports sorting, selection, row actions and load-more handlers.
-
-This subcomponent has no props.
-
 #### DataTableScroll
 
 Scrollable region wrapper.
@@ -159,6 +152,7 @@ Scrollable region wrapper.
 | --- | --- | --- | --- | --- |
 | `tabIndex` | Prop | `number` | `0` | Focusable scroll region index. |
 | `role` | Prop | `string` | `"region"` | Accessible role of the scroll region. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### DataTableSortButton
 
@@ -167,16 +161,17 @@ Sort trigger for a column header marked with `data-sort-key`.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `icon` | Prop | `boolean` | `true` | Renders the sort glyph after the label. |
+| `className` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `sortComparators` | Prop | `Partial<Record<string, DataTableSortComparator>>` | - | DataTable: per-column comparators for client-side sorting. |
-| `onLoadMore` | Event | `(detail: DataTableLoadMoreDetail) => void` | - | Fires when the scroll sentinel is reached. |
-| `onRowAction` | Event | `(detail: DataTableActionDetail) => void` | - | Fires when a row action button is clicked. |
-| `onSelectionChange` | Event | `(detail: DataTableSelectionChangeDetail) => void` | - | Fires when row selection changes. |
-| `onSortChange` | Event | `(detail: DataTableSortChangeDetail) => void` | - | Fires when sort changes. |
+| `sortComparators` | Prop | `Partial<Record<string, DataTableSortComparator>>` | - | Per-column row comparators, registered with the engine after mount. When given, the engine reorders existing row nodes on sort. Without them, sorting only updates `aria-sort` and emits for you to re-render. |
+| `onLoadMore` | Event | `(detail: DataTableLoadMoreDetail) => void` | - | Event handler. |
+| `onRowAction` | Event | `(detail: DataTableActionDetail) => void` | - | Event handler. |
+| `onSelectionChange` | Event | `(detail: DataTableSelectionChangeDetail) => void` | - | Event handler. |
+| `onSortChange` | Event | `(detail: DataTableSortChangeDetail) => void` | - | Event handler. |
 | `className` | Prop | `string` | - | Additional CSS classes. |
 
 ### Svelte
@@ -189,12 +184,6 @@ Sort trigger for a column header marked with `data-sort-key`.
 
 #### Children and subcomponents
 
-#### DataTable
-
-Root data table. Supports sorting, selection, row actions and load-more handlers.
-
-This subcomponent has no props.
-
 #### DataTableScroll
 
 Scrollable region wrapper.
@@ -203,6 +192,7 @@ Scrollable region wrapper.
 | --- | --- | --- | --- | --- |
 | `tabIndex` | Prop | `number` | `0` | Focusable scroll region index. |
 | `role` | Prop | `string` | `"region"` | Accessible role of the scroll region. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### DataTableSortButton
 
@@ -211,16 +201,17 @@ Sort trigger for a column header marked with `data-sort-key`.
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `icon` | Prop | `boolean` | `true` | Renders the sort glyph after the label. |
+| `class` | Prop | `string` | - | Additional CSS classes. |
 
 #### Advanced props and events
 
 | Name | Kind | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `sortComparators` | Prop | `Partial<Record<string, DataTableSortComparator>>` | - | DataTable: per-column comparators for client-side sorting. |
-| `onLoadMore` | Event | `(detail: DataTableLoadMoreDetail) => void` | - | Fires when the scroll sentinel is reached. |
-| `onRowAction` | Event | `(detail: DataTableActionDetail) => void` | - | Fires when a row action button is clicked. |
-| `onSelectionChange` | Event | `(detail: DataTableSelectionChangeDetail) => void` | - | Fires when row selection changes. |
-| `onSortChange` | Event | `(detail: DataTableSortChangeDetail) => void` | - | Fires when sort changes. |
+| `sortComparators` | Prop | `Partial<Record<string, DataTableSortComparator>>` | - | Per-column row comparators, registered with the engine after mount. When given, the engine reorders existing row nodes on sort. Without them, sorting only updates `aria-sort` and emits for you to re-render. |
+| `onLoadMore` | Event | `(detail: DataTableLoadMoreDetail) => void` | - | Event handler. |
+| `onRowAction` | Event | `(detail: DataTableActionDetail) => void` | - | Event handler. |
+| `onSelectionChange` | Event | `(detail: DataTableSelectionChangeDetail) => void` | - | Event handler. |
+| `onSortChange` | Event | `(detail: DataTableSortChangeDetail) => void` | - | Event handler. |
 | `class` | Prop | `string` | - | Additional CSS classes. |
 
 ### CSS classes

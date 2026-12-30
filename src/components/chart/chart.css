@@ -30,8 +30,10 @@
         "controls controls";
     align-items: center;
     column-gap: var(--spacing-3);
-    row-gap: calc(var(--spacing-1) * 0.5);
+    row-gap: 1px;
     min-inline-size: 0;
+    padding-inline: var(--spacing-1);
+    margin-block-end: var(--spacing-3);
 }
 
 .chart-card-title {
@@ -42,7 +44,6 @@
     line-height: var(--leading-tight);
     color: var(--foreground);
     align-self: center;
-    text-align: center;
 }
 
 .chart-card-desc {
@@ -97,6 +98,10 @@
     font-family: var(--font-mono);
 }
 
+.chart-card-header .chart-card-legend-item {
+    min-block-size: 0;
+}
+
 .chart-card-legend-item:hover {
     color: var(--foreground);
 }
@@ -146,7 +151,7 @@
 }
 
 .chart-card-modal-panel .chart-card-header {
-    row-gap: var(--spacing-1);
+    row-gap: 1px;
 }
 
 .chart-card-modal-panel .modal-close {
@@ -154,7 +159,7 @@
 }
 
 .chart-card-modal-panel .chart-card-title {
-    font-size: var(--text-lg);
+    font-size: var(--text-md);
 }
 
 .chart-card-modal-panel .chart-card-desc,
