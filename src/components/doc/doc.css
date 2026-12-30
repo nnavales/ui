@@ -1,17 +1,71 @@
-/* Doc: structural document blocks. The renderer emits these classes;
-   spacing tokens resolve per medium, with --u fallbacks for screen. */
+/* Doc: structural document blocks. Spacing follows the spec: 4 tokens,
+   margin-top only, one value between elements. */
 
 .doc-section {
+    --space-tight: 12px;
+    --space-flow: 22px;
+    --space-block: 40px;
+    --space-section: 48px;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-3);
+    gap: 0;
     min-width: 0;
-    margin-block-start: var(--section-spacing, calc(var(--u) * 10));
+    margin-block-start: var(--space-section);
 }
 
-.doc-section > h2,
-.doc-section > h3 {
-    margin-block-end: calc(var(--heading-spacing, calc(var(--u) * 6)) / 2);
+.doc-section > * {
+    margin-block-end: 0;
+}
+
+/* Rule 6: everything else. */
+.doc-section > * + * {
+    margin-block-start: var(--space-flow);
+}
+
+/* Rule 5: list item -> list item. */
+.doc-section li + li {
+    margin-block-start: var(--space-tight);
+}
+
+/* Rule 4: before h3 or subsection. */
+.doc-section > * + h3,
+.doc-section > * + .doc-section {
+    margin-block-start: var(--space-block);
+}
+
+/* Rule 4: before and after visual block or hr. */
+.doc-section > * + :not(h2, h3, p, ul, ol, .doc-section),
+.doc-section > :not(h2, h3, p, ul, ol, .doc-section) + * {
+    margin-block-start: var(--space-block);
+}
+
+/* Rule 3: section -> section. */
+.doc-section + .doc-section {
+    margin-block-start: var(--space-section);
+}
+
+/* Rule 2: heading -> what follows. */
+.doc-section > :is(h2, h3) + * {
+    margin-block-start: var(--space-tight);
+}
+
+/* Rule 2: paragraph/heading -> list needs more air. */
+.doc-section > p + :is(ul, ol),
+.doc-section > :is(h2, h3) + :is(ul, ol) {
+    margin-block-start: var(--space-flow);
+}
+
+/* Rule 1: first element in container / first section after cover. */
+.doc-section > :first-child {
+    margin-block-start: 0;
+}
+
+.pdf-cover + .doc-section {
+    margin-block-start: 0;
+}
+
+.doc-section > .stack:has(> .table) + * {
+    margin-block-start: 36px;
 }
 
 .doc-figure {

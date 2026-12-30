@@ -107,10 +107,10 @@ function validateDocDocument(doc, source) {
     heading: ["type", "level", "text", "pageBreakBefore"],
     paragraph: ["type", "text", "pageBreakBefore"],
     list: ["type", "items", "ordered", "pageBreakBefore"],
-    image: ["type", "src", "alt", "caption", "pageBreakBefore"],
-    chart: ["type", "config", "caption", "pageBreakBefore"],
-    code: ["type", "language", "code", "filename", "caption", "pageBreakBefore"],
-    table: ["type", "headers", "rows", "align", "caption", "pageBreakBefore"],
+    image: ["type", "src", "alt", "title", "caption", "pageBreakBefore"],
+    chart: ["type", "config", "title", "caption", "pageBreakBefore"],
+    code: ["type", "language", "code", "filename", "title", "caption", "pageBreakBefore"],
+    table: ["type", "title", "headers", "rows", "align", "caption", "pageBreakBefore"],
     divider: ["type", "pageBreakBefore"],
     html: ["type", "html", "caption", "title", "pageBreakBefore"],
     mermaid: ["type", "code", "title", "caption", "pageBreakBefore"],
@@ -136,10 +136,12 @@ function validateDocDocument(doc, source) {
       case "image":
         reqString(block.src, `${where}.src`);
         reqString(block.alt, `${where}.alt`);
+        optString(block.title, `${where}.title`);
         optString(block.caption, `${where}.caption`);
         break;
       case "chart": {
         if (!isObj(block.config)) fail(`"${where}.config" must be an object`);
+        optString(block.title, `${where}.title`);
         optString(block.caption, `${where}.caption`);
         if (block.config.preset !== undefined && !CHART_PRESETS.includes(block.config.preset)) {
           fail(`"${where}.config.preset" "${block.config.preset}" is not a known chart preset (allowed: ${CHART_PRESETS.join(", ")})`);
@@ -153,9 +155,11 @@ function validateDocDocument(doc, source) {
         if (!CODE_LANGUAGES.includes(block.language)) fail(`"${where}.language" "${block.language}" is not in the bundled Prism set (allowed: ${CODE_LANGUAGES.join(", ")})`);
         reqString(block.code, `${where}.code`);
         optString(block.filename, `${where}.filename`);
+        optString(block.title, `${where}.title`);
         optString(block.caption, `${where}.caption`);
         break;
       case "table": {
+        optString(block.title, `${where}.title`);
         const headers = reqArray(block.headers, `${where}.headers`);
         if (!headers.length) fail(`"${where}.headers" must not be empty`);
         headers.forEach((h, i) => reqString(h, `${where}.headers[${i}]`));
@@ -687,7 +691,7 @@ main.page {
   inline-size: 100%;
   padding: 0;
   border: 0;
-  box-shadow: var(--edge);
+  box-shadow: inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border);
   background: var(--bg);
   color: var(--foreground);
   font: inherit;

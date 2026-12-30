@@ -34,11 +34,12 @@ export type PageBreakable = { pageBreakBefore?: boolean };
 export type DocHeadingBlock = PageBreakable & { type: "heading"; level: 2 | 3; text: string };
 export type DocParagraphBlock = PageBreakable & { type: "paragraph"; text: string };
 export type DocListBlock = PageBreakable & { type: "list"; ordered?: boolean; items: string[] };
-export type DocImageBlock = PageBreakable & { type: "image"; src: string; alt: string; caption?: string };
-export type DocChartBlock = PageBreakable & { type: "chart"; config: ChartConfig; caption?: string };
-export type DocCodeBlock = PageBreakable & { type: "code"; language: string; code: string; filename?: string; caption?: string };
+export type DocImageBlock = PageBreakable & { type: "image"; src: string; alt: string; title?: string; caption?: string };
+export type DocChartBlock = PageBreakable & { type: "chart"; config: ChartConfig; title?: string; caption?: string };
+export type DocCodeBlock = PageBreakable & { type: "code"; language: string; code: string; filename?: string; title?: string; caption?: string };
 export type DocTableBlock = PageBreakable & {
   type: "table";
+  title?: string;
   headers: string[];
   rows: string[][];
   align?: Array<"left" | "right">;
@@ -136,14 +137,18 @@ function renderImage(block: DocImageBlock): HTMLElement {
   return img;
 }
 
-// A captioned media block groups into a figure with its caption
-// below; without a caption the media renders on its own.
-function withCaption(media: HTMLElement, caption?: string): HTMLElement {
-  if (!caption) return media;
+// A media block groups into a figure with its optional title and
+// caption; without either it renders on its own.
+function withCaption(media: HTMLElement, caption?: string, title?: string): HTMLElement {
+  if (!caption && !title) return media;
   const figure = h("figure", "doc-figure");
-  const cap = h("figcaption", "caption");
-  richText(cap, caption);
-  figure.append(media, cap);
+  if (title) figure.append(h("h3", "doc-figure-title", title));
+  figure.append(media);
+  if (caption) {
+    const cap = h("figcaption", "caption");
+    richText(cap, caption);
+    figure.append(cap);
+  }
   return figure;
 }
 
@@ -221,7 +226,7 @@ function renderBlockContent(block: DocBlock): HTMLElement {
       return list;
     }
     case "image":
-      return withCaption(renderImage(block), block.caption);
+      return withCaption(renderImage(block), block.caption, block.title);
     case "table": {
       const wrap = h("div", "stack");
       wrap.style.gap = "var(--spacing-1)";
@@ -254,7 +259,10 @@ function renderBlockContent(block: DocBlock): HTMLElement {
         richText(cap, block.caption);
         wrap.append(cap);
       }
-      return wrap;
+      if (!block.title) return wrap;
+      const figure = h("figure", "doc-figure");
+      figure.append(h("h3", "doc-figure-title", block.title), wrap);
+      return figure;
     }
     case "chart": {
       // Fixed layout for print/web-copy consistency: chart + optional
@@ -262,8 +270,9 @@ function renderBlockContent(block: DocBlock): HTMLElement {
       const config = { ...block.config, legend: false, controls: [], expand: false } as ChartConfig;
       const legendEl = chartLegend(config);
       const chartEl = Chart.create(config);
-      if (!legendEl) return withCaption(chartEl, block.caption);
+      if (!legendEl) return withCaption(chartEl, block.caption, block.title);
       const figure = h("figure", "doc-figure");
+      if (block.title) figure.append(h("h3", "doc-figure-title", block.title));
       figure.append(chartEl, legendEl);
       if (block.caption) {
         const cap = h("figcaption", "caption");
@@ -273,7 +282,7 @@ function renderBlockContent(block: DocBlock): HTMLElement {
       return figure;
     }
     case "code":
-      return withCaption(renderCode(block), block.caption);
+      return withCaption(renderCode(block), block.caption, block.title);
     case "mermaid": {
       const host = h("div", "mermaid");
       host.append(h("pre", "mermaid-source", block.code));

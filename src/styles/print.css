@@ -46,48 +46,33 @@
         --text-sm: 15px;
         --text-table: 15px;
         --text-xs: 11px;
-        /* Doc separations: the rhythm between paragraphs, headings,
-           sections, lists and captions. Page geometry (size, margins,
-           height) is defined by each document, not by the library. */
+        /* Doc separations: four tokens only (see spacing spec). */
         --leading-body: 24px;
-        --paragraph-spacing: 20px;
-        --heading-spacing: 24px;
-        --section-spacing: 40px;
-        --list-spacing: 32px;
+        --space-tight: 12px;
+        --space-flow: 22px;
+        --space-block: 40px;
+        --space-section: 48px;
         --caption-leading: 16px;
         --list-text-indent: 24px;
         --page-footer: counter(page);
-                color-scheme: light;
-        /* Doc is white whatever the screen theme was: force the light
-           token set so documents never print a gray wash or light text. */
+        color-scheme: light;
+        /* Paper deltas over the light theme. The light theme tokens come
+           from themes.css (the exporter sets data-theme="light"). */
         --bg: #ffffff;
         /* Surface sits a shade off the paper so code blocks read as
            panels by background alone, with no contour border. */
         --surface: color-mix(in srgb, var(--foreground) 9%, #ffffff);
-        --foreground: #1c1f21;
-        --muted-foreground: #5b6669;
         /* Darker than the screen border: a 1px hairline this light
            aliases away at fit-to-page zoom in PDF viewers. */
         --border: color-mix(in srgb, var(--foreground) 40%, #ffffff);
-        --hover: #d8dddd;
-        --chart-grid: #9aa3a6;
-        --selection: #d2dadd;
-        --accent-rose: #a83269;
-        --accent-blue: #236da3;
-        --accent-sky: #176b85;
-        --accent-cyan: #08736c;
-        --accent-green: #287a38;
-        --accent-lilac: #7045a5;
-        --accent-yellow: #8a5c00;
-        --accent-orange: #a65a10;
-        --accent-red: #b3272e;
+        --chart-grid: color-mix(in srgb, var(--foreground) 18%, var(--bg));
         /* A translucent hairline disappears on paper; print a solid one. */
         --edge: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 20%, var(--bg));
     }
 
     /* Shadows are a screen technique; paper gets real borders so the
-       outline rasterizes crisp in every PDF engine. Charts and code
-       are the exception: no contour border around them on paper. */
+       outline rasterizes crisp in every PDF engine. Charts stay borderless
+       on paper. */
     .badge,
     .card,
     .metric-card {
@@ -108,7 +93,8 @@
     }
 
     .code-block {
-        background: color-mix(in srgb, var(--foreground) 14%, var(--bg));
+        background: transparent;
+        border: calc(var(--u) * 0.4) solid color-mix(in srgb, var(--foreground) 20%, var(--bg));
     }
 
     /* Media titles and captions center on paper. */
@@ -177,11 +163,11 @@
     .doc-section ol,
     .doc-section ul {
         padding-inline-start: var(--list-text-indent);
-        margin-block: calc(var(--list-spacing) / 2);
+        margin-block: 0;
     }
 
-    .doc-section li {
-        margin-block-end: calc(var(--list-spacing) / 4);
+    .doc-section li + li {
+        margin-block-start: var(--space-tight);
     }
 
     /* The first content section starts the page after the cover. */
@@ -197,32 +183,10 @@
         margin-inline-start: 7vw;
     }
 
-    /* Pairwise rhythm inside sections replaces the uniform flex gap
-       in print: each adjacent pair carries its own separation.
-       Block layout fragments reliably across pages, unlike flex
-       containers pushed whole to the next sheet. */
+    /* Block layout fragments reliably across pages. Spacing comes
+       from doc.css (the 4-token spec). */
     .doc-section {
         display: block;
-        gap: 0;
-        margin-block-start: 36pt;
-    }
-
-    .doc-section .doc-section {
-        margin-block-start: 28pt;
-    }
-
-    /* A level-3 heading after other content starts a new stretch:
-       give it more air than the in-section rhythm. */
-    .doc-section > :not(h2, h3) + h3 {
-        margin-block-start: 20pt;
-    }
-
-    .doc-section > * + * {
-        margin-block-start: 8pt;
-    }
-
-    .doc-section > p.body + p.body {
-        margin-block-start: 6pt;
     }
 
     /* Section titles step up from the body scale; subsections too. */
@@ -234,43 +198,8 @@
         font-size: calc(var(--text-sm) * 1.1);
     }
 
-
-    .doc-section > :is(h2, h3) + p.body {
-        margin-block-start: 8pt;
-    }
-
-    /* Visual blocks stand apart from the surrounding content by a
-       whole subsection's worth of air, on both sides. */
-    .doc-section > * + :is(.doc-figure, .chart-canvas, .code-block, img.doc-image),
-    .doc-section > * + div:has(> .chart-card),
-    .doc-section > * + .stack:has(> .table) {
-        margin-block-start: 28pt;
-    }
-
     .doc-figure {
         gap: 4pt;
-    }
-
-    .doc-section > :is(.doc-figure, .chart-canvas, .code-block) + *,
-    .doc-section > div:has(> .chart-card) + * {
-        margin-block-start: 28pt;
-    }
-
-    .doc-section :is(ol, ul) {
-        margin-block: 0;
-    }
-
-    .doc-section > :is(ol, ul) + p.body {
-        margin-block-start: 8pt;
-    }
-
-    /* A list after a paragraph stands as its own block. */
-    .doc-section > p.body + :is(ol, ul) {
-        margin-block-start: 12pt;
-    }
-
-    .doc-section > .stack:has(> .table) + * {
-        margin-block-start: 28pt;
     }
 
     /* The ambient layers fade out on screen heroes; on a cover page

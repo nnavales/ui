@@ -86,7 +86,7 @@
     --success: var(--accent-green);
     --warning: var(--accent-yellow);
 
-    --chart-grid: #dceaec;
+    --chart-grid: #aebfc3;
     --overlay: rgb(0 45 54 / 0.28);
     --selection-foreground: var(--foreground);
 
