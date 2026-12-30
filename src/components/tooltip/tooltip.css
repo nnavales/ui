@@ -27,4 +27,5 @@
 
 .tooltip[data-open] > .tooltip-content {
     display: block;
+    animation: ui-fade-in var(--duration-fast) var(--ease-out);
 }

@@ -10,6 +10,31 @@
     box-shadow: var(--edge), var(--shadow);
 }
 
+.sheet[open],
+.sheet[data-open] {
+    animation: ui-fade-in var(--duration-normal) var(--ease-out);
+}
+
+.sheet-right[open],
+.sheet-right[data-open] {
+    animation: ui-sheet-in-right var(--duration-normal) var(--ease-out);
+}
+
+.sheet-left[open],
+.sheet-left[data-open] {
+    animation: ui-sheet-in-left var(--duration-normal) var(--ease-out);
+}
+
+.sheet-top[open],
+.sheet-top[data-open] {
+    animation: ui-sheet-in-top var(--duration-normal) var(--ease-out);
+}
+
+.sheet-bottom[open],
+.sheet-bottom[data-open] {
+    animation: ui-sheet-in-bottom var(--duration-normal) var(--ease-out);
+}
+
 .sheet-floating {
     border-radius: var(--radius);
 }

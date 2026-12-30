@@ -26,6 +26,7 @@
 
 .combobox[data-open] .combobox-content {
     display: block;
+    animation: ui-fade-scale-in var(--duration-fast) var(--ease-out);
 }
 
 .combobox-list {

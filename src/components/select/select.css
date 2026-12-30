@@ -89,6 +89,7 @@
 
 .select[data-open] .select-content {
     display: flex;
+    animation: ui-fade-scale-in var(--duration-fast) var(--ease-out);
 }
 
 .select-scroll {

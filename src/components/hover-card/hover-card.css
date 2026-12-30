@@ -36,6 +36,7 @@
 
 .hover-card[data-open] > .hover-card-content {
     display: flex;
+    animation: ui-fade-in var(--duration-fast) var(--ease-out);
 }
 
 .hover-card-content .field-description {

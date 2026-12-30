@@ -100,6 +100,12 @@ import { Button, Toast } from "@nnavales/ui/react";
 | --- | --- | --- |
 | `.toast` | Base | Transient stacked notifications. |
 
+### CSS variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `--toast-offset-end` | `var(--spacing-4)` | Inline-end offset of the toast viewport. Use it to move toasts when a fixed side panel occupies that edge. |
+
 ## Examples
 
 ### Vanilla

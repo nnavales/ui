@@ -15,11 +15,14 @@
     height: 100dvh;
     background: var(--bg);
     border-inline-end: 1px solid var(--border);
+    transition:
+        width var(--duration-normal) var(--ease-out),
+        flex-basis var(--duration-normal) var(--ease-out);
 }
 
 @media (min-width: 801px) {
     body[data-sidebar-collapsed] .sidebar {
-        --width: calc(var(--u) * 13);
+        --width: calc(var(--u) * 15);
     }
 
     body[data-sidebar-collapsed] .sidebar-title,
@@ -34,8 +37,7 @@
     }
 
     body[data-sidebar-collapsed] .sidebar-actions {
-        padding-inline: 0;
-        align-items: center;
+        padding-inline: var(--spacing-2);
     }
 
     body[data-sidebar-collapsed] .sidebar-link:not(:has(svg)) {
@@ -43,11 +45,8 @@
     }
 
     body[data-sidebar-collapsed] .sidebar-link:has(svg) {
-        justify-content: center;
-        width: calc(var(--u) * 8);
-        min-width: calc(var(--u) * 8);
-        padding-inline: 0;
-        margin-inline: auto;
+        justify-content: flex-start;
+        padding-inline: var(--spacing-3);
     }
 
     body[data-sidebar-collapsed] .sidebar-link:has(svg) > span:not(:has(> svg)) {
@@ -104,6 +103,7 @@
     padding: var(--spacing-2) var(--spacing-2) var(--spacing-4);
     overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-gutter: stable;
 }
 
 .sidebar-group {

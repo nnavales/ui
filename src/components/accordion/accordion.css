@@ -45,7 +45,7 @@
     border-inline-end: 1.5px solid currentColor;
     border-block-end: 1.5px solid currentColor;
     transform: rotate(45deg) translate(-1px, -1px);
-    transition: transform var(--duration-normal) var(--ease-out);
+    transition: transform var(--duration-slow) var(--ease-out);
 }
 
 .accordion-item[data-open] .accordion-trigger::after {
@@ -63,8 +63,8 @@
     color: var(--muted-foreground);
     opacity: 0;
     transition:
-        height var(--duration-normal) var(--ease-out),
-        opacity var(--duration-fast) var(--ease-out);
+        height var(--duration-slow) var(--ease-out),
+        opacity var(--duration-normal) var(--ease-out);
 }
 
 .accordion-item[data-open] .accordion-content {

@@ -42,10 +42,12 @@ Three CSS entry points ship:
   rhythm and page-break rules. Use it alone when generating documents;
   no screen-only CSS ships. See "PDF documents" below.
 
-Themes are scopes, not builds. Dark is the default. Light is opt-in:
+Themes are scopes, not builds. Dark is the default. Light and graphite are opt-in:
 
 ```html
 <html data-theme="light">
+<!-- or -->
+<html data-theme="graphite">
 ```
 
 Sizes are per control: `sm` / `lg` classes such as `.btn-sm`, `.input-lg`,

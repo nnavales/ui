@@ -23,5 +23,6 @@
 
 .popover[data-open] > .popover-content {
     display: block;
+    animation: ui-fade-scale-in var(--duration-fast) var(--ease-out);
 }
 

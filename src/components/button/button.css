@@ -82,18 +82,18 @@
 }
 
 .btn-action {
-    background: var(--foreground);
-    color: var(--bg);
+    background: var(--primary);
+    color: var(--primary-fg);
     box-shadow: none;
 }
 
 .btn-action:hover,
 .btn-action[aria-expanded="true"] {
-    background: color-mix(in srgb, var(--foreground) 85%, var(--bg));
+    background: color-mix(in srgb, var(--primary) 85%, var(--bg));
 }
 
 .btn-action:active:not(:disabled):not([aria-disabled="true"]) {
-    background: color-mix(in srgb, var(--foreground) 78%, var(--bg));
+    background: color-mix(in srgb, var(--primary) 78%, var(--bg));
 }
 
 .btn-link {
@@ -209,7 +209,7 @@
 }
 
 .btn-action[data-state="hover"] {
-    background: color-mix(in srgb, var(--foreground) 85%, var(--bg));
+    background: color-mix(in srgb, var(--primary) 85%, var(--bg));
 }
 
 .btn-link[data-state="hover"] {

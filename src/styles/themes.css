@@ -23,7 +23,8 @@
 
     /* silver = "#93B4BD", */
 
-    --primary: #2aa5b5;
+    --primary: #0c454d;
+    --primary-fg: #c8d4d5;
 
     /* Semantic accents */
     --info: var(--accent-blue);
@@ -45,14 +46,8 @@
         inset 0 0 0 1px var(--border),
         inset 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent);
     --edge-destructive:
-        inset 0 0 0 1px color-mix(in srgb, var(--destructive) 28%, transparent),
-        inset 0 1px 0 color-mix(in srgb, var(--destructive) 6%, transparent);
-    --edge-success:
-        inset 0 0 0 1px color-mix(in srgb, var(--success) 28%, transparent),
-        inset 0 1px 0 color-mix(in srgb, var(--success) 6%, transparent);
-    --edge-info:
-        inset 0 0 0 1px color-mix(in srgb, var(--info) 28%, transparent),
-        inset 0 1px 0 color-mix(in srgb, var(--info) 6%, transparent);
+        inset 0 0 0 1px color-mix(in srgb, var(--destructive) 45%, transparent),
+        inset 0 1px 0 color-mix(in srgb, var(--destructive) 10%, transparent);
 
     /* One elevation for overlays, tuned for a dark backdrop. */
     --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 0 0 / 0.45);
@@ -70,6 +65,7 @@
     --muted-foreground: #3f6067;
 
     --primary: #005f6e;
+    --primary-fg: #f3f9f9;
 
     --accent-rose: #a0567c;
     --accent-blue: #007a87;
@@ -87,7 +83,7 @@
     --warning: var(--accent-yellow);
 
     --chart-grid: #aebfc3;
-    --overlay: rgb(0 45 54 / 0.28);
+    --overlay: rgb(0 0 0 / 0.28);
     --selection-foreground: var(--foreground);
 
     --hover: #e2edef;
@@ -95,9 +91,48 @@
     --selection: #c5e3ea;
     --border: #b7c8cd;
     --edge: inset 0 0 0 1px var(--border);
-    --edge-destructive: inset 0 0 0 1px color-mix(in srgb, var(--destructive) 28%, transparent);
-    --edge-success: inset 0 0 0 1px color-mix(in srgb, var(--success) 28%, transparent);
-    --edge-info: inset 0 0 0 1px color-mix(in srgb, var(--info) 28%, transparent);
+    --edge-destructive: inset 0 0 0 1px color-mix(in srgb, var(--destructive) 45%, transparent);
 
     --shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 45 54 / 0.16);
+}
+
+/* Opt-in theme: set data-theme="graphite" on <html> or any container. */
+[data-theme="graphite"] {
+    color-scheme: dark;
+
+    --bg: #1d1c1c;
+    --surface: #181818;
+    --foreground: #e3e2e1;
+    --muted-foreground: #9a9998;
+
+    --accent-rose: #e596ab;
+    --accent-blue: #3d9bfa;
+    --accent-sky: #93cfdf;
+    --accent-cyan: #62c9b6;
+    --accent-green: #74c48a;
+    --accent-lilac: #b29ddd;
+    --accent-yellow: #dcc070;
+    --accent-orange: #e3a066;
+    --accent-red: #e8807f;
+
+    --primary: #e1e0de;
+    --primary-fg: #181818;
+
+    --info: var(--accent-blue);
+    --destructive: var(--accent-red);
+    --success: var(--accent-green);
+    --warning: var(--accent-yellow);
+
+    --hover: #262626;
+    --press: #2f2f2f;
+    --chart-grid: #2a2a2a;
+    --overlay: rgb(0 0 0 / 0.45);
+    --selection: #2f2f2f;
+    --selection-foreground: var(--foreground);
+
+    --border: #2e2d2d;
+    --edge: inset 0 0 0 1px var(--border);
+    --edge-destructive: inset 0 0 0 1px color-mix(in srgb, var(--destructive) 45%, transparent);
+
+    --shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) calc(var(--u) * -2) rgb(0 0 0 / 0.5);
 }

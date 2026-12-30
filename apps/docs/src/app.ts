@@ -1284,11 +1284,15 @@ export function mountDocs(): void {
     root.querySelector("#docs-menu-toggle")?.setAttribute("aria-expanded", "false");
   });
 
+  const themes = ["dark", "light", "graphite"] as const;
   const syncTheme = (theme: string): void => {
     document.documentElement.dataset.theme = theme;
   };
   root.querySelector("#docs-theme-toggle")?.addEventListener("click", () => {
-    syncTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    const current = document.documentElement.dataset.theme || "dark";
+    const index = themes.indexOf(current as (typeof themes)[number]);
+    const next = themes[(index + 1) % themes.length];
+    syncTheme(next);
   });
   syncTheme(document.documentElement.dataset.theme || "dark");
 

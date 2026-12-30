@@ -88,6 +88,7 @@
 
 .navigation-menu-item[data-open] > .navigation-menu-content {
     display: block;
+    animation: ui-fade-scale-in var(--duration-fast) var(--ease-out);
 }
 
 .navigation-menu-item[data-open] > .navigation-menu-content-grid {
@@ -95,6 +96,7 @@
     grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--u) * 50), 100%), 1fr));
     gap: var(--spacing-2);
     min-width: min(calc(var(--u) * 110), calc(100vw - var(--spacing-8)));
+    animation: ui-fade-scale-in var(--duration-fast) var(--ease-out);
 }
 
 .navigation-menu-item > .navigation-menu-link[aria-current="page"] {

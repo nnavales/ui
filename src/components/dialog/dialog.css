@@ -15,6 +15,11 @@
     box-shadow: var(--edge), var(--shadow);
 }
 
+.dialog[open],
+.dialog[data-open] {
+    animation: ui-fade-scale-in var(--duration-normal) var(--ease-out);
+}
+
 .dialog-header {
     display: flex;
     flex-direction: column;
