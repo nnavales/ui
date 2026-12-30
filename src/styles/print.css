@@ -65,7 +65,6 @@
         /* Darker than the screen border: a 1px hairline this light
            aliases away at fit-to-page zoom in PDF viewers. */
         --border: color-mix(in srgb, var(--foreground) 40%, #ffffff);
-        --chart-grid: color-mix(in srgb, var(--foreground) 18%, var(--bg));
         /* A translucent hairline disappears on paper; print a solid one. */
         --edge: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 20%, var(--bg));
     }
