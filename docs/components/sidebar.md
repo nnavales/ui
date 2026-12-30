@@ -180,7 +180,7 @@ Navigation link.
 
 | Variable | Value |
 | --- | --- |
-| `--width` | `calc(var(--u) * 60) \| calc(var(--u) * 13)` |
+| `--width` | `calc(var(--u) * 60) \| calc(var(--u) * 15)` |
 
 ## Examples
 

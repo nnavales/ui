@@ -1,5 +1,5 @@
 {
-  "version": "0.0.5",
+  "version": "1.0.0",
   "components": {
     "Stack": {
       "props": [
@@ -1040,6 +1040,14 @@
             "sm",
             "lg"
           ]
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "optional": true,
+          "defaultValue": "-",
+          "description": "Text shown when there are no results.",
+          "values": []
         },
         {
           "name": "class",

@@ -1,5 +1,5 @@
 {
-  "version": "0.0.5",
+  "version": "1.0.0",
   "components": {
     "Accordion": {
       "name": "Accordion",
@@ -2487,6 +2487,11 @@
       ],
       "dataAttributes": [
         {
+          "name": "data-empty-text",
+          "values": [],
+          "defaultValue": "-"
+        },
+        {
           "name": "data-multiple",
           "values": [
             "false",
@@ -4329,7 +4334,7 @@
       "cssVars": [
         {
           "name": "--width",
-          "value": "calc(var(--u) * 60) | calc(var(--u) * 13)"
+          "value": "calc(var(--u) * 60) | calc(var(--u) * 15)"
         }
       ]
     },
@@ -5430,6 +5435,10 @@
       "value": "200ms"
     },
     {
+      "name": "--duration-slow",
+      "value": "320ms"
+    },
+    {
       "name": "--ease-out",
       "value": "cubic-bezier(0, 0, 0.2, 1)"
     },
@@ -5506,6 +5515,14 @@
       "value": "#f27e7e"
     },
     {
+      "name": "--primary",
+      "value": "#0c454d"
+    },
+    {
+      "name": "--primary-fg",
+      "value": "#c8d4d5"
+    },
+    {
       "name": "--info",
       "value": "var(--accent-blue)"
     },
@@ -5555,27 +5572,11 @@
     },
     {
       "name": "--edge-destructive",
-      "value": "inset 0 0 0 1px color-mix(in srgb, var(--destructive) 28%, transparent),\n        inset 0 1px 0 color-mix(in srgb, var(--destructive) 6%, transparent)"
-    },
-    {
-      "name": "--edge-success",
-      "value": "inset 0 0 0 1px color-mix(in srgb, var(--success) 28%, transparent),\n        inset 0 1px 0 color-mix(in srgb, var(--success) 6%, transparent)"
-    },
-    {
-      "name": "--edge-info",
-      "value": "inset 0 0 0 1px color-mix(in srgb, var(--info) 28%, transparent),\n        inset 0 1px 0 color-mix(in srgb, var(--info) 6%, transparent)"
+      "value": "inset 0 0 0 1px color-mix(in srgb, var(--destructive) 45%, transparent),\n        inset 0 1px 0 color-mix(in srgb, var(--destructive) 10%, transparent)"
     },
     {
       "name": "--shadow",
       "value": "0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1) rgb(0 0 0 / 0.45)"
-    },
-    {
-      "name": "--primary",
-      "value": "#005f6e"
-    },
-    {
-      "name": "--primary-foreground",
-      "value": "#f3f9f9"
     }
   ]
 }

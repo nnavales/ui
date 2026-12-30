@@ -88,6 +88,7 @@ import { Combobox, ComboboxItem } from "@nnavales/ui/react";
 | `multiple` | Prop | `boolean` | `false` | Allows multiple values or open items. |
 | `disabled` | Prop | `boolean` | `false` | Disables interaction. |
 | `size` | Prop | `"sm" \| "lg"` | - | Visual size. Values: sm, lg. |
+| `emptyText` | Prop | `string` | - | Text shown when there are no results. |
 | `children` | Slot | `ReactNode` | - | Custom content rendered inside the component. |
 
 #### Children and subcomponents
@@ -139,6 +140,7 @@ Empty state shown when no items match.
 | `multiple` | Prop | `boolean` | `false` | Allows multiple values or open items. |
 | `disabled` | Prop | `boolean` | `false` | Disables interaction. |
 | `size` | Prop | `"sm" \| "lg"` | - | Visual size. Values: sm, lg. |
+| `emptyText` | Prop | `string` | - | Text shown when there are no results. |
 | `children` | Slot | `Snippet` | - | Custom content rendered inside the component. |
 
 #### Children and subcomponents
@@ -193,6 +195,7 @@ Empty state shown when no items match.
 
 | Attribute | Values | Default |
 | --- | --- | --- |
+| `data-empty-text` | - | - |
 | `data-multiple` | `false`, `true` | `false` |
 | `data-value` | - | - |
 
